@@ -52,3 +52,8 @@ Exemplul construiește date locale; nu execută un apel HTTP. Verificarea transp
 ---
 
 Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../library-provenance.json); lacunele și acceptanța consumerului J5 sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
+
+<a id="shared-library-source"></a>
+
+> **Sursa bibliotecii:** [Core · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.Core.md).
+> POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.

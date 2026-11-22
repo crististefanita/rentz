@@ -56,3 +56,8 @@ Verificați întâi compilarea pe perechile fizice JAR/POM, apoi comportamentul 
 ## Mentenanță și feedback
 
 Producătorul ATF deține codul, testele native și împachetarea. [Manifestul de proveniență](../library-provenance.json) identifică sursa și octeții livrați. [Feedbackul local](../docs/feedback/README.md#biblioteci-comune) descrie datele necesare pentru transfer.
+
+<a id="shared-library-source"></a>
+
+> **Sursa bibliotecilor:** [Catalog · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.md).
+> POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.
