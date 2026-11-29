@@ -150,7 +150,7 @@ function Bounds($node){
     return @([int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,[int]$m.Groups[4].Value)
 }
 function Tap([string]$Label,[string]$Class=''){
-    $deadline=[datetime]::UtcNow.AddSeconds(30)
+    $deadline=[datetime]::UtcNow.AddSeconds(50)
     $node=Find-RentzVisibleControl -Label $Label -Class $Class -Deadline $deadline -ReadUi {
         param($limit) @(Ui $limit)
     } -Scroll {

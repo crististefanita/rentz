@@ -27,6 +27,16 @@ function NativeMenuBindings([string]$Source) {
     }
     return $labels.ToArray()
 }
+function NativeTapDeadlineSeconds([string]$Source) {
+    $tokens=$null;$errors=$null
+    $ast=[Management.Automation.Language.Parser]::ParseInput($Source,[ref]$tokens,[ref]$errors)
+    if($errors.Count){throw 'Native runner syntax is invalid'}
+    $tap=@($ast.FindAll({param($node)$node-is[Management.Automation.Language.FunctionDefinitionAst]-and$node.Name-ceq'Tap'},$true))
+    if($tap.Count-ne1){throw 'Native runner must declare exactly one Tap function'}
+    $match=[regex]::Match($tap[0].Extent.Text,'(?i)\$deadline\s*=\s*\[datetime\]::UtcNow\.AddSeconds\((?<seconds>\d+)\)')
+    if(!$match.Success){throw 'Tap must declare a finite, inspectable wait deadline'}
+    return [int]$match.Groups['seconds'].Value
+}
 $failure=''
 try{
     [xml]$picker='<hierarchy><node class="android.widget.ListView"><node text="Choice" content-desc="" class="android.widget.CheckedTextView" enabled="true" clickable="false" bounds="[10,20][50,60]"/></node></hierarchy>'
@@ -49,6 +59,10 @@ try{
     $bindings=@(NativeMenuBindings ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run-shared-ui-sanity.ps1'))))
     Check 'The current menu routes once to Results' 1 @($bindings|Where-Object{$_-ceq'Results'}).Count
     Check 'Both in-game history routes use Game history' 2 @($bindings|Where-Object{$_-ceq'Game history'}).Count
+    $nativeRunner=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run-shared-ui-sanity.ps1'))
+    $tapDeadline=NativeTapDeadlineSeconds $nativeRunner
+    Check 'Tap wait covers the 45-second ADB hierarchy command with five-second margin' $true ($tapDeadline-ge50)
+    Check 'Tap wait remains bounded to at most 60 seconds' $true ($tapDeadline-le60)
     foreach($obsolete in @('Hand score','Score history')){
         $refused=$false;try{$null=NativeMenuBindings "Tap 'Options'; Tap '$obsolete'"}catch{$refused=$_.Exception.Message-like'Unknown or obsolete native game-menu binding:*'}
         Check "Legacy menu command $obsolete is refused" $true $refused

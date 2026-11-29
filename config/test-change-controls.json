@@ -61,6 +61,36 @@
       "owner": "Rentz release catalog",
       "sha256": "dc244cf0235b238d5d948c05e0156edda257b52654d084496c5f73ccdf4cc0c8",
       "criterion": "Candidate has exactly version and versionCode; currentVersion and sole published edition remain 0.32.0 until authenticated and anonymous downloads pass."
+    },
+    {
+      "proof": "Native compact consecutive-game Extent for the reviewed candidate",
+      "reason": "Give native UI action lookup enough bounded time to receive a slow but successful Android hierarchy dump; observed 39-second dump exceeded the prior 30-second tap budget while remaining below the existing ADB command cap.",
+      "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Android UI qualification",
+      "sha256": "739c584cd74babab13a62e82c0c5e5ecc3146f033cc2a4ad92ea3ce443d3b0f8",
+      "criterion": "Tap uses a finite 50-second deadline, at least five seconds beyond the 45-second ADB command cap; ADB transport limits and application behavior remain unchanged."
+    },
+    {
+      "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
+      "reason": "Guard the relationship between the native tap deadline and the ADB hierarchy command cap with explicit offline assertions.",
+      "path": "atf-tests/tools/test-ui-selectors.ps1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Android UI qualification",
+      "sha256": "23a57cb517b3c45f97d29e5db18d121a0651e5d2bfc0a977d1b859aa9d10441c",
+      "criterion": "The selector component parses exactly one Tap deadline, requires at least 50 seconds and no more than 60 seconds, and emits the comparisons in its audit receipt."
+    },
+    {
+      "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",
+      "reason": "Keep the fixed selector assertion population synchronized with the two new bounded-wait checks.",
+      "path": "atf-tests/tools/test-qualified-runtime.ps1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Android UI qualification",
+      "sha256": "ea32bbcd561ac00bf0698dd67dde68f28e59e939c506a81b100d04309b63c6d9",
+      "criterion": "Offline qualified-runtime control requires all 108 selector comparisons to be distinct and passing."
     }
   ]
 }

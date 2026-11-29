@@ -59,12 +59,17 @@ Fișierul debug este numai citit pentru sincronizare și decizie. Adaptorul nu i
 - `-TableEndings -ShortTables` folosește 720 × 1040, 360 dpi și font 1,5. Măsoară cadrul sosirii și primul scor Rentz, apoi colectarea primei levate către câștigătorul calculat din cărțile publice. Evaluează locurile, mâna, continuarea și secvența față de spațiul Android efectiv.
 - Proba indicilor folosește numai zona vizibilă până la următoarea carte jucată. Compară identitatea cărților cu tabla publică și măsoară prezența cernelii rangului și culorii în PNG-ul real. [Separarea verificărilor](ATF_TestingStrategy.md#alegerea-probelor-android)
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+
 - `-ConsecutiveSubgames` rulează traseul în aceeași partidă. Capturile compară chenarele la fiecare limită de mână, iar auditul verifică grila, istoricul după restart și jurnalul prin replay independent. Extent păstrează capturile native inline. Componentele acoperă 3–6 locuri, iar proba de release folosește patru locuri la profilul compact.
 - Opțiunea `-HistoryOnly` verifică istoricul gol și încărcarea unui jurnal de 48 de mâini produs de componente. Gesturile urmăresc lățimea completă a ultimei coloane, apoi ultima mână, cu verificări de aliniere și de conservare a reviziei. Android califică gesturile și afișarea pe profilul executat, iar jocul din jurnal provine din execuția de componentă. [Contractul istoricului](ATF_UiIntegration.md#istoricul-adaptiv-rentz)
 - `-HistoryOnly -HistoryMatrix` folosește fontul 1,5 la 360 dpi. Proba scurtează dialogul deschis, verifică schimbarea containerului derulabil și readuce fereastra la înălțimea inițială. Lansatorul salvează și restaurează dimensiunea, densitatea și fontul emulatorului în cadrul aceleiași rezervări. [Lansatorul](../../atf-tests/tools/run-shared-ui-sanity.ps1)
 - Dialogul Android System UI permite cel mult două acțiuni **Wait** identificate din ierarhia de sistem. Fiecare acțiune păstrează captura și ierarhia, iar runnerul cere o observație proaspătă înainte de a evalua aplicația. Un dialog persistent oprește rularea cu `ANDROID_SYSTEM_UI_ANR` și dovezile capturate.
 - Rezervarea reîncearcă un conflict de partajare pentru cel mult patru secunde. Eliberarea confruntă identificatorul și dispozitivul sub același lock exclusiv, iar erorile de curățare se păstrează separat.
 - `-HistoryOnly -HistoryDetails` deschide două mâini din jurnalul restaurat pentru detaliile punctajului și revenirea în grilă. Receipt-ul buildului leagă jurnalul calificat de fixture prin SHA-256. Proba verifică profilul și premiile înregistrate. [Contractul detaliului](ATF_UiIntegration.md#detaliul-unei-mâini)
+
+### Așteptarea comenzilor UI
+
+Comanda ADB pentru o ierarhie are un plafon de 45 s. Așteptarea unei acțiuni vizibile (`Tap`) este de 50 s: include o marjă de 5 s pentru întoarcerea procesului și validarea cadrului, fără a transforma căutarea într-o așteptare nelimitată. Testul de selectori verifică acest raport; plafonul transportului ADB rămâne neschimbat.
 
 | Ce se verifică | Nivelul potrivit |
 |---|---|
