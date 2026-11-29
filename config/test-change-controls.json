@@ -43,24 +43,24 @@
       "criterion": "Only directory names are recorded; no sibling contents are read or changed; unknown directories and reparse points remain rejected."
     },
     {
-      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and signed build qualification",
-      "reason": "Advance the Android product from 0.32.0/versionCode 36 to the minor candidate 0.33.0/versionCode 37.",
+      "proof": "ReleaseGovernanceTest and release 0.33.0 signed-build receipt",
+      "reason": "Advance the next Android product candidate only after 0.33.0 was built, signed, published and independently downloaded.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release version",
-      "sha256": "89a96c64a71117b551ec322d3ddfbafa2dfb9b9fa553a851084da5b7983d5ab7",
-      "criterion": "Release identity matches the catalog candidate; the final signed APK is named RentzLab-0.33.0.apk without a test suffix."
+      "sha256": "312fd3b01b2a896201e907300dfccd158c9dfcc96a3951c3c63ccc216cdb0c91",
+      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256."
     },
     {
-      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and post-publication README verification",
-      "reason": "Declare 0.33.0 as the next candidate while retaining 0.32.0 as the currently published edition until the new asset is verified.",
+      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and published 0.33.0 qualification manifest",
+      "reason": "Promote 0.33.0 to the sole published catalog entry after authenticated and anonymous asset verification, while opening the next 0.x candidate.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "dc244cf0235b238d5d948c05e0156edda257b52654d084496c5f73ccdf4cc0c8",
-      "criterion": "Candidate has exactly version and versionCode; currentVersion and sole published edition remain 0.32.0 until authenticated and anonymous downloads pass."
+      "sha256": "476930255e6f8dec6279c64d31ebef93a186a9e15add19644c152ca837f552e0",
+      "criterion": "Current version and the only published edition are 0.33.0; candidate schema advances exactly to 0.34.0/versionCode 38."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
