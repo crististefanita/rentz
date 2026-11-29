@@ -39,6 +39,27 @@ public final class RentzCardSpaceTest {
         assertWindows(3, new int[]{1, 2}, new int[]{0});
     }
 
+    @Test public void onlyEmptySequenceMarkersAreCenteredInTheVisibleCardColumn() {
+        for (int players = 3; players <= 6; players++) {
+            for (var window : List.of(COMPACT, SHARED_COMPACT, SHARED_COMPACT_LARGE_TEXT,
+                    SHARED_TALL_LARGE_TEXT, SHARED_TABLET)) {
+                var viewport = new TableViewportPolicy(window.height(), window.fontScale());
+                var sequence = RentzCardSpace.sequence(players, window.width(), window.boardHeight(),
+                        1f, window.fontScale());
+                assertTrue(sequence.indexWidth() > 0);
+                assertEquals("Empty Rentz slot marker is centered at " + players + " seats / " + window,
+                        RentzCardSpace.SequenceTextAlignment.CENTERED_MARKER,
+                        RentzCardSpace.sequenceTextAlignment(false, false));
+                assertEquals("Opening rank keeps the real card-corner index at " + players + " seats / " + window,
+                        RentzCardSpace.SequenceTextAlignment.CARD_INDEX,
+                        RentzCardSpace.sequenceTextAlignment(false, true));
+                assertEquals("Played rank and suit keep the real card-corner index at " + players + " seats / " + window,
+                        RentzCardSpace.SequenceTextAlignment.CARD_INDEX,
+                        RentzCardSpace.sequenceTextAlignment(true, false));
+            }
+        }
+    }
+
     @Test public void theRecordedSecondHandCanLayOutAndCompleteTheOpponentChoice() {
         var session = new GameSession(4, 1794214887269L, RentzPlayer.Difficulty.NORMAL);
         session.apply(new GameSession.Command(GameSession.Action.REVEAL, 0, null, null, false));

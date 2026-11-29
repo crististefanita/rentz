@@ -95,7 +95,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Shared browser viewport component checks faile
 
 $tableScript = Join-Path $site 'table.mjs'
 $markup = [IO.File]::ReadAllText($tableScript).Replace("`r`n", "`n")
-$importAnchor = 'import { historyGrid, applyHistoryAppearance } from "./records.mjs?v=0.3";'
+$importAnchor = 'import { historyGrid, applyHistoryAppearance } from "./records.mjs?v=0.13";'
 $renderAnchor = '  const visible = element("div", "", "cards-on-table");' + "`n" + '  if (!match.header) for (const face of match.center) visible.append(card(face));'
 $contentAnchor = '  const content = element("section", "", match.header ? "match whist-match" : "match");'
 $centerAnchor = '  const center = element("div", "", "center");'

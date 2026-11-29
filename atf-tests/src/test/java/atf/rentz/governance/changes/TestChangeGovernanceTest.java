@@ -87,7 +87,7 @@ class TestChangeGovernanceTest {
                 || path.equals("scripts/verify-release-readme.ps1")
                 || path.equals("scripts/InfrastructureWorkspaces.psm1") || path.equals("scripts/BuildRetention.psm1")
                 || path.equals("scripts/run-runtime-retention.ps1") || path.equals("atf-tests/tools/test-runtime-retention.ps1")
-                || path.equals("library-provenance.json") || path.startsWith("lib/atf-reporting-")
+                || path.equals("library-provenance.json") || path.equals("config/library-provenance.json") || path.startsWith("lib/atf-reporting-")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/AtfReportingLibrary.java")
                 || path.equals("scripts/build-rentz-android.ps1")
                 || path.equals("atf-tests/tools/run-shared-ui-sanity.ps1")
@@ -165,6 +165,7 @@ class TestChangeGovernanceTest {
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java"));
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/distribution/AtfReportingLibrary.java"));
         assertTrue(protectedPath("library-provenance.json"));
+        assertTrue(protectedPath("config/library-provenance.json"));
         assertTrue(protectedPath("lib/atf-reporting-1.0.0-j24.jar"));
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/reporting/ComponentSuiteExtentReport.java"));
         assertTrue(protectedPath("rentz-lab-app/app/build.gradle"));

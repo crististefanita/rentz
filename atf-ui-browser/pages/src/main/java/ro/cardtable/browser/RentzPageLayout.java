@@ -21,6 +21,6 @@ final class RentzPageLayout {
         var center = band.height() < 4 ? previous
                 : new TableGeometry.Rect(previous.left(), band.top(), previous.right(), band.bottom() - actorClearance);
         return new BrowserGeometry.Layout(new TableGeometry.Plan(common.board().seats(), center), common.hand(),
-                common.boardHeight(), null, common.bids(), Map.of());
+                common.boardHeight(), common.minimumBoardHeight(), null, common.bids(), Map.of());
     }
 }

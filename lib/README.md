@@ -38,7 +38,7 @@ Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependen
 ## Identitate și verificare
 
 - O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
-- În ATF, pom.xml selectează versiunile; library-provenance.json păstrează hash-urile și originea.
+- În ATF, pom.xml selectează versiunile; config/library-provenance.json păstrează hash-urile și originea.
 - [Poarta adopției](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) verifică perechile, proveniența și CodeSource; fiecare consumator califică propriul profil și classpath într-un workspace înregistrat.
 
 ## Alegerea verificării minime
@@ -55,7 +55,7 @@ Verificați întâi compilarea pe perechile fizice JAR/POM, apoi comportamentul 
 
 ## Mentenanță și feedback
 
-Producătorul ATF deține codul, testele native și împachetarea. [Manifestul de proveniență](../library-provenance.json) identifică sursa și octeții livrați. [Feedbackul local](../docs/feedback/README.md#biblioteci-comune) descrie datele necesare pentru transfer.
+Producătorul ATF deține codul, testele native și împachetarea. [Manifestul de proveniență](../config/library-provenance.json) identifică sursa și octeții livrați. [Feedbackul local](../docs/feedback/README.md#biblioteci-comune) descrie datele necesare pentru transfer.
 
 <a id="shared-library-source"></a>
 

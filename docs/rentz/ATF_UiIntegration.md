@@ -274,10 +274,14 @@ Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat
 |---|---|
 | Masa comună | Levada folosește `TableGeometry.BoardSpec`, `PlayedCardsView` și ancorele `TableSeatLayout`; adaptorul măsoară casetele și rezervă separat secvența Rentz. |
 | Secvențe | Cele patru șiruri folosesc banda dintre aceleași chenare din alegerea sub-jocului. La înălțime redusă se adaptează grila în banda disponibilă. |
-| Cărțile din secvențe | Cele patru rânduri sunt centrate între chenare și folosesc lățimea mesei. La patru locuri, banda centrală folosește 23 px suplimentari fără mutarea ancorelor. Textul și spațiul dintre cărți depind de dimensiunea slotului. |
+| Cărțile din secvențe | Cele patru rânduri sunt centrate între chenare și folosesc lățimea mesei. La patru locuri, banda centrală folosește 23 px suplimentari fără mutarea ancorelor. Punctul unui loc liber este centrat în coloana vizibilă a cărții; rangul și simbolul cărții păstrează indexul în colț, ca pe o carte fizică. Textul și spațiul dintre cărți depind de dimensiunea slotului. |
 | Tura la secvențe | Cărțile legale din mâna activă au o nuanță discretă. Fiecare loc automat este afișat înainte de pauza de 550 ms; pasa forțată folosește aceeași pauză. Ordinea cadru → worker → checkpoint și anularea la lifecycle sunt definite în [contractul de lifecycle](ATF_Lifecycle.md). |
 
-[Componentele geometriei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) verifică ordinea comună a numelor și cărților, centrajul și absența intersecțiilor. [Testul de adopție](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/libraries/CardUiAdoptionTest.java) confruntă clasele încărcate cu AAR-ul comun. [Feedback-ul UI](../feedback/ATF_Rentz_UI_ToDo.md) păstrează verificările de făcut pe dispozitiv.
+- [Testul geometriei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) verifică ancorele comune, ordinea numelor și a cărților, centrajul și absența intersecțiilor la 3–6 locuri.
+- Același test confirmă că marcajul unui loc gol este centrat în coloana vizibilă, iar indicele rangului și simbolului unei cărți rămâne în colțul fizic.
+- Componenta WEB verifică aceeași regulă CSS prin clase DOM, inclusiv în ferestre compacte.
+- [Testul de adopție](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/libraries/CardUiAdoptionTest.java) leagă implementarea Android de AAR-ul comun.
+- [Feedback-ul UI](../feedback/ATF_Rentz_UI_ToDo.md) păstrează verificările de raster rămase pe dispozitiv.
 
 ### Antetul mesei și AutoPlay
 

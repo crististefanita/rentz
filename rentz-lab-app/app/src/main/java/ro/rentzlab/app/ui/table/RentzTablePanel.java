@@ -166,7 +166,10 @@ public final class RentzTablePanel extends LinearLayout {
                 var face = RentzTableContent.face(cell.card());
                 boolean covered = column > 0 && row.get(column - 1).played() && metrics.overlaps();
                 var tile = new TextView(context);
-                tile.setGravity(Gravity.LEFT | (metrics.stackedIndex() ? Gravity.TOP : Gravity.CENTER_VERTICAL));
+                int textGravity = RentzCardSpace.sequenceTextAlignment(cell.played(), cell.opening())
+                        == RentzCardSpace.SequenceTextAlignment.CENTERED_MARKER
+                        ? Gravity.CENTER : Gravity.LEFT | (metrics.stackedIndex() ? Gravity.TOP : Gravity.CENTER_VERTICAL);
+                tile.setGravity(textGravity);
                 tile.setSingleLine(!cell.played() || !metrics.stackedIndex());
                 tile.setIncludeFontPadding(false);
                 tile.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));

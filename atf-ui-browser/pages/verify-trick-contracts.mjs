@@ -94,6 +94,7 @@ function presentation(previous, result, reduced, options) {
     call: async () => result, transport: {}, copy: (_key, fallback) => fallback,
     menuSetup() {}, helpPage() {}, menu() {}, rememberLanguage() {}, showStorageIssue() {},
     profileDialogs: { notice() {} },
+    refreshAutomationGate() {},
     async render() {
       if (openCollection) violations.push('score render before collection deadline');
       if ((result.collections?.length ?? 0) > events.filter(event => event.startsWith('collected:')).length)

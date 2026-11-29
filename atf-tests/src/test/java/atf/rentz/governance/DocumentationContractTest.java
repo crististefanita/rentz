@@ -26,6 +26,39 @@ class DocumentationContractTest {
             assertFalse(text.contains("copie temporară completă"),"An unregistered copy is not an executable infrastructure contract: "+path);
         }
     }
+    @Test void mainReadmeOverviewAndTechnologyStackMatchCanonicalBuildDeclarations()throws Exception{
+        String readme=Files.readString(root().resolve("README.md"));
+        assertTrue(readme.contains("## Pe scurt"),"The main guide starts with a concise Romanian overview");
+        assertTrue(readme.contains("## Stack tehnologic — execuție, raportare și verificare"),"The main guide exposes the verified stack");
+        assertTrue(readme.contains("## Jocul"),"The current APK and browser links remain in the game section");
+
+        String maven=Files.readString(root().resolve("pom.xml"));
+        String gameCore=Files.readString(root().resolve("rentz-lab-app/game-core/build.gradle"));
+        String android=Files.readString(root().resolve("rentz-lab-app/app/build.gradle"));
+        String gradle=Files.readString(root().resolve("rentz-lab-app/build.gradle"));
+        String wrapper=Files.readString(root().resolve("rentz-lab-app/gradle/wrapper/gradle-wrapper.properties"));
+        String browser=Files.readString(root().resolve("atf-ui-browser/pages/teavm-dependencies.xml"));
+        String reporting=Files.readString(root().resolve("lib/atf-reporting-1.0.0-j25.pom"));
+
+        requireReadmeVersion(readme,maven,"<maven.compiler.release>([^<]+)</maven.compiler.release>","JDK ");
+        requireReadmeVersion(readme,gameCore,"sourceCompatibility\\s*=\\s*JavaVersion\\.VERSION_(\\d+)","Java ");
+        requireReadmeVersion(readme,android,"sourceCompatibility\\s+JavaVersion\\.VERSION_(\\d+)","Java ");
+        requireReadmeVersion(readme,wrapper,"distributionUrl=.*gradle-([0-9.]+)-bin\\.zip","Gradle ");
+        requireReadmeVersion(readme,gradle,"com\\.android\\.application' version '([^']+)'","Android Gradle Plugin ");
+        requireReadmeVersion(readme,android,"compileSdk (\\d+)","Android SDK ");
+        requireReadmeVersion(readme,browser,"<teavm.version>([^<]+)</teavm.version>","TeaVM ");
+        requireReadmeVersion(readme,maven,"<junit.version>([^<]+)</junit.version>","JUnit Jupiter ");
+        requireReadmeVersion(readme,android,"junit:junit:([^']+)","JUnit ");
+        requireReadmeVersion(readme,maven,"<atf.reporting.version>([^<]+)</atf.reporting.version>","ATF Reporting ");
+        requireReadmeVersion(readme,reporting,"<artifactId>extentreports</artifactId>\\s*<version>([^<]+)</version>","ExtentReports ");
+
+        for(String path:List.of("pom.xml","rentz-lab-app/game-core/build.gradle","rentz-lab-app/app/build.gradle","rentz-lab-app/build.gradle",
+                "rentz-lab-app/gradle/wrapper/gradle-wrapper.properties","atf-ui-browser/pages/teavm-dependencies.xml",
+                "lib/README.Reporting.md","scripts/run-rentz-components.ps1","scripts/run-release-rag.ps1")){
+            assertTrue(Files.isRegularFile(root().resolve(path)),"Canonical stack source exists: "+path);
+            assertTrue(readme.contains("("+path+")"),"Main guide links the canonical source: "+path);
+        }
+    }
     @Test void activeAndHistoricalDocumentsHaveAnExecutableRetentionInventory()throws Exception{
         assertTrue(Files.isRegularFile(root().resolve("config/documentation-policy.json")),"Documentation scope and retention must be executable");
         validate(policy(),snapshot());
@@ -56,6 +89,11 @@ class DocumentationContractTest {
     private static String path(JsonNode node){
         if(!node.isTextual()||!node.textValue().matches("[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)+")||Arrays.asList(node.textValue().split("/")).contains(".."))throw new IllegalArgumentException("Safe project path required");
         return node.textValue();
+    }
+    private static void requireReadmeVersion(String readme,String source,String regex,String label){
+        var matcher=java.util.regex.Pattern.compile(regex).matcher(source);
+        assertTrue(matcher.find(),"Canonical declaration exists for "+label);
+        assertTrue(readme.contains(label+matcher.group(1)),"Main README version matches canonical declaration for "+label);
     }
     private static void require(boolean condition,String reason){if(!condition)throw new IllegalArgumentException(reason);}
     private static void validate(JsonNode policy,Map<String,byte[]> files)throws Exception{

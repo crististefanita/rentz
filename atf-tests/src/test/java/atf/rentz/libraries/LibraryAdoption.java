@@ -28,7 +28,7 @@ final class LibraryAdoption {
         var policy=JSON.readTree(root.resolve("config/library-adoption.json").toFile());
         fields(policy,"schemaVersion","consumer","sourceOwner","artifacts","guides");
         require(policy.required("schemaVersion").isIntegralNumber()&&policy.required("schemaVersion").intValue()==1&&policy.required("consumer").asText().equals("atf_j5")&&policy.required("sourceOwner").asText().equals("atf_j0"),"LIB-OWNERSHIP");
-        var provenance=JSON.readTree(root.resolve("library-provenance.json").toFile());
+        var provenance=JSON.readTree(root.resolve("config/library-provenance.json").toFile());
         require(provenance.required("consumer").asText().equals(policy.required("consumer").asText()),"LIB-CONSUMER");
         var adoption=provenance.required("consumerAdoption");require(adoption.required("consumer").asText().equals("atf_j5")&&adoption.required("upstreamQualificationInherited").isBoolean()&&!adoption.required("upstreamQualificationInherited").booleanValue(),"LIB-CONSUMER-QUALIFICATION");
         var properties=(Element)xml(Files.readAllBytes(root.resolve("pom.xml"))).getElementsByTagName("properties").item(0);

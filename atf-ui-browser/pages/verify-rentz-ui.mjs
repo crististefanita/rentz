@@ -227,6 +227,9 @@ const denseRows = ["♣", "♦", "♥", "♠"].map((suit, suitIndex) => ({
 }));
 const densePanel = rentzSequence(denseRows, element, "ro");
 const denseLayout = applyRentzSequenceLayout(densePanel, 280, 235, 1, 320, 248);
+const emptyMarker = densePanel.children[1].children[0];
+check("unplayed Rentz card location has a dedicated centered-marker class", true,
+  emptyMarker.className.includes("empty-marker"));
 const fourSeatRows = denseRows.map(row => ({ ...row, cells: row.cells.slice(0, 8) }));
 const fourSeatPanel = rentzSequence(fourSeatRows, element, "ro");
 applyRentzSequenceLayout(fourSeatPanel, 280, 235, 1, 320, 248);
@@ -244,6 +247,10 @@ check("opening rank remains plain text rather than a fabricated card face", "9",
 check("covered empty slots disappear only when native cards overlap", "",
   densePanel.children[1].children[3].textContent);
 const rentzCss = readFileSync(new URL("./web/rentz.css", import.meta.url), "utf8");
+const markerRule = rentzCss.match(/\.rentz-sequence-cell\.empty-marker[^{}]*\{([^}]*)\}/)?.[1] ?? "";
+check("Rentz location marker is centered inside its visible card index", true,
+  markerRule.includes("align-items: center;") && markerRule.includes("justify-content: center;")
+    && markerRule.includes("text-align: center;"));
 check("empty sequence slots use the Android sequence text color", true, rentzCss.includes("color: #c2d3c5;"));
 check("black card faces use the Android card text color", true, rentzCss.includes("#2a352f"));
 check("red card faces use the Android card text color", true, rentzCss.includes("#ad393a"));
@@ -265,13 +272,13 @@ const generatedPage = readFileSync(process.argv[6], "utf8");
 check("prepared Rentz rows are measured immediately after shared table placement", true,
   generatedShell.includes('await placeTable(content);\n    refreshRentzSequence(content.querySelector(".rentz-sequence"));'));
 const { viewportGeometry } = await import(pathToFileURL(join(dirname(process.argv[3]),"viewport.mjs")));
-const resizeBody=generatedShell.match(/const resize = \(\) => \{([\s\S]*?)\n\};\nresize\(\);/);
+const resizeBody=generatedShell.match(/const resize = \([^)]*\) => \{([\s\S]*?)\n\};\nresize\(\);/);
 assert.ok(resizeBody,"The shared resize entry point remains discoverable");
 for(const visibleHeight of [480,570,740]) {
   const viewport={style:{}};
-  const context={animation:null,window:{visualViewport:{width:393,height:visibleHeight}},
-    document:{documentElement:{clientWidth:393,style:{setProperty(){}}}},
-    viewport,frame:{dataset:{},style:{}},stage:{style:{setProperty(){}},firstElementChild:null},
+  const context={animation:null,relayout:true,window:{visualViewport:{width:393,height:visibleHeight}},
+    document:{documentElement:{clientWidth:393,dataset:{surface:"table"},style:{setProperty(){}}}},
+    viewport,frame:{dataset:{},style:{}},stage:{dataset:{},style:{setProperty(){}},firstElementChild:null},
     history:{style:{setProperty(){}}},navigator:{userAgent:"Android Mobile"},innerHeight:visibleHeight+56,
     getComputedStyle:()=>({paddingLeft:"0",paddingRight:"0",paddingTop:"0",paddingBottom:"0"}),
     isPhone:()=>true,viewportGeometry};

@@ -45,7 +45,7 @@ await withBrowser(browser,path.join(output,'browser-profile'),async({send,evalua
     grid:{players:names,legend:'Δ: / Σ:',rows:[{cells:values.map(v=>({bid:v[1],total:v[2]}))}]}}},
     scoreDetails:{summary:'Rentz',rules:['Confirmed contributions']},history:{},actions:[{key:'next',label:copy('nextHand','Mâna următoare')}]});
    const buttons=[...stage.querySelectorAll('button')];
-   const result={viewport:{width:innerWidth,scale:visualViewport.scale,stageWidth:stage.getBoundingClientRect().width},buttons:buttons.map(node=>({label:node.textContent,quiet:node.classList.contains('quiet'),size:parseFloat(getComputedStyle(node).fontSize),
+   const result={viewport:{width:innerWidth,scale:visualViewport.scale,stageWidth:stage.getBoundingClientRect().width},buttons:buttons.map(node=>({label:node.textContent,quiet:node.classList.contains('quiet'),explanation:node.classList.contains('score-explanation'),size:parseFloat(getComputedStyle(node).fontSize),
     height:node.getBoundingClientRect().height,overflow:node.scrollWidth>node.clientWidth+1})),horizontalOverflow:stage.scrollWidth-stage.clientWidth};
    result.reachable=buttons.every(node=>{node.scrollIntoView({block:'center'});const r=node.getBoundingClientRect(),s=stage.getBoundingClientRect();return r.top>=Math.max(0,s.top)-1&&r.bottom<=Math.min(innerHeight,s.bottom)+1;});stage.scrollTop=0;
    buttons.forEach(node=>node.click());result.events=events;return result;

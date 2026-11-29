@@ -105,6 +105,11 @@
   justify-content: flex-start;
   text-align: left;
 }
+.rentz-sequence-cell.empty-marker:not(.played) {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 .rentz-sequence[data-stacked-index="false"] .rentz-sequence-cell:not(.played) { align-items: center; }
 .rentz-sequence[data-stacked-index="false"] .rentz-sequence-cell.played {
   display: flex;

@@ -12,6 +12,7 @@ import java.util.List;
 public final class RentzCardSpace {
     static final int CHOICE_HEIGHT_DP = 48;
     static final int CHOICE_MARGIN_DP = 3;
+    enum SequenceTextAlignment { CENTERED_MARKER, CARD_INDEX }
     /** Portable adapter policy; both renderers consume the library's unchanged card slots. */
     public record Profile(TableGeometry.CenterSpec center, int handClearance,
                           PlayedCardMetrics.Layout playedCards) { }
@@ -35,6 +36,10 @@ public final class RentzCardSpace {
     }
 
     private RentzCardSpace() { }
+
+    static SequenceTextAlignment sequenceTextAlignment(boolean played, boolean opening) {
+        return !played && !opening ? SequenceTextAlignment.CENTERED_MARKER : SequenceTextAlignment.CARD_INDEX;
+    }
 
     static int trickHeightPx(float density, PlayedCardMetrics.Layout trick) {
         return Math.max(Math.round(trick.centerHeightDp() * density),

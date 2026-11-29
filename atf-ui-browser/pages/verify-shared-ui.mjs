@@ -25,12 +25,14 @@ check('The delivered renderer keeps the same card origin across playback and hum
   verifyCenterContinuity(readFileSync(join(site, 'table.mjs'), 'utf8'), { rentzChoiceDropdown, action() {}, language: 'ro' }));
 check('Common hidden action-line measurement is phase-stable and leaves no probes', {cases:8,absentBadge:0,probesRemoved:true,visibleBadgeUntouched:true}, verifySeatActionClearance(measureSeatActionClearance));
 const palette = new Map(setup.palette.map(token => [token.name, token.color]));
-check('The actual native AAR exposes all fourteen logical score text roles', 14, Object.keys(native.scoreTypography).length);
+check('The actual native AAR exposes all fifteen logical score text roles', 15, Object.keys(native.scoreTypography).length);
 const scoreCss = readFileSync(join(site, 'table.css'), 'utf8');
 for (const [role, value] of Object.entries(native.scoreTypography)) {
   check(`One actual palette entry for ${role}`, 1, setup.palette.filter(token => token.name === role).length);
   check(`Native/browser score typography ${role}`, value, palette.get(role) ?? 'missing');
-  check(`The delivered stylesheet consumes ${role}`, true, scoreCss.includes(`var(${role},`));
+  // PRIMARY is a shared compatibility token; this screen uses BODY and the dedicated ACTION_* roles.
+  if (role !== '--score-text-primary')
+    check(`The delivered stylesheet consumes ${role}`, true, scoreCss.includes(`var(${role},`));
 }
 check('Shared menu target matches the Android header 48dp touch contract', '48px', palette.get('--whist-menu-touch') ?? 'missing');
 check('Shared title keeps the Android header 8dp gap after the menu', '8px', palette.get('--whist-title-gap') ?? 'missing');
@@ -57,10 +59,10 @@ check('Delivered dismissal contract survives a menu redraw',
 const table = readFileSync(join(site, 'table.mjs'), 'utf8');
 check('Stable seat elements survive AI/human handoffs and resize across 3–6 places',
   {tables: 96, transitions: 480, resizeAdmitted: true, incompatibleTablesUntouched: 4}, verifySeatRetention(retainSeatFrames));
-const retainAt = table.indexOf('  retainSeatFrames(stage.querySelector(');
-check('The actual shared renderer retains measured seats at commit, after preparing the complete view', true,
-  retainAt > table.indexOf('    await placeTable(content);')
-    && table.indexOf('  stage.replaceChildren(content);', retainAt) > retainAt
+const commitAt = table.indexOf('const committed=commitTableView(stage,content,');
+check('The actual shared renderer commits through the library adapter after preparing the complete view', true,
+  commitAt > table.indexOf('    await placeTable(content);')
+    && /import \{[^}]*commitTableView[^}]*\} from "\.\/seat-presentation\.mjs\?v=0\.13"/.test(table)
     && table.includes('position.dataset.seat = String(seatIndex)'));
 check('Measured seat ink keeps its text and height while scores change',
   {cases: 75, heightChanges: 0, textChanges: 0, idempotent: true}, verifySeatFitting(fitSeatLine));
