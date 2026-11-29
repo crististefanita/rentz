@@ -19,8 +19,8 @@ $jvm = & (Join-Path $PSScriptRoot 'Start-RentzBrowser.ps1') -WorkRoot $root -Jso
 if ($LASTEXITCODE -ne 0 -or !$jvm) { throw 'Rentz JVM sources did not compile.' }
 $classpath = $jvm -join ''
 $run = Split-Path ($classpath.Split([IO.Path]::PathSeparator)[0])
-$library = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.5.jar'
-$commonTests = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.5-tests.jar'
+$library = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.6.jar'
+$commonTests = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.6-tests.jar'
 $commonTestsExpected = (Get-Content -LiteralPath "$commonTests.sha256" -Raw).Trim()
 if ((Get-FileHash -Algorithm SHA256 -LiteralPath $commonTests).Hash -ine $commonTestsExpected) {
     throw 'Shared browser component test checksum mismatch.'
@@ -110,7 +110,7 @@ $choiceAnchor = @(
 ) -join "`n"
 foreach ($anchor in @($importAnchor, $renderAnchor, $contentAnchor, $centerAnchor, $automationAnchor, $rentzHeaderAnchor, $rentzDetailsAnchor, $issueAnchor, $choiceAnchor)) {
     $count = ([regex]::Matches($markup, [regex]::Escape($anchor))).Count
-    if ($count -ne 1) { throw "Card Table Browser 0.5 adapter anchor changed; expected one match, found $count." }
+    if ($count -ne 1) { throw "Card Table Browser 0.6 adapter anchor changed; expected one match, found $count." }
 }
 $markup = $markup.Replace($importAnchor, $importAnchor + "`n" + 'import { presentRentzArrival, presentRentzPlayback, rentzCenterInsets, rentzChoiceDropdown, rentzSequence, refreshRentzSequence } from "./rentz-ui.mjs";' + "`n" + 'import { rentzHistoryGrid, rentzScoreTable, rentzScoreRules } from "./rentz-score.mjs";')
 $preparedLayoutAnchor = '    await placeTable(content);'
@@ -244,14 +244,20 @@ if ($LASTEXITCODE -ne 0) { throw 'Complete trick-contract presentation checks fa
     (Join-Path $commonTestRoot 'hand-presentation.mjs') (Join-Path $site 'hand-feedback.mjs') `
     (Join-Path $site 'rentz-ui.mjs')
 if ($LASTEXITCODE -ne 0) { throw 'Generated Rentz engine component checks failed.' }
-$nativeUiAar = Join-Path $checkout 'rentz-lab-app/ui-library/ro/cardtable/card-table-ui/0.2/card-table-ui-0.2.aar'
+$nativeUiAar = Join-Path $checkout 'rentz-lab-app/ui-library/ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar'
 $nativeUiProvenance = Get-Content -LiteralPath (Join-Path $checkout 'rentz-lab-app/ui-library/provenance.json') -Raw | ConvertFrom-Json
-$nativeUiPin = @($nativeUiProvenance.files | Where-Object { $_.path -eq 'ro/cardtable/card-table-ui/0.2/card-table-ui-0.2.aar' })
+$nativeUiPin = @($nativeUiProvenance.files | Where-Object { $_.path -eq 'ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar' })
 if ($nativeUiPin.Count -ne 1 -or
         (Get-FileHash -Algorithm SHA256 -LiteralPath $nativeUiAar).Hash -ine $nativeUiPin[0].sha256) {
     throw 'The native Rentz layout reference does not match the pinned Android UI AAR.'
 }
-$nativeUiClasses = Join-Path $run 'card-table-ui-0.2-classes.jar'
+$nativeCoreJar = Join-Path $checkout 'rentz-lab-app/ui-library/ro/cardtable/card-table-core/0.3/card-table-core-0.3.jar'
+$nativeCorePin = @($nativeUiProvenance.files | Where-Object { $_.path -eq 'ro/cardtable/card-table-core/0.3/card-table-core-0.3.jar' })
+if ($nativeCorePin.Count -ne 1 -or
+        (Get-FileHash -Algorithm SHA256 -LiteralPath $nativeCoreJar).Hash -ine $nativeCorePin[0].sha256) {
+    throw 'The native Rentz layout reference does not match the pinned portable core JAR.'
+}
+$nativeUiClasses = Join-Path $run 'card-table-ui-0.3-classes.jar'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::OpenRead($nativeUiAar)
 try {
@@ -267,11 +273,11 @@ $null = New-Item -ItemType Directory -Force -Path $nativeReferenceClasses
 $nativeCardSpace = Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzCardSpace.java'
 $nativeReferenceSource = Join-Path $PSScriptRoot 'tests/ro/rentzlab/app/ui/table/RentzNativeSequenceMetricsReference.java'
 $nativePresentationSource = Join-Path $PSScriptRoot 'tests/ro/rentzlab/app/ui/table/RentzNativePresentationReference.java'
-$nativeReferenceClasspath = @($classpath, $nativeUiClasses) -join [IO.Path]::PathSeparator
+$nativeReferenceClasspath = @($classpath, $nativeUiClasses, $nativeCoreJar) -join [IO.Path]::PathSeparator
 & javac --release 17 -encoding UTF-8 -cp $nativeReferenceClasspath -d $nativeReferenceClasses $nativeCardSpace $nativeReferenceSource $nativePresentationSource
 if ($LASTEXITCODE -ne 0) { throw 'Could not compile the native Rentz sequence layout reference.' }
 $nativeMetrics = Join-Path $run 'rentz-native-sequence-metrics.tsv'
-$nativeReferenceRuntime = @($nativeReferenceClasses, $nativeUiClasses) -join [IO.Path]::PathSeparator
+$nativeReferenceRuntime = @($nativeReferenceClasses, $nativeUiClasses, $nativeCoreJar) -join [IO.Path]::PathSeparator
 & java -cp $nativeReferenceRuntime 'ro.rentzlab.app.ui.table.RentzNativeSequenceMetricsReference' | Set-Content -LiteralPath $nativeMetrics -Encoding utf8
 if ($LASTEXITCODE -ne 0) { throw 'Could not emit native Rentz sequence layout metrics.' }
 $nativePresentation = Join-Path $run 'rentz-native-presentation.json'

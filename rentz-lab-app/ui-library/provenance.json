@@ -1,9 +1,12 @@
 {
   "schemaVersion": 1,
-  "coordinate": "ro.cardtable:card-table-ui:0.2",
+  "coordinate": "ro.cardtable:card-table-ui:0.3",
+  "coreCoordinate": "ro.cardtable:card-table-core:0.3",
   "namesCoordinate": "ro.cardtable:card-table-names:0.1.0",
   "producer": "whist",
-  "qualification": "https://github.com/crististefanita/whist/blob/12c16d8b87635f4e6f3d41eab0a332e6c92ec075/whist-lab-app/atf-card-table-ui/README.md",
+  "qualification": "https://github.com/crististefanita/whist/blob/5d41b45b40c11dad541ac2fd46df8c38c4b21cb7/whist-lab-app/atf-card-table-ui/README.md",
+  "producerCommit": "5d41b45b40c11dad541ac2fd46df8c38c4b21cb7",
+  "producerSourceFingerprint": "3d15fa2661ec45073c5dfc22971e5f61727f04ece0af872582b6a62f27577ea6",
   "files": [
     {
       "path": "ro/cardtable/card-table-names/0.1.0/card-table-names-0.1.0.jar",
@@ -22,26 +25,44 @@
       "sha256": "92a5fb18ad5e183f89a09392b177803b0b42227f83cf5a278012760291d3c030"
     },
     {
-      "path": "ro/cardtable/card-table-ui/0.2/card-table-ui-0.2-sources.jar",
-      "sha256": "2f1b606122516cb3622077c15f34abfd02e044dcd7f637bfc4ceada5d594a7e8"
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3-sources.jar",
+      "sha256": "773c5b89da09c387f9016e9dae0086875d8f312bfda7b68b847f89397d70db63"
     },
     {
-      "path": "ro/cardtable/card-table-ui/0.2/card-table-ui-0.2.aar",
-      "sha256": "8fcb3f059928274dbf0c6da765ea957ec341d9c1ade5a76cffdbedd64a042853"
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.aar",
+      "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4"
     },
     {
-      "path": "ro/cardtable/card-table-ui/0.2/card-table-ui-0.2.module",
-      "sha256": "0f47c7efc292fd10d39e1e38401b047a3c7d3098629e3346d6865e9d2df68bce"
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.module",
+      "sha256": "531d4ebfe4f675c17adc611e2d39a7d1286375141da98539a0f31c4b6ea6f673"
     },
     {
-      "path": "ro/cardtable/card-table-ui/0.2/card-table-ui-0.2.pom",
-      "sha256": "cc7edfe44ebabdfee8619af8219a64a6c800c7dc2e3b8ec5299df58d4ff52223"
+      "path": "ro/cardtable/card-table-ui/0.3/card-table-ui-0.3.pom",
+      "sha256": "603d6bb1fb22af5e190c2c06b6cb61ac7089a61f775b28e6bade6bbffcc1b2c9"
     },
     {
-      "path": "ro/cardtable/card-table-ui/0.2/card-ui-build.json",
-      "sha256": "63963f28017978d8ad7c0d0e05c204902e62823933857aaf1b719b38989ca279"
+      "path": "ro/cardtable/card-table-ui/0.3/card-ui-build.json",
+      "sha256": "1072e9278974d95d252742dc21975b38d020cbee651d423ae39289b7e35c8b86"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3-sources.jar",
+      "sha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3-test-fixtures.jar",
+      "sha256": "9297e80204394777a64dd74266b8f702d3a2dc43ce86fed3ae38ce6db9898b0b"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.jar",
+      "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.module",
+      "sha256": "8ea663c2fb9711db29b87929188b0295f58b93216e4b0b132251847339a97bbe"
+    },
+    {
+      "path": "ro/cardtable/card-table-core/0.3/card-table-core-0.3.pom",
+      "sha256": "bb412bcdcdf698f4abbe3512fe85f267bbd860ef64682366a6b6949f4619e781"
     }
-  ],
-  "producerCommit": "12c16d8b87635f4e6f3d41eab0a332e6c92ec075",
-  "producerSourceFingerprint": "70d846bbb0fa47581a4a49a8b364e676761dbbfc3740958b9f6d981e6201200e"
+  ]
 }

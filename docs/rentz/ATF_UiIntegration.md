@@ -69,7 +69,8 @@ exclusiveContent {
 Dependența se declară în modulul aplicației, după admitere:
 
 ```groovy
-implementation 'ro.cardtable:card-table-ui:0.1.20'
+implementation 'ro.cardtable:card-table-ui:0.3'
+implementation 'ro.cardtable:card-table-core:0.3'
 implementation 'ro.cardtable:card-table-names:0.1.0'
 ```
 
@@ -360,5 +361,5 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 - Deschiderea numelui invalidează callback-urile AI vechi și suspendă controllerul. Salvarea modifică profilul, iar închiderea reactivează aceeași sesiune; un răspuns întârziat nu dublează mutarea.
 - `HistoryAppearance.REGULAR_GROUPS` stabilește text normal și separatorul Whist de două unități logice, `#71846c`. Android folosește politica în widgetul comun și titlul dialogului; Web aplică proprietățile CSS exportate, fără suprascrieri locale de contrast sau grosime.
 - Separatorul delimitează jucătorii și păstrează perechea Δ/Σ a fiecăruia. Valorile și premiile rămân în modelul Rentz.
-- Biblioteca Android folosește coordonata 0.2, iar Browser 0.5 cu arhiva sa de teste. Coordonatele UI noi au două segmente 0.x; coordonatele istorice se pot doar reutiliza cu aceiași octeți.
+- Biblioteca Android folosește perechea `card-table-ui:0.3` și `card-table-core:0.3`, iar Browser 0.6 cu JAR-ul său de teste. Proveniența fixează separat AAR-ul Android, core-ul portabil și pachetul Web; adaptorul Rentz nu trebuie să copieze sau să reimplementeze contractele deja livrate.
 - Componentele consumatorului confruntă planul nativ, stilul măsurat în Chromium, modelul de istoric și proveniența binară. Acceptanța raster, focusul și gesturile Android rămân o calificare separată.

@@ -1,0 +1,110 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ro.cardtable",
+    "module": "card-table-ui",
+    "version": "0.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "ro.cardtable",
+          "module": "card-table-core",
+          "version": {
+            "requires": "0.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "card-table-ui-0.3.aar",
+          "url": "card-table-ui-0.3.aar",
+          "size": 95564,
+          "sha512": "625833f41db4732fc917095033c28cc0b18f515628c365e2f3794d823538ebbbf8eb7a6fbde16219592fcc59ea5a9307c6fdadf5fd33bec4800fe3a1fd150e68",
+          "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+          "sha1": "f6ce601c801bd4de0acba35ee0e782e3adb616d4",
+          "md5": "fe8f9aed3057ddaeb40ca35aee3f620d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "ro.cardtable",
+          "module": "card-table-core",
+          "version": {
+            "requires": "0.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "card-table-ui-0.3.aar",
+          "url": "card-table-ui-0.3.aar",
+          "size": 95564,
+          "sha512": "625833f41db4732fc917095033c28cc0b18f515628c365e2f3794d823538ebbbf8eb7a6fbde16219592fcc59ea5a9307c6fdadf5fd33bec4800fe3a1fd150e68",
+          "sha256": "0e338de4f0625439ab10d742b8ef3349d081e3106bcd5132d1f6d8e4a5120fb4",
+          "sha1": "f6ce601c801bd4de0acba35ee0e782e3adb616d4",
+          "md5": "fe8f9aed3057ddaeb40ca35aee3f620d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "card-table-ui-0.3-sources.jar",
+          "url": "card-table-ui-0.3-sources.jar",
+          "size": 39454,
+          "sha512": "6c3888a48e25fae39550aef89942d4d8cf7ef001851e23123c6aea748d1839a3099c1991718f49990d5bc653bdfe9867ef72f503c02b09a6144557a423b653f7",
+          "sha256": "773c5b89da09c387f9016e9dae0086875d8f312bfda7b68b847f89397d70db63",
+          "sha1": "f50aa308a3d9d78574f2dfb0fc876e8c9bdb8af8",
+          "md5": "51a82794a1ee691f7659219dc1f03f35"
+        }
+      ]
+    }
+  ]
+}

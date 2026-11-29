@@ -27,7 +27,7 @@ Antetul folosește `GameTitleBar` din AAR-ul fixat. Contractul stabil este în [
 
 ## P1 · Admiterea bibliotecilor și paritatea Whist
 
-Păstrați AAR-ul Android `0.2` și pachetul Browser `0.5` cu JAR-ul de teste asociat. O modificare a adaptorului Rentz nu justifică înlocuirea octeților bibliotecii. La admitere, confruntați intrările producătorului, commitul, SHA-256 și clasele încărcate. [Contractul de livrare](../../rentz-lab-app/ui-library/README.md#regresie-și-livrare-către-rentz)
+Adopția curentă este Android `card-table-ui:0.3` + `card-table-core:0.3` și Browser `0.6` cu JAR-ul de teste pereche; identitățile și SHA-256 sunt în [proveniența consumatorului](../../rentz-lab-app/ui-library/provenance.json). Nu reveniți la vechiul model în care toate contractele erau căutate în AAR: geometria și tipurile portabile vin acum din core. La următoarea actualizare, verificați coordonatele, octeții, commitul producătorului și unicitatea proprietarului fiecărei clase în testul de adopție. Nu reconstruiți pachetul comun pentru schimbări care aparțin numai adaptorului Rentz. Ambalarea bibliotecilor este închisă; criteriile vizuale de mai jos rămân deschise separat. [Pașii de adoptare](../../rentz-lab-app/ui-library/README.md#regresie-și-livrare-către-rentz)
 
 | Prioritate | Cerință rămasă | Criteriu de închidere |
 |---|---|---|

@@ -15,7 +15,7 @@ Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu tr
 |---|---|
 | [MainActivity](src/main/java/ro/rentzlab/app/MainActivity.java) | Rute, lifecycle și emiterea unei comenzi pentru cadrul UI curent; compoziția este delegată. |
 | [Prezentare Rentz](src/main/java/ro/rentzlab/app/ui/README.md) | Texte, profil, proiecții publice, secvențe, istoric și prezentarea levatei timp de 1,5 secunde. |
-| [AAR fixat](../ui-library/README.md) | Componentele vizuale J4 fără motor Whist sau ATF în APK; hash-uri și origine verificate. |
+| [Perechea UI/core fixată](../ui-library/README.md) | `card-table-ui:0.3` oferă adaptorul Android, iar `card-table-core:0.3` oferă contractele portabile; manifestul verifică hash-urile și proveniența ambelor, fără motor Whist sau clase ATF în pachete. |
 | [RentzApplication](src/main/java/ro/rentzlab/app/RentzApplication.java) | Un singur repository al sesiunii în proces, partajat între instanțele activității. |
 | [SessionController](src/main/java/ro/rentzlab/app/lifecycle/SessionController.java) | Checkpoint pe proprietar, calcul pe copie separată și refuzul rezultatelor ori callback-urilor depășite. |
 | [SessionRepository](src/main/java/ro/rentzlab/app/lifecycle/SessionRepository.java) | Generația proprietarului și serializarea verificării identității cu scrierea sau callback-ul. |

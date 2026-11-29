@@ -22,6 +22,12 @@ $uiAar = Join-Path $uiRepository $pinnedUi[0].path.Replace('/', [IO.Path]::Direc
 if (!(Test-Path -LiteralPath $uiAar) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $uiAar).Hash -ine $pinnedUi[0].sha256) {
     throw 'The Android UI pacing reference does not match the pinned product AAR.'
 }
+$pinnedCore = @($provenance.files | Where-Object { $_.path -match '^ro/cardtable/card-table-core/[^/]+/card-table-core-[^/-]+\.jar$' })
+if ($pinnedCore.Count -ne 1) { throw 'Expected exactly one versioned portable core JAR in provenance.json.' }
+$coreJar = Join-Path $uiRepository $pinnedCore[0].path.Replace('/', [IO.Path]::DirectorySeparatorChar)
+if (!(Test-Path -LiteralPath $coreJar) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $coreJar).Hash -ine $pinnedCore[0].sha256) {
+    throw 'The portable core reference does not match the pinned product JAR.'
+}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive = [IO.Compression.ZipFile]::OpenRead($uiAar)
 try {
@@ -34,9 +40,9 @@ try {
 } finally { $archive.Dispose() }
 $classes = & (Join-Path $PSScriptRoot 'Start-RentzBrowser.ps1') -WorkRoot $root -BuildOnly
 if ($LASTEXITCODE -ne 0 -or !$classes) { throw 'Rentz browser adapter build failed.' }
-$sourceCommit = '944e05bf17e1e79ee5c902a78e0f8744ec3a2ca5'
-$sharedRuntime = & (Join-Path $PSScriptRoot 'Verify-CardTableBrowser.ps1') -Version '0.5' -SourceCommit $sourceCommit
-$sharedTests = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.5-tests.jar'
+$sourceCommit = '5d41b45b40c11dad541ac2fd46df8c38c4b21cb7'
+$sharedRuntime = & (Join-Path $PSScriptRoot 'Verify-CardTableBrowser.ps1') -Version '0.6' -SourceCommit $sourceCommit
+$sharedTests = Join-Path $PSScriptRoot 'lib/atf-ui-browser-0.6-tests.jar'
 $sharedRoot = Join-Path $root 'shared-viewport-contract'
 $null = New-Item -ItemType Directory -Force -Path $sharedRoot
 Push-Location $sharedRoot
@@ -55,10 +61,10 @@ $tests = @(
 $previousJavaOptions = $env:JAVA_TOOL_OPTIONS
 try {
     $env:JAVA_TOOL_OPTIONS = (($previousJavaOptions, "-Djava.io.tmpdir=$javaTemp" | Where-Object { $_ }) -join ' ')
-    $testDependencies = @($androidUiClasses, $classes) -join [IO.Path]::PathSeparator
+    $testDependencies = @($androidUiClasses, $coreJar, $classes) -join [IO.Path]::PathSeparator
     & javac --release 17 -encoding UTF-8 -cp $testDependencies -d $testClasses $tests
     if ($LASTEXITCODE -ne 0) { throw 'Rentz browser component test compilation failed.' }
-    $testClasspath = @($testClasses, $androidUiClasses, $classes) -join [IO.Path]::PathSeparator
+    $testClasspath = @($testClasses, $androidUiClasses, $coreJar, $classes) -join [IO.Path]::PathSeparator
     & java -cp $testClasspath ro.rentzlab.browser.RentzBrowserComponentTest
     if ($LASTEXITCODE -ne 0) { throw 'Rentz browser component checks failed.' }
 } finally {

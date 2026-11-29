@@ -1,0 +1,154 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ro.cardtable",
+    "module": "card-table-core",
+    "version": "0.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "card-table-core-0.3.jar",
+          "url": "card-table-core-0.3.jar",
+          "size": 99937,
+          "sha512": "829cf4ae0087a5f8b96a50c3ba108b967bcbfc5602bf355d719ad7042facdeac2cbca0c717ec7f6a862eb26c62f0c7a3f3c081a2782b9bfa60ad34300b6055f3",
+          "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc",
+          "sha1": "deb10249a750cd5ae126b1d0d25882f1813b6407",
+          "md5": "d441f1dda848638189f4a61e72cef1a9"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "card-table-core-0.3.jar",
+          "url": "card-table-core-0.3.jar",
+          "size": 99937,
+          "sha512": "829cf4ae0087a5f8b96a50c3ba108b967bcbfc5602bf355d719ad7042facdeac2cbca0c717ec7f6a862eb26c62f0c7a3f3c081a2782b9bfa60ad34300b6055f3",
+          "sha256": "54e39de0015d0af63b72bfbb7a99139930e59591abf6b9ac099c9c4f956b34fc",
+          "sha1": "deb10249a750cd5ae126b1d0d25882f1813b6407",
+          "md5": "d441f1dda848638189f4a61e72cef1a9"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "ro.cardtable",
+          "module": "card-table-core",
+          "version": {
+            "requires": "0.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "card-table-core-0.3-test-fixtures.jar",
+          "url": "card-table-core-0.3-test-fixtures.jar",
+          "size": 7364,
+          "sha512": "9bd48eb48715c62fef3a3c71f233c19d1bc57255a3d4495316d0ffeca95300d0658a1051116346c328ed94af10fe12391e12001ac0a27dc768997822a46e0914",
+          "sha256": "9297e80204394777a64dd74266b8f702d3a2dc43ce86fed3ae38ce6db9898b0b",
+          "sha1": "f9326d92a9dd3c22847646ca599d71ae29d7e44d",
+          "md5": "e5044e26fefb0862ae644703aef2db1f"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "ro.cardtable",
+          "name": "card-table-core-test-fixtures",
+          "version": "0.3"
+        }
+      ]
+    },
+    {
+      "name": "testFixturesRuntimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "ro.cardtable",
+          "module": "card-table-core",
+          "version": {
+            "requires": "0.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "card-table-core-0.3-test-fixtures.jar",
+          "url": "card-table-core-0.3-test-fixtures.jar",
+          "size": 7364,
+          "sha512": "9bd48eb48715c62fef3a3c71f233c19d1bc57255a3d4495316d0ffeca95300d0658a1051116346c328ed94af10fe12391e12001ac0a27dc768997822a46e0914",
+          "sha256": "9297e80204394777a64dd74266b8f702d3a2dc43ce86fed3ae38ce6db9898b0b",
+          "sha1": "f9326d92a9dd3c22847646ca599d71ae29d7e44d",
+          "md5": "e5044e26fefb0862ae644703aef2db1f"
+        }
+      ],
+      "capabilities": [
+        {
+          "group": "ro.cardtable",
+          "name": "card-table-core-test-fixtures",
+          "version": "0.3"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "card-table-core-0.3-sources.jar",
+          "url": "card-table-core-0.3-sources.jar",
+          "size": 32374,
+          "sha512": "3d5e0c434a8208c0b819f56d6ea03e3c96cc59201ddc86fab01e4e364ccb990010ea2d07da8133e8e7ffb46056313d9019b7f6d8bfcd5c52e6b5228ebd8df399",
+          "sha256": "d24ec4ab25d13350f0edbdcdc204293efae960d72b1fe18959ab71c4230a3987",
+          "sha1": "e407b1f4adba4a737242f8c12c3f8f8d8823c0f2",
+          "md5": "cadfef268627e9bfd36b7444db279e7e"
+        }
+      ]
+    }
+  ]
+}
