@@ -33,6 +33,7 @@ Adopția binară este închisă și descrisă în [contractul bibliotecii](../..
 - WEB folosește Browser `0.6` și JAR-ul său de teste.
 - [Proveniența](../../rentz-lab-app/ui-library/provenance.json) fixează octeții și receipt-urile; `PortableUiBuildTest` cere același commit producător și confruntă toate căile/hash-urile comune cu arhiva core fixată.
 - Schimbările specifice adaptorului Rentz nu justifică reconstruirea bibliotecii.
+- Dimensiunile acțiunilor de scor se iau din rolurile `ActionTypography` comune; componenta măsoară factorii de scalare din aceste valori, fără praguri locale care să contrazică J4.
 
 Restanțele de mai jos sunt verificări vizuale și de interacțiune ale adaptoarelor. Paritatea surselor și a modelelor nu pretinde identitate de pixeli: randarea Android și DOM/CSS rămân calibrate separat, prin componente și acceptanță de platformă selectivă. [Matricea WEB–APK](../rentz/ATF_UiIntegration.md#admiterea-bibliotecilor-de-produs) · [Pașii de adoptare](../../rentz-lab-app/ui-library/README.md#regresie-și-livrare-către-rentz)
 

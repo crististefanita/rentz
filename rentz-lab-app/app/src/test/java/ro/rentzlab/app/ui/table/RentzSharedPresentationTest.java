@@ -23,11 +23,15 @@ public final class RentzSharedPresentationTest {
     }
 
     @Test public void scoreActionsUseTheSharedReadableRolesAndOneAccessibleScale() {
+        float commandSp = ro.cardtable.ui.menu.ActionTypography.COMMAND.logicalPixels();
+        float supportingSp = ro.cardtable.ui.menu.ActionTypography.SUPPORTING.logicalPixels();
         for (float scale : new float[]{1f, 1.5f, 2f}) {
-            audit.equal("Shared primary result action at scale " + scale, 24f * scale,
+            audit.equal("Shared primary result action at scale " + scale, commandSp * scale,
                     ro.cardtable.ui.score.ScoreTypography.ACTION_PRIMARY.sp() * scale);
-            audit.equal("Shared secondary result action at scale " + scale, 21f * scale,
+            audit.equal("Shared secondary result action at scale " + scale, commandSp * scale,
                     ro.cardtable.ui.score.ScoreTypography.ACTION_SECONDARY.sp() * scale);
+            audit.equal("Shared result explanation at scale " + scale, supportingSp * scale,
+                    ro.cardtable.ui.score.ScoreTypography.ACTION_EXPLANATION.sp() * scale);
         }
         audit.equal("Dense numeric cells retain their size", 13, ro.cardtable.ui.score.ScoreTypography.VALUE.sp());
         audit.equal("Generic quiet dialogs retain their size", 14, ro.cardtable.ui.score.ScoreTypography.QUIET.sp());

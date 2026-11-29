@@ -80,6 +80,8 @@ Aceste intrări sunt active în configurația live. [Repository-ul admis](../../
 
 `ScoreTypography` deține dimensiunile logice comune. Android consumă valorile în `sp`; adaptorul browser publică tokenurile `rem` din aceeași enumerare, iar CSS-ul comun le consumă prin variabile.
 
+Acțiunile principale și secundare ale rezultatului urmează `ActionTypography.COMMAND`, iar explicațiile urmează `ActionTypography.SUPPORTING`. Proba componentă derivă valorile așteptate din contractul comun și verifică măririle 1×, 1,5× și 2×; nu fixează dimensiuni locale care ar putea diverge de Whist.
+
 | Frontieră | Verificare |
 |---|---|
 | Pachetul nativ | Receipt-ul din coordonata admisă are SHA-256 în proveniență; clasele încărcate provin din AAR-ul declarat. |

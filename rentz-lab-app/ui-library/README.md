@@ -8,6 +8,7 @@ Repository-ul Maven local conține `ro.cardtable:card-table-ui:0.3`, `ro.cardtab
 - Gradle rezolvă exclusiv grupul `ro.cardtable` din acest repository; build-ul nu folosește checkout-ul J4 sau o cale externă de calculator.
 - `CardUiAdoptionTest` confruntă fișierele, coordonatele și clasele încărcate cu AAR-ul și JAR-ul core calificate; fiecare clasă comună trebuie să aparțină exact unui artefact.
 - `PortableUiBuildTest` compară receipt-urile Android și Browser pentru același commit producător și confruntă inventarul lor comun cu octeții din arhiva de surse `card-table-core` fixată prin SHA-256 în proveniență; orice cale lipsă, duplicată sau cu hash diferit refuză paritatea.
+- Testele de tipografie citesc valorile așteptate din `ActionTypography` comun, apoi verifică maparea Android `sp` și browser `rem` la factorii de scalare selectați.
 - Actualizarea cere o nouă admitere a producătorului și rerularea componentelor Rentz; nu se înlocuiesc discret octeții unei versiuni.
 - Receipt-ul nativ este inclus în proveniență. Receipt-ul Browser curent trebuie să fie identic cu ediția versionată consumată. Paritatea binară verifică sursele și proveniența; testele de componente verifică separat adaptările Rentz. Aceasta nu pretinde identitate de pixeli între randerele Android și browser.
 
