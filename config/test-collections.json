@@ -10,8 +10,10 @@
         "RentzSettlementTest",
         "RentzRuleComponentTest",
         "Library*Test",
+        "PortableUiBuildTest",
         "SourceLayoutTest",
-        "ReportNarrativeGovernanceTest"
+        "ReportNarrativeGovernanceTest",
+        "DocumentationProseGovernanceTest"
       ],
       "androidJvm": false,
       "runtimeControls": true

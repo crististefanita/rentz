@@ -40,7 +40,7 @@ Livrarea se compară cu perechea publicată și dovada producătorului, apoi pri
 
 | Colecție | Scop | Etape |
 |---|---|---|
-| `quick` | Reguli, frontiere și integrare rapidă. | Selecția Maven declarată, inclusiv adopția binară și guvernanța sursei; controale de infrastructură și runtime. |
+| `quick` | Reguli, frontiere și integrare rapidă. | Selecția Maven declarată, inclusiv adopția binară, paritatea surselor UI comune Android–WEB și guvernanța sursei; controale de infrastructură și runtime. |
 | `regression` | Calificarea offline standard. | Toate clasele Maven de test, componente Android JVM, infrastructură și runtime. |
 | `learning` | Regresii ale politicilor și mecanismului de evaluare. | Selecție Maven pentru AI și arenă; nu antrenează și nu admite automat date noi. |
 | `infrastructure` | Adopție, surse, documentație și adaptorul de publicare. | Selecția Maven a porților și controalele PowerShell. |

@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "owner": "atf_j5",
   "sourceGroupDirectories": [
+    "ATF_AI",
+    "atf-ai-mcp",
+    "atf_CS",
     "atf_j0",
     "atf_j1",
     "atf_j1_ro",
@@ -12,7 +15,9 @@
     "atf_j4",
     "atf_j5",
     "atf_j6",
-    "atf_j7"
+    "atf_j7",
+    "atf_j8",
+    "demo2"
   ],
   "sourceDirectories": [
     ".git",

@@ -25,9 +25,16 @@ Antetul folosește `GameTitleBar` din AAR-ul fixat. Contractul stabil este în [
 | Lifecycle offline | [Componentele AutoPlay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) refuză răspunsul livrat după oprire și păstrează tura adversarului. |
 | Acceptanță Android rămasă | Confirmați la font mărit o singură intenție per atingere, resetarea vizuală la mâna nouă, pauză/navigare și reluarea între două mutări. [Contractul lifecycle](../rentz/ATF_Lifecycle.md) |
 
-## P1 · Admiterea bibliotecilor și paritatea Whist
+## P1 · Calificarea WEB–APK pe baza bibliotecii Card Table
 
-Adopția curentă este Android `card-table-ui:0.3` + `card-table-core:0.3` și Browser `0.6` cu JAR-ul de teste pereche; identitățile și SHA-256 sunt în [proveniența consumatorului](../../rentz-lab-app/ui-library/provenance.json). Nu reveniți la vechiul model în care toate contractele erau căutate în AAR: geometria și tipurile portabile vin acum din core. La următoarea actualizare, verificați coordonatele, octeții, commitul producătorului și unicitatea proprietarului fiecărei clase în testul de adopție. Nu reconstruiți pachetul comun pentru schimbări care aparțin numai adaptorului Rentz. Ambalarea bibliotecilor este închisă; criteriile vizuale de mai jos rămân deschise separat. [Pașii de adoptare](../../rentz-lab-app/ui-library/README.md#regresie-și-livrare-către-rentz)
+Adopția binară este închisă și descrisă în [contractul bibliotecii](../../rentz-lab-app/ui-library/README.md).
+
+- Android folosește `card-table-ui:0.3` și `card-table-core:0.3`.
+- WEB folosește Browser `0.6` și JAR-ul său de teste.
+- [Proveniența](../../rentz-lab-app/ui-library/provenance.json) fixează octeții și receipt-urile; `PortableUiBuildTest` cere același commit producător și confruntă toate căile/hash-urile comune cu arhiva core fixată.
+- Schimbările specifice adaptorului Rentz nu justifică reconstruirea bibliotecii.
+
+Restanțele de mai jos sunt verificări vizuale și de interacțiune ale adaptoarelor. Paritatea surselor și a modelelor nu pretinde identitate de pixeli: randarea Android și DOM/CSS rămân calibrate separat, prin componente și acceptanță de platformă selectivă. [Matricea WEB–APK](../rentz/ATF_UiIntegration.md#admiterea-bibliotecilor-de-produs) · [Pașii de adoptare](../../rentz-lab-app/ui-library/README.md#regresie-și-livrare-către-rentz)
 
 | Prioritate | Cerință rămasă | Criteriu de închidere |
 |---|---|---|

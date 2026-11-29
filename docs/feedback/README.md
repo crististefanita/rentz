@@ -22,7 +22,7 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 |---:|---|---:|---|
 | 1 | **P1 · Acceptanță nativă a mesei, turei și scorului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Rămân mâna cu o carte sau fără cărți pe fereastră scundă, pasul forțat, reluarea după pauză și egalitățile. Verificați și rangurile din evantai și etichetele actorului la text mărit. |
 | 2 | **P1 · Regulile și valorile versiunii originale** · [registrul regulilor](ATF_Rentz.md) | 84 (36+26+14+8) | Confirmați independent preset-ul, valorile neetichetate și frontierele execuției originale; declarațiile din instrucțiuni nu țin loc de rulare verificată. |
-| 3 | **P1 · Bifa Automat și ritmul delegării** · [criteriile turei](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | Adoptați contractul comun al antetului, confirmați reluarea după anulare și o singură mutare per cadru, apoi calificați cadrul nativ al actorului și anularea la navigare. |
+| 3 | **P1 · Bifa Automat și ritmul delegării** · [criteriile turei](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | Contractul comun al antetului este adoptat; confirmați reluarea după anulare și o singură mutare per cadru, apoi calificați cadrul nativ al actorului și anularea la navigare. |
 | 4 | **P1 · Pornirea aplicației de referință** · [registrul regulilor](ATF_Rentz.md) | 74 (31+28+9+6) | Investigația ecranului WebView negru încă cere cauză și probă reproductibilă de pornire funcțională. |
 | 5 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Baza locală există; rămân importul/sincronizarea profilului, proveniența, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă a catalogului. |
 | 6 | **P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
@@ -54,7 +54,7 @@ Producătorul ATF deține codul, testele native și împachetarea bibliotecilor 
 
 ## Contract generic pentru guvernanță
 
-**P2 · integrare împachetată solicitată responsabilului bibliotecilor comune.** Consumatorul adaptează numai validatorii de guvernanță, cu identitatea sursei și a adaptării în manifest; nu copiază implementările Core, Reporting sau Kit.
+**P2 · integrare împachetată solicitată responsabilului bibliotecilor comune.** Această restanță privește validatorii de guvernanță și publicarea, nu biblioteca UI Card Table deja adoptată. Consumatorul adaptează numai validatorii cu identitatea sursei și a adaptării în manifest; nu copiază implementările Core, Reporting sau Kit.
 
 API-ul comun trebuie să primească rădăcina explicită, inventarul activ și politica de retenție, să expună diagnostice pe fișier și regulă și să permită controale negative fără alt reactor. Acceptanța cere același inventar, aceleași refuzuri și vecinul valid înaintea înlocuirii adaptorului local; versiunea și proveniența JAR/POM se verifică separat.
 

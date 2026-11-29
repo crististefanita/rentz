@@ -4,7 +4,9 @@ import atf.testkit.AtfComponentTest;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.*;
+import java.security.MessageDigest;
 import java.util.*;
+import java.util.jar.JarFile;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,28 +15,41 @@ import static org.junit.jupiter.api.Assertions.*;
 class PortableUiBuildTest {
     private static final Pattern NATIVE_COORDINATE = Pattern.compile(
             "ro[.]cardtable:card-table-ui:(?:0|[1-9][0-9]*)[.](?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*))?");
-    private static final List<String> PORTABLE = List.of("score/ScoreTableContent", "score/ScoreTypography", "score/HistoryContent",
-            "score/HistoryGridMetrics", "score/HistoryScrollSync", "screens/GameTitleLayout", "seat/SeatTypography");
-    @Test void androidAndBrowserPinTheSamePortablePresentationSources() throws Exception {
-        Path root = LibraryAdoptionTest.root();
-        var json = new ObjectMapper();
-        sameInputs(nativeReceipt(root, json),
-                json.readTree(root.resolve("atf-ui-browser/lib/browser-build.json").toFile()));
-    }
-    @Test void aDifferentPortableInputCannotPassCrossPlatformQualification() throws Exception {
+    private static final String SHARED_CORE_PREFIX = "whist-lab-app/card-table-core/src/main/";
+    @Test void androidAndBrowserPinEverySharedCoreSourceFromTheSameProducerSnapshot() throws Exception {
         Path root = LibraryAdoptionTest.root();
         var json = new ObjectMapper();
         var android = nativeReceipt(root, json);
         var browser = json.readTree(root.resolve("atf-ui-browser/lib/browser-build.json").toFile());
         sameInputs(android, browser);
-        for (String type : PORTABLE) {
+        var provenance = json.readTree(root.resolve("rentz-lab-app/ui-library/provenance.json").toFile());
+        assertEquals(provenance.required("producerCommit").asText(), browser.required("sourceCommit").asText(),
+                "Android and Browser exports must identify the same producer snapshot");
+        assertEquals(provenance.required("producerSourceFingerprint").asText(), android.required("inputSha256").asText(),
+                "The native producer inventory must match the fingerprint admitted by provenance");
+        assertEquals(packagedCoreSources(root, json), sharedCoreInputs(android),
+                "Both adapters must qualify the exact shared production source bytes in the admitted core archive");
+    }
+
+    @Test void currentBrowserReceiptIsTheVersionedReceiptBeingAdopted() throws Exception {
+        Path root = LibraryAdoptionTest.root();
+        assertArrayEquals(Files.readAllBytes(root.resolve("atf-ui-browser/lib/browser-build-0.6.json")),
+                Files.readAllBytes(root.resolve("atf-ui-browser/lib/browser-build.json")),
+                "The runnable Browser receipt must be byte-identical to the versioned adoption record");
+    }
+    @Test void changingAnySharedCoreSourceCannotPassCrossPlatformQualification() throws Exception {
+        Path root = LibraryAdoptionTest.root();
+        var json = new ObjectMapper();
+        var android = nativeReceipt(root, json);
+        var browser = json.readTree(root.resolve("atf-ui-browser/lib/browser-build.json").toFile());
+        sameInputs(android, browser);
+        for (String path : sharedCoreInputs(browser).keySet()) {
             var changed = browser.deepCopy();
-            String path = portablePath(type);
             var input = java.util.stream.StreamSupport.stream(changed.required("inputs").spliterator(), false)
                     .filter(row -> path.equals(row.required("path").asText())).findFirst().orElseThrow();
             ((ObjectNode) input).put("sha256", "0".repeat(64));
             assertThrows(AssertionError.class, () -> sameInputs(android, changed),
-                    "A changed portable model cannot pass by keeping the library version: " + type);
+                    "A changed shared core source cannot pass by keeping the library version: " + path);
         }
     }
 
@@ -95,18 +110,58 @@ class PortableUiBuildTest {
         assertThrows(AssertionError.class, () -> nativeReceipt(fixture, json), "Even valid JSON cannot replace the pinned receipt bytes");
     }
     private static void sameInputs(JsonNode android, JsonNode browser) {
-        for (String type : PORTABLE) {
-            String path = portablePath(type);
-            assertEquals(inputHash(android, path), inputHash(browser, path), "Android and browser pin the same portable source " + type);
+        var androidSources = sharedCoreInputs(android);
+        var browserSources = sharedCoreInputs(browser);
+        assertFalse(androidSources.isEmpty(), "Android receipt must inventory shared UI core sources");
+        assertEquals(androidSources.keySet(), browserSources.keySet(), "Both adapters must inventory the same shared UI core source paths");
+        for (String path : androidSources.keySet()) {
+            assertEquals(androidSources.get(path), browserSources.get(path),
+                    "Android and browser must pin the same bytes for " + path);
         }
     }
-    private static String portablePath(String type) {
-        return "whist-lab-app/atf-card-table-ui/src/main/java/ro/cardtable/ui/" + type + ".java";
+    private static Map<String, String> sharedCoreInputs(JsonNode receipt) {
+        var sources = new LinkedHashMap<String, String>();
+        for (var input : receipt.required("inputs")) {
+            String path = input.required("path").asText();
+            if (path.startsWith(SHARED_CORE_PREFIX)) {
+                String previous = sources.putIfAbsent(path, input.required("sha256").asText());
+                assertNull(previous, "Duplicate shared core source in receipt: " + path);
+            }
+        }
+        return sources;
     }
-    private static String inputHash(JsonNode receipt, String path) {
-        return java.util.stream.StreamSupport.stream(receipt.required("inputs").spliterator(), false)
-                .filter(row -> path.equals(row.required("path").asText())).map(row -> row.required("sha256").asText())
-                .findFirst().orElseThrow(() -> new AssertionError("Missing portable source: " + path));
+
+    private static Map<String, String> packagedCoreSources(Path root, ObjectMapper json) throws Exception {
+        Path repository = root.resolve("rentz-lab-app/ui-library");
+        var provenance = json.readTree(repository.resolve("provenance.json").toFile());
+        String coordinate = provenance.required("coreCoordinate").asText();
+        assertTrue(coordinate.matches("ro[.]cardtable:card-table-core:0[.]3"), "Explicit admitted core coordinate");
+        String version = coordinate.substring(coordinate.lastIndexOf(':') + 1);
+        String relative = "ro/cardtable/card-table-core/" + version + "/card-table-core-" + version + "-sources.jar";
+        var pins = java.util.stream.StreamSupport.stream(provenance.required("files").spliterator(), false)
+                .filter(row -> relative.equals(row.required("path").asText())).toList();
+        assertEquals(1, pins.size(), "The core source archive must be pinned exactly once");
+        Path archive = repository.resolve(relative);
+        assertEquals(pins.getFirst().required("sha256").asText(), hash(Files.readAllBytes(archive)),
+                "The source archive must match the consumer's admitted provenance");
+
+        var sources = new LinkedHashMap<String, String>();
+        try (var jar = new JarFile(archive.toFile())) {
+            for (var entries = jar.entries(); entries.hasMoreElements();) {
+                var entry = entries.nextElement();
+                if (entry.isDirectory() || !entry.getName().endsWith(".java")) continue;
+                String path = SHARED_CORE_PREFIX + "java/" + entry.getName();
+                try (var input = jar.getInputStream(entry)) {
+                    assertNull(sources.putIfAbsent(path, hash(input.readAllBytes())), "Duplicate source archive entry: " + path);
+                }
+            }
+        }
+        assertFalse(sources.isEmpty(), "The admitted source archive must contain production Java sources");
+        return sources;
+    }
+
+    private static String hash(byte[] bytes) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
     }
     @Test void pagesWorkflowCoversEveryDeclaredPortableNativeJavaInput() throws Exception {
         Path root = LibraryAdoptionTest.root();

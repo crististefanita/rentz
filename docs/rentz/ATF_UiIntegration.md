@@ -83,7 +83,7 @@ Aceste intrări sunt active în configurația live. [Repository-ul admis](../../
 | Frontieră | Verificare |
 |---|---|
 | Pachetul nativ | Receipt-ul din coordonata admisă are SHA-256 în proveniență; clasele încărcate provin din AAR-ul declarat. |
-| Modele portabile | [Paritatea surselor](../../atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java) compară toate modelele declarate, inclusiv tipografia, și refuză schimbarea fiecărei intrări. |
+| Surse comune Android–WEB | [Paritatea receipt-urilor](../../atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java) cere același commit producător, receipt Browser curent identic cu ediția versionată și aceleași căi și hash-uri pentru toate intrările comune, verificate și față de arhiva de surse core fixată prin SHA-256; controalele negative schimbă pe rând fiecare intrare. |
 | Adaptor WEB | [Proba compilată](../../atf-ui-browser/pages/verify-shared-ui.mjs) confruntă enumerarea citită din AAR cu paleta motorului TeaVM și consumul tokenurilor în CSS-ul livrat. Un fallback CSS nu dovedește injectarea tokenului. |
 
 Etichetele și calculele Rentz rămân ale jocului. Actualizarea bibliotecii nu înlocuiește `Δ`/`Σ` din istoric sau `Δ:`/`Σ:` din rezultatul mâinii.
