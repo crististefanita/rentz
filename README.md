@@ -2,9 +2,9 @@
 
 ## At a glance
 
-Rentz Lab is a card game for Android and browser, with eight sub-games and AI opponents. Both interfaces use the same engine for rules, legal moves, and scoring; profiles and saved games stay local to the device.
+Rentz Lab is an Android and browser card game with eight Rentz sub-games and offline AI opponents. Both clients use the same Java engine for game state, legal moves, and scoring; player profiles and saved games stay local to each device.
 
-The Rentz project models the game rules in Java and verifies the engine used by the Android app and browser adapter. Offline checks cover rules, scoring, and presentation; native acceptance checks only platform-dependent behavior. The interfaces share rules and domain projections, while rendering, gestures, and fonts are qualified separately on each platform.
+The ATF verifies the game engine and its platform adapters in separate layers: offline component suites cover rules, scoring, and shared presentation contracts, while Android and browser acceptance cover platform-dependent behavior. Shared game logic does not imply identical rendering, so each interface is qualified against its own display and input behavior.
 
 ## Technology stack — execution, reporting, and verification
 

@@ -356,6 +356,10 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 `RentzGameMenu.entries` este unica proiecție localizată a meniului din joc. Adaptorul Android leagă intrările prin `TableMenuContent.bind`; browserul primește aceleași intrări serializate și le leagă prin `menuFromEntries`. Platformele dețin navigarea și ciclul de viață, fără inventare separate de etichete sau ordine.
 
+În WEB, shell-ul comun Whist deține triggerul hamburger și panoul `.whist-navigation`; Rentz păstrează doar rutele și acțiunile specifice jocului. Verificarea de componentă pornește din disclosure închis, îl deschide prin trigger, verifică vizibilitatea și încadrarea panoului în viewport, apoi confirmă că fiecare alegere închide meniul și apelează ruta corectă. Profilurile acoperă lățimi de 280/414/760 px și text-rădăcină de 16/24 px. Acest contract validează adaptorul WEB și nu înlocuiește verificarea rasterizării native.
+
+Rentz păstrează markup-ul, interacțiunea și stilul comun al meniului; `rentz.css` adaugă doar o limită pentru lățimea maximă a panoului, astfel încât o scenă fixă să nu depășească viewportul la text mărit. Etichetele se împachetează în panou, iar testul verifică încadrarea în fiecare profil compact.
+
 | Acțiune | Disponibilitate |
 |---|---|
 | Istoricul jocului | Prima acțiune, inclusiv înaintea primei mâini confirmate. |

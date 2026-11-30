@@ -3,6 +3,12 @@
   border: var(--whist-hint-stroke) solid var(--whist-hint-legal-line);
 }
 
+/* Keep the shared Whist menu panel inside a compact WEB viewport at enlarged text sizes. */
+#table .whist-navigation > .whist-menu-items {
+  box-sizing: border-box;
+  max-width: min(calc(var(--stage-width, 100vw) - 24px), calc(100vw - 16px));
+}
+
 .cards-on-table[data-rentz-sequence="true"] {
   display: flex;
   flex: 1 1 0;
