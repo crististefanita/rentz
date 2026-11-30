@@ -72,6 +72,7 @@ public final class RentzCardSpaceTest {
                 assertEquals("The action width is capped for the available table", Math.min(220, tableWidth),
                         action.widthDp());
                 assertEquals("The touch target remains 48dp at " + players + " seats", 48, action.touchHeightDp());
+                assertEquals("The score continuation clears the compact viewport edge", 4, action.topMarginDp());
                 assertEquals("The refined visible fill is slimmer while the touch target stays intact", 28, action.visualHeightDp());
                 assertEquals("The visual inset is even on both vertical edges", 10, action.visualInsetDp());
                 assertEquals("The continuation label uses a quieter shared-sized role", 12, action.labelSp());
@@ -88,6 +89,7 @@ public final class RentzCardSpaceTest {
             assertEquals("Score page caps the action without exceeding its padded content", Math.min(220, pageWidthDp),
                     action.widthDp());
             assertEquals("Score page keeps the native 48dp hit area", 48, action.touchHeightDp());
+            assertEquals("Score page lifts the action clear of the viewport clip", 4, action.topMarginDp());
             assertEquals("Score page renders a slim 28dp face inside the hit area", 28, action.visualHeightDp());
             assertEquals("Both adapters use the quiet 12sp label", 12, action.labelSp());
         }

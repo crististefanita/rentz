@@ -219,8 +219,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "317b172b4c84195ff463b6b6538749cae539388ec4ae8e786c57bfc2d2482f2e",
-      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target, and fits score and table views across 3–6 seats and qualified profiles."
+      "sha256": "d5e02dbec046eee649bb7e542ab5abe0bdee9188e253068d7cb3ef3f3f7e849b",
+      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
       "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",
