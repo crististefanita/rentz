@@ -1,111 +1,111 @@
 # Rentz Lab
 
-## At a glance
+## Pe scurt
 
-Rentz Lab is a card game for Android and browser, with eight sub-games and AI opponents. Both interfaces use the same engine for rules, legal moves, and scoring; profiles and saved games stay local to the device.
+Rentz Lab este un joc de cărți pentru Android și browser, cu opt sub-jocuri și adversari AI. Cele două interfețe folosesc același motor pentru reguli, mutări legale și scor; profilul și reluarea rămân locale pe dispozitiv.
 
-The Rentz project models the game rules in Java and verifies the engine used by the Android app and browser adapter. Offline checks cover rules, scoring, and presentation; native acceptance checks only platform-dependent behavior. The interfaces share rules and domain projections, while rendering, gestures, and fonts are qualified separately on each platform.
+Proiectul Rentz modelează regulile jocului în Java și verifică motorul folosit de aplicația Android și de adaptorul browser. Verificările offline acoperă regulile, scorul și prezentarea; acceptanțele native verifică numai comportamentele care depind de platformă. Cele două interfețe împart regulile și proiecțiile de domeniu, dar randarea, gesturile și fonturile se califică separat pe fiecare platformă.
 
-## Technology stack — execution, reporting, and verification
+## Stack tehnologic — execuție, raportare și verificare
 
 <details>
-<summary><strong>Technologies and canonical sources</strong></summary>
+<summary><strong>Tehnologii și surse canonice</strong></summary>
 
-| Technology | Role in Rentz | Canonical source |
+| Tehnologie | Rol în Rentz | Sursa canonică |
 |---|---|---|
-| JDK 21 · Java 17 targets | Maven and ATF run on JDK 21; the Rentz engine and Android app compile for Java 17. | [Maven reactor](pom.xml) · [Engine build](rentz-lab-app/game-core/build.gradle) · [Android build](rentz-lab-app/app/build.gradle) |
-| Maven · Gradle 9.6.1 | Maven runs the engine and ATF collections; the Gradle wrapper builds the APK and Android JVM components. | [Maven reactor](pom.xml) · [Gradle wrapper](rentz-lab-app/gradle/wrapper/gradle-wrapper.properties) |
-| Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native app and JVM tests for Android adapters. | [Android build](rentz-lab-app/build.gradle) · [App module](rentz-lab-app/app/build.gradle) |
-| TeaVM 0.15.0 | Compiles the Java adapter for the static browser edition. | [TeaVM dependencies](atf-ui-browser/pages/teavm-dependencies.xml) · [Browser adapter](atf-ui-browser/README.md) |
-| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Jupiter covers the engine and Maven ATF; Android app JVM tests use JUnit 4. | [Maven versions](pom.xml) · [Engine](rentz-lab-app/game-core/build.gradle) · [App](rentz-lab-app/app/build.gradle) |
-| ATF Reporting 1.0.0-j27 · ExtentReports 5.1.2 | Publishes auditable HTML reports for selected collections; individual unit tests are not automatically presented as Extent reports. | [Reporting contract](lib/README.Reporting.md) · [Library POM](lib/atf-reporting-1.0.0-j27.pom) |
-| PowerShell 7 | Coordinates isolated collections, infrastructure qualification, and the release RAG. | [Component runner](scripts/run-rentz-components.ps1) · [Release RAG runner](scripts/run-release-rag.ps1) · [Infrastructure](docs/rentz/ATF_Infrastructure.md) |
+| JDK 21 · ținte Java 17 | Maven și ATF rulează pe JDK 21; motorul Rentz și aplicația Android compilează cu ținta Java 17. | [Reactor Maven](pom.xml) · [Build-ul motorului](rentz-lab-app/game-core/build.gradle) · [Build Android](rentz-lab-app/app/build.gradle) |
+| Maven · Gradle 9.6.1 | Maven rulează motorul și colecțiile ATF; wrapper-ul Gradle construiește APK-ul și componentele JVM Android. | [Reactor Maven](pom.xml) · [Wrapper Gradle](rentz-lab-app/gradle/wrapper/gradle-wrapper.properties) |
+| Android Gradle Plugin 9.5.0 · Android SDK 36 | Construiește aplicația nativă și testele JVM ale adaptoarelor Android. | [Build Android](rentz-lab-app/build.gradle) · [Aplicație](rentz-lab-app/app/build.gradle) |
+| TeaVM 0.15.0 | Compilează adaptarea Java pentru ediția statică din browser. | [Dependențe TeaVM](atf-ui-browser/pages/teavm-dependencies.xml) · [Adaptorul WEB](atf-ui-browser/README.md) |
+| JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Jupiter acoperă motorul și ATF-ul Maven; testele JVM ale aplicației Android folosesc JUnit 4. | [Versiuni Maven](pom.xml) · [Motor](rentz-lab-app/game-core/build.gradle) · [Aplicație](rentz-lab-app/app/build.gradle) |
+| ATF Reporting 1.0.0-j27 · ExtentReports 5.1.2 | Publică rapoarte HTML auditabile pentru colecțiile selectate; testele unitare individuale nu sunt prezentate automat ca rapoarte Extent. | [Contractul Reporting](lib/README.Reporting.md) · [POM-ul bibliotecii](lib/atf-reporting-1.0.0-j27.pom) |
+| PowerShell 7 | Coordonează colecțiile izolate, calificarea infrastructurii și RAG-ul de release. | [Runner componente](scripts/run-rentz-components.ps1) · [Runner RAG](scripts/run-release-rag.ps1) · [Infrastructură](docs/rentz/ATF_Infrastructure.md) |
 
-These values summarize the current build declarations. The linked POMs, Gradle files, and manifests remain the sources of truth.
+Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle și manifestele legate mai sus rămân sursele de adevăr.
 
 </details>
 
-## The game
+## Jocul
 
-- [Download Rentz APK 0.33.0](https://github.com/crististefanita/rentz/releases/download/v0.33.0/RentzLab-0.33.0.apk)
-- [Play Rentz online](https://crististefanita.github.io/rentz/)
+- [Descarcă Rentz APK 0.33.0](https://github.com/crististefanita/rentz/releases/download/v0.33.0/RentzLab-0.33.0.apk)
+- [Joacă Rentz online](https://crististefanita.github.io/rentz/)
 
-## ATF architecture
+## Arhitectura ATF
 
 ```mermaid
 flowchart LR
-    APP["Android app"] -->|calls| CORE["Rentz engine"]
-    APP -->|integrates| UI["UI library"]
-    WEB["Browser adapter"] -->|calls the same session| CORE
-    WEB -->|renders through| SHELL["Shared Card Table Browser"]
-    ATF["atf-tests"] -->|verifies| CORE
-    ATF -->|observes| APP
-    ATF -->|verifies| WEB
-    ATF -->|consumes| LIB["ATF libraries"]
+    APP["Aplicație Android"] -->|apelează| CORE["Motor Rentz"]
+    APP -->|integrează| UI["Bibliotecă UI"]
+    WEB["Adaptor browser"] -->|apelează aceeași sesiune| CORE
+    WEB -->|randează prin| SHELL["Card Table Browser comun"]
+    ATF["atf-tests"] -->|verifică| CORE
+    ATF -->|observă| APP
+    ATF -->|verifică| WEB
+    ATF -->|consumă| LIB["Biblioteci ATF"]
 ```
 
 <details>
-<summary><strong>Legend — application and test dependencies</strong></summary>
+<summary><strong>Legendă — dependențele aplicației și ale testelor</strong></summary>
 
-- **Android app.** Translates user commands and manages the session and profile. The shared UI library supplies visual components.
-- **Browser adapter.** Connects the page to the same Java session, projects public information only, and keeps the profile in the browser's local storage.
-- **Shared Card Table Browser.** Provides the adaptive shell, dialogs, and controls reused by the adapter.
-- **Rentz engine.** Owns state, legal moves, and scoring. AI policies receive only the observation allowed to the player.
-- **atf-tests.** Adds scenarios, independent oracles, and governance. It verifies the engine directly and observes the app through native Android paths. Test Kit and Reporting support assertions and evidence.
+- **Aplicație Android.** Traduce comenzile utilizatorului și gestionează sesiunea și profilul. Biblioteca UI comună furnizează componentele vizuale.
+- **Adaptor browser.** Conectează pagina locală la aceeași sesiune Java, proiectează numai informația publică și păstrează profilul în stocarea locală a browserului.
+- **Card Table Browser comun.** Oferă shell-ul adaptiv, dialogurile și controalele reutilizate de adaptor.
+- **Motor Rentz.** Deține starea, mutările legale și scorul. Politicile AI primesc observația permisă jucătorului.
+- **atf-tests.** Adaugă scenarii, oracole independente și guvernanță. Verifică motorul direct și observă aplicația prin traseul Android nativ. Test Kit și Reporting susțin aserțiunile și dovezile.
 
 </details>
 
-| Area | Contract and entry point |
+| Zonă | Contract și punct de intrare |
 |---|---|
-| [Engine · `rentz-lab-app/game-core`](rentz-lab-app/game-core/README.md) | Java module in Maven and Gradle. Rules, AI policies, and domain tests. |
-| [App · `rentz-lab-app/app`](rentz-lab-app/app/README.md) | Gradle module. Session, persistence, table, scores, and achievements. |
-| [Browser adapter · `atf-ui-browser`](atf-ui-browser/README.md) | Projects the Rentz session into the shared shell, with local state and visible move playback. |
-| [Verification · `atf-tests`](atf-tests/README.md) | Maven module. Rentz scenarios, offline evaluation, governance, and acceptance adapters. |
-| [ATF libraries · `lib`](lib/README.md) | JAR/POM pairs for Core, Reporting, Console, Mock, and Test Kit, with provenance checks. |
-| [UI library · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
-| [Reference app](rentz-reference/README.md) | Observation of the original app and provenance of the rules. |
+| [Motor · `rentz-lab-app/game-core`](rentz-lab-app/game-core/README.md) | Modul Java în Maven și Gradle. Reguli, politici AI și teste de domeniu. |
+| [Aplicație · `rentz-lab-app/app`](rentz-lab-app/app/README.md) | Modul Gradle. Sesiune, persistență, masă, scor și realizări. |
+| [Adaptor browser · `atf-ui-browser`](atf-ui-browser/README.md) | Proiectează sesiunea Rentz în shell-ul comun, cu stare locală și playback vizibil al mutărilor. |
+| [Verificare · `atf-tests`](atf-tests/README.md) | Modul Maven. Scenarii Rentz, evaluare offline, guvernanță și adaptoare de acceptanță. |
+| [Biblioteci ATF · `lib`](lib/README.md) | Perechi JAR/POM pentru Core, Reporting, Console, Mock și Test Kit, cu verificări de proveniență. |
+| [Bibliotecă UI · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Repository Maven local folosit de Gradle pentru dependențele de produs. |
+| [Aplicația de referință](rentz-reference/README.md) | Observarea aplicației originale și proveniența regulilor. |
 
-`config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `release` keeps the current edition catalog. [Configuration and traceability](docs/rentz/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/ATF_Infrastructure.md)
+`config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `release` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/ATF_Infrastructure.md)
 
-## Verification and delivery
+## Verificare și livrare
 
 ```mermaid
 flowchart LR
-    SRC["Pinned source"] -->|runs| COMP["Components"]
-    SRC -->|runs| AND["Native Android"]
-    COMP -->|attests| RAG["RAG"]
-    AND -->|attests| RAG
-    BIN["Signed APK"] -->|attests| RAG
-    RAG -->|qualifies| REL["Publication"]
+    SRC["Sursa fixată"] -->|rulează| COMP["Componente"]
+    SRC -->|rulează| AND["Android nativ"]
+    COMP -->|atestă| RAG["RAG"]
+    AND -->|atestă| RAG
+    BIN["APK semnat"] -->|atestă| RAG
+    RAG -->|califică| REL["Publicare"]
 ```
 
 <details>
-<summary><strong>Legend — from source to delivery</strong></summary>
+<summary><strong>Legendă — de la sursă la livrare</strong></summary>
 
-- **Components.** Maven and Android JVM verify the engine, presentation, persistence, and ATF contracts in staging.
-- **Native Android.** The device path confirms gameplay, resume, and display, with evidence captured at verified steps.
-- **RAG.** Re-reads manifests, receipts, and Extent reports for the candidate source. Publication also verifies the signed APK identity.
+- **Componente.** Maven și Android JVM verifică motorul, prezentarea, persistența și contractele ATF în staging.
+- **Android nativ.** Traseul dispozitivului confirmă jocul, reluarea și afișarea, cu dovezi capturate la pașii verificați.
+- **RAG.** Recitește manifestele, receipt-urile și rapoartele Extent pentru sursa candidatului. Publicarea verifică și identitatea APK-ului semnat.
 
 </details>
 
-Maven regression and Android JVM checks run from the project root in PowerShell 7 with JDK 21 and the prepared environment. Each run keeps its evidence in a dedicated workspace. [Environment setup](docs/rentz/ATF_Infrastructure.md#creare-și-verificare)
+Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerShell 7 cu JDK 21 și mediul pregătit. Rularea își păstrează dovezile într-un spațiu de lucru dedicat. [Pregătirea mediului](docs/rentz/ATF_Infrastructure.md#creare-și-verificare)
 
 ```powershell
 .\scripts\run-rentz-components.ps1
 ```
 
-- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/ATF_TestingStrategy.md) · [Consumer qualification](docs/rentz/ATF_Qualification.md)
-- **Android release path.** 3 complete hands, with Rentz first.
-- **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/ATF_Release.md)
+- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/ATF_TestingStrategy.md) · [Calificarea consumatorului](docs/rentz/ATF_Qualification.md)
+- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+- **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/ATF_Release.md)
 
-## Documentation
+## Documentație
 
-- [Rentz documentation map](docs/README.md)
-- [Offline evaluation of AI players](docs/rentz/ATF_Learning.md)
-- [Rentz Lab 0.33.0 edition documentation](release/0.33.0/README.md)
-- [Edition catalog](release/README.md)
-- [Active feedback](docs/feedback/README.md)
+- [Harta documentației Rentz](docs/README.md)
+- [Evaluarea offline a jucătorilor AI](docs/rentz/ATF_Learning.md)
+- [Documentația ediției Rentz Lab 0.33.0](release/0.33.0/README.md)
+- [Catalogul edițiilor](release/README.md)
+- [Feedback activ](docs/feedback/README.md)
 
-## First game
+## Prima partidă
 
-Open **New game**, choose the number of players and difficulty, then select a sub-game when your turn comes. **How to play** explains the objectives, and **Continue game** reopens the saved session. [Rules and scoring](docs/rentz/ATF_Rules.md)
+Deschide **Partidă nouă**, alege numărul de jucători și dificultatea, apoi selectează un sub-joc când îți vine rândul. **Cum se joacă** explică obiectivele, iar **Continuă partida** redeschide sesiunea salvată. [Reguli și punctaj](docs/rentz/ATF_Rules.md)
