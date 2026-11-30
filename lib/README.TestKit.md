@@ -35,9 +35,12 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 - Sanitizer-ul se injectează prin `AssertionValueDisplay` înainte de preview. Comparația rulează o dată; valorile stocate sunt limitate și nu constituie arhivă integrală. Unitățile pure își păstrează politica proprie.
 - Scope-urile și resursele sunt per invocare; închideți-le și păstrați cauza inițială. Politicile globale nu devin izolate între cititori externi printr-un lock local.
 
+
+AtfTestKitConfigurationLoader verifică directorul config pentru YAML comun sau dedicat. Căile rămân relative la YAML implicit; `testKit.baseDirectory: project` selectează părintele lui config pentru rezolvarea surselor/resurselor în baza permisă.
+
 ---
 
-Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumerului J5 sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
+Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumatorului Rentz sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
 
 <a id="shared-library-source"></a>
 

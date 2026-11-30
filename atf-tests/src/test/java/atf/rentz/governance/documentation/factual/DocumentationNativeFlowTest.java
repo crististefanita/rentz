@@ -16,6 +16,7 @@ class DocumentationNativeFlowTest {
     private static final List<String> GUIDES = List.of("README.md", "atf-tests/README.md",
             "docs/rentz/ATF_Android.md", "docs/rentz/ATF_Release.md", "docs/rentz/ATF_TestingStrategy.md");
     private static final String CLAIM = "**Traseul Android de release.** 3 mâini complete, cu Rentz prima.";
+    private static final String ENGLISH_CLAIM = "**Android release path.** 3 complete hands, with Rentz first.";
 
     @TempDir Path fixture;
 
@@ -25,9 +26,9 @@ class DocumentationNativeFlowTest {
 
     @Test void reportsWrongCountWrongOpenerMissingAndDuplicateClaimsAtTheirOwner() throws Exception {
         copyExecutableSources();
-        for (String guide : GUIDES) write(guide, "# Ghid\n\n" + CLAIM + "\n");
+        for (String guide : GUIDES) write(guide, "# Ghid\n\n" + claimFor(guide) + "\n");
         assertEquals(List.of(), DocumentationNativeFlow.inspect(fixture));
-        write("README.md", "# Ghid\n\n" + CLAIM.replace("3 mâini", "5 mâini") + "\n");
+        write("README.md", "# Guide\n\n" + ENGLISH_CLAIM.replace("3 complete", "5 complete") + "\n");
         write("atf-tests/README.md", "# Ghid\n\n" + CLAIM.replace("Rentz prima", "Whist prima") + "\n");
         write("docs/rentz/ATF_Android.md", "# Ghid\n\n```markdown\n" + CLAIM + "\n```\n");
         write("docs/rentz/ATF_Release.md", "# Ghid\n\n" + CLAIM + "\n\n" + CLAIM + "\n");
@@ -39,7 +40,7 @@ class DocumentationNativeFlowTest {
 
     @Test void executableDriftIsDetectedEvenWhenTheDocumentationStillSaysThree() throws Exception {
         copyExecutableSources();
-        for (String guide : GUIDES) write(guide, "# Ghid\n\n" + CLAIM + "\n");
+        for (String guide : GUIDES) write(guide, "# Ghid\n\n" + claimFor(guide) + "\n");
         String runner = Files.readString(fixture.resolve(RUNNER));
         write(RUNNER, runner.replace("$consecutiveGameCount=3", "$consecutiveGameCount=5"));
         assertTrue(DocumentationNativeFlow.inspect(fixture).stream().anyMatch(issue -> issue.code().equals("DOC-NATIVE-RAG")));
@@ -57,5 +58,9 @@ class DocumentationNativeFlowTest {
         Path path = fixture.resolve(file);
         Files.createDirectories(path.getParent());
         Files.writeString(path, body);
+    }
+
+    private static String claimFor(String guide) {
+        return guide.equals("README.md") ? ENGLISH_CLAIM : CLAIM;
     }
 }

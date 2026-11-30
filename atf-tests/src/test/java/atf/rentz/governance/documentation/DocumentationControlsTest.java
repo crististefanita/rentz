@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.api.io.TempDir;
@@ -105,11 +106,37 @@ class DocumentationControlsTest {
     }
     @Test void rootReadmeIntroducesArchitectureAndEvidenceBeforeTheFirstGame() throws Exception {
         String readme = Files.readString(GovernanceProject.root().resolve("README.md"));
-        int architecture = readme.indexOf("## Arhitectura ATF");
-        int evidence = readme.indexOf("## Verificare și livrare");
-        int firstGame = readme.indexOf("## Prima partidă");
+        int architecture = readme.indexOf("## ATF architecture");
+        int evidence = readme.indexOf("## Verification and delivery");
+        int firstGame = readme.indexOf("## First game");
         assertTrue(architecture >= 0 && evidence > architecture && firstGame > evidence,
                 "Architecture and verification orient the reader before the gameplay tutorial");
+    }
+
+    @Test void projectDocumentationUsesRentzAndHidesTheInternalWorkspaceAlias() throws Exception {
+        Path project = GovernanceProject.root();
+        Pattern internalAlias = Pattern.compile("(?i)(?<![\\p{Alnum}])(?:atf[-_]j5|j5)(?![\\p{Alnum}])");
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        try (var files = Files.walk(project)) {
+            for (Path file : files.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".md"))
+                    .filter(path -> DocumentationGovernanceSupport.isGovernedMarkdown(project, path))
+                    .toList()) {
+                String relative = project.relativize(file).toString().replace('\\', '/');
+                if (relative.startsWith(".git/") || relative.startsWith("target/")
+                        || DocumentationGovernanceSupport.isImmutableReleaseSnapshot(relative)) continue;
+                var lines = Files.readAllLines(file);
+                for (int index = 0; index < lines.size(); index++) {
+                    if (internalAlias.matcher(lines.get(index)).find()) {
+                        violations.add(DocumentationGovernanceSupport.violation("DOC-PRODUCT-NAME", project,
+                                file, index + 1, lines.get(index).trim(),
+                                "user-facing documentation names the product Rentz and does not expose its internal workspace alias",
+                                "replace the internal alias with Rentz or a product-neutral description"));
+                    }
+                }
+            }
+        }
+        assertTrue(violations.isEmpty(), () -> "Rentz documentation identity governance: " + violations);
     }
 
     @Test void configuredInventoryIncludesEveryActiveGuideAndKeepsRetentionSeparate() throws Exception {

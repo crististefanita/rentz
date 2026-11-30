@@ -39,8 +39,9 @@ public final class RentzCardSpaceTest {
         assertWindows(3, new int[]{1, 2}, new int[]{0});
     }
 
-    @Test public void onlyEmptySequenceMarkersAreCenteredInTheVisibleCardColumn() {
+    @Test public void openingRanksAndEmptyMarkersShareTheCenteredSequenceAnchor() {
         for (int players = 3; players <= 6; players++) {
+            String openingRank = switch (players) { case 3 -> "Q"; case 4 -> "J"; case 5 -> "10"; default -> "9"; };
             for (var window : List.of(COMPACT, SHARED_COMPACT, SHARED_COMPACT_LARGE_TEXT,
                     SHARED_TALL_LARGE_TEXT, SHARED_TABLET)) {
                 var viewport = new TableViewportPolicy(window.height(), window.fontScale());
@@ -48,14 +49,14 @@ public final class RentzCardSpaceTest {
                         1f, window.fontScale());
                 assertTrue(sequence.indexWidth() > 0);
                 assertEquals("Empty Rentz slot marker is centered at " + players + " seats / " + window,
-                        RentzCardSpace.SequenceTextAlignment.CENTERED_MARKER,
-                        RentzCardSpace.sequenceTextAlignment(false, false));
-                assertEquals("Opening rank keeps the real card-corner index at " + players + " seats / " + window,
-                        RentzCardSpace.SequenceTextAlignment.CARD_INDEX,
-                        RentzCardSpace.sequenceTextAlignment(false, true));
+                        RentzCardSpace.SequenceTextAlignment.CENTERED_UNPLAYED_SLOT,
+                        RentzCardSpace.sequenceTextAlignment(false));
+                assertEquals("Opening rank " + openingRank + " shares the centered dot baseline at " + players + " seats / " + window,
+                        RentzCardSpace.SequenceTextAlignment.CENTERED_UNPLAYED_SLOT,
+                        RentzCardSpace.sequenceTextAlignment(false));
                 assertEquals("Played rank and suit keep the real card-corner index at " + players + " seats / " + window,
                         RentzCardSpace.SequenceTextAlignment.CARD_INDEX,
-                        RentzCardSpace.sequenceTextAlignment(true, false));
+                        RentzCardSpace.sequenceTextAlignment(true));
             }
         }
     }

@@ -16,7 +16,7 @@ import ro.rentzlab.app.achievements.AchievementProgress;
 import ro.rentzlab.app.profile.LocalProfile;
 import ro.cardtable.names.PlayerNames;
 
-/** Browser-local profile and achievement adapter over J5's real achievement rules. */
+/** Browser-local profile and achievement adapter over Rentz's real achievement rules. */
 public final class RentzBrowserProfile implements BrowserExperience {
     public interface Store {
         String read();

@@ -50,9 +50,12 @@ Console depinde de Core; Kit este opțional pentru legătura JUnit. Proiecția r
 
 Compilarea fragmentului califică semnătura API pe JAR-ul ales. Verificarea stream-ului califică proiecția mesajului; consola nu schimbă rezultatul testului sau regulile aplicației.
 
+
+Console reutilizează descoperirea Core pentru `atf.yaml/yml`, inclusiv `config/atf.yaml/yml`; căile explicite prin proprietate/mediu își păstrează prioritatea.
+
 ---
 
-Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumerului J5 sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
+Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumatorului Rentz sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
 
 <a id="shared-library-source"></a>
 

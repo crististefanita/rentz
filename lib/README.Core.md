@@ -49,9 +49,12 @@ var total = body.path("total").decimalValue();
 
 Exemplul construiește date locale; nu execută un apel HTTP. Verificarea transportului se face separat, prin adaptorul real ori mock selectat explicit.
 
+
+Descoperirea Core/API/module verifică directorul cel mai apropiat și subdirectorul config înainte de a urca; fișierele din rădăcină și override-urile explicite își păstrează prioritatea.
+
 ---
 
-Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumerului J5 sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
+Acest ghid descrie folosirea JAR-ului, nu sursa lui. Proveniența și hash-urile binarului sunt în [manifestul local](../config/library-provenance.json); lacunele și acceptanța consumatorului Rentz sunt în [registrul local](../docs/feedback/README.md#biblioteci-comune).
 
 <a id="shared-library-source"></a>
 

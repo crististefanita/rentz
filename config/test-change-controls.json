@@ -93,44 +93,34 @@
       "criterion": "Offline qualified-runtime control requires all 108 selector comparisons to be distinct and passing."
     },
     {
-      "proof": "DocumentationContractTest and infrastructure component Extent.",
-      "reason": "Keep canonical main README architecture and stack claims linked to live build declarations.",
+      "proof": "DocumentationContractTest and full component-suite Extent.",
+      "reason": "Validate the English main README and derive the reported Reporting version from the live Maven declaration.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Documentation governance",
-      "sha256": "25bbd5b799825935f8cea63ea46510c3042522fce7d4878d56f0f5b47cda17dc",
-      "criterion": "The infrastructure collection verifies the Romanian overview, stack values and source links against project declarations."
+      "owner": "Rentz documentation governance",
+      "sha256": "9b4534873b69a2cd7ecc913a14b23486dc93ecab9528bb86b7ef24a67ee6a320",
+      "criterion": "The main README sections are English, canonical stack values and source links match the build, and Reporting is resolved from the root POM rather than a retired literal."
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
-      "reason": "Build the self-contained Rentz WEB package with the shared J4 photo bytes and verify the packaged image plus shell contract.",
+      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets and a Rentz-only achievements pagination reset.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "4f58e031b7266666c3dbdbfbd8ffb8b084bd635cf942cc888dcb6e91e8c7467d",
-      "criterion": "The browser package contains byte-identical menu-footer.png from the J4 source, verifies its SHA-256, and passes the full Pages component audit."
+      "sha256": "8bfe30dee7c50ef5418b0e4f5745bf12e18b486a66ea4fce0980bb4e800fbb81",
+      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects the Rentz-only list-scroll reset before shared pagination, leaves the shared fitter untouched and passes the full Pages component audit."
     },
     {
-      "proof": "Rentz browser-rendering component audit and MCP visual acceptance.",
-      "reason": "Protect centered empty/opening Rentz markers on both axes across the CSS cascade and keep played-card faces outside the marker rule.",
+      "proof": "Rentz browser-rendering component audit and browser viewport acceptance.",
+      "reason": "Protect Rentz marker alignment and the bounded achievements catalogue across viewport geometry and page navigation.",
       "path": "atf-ui-browser/pages/verify-rentz-ui.mjs",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "23a728ab5f75e21a734a676394bcaee9e7d08f0869668a04a960952d7c596b50",
-      "criterion": "The rendered empty slot is a dot; marker centering applies within the visible rank cell horizontally and vertically, remains centered when indices are not stacked, and does not affect played faces."
-    },
-    {
-      "proof": "RentzCardSpaceTest and Android JVM Extent",
-      "reason": "Keep Android Rentz slot markers centered without moving the shared Whist seat anchors or changing played-card corner indices.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "WEB–APK Rentz card presentation",
-      "sha256": "b6290601f074cfb21014f39f98b7156d9ffd4e29c5017ca415787f1ab0a6f8a4",
-      "criterion": "Empty markers use the centered-slot adapter policy; opening and played card indices remain in the physical-card corner for 3–6 seats and all qualified display profiles."
+      "sha256": "1ecbdba3210c5c1bc62e0f58cfe3d9ba8fd16f5a0836265129ac73e134762586",
+      "criterion": "The rendered empty slot is centered without affecting played faces; achievements retain readable width, visible title/pagination/close controls, scroll only the long list, and reset that list on page navigation."
     },
     {
       "proof": "LibraryAdoptionTest and component-suite Extent.",
@@ -143,14 +133,14 @@
       "criterion": "Library adoption still verifies every pinned JAR/POM byte, producer input and loaded class origin using config/library-provenance.json."
     },
     {
-      "proof": "LibraryAdoptionTest and component-suite Extent.",
-      "reason": "Guard the canonical config location and ensure root provenance is absent without weakening mutation checks.",
+      "proof": "mvn -pl atf-tests -am test \"-Dtest=LibraryAdoptionTest,LibraryUsageTest,ComponentSuiteExtentReportTest\"",
+      "reason": "Guard the canonical config location and ensure root provenance is absent without weakening mutation checks. Read the expected Reporting coordinate independently from the root POM instead of a retired version literal.",
       "path": "atf-tests/src/test/java/atf/rentz/libraries/LibraryAdoptionTest.java",
-      "expires": "2026-12-29",
+      "expires": "2026-12-07",
       "allowDelete": false,
-      "owner": "Library adoption governance",
-      "sha256": "2ec53dd2e55ae7ef04911a454a263ccab0f03f5d552df244cc439a38f8e4e1a6",
-      "criterion": "Fixtures use the config path; root-level file absence is asserted; hash, ownership, origin and embedded POM failures remain rejected."
+      "owner": "J0 library adoption in Rentz",
+      "sha256": "744325e2e42dd1861e5cd823e50e6a30de1762b41dc1f838b067613be86f761b",
+      "criterion": "Canonical config provenance exists and root provenance is absent; exactly one root Reporting version selects the expected coordinate. Hash, ownership, physical origin, embedded POM, catalog escape and source-shadow mutation checks remain rejected."
     },
     {
       "proof": "TestChangeGovernanceTest and infrastructure component Extent.",
@@ -173,14 +163,14 @@
       "criterion": "The isolated source snapshot includes config/library-provenance.json and no longer expects a root-level copy."
     },
     {
-      "proof": "SHA-256 parity with the former root file and passing LibraryAdoptionTest.",
-      "reason": "Keep byte-level producer provenance beside the executable library adoption policy.",
+      "proof": "LibraryAdoptionTest and component-suite Extent against the current ATF library set.",
+      "reason": "Refresh the canonical provenance inventory for the verified J0 library versions now consumed by the project.",
       "path": "config/library-provenance.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Library adoption governance",
-      "sha256": "07e2ff85268c1d412a85600f691e418cef02678054ba7c77d9d7a5df78aa0865",
-      "criterion": "All producer hashes and origins are unchanged; consumer acceptance loads the canonical config path."
+      "sha256": "0f58db048658ba823e6597e90fd53e66e6ba134b6899ea1d7ca116733422a451",
+      "criterion": "JAR and POM identities, source inputs, producer attestations, and loaded class origins remain checked against the pinned inventory."
     },
     {
       "proof": "Git old-path SHA equals config copy SHA; LibraryAdoptionTest asserts absence at root.",
@@ -191,6 +181,116 @@
       "owner": "Library adoption governance",
       "sha256": "07e2ff85268c1d412a85600f691e418cef02678054ba7c77d9d7a5df78aa0865",
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
+    },
+    {
+      "proof": "DocumentationControlsTest and full component-suite Extent.",
+      "reason": "Keep the main README English architecture and verification path ahead of the first-game guide while scanning active docs for internal aliases.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "564aa47223cf55f724e5645cb7c52735489439755e93c76f5b135c79744c38cf",
+      "criterion": "The English main guide keeps its ordered architecture/verification/tutorial sections; active Markdown contains no internal workspace alias."
+    },
+    {
+      "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
+      "reason": "Exercise expanded achievements, long-page scrolling and pagination while keeping the dialog controls visible.",
+      "path": "atf-ui-browser/tests/rentz-web-flow.mjs",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz WEB flow qualification",
+      "sha256": "0ac6d404e8d9bf50f0cecd5b8b2de8b9ae244d7e0187fc7434810b13d72aad9e",
+      "criterion": "The flow opens Realizări, records catalog/detail, page bounds and long-list scrolling through the Extent callback, navigates forward and back to the list top, then closes."
+    },
+    {
+      "proof": "RentzCardSpaceTest and Android JVM component Extent",
+      "reason": "Preserve the existing parallel Android card-slot alignment test while qualifying the Rentz display adapter.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "WEB–APK Rentz card presentation",
+      "sha256": "a85bce5d2d8f7ed57d5bc2a065b85fbfd5d81ed1271661bc9bb79ec1f9e22413",
+      "criterion": "Empty sequence markers remain centered while played-card corner indices and shared seat anchors remain stable for 3–6 players and qualified display profiles."
+    },
+    {
+      "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",
+      "reason": "Align the Maven consumer coordinates with the current verified Core, Reporting, Console, Mock, and Test Kit libraries.",
+      "path": "pom.xml",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "ATF library adoption",
+      "sha256": "ddb68d2caec39a1ce4d64dc7837aeb50c6a0f312465f72a41d51407b1bd03728",
+      "criterion": "The root POM selects the same pinned coordinates whose JAR/POM bytes and class origins are verified by LibraryAdoptionTest."
+    },
+    {
+      "proof": "Verified j27 library adoption and regression Extent.",
+      "reason": "Retire the superseded Reporting j25 pair after the j27 pair is pinned and loaded by the consumer tests.",
+      "path": "lib/atf-reporting-1.0.0-j25.jar",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "owner": "ATF Reporting library adoption",
+      "sha256": "e27f0293ec6b8d3ac824d00dc1ffcb4c19685c5d12f80e8e00d0333c2c145026",
+      "criterion": "The old Reporting pair is absent; j27 JAR/POM hashes and physical class origin are verified by LibraryAdoptionTest."
+    },
+    {
+      "proof": "Verified j27 library adoption and regression Extent.",
+      "reason": "Retire the superseded Reporting j25 pair after the j27 pair is pinned and loaded by the consumer tests.",
+      "path": "lib/atf-reporting-1.0.0-j25.pom",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "owner": "ATF Reporting library adoption",
+      "sha256": "0f193e28c30598a94d319bcb6eb32272030de65eca6b110b338f2b273dcf20d3",
+      "criterion": "The old Reporting pair is absent; j27 JAR/POM hashes and physical class origin are verified by LibraryAdoptionTest."
+    },
+    {
+      "proof": "Verified j27 library adoption and regression Extent.",
+      "reason": "Pin the current verified Reporting j27 binary and matching Maven descriptor for this consumer.",
+      "path": "lib/atf-reporting-1.0.0-j27.jar",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "ATF Reporting library adoption",
+      "sha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e",
+      "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
+    },
+    {
+      "proof": "Verified j27 library adoption and regression Extent.",
+      "reason": "Pin the current verified Reporting j27 binary and matching Maven descriptor for this consumer.",
+      "path": "lib/atf-reporting-1.0.0-j27.pom",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "ATF Reporting library adoption",
+      "sha256": "783601b3337829ea8fce72a1d85c81d23cd73c2df0b5db9839f0aba4b4dc501b",
+      "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
+    },
+    {
+      "proof": "DocumentationNativeFlowTest and full component-suite Extent.",
+      "reason": "Validate the English release-flow statement in README while retaining the Romanian claim in the detailed guides.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlow.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "d1e71b011b74f1001f56e25385e58e44b512bf1e783eedcfda92a3362debd985",
+      "criterion": "The main README and Romanian operational guides each make exactly one accurate release-flow claim matching the runner and RAG."
+    },
+    {
+      "proof": "DocumentationNativeFlowTest and full component-suite Extent.",
+      "reason": "Cover English overview claims and preserve the Romanian native-flow wording used by detailed guides.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "70a95cc5c368af094aecc1edb727f043e4d92d5c47f569473650bdf3cb9e3ab6",
+      "criterion": "Component fixtures accept the correct language-specific claim and reject incorrect counts, first games, fenced claims, and duplicates."
+    },
+    {
+      "proof": "ReleaseGovernanceTest and the full offline infrastructure Extent.",
+      "reason": "Allow the release gate to find the single game section in either the English main guide or its Romanian mirror.",
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz release documentation governance",
+      "sha256": "aae4f1f9ef6cfd2ea3c64221ed317ca6c7fd577ce9c00a5105ec8ca5446d1470",
+      "criterion": "RAG accepts exactly one localized game section and still enforces the exact APK, browser, documentation links, and no extra release links."
     }
   ]
 }

@@ -21,7 +21,7 @@ Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM.
 <details>
 <summary>Consumer nou, fără reactor ATF</summary>
 
-Copiați perechile JAR/POM în `lib` în proiectul nou. Din rădăcina copiei de lucru temporare, setați un repository Maven dedicat cu o cale absolută. Pentru rulări J5, folosiți workspace-ul și cache-ul înregistrate conform [infrastructurii proiectului](../docs/rentz/ATF_Infrastructure.md).
+Copiați perechile JAR/POM în `lib` în proiectul nou. Din rădăcina copiei de lucru temporare, setați un repository Maven dedicat cu o cale absolută. Pentru rulări Rentz, folosiți workspace-ul și cache-ul înregistrate conform [infrastructurii proiectului](../docs/rentz/ATF_Infrastructure.md).
 
 ```powershell
 $consumerMavenRepo = '<cale-absoluta-catre-cache-ul-Maven-dedicat>'

@@ -2,13 +2,13 @@
 
 ## Pe scurt
 
-Adaptorul livrează aceeași partidă Rentz în browser, folosind motorul J5 și shell-ul comun Card Table Browser. `GameSession` rămâne sursa regulilor, a comenzilor legale, a AI-ului și a scorului. Adaptorul transformă comenzile locale ale paginii în comenzi pentru sesiunea comună și proiectează numai informația publică; mâinile adversarilor nu sunt trimise către interfață.
+Adaptorul livrează aceeași partidă Rentz în browser, folosind motorul Rentz și shell-ul comun Card Table Browser. `GameSession` rămâne sursa regulilor, a comenzilor legale, a AI-ului și a scorului. Adaptorul transformă comenzile locale ale paginii în comenzi pentru sesiunea comună și proiectează numai informația publică; mâinile adversarilor nu sunt trimise către interfață.
 
 ```mermaid
 flowchart LR
     U[Interfața WEB] -->|acțiune + revizie| P[Adaptor RentzPage]
     P -->|apelează| S[BrowserSession comun]
-    S -->|comandă| G[GameSession J5]
+    S -->|comandă| G[GameSession Rentz]
     G -->|folosește| C[game-core Rentz]
     G -->|observație publică| P
     P -->|JSON local| U
@@ -22,7 +22,7 @@ Cartea și actorul ajung la browser prin observația publică. Sesiunea este pro
 
 </details>
 
-Shell-ul comun gestionează masa, dialogurile, comenzile cu revizie, animațiile și aspectul adaptiv. J5 păstrează conținutul specific Rentz: cele opt sub-jocuri, succesiunea cărților, punctajul, profilul, realizările și istoria.
+Shell-ul comun gestionează masa, dialogurile, comenzile cu revizie, animațiile și aspectul adaptiv. Rentz păstrează conținutul specific jocului: cele opt sub-jocuri, succesiunea cărților, punctajul, profilul, realizările și istoria.
 
 ### Resursele publicate
 
@@ -48,7 +48,8 @@ Consumatorul fixează Card Table Browser 0.6. [Receipt-ul curent](lib/browser-bu
 | Scor și istoric | `RentzScoreContent` proiectează o singură dată valorile confirmate; `RentzScoreLayout` selectează rolurile Jucător/Δ:/Σ: din `ScoreGridStyle`. WEB transmite proiecția direct rendererului comun. | Aceleași rânduri, totaluri, etichete și multiplicatori în ambele adaptoare; reprezentările contradictorii sunt refuzate. |
 | Meniu | `RentzGameMenu` specializează `TableMenuContent`; WEB filtrează rutele indisponibile folosind aceeași proiecție. Modulele comune `table-menu` și `profile` păstrează callbacks și închiderea. | Scor indisponibil înainte de confirmarea mâinii; istoric direct, oprire condiționată, păstrarea rutelor WEB de profil și clasamente. |
 | Automat | `TurnPacing` furnizează cadența; `auto-game` deține programarea în browser. Controllerul Android păstrează reviziile și lifecycle-ul. | Ceas controlat pentru oprire, pauză, reluare și sosirea la scor; callback-ul nativ întârziat nu modifică alt ecran. |
-| Secvența Rentz | Adaptorul cere banda liberă și dezactivează poziționarea unei cărți per loc. Punctele sloturilor goale se centrează în indexul vizibil; rangul și simbolul feței jucate rămân în colțul indexului, la fel ca în APK. | Ancore comune neschimbate; aceeași regulă de aliniere este verificată în adaptorul Android și DOM/CSS pentru 3–6 locuri. |
+| Secvența Rentz | Adaptorul cere banda liberă și dezactivează poziționarea unei cărți per loc. Punctele sloturilor goale și rangurile de deschidere ne jucate se centrează în indexul vizibil; rangul și simbolul cărților depuse rămân în colțul indexului, la fel ca în APK. | Ancore comune neschimbate; aceeași regulă de aliniere este verificată în adaptorul Android și DOM/CSS pentru 3–6 locuri. |
+| Fereastra Realizări | Corpul listei WEB derulează înăuntrul dialogului când detaliile depășesc înălțimea vizibilă; antetul, paginarea și închiderea rămân în dialog. APK-ul folosește lista și detaliul derulabil din componenta comună. | Contractul CSS și clasele DOM sunt verificate în componente; preview-ul WEB verifică vizual detalii extinse fără decuparea comenzilor. |
 
 Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri cu levate, la aceeași fereastră și scară de font. Numărul de locuri schimbă sloturile, nu scara feței; ferestrele foarte scunde păstrează în Android adaptarea explicită la bugetul măsurat. [Integrarea nativă](../docs/rentz/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
 
@@ -187,6 +188,7 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 
 | Pas | Verificare |
 |---|---|
+| `achievements()` înainte de `start()` | Deschide catalogul prin meniul real, extinde criteriile unei realizări, verifică progresul, derularea dialogului și navigarea la pagina următoare; apoi închide dialogul. Fiecare observație este salvată ca punct de control pentru raportul Extent. |
 | `start()` | Configurează patru locuri, Greu, dezvăluie cărțile și alege Rentz din dropdown. |
 | `waitForScore()` → `score(1)` | Așteaptă sfârșitul real și confruntă premiile 300/200/100/0, perechile Δ:/Σ: și detaliile. Așteptarea este limitată la 40 de secunde pe apel. |
 | `next()` → `waitForScore()` → `score(n)` | Termină următorul sub-joc; verifică identitatea și cumulul. Continuă până există și un sub-joc distinct de Rentz. |

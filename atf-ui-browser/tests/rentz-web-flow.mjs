@@ -69,6 +69,94 @@ export class RentzWebFlow {
       comparison('Rentz uses available space for four full card rows',true,geometry.panel.bottom-geometry.panel.top>=expectedHeight-2*geometry.scale),
       comparison('Card indices are measured before viewport scaling',true,geometry.logicalFont>=(geometry.logicalWidth>=300?12:10))]);
   }
+  async achievements() {
+    await this.click('Realizări');
+    const dialog = this.tab.playwright.locator('dialog.player-dialog.achievement-catalogue[open]');
+    await dialog.waitFor({state:'visible'});
+    const first = dialog.locator('.achievement-content .goals details').first();
+    await first.locator('summary').click();
+    const readCatalog = () => dialog.evaluate(element => {
+      const body = element.querySelector('.achievement-content');
+      const list = body?.querySelector('.goals');
+      const navigation = body?.querySelector('.surface-pages');
+      const firstRow = list?.querySelector('details:not([hidden])');
+      const rect = node => {
+        const bounds = node?.getBoundingClientRect();
+        return bounds ? {left:bounds.left,right:bounds.right,top:bounds.top,bottom:bounds.bottom,width:bounds.width,height:bounds.height} : null;
+      };
+      const frame = document.querySelector('#frame');
+      const frameBounds = rect(frame);
+      const dialogBounds = rect(element);
+      const listBounds = rect(list);
+      const navBounds = rect(navigation);
+      const closeBounds = rect(element.querySelector(':scope > button'));
+      const visibleRows = list ? Array.from(list.querySelectorAll('details')).filter(row => {
+        const bounds = row.getBoundingClientRect();
+        return bounds.width > 0 && bounds.height > 0 && row.getClientRects().length > 0
+          && bounds.bottom > listBounds.top && bounds.top < listBounds.bottom;
+      }).length : 0;
+      return {
+        title: element.querySelector('h2')?.textContent.trim() ?? '',
+        progress: element.querySelector('.achievement-summary')?.textContent.trim() ?? '',
+        page: navigation?.textContent.replaceAll('\n', ' ').replaceAll('\r', ' ').trim() ?? '',
+        rows: visibleRows,
+        listOverflowY: list ? getComputedStyle(list).overflowY : '',
+        listClientHeight: list?.clientHeight ?? 0,
+        listScrollHeight: list?.scrollHeight ?? 0,
+        listScrollTop: list?.scrollTop ?? 0,
+        detailOpen: firstRow?.open ?? false,
+        detail: firstRow?.innerText ?? '',
+        frameLeft: frameBounds?.left ?? 0,
+        frameRight: frameBounds?.right ?? innerWidth,
+        frameWidth: frameBounds?.width ?? innerWidth,
+        dialogLeft: dialogBounds?.left ?? -1,
+        dialogRight: dialogBounds?.right ?? -1,
+        dialogWidth: dialogBounds?.width ?? 0,
+        dialogTop: dialogBounds?.top ?? -1,
+        dialogBottom: dialogBounds?.bottom ?? -1,
+        listTop: listBounds?.top ?? -1,
+        listBottom: listBounds?.bottom ?? -1,
+        contentBottom: rect(body)?.bottom ?? -1,
+        navTop: navBounds?.top ?? -1,
+        navBottom: navBounds?.bottom ?? -1,
+        closeTop: closeBounds?.top ?? -1,
+        closeBottom: closeBounds?.bottom ?? -1,
+        titleTop: rect(element.querySelector('h2'))?.top ?? -1,
+        titleBottom: rect(element.querySelector('h2'))?.bottom ?? -1,
+        viewportWidth: innerWidth,
+        viewportHeight: innerHeight,
+      };
+    });
+    const catalog = await readCatalog();
+    await this.observe('WEB achievements catalog and expanded detail', achievementCatalogChecks(catalog));
+    await this.click('Înainte');
+    const nextPage = await readCatalog();
+    await this.observe('WEB achievements catalog pagination', [
+      comparison('Pagination advances to the next catalog page', true, nextPage.page.includes('2 / 4')),
+      comparison('Next page contains a visible achievement', true, nextPage.rows > 0),
+      comparison('Long achievement category uses an internal scroll viewport',true,
+        ['auto','scroll'].includes(nextPage.listOverflowY) && nextPage.listScrollHeight > nextPage.listClientHeight),
+      ...achievementViewportChecks(nextPage),
+    ]);
+    await dialog.locator('.achievement-content > .goals').evaluate(list => { list.scrollTop = list.scrollHeight; });
+    const scrolledPage = await readCatalog();
+    await this.observe('WEB achievements long-page scrolling', [
+      comparison('Long achievement list scrolls within its bounded viewport', true,
+        scrolledPage.listScrollTop > 0 && scrolledPage.listScrollTop + scrolledPage.listClientHeight >= scrolledPage.listScrollHeight - 1),
+      comparison('Scrolling entries leaves pagination in its fixed position', true,
+        Math.abs(scrolledPage.navTop - nextPage.navTop) < 1 && Math.abs(scrolledPage.navBottom - nextPage.navBottom) < 1),
+      ...achievementViewportChecks(scrolledPage),
+    ]);
+    await this.click('Înapoi');
+    const previousPage = await readCatalog();
+    await this.observe('WEB achievements previous navigation remains visible', [
+      comparison('Previous returns to the first catalog page',true,previousPage.page.includes('1 / 4')),
+      comparison('First page still contains a visible achievement',true,previousPage.rows > 0),
+      comparison('Previous navigation resets the achievement list to its top',0,previousPage.listScrollTop),
+      ...achievementViewportChecks(previousPage),
+    ]);
+    await this.click('Închide');
+  }
   async table(selector) {
     return this.tab.playwright.locator(selector).evaluate(table=>({
       labels:Array.from(table.tHead.rows[1].cells).slice(1).map(c=>c.textContent.trim()),
@@ -160,4 +248,39 @@ export class RentzWebFlow {
 }
 function comparison(name,expected,actual) {
   return {name,expected:JSON.stringify(expected),actual:JSON.stringify(actual),passed:JSON.stringify(expected)===JSON.stringify(actual)};
+}
+
+export function achievementCatalogChecks(actual) {
+  const description=actual.detail.trim().split(/\n\s*\n/).at(-1) ?? '';
+  return [
+    comparison('Achievements dialog title','Realizări',actual.title),
+    comparison('Progress summary is present',true,actual.progress.startsWith('Deblocate ') && actual.progress.includes('/')),
+    comparison('A catalog page contains visible entries',true,Number.isInteger(actual.rows) && actual.rows > 0),
+    comparison('Catalog exposes its first of four pages',true,actual.page.includes('1 / 4')),
+    comparison('Achievement detail can be expanded',true,actual.detailOpen),
+    comparison('Expanded achievement description is readable',true,description.trim().length > 0),
+    comparison('Achievement category has an internal scroll viewport',true,
+      ['auto','scroll'].includes(actual.listOverflowY)),
+    ...achievementViewportChecks(actual),
+  ];
+}
+
+export function achievementViewportChecks(actual) {
+  return [
+    comparison('Achievement dialog stays inside the game frame and viewport',true,
+      actual.dialogLeft >= actual.frameLeft - 1 && actual.dialogRight <= actual.frameRight + 1
+        && actual.dialogLeft >= 0 && actual.dialogRight <= actual.viewportWidth
+        && actual.dialogTop >= 0 && actual.dialogBottom <= actual.viewportHeight),
+    comparison('Long catalog pages keep a readable dialog width',true,
+      actual.dialogWidth >= actual.frameWidth * .45),
+    comparison('Achievement title remains visible',true,
+      actual.titleTop >= actual.dialogTop && actual.titleBottom <= actual.dialogBottom
+        && actual.titleTop >= 0 && actual.titleBottom <= actual.viewportHeight),
+    comparison('Pagination remains visible outside the scrolling list',true,
+      actual.listBottom <= actual.navTop + 1 && actual.navBottom <= actual.contentBottom + 1
+        && actual.navTop >= 0 && actual.navBottom <= actual.viewportHeight),
+    comparison('Close action remains visible inside the dialog',true,
+      actual.closeTop >= actual.dialogTop && actual.closeBottom <= actual.dialogBottom
+        && actual.closeTop >= 0 && actual.closeBottom <= actual.viewportHeight),
+  ];
 }

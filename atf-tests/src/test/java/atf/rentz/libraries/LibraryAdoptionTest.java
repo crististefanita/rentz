@@ -32,7 +32,12 @@ class LibraryAdoptionTest {
         assertTrue(Files.isRegularFile(root().resolve("config/library-provenance.json")),"Pinned producer bytes and origins belong with the other executable configuration");
         assertFalse(Files.exists(root().resolve("library-provenance.json")),"Library provenance must not sit in the project root");
         var pairs=LibraryAdoption.inspect(root());assertEquals(5,pairs.size());
-        assertTrue(pairs.stream().anyMatch(pair -> pair.coordinate().equals("atf.api:atf-reporting:1.0.0-j25")),
+        var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
+        var versions=factory.newDocumentBuilder().parse(root().resolve("pom.xml").toFile()).getElementsByTagName("atf.reporting.version");
+        assertEquals(1,versions.getLength(),"The root POM declares exactly one Reporting version");
+        String expectedVersion=versions.item(0).getTextContent().trim();
+        assertTrue(pairs.stream().anyMatch(pair -> pair.coordinate().equals("atf.api:atf-reporting:"+expectedVersion)),
                 "Consumer adoption must follow the root POM's current reporting version, not historical provenance");
         for(var pair:pairs)LibraryAdoption.loaded(pair,Class.forName(pair.marker()));
     }

@@ -123,7 +123,7 @@ La limita lizibilității se alege un mod explicit de derulare sau o dispunere a
 | `CollectionTarget` și animatorul comun | Adaptorul Rentz identifică o levată nouă din evenimentele publice, rezolvă câștigătorul și păstrează termenul la redimensionare. |
 | `PlayerNames` Java | Sesiunea exclude numele uman la pornire și proiectează numele AI după loc. Jurnalele vechi reconstruiesc lista din seed. O excludere diferită poate salva lista AI. |
 
-Testele de licitație, atu și punctaj Whist rămân exclusiv în J4. J5 implementează propriile componente pe observații și comenzi Rentz reale; opt cărți pe loc, faza nevăzută, pasul, secvențele și scorul nu se testează prin redenumirea fixture-urilor Whist.
+Testele de licitație, atu și punctaj Whist rămân în proiectul Whist. Rentz implementează propriile componente pe observații și comenzi reale; opt cărți pe loc, faza nevăzută, pasul, secvențele și scorul nu se testează prin redenumirea fixture-urilor Whist.
 
 Modelele UI păstrează date vizibile neutre. În Rentz, componentele acoperă mese de 3–6 locuri, iar calificarea nativă declară separat configurația executată.
 
@@ -274,11 +274,11 @@ Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat
 |---|---|
 | Masa comună | Levada folosește `TableGeometry.BoardSpec`, `PlayedCardsView` și ancorele `TableSeatLayout`; adaptorul măsoară casetele și rezervă separat secvența Rentz. |
 | Secvențe | Cele patru șiruri folosesc banda dintre aceleași chenare din alegerea sub-jocului. La înălțime redusă se adaptează grila în banda disponibilă. |
-| Cărțile din secvențe | Cele patru rânduri sunt centrate între chenare și folosesc lățimea mesei. La patru locuri, banda centrală folosește 23 px suplimentari fără mutarea ancorelor. Punctul unui loc liber este centrat în coloana vizibilă a cărții; rangul și simbolul cărții păstrează indexul în colț, ca pe o carte fizică. Textul și spațiul dintre cărți depind de dimensiunea slotului. |
+| Cărțile din secvențe | Cele patru rânduri sunt centrate între chenare și folosesc lățimea mesei. La patru locuri, banda centrală folosește 23 px suplimentari fără mutarea ancorelor. Punctul unui loc liber și rangul de deschidere ne jucat sunt centrate în indexul vizibil. După depunere, rangul și simbolul rămân în colțul fizic al cărții. Textul și spațiul dintre cărți depind de dimensiunea slotului. |
 | Tura la secvențe | Cărțile legale din mâna activă au o nuanță discretă. Fiecare loc automat este afișat înainte de pauza de 550 ms; pasa forțată folosește aceeași pauză. Ordinea cadru → worker → checkpoint și anularea la lifecycle sunt definite în [contractul de lifecycle](ATF_Lifecycle.md). |
 
 - [Testul geometriei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) verifică ancorele comune, ordinea numelor și a cărților, centrajul și absența intersecțiilor la 3–6 locuri.
-- Același test confirmă că marcajul unui loc gol este centrat în coloana vizibilă, iar indicele rangului și simbolului unei cărți rămâne în colțul fizic.
+- Testele Android și WEB confirmă că marcajele goale și rangurile de deschidere Q/J/10/9 folosesc aceeași ancoră centrată la 3–6 locuri; cărțile deja jucate păstrează indexul fizic în colț. Rasterul APK rămâne o verificare separată.
 - Componenta WEB verifică aceeași regulă CSS prin clase DOM, inclusiv în ferestre compacte.
 - [Testul de adopție](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/libraries/CardUiAdoptionTest.java) leagă implementarea Android de AAR-ul comun.
 - [Feedback-ul UI](../feedback/ATF_Rentz_UI_ToDo.md) păstrează verificările de raster rămase pe dispozitiv.

@@ -18,9 +18,12 @@ final class DocumentationNativeFlow {
     private static final Pattern FIRST = Pattern.compile("(?m)^\\h*if\\(\\$deal-eq1-and\\$contract-ne'([A-Z_]+)'\\)\\{throw ");
     private static final Pattern RAG_COUNT = Pattern.compile("(?m)^\\h*public static final int REQUIRED_COMPLETE_GAMES = ([1-9][0-9]*);\\h*$");
     private static final Pattern RAG_FIRST = Pattern.compile("contracts\\.get\\(0\\)\\.asText\\(\\)\\.equals\\(\"([A-Z_]+)\"\\)");
-    private static final String LABEL = "**Traseul Android de release.** ";
-    private static final Pattern CLAIM = Pattern.compile("(?:- )?" + Pattern.quote(LABEL)
+    private static final String ROMANIAN_LABEL = "**Traseul Android de release.** ";
+    private static final String ENGLISH_LABEL = "**Android release path.** ";
+    private static final Pattern ROMANIAN_CLAIM = Pattern.compile("(?:- )?" + Pattern.quote(ROMANIAN_LABEL)
             + "([1-9][0-9]*) mâini complete, cu ([\\p{L}_]+) prima\\.");
+    private static final Pattern ENGLISH_CLAIM = Pattern.compile("(?:- )?" + Pattern.quote(ENGLISH_LABEL)
+            + "([1-9][0-9]*) complete hands, with ([\\p{L}_]+) first\\.");
     private static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
 
     private DocumentationNativeFlow() { }
@@ -57,6 +60,8 @@ final class DocumentationNativeFlow {
         List<String> lines = Files.isRegularFile(file) ? Files.readAllLines(file) : List.of();
         String fence = "";
         boolean found = false;
+        String label = guide.equals("README.md") ? ENGLISH_LABEL : ROMANIAN_LABEL;
+        Pattern claimPattern = guide.equals("README.md") ? ENGLISH_CLAIM : ROMANIAN_CLAIM;
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i);
             var delimiter = FENCE.matcher(line);
@@ -67,8 +72,8 @@ final class DocumentationNativeFlow {
                         && delimiter.group(2).isBlank()) fence = "";
                 continue;
             }
-            if (!fence.isEmpty() || !(line.startsWith(LABEL) || line.startsWith("- " + LABEL))) continue;
-            var claim = CLAIM.matcher(line);
+            if (!fence.isEmpty() || !(line.startsWith(label) || line.startsWith("- " + label))) continue;
+            var claim = claimPattern.matcher(line);
             if (found || !claim.matches() || !count.equals(claim.group(1)) || !first.equalsIgnoreCase(claim.group(2))) {
                 add(issues, root, guide, i + 1, "DOC-NATIVE-GUIDE", line, expected(count, first));
             }
@@ -78,7 +83,7 @@ final class DocumentationNativeFlow {
     }
 
     private static String expected(String count, String first) {
-        return "Keep one visible 'Traseul Android de release' statement with " + count + " hands starting with " + first;
+        return "Keep one visible Android release-flow statement with " + count + " complete hands starting with " + first;
     }
 
     private static void add(List<DocumentationGovernanceSupport.Violation> issues, Path root, String file,

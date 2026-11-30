@@ -11,7 +11,7 @@ import ro.rentzlab.core.Contract;
 import ro.rentzlab.core.RentzMatch;
 import ro.rentzlab.core.sequence.SequenceOpening;
 
-/** Strict, bounded local checkpoint codec for browser storage; commands replay through the J5 session. */
+/** Strict, bounded local checkpoint codec for browser storage; commands replay through the Rentz session. */
 final class RentzCheckpoint {
     private static final String VERSION = "rentz-browser-v1";
     private static final int MAX_CHARACTERS = 1_000_000;

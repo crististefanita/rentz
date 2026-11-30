@@ -1,3 +1,12 @@
+export function resetAchievementListScroll(dialog, target) {
+  if (typeof target?.closest !== "function"
+      || !target.closest(".achievement-content > .surface-pages button")) return false;
+  const list = dialog?.querySelector?.(".achievement-content > .goals");
+  if (!list) return false;
+  list.scrollTop = 0;
+  return true;
+}
+
 export function rentzArrivalView(state, arrival, language, autoStepAction = null) {
   const match = state?.view;
   if (!match?.score || !Array.isArray(match.seats) || !Array.isArray(arrival?.previousTotals)

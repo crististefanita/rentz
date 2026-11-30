@@ -18,7 +18,7 @@ public final class ReleaseCatalog {
     private static final ObjectMapper JSON = new ObjectMapper()
             .enable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
             .enable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
-    private static final Pattern GAME_SECTION = Pattern.compile("(?ms)^## Jocul[ \\t]*(?:\\n|\\z)(.*?)(?=^## |\\z)");
+    private static final Pattern GAME_SECTION = Pattern.compile("(?ms)^## (?:The game|Jocul)[ \\t]*(?:\\n|\\z)(.*?)(?=^## |\\z)");
     private static final Pattern LINK = Pattern.compile("\\]\\(([^)\\s]+)\\)");
     private static final Pattern LINK_BULLET = Pattern.compile("- \\[[^\\[\\]]+\\]\\(([^()\\s]+)\\)");
     private static final Pattern RELEASE_LINK = Pattern.compile(

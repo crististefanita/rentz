@@ -28,9 +28,9 @@ class DocumentationContractTest {
     }
     @Test void mainReadmeOverviewAndTechnologyStackMatchCanonicalBuildDeclarations()throws Exception{
         String readme=Files.readString(root().resolve("README.md"));
-        assertTrue(readme.contains("## Pe scurt"),"The main guide starts with a concise Romanian overview");
-        assertTrue(readme.contains("## Stack tehnologic — execuție, raportare și verificare"),"The main guide exposes the verified stack");
-        assertTrue(readme.contains("## Jocul"),"The current APK and browser links remain in the game section");
+        assertTrue(readme.contains("## At a glance"),"The main guide starts with a concise English overview");
+        assertTrue(readme.contains("## Technology stack — execution, reporting, and verification"),"The main guide exposes the verified stack");
+        assertTrue(readme.contains("## The game"),"The current APK and browser links remain in the game section");
 
         String maven=Files.readString(root().resolve("pom.xml"));
         String gameCore=Files.readString(root().resolve("rentz-lab-app/game-core/build.gradle"));
@@ -38,7 +38,9 @@ class DocumentationContractTest {
         String gradle=Files.readString(root().resolve("rentz-lab-app/build.gradle"));
         String wrapper=Files.readString(root().resolve("rentz-lab-app/gradle/wrapper/gradle-wrapper.properties"));
         String browser=Files.readString(root().resolve("atf-ui-browser/pages/teavm-dependencies.xml"));
-        String reporting=Files.readString(root().resolve("lib/atf-reporting-1.0.0-j25.pom"));
+        var reportingVersion=java.util.regex.Pattern.compile("<atf.reporting.version>([^<]+)</atf.reporting.version>").matcher(maven);
+        assertTrue(reportingVersion.find(),"The Maven reactor declares its current Reporting library");
+        String reporting=Files.readString(root().resolve("lib/atf-reporting-"+reportingVersion.group(1)+".pom"));
 
         requireReadmeVersion(readme,maven,"<maven.compiler.release>([^<]+)</maven.compiler.release>","JDK ");
         requireReadmeVersion(readme,gameCore,"sourceCompatibility\\s*=\\s*JavaVersion\\.VERSION_(\\d+)","Java ");

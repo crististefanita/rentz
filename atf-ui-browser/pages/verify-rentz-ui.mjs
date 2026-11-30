@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { presentRentzArrival, presentRentzPlayback, rentzArrivalView, rentzChoiceDropdown, rentzSequence,
+import { presentRentzArrival, presentRentzPlayback, rentzArrivalView, rentzChoiceDropdown, resetAchievementListScroll, rentzSequence,
   rentzSequenceLayout, rentzCenterInsets, rentzSequenceLowerShift, applyRentzSequenceLayout, refreshRentzSequence } from "./web/rentz-ui.mjs";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -7,8 +7,32 @@ import { pathToFileURL } from "node:url";
 import { rentzScoreTable, rentzHistoryGrid, rentzScoreRules } from "./web/rentz-score.mjs";
 import { componentAudit } from './component-audit.mjs';
 import { runInNewContext } from 'node:vm';
-import { RentzWebFlow } from "../tests/rentz-web-flow.mjs";
+import { RentzWebFlow, achievementCatalogChecks, achievementViewportChecks } from "../tests/rentz-web-flow.mjs";
 const recordCheck = componentAudit('browser-rendering');
+const achievementFixture = {
+  title:'Realizări', progress:'Deblocate 2/818', page:'Înapoi 1 / 4 Înainte', rows:10,
+  listOverflowY:'auto', listClientHeight:420, listScrollHeight:518, listScrollTop:0, detailOpen:true,
+  detail:'Prima alegere\nUșor · 0/1\n\nÎncheie o mână al cărei contract l-ai ales personal.',
+  frameLeft:414, frameRight:866, frameWidth:452,
+  dialogLeft:428, dialogRight:852, dialogWidth:424, dialogTop:0, dialogBottom:720,
+  listTop:80, listBottom:610, contentBottom:656, navTop:620, navBottom:656,
+  titleTop:12, titleBottom:36, closeTop:670, closeBottom:706,
+  viewportWidth:1280, viewportHeight:720,
+};
+const achievementChecks = achievementCatalogChecks(achievementFixture);
+for (const assertion of achievementChecks) recordCheck(assertion.name, true, assertion.passed);
+const brokenAchievementChecks = achievementCatalogChecks({...achievementFixture, listOverflowY:'visible'});
+recordCheck('Achievement flow rejects a non-scrollable WEB detail body', false,
+  brokenAchievementChecks.find(check=>check.name==='Achievement category has an internal scroll viewport').passed);
+const clippedAchievementChecks = achievementCatalogChecks({...achievementFixture, dialogTop:-1, dialogBottom:721});
+recordCheck('Achievement flow rejects a dialog clipped beyond the viewport', false,
+  clippedAchievementChecks.find(check=>check.name==='Achievement dialog stays inside the game frame and viewport').passed);
+const narrowAchievementChecks = achievementViewportChecks({...achievementFixture, dialogWidth:8});
+recordCheck('Achievement flow rejects the compressed one-pixel pagination state', false,
+  narrowAchievementChecks.find(check=>check.name==='Long catalog pages keep a readable dialog width').passed);
+const clippedNavigationChecks = achievementViewportChecks({...achievementFixture, navTop:611, listBottom:630});
+recordCheck('Achievement flow rejects pagination overlapped by the scrolling list', false,
+  clippedNavigationChecks.find(check=>check.name==='Pagination remains visible outside the scrolling list').passed);
 
 class FakeElement {
   constructor(tag, text = "", className = "") {
@@ -47,6 +71,23 @@ function refuses(message, action) {
   try { action(); } catch (error) { observed = error.name; }
   check(message, "TypeError", observed);
 }
+const achievementScrollList = { scrollTop: 287 };
+const achievementDialogStub = { querySelector: selector => {
+  assert.equal(selector, '.achievement-content > .goals');
+  return achievementScrollList;
+}};
+const achievementPageTarget = { closest: selector => selector === '.achievement-content > .surface-pages button' };
+check('Rentz pagination handler identifies a page-control click', true,
+  resetAchievementListScroll(achievementDialogStub, achievementPageTarget));
+check('Rentz pagination handler resets the bounded achievement list to its top', 0,
+  achievementScrollList.scrollTop);
+achievementScrollList.scrollTop = 41;
+check('Rentz pagination handler ignores unrelated dialog clicks', false,
+  resetAchievementListScroll(achievementDialogStub, { closest: () => null }));
+check('Unrelated dialog clicks preserve the current achievement scroll position', 41,
+  achievementScrollList.scrollTop);
+check('Rentz pagination handler safely ignores a missing list', false,
+  resetAchievementListScroll({ querySelector: () => null }, achievementPageTarget));
 async function rejectedPlaybackIsAtomic(description, frames, expectedMessage) {
   const effects = [];
   let failure;
@@ -81,6 +122,53 @@ const autoGateFlow = new RentzWebFlow({playwright: {
 await autoGateFlow.automatic();
 check("MCP AutoPlay waits for the public busy marker before touching a replacement checkbox",
   ['visible transition finishes', 'checkbox checked'], autoGateCalls);
+const achievementActions=[];
+const achievementCaptures=[];
+let achievementPage=1;
+let achievementDetailOpen=false;
+let achievementScrollTop=0;
+const achievementScrollContainer={get scrollTop(){return achievementScrollTop;},set scrollTop(value){achievementScrollTop=value;}};
+const achievementDialogForScroll={querySelector:()=>achievementScrollContainer};
+const achievementNavigationTarget={closest:()=>({})};
+const achievementDialog={
+  waitFor:async options=>assert.equal(options.state,'visible'),
+  evaluate:async()=>({...achievementFixture,
+    page:`Înapoi ${achievementPage} / 4 Înainte`,detailOpen:achievementDetailOpen,listScrollTop:achievementScrollTop}),
+  locator:selector=>{
+    if(selector==='.surface-pages')return {innerText:async()=>`Înapoi\n${achievementPage} / 4\nÎnainte`};
+    if(selector==='.achievement-content > .goals')return {evaluate:async()=>{achievementScrollTop=98;}};
+    if(selector==='.achievement-content .goals details')return {
+      first:()=>({locator:inner=>({click:async()=>{assert.equal(inner,'summary');achievementDetailOpen=true;}})}),
+      evaluateAll:async()=>achievementPage===2?'A doua realizare · Ușor · 0/1':'Prima alegere · Ușor · 0/1',
+    };
+    throw new Error(`Unexpected achievement locator: ${selector}`);
+  },
+};
+const achievementTab={screenshot:async()=>new Uint8Array([1]),playwright:{
+  domSnapshot:async()=>`Achievement page ${achievementPage}`,
+  locator:selector=>{
+    assert.equal(selector,'dialog.player-dialog.achievement-catalogue[open]');
+    return achievementDialog;
+  },
+  getByRole:(role,options)=>({click:async()=>{
+    assert.equal(role,'button'); achievementActions.push(options.name);
+    if(options.name==='Înainte'){resetAchievementListScroll(achievementDialogForScroll,achievementNavigationTarget);achievementPage=2;}
+    if(options.name==='Înapoi'){resetAchievementListScroll(achievementDialogForScroll,achievementNavigationTarget);achievementPage=1;}
+  }}),
+}};
+const achievementFlow=new RentzWebFlow(achievementTab,async(point,shot)=>{
+  assert.ok(shot instanceof Uint8Array);
+  achievementCaptures.push(point);
+});
+await achievementFlow.achievements();
+check('WEB achievements E2E uses the menu, pages forward and back, then closes the dialog',
+  ['Realizări','Înainte','Înapoi','Închide'],achievementActions);
+check('WEB achievements E2E emits catalog, pagination, and long-scroll checkpoints',
+  ['WEB achievements catalog and expanded detail','WEB achievements catalog pagination',
+    'WEB achievements long-page scrolling','WEB achievements previous navigation remains visible'],
+  achievementCaptures.map(point=>point.title));
+check('Both WEB achievement checkpoints pass all rendered-state assertions',true,
+  achievementCaptures.every(point=>point.checks.every(assertion=>assertion.passed)));
 const visibleScore = {labels:['Jucător','Δ:','Σ:'],rows:[['Ana','300','300'],['Dan','100','100'],['Ioana','200','200'],['Radu','0','0']],weights:Array(15).fill('400')};
 const scoreFlow = new RentzWebFlow({screenshot:async()=>new Uint8Array(),playwright:{
   domSnapshot:async()=> 'Confirmed Rentz score and complete public history',
@@ -276,6 +364,27 @@ const markerRule = markerRuleMatch?.[1] ?? "";
 check("Rentz location marker is centered inside its visible card index", true,
   markerRule.includes("align-items: center;") && markerRule.includes("justify-content: center;")
     && markerRule.includes("text-align: center;"));
+check("unplayed sequence slots provide the flex cell used by the centered marker", true,
+  slotRule.includes("display: flex;") && slotRule.includes("justify-content: flex-start;"));
+check("centered marker rule centers the dot on both axes", true,
+  markerRule.includes("align-items: center;")
+    && markerRule.includes("justify-content: center;") && markerRule.includes("text-align: center;"));
+const nonStackedMarkerRule = rentzCss.match(/\.rentz-sequence\[data-stacked-index="false"\] \.rentz-sequence-cell:not\(\.played\)\s*\{([^}]*)\}/)?.[1] ?? "";
+check("non-stacked cards keep the marker vertically centered without overriding its horizontal center", true,
+  nonStackedMarkerRule.includes("align-items: center;") && !nonStackedMarkerRule.includes("justify-content:"));
+check("played cards are excluded from empty-marker centering", true,
+  markerRuleMatch?.[0].startsWith(".rentz-sequence-cell.centered-marker:not(.played)") ?? false);
+const achievementBodyRule = rentzCss.match(/\.player-dialog\.achievement-catalogue\s+\.achievement-content\s*\{([^}]*)\}/)?.[1] ?? "";
+const achievementListRule = rentzCss.match(/\.player-dialog\.achievement-catalogue\s+\.achievement-content\s*>\s*\.goals\s*\{([^}]*)\}/)?.[1] ?? "";
+const achievementNavigationRule = rentzCss.match(/\.player-dialog\.achievement-catalogue\s+\.achievement-content\s*>\s*\.surface-pages\s*\{([^}]*)\}/)?.[1] ?? "";
+check("WEB achievements cap the dialog body before natural-height measurement", true,
+  achievementBodyRule.includes("min-height: 0;") && achievementBodyRule.includes("max-height: calc(100dvh - 8rem);")
+    && achievementBodyRule.includes("overflow: hidden;"));
+check("WEB achievement category scrolls internally instead of scaling the full catalogue", true,
+  achievementListRule.includes("min-height: 0;") && achievementListRule.includes("overflow-y: auto !important;")
+    && achievementListRule.includes("overscroll-behavior: contain;"));
+check("WEB achievement pagination remains outside the scrolling list", true,
+  achievementNavigationRule.includes("flex: 0 0 auto;"));
 check("empty sequence slots use the Android sequence text color", true, rentzCss.includes("color: #c2d3c5;"));
 check("black card faces use the Android card text color", true, rentzCss.includes("#2a352f"));
 check("red card faces use the Android card text color", true, rentzCss.includes("#ad393a"));
@@ -294,6 +403,17 @@ const generatedShell = readFileSync(process.argv[3], "utf8");
 const generatedTableCss = readFileSync(process.argv[4], "utf8");
 const generatedRentzCss = readFileSync(process.argv[5], "utf8");
 const generatedPage = readFileSync(process.argv[6], "utf8");
+check("Generated Rentz adapter resets achievement list scroll before shared pagination runs", true,
+  generatedShell.includes('profileDialogs.dialog.addEventListener("click", event => resetAchievementListScroll(profileDialogs.dialog, event.target), true);'));
+const styleHrefs = [...generatedPage.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)]
+  .map(match => match[1]);
+const commonStylePositions = styleHrefs.map((href,index) => /^\.\/table\.css(?:[?#]|$)/.test(href) ? index : -1).filter(index=>index>=0);
+const rentzStylePositions = styleHrefs.map((href,index) => /^\.\/rentz\.css(?:[?#]|$)/.test(href) ? index : -1).filter(index=>index>=0);
+check("Generated page links the Rentz adapter stylesheet once after the shared shell", true,
+  commonStylePositions.length === 1 && rentzStylePositions.length === 1
+    && rentzStylePositions[0] > commonStylePositions[0]);
+check("Packaged page identifies the Rentz game adapter", true,
+  /data-game=\"rentz\"/.test(generatedPage));
 check("prepared Rentz rows are measured immediately after shared table placement", true,
   generatedShell.includes('await placeTable(content);\n    refreshRentzSequence(content.querySelector(".rentz-sequence"));'));
 const { viewportGeometry } = await import(pathToFileURL(join(dirname(process.argv[3]),"viewport.mjs")));

@@ -58,7 +58,7 @@ public final class RentzBrowser implements BrowserGame {
         return RentzGameMenu.unavailable(new RentzText(true), view.score() != null);
     }
 
-    /** Reuse the common card-table shell; the engine and the Rentz contract remain J5-owned. */
+    /** Reuse the common card-table shell; Rentz owns its engine and game contract. */
     @Override public String surface() { return "whist"; }
 
     @Override public BoardProfile boardProfile(String mode, int players, int width, int bidOptions,

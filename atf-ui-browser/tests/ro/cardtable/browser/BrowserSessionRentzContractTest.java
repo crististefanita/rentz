@@ -4,7 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import ro.rentzlab.browser.RentzBrowser;
 
-/** Exercises the exact shared J4 session validator with the J5 Rentz setup form projection. */
+/** Exercises the shared session validator with the Rentz setup form projection. */
 public final class BrowserSessionRentzContractTest {
     private BrowserSessionRentzContractTest() { }
 

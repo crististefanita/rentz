@@ -100,6 +100,7 @@ $renderAnchor = '  const visible = element("div", "", "cards-on-table");' + "`n"
 $contentAnchor = '  const content = element("section", "", match.header ? "match whist-match" : "match");'
 $centerAnchor = '  const center = element("div", "", "center");'
 $automationAnchor = '    input.checked = automation.selected();'
+$surfaceFitterAnchor = 'surface = surfaceFitter(stage,profileDialogs.dialog,resize);'
 $rentzHeaderAnchor = '  const title = element("h1", match.header.title);' + "`n" + '  top.append(navigation, title);'
 $rentzDetailsAnchor = '  details.append(status, trump);'
 $issueAnchor = '    state = result;' + "`n" + '    transport.remember?.(state.profile);'
@@ -108,11 +109,13 @@ $choiceAnchor = @(
   '    actions.append(control(move));'
   '  }'
 ) -join "`n"
-foreach ($anchor in @($importAnchor, $renderAnchor, $contentAnchor, $centerAnchor, $automationAnchor, $rentzHeaderAnchor, $rentzDetailsAnchor, $issueAnchor, $choiceAnchor)) {
+foreach ($anchor in @($importAnchor, $renderAnchor, $contentAnchor, $centerAnchor, $automationAnchor, $surfaceFitterAnchor, $rentzHeaderAnchor, $rentzDetailsAnchor, $issueAnchor, $choiceAnchor)) {
     $count = ([regex]::Matches($markup, [regex]::Escape($anchor))).Count
     if ($count -ne 1) { throw "Card Table Browser 0.6 adapter anchor changed; expected one match, found $count." }
 }
-$markup = $markup.Replace($importAnchor, $importAnchor + "`n" + 'import { presentRentzArrival, presentRentzPlayback, rentzCenterInsets, rentzChoiceDropdown, rentzSequence, refreshRentzSequence } from "./rentz-ui.mjs";' + "`n" + 'import { rentzHistoryGrid, rentzScoreTable, rentzScoreRules } from "./rentz-score.mjs";')
+$markup = $markup.Replace($importAnchor, $importAnchor + "`n" + 'import { presentRentzArrival, presentRentzPlayback, resetAchievementListScroll, rentzCenterInsets, rentzChoiceDropdown, rentzSequence, refreshRentzSequence } from "./rentz-ui.mjs";' + "`n" + 'import { rentzHistoryGrid, rentzScoreTable, rentzScoreRules } from "./rentz-score.mjs";')
+$markup = $markup.Replace($surfaceFitterAnchor, $surfaceFitterAnchor + "`n" +
+    'profileDialogs.dialog.addEventListener("click", event => resetAchievementListScroll(profileDialogs.dialog, event.target), true);')
 $preparedLayoutAnchor = '    await placeTable(content);'
 if (([regex]::Matches($markup, [regex]::Escape($preparedLayoutAnchor))).Count -ne 1) {
     throw 'The shared prepared-table layout anchor changed; sequence measurement cannot be bound safely.'
