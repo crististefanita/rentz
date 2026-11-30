@@ -41,6 +41,7 @@ $sources = @(
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/achievements/AchievementProgress.java'
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/achievements/GameplayAchievementCatalog.java'
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/profile/LocalProfile.java'
+    Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/profile/RentzRankings.java'
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/profile/DisplayName.java'
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzCardSpace.java'
     Join-Path $checkout 'rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/RentzTableContent.java'

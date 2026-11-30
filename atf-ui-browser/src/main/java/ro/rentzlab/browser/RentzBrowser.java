@@ -55,7 +55,7 @@ public final class RentzBrowser implements BrowserGame {
     @Override public String title() { return "Rentz Lab"; }
 
     public static List<String> unavailableMenuActions(BrowserGame.View view) {
-        return RentzGameMenu.unavailable(new RentzText(true), view.score() != null);
+        return List.of();
     }
 
     /** Reuse the common card-table shell; Rentz owns its engine and game contract. */

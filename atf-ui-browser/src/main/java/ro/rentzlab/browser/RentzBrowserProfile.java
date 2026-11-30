@@ -14,6 +14,7 @@ import ro.cardtable.browser.BrowserGame;
 import ro.rentzlab.app.achievements.AchievementCatalog;
 import ro.rentzlab.app.achievements.AchievementProgress;
 import ro.rentzlab.app.profile.LocalProfile;
+import ro.rentzlab.app.profile.RentzRankings;
 import ro.cardtable.names.PlayerNames;
 
 /** Browser-local profile and achievement adapter over Rentz's real achievement rules. */
@@ -31,7 +32,7 @@ public final class RentzBrowserProfile implements BrowserExperience {
 
     private final Store name;
     private final Store progress;
-    private final Store rankings;
+    private final RentzRankings rankingBook;
     private Map<String, Object> pendingNotice;
     private String language = "ro";
 
@@ -40,7 +41,10 @@ public final class RentzBrowserProfile implements BrowserExperience {
     RentzBrowserProfile(Store name, Store progress, Store rankings) {
         this.name = name;
         this.progress = progress;
-        this.rankings = rankings;
+        this.rankingBook = new RentzRankings(new RentzRankings.Store() {
+            @Override public String read() { return rankings.read(); }
+            @Override public void write(String value) { rankings.write(value); }
+        });
     }
 
     @Override public Details details(BrowserGame.Match match) { return details(match, "ro"); }
@@ -84,45 +88,15 @@ public final class RentzBrowserProfile implements BrowserExperience {
     @Override public synchronized void dismissNotice() { pendingNotice = null; }
 
     @Override public synchronized Rankings rankings(BrowserGame.Match match, String language) {
-        var entries = decodeRankings(rankings.read()).stream()
+        var entries = rankingBook.entries().stream()
                 .map(row -> new RankEntry(row.name(), row.score(), row.ai(), false)).toList();
         String label = "en".equals(language) ? "Rentz results" : "Rezultate Rentz";
         return new Rankings("rentz", List.of(new RankBoard("rentz", label, entries)));
     }
 
     private void recordLocalResult(RentzTable table) {
-        String key = table.saved().players() + ":" + table.saved().difficulty().name() + ":" + table.saved().seed();
-        var values = new ArrayList<>(decodeRankings(rankings.read()));
-        if (values.stream().anyMatch(entry -> entry.match().equals(key))) return;
-        var result = table.finalResults();
-        for (int seat = 0; seat < result.size(); seat++) {
-            String player = table.names().get(seat);
-            boolean ai = seat != 0;
-            values.add(new StoredRank(key, player, result.get(seat), ai));
-        }
-        values.sort(java.util.Comparator.comparingInt(StoredRank::score).reversed().thenComparing(StoredRank::name));
-        writeRankings(values.stream().limit(40).toList());
-    }
-
-    private record StoredRank(String match, String name, int score, boolean ai) { }
-
-    private List<StoredRank> decodeRankings(String encoded) {
-        if (encoded == null || encoded.isBlank()) return List.of();
-        var result = new ArrayList<StoredRank>();
-        for (String row : encoded.split("\\n")) {
-            String[] fields = row.split("\\t", -1);
-            if (fields.length != 4) continue;
-            try {
-                result.add(new StoredRank(decode(fields[0]), decode(fields[1]), Integer.parseInt(fields[2]),
-                        Boolean.parseBoolean(fields[3])));
-            } catch (RuntimeException invalid) { /* Ignore only the damaged row. */ }
-        }
-        return List.copyOf(result);
-    }
-
-    private void writeRankings(List<StoredRank> entries) {
-        rankings.write(entries.stream().map(entry -> encode(entry.match()) + "\t" + encode(entry.name()) + "\t"
-                + entry.score() + "\t" + entry.ai()).collect(java.util.stream.Collectors.joining("\n")));
+        var saved = table.saved();
+        rankingBook.record(saved.players(), saved.difficulty().name(), saved.seed(), table.names(), table.finalResults());
     }
 
     private AchievementProgress currentProgress() {

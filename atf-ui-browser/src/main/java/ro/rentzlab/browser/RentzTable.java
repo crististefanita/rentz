@@ -199,7 +199,7 @@ final class RentzTable implements BrowserGame.Match {
         result.put("scoreDetails", view.scoreDetails());
         result.put("rentzSequence", RentzBrowser.sequence(state));
         result.put("menuEntries", view.menuEntries());
-        result.put("rentzMenuUnavailable", RentzGameMenu.unavailable(copy, view.score() != null));
+        result.put("rentzMenuUnavailable", List.of());
         return result;
     }
 
@@ -259,9 +259,9 @@ final class RentzTable implements BrowserGame.Match {
         boolean scoreScreen = state.phase() == Phase.DEAL_END || state.phase() == Phase.MATCH_END;
         Score score = scoreScreen ? new Score(state.phase() == Phase.MATCH_END
                 ? text("Clasament final", "Final standings") : text("Rezultatul mâinii", "Hand result"), currentHandHistory(state)) : null;
-        ScoreDetails scoreDetails = scoreScreen ? scoreDetails(state) : null;
+        ScoreDetails scoreDetails = scoreDetails(state);
         return new View(text("Mâna", "Hand") + " " + state.handNumber(), contract, prompt,
-                List.copyOf(seats), hand, played, List.of(), controls(state), history, header, score, scoreDetails).withMenuEntries(RentzGameMenu.entries(copy, scoreScreen));
+                List.copyOf(seats), hand, played, List.of(), controls(state), history, header, score, scoreDetails).withMenuEntries(RentzGameMenu.entries(copy));
     }
 
     private List<Action> controls(Observation state) {
@@ -322,7 +322,15 @@ final class RentzTable implements BrowserGame.Match {
 
     private ScoreDetails scoreDetails(Observation state) {
         var last = state.completedHands().isEmpty() ? null : state.completedHands().get(state.completedHands().size() - 1);
-        if (last == null) return new ScoreDetails(text("Rezultat", "Result"), "", "", "", "", List.of(), History.EMPTY);
+        if (state.phase() != Phase.DEAL_END && state.phase() != Phase.MATCH_END) {
+            var live = RentzScoreContent.liveContent(state.totals(), names, copy);
+            var headings = live.columns().stream().map(ro.cardtable.ui.score.ScoreTableContent.Column::label).toList();
+            var rows = live.rows().stream().map(row -> row.cells().stream()
+                    .map(ro.cardtable.ui.score.ScoreTableContent.Cell::text).toList()).toList();
+            var table = new History(headings, rows);
+            return new ScoreDetails(copy.scoreSheet(), copy.currentScores(state.handNumber()), "", "", "", List.of(), table);
+        }
+        if (last == null) return new ScoreDetails(copy.scoreSheet(), copy.currentScores(state.handNumber()), "", "", "", List.of(), History.EMPTY);
         String summary = contractLabel(last.contract(), last.blind()) + " · " + text("Mâna", "Hand") + " " + last.number();
         String winner = state.phase() == Phase.MATCH_END ? finalStandings(state) : "";
         String awards = pointsLine(last);

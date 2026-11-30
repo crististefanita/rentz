@@ -466,8 +466,10 @@ for(const rows of [[],[{cells:[]}],[{cells:[{},{},{}]},{cells:[{},{},{}]}]]) {
 check("score adaptation uses shared score renderer",true,generatedShell.includes("rentzScoreTable(match.score.table, element, scoreGrid)"));
 const {menuFromEntries}=await import(pathToFileURL(join(dirname(process.argv[3]),'table-menu.mjs')));
 const menuRoutes=['score-history','score-sheet','stop-auto','settings','rankings','home'].map(id=>({id,label:id,action(){}}));
-const nativeEntries=[{id:'score-history',label:'Istoricul jocului'},{id:'home',label:'Meniul principal'},{id:'stop-auto',label:'Oprește jocul automat'},{id:'settings',label:'Nume'}];
-check('Native descriptor order excludes unsupported in-game routes',nativeEntries.map(e=>e.id),menuFromEntries(menuRoutes,nativeEntries).map(e=>e.id));
+const nativeEntries=[{id:'score-history',label:'Istoricul scorului'},{id:'score-sheet',label:'Scorul partidei'},
+ {id:'stop-auto',label:'Oprește jocul automat'},{id:'settings',label:'Numele tău'},
+ {id:'rankings',label:'Clasamente'},{id:'home',label:'Meniu principal'}];
+check('Native descriptor order matches the shared Whist game menu',nativeEntries.map(e=>e.id),menuFromEntries(menuRoutes,nativeEntries).map(e=>e.id));
 check('Native descriptor labels remain authoritative',nativeEntries.map(e=>e.label),menuFromEntries(menuRoutes,nativeEntries).map(e=>e.label));
 refuses('An unknown native intention fails closed',()=>menuFromEntries(menuRoutes,[{id:'unknown',label:'Unknown'}]));
 check('Shared menu renderer consumes the same native entries',true,generatedShell.includes('menuFromEntries(routes, match.menuEntries)'));

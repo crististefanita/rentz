@@ -60,6 +60,20 @@ public final class RentzScoreContent {
         }
         return new ScoreTableContent(specs, rows);
     }
+    /** Live match totals for the menu score sheet, before a hand has a confirmed result. */
+    public static ScoreTableContent liveContent(List<Integer> totals, List<String> names, RentzText copy) {
+        if (names.size() < 3 || names.size() > 6 || totals.size() != names.size()
+                || names.stream().anyMatch(name -> name == null || name.isBlank()) || totals.stream().anyMatch(java.util.Objects::isNull))
+            throw new IllegalArgumentException("Live score sheet needs one named total for each seat");
+        var columns = List.of(
+                new ScoreTableContent.Column(copy.text("Player", "Jucător"), 0.72f, false),
+                new ScoreTableContent.Column(TOTAL_MARK, 0.28f, true));
+        var rows = java.util.stream.IntStream.range(0, names.size()).mapToObj(seat ->
+                new ScoreTableContent.Row("seat:" + seat,
+                        List.of(new ScoreTableContent.Cell(names.get(seat)),
+                                new ScoreTableContent.Cell(Integer.toString(totals.get(seat)))), seat == 0)).toList();
+        return new ScoreTableContent(columns, rows);
+    }
     public static HistoryContent historyContent(List<Row> history, List<String> names, RentzText copy) {
         var players = java.util.stream.IntStream.range(0, names.size()).mapToObj(seat ->
                 new HistoryContent.Player("seat:" + seat, names.get(seat))).toList();

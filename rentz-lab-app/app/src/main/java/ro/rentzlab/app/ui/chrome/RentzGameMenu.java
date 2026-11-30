@@ -1,35 +1,45 @@
 package ro.rentzlab.app.ui.chrome;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 import ro.cardtable.ui.menu.TableMenuContent;
 import ro.rentzlab.app.ui.copy.RentzText;
 
-/** One localized native plan; platform adapters provide their own navigation callbacks. */
+/** Rentz callbacks plug into the same history-first menu contract as Whist. */
 public final class RentzGameMenu {
-    public record Actions(Runnable history, Runnable score, Runnable home, Runnable stop, Runnable name) { }
-
-    public static List<TableMenuContent.Entry> entries(RentzText copy, boolean settled) {
-        var entries = new java.util.ArrayList<TableMenuContent.Entry>();
-        entries.add(new TableMenuContent.Entry("score-history", copy.text("Game history", "Istoricul jocului")));
-        if (settled) entries.add(new TableMenuContent.Entry("score-sheet", copy.text("Results", "Rezultate")));
-        entries.add(new TableMenuContent.Entry("home", copy.mainMenu()));
-        entries.add(new TableMenuContent.Entry("stop-auto", copy.stopAutoPlayHand()));
-        entries.add(new TableMenuContent.Entry("settings", copy.text("Name", "Nume")));
-        return List.copyOf(entries);
+    public record Actions(Runnable scoreboard, Runnable history, Runnable settings, Runnable scores,
+            Runnable home, Runnable stopAutoPlay, boolean autoPlayActive) {
+        public Actions {
+            Objects.requireNonNull(scoreboard);
+            Objects.requireNonNull(history);
+            Objects.requireNonNull(settings);
+            Objects.requireNonNull(scores);
+            Objects.requireNonNull(home);
+            Objects.requireNonNull(stopAutoPlay);
+        }
     }
 
-    public static List<TableMenuContent.Item> items(RentzText copy, boolean settled, boolean autoPlay, Actions actions) {
-        var visible = entries(copy, settled).stream().filter(entry -> autoPlay || !entry.id().equals("stop-auto"))
-                .collect(java.util.stream.Collectors.toList());
-        return TableMenuContent.bind(visible, Map.of("score-history", actions.history(), "score-sheet", actions.score(),
-                "home", actions.home(), "stop-auto", actions.stop(), "settings", actions.name()));
+    /** Browser projection includes the conditional route; the shared shell hides it unless AutoPlay is active. */
+    public static List<TableMenuContent.Entry> entries(RentzText copy) {
+        var actions = new Actions(() -> { }, () -> { }, () -> { }, () -> { }, () -> { }, () -> { }, true);
+        return items(copy, actions).stream().map(item -> new TableMenuContent.Entry(item.id(), item.label())).toList();
     }
 
-    public static List<String> unavailable(RentzText copy, boolean settled) {
-        var available = entries(copy, settled).stream().map(TableMenuContent.Entry::id).collect(java.util.stream.Collectors.toSet());
-        return entries(copy, true).stream().map(TableMenuContent.Entry::id).filter(id -> !available.contains(id))
-                .collect(ro.rentzlab.app.ui.collection.UiLists.immutable());
+    /** Native menu uses the exact Whist ordering and only adds Stop AutoPlay while it is active. */
+    public static List<TableMenuContent.Item> items(RentzText copy, Actions actions) {
+        Objects.requireNonNull(copy);
+        Objects.requireNonNull(actions);
+        var others = new ArrayList<TableMenuContent.Item>();
+        others.add(new TableMenuContent.Item("score-sheet", copy.scoreSheet(), actions.scoreboard()));
+        if (actions.autoPlayActive()) {
+            others.add(new TableMenuContent.Item("stop-auto", copy.stopAutoPlayHand(), actions.stopAutoPlay()));
+        }
+        others.add(new TableMenuContent.Item("settings", copy.playerSettings(), actions.settings()));
+        others.add(new TableMenuContent.Item("rankings", copy.highestScores(), actions.scores()));
+        others.add(new TableMenuContent.Item("home", copy.mainMenu(), actions.home()));
+        return TableMenuContent.historyFirst(copy.history(), actions.history(), others);
     }
+
     private RentzGameMenu() { }
 }

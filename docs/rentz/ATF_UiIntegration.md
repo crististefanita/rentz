@@ -354,7 +354,7 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 ## Meniul și aspectul istoricului
 
-`RentzGameMenu.entries` este unica proiecție localizată a meniului din joc. Adaptorul Android leagă intrările prin `TableMenuContent.bind`; browserul primește aceleași intrări serializate și le leagă prin `menuFromEntries`. Platformele dețin navigarea și ciclul de viață, fără inventare separate de etichete sau ordine.
+`RentzGameMenu` urmează compoziția din Whist și API-ul comun `TableMenuContent.historyFirst`: Istoric, Scorul partidei, Oprește jocul automat (numai când Auto-play rulează), Numele tău, Clasamente și Meniu principal. `entries` serializată pentru WEB și elementele native sunt proiectate din aceeași listă de acțiuni; platformele furnizează doar callback-urile și ciclul de viață.
 
 În WEB, shell-ul comun Whist deține triggerul hamburger și panoul `.whist-navigation`; Rentz păstrează doar rutele și acțiunile specifice jocului. Verificarea de componentă pornește din disclosure închis, îl deschide prin trigger, verifică vizibilitatea și încadrarea panoului în viewport, apoi confirmă că fiecare alegere închide meniul și apelează ruta corectă. Profilurile acoperă lățimi de 280/414/760 px și text-rădăcină de 16/24 px. Acest contract validează adaptorul WEB și nu înlocuiește verificarea rasterizării native.
 
@@ -362,11 +362,12 @@ Rentz păstrează markup-ul, interacțiunea și stilul comun al meniului; `rentz
 
 | Acțiune | Disponibilitate |
 |---|---|
-| Istoricul jocului | Prima acțiune, inclusiv înaintea primei mâini confirmate. |
-| Rezultate | Numai după confirmarea mâinii, potrivit fazei native. |
-| Meniul principal | După rezultatele disponibile. |
-| Oprește Auto-play | Numai cât automatizarea este selectată. |
-| Nume | Ultima acțiune; nu schimbă jurnalul partidei. |
+| Istoricul scorului | Prima acțiune, chiar înaintea primei mâini confirmate. |
+| Scorul partidei | Disponibil în orice fază; afișează totalul curent pentru toate locurile. |
+| Oprește jocul automat | Apare numai cât Auto-play este selectat; stă după scor și înaintea profilului. |
+| Numele tău | Deschide setarea locală a numelui. |
+| Clasamente | Rezultate locale, persistente și ordonate după scorul final. |
+| Meniu principal | Ultima acțiune fixă. |
 
 - Deschiderea numelui invalidează callback-urile AI vechi și suspendă controllerul. Salvarea modifică profilul, iar închiderea reactivează aceeași sesiune; un răspuns întârziat nu dublează mutarea.
 - `HistoryAppearance.REGULAR_GROUPS` stabilește text normal și separatorul Whist de două unități logice, `#71846c`. Android folosește politica în widgetul comun și titlul dialogului; Web aplică proprietățile CSS exportate, fără suprascrieri locale de contrast sau grosime.

@@ -15,6 +15,12 @@ public class RentzText {
     public String startAutoPlayHand() { return text("Auto-play this hand", "Joacă automat mâna curentă"); }
     public String stopAutoPlayHand() { return text("Stop auto-play", "Oprește jocul automat"); }
     public String history() { return text("Score history", "Istoricul scorului"); }
+    public String scoreSheet() { return text("Score sheet", "Scorul partidei"); }
+    public String playerSettings() { return text("Your name", "Numele tău"); }
+    public String highestScores() { return text("High scores", "Clasamente"); }
+    public String currentScores(int hand) {
+        return text("Current scores · Hand " + hand, "Scor curent · Mâna " + hand);
+    }
     public String achievements() { return text("Achievements", "Realizări"); }
     public String training() { return text("Training", "Antrenament"); }
     public String close() { return text("Close", "Închide"); }

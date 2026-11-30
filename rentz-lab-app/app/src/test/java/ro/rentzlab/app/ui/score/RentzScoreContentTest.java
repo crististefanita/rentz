@@ -14,6 +14,40 @@ import java.util.Set;
 public final class RentzScoreContentTest {
     @Rule public final UiAuditRule audit = new UiAuditRule();
 
+    @Test public void liveScoreSheetIsAvailableBeforeTheFirstConfirmedHand() {
+        for (int players : List.of(3, 4, 5, 6)) for (var language : RentzUiText.Language.values()) {
+            var copy = new RentzUiText(language);
+            var names = java.util.stream.IntStream.range(0, players).mapToObj(seat -> "Player " + seat).toList();
+            var totals = java.util.stream.IntStream.range(0, players).map(seat -> 25 - seat * 20).boxed().toList();
+            var live = RentzScoreContent.liveContent(totals, names, copy);
+            String context = players + "/" + language;
+            audit.equal("Live sheet reuses the compact player/total widget contract " + context,
+                    List.of(copy.text("Player", "Jucător"), "Σ:"), live.columns().stream().map(column -> column.label()).toList());
+            audit.equal("Every seat keeps its identity and cumulative total before a scored hand " + context,
+                    java.util.stream.IntStream.range(0, players).mapToObj(seat -> List.of(names.get(seat), Integer.toString(totals.get(seat)))).toList(),
+                    live.rows().stream().map(row -> row.cells().stream().map(cell -> cell.text()).toList()).toList());
+            audit.rejects("No score can move to a missing seat " + context, IllegalArgumentException.class,
+                    () -> RentzScoreContent.liveContent(totals, names.subList(1, names.size()), copy));
+        }
+    }
+
+    @Test public void localRankingsUseTheSharedScoreTableAndKeepAiIdentityVisible() {
+        var entries = List.of(new ro.rentzlab.app.profile.RentzRankings.Entry("4:HARD:7", "Cristi", 120, false),
+                new ro.rentzlab.app.profile.RentzRankings.Entry("4:HARD:7", "Luca", 95, true));
+        for (var language : RentzUiText.Language.values()) {
+            var copy = new RentzUiText(language);
+            var table = RentzRankingsContent.table(entries, copy);
+            audit.equal("Rentz rankings retain the common three-column table model " + language,
+                    List.of("#", copy.text("Player", "Jucător"), "Σ:"),
+                    table.columns().stream().map(column -> column.label()).toList());
+            audit.equal("Local rank, scores and AI marker stay together " + language, List.of(
+                    List.of("1", "Cristi", "120"), List.of("2", "Luca" + copy.text(" · AI", " · IA"), "95")),
+                    table.rows().stream().map(row -> row.cells().stream().map(cell -> cell.text()).toList()).toList());
+        }
+        audit.rejects("Ranking table cannot exceed the shared local limit", IllegalArgumentException.class,
+                () -> RentzRankingsContent.table(java.util.Collections.nCopies(41, entries.get(0)), new RentzUiText(RentzUiText.Language.RO)));
+    }
+
     @Test public void detailPresenterIsSharedByBothAdaptersForEveryContractAndTableSize() {
         for (int players = 3; players <= 6; players++) for (boolean romanian : List.of(true, false)) {
             var copy = new ro.rentzlab.app.ui.copy.RentzText(romanian);
