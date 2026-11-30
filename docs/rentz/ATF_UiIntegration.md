@@ -354,12 +354,12 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 ## Meniul și aspectul istoricului
 
-`RentzGameMenu` urmează compoziția din Whist și API-ul comun `TableMenuContent.historyFirst`: Istoric, Scorul partidei, Oprește jocul automat (numai când Auto-play rulează), Numele tău, Clasamente și Meniu principal. `entries` serializată pentru WEB și elementele native sunt proiectate din aceeași listă de acțiuni; platformele furnizează doar callback-urile și ciclul de viață.
+`RentzGameMenu` folosește API-ul comun `TableMenuContent.historyFirst`, ca meniul Whist.
 
-În WEB, shell-ul comun Whist deține triggerul hamburger și panoul `.whist-navigation`; Rentz păstrează doar rutele și acțiunile specifice jocului. Verificarea de componentă pornește din disclosure închis, îl deschide prin trigger, verifică vizibilitatea și încadrarea panoului în viewport, apoi confirmă că fiecare alegere închide meniul și apelează ruta corectă. Profilurile acoperă lățimi de 280/414/760 px și text-rădăcină de 16/24 px. Acest contract validează adaptorul WEB și nu înlocuiește verificarea rasterizării native.
-
-Rentz păstrează markup-ul, interacțiunea și stilul comun al meniului; `rentz.css` adaugă doar o limită pentru lățimea maximă a panoului, astfel încât o scenă fixă să nu depășească viewportul la text mărit. Etichetele se împachetează în panou, iar testul verifică încadrarea în fiecare profil compact.
-
+- Acțiunile native și intrările serializate pentru WEB folosesc aceeași ordine și etichete.
+- Platformele conectează callback-urile și ciclul de viață; regulile și destinațiile rămân ale Rentz.
+- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; `rentz.css` limitează numai lățimea panoului pentru viewporturi înguste și text mărit.
+- Componentele pornesc cu meniul închis, validează disclosure-ul, încadrarea panoului și apelarea fiecărei rute la 280/414/760 px și text-rădăcină 16/24 px.
 | Acțiune | Disponibilitate |
 |---|---|
 | Istoricul scorului | Prima acțiune, chiar înaintea primei mâini confirmate. |

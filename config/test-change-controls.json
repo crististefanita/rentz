@@ -113,13 +113,13 @@
       "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects the Rentz-only list-scroll reset before shared pagination, leaves the shared fitter untouched and passes the full Pages component audit."
     },
     {
-      "proof": "Rentz browser-rendering component audit and browser viewport acceptance.",
-      "reason": "Protect Rentz marker alignment and the bounded achievements catalogue across viewport geometry and page navigation.",
+      "proof": "Rentz browser-rendering component Extent and browser menu/photo verification.",
+      "reason": "Guard the shared Whist history-first route order and localized Rentz labels in the browser adapter.",
       "path": "atf-ui-browser/pages/verify-rentz-ui.mjs",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "1ecbdba3210c5c1bc62e0f58cfe3d9ba8fd16f5a0836265129ac73e134762586",
+      "sha256": "aa66d0a2edb826517a2dfb28cd98a0e7ecad7607d148dc154bd7c28811a3183d",
       "criterion": "The rendered empty slot is centered without affecting played faces; achievements retain readable width, visible title/pagination/close controls, scroll only the long list, and reset that list on page navigation."
     },
     {
@@ -291,6 +291,36 @@
       "owner": "Rentz release documentation governance",
       "sha256": "aae4f1f9ef6cfd2ea3c64221ed317ca6c7fd577ce9c00a5105ec8ca5446d1470",
       "criterion": "RAG accepts exactly one localized game section and still enforces the exact APK, browser, documentation links, and no extra release links."
+    },
+    {
+      "proof": "Android component Extent for local Rentz rankings.",
+      "reason": "Protect local ranking idempotence, stable seat/name/AI identity, persistence, ordering, supported table sizes and the shared top-40 bound.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/profile/RentzRankingsTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz profile component governance",
+      "sha256": "987b1dea200ac219e2753ff0e9b5bfaa4904a19977afa1970bb74eb987b04fdf",
+      "criterion": "A completed match is stored once, recreated adapters retain rows, scores sort descending with identity intact, malformed/incomplete matches and unsupported seats are refused, and the configured top-40 limit holds."
+    },
+    {
+      "proof": "Android component Extent for the native Rentz game menu.",
+      "reason": "Protect Whist history-first menu parity, localized labels, fixed route order and conditional Auto-play stop behavior.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameMenuComponentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz menu component governance",
+      "sha256": "e352836bb1338478bc51bceb523089ce852ca93b4c63fb681ad608f39e4c47ea",
+      "criterion": "RO/EN descriptors preserve history, score, conditional stop-auto, profile, rankings and home order; only active Auto-play shows stop-auto, every item calls its matching route and building the menu has no side effects."
+    },
+    {
+      "proof": "Android component Extent for score sheet, history and ranking projections.",
+      "reason": "Protect Rentz-specific score symbols and shared score widgets across 3–6 seats and both adapters.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz score component governance",
+      "sha256": "ce01460a8df5c95703e5eefc5c118aee9ee47b376a1f3b37af1360cf823a3295",
+      "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused."
     }
   ]
 }
