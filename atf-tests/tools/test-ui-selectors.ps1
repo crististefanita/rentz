@@ -50,11 +50,12 @@ try{
     $rejected=$false;try{$null=Get-RentzTapTarget -Nodes @($ambiguous.SelectNodes('//node')) -Label 'Choice'}catch{$rejected=$_.Exception.Message-like'Ambiguous native control:*'}
     Check 'Two matching targets fail rather than choosing one' $true $rejected
 
-    function NavigationFrame([string]$Label='', [string]$Package='ro.rentzlab.app.uisanity', [switch]$Disabled, [switch]$Duplicate, [switch]$TwoScrolls){
+    function NavigationFrame([string]$Label='', [string]$Package='ro.rentzlab.app.uisanity', [switch]$Disabled, [switch]$Duplicate, [switch]$TwoScrolls, [int]$Page=0){
         $button=if($Label){'<node text="'+$Label+'" class="android.widget.Button" package="'+$Package+'" enabled="'+$(if($Disabled){'false'}else{'true'})+'" clickable="true" bounds="[20,120][300,170]"/>'}else{''}
         $extra=if($Duplicate){$button}else{''}
+        $pageMarker='<node text="Page '+$Page+'" class="android.widget.TextView" package="'+$Package+'" enabled="true" clickable="false" bounds="[20,180][300,220]"/>'
         $other=if($TwoScrolls){'<node class="android.widget.ScrollView" package="'+$Package+'" enabled="true" scrollable="true" bounds="[0,300][320,640]"/>'}else{''}
-        [xml]('<hierarchy><node class="android.widget.ScrollView" package="'+$Package+'" enabled="true" scrollable="true" bounds="[0,0][320,640]">'+$button+$extra+'</node>'+$other+'</hierarchy>')
+        [xml]('<hierarchy><node class="android.widget.ScrollView" package="'+$Package+'" enabled="true" scrollable="true" bounds="[0,0][320,640]">'+$button+$extra+$pageMarker+'</node>'+$other+'</hierarchy>')
     }
     $bindings=@(NativeMenuBindings ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run-shared-ui-sanity.ps1'))))
     Check 'The current menu routes once to the native Score sheet action' 1 @($bindings|Where-Object{$_-ceq'Score sheet'}).Count
@@ -81,6 +82,16 @@ try{
     Check 'A below-viewport score action is discovered through the real selector' 'View table' $found.text
     Check 'A delayed hierarchy does not cause a second gesture' 'forward' ($nav.gestures-join',')
     Check 'A delayed hierarchy is re-observed before navigating again' 3 $nav.reads
+
+    $nav=@{reads=0;page=0;gestures=[Collections.Generic.List[string]]::new()}
+    $found=Find-RentzVisibleControl -Label 'View table' -MaxScrolls 8 -Deadline ([datetime]::UtcNow.AddSeconds(5)) -ReadUi {
+        param($deadline)$nav.reads++;$frame=if($nav.page-ge5){NavigationFrame 'View table' -Page $nav.page}else{NavigationFrame -Page $nav.page};@($frame.SelectNodes('//node'))
+    } -Scroll {
+        param($viewport,$direction)$nav.gestures.Add($direction);if($direction-ceq'forward'){$nav.page++}else{$nav.page--}
+    } -Pause {param($ms)}
+    Check 'A lower score action remains reachable after five changing page views' 'View table' $found.text
+    Check 'Long score-page navigation stays forward until the control is visible' 'forward,forward,forward,forward,forward' ($nav.gestures-join',')
+    Check 'Long score-page navigation remains within the declared scroll budget' $true ($nav.gestures.Count-le8)
 
     $nav=@{reads=0;back=$false;gestures=[Collections.Generic.List[string]]::new()}
     $found=Find-RentzVisibleControl -Label 'Scoring details' -Deadline ([datetime]::UtcNow.AddSeconds(5)) -ReadUi {

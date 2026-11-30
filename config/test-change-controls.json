@@ -69,8 +69,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "d6e52a800191ef8b44eee091e58d294694e4aae35404c15e13c9dfbd799486a3",
-      "criterion": "Tap uses a finite 50-second deadline; the Rentz menu route uses Score sheet; compact Next hand is centered, has a 48dp target, and stays within 220dp width."
+      "sha256": "0756137516587aa0bc997988f32f19c7294335806998775815ddf7bdb9d0dd4a",
+      "criterion": "Tap uses a finite deadline and a bounded per-call scroll budget; the Rentz menu route uses Score sheet; Next hand is centered and at most 220dp wide on both the settled score page and table, with a 48dp native hit target."
     },
     {
       "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
@@ -79,8 +79,18 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "db6db0c6a9a6f51ae333e4838c1dbe037c39168f17673705f16a6661d02268ec",
-      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Score history, rejects Results and the obsolete Game history alias, and emits 109 distinct comparisons in its audit receipt."
+      "sha256": "9188e0a55434b37e9b82e111391c051ccef36a94a48768c88f1a1b9d8faab5fb",
+      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Score history, rejects Results and the obsolete Game history alias, traverses five changing score-page views within budget, and emits 112 distinct comparisons."
+    },
+    {
+      "proof": "RentzUiOracle.psm1 and the offline selector component Extent.",
+      "reason": "Keep score-page action discovery bounded while allowing deeper scroll traversal to reach the actual native control.",
+      "path": "rentz-reference/tools/RentzUiOracle.psm1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Android UI selector contract",
+      "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490",
+      "criterion": "Find-RentzVisibleControl continues in the current direction until the control, an unchanged scroll edge, the deadline, or the declared finite gesture budget is reached; it does not reverse after a fixed three gestures."
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",
@@ -89,8 +99,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "840ad270111d0350e06f950e9313800a92e061c18d175d57a042a61e03b18320",
-      "criterion": "Offline qualified-runtime control requires all 109 selector comparisons to be distinct and passing."
+      "sha256": "27027418817c18d00771aadb94f943ccc9b1825ca9c5c1b04cf96a521cadf3c7",
+      "criterion": "Offline qualified-runtime control requires all 112 selector comparisons to be distinct and passing."
     },
     {
       "proof": "DocumentationContractTest and full component-suite Extent.",
@@ -209,8 +219,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "bb9d3bfe57773f354197a006ecc7e280f3016868f4ec1c54b4d0bf4faf050ba4",
-      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, visually inset, and retains a 48dp target across 3–6 seats and qualified profiles."
+      "sha256": "317b172b4c84195ff463b6b6538749cae539388ec4ae8e786c57bfc2d2482f2e",
+      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
       "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",
