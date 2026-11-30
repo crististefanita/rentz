@@ -69,7 +69,7 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "1fabf0a005d7dd27cd349441d4e6e144f52517555fa70a03b7ad0a175512f84f",
+      "sha256": "d6e52a800191ef8b44eee091e58d294694e4aae35404c15e13c9dfbd799486a3",
       "criterion": "Tap uses a finite 50-second deadline; the Rentz menu route uses Score sheet; compact Next hand is centered, has a 48dp target, and stays within 220dp width."
     },
     {
@@ -79,8 +79,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "0f271818c997df066b07aecacb74f8d79c387915a0c73cb25d96d0444b9afddd",
-      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Game history, rejects Results, and emits 109 distinct comparisons in its audit receipt."
+      "sha256": "db6db0c6a9a6f51ae333e4838c1dbe037c39168f17673705f16a6661d02268ec",
+      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Score history, rejects Results and the obsolete Game history alias, and emits 109 distinct comparisons in its audit receipt."
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",

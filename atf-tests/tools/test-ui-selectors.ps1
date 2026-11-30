@@ -22,7 +22,7 @@ function NativeMenuBindings([string]$Source) {
     for($index=0;$index-lt$taps.Count-1;$index++){
         if($taps[$index].CommandElements.Count-lt2-or$taps[$index].CommandElements[1].Extent.Text-cne"'Options'"){continue}
         $label=$taps[$index+1].CommandElements[1].Extent.Text.Trim("'")
-        if($label-notin@('Score sheet','Game history','Main menu')){throw "Unknown or obsolete native game-menu binding: $label"}
+        if($label-notin@('Score sheet','Score history','Main menu')){throw "Unknown or obsolete native game-menu binding: $label"}
         $labels.Add($label)
     }
     return $labels.ToArray()
@@ -58,16 +58,16 @@ try{
     }
     $bindings=@(NativeMenuBindings ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run-shared-ui-sanity.ps1'))))
     Check 'The current menu routes once to the native Score sheet action' 1 @($bindings|Where-Object{$_-ceq'Score sheet'}).Count
-    Check 'Both in-game history routes use Game history' 2 @($bindings|Where-Object{$_-ceq'Game history'}).Count
+    Check 'Both in-game history routes use Score history' 2 @($bindings|Where-Object{$_-ceq'Score history'}).Count
     $nativeRunner=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run-shared-ui-sanity.ps1'))
     $tapDeadline=NativeTapDeadlineSeconds $nativeRunner
     Check 'Tap wait covers the 45-second ADB hierarchy command with five-second margin' $true ($tapDeadline-ge50)
     Check 'Tap wait remains bounded to at most 60 seconds' $true ($tapDeadline-le60)
-    foreach($obsolete in @('Results','Hand score','Score history')){
+    foreach($obsolete in @('Results','Hand score','Game history')){
         $refused=$false;try{$null=NativeMenuBindings "Tap 'Options'; Tap '$obsolete'"}catch{$refused=$_.Exception.Message-like'Unknown or obsolete native game-menu binding:*'}
         Check "Legacy menu command $obsolete is refused" $true $refused
     }
-    foreach($label in @('Score sheet','Game history')){
+    foreach($label in @('Score sheet','Score history')){
         $frame=NavigationFrame $label
         $target=Get-RentzTapTarget -Nodes @($frame.SelectNodes('//node')) -Label $label
         Check "Current menu command $label resolves its actual enabled button" '[20,120][300,170]' $target.bounds
