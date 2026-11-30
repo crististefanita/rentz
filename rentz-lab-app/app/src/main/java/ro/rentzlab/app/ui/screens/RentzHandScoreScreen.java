@@ -7,7 +7,9 @@ import android.graphics.Typeface;
 import android.graphics.drawable.InsetDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import java.util.List;
 import ro.cardtable.ui.screens.ScreenViews;
@@ -75,9 +77,29 @@ public final class RentzHandScoreScreen {
         button.setBackground(new InsetDrawable(button.getBackground(), views.dp(metrics.visualInsetDp()),
                 views.dp(metrics.visualInsetDp()), views.dp(metrics.visualInsetDp()),
                 views.dp(metrics.visualInsetDp())));
+        button.setClickable(false);
+        button.setFocusable(false);
+        button.setOnClickListener(null);
+        button.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+
+        var target = new FrameLayout(views.activity());
+        target.setContentDescription(label);
+        target.setFocusable(true);
+        target.setClickable(true);
+        target.setEnabled(enabled);
+        target.setOnClickListener(view -> action.run());
+        target.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(Button.class.getName());
+            }
+        });
+        target.addView(button, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+
         var params = new LinearLayout.LayoutParams(views.dp(metrics.widthDp()), views.dp(metrics.touchHeightDp()));
         params.gravity = Gravity.CENTER_HORIZONTAL;
         params.setMargins(0, views.dp(8), 0, views.dp(3));
-        page.addView(button, params);
+        page.addView(target, params);
     }
 }
