@@ -80,7 +80,7 @@ public final class RentzHandScoreScreen {
         button.setClickable(false);
         button.setFocusable(false);
         button.setOnClickListener(null);
-        button.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        button.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
 
         var target = new FrameLayout(views.activity());
         target.setContentDescription(label);
