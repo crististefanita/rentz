@@ -28,6 +28,7 @@ public final class RentzBrowserComponentTest {
         setupSupportsEveryTableSize();
         checks += ro.cardtable.browser.BrowserSessionRentzContractTest.run();
         browserPaletteDefinesTheSharedShellTheme();
+        mainMenuDedicationUsesTheSharedPhotoWithLocalizedSantaText();
         browserRulesStayAlignedWithRentzScoring();
         contractChoicesFollowTheSelectedLanguage();
         browserNameMatchesNativeProfileContract();
@@ -177,6 +178,16 @@ public final class RentzBrowserComponentTest {
         var en = new RentzBrowser(() -> 1L).interfaceCopy("en");
         truth("English rules expose the 6-player finishing row",
                 ruleBody(en, "Rentz finishing awards").contains("6 players: +300 / +150 / +75 / +50 / +25 / 0"));
+    }
+
+    private static void mainMenuDedicationUsesTheSharedPhotoWithLocalizedSantaText() {
+        var browser = new RentzBrowser(() -> 1L);
+        var romanian = browser.interfaceCopy("ro");
+        equal("Romanian menu uses the Christmas dedication", "Pentru Teo.. de Moș Crăciun :)", romanian.get("homeDedication"));
+        equal("Romanian dedication keeps the shared photo alternative", "Pisică", romanian.get("homeDedicationPhoto"));
+        var english = browser.interfaceCopy("en");
+        equal("English menu uses the Christmas dedication", "For Teo.. from Santa Claus :)", english.get("homeDedication"));
+        equal("English dedication keeps the shared photo alternative", "Cat", english.get("homeDedicationPhoto"));
     }
 
     private static String ruleBody(Map<String, Object> copy, String title) {

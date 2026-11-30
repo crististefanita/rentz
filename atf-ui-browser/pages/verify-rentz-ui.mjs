@@ -166,6 +166,9 @@ check("sequence cards remain display-only like the native Android board", 0,
 check("played card stays visible as a tile", 1,
   panel.children[1].children.filter(child => child.className.includes("played")).length);
 check("opening card is marked", true, panel.children[0].children.some(child => child.className.includes("opening")));
+check("opening rank is marked for the same center anchor as empty dots", true,
+  panel.children[0].children[3].className.includes("centered-marker")
+    && panel.children[0].children[3].className.includes("opening-marker"));
 check("sequence adds no suit badge absent from the native board", false,
   panel.children.some(child => child.className === "rentz-suit-symbol"));
 check("opening slot shows only its rank before it is played", "Q", panel.children[0].children[3].textContent);
@@ -230,6 +233,26 @@ const denseLayout = applyRentzSequenceLayout(densePanel, 280, 235, 1, 320, 248);
 const emptyMarker = densePanel.children[1].children[0];
 check("unplayed Rentz card location has a dedicated centered-marker class", true,
   emptyMarker.className.includes("empty-marker"));
+check("unplayed Rentz card location shows the centered slot dot", "·", emptyMarker.textContent);
+for (const [players, rank] of [[3, "Q"], [4, "J"], [5, "10"], [6, "9"]]) {
+  const columns = players * 2;
+  const firstRank = denseRanks.length - columns;
+  const openingColumn = denseRanks.indexOf(rank) - firstRank;
+  const rows = ["♣", "♦", "♥", "♠"].map((suit, suitIndex) => ({
+    suit,
+    cells: denseRanks.slice(firstRank).map((value, column) => ({
+      label: `${value}${suit}`, legal: false, action: "", opening: column === openingColumn,
+      played: suitIndex === 2 && column === 2,
+    })),
+  }));
+  const rendered = rentzSequence(rows, element, "ro");
+  const anchor = rendered.children[0].children[openingColumn];
+  check(`${players}-seat ${rank} opening rank uses the centered marker class`, true,
+    anchor.className.includes("centered-marker") && anchor.className.includes("opening-marker"));
+  check(`${players}-seat played cards retain the card-index class`, true,
+    rendered.children[2].children[2].className.includes("played")
+      && !rendered.children[2].children[2].className.includes("centered-marker"));
+}
 const fourSeatRows = denseRows.map(row => ({ ...row, cells: row.cells.slice(0, 8) }));
 const fourSeatPanel = rentzSequence(fourSeatRows, element, "ro");
 applyRentzSequenceLayout(fourSeatPanel, 280, 235, 1, 320, 248);
@@ -247,7 +270,9 @@ check("opening rank remains plain text rather than a fabricated card face", "9",
 check("covered empty slots disappear only when native cards overlap", "",
   densePanel.children[1].children[3].textContent);
 const rentzCss = readFileSync(new URL("./web/rentz.css", import.meta.url), "utf8");
-const markerRule = rentzCss.match(/\.rentz-sequence-cell\.empty-marker[^{}]*\{([^}]*)\}/)?.[1] ?? "";
+const slotRule = rentzCss.match(/\.rentz-sequence-cell:not\(\.played\)\s*\{([^}]*)\}/)?.[1] ?? "";
+const markerRuleMatch = rentzCss.match(/\.rentz-sequence-cell\.centered-marker:not\(\.played\)\s*\{([^}]*)\}/);
+const markerRule = markerRuleMatch?.[1] ?? "";
 check("Rentz location marker is centered inside its visible card index", true,
   markerRule.includes("align-items: center;") && markerRule.includes("justify-content: center;")
     && markerRule.includes("text-align: center;"));

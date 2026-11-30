@@ -103,24 +103,24 @@
       "criterion": "The infrastructure collection verifies the Romanian overview, stack values and source links against project declarations."
     },
     {
-      "proof": "Rentz Pages build component Extent and browser adapter source check",
-      "reason": "Keep the local WEB adapter build aligned with the exact delivered Card Table Browser 0.6 shell import and layout DTO contract.",
+      "proof": "Rentz Pages component Extent and browser menu photo verification.",
+      "reason": "Build the self-contained Rentz WEB package with the shared J4 photo bytes and verify the packaged image plus shell contract.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "ce42824ffcc84259663227ced3f0dd3aec48557ccbf44ce5a1cd83b3d092aa20",
-      "criterion": "The build binds Rentz to the exact delivered shell anchors and verifies the shared card-space adapter before emitting browser assets."
+      "sha256": "4f58e031b7266666c3dbdbfbd8ffb8b084bd635cf942cc888dcb6e91e8c7467d",
+      "criterion": "The browser package contains byte-identical menu-footer.png from the J4 source, verifies its SHA-256, and passes the full Pages component audit."
     },
     {
-      "proof": "Rentz browser rendering component checks and Browser component Extent",
-      "reason": "Verify empty Rentz sequence markers center in the visible card column while played ranks and suits retain their card-corner index across viewport profiles.",
+      "proof": "Rentz browser-rendering component audit and MCP visual acceptance.",
+      "reason": "Protect centered empty/opening Rentz markers on both axes across the CSS cascade and keep played-card faces outside the marker rule.",
       "path": "atf-ui-browser/pages/verify-rentz-ui.mjs",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "7974377a927fc6e3c03f9fd1f4c3be84ed1459dc49d976e9bdd16988c6d18071",
-      "criterion": "The DOM marker class and centered CSS alignment pass at 3–6 seats and compact/tall profiles; index labels, overlap and viewport-fit contracts remain green."
+      "sha256": "23a728ab5f75e21a734a676394bcaee9e7d08f0869668a04a960952d7c596b50",
+      "criterion": "The rendered empty slot is a dot; marker centering applies within the visible rank cell horizontally and vertically, remains centered when indices are not stacked, and does not affect played faces."
     },
     {
       "proof": "RentzCardSpaceTest and Android JVM Extent",

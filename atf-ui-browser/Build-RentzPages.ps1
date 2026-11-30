@@ -229,7 +229,7 @@ if ($rentzStyleLinks -ne 1) { throw "Rentz page must load its adapter stylesheet
 [IO.File]::WriteAllText($index, $html, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText((Join-Path $site '.nojekyll'), '', [Text.UTF8Encoding]::new($false))
 
-foreach ($required in @('index.html', 'rentz-engine.mjs', 'engine-worker.mjs', 'local-transport.mjs', 'rentz-ui.mjs', 'rentz-score.mjs', 'rentz.css', 'table.mjs', 'hand-feedback.mjs', 'card-suits.woff2', 'card-suits-OFL.txt')) {
+foreach ($required in @('index.html', 'rentz-engine.mjs', 'engine-worker.mjs', 'local-transport.mjs', 'rentz-ui.mjs', 'rentz-score.mjs', 'rentz.css', 'table.mjs', 'hand-feedback.mjs', 'card-suits.woff2', 'card-suits-OFL.txt', 'menu-footer.png')) {
     if (!(Test-Path -LiteralPath (Join-Path $site $required))) { throw "Rentz Pages output is missing $required" }
 }
 foreach ($script in @('rentz-ui.mjs', 'table.mjs', 'engine-worker.mjs', 'local-transport.mjs')) {
@@ -299,6 +299,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Rentz sequence renderer component verification
 if ($LASTEXITCODE -ne 0) { throw 'Rentz transient event transport verification failed.' }
 & node (Join-Path $pages 'package-assets.mjs') $site
 if ($LASTEXITCODE -ne 0) { throw 'Browser asset graph versioning failed.' }
+& node (Join-Path $pages 'verify-menu-dedication.mjs') $site
+if ($LASTEXITCODE -ne 0) { throw 'Rentz Christmas menu photo verification failed.' }
 & node (Join-Path $pages 'verify-pages-assets.mjs') $site
 if ($LASTEXITCODE -ne 0) { throw 'Published browser asset graph verification failed.' }
 & node (Join-Path $pages 'verify-rentz-ui.mjs') $nativeMetrics $tableScript `

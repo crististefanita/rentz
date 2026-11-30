@@ -105,7 +105,7 @@
   justify-content: flex-start;
   text-align: left;
 }
-.rentz-sequence-cell.empty-marker:not(.played) {
+.rentz-sequence-cell.centered-marker:not(.played) {
   align-items: center;
   justify-content: center;
   text-align: center;

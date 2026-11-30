@@ -11,6 +11,8 @@ param(
 $root = [IO.Path]::GetFullPath($WorkRoot)
 $null = New-Item -ItemType Directory -Force -Path $root
 $checkout = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$menuFooter = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'pages/web/menu-footer.png'))
+if (!(Test-Path -LiteralPath $menuFooter -PathType Leaf)) { throw 'The Rentz WEB menu photo is missing.' }
 $sourcePrefix = $checkout.TrimEnd([char[]]@('/', '\')) + [IO.Path]::DirectorySeparatorChar
 if (($root.Equals($checkout, [StringComparison]::OrdinalIgnoreCase)) -or
         ($root.StartsWith($sourcePrefix, [StringComparison]::OrdinalIgnoreCase))) {
@@ -80,8 +82,12 @@ if (!(Test-Path -LiteralPath $generatedAchievementCatalog)) { throw 'Generated R
 $sources += $generatedAchievementCatalog
 $main = 'ro.rentzlab.browser.RentzBrowser'
 if ($BrowserRoot) {
-    & (Join-Path $BrowserRoot 'Start-CardTableBrowser.ps1') -WorkRoot $WorkRoot -GameRoot $checkout `
-        -JavaInputs $sources -Libraries @($JsonLibrary) -MainClass $main -Port $Port -ListenAddress $ListenAddress -BuildOnly:$BuildOnly
+    $previousMenuFooter = $env:RENTZ_BROWSER_MENU_FOOTER
+    try {
+        $env:RENTZ_BROWSER_MENU_FOOTER = $menuFooter
+        & (Join-Path $BrowserRoot 'Start-CardTableBrowser.ps1') -WorkRoot $WorkRoot -GameRoot $checkout `
+            -JavaInputs $sources -Libraries @($JsonLibrary) -MainClass $main -Port $Port -ListenAddress $ListenAddress -BuildOnly:$BuildOnly
+    } finally { $env:RENTZ_BROWSER_MENU_FOOTER = $previousMenuFooter }
     return
 }
 $library = & (Join-Path $PSScriptRoot 'Verify-CardTableBrowser.ps1') -Version '0.6' `
@@ -113,7 +119,7 @@ $runtime = @($classes, $library, $JsonLibrary) -join [IO.Path]::PathSeparator
 if ($BuildOnly) { $runtime; return }
 try {
     $env:JAVA_TOOL_OPTIONS = (($previousJavaOptions, "-Djava.io.tmpdir=$javaTemp" | Where-Object { $_ }) -join ' ')
-    & java -cp $runtime $main '-' $ListenAddress $Port
+    & java -cp $runtime $main '-' $ListenAddress $Port $menuFooter
 } finally {
     $env:JAVA_TOOL_OPTIONS = $previousJavaOptions
 }

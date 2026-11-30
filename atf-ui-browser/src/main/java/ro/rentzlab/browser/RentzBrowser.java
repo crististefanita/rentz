@@ -1,6 +1,8 @@
 package ro.rentzlab.browser;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -41,7 +43,13 @@ public final class RentzBrowser implements BrowserGame {
     }
 
     public static void main(String[] args) throws Exception {
-        BrowserServer.launch(new RentzBrowser(RandomGenerator.getDefault()::nextLong), args);
+        if (args.length != 3 && args.length != 4) {
+            throw new IllegalArgumentException("Expected game, listen address, port, and optional menu image.");
+        }
+        String[] serverArgs = Arrays.copyOf(args, 3);
+        String imageArgument = args.length == 4 ? args[3] : System.getenv("RENTZ_BROWSER_MENU_FOOTER");
+        Path menuFooter = imageArgument == null || imageArgument.isBlank() ? null : Path.of(imageArgument);
+        BrowserServer.launch(new RentzBrowser(RandomGenerator.getDefault()::nextLong), serverArgs, menuFooter);
     }
 
     @Override public String title() { return "Rentz Lab"; }
@@ -215,6 +223,8 @@ public final class RentzBrowser implements BrowserGame {
                 "schedule", schedule, "romanian", false, "extras", List.of()));
         return Map.ofEntries(
                 entry("language", ro ? "Limba" : "Language"), entry("home", "Rentz Lab"),
+                entry("homeDedication", ro ? "Pentru Teo.. de Moș Crăciun :)" : "For Teo.. from Santa Claus :)"),
+                entry("homeDedicationPhoto", ro ? "Pisică" : "Cat"),
                 entry("newGame", ro ? "Partidă nouă" : "New match"), entry("resume", ro ? "Continuă partida" : "Resume match"),
                 entry("setup", ro ? "Setări de joc" : "Game setup"), entry("start", ro ? "Începe partida" : "Start match"),
                 entry("back", copy.back()), entry("name", ro ? "Numele tău" : "Your name"),

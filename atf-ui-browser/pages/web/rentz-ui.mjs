@@ -311,7 +311,7 @@ export function rentzSequence(rows, element, language, arrival = null) {
     for (const cell of cells) {
       const color = cell.played
         ? (/[♥♦]$/.test(cell.label) ? " red" : " black") : "";
-      const marker = !cell.played && !cell.opening ? " empty-marker" : "";
+      const marker = !cell.played ? " centered-marker" + (cell.opening ? " opening-marker" : " empty-marker") : "";
       const style = "rentz-sequence-cell" + color + (cell.played ? " played" : "")
         + (cell.opening ? " opening" : "") + marker;
       const tile = element("span", cell.played ? cell.label : (cell.opening ? cell.label.slice(0, -1) : "·"), style);
