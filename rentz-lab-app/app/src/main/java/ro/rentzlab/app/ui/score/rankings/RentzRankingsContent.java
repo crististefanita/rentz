@@ -1,9 +1,10 @@
-package ro.rentzlab.app.ui.score;
+package ro.rentzlab.app.ui.score.rankings;
 
 import java.util.List;
 import ro.cardtable.ui.score.ScoreTableContent;
 import ro.rentzlab.app.profile.RentzRankings;
 import ro.rentzlab.app.ui.copy.RentzText;
+import ro.rentzlab.app.ui.score.RentzScoreContent;
 
 /** Rentz-owned row labels over the shared score-table widget model. */
 public final class RentzRankingsContent {

@@ -4,6 +4,7 @@ import org.junit.*;
 import ro.rentzlab.app.testing.*;
 import ro.rentzlab.app.GameSession;
 import ro.rentzlab.app.ui.copy.RentzUiText;
+import ro.rentzlab.app.ui.score.rankings.RentzRankingsContent;
 import ro.rentzlab.ai.RentzPlayer;
 import ro.rentzlab.core.*;
 import java.util.ArrayList;

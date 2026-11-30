@@ -21,7 +21,7 @@ import ro.rentzlab.app.ui.navigation.*;
 import ro.rentzlab.app.ui.profile.*;
 import ro.rentzlab.app.ui.screens.*;
 import ro.rentzlab.app.ui.score.RentzScoreContent;
-import ro.rentzlab.app.ui.score.RentzRankingsContent;
+import ro.rentzlab.app.ui.score.rankings.RentzRankingsContent;
 import ro.rentzlab.app.profile.RentzRankings;
 import ro.rentzlab.app.ui.table.*;
 import ro.rentzlab.app.ui.window.WindowContent;
