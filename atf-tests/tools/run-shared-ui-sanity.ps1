@@ -622,6 +622,19 @@ function RentzSequenceChecks($nodes,$state){
     foreach($row in $rows){Check "One rank slot per card in suit row $row" (2*$state.view.players) @($cells|Where-Object{(Bounds $_)[1]-eq$row}).Count}
     $played=@($cells|Where-Object{$_.description-notlike'Empty slot *'})
     Check 'Publicly played cards match the actor board exactly' $state.view.board.Count $played.Count
+    if($state.view.phase-eq'DEAL_END'){
+        $next=@($nodes|Where-Object{$_.description-ceq'Next hand'-and$_.enabled-eq'true'-and$_.clickable-eq'true'})
+        Check 'A completed Rentz table exposes one enabled Next hand action' 1 $next.Count
+        if($next.Count-eq1-and$CompactConsecutive){
+            $box=Bounds $next[0];$scale=[double]$effectiveDisplay.density/160
+            Check 'Compact Next hand keeps its 48dp touch target' ([int][Math]::Round(48*$scale)) ($box[3]-$box[1])
+            Check 'Compact Next hand is capped at the refined 220dp width' $true (($box[2]-$box[0])-le[int][Math]::Round(220*$scale))
+            if($board.Count-eq1){
+                $centerOffset=[Math]::Abs(($box[0]+$box[2])-($boardBox[0]+$boardBox[2]))
+                Check 'Compact Next hand stays centered in the Rentz table' $true ($centerOffset-le2)
+            }
+        }
+    }
     $widths=@($cells|ForEach-Object{$box=Bounds $_;$box[2]-$box[0]})
     $heights=@($cells|ForEach-Object{$box=Bounds $_;$box[3]-$box[1]})
     $measurement=if($widths.Count){"$([int](($widths|Measure-Object -Minimum).Minimum))–$([int](($widths|Measure-Object -Maximum).Maximum)) px wide; $([int](($heights|Measure-Object -Minimum).Minimum))–$([int](($heights|Measure-Object -Maximum).Maximum)) px high"}else{'no native slot bounds'}
@@ -1003,7 +1016,14 @@ function RunConsecutiveSubgames($state,[string]$journalFile){
                 RentzSequenceChecks $captured $terminal
             }
         }
-        if($contract-eq'RENTZ'){Tap 'Options';Tap 'Results'}
+        if($contract-eq'RENTZ'){
+            Tap 'Options';Tap 'Score sheet'
+            Observe "Subgame $deal score sheet opens from the shared game menu" {param($captured)
+                Check 'The native score sheet title is visible' 1 @($captured|Where-Object text -CEQ 'Score sheet').Count
+                Check 'The score sheet identifies the completed hand' 1 @($captured|Where-Object text -CEQ "Current scores · Hand $($terminal.view.handNumber)").Count
+            }
+            Tap 'Close'
+        }
         $startTitle="Consecutive subgame $deal starts: $contract"
         $moveTitle="Subgame $deal first human move remains visible"
         $completeTitle="Subgame $deal completed: $contract"

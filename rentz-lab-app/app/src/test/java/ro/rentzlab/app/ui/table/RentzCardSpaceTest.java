@@ -61,6 +61,24 @@ public final class RentzCardSpaceTest {
         }
     }
 
+    @Test public void nextHandActionLooksCompactButKeepsTheSharedTouchTargetAcrossViewports() {
+        for (int players = 3; players <= 6; players++) {
+            for (var window : List.of(COMPACT, TALL, LARGE_TEXT, SHORT, SHARED_COMPACT,
+                    SHARED_COMPACT_LARGE_TEXT, SHARED_TALL_LARGE_TEXT, SHARED_TABLET)) {
+                int tableWidth = Math.min(760, Math.max(240, window.width() - 40));
+                var action = RentzCardSpace.nextHandAction(tableWidth);
+                assertTrue("Next hand stays inside the " + players + "-seat table / " + window,
+                        action.widthDp() <= tableWidth);
+                assertEquals("The action width is capped for the available table", Math.min(220, tableWidth),
+                        action.widthDp());
+                assertEquals("The touch target remains 48dp at " + players + " seats", 48, action.touchHeightDp());
+                assertEquals("The visible fill is inset without shrinking the touch target", 40, action.visualHeightDp());
+                assertEquals("The continuation label uses a quieter shared-sized role", 12, action.labelSp());
+            }
+        }
+        assertThrows(IllegalArgumentException.class, () -> RentzCardSpace.nextHandAction(0));
+    }
+
     @Test public void theRecordedSecondHandCanLayOutAndCompleteTheOpponentChoice() {
         var session = new GameSession(4, 1794214887269L, RentzPlayer.Difficulty.NORMAL);
         session.apply(new GameSession.Command(GameSession.Action.REVEAL, 0, null, null, false));

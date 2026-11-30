@@ -64,33 +64,33 @@
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
-      "reason": "Give native UI action lookup enough bounded time to receive a slow but successful Android hierarchy dump; observed 39-second dump exceeded the prior 30-second tap budget while remaining below the existing ADB command cap.",
+      "reason": "Keep the consecutive-game runner bound to the actual shared Rentz menu and qualify the compact Next hand affordance from rendered native bounds.",
       "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "739c584cd74babab13a62e82c0c5e5ecc3146f033cc2a4ad92ea3ce443d3b0f8",
-      "criterion": "Tap uses a finite 50-second deadline, at least five seconds beyond the 45-second ADB command cap; ADB transport limits and application behavior remain unchanged."
+      "sha256": "1fabf0a005d7dd27cd349441d4e6e144f52517555fa70a03b7ad0a175512f84f",
+      "criterion": "Tap uses a finite 50-second deadline; the Rentz menu route uses Score sheet; compact Next hand is centered, has a 48dp target, and stays within 220dp width."
     },
     {
       "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
-      "reason": "Guard the relationship between the native tap deadline and the ADB hierarchy command cap with explicit offline assertions.",
+      "reason": "Guard the native tap deadline and ensure the runner targets actual menu labels instead of retired aliases.",
       "path": "atf-tests/tools/test-ui-selectors.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "23a57cb517b3c45f97d29e5db18d121a0651e5d2bfc0a977d1b859aa9d10441c",
-      "criterion": "The selector component parses exactly one Tap deadline, requires at least 50 seconds and no more than 60 seconds, and emits the comparisons in its audit receipt."
+      "sha256": "0f271818c997df066b07aecacb74f8d79c387915a0c73cb25d96d0444b9afddd",
+      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Game history, rejects Results, and emits 109 distinct comparisons in its audit receipt."
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",
-      "reason": "Keep the fixed selector assertion population synchronized with the two new bounded-wait checks.",
+      "reason": "Keep the qualified-runtime assertion census synchronized with the actual Rentz menu route and its rejection cases.",
       "path": "atf-tests/tools/test-qualified-runtime.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "ea32bbcd561ac00bf0698dd67dde68f28e59e939c506a81b100d04309b63c6d9",
-      "criterion": "Offline qualified-runtime control requires all 108 selector comparisons to be distinct and passing."
+      "sha256": "840ad270111d0350e06f950e9313800a92e061c18d175d57a042a61e03b18320",
+      "criterion": "Offline qualified-runtime control requires all 109 selector comparisons to be distinct and passing."
     },
     {
       "proof": "DocumentationContractTest and full component-suite Extent.",
@@ -204,13 +204,13 @@
     },
     {
       "proof": "RentzCardSpaceTest and Android JVM component Extent",
-      "reason": "Preserve the existing parallel Android card-slot alignment test while qualifying the Rentz display adapter.",
+      "reason": "Preserve shared card-slot and seat alignment while qualifying the compact Rentz continuation affordance across display profiles.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "a85bce5d2d8f7ed57d5bc2a065b85fbfd5d81ed1271661bc9bb79ec1f9e22413",
-      "criterion": "Empty sequence markers remain centered while played-card corner indices and shared seat anchors remain stable for 3–6 players and qualified display profiles."
+      "sha256": "bb9d3bfe57773f354197a006ecc7e280f3016868f4ec1c54b4d0bf4faf050ba4",
+      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, visually inset, and retains a 48dp target across 3–6 seats and qualified profiles."
     },
     {
       "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",

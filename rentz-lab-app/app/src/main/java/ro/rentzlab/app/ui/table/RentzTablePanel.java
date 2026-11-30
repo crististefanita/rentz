@@ -10,6 +10,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.TypedValue;
@@ -58,10 +59,11 @@ public final class RentzTablePanel extends LinearLayout {
         var cardBoard = new RentzCardBoard(context, view.players(), footer, 2 * choiceRowPx, viewport, trick, sequence,
                 (widthPx, budgetPx) -> {
                     if (sequence) return sequence(view, actions, RentzCardSpace.sequence(view.players(), widthPx,
-                            budgetPx - footer, density, fontScale), arrival ? RentzTableContent.arrival(view, copy, names) : null);
+                            budgetPx - footer, density, fontScale), arrival ? RentzTableContent.arrival(view, copy, names) : null,
+                            widthPx);
                     if (cards) return playedCards(visible, names, holding, viewport,
                             RentzCardSpace.fitTrick(trick, budgetPx, density));
-                    View controls = center(view, actions);
+                    View controls = center(view, actions, widthPx);
                     controls.setLayoutParams(new FrameLayout.LayoutParams(Math.min(dp(220), widthPx),
                             ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
                     return controls;
@@ -140,7 +142,7 @@ public final class RentzTablePanel extends LinearLayout {
         nativeCollection.cancel();
         nativeCollection = null;
     }
-    private View center(RentzMatch.Observation view, Actions actions) {
+    private View center(RentzMatch.Observation view, Actions actions, int availableWidthPx) {
         var box = new LinearLayout(context); box.setOrientation(VERTICAL); box.setGravity(Gravity.CENTER);
         if (view.phase() == RentzMatch.Phase.CHOOSE) {
             if (view.turn() != view.seat()) return box;
@@ -151,11 +153,14 @@ public final class RentzTablePanel extends LinearLayout {
         } else {
             var end = new TextView(context); end.setText(copy.text("Hand completed", "Mână încheiată"));
             end.setTextColor(Color.WHITE); end.setTextSize(16); end.setGravity(Gravity.CENTER); box.addView(end);
-            if (view.phase() == RentzMatch.Phase.DEAL_END) box.addView(button(copy.text("Next hand", "Mâna următoare"), actions.next()), choiceSize());
+            if (view.phase() == RentzMatch.Phase.DEAL_END) {
+                box.addView(nextHandButton(actions.next(), availableWidthPx), nextHandSize(availableWidthPx));
+            }
         }
         return box;
     }
-    private View sequence(RentzMatch.Observation view, Actions actions, RentzCardSpace.Sequence metrics, String arrival) {
+    private View sequence(RentzMatch.Observation view, Actions actions, RentzCardSpace.Sequence metrics,
+            String arrival, int availableWidthPx) {
         var box = new LinearLayout(context);
         box.setOrientation(VERTICAL);
         box.setGravity(Gravity.CENTER);
@@ -205,7 +210,7 @@ public final class RentzTablePanel extends LinearLayout {
             summary.setGravity(Gravity.CENTER);
             box.addView(summary, choiceSize());
         } else if (view.phase() == RentzMatch.Phase.DEAL_END) {
-            box.addView(button(copy.text("Next hand", "Mâna următoare"), actions.next()), choiceSize());
+            box.addView(nextHandButton(actions.next(), availableWidthPx), nextHandSize(availableWidthPx));
         }
         return box;
     }
@@ -221,6 +226,28 @@ public final class RentzTablePanel extends LinearLayout {
         button.setContentDescription(label); button.setTextColor(TablePalette.ACTIVE_SEAT_TEXT);
         button.setBackground(TablePalette.seatFrame(context, true)); button.setEnabled(!paused);
         button.setOnClickListener(ignored -> action.run()); return button;
+    }
+    private Button nextHandButton(Runnable action, int availableWidthPx) {
+        var metrics = RentzCardSpace.nextHandAction(Math.max(1, Math.round(availableWidthPx
+                / getResources().getDisplayMetrics().density)));
+        var next = button(copy.text("Next hand", "Mâna următoare"), action);
+        next.setTextSize(metrics.labelSp());
+        next.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        next.setPadding(dp(8), 0, dp(8), 0);
+        next.setMinHeight(dp(metrics.touchHeightDp()));
+        next.setMinimumHeight(dp(metrics.touchHeightDp()));
+        next.setBackground(new InsetDrawable(TablePalette.seatFrame(context, true),
+                dp(metrics.visualInsetDp()), dp(metrics.visualInsetDp()),
+                dp(metrics.visualInsetDp()), dp(metrics.visualInsetDp())));
+        return next;
+    }
+    private LayoutParams nextHandSize(int availableWidthPx) {
+        var metrics = RentzCardSpace.nextHandAction(Math.max(1, Math.round(availableWidthPx
+                / getResources().getDisplayMetrics().density)));
+        var params = new LayoutParams(Math.min(availableWidthPx, dp(metrics.widthDp())), dp(metrics.touchHeightDp()));
+        params.gravity = Gravity.CENTER_HORIZONTAL;
+        params.topMargin = dp(CHOICE_MARGIN_DP);
+        return params;
     }
     private LayoutParams choiceSize() { var params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(CHOICE_HEIGHT_DP)); params.topMargin = dp(CHOICE_MARGIN_DP); return params; }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
