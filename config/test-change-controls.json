@@ -114,13 +114,33 @@
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
-      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets and a Rentz-only achievements pagination reset.",
+      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets, Rentz-only adapters and the compact Next hand score action.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "8bfe30dee7c50ef5418b0e4f5745bf12e18b486a66ea4fce0980bb4e800fbb81",
-      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects the Rentz-only list-scroll reset before shared pagination, leaves the shared fitter untouched and passes the full Pages component audit."
+      "sha256": "fd9da398dc8ed116e64bf530f3dd147f036767888f2c3624b7cd6a26f93e4e45",
+      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit."
+    },
+    {
+      "proof": "Rentz score action component Extent and inline browser screenshots.",
+      "reason": "Keep the Rentz WEB score action face compact while preserving the shared accessible touch target.",
+      "path": "atf-ui-browser/pages/web/rentz.css",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "WEB–APK Rentz score presentation",
+      "sha256": "c7a34c73c3a7271292ab13b0eb50fd471fe7b279dca624edb08f88be9b6625f2",
+      "criterion": "The Next hand face is 28px at normal text scale within a minimum 48px target and expands with readable text at larger scales without affecting other actions."
+    },
+    {
+      "proof": "Rentz score action component Extent and inline browser screenshots.",
+      "reason": "Verify the localized Next hand action's WEB face and touch target across compact viewports and text scales.",
+      "path": "atf-ui-browser/pages/verify-score-actions.mjs",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "WEB–APK Rentz score presentation",
+      "sha256": "8be30d866392b6c77f48632fc1a25559d134a25488583322f095ec67d2d49b25",
+      "criterion": "All 18 language, viewport and text-scale profiles keep one reachable Next hand action, a 48px or larger target, a compact face inset by 9px and the unchanged callback sequence."
     },
     {
       "proof": "Rentz browser-rendering component Extent and browser menu/photo verification.",
@@ -154,13 +174,13 @@
     },
     {
       "proof": "TestChangeGovernanceTest and infrastructure component Extent.",
-      "reason": "Protect the relocated provenance manifest and keep its former root path protected for reviewed deletion.",
+      "reason": "Keep exact review requirements for protected paths and the browser score-action adapter controls.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Test change governance",
-      "sha256": "1f43f50a8acdc07c198524839c662135c862a807045dbb40cf656ecac73f7325",
-      "criterion": "Both paths are classified as protected; exact controls are still required for additions, edits and deletions."
+      "sha256": "c42f38af26d802f252fd8d491aeef5081a492c9367776d958f63f54e9a1a4365",
+      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance."
     },
     {
       "proof": "Component runner source identity plus quick and infrastructure Extent reports.",

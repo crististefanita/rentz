@@ -36,7 +36,7 @@ await withBrowser(browser,path.join(output,'browser-profile'),async({send,evalua
    const automation={set:()=>{}},errorBox=element('p'),refreshAutomationGate=()=>{};
    const menu=()=>events.push('home'),showHistory=()=>events.push('history');
    const profileDialogs={message:()=>events.push('details')};
-   const control=move=>button(move.label,()=>events.push(move.key),'primary');
+   const control=move=>button(move.label,()=>events.push(move.key),move.key==='next'?'primary rentz-next-hand':'primary');
    ${helpers}
    ${grid}
    ${render}
@@ -47,11 +47,19 @@ await withBrowser(browser,path.join(output,'browser-profile'),async({send,evalua
    const buttons=[...stage.querySelectorAll('button')];
    const result={viewport:{width:innerWidth,scale:visualViewport.scale,stageWidth:stage.getBoundingClientRect().width},buttons:buttons.map(node=>({label:node.textContent,quiet:node.classList.contains('quiet'),explanation:node.classList.contains('score-explanation'),size:parseFloat(getComputedStyle(node).fontSize),
     height:node.getBoundingClientRect().height,overflow:node.scrollWidth>node.clientWidth+1})),horizontalOverflow:stage.scrollWidth-stage.clientWidth};
+   const next=buttons.filter(node=>node.classList.contains('rentz-next-hand'));
+   result.nextHand=next.map(node=>{const box=node.getBoundingClientRect(),face=getComputedStyle(node,'::before');return {targetHeight:box.height,faceHeight:parseFloat(face.height),faceBackground:face.backgroundColor,targetMinHeight:parseFloat(getComputedStyle(node).minHeight)}});
    result.reachable=buttons.every(node=>{node.scrollIntoView({block:'center'});const r=node.getBoundingClientRect(),s=stage.getBoundingClientRect();return r.top>=Math.max(0,s.top)-1&&r.bottom<=Math.min(innerHeight,s.bottom)+1;});stage.scrollTop=0;
    buttons.forEach(node=>node.click());result.events=events;return result;
   })()`);
   const verified=verifyScoreActionTypography(tokens,root,observed.buttons);
   assert.deepEqual(observed.viewport,{width,scale:1,stageWidth:width},'Mobile viewport must preserve the visible font size');assert.deepEqual(observed.events,['details','next','history','home']);assert.equal(observed.reachable,true);assert.ok(observed.horizontalOverflow<=1);
+  assert.equal(observed.nextHand.length,1,'Score sheet must have exactly one Next hand action');
+  const [nextHand]=observed.nextHand;
+  assert.ok(nextHand.targetHeight>=48,'Next hand keeps the shared 48px minimum touch target');
+  assert.ok(nextHand.faceHeight>=28,`The visible Next hand face remains large enough for its label: ${JSON.stringify(nextHand)}`);
+  assert.ok(Math.abs((nextHand.targetHeight-nextHand.faceHeight)-20)<1,'The visible face is inset by 10px at both vertical edges');
+  assert.notEqual(nextHand.faceBackground,'rgba(0, 0, 0, 0)','The visible face uses the accent fill');
   const images=[];
   if(width===414&&[16,32].includes(root)){const file=`rentz-score-${language}-${root}.png`;const image=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(output,file),Buffer.from(image.data,'base64'));images.push({file,title:`Rentz ${language}, ${root}px accessible root`});}
   cases.push({id:'RENTZ-SCORE-ACTIONS',name:`Rentz score actions ${language} ${width}x${height} root ${root}`,status:'PASS',

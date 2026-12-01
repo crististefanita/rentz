@@ -36,6 +36,22 @@
   --whist-score-col-1: var(--rentz-score-col-1);
   --whist-score-col-2: var(--rentz-score-col-2);
 }
+.whist-score .rentz-next-hand {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  color: #fff;
+}
+.whist-score .rentz-next-hand::before {
+  position: absolute;
+  z-index: -1;
+  inset: 9px 0;
+  border-radius: 8px;
+  background: var(--whist-accent);
+  content: "";
+  pointer-events: none;
+}
 .whist-score :is(h1, .whist-score-hand, .whist-score-winner) { font-weight: 400; }
 .rentz-score-scroll { max-width: 100%; overflow-x: auto; }
 .rentz-score-table .history-legend { margin: 6px 0 0; font-size: 12px; color: #69756a; }
