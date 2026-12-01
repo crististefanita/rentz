@@ -68,27 +68,29 @@ function Confirm-RestrictedApk($Proof,[string]$File,[string]$Version,[string]$So
 
 function Confirm-ReadmeGameLinks([string]$Readme, [string]$DocumentationUrl, [string]$ApkUrl, [string]$BrowserUrl) {
     $text = $Readme.Replace("`r`n", "`n")
-    $sections = [regex]::Matches($text, '(?ms)^## Jocul[ \t]*(?:\n|\z)(.*?)(?=^## |\z)')
-    if ($sections.Count -ne 1) { throw 'The pushed README must contain exactly one Jocul section.' }
+    $sections = [regex]::Matches($text, '(?ms)^## (?:The game|Jocul)[ \t]*(?:\n|\z)(.*?)(?=^## |\z)')
+    if ($sections.Count -ne 1) { throw 'README must contain exactly one localized game section.' }
 
     $section = $sections[0]
     $lines = @($section.Groups[1].Value -split '\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
     $expected = @($ApkUrl, $BrowserUrl)
-    if ($lines.Count -ne $expected.Count) { throw 'Jocul must contain exactly the qualified links for this distribution channel.' }
+    if ($lines.Count -ne $expected.Count) { throw 'Game section must contain exactly the APK link followed by the browser link.' }
     for ($i = 0; $i -lt $expected.Count; $i++) {
         $link = [regex]::Match($lines[$i], '^- \[[^\[\]]+\]\(([^()\s]+)\)$')
         if (!$link.Success -or $link.Groups[1].Value -cne $expected[$i]) {
-            throw 'Jocul must contain the qualified links in order, without additional copy.'
+            throw 'Game section links differ from the qualified APK and browser targets or their required order.'
         }
     }
     if(([regex]::Matches($text,[regex]::Escape($BrowserUrl))).Count -ne 1){
-        throw 'The published browser game must have exactly one current link in the README.'
+        throw 'README must contain exactly one current browser link.'
     }
     $outside = $text.Remove($section.Index, $section.Length)
-    if($outside -notmatch ("\]\("+[regex]::Escape($DocumentationUrl)+"\)")){throw "Release documentation must remain linked outside Jocul."}
+    if($outside -notmatch ("\]\("+[regex]::Escape($DocumentationUrl)+"\)")){
+        throw 'Release documentation must remain linked outside the game section.'
+    }
     foreach ($link in [regex]::Matches($outside, '\]\(([^)\s]+)\)')) {
         if ($link.Groups[1].Value -match '/releases/(tag|download)/|\.apk(?:[?#].*)?$') {
-            throw 'The pushed README contains another release or download link outside Jocul.'
+            throw 'README contains another release or download link outside the game section.'
         }
     }
 }
