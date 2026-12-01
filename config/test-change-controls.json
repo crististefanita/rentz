@@ -53,14 +53,14 @@
       "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256."
     },
     {
-      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and published 0.33.0 qualification manifest",
-      "reason": "Promote 0.33.0 to the sole published catalog entry after authenticated and anonymous asset verification, while opening the next 0.x candidate.",
+      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
+      "reason": "Promote verified 0.34.0 to the sole published catalog entry after the signed build, RAG publication and authenticated plus anonymous download verification.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "476930255e6f8dec6279c64d31ebef93a186a9e15add19644c152ca837f552e0",
-      "criterion": "Current version and the only published edition are 0.33.0; candidate schema advances exactly to 0.34.0/versionCode 38."
+      "sha256": "809bcd1e21d222a113645ebf34bf92bbec28ed3d7c47215581fa6c117cd57694",
+      "criterion": "Current version and the only published edition are 0.34.0; the manifest binds versionCode 38, the verified source commit, APK hash, release tag, and both download channels."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "versionName": "0.34.0",
+    "versionCode": 38,
+    "applicationId": "ro.rentzlab.app",
+    "sourceCommit": "2a7ea10ec3dc9cdb316f3d051a9881279ac94622",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "apkName": "RentzLab-0.34.0.apk",
+    "apkBytes": 964878,
+    "sha256": "2c90680a9907723587f57027d9f3e364d3953ffd31f327b00e730f1f39708949",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "debuggable": false,
+    "reportingLibrary": "atf-reporting-1.0.0-j27",
+    "reportingLibrarySha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e"
+  },
+  "publication": {
+    "state": "PUBLISHED",
+    "channel": "public",
+    "provider": "GitHub",
+    "releaseRepository": "crististefanita/rentz",
+    "sourceCommit": "2a7ea10ec3dc9cdb316f3d051a9881279ac94622",
+    "sourceTag": "v0.34.0",
+    "releaseId": 464072261,
+    "assetId": 814908267,
+    "checksumAssetId": 814908430,
+    "link": "https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk",
+    "authenticatedDownload": "PASS",
+    "anonymousDownload": "PASS",
+    "latestTag": "v0.34.0",
+    "checksumSha256": "3cd078c4b4874e086a80b0f38e1ee0f91d70f659cddb69ee1e87ee208fe3dd3c"
+  },
+  "publicDownload": {
+    "url": "https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk",
+    "httpStatus": 200,
+    "bytes": 964878,
+    "sha256": "2c90680a9907723587f57027d9f3e364d3953ffd31f327b00e730f1f39708949",
+    "verifiedUtc": "2026-11-30T23:28:54.954708100Z"
+  },
+  "qualification": {
+    "status": "PASS",
+    "scope": "Maven components, Android JVM, native three-game flow, signed production build, GitHub publication, and authenticated/anonymous download verification.",
+    "tests": 766,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "maven": 65,
+      "mavenTests": 607,
+      "androidJvm": 31,
+      "androidJvmTests": 159
+    },
+    "nativeAcceptance": {
+      "status": "PASS",
+      "deviceProfile": "Android API 28; compact 720x1280; density 360; font scale 1.5",
+      "games": [
+        "RENTZ",
+        "TRICKS",
+        "WHIST"
+      ],
+      "completedDeals": 3,
+      "seats": 4,
+      "independentAuditedTransitions": 101,
+      "inlineBase64Screenshots": 36,
+      "dataAndDisplayRestored": true,
+      "reservationReleased": true
+    },
+    "evidenceRoot": "C:/work/rentz_back/.imp",
+    "evidence": {
+      "componentExtent": {
+        "path": "components/rentz-0.34.0-next-hand-margin4-20261201/component-suite-extent.html",
+        "bytes": 8540544,
+        "sha256": "b98fb223a430b83ab50c098a3668f14aba68db8285a2a8cbc908105d3434cfff"
+      },
+      "componentReceipt": {
+        "path": "components/rentz-0.34.0-next-hand-margin4-20261201/result.json",
+        "bytes": 37260,
+        "sha256": "df8ab86d10db1e3fe6c8114d4ad6d890f20381bdc82198d1fc022c8c0cee100f"
+      },
+      "androidJvmReceipt": {
+        "path": "components/rentz-0.34.0-next-hand-margin4-20261201/android-jvm/result.json",
+        "bytes": 5459,
+        "sha256": "70b01e9765b54ff578760aad41102d0ee1a2413a96dd982ee9b46aaae2a157da"
+      },
+      "nativeExtent": {
+        "path": "android-acceptance/rentz-0.34.0-next-hand-margin4-20261201/android-extent.html",
+        "bytes": 13360552,
+        "sha256": "06fd9df8c00b89e49e5402da224d5e636ed300fd03cfce5d0aa525d91ff7258d"
+      },
+      "nativeReceipt": {
+        "path": "android-acceptance/rentz-0.34.0-next-hand-margin4-20261201/result.json",
+        "bytes": 125898,
+        "sha256": "f872d97e53554a70d0b3fd84d35876b27e98e54b5c0af08fc2e56c35a1aaeb45"
+      },
+      "uiSanityBuild": {
+        "path": "components/rentz-0.34.0-ui-build-margin4-20261201/ui-sanity-build-qualification.json",
+        "bytes": 1373,
+        "sha256": "8688083d3d2cddf2e2f8643caff00a384b6c245dc6a510b638d27b526a86232f"
+      },
+      "productBuild": {
+        "path": "distribution/rentz-0.34.0-release-build-20261201/build-qualification.json",
+        "bytes": 9973,
+        "sha256": "caeff5d54c207e372f8b29d225c72f1f4b40371d55ea295a4082543fb4b40c09"
+      },
+      "ragReport": {
+        "path": "distribution/rentz-0.34.0-rag-publication-20261201/report/release-rag-report.json",
+        "bytes": 20965,
+        "sha256": "ae145132c8b55c9327a2d9a7e5fa13527dec95d3ee525ab8c118aea7258374fd"
+      },
+      "publicationReceipt": {
+        "path": "distribution/rentz-0.34.0-rag-publication-20261201/publication-resume/publication-resume.json",
+        "bytes": 2228,
+        "sha256": "641a42018fc84b83195cf398fa2cbc9a3bf4ce29e140a7ca1eabf95bdb70f805"
+      },
+      "githubRelease": {
+        "path": "distribution/rentz-0.34.0-rag-publication-20261201/publication-resume/distribution/github-release.json",
+        "bytes": 1035,
+        "sha256": "f4b3cc0e2eb6acfa19e1f4b5efafa7aebdb30a6f6a8cc7d07935e04dd65c1e2e"
+      },
+      "anonymousDownload": {
+        "path": "distribution/rentz-0.34.0-rag-publication-20261201/publication-resume/distribution/public-download.json",
+        "bytes": 785,
+        "sha256": "52f0ec5212d1408e0193b16e3ee9c62039ed707516eeba290291069e2f7ae080"
+      }
+    }
+  },
+  "integrity": {
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 475,
+        "sha256": "6255db07607993ce7051c7d828a224181a33fae1c275f6f99e9d232fd823d0f9"
+      },
+      {
+        "path": "reports/README.md",
+        "bytes": 1189,
+        "sha256": "a8a1b2c853f7c11392cb3ee9345e555121332eee5fe1b495d28878f882e9daac"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 1541,
+        "sha256": "3834daa45c5c13a35aa4e2e603aebf5aca518fff3e5e638f23d034b635ad4d19"
+      },
+      {
+        "path": "RentzLab-0.34.0.apk",
+        "bytes": 964878,
+        "sha256": "2c90680a9907723587f57027d9f3e364d3953ffd31f327b00e730f1f39708949"
+      },
+      {
+        "path": "RentzLab-0.34.0.apk.sha256",
+        "bytes": 86,
+        "sha256": "3cd078c4b4874e086a80b0f38e1ee0f91d70f659cddb69ee1e87ee208fe3dd3c"
+      }
+    ]
+  }
+}
