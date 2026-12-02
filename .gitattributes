@@ -1,2 +1,3 @@
 # Preserve committed bytes for source attestations, irrespective of checkout EOL settings.
 * -text
+release/** -linguist-detectable
