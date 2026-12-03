@@ -27,11 +27,11 @@ class LibraryAdoptionTest {
         var provenance=new ObjectMapper().readTree(root().resolve("config/library-provenance.json").toFile());
         assertEquals("atf_j5",provenance.required("consumer").asText(),"Local acceptance must belong to this consumer");
     }
-    @Test void theCurrentFivePhysicalPairsHaveAnExplicitConsumerAdoptionGate()throws Exception{
+    @Test void theCurrentPhysicalPairsHaveAnExplicitConsumerAdoptionGate()throws Exception{
         assertTrue(Files.isRegularFile(root().resolve("config/library-adoption.json")),"A permanent, executable consumer manifest is required");
         assertTrue(Files.isRegularFile(root().resolve("config/library-provenance.json")),"Pinned producer bytes and origins belong with the other executable configuration");
         assertFalse(Files.exists(root().resolve("library-provenance.json")),"Library provenance must not sit in the project root");
-        var pairs=LibraryAdoption.inspect(root());assertEquals(5,pairs.size());
+        var pairs=LibraryAdoption.inspect(root());assertEquals(6,pairs.size());
         var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
         var versions=factory.newDocumentBuilder().parse(root().resolve("pom.xml").toFile()).getElementsByTagName("atf.reporting.version");
@@ -60,7 +60,7 @@ class LibraryAdoptionTest {
         }
     }
     @Test void untrustedNativePathsAndWrongConsumerAreRefused()throws Exception{
-        Path bad=fixture();var p=(ObjectNode)LibraryAdoption.JSON.readTree(bad.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("libraries").get(0).required("producerInputs").required("nativeTests").get(0)).put("path","../outside.java");LibraryAdoption.JSON.writeValue(bad.resolve("config/library-provenance.json").toFile(),p);rejects(bad,"LIB-NATIVE-CATALOG");
+        Path bad=fixture();var p=(ObjectNode)LibraryAdoption.JSON.readTree(bad.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("libraries").get(1).required("producerInputs").required("nativeTests").get(0)).put("path","../outside.java");LibraryAdoption.JSON.writeValue(bad.resolve("config/library-provenance.json").toFile(),p);rejects(bad,"LIB-NATIVE-CATALOG");
         Path foreign=fixture();p=(ObjectNode)LibraryAdoption.JSON.readTree(foreign.resolve("config/library-provenance.json").toFile());p.put("consumer","other");LibraryAdoption.JSON.writeValue(foreign.resolve("config/library-provenance.json").toFile(),p);rejects(foreign,"LIB-CONSUMER");
     }
     @Test void rehashingAnArchiveCannotHideItsDifferentEmbeddedPom()throws Exception{
@@ -68,7 +68,7 @@ class LibraryAdoptionTest {
         try(var input=new JarFile(pair.jar().toFile());var output=new JarOutputStream(Files.newOutputStream(replacement))){for(var entry:input.stream().toList()){
             output.putNextEntry(new JarEntry(entry.getName()));if(!entry.isDirectory())output.write(entry.getName().endsWith("/pom.xml")?"<project/>".getBytes(java.nio.charset.StandardCharsets.UTF_8):input.getInputStream(entry).readAllBytes());output.closeEntry();
         }}Files.move(replacement,pair.jar(),StandardCopyOption.REPLACE_EXISTING);
-        var p=(ObjectNode)LibraryAdoption.JSON.readTree(folder.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("libraries").get(0).required("files").required("jar")).put("sha256",LibraryAdoption.hash(pair.jar()));LibraryAdoption.JSON.writeValue(folder.resolve("config/library-provenance.json").toFile(),p);rejects(folder,"LIB-EMBEDDED-POM");
+        var p=(ObjectNode)LibraryAdoption.JSON.readTree(folder.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("governanceLibrary").required("dependency")).put("jarSha256",LibraryAdoption.hash(pair.jar()));LibraryAdoption.JSON.writeValue(folder.resolve("config/library-provenance.json").toFile(),p);rejects(folder,"LIB-EMBEDDED-POM");
     }
     @Test void classpathOriginIsComparedToBytesRatherThanJustAClassName()throws Exception{
         var pair=LibraryAdoption.inspect(root()).getFirst();var wrong=new LibraryAdoption.Pair(pair.name(),pair.coordinate(),pair.jar(),pair.pom(),"0".repeat(64),pair.pomHash(),pair.marker());

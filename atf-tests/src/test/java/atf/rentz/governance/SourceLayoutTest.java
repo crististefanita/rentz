@@ -2,15 +2,14 @@ package atf.rentz.governance;
 
 import atf.core.files.AtfJavaSourceInventory;
 import atf.core.files.AtfJavaSourceReferences;
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import atf.testkit.AtfComponentTest;
 import com.fasterxml.jackson.databind.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.*;
 import java.util.*;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
-import org.w3c.dom.Element;
 import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
@@ -62,12 +61,30 @@ class SourceLayoutTest {
         assertTrue(findings.isEmpty(),()->String.join("\n",findings));
     }
     @Test void reactorAndBinaryOwnershipMatchTheDeclaredPerimeter()throws Exception{
-        Path root=project();var factory=DocumentBuilderFactory.newInstance();factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING,true);factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD,"");factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA,"");
-        var document=factory.newDocumentBuilder().parse(root.resolve("pom.xml").toFile()).getDocumentElement();var modules=new ArrayList<String>();
-        for(var node=document.getFirstChild();node!=null;node=node.getNextSibling())if(node instanceof Element element&&element.getTagName().equals("modules"))for(var child=element.getFirstChild();child!=null;child=child.getNextSibling())if(child instanceof Element module&&module.getTagName().equals("module"))modules.add(module.getTextContent().strip());
-        assertEquals(strings(policy(root).required("mavenModules")),modules);
-        for(String name:List.of("atf-core","atf-reporting","atf-console","atf-mock","atf-test-kit","atf-reporting-tests"))assertFalse(Files.exists(root.resolve(name)),name);
+        Path root = project();
+        var layout = policy(root);
+        var maven = SourceInventory.maven(root, Set.of(".git", ".idea", ".gradle", "target", "build", "release", "lib", "ui-library"));
+        var modules = SourceInventory.reactorModules(root, maven.poms());
+        assertEquals(strings(layout.required("mavenModules")), modules);
+        assertEquals(modules.size() + 1, maven.poms().size(), "All discovered POMs must have reactor ownership");
+        var declared = new ArrayList<SourceRoot>();
+        var declaredMaven = new HashSet<SourceRoot>();
+        for (var entry : layout.required("roots")) {
+            String owner = entry.required("module").asText();
+            Path module = SourceRoot.resolveDirectory(root, owner);
+            Path directory = SourceRoot.resolveDirectory(root, entry.required("path").asText());
+            var selected = SourceRoot.admit(root, module, module.relativize(directory).toString(),
+                    entry.required("role").asText().equals("test"));
+            declared.add(selected);
+            if (modules.contains(owner) && !entry.required("role").asText().equals("tools")) declaredMaven.add(selected);
+        }
+        assertEquals(declaredMaven, Set.copyOf(maven.roots()), "Maven main and test roots must match the mixed-source registry");
+        SourceInventory.requireDistinctRoots(root, declared);
+        assertFalse(SourceInventory.requireFiles(root, declared).isEmpty());
+        for (String name : List.of("atf-core", "atf-governance-kit", "atf-reporting", "atf-console", "atf-mock",
+                "atf-test-kit", "atf-reporting-tests")) assertFalse(Files.exists(root.resolve(name)), name);
     }
+
     @Test void lexicalControlsRejectMissingOrWrongPackagesDuplicateImportsAndRealDependencies(){
         assertEquals(List.of("GOV-PACKAGE-MISSING"),SourceLayoutRules.inspect("C.java","class C {}",List.of()));
         assertEquals(List.of("GOV-PACKAGE-PATH"),SourceLayoutRules.inspect("a/C.java","package b; class C {}",List.of()));

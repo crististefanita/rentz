@@ -17,7 +17,8 @@
     <junit.version>5.11.0</junit.version>
     <jackson.version>2.17.2</jackson.version>
     <atf.consumer.profile>android</atf.consumer.profile>
-    <atf.core.version>1.0.0-c5</atf.core.version>
+    <atf.core.version>1.0.0-c6</atf.core.version>
+    <atf.governance-kit.version>1.0.0-g3</atf.governance-kit.version>
     <atf.reporting.version>1.0.0-j27</atf.reporting.version>
     <atf.console.version>1.0.0-c3</atf.console.version>
     <atf.mock.version>1.0.0-m3</atf.mock.version>
@@ -58,6 +59,16 @@
             <configuration>
               <file>${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.core.version}.jar</file>
               <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.core.version}.pom</pomFile>
+              <generatePom>false</generatePom>
+            </configuration>
+          </execution>
+          <execution>
+            <id>bootstrap-governance-kit</id>
+            <phase>validate</phase>
+            <goals><goal>install-file</goal></goals>
+            <configuration>
+              <file>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governance-kit.version}.jar</file>
+              <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governance-kit.version}.pom</pomFile>
               <generatePom>false</generatePom>
             </configuration>
           </execution>

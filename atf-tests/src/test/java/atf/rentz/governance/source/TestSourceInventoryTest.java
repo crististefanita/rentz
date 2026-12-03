@@ -39,6 +39,15 @@ class TestSourceInventoryTest {
         assertEquals(List.of("atf.testkit.AtfComponentTest"), inventory.getFirst().layers());
     }
 
+    @Test void emptyAuthoredScopeCannotQualifyButARealSourceCan() throws Exception {
+        Path sources = Files.createDirectories(root.resolve("empty"));
+        var rejected = assertThrows(java.io.IOException.class, () -> TestSourceInventory.scan(root, List.of(sources)));
+        assertTrue(rejected.getMessage().contains("GOV-SOURCE-INVENTORY-EMPTY"));
+        Files.writeString(sources.resolve("Observed.java"), "class Observed {}");
+        assertEquals(List.of("Observed"), TestSourceInventory.scan(root, List.of(sources)).stream()
+                .map(TestSourceInventory.Entry::name).toList());
+    }
+
     @Test void annotationDefinitionsAreScopedToOneInventoryEvenAfterAnInvalidRevision() throws Exception {
         Path sources = Files.createDirectories(root.resolve("src"));
         Path marker = sources.resolve("Marker.java");
@@ -55,7 +64,7 @@ class TestSourceInventoryTest {
 
         Files.writeString(marker, "package p; @interface Marker {");
         var invalid = assertThrows(IllegalArgumentException.class, () -> TestSourceInventory.scan(root, List.of(sources)));
-        assertTrue(invalid.getMessage().contains("GOV-JAVA-SYNTAX: line 1, column"));
+        assertTrue(invalid.getMessage().contains("Marker.java:1:"));
 
         Files.writeString(marker, "package p; @org.junit.jupiter.api.Test @interface Marker {}");
         assertEquals(expected, TestSourceInventory.scan(root, List.of(sources)));

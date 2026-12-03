@@ -29,8 +29,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz test selection",
-      "sha256": "1d124cbf615cdf530f5c74dd9c9db55ccf4b42622e965f516036a2dd12a0667e",
-      "criterion": "The selector resolves the executable test; the full regression and infrastructure collections remain independently selectable."
+      "sha256": "4876142f4e1366db26ee351ffc62f36fb76ea0de3f1b18ddd7ae2495731f7c45",
+      "criterion": "The selector resolves the executable test; the full regression and infrastructure collections remain independently selectable. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -49,8 +49,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release version",
-      "sha256": "312fd3b01b2a896201e907300dfccd158c9dfcc96a3951c3c63ccc216cdb0c91",
-      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256."
+      "sha256": "822d42c24c4d4310f7c81e9af35bf48eeca9fa272f980dcd8eea919046b2d983",
+      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
     },
     {
       "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
@@ -159,8 +159,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Library adoption governance",
-      "sha256": "1b0e54744af243b9f703606f620287ba3299712011961125d51e0028d29768a3",
-      "criterion": "Library adoption still verifies every pinned JAR/POM byte, producer input and loaded class origin using config/library-provenance.json."
+      "sha256": "8ba90e1ff6e08fae8fa7aedc605da5f232d00d2a3ff45eca9bf3367e19e96eaa",
+      "criterion": "Library adoption still verifies every pinned JAR/POM byte, producer input and loaded class origin using config/library-provenance.json. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "mvn -pl atf-tests -am test \"-Dtest=LibraryAdoptionTest,LibraryUsageTest,ComponentSuiteExtentReportTest\"",
@@ -169,8 +169,8 @@
       "expires": "2026-12-07",
       "allowDelete": false,
       "owner": "J0 library adoption in Rentz",
-      "sha256": "744325e2e42dd1861e5cd823e50e6a30de1762b41dc1f838b067613be86f761b",
-      "criterion": "Canonical config provenance exists and root provenance is absent; exactly one root Reporting version selects the expected coordinate. Hash, ownership, physical origin, embedded POM, catalog escape and source-shadow mutation checks remain rejected."
+      "sha256": "a24a6f38f855a73ea073b235d6753cbf9d6d2eb4c06a8674a18c32a6ed1167fb",
+      "criterion": "Canonical config provenance exists and root provenance is absent; exactly one root Reporting version selects the expected coordinate. Hash, ownership, physical origin, embedded POM, catalog escape and source-shadow mutation checks remain rejected. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "TestChangeGovernanceTest and infrastructure component Extent.",
@@ -179,8 +179,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Test change governance",
-      "sha256": "c42f38af26d802f252fd8d491aeef5081a492c9367776d958f63f54e9a1a4365",
-      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance."
+      "sha256": "fe27fe3021174c0de67e04a2e4ae7257d231cca44731c4b0fc377f9374463494",
+      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -199,8 +199,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Library adoption governance",
-      "sha256": "0f58db048658ba823e6597e90fd53e66e6ba134b6899ea1d7ca116733422a451",
-      "criterion": "JAR and POM identities, source inputs, producer attestations, and loaded class origins remain checked against the pinned inventory."
+      "sha256": "a774c9a4852d8e8092ded56df6f96420d7c6f80ba56bc647bfbe64ae6bb1308c",
+      "criterion": "JAR and POM identities, source inputs, producer attestations, and loaded class origins remain checked against the pinned inventory. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "Git old-path SHA equals config copy SHA; LibraryAdoptionTest asserts absence at root.",
@@ -249,8 +249,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "ATF library adoption",
-      "sha256": "ddb68d2caec39a1ce4d64dc7837aeb50c6a0f312465f72a41d51407b1bd03728",
-      "criterion": "The root POM selects the same pinned coordinates whose JAR/POM bytes and class origins are verified by LibraryAdoptionTest."
+      "sha256": "0512b26492443df83265fef2c725587421e345715bfe7b9450a63611360064c3",
+      "criterion": "The root POM selects the same pinned coordinates whose JAR/POM bytes and class origins are verified by LibraryAdoptionTest. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
@@ -379,8 +379,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz workspace governance",
-      "sha256": "d5eef988dd4fed123baff9a23f6380e72e324a17ef98accc520a14add1b82bf4",
-      "criterion": "Remove the historical source exclusion and keep the active Java inventory unchanged."
+      "sha256": "e1191f13480c467fc57509754cc1772c0a9bed7a3b25c9d9c209e997e6d53665",
+      "criterion": "Remove the historical source exclusion and keep the active Java inventory unchanged. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -579,8 +579,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz source inventory",
-      "sha256": "e7acf187fa7364c795da04cc1e5942c0b4df9b5e81db712e82488900beb55379",
-      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source."
+      "sha256": "6e6dab1d2456c366c292b31dd84befd462c0854b648c26d61bbcce1495bd074c",
+      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
@@ -589,8 +589,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz source inventory",
-      "sha256": "2630be587428c8fec3389a35835e30af4933ef77a185f3addd00798a388966fb",
-      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source."
+      "sha256": "4c9496f232949c347d3e701a0b8ecbfc6c581e36c1e0deaac70a15d1f54d6adf",
+      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
@@ -599,8 +599,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz source inventory",
-      "sha256": "5722c644e894d0911498893e91c0637c226d69b7341962a3713386e820a68165",
-      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source."
+      "sha256": "ddb093fb8d26a1d1f31f7c8705b08004e2f61a1b78c6463f2b4cea880cb7dd56",
+      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
@@ -609,8 +609,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz source inventory",
-      "sha256": "09441ded4dbaf927a4993cf309abc10f1bae1598249079c9e7fc832bcfda1ac3",
-      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source."
+      "sha256": "aed324a4bed5364b747460ccc03488bb3973c3f495015509e30115b748875f7c",
+      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
@@ -619,8 +619,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz source inventory",
-      "sha256": "dd069208573cb973144d616687672d5ea8f4be4e2b31f033a5159fd90ecb6aa7",
-      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source."
+      "sha256": "b4f082d538cffd265ca4bfe78463f818c04e31d89c9e10ea22051b6cc741104f",
+      "criterion": "The baseline and candidate emit identical ordered inventory rows; isolated inventories preserve inherited and nested cases, reject malformed syntax and recover after correcting the source. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     },
     {
       "proof": "RentzSeatContinuityTest in the staged Pages component build and real-diff TestChangeGovernanceTest.",
@@ -631,6 +631,66 @@
       "owner": "Rentz Android and Web adapters",
       "sha256": "0da4e825889620fca4205c4291910bb82992dc4b24772defcbe8268038e4a53a",
       "criterion": "Exercise 3–6 seats at compact, standard and large-text sizes, covering Rentz arrival and trick collection. Reject every one-unit seat displacement and a missing seat in both adapters."
+    },
+    {
+      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and preflight inventory parity.",
+      "reason": "Adopt the pinned Governance Kit and attest its complete inventory and consumer configuration.",
+      "path": "atf-tests/pom.xml",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz source inventory",
+      "sha256": "3040b9c32b4eb36548c4530274331db1d03fb6e412d1982a658010fcc066177b",
+      "criterion": "The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
+    },
+    {
+      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and preflight inventory parity.",
+      "reason": "Adopt the pinned Governance Kit and attest its complete inventory and consumer configuration.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz source inventory",
+      "sha256": "dcea3baa3dfa58166a27390591478763a2377eae6cd1afcdc5eb8e7a94d27400",
+      "criterion": "The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
+    },
+    {
+      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
+      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/quality/AndroidStaticAnalysisTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android static analysis",
+      "sha256": "d3ce7b2b96d5080c40b081042d194f37a4f11014404bb4b59cddc1603474d9d1",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+    },
+    {
+      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
+      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
+      "path": "rentz-lab-app/app/static-analysis.gradle",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android static analysis",
+      "sha256": "dd4fc23821f3934fe39b1687f2d2c0d5e698b4341bb9422ef02c760b131c3cd6",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+    },
+    {
+      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
+      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
+      "path": "rentz-lab-app/app/android-analysis-pmd.xml",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android static analysis",
+      "sha256": "62819625313b014abe6dc7a60a5b018946704d653afd88fdbc484cefba380c35",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+    },
+    {
+      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and preflight inventory parity.",
+      "reason": "Adopt the pinned Governance Kit and attest its complete inventory and consumer configuration.",
+      "path": "scripts/TestSourceInventory.psm1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz source inventory",
+      "sha256": "72f47a842b1c5c8859f7cd316a83b27bbbbf2570091399511fdd3e16bfb233a7",
+      "criterion": "The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles."
     }
   ]
 }

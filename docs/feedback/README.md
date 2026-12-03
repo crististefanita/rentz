@@ -32,7 +32,7 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 | 10 | **P2 · Politica numelui în dialogul comun** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | Proprietarul J4 trebuie să alinieze filtrul UTF-16 la politica de caractere a consumatorului, fără a schimba validarea Rentz locală. |
 | 11 | **P2 · Compatibilitatea sesiunilor și migrarea scorului** · [registrul regulilor](ATF_Rentz.md) | 67 (23+20+16+8) | Sesiunile vechi și opțiunile/profilurile noi au nevoie de migrare fără pierderea sau reinterpretarea datelor. |
 | 12 | **P2 · Gesturile pe antetul fix al istoricului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 65 (24+18+15+8) | Verificați tragerea și fling-ul pornite de pe antet fix; tragerea derulează, iar atingerea deschide exact un singur detaliu. |
-| 13 | **P2 · Împachetarea guvernanței reutilizabile** · [contractul generic](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Adaptorul local și probele există; lipsește API-ul comun împachetat și acceptanța într-un consumator mixt Maven/Gradle. |
+| 13 | **P2 · Paritatea validatorilor editoriali** · [contractul generic](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Comparați diagnosticele validatoarelor editoriale locale cu biblioteca deja adoptată pentru inventarul Java. |
 | 14 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
 | 15 | **P3 · Portabilitatea exemplului Test Kit** · [adopția Test Kit](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verificați importul IntelliJ din cache-ul izolat. Compilarea și verdictul exemplului au probă automată cu JAR-ul publicat. |
 
@@ -54,14 +54,7 @@ Producătorul ATF deține codul, testele native și împachetarea bibliotecilor 
 
 ## Contract generic pentru guvernanță
 
-**P2 · integrare împachetată solicitată responsabilului bibliotecilor comune.** Această restanță privește validatorii de guvernanță și publicarea, nu biblioteca UI Card Table deja adoptată. Consumatorul adaptează numai validatorii cu identitatea sursei și a adaptării în manifest; nu copiază implementările Core, Reporting sau Kit.
+[Inventarul Java](../rentz/ATF_Qualification.md#guvernanța-permanentă) folosește biblioteca împachetată în Maven și înainte de lansarea Maven. Rămâne calificarea validatorilor editoriali locali pe aceleași documente și defecte controlate.
 
-API-ul comun trebuie să primească rădăcina explicită, inventarul activ și politica de retenție, să expună diagnostice pe fișier și regulă și să permită controale negative fără alt reactor. Acceptanța cere același inventar, aceleași refuzuri și vecinul valid înaintea înlocuirii adaptorului local; versiunea și proveniența JAR/POM se verifică separat.
-
-### Inventar executabil și runtime comun
-
-La împachetarea guvernanței, API-ul comun trebuie să păstreze inventarul AST pentru clasificare și selecție, cu rădăcină, source-set și apartenență la build declarate. Refuzul formelor neconforme și al octeților modificați ai bootstrap-ului are probe independente la consumator.
-
-Calificarea runtime-ului cere lista ordonată a classpath-ului, inventarul recursiv de clase și resurse, atestarea la granițele testelor și verificarea aceleiași așteptări înainte/după lansare. Aria rămâne infrastructură de test; domeniul Rentz, observația jucătorului și semantica scorului nu se extrag în biblioteca comună.
-
-- **Fixture-uri Git pe Windows.** Consumatorii pot verifica materializarea unui fișier cu cale lungă, octeții și opțiunile limitate la invocare. [Proba de infrastructură](../rentz/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) arată cum se păstrează validările fizice ale workspace-ului.
+- Comparați calea, regula și diagnosticul pentru aceeași intrare. Păstrați un document defect și vecinul valid pentru fiecare validator înlocuit.
+- Politica de retenție a Rentz și criteriile de publicare rămân la consumator. Pentru o problemă la biblioteca comună, păstrați versiunea, intrarea și rezultatul nativ.

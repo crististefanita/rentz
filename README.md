@@ -61,7 +61,7 @@ flowchart LR
 | [App · `rentz-lab-app/app`](rentz-lab-app/app/README.md) | Gradle module. Session, persistence, table, scores, and achievements. |
 | [Browser adapter · `atf-ui-browser`](atf-ui-browser/README.md) | Projects the Rentz session into the shared shell, with local state and visible move playback. |
 | [Verification · `atf-tests`](atf-tests/README.md) | Maven module. Rentz scenarios, offline evaluation, governance, and acceptance adapters. |
-| [ATF libraries · `lib`](lib/README.md) | JAR/POM pairs for Core, Reporting, Console, Mock, and Test Kit, with provenance checks. |
+| [ATF libraries · `lib`](lib/README.md) | JAR/POM pairs for Core, Reporting, Console, Mock, Test Kit, and Governance Kit, with provenance checks. |
 | [UI library · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
 | [Reference app](rentz-reference/README.md) | Observation of the original app and provenance of the rules. |
 

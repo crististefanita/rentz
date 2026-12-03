@@ -3,6 +3,7 @@ function Invoke-RentzInventoryProcess {
     param([string]$Executable,[string[]]$CommandArgs,[string]$Runtime)
     $start=[Diagnostics.ProcessStartInfo]::new()
     $start.FileName=$Executable;$start.UseShellExecute=$false;$start.CreateNoWindow=$true
+    $start.WorkingDirectory=$Runtime
     $start.RedirectStandardOutput=$true;$start.RedirectStandardError=$true
     $start.StandardOutputEncoding=[Text.Encoding]::UTF8;$start.StandardErrorEncoding=[Text.Encoding]::UTF8
     foreach($argument in $CommandArgs){$start.ArgumentList.Add($argument)}
@@ -10,7 +11,7 @@ function Invoke-RentzInventoryProcess {
     try{
         if(-not$process.Start()){throw 'TEST-INVENTORY: process did not start'}
         $stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync()
-        if(-not$process.WaitForExit(60000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw 'TEST-INVENTORY: bounded parser deadline exceeded'}
+        if(-not$process.WaitForExit(60000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw "TEST-INVENTORY: bounded parser deadline exceeded ($([IO.Path]::GetFileName($Executable)))"}
         if(-not$stdout.Wait(5000)-or-not$stderr.Wait(5000)){throw 'TEST-INVENTORY: parser streams did not finish'}
         $output=$stdout.GetAwaiter().GetResult();$diagnostic=$stderr.GetAwaiter().GetResult()
         if($process.ExitCode-ne0){throw "TEST-INVENTORY: parser failed. $diagnostic $output"}
@@ -23,6 +24,14 @@ function Get-RentzInventoryClassIdentity {
         [IO.Path]::GetRelativePath($Classes,$_.FullName)+'='+((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash)
     })-join'|')
 }
+function Assert-RentzInventoryJars($Bootstrap) {
+    foreach($row in $Bootstrap.libraries){
+        if(!(Test-Path -LiteralPath $row.path -PathType Leaf)-or(Get-FileHash -LiteralPath $row.path).Hash-ine$row.sha256){
+            throw 'TEST-INVENTORY: staged Governance Kit classpath changed'
+        }
+    }
+}
+
 function Get-RentzSourceInventory {
     param([Parameter(Mandatory)][string]$ProjectRoot,[Parameter(Mandatory)]$Layout,
           [string]$InventorySourceRoot=(Split-Path -Parent $PSScriptRoot),
@@ -36,7 +45,23 @@ function Get-RentzSourceInventory {
         if(-not(Test-Path -LiteralPath $file -PathType Leaf)){throw "TEST-INVENTORY: implementation source absent: $name"}
         [pscustomobject]@{name=$name;path=$file;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash}
     })
-    $key=$JavaHome+'|'+(($sourceRows|ForEach-Object{$_.name+'='+$_.sha256})-join'|')
+    $pin=(Get-Content -Raw -LiteralPath (Join-Path $InventorySourceRoot 'config/library-provenance.json')|ConvertFrom-Json).governanceLibrary
+    $pairs=@($pin,$pin.dependency)
+    $libraries=@(foreach($pair in $pairs){
+        if($pair.coordinate-notmatch '^atf\.api:atf-(core|governance-kit):([0-9.]+-[a-z][0-9]+)$'){throw 'TEST-INVENTORY: invalid Governance Kit dependency coordinate'}
+        $base='lib/atf-'+$Matches[1]+'-'+$Matches[2]
+        foreach($format in @('jar','pom')){
+            if($pair.$format-cne"$base.$format"){throw 'TEST-INVENTORY: invalid Governance Kit dependency path'}
+            $path=Join-Path $InventorySourceRoot $pair.$format
+            $sha=$pair.($format+'Sha256')
+            if(!($sha-match'^[0-9a-f]{64}$')-or!(Test-Path -LiteralPath $path -PathType Leaf)-or(Get-FileHash -LiteralPath $path).Hash-ine$sha){
+                throw 'TEST-INVENTORY: Governance Kit dependency bytes changed'
+            }
+            [pscustomobject]@{name=[IO.Path]::GetFileName($path);path=$path;sha256=$sha}
+        }
+    })
+    $implementation=$sourceRows+$libraries
+    $key=$JavaHome+'|'+(($implementation|ForEach-Object{$_.name+'='+$_.sha256})-join'|')
     if($null-eq$script:InventoryBootstrap-or$script:InventoryBootstrap.key-ne$key){
         $work=New-AtfWorkspace -Kind governance -ProjectRoot $owner
         New-Item -ItemType Directory "$work/source","$work/classes","$work/runtime"|Out-Null
@@ -44,11 +69,19 @@ function Get-RentzSourceInventory {
             Copy-Item -LiteralPath $row.path -Destination (Join-Path "$work/source" $row.name)
             if((Get-FileHash -LiteralPath (Join-Path "$work/source" $row.name)).Hash-ne$row.sha256){throw 'TEST-INVENTORY: implementation changed while copying'}
         }
-        $compile=@('-J-Xmx256m',('-J-Djava.io.tmpdir='+$work+'/runtime'),'-proc:none','--release','21','-encoding','UTF-8','-d',"$work/classes")+@($sourceRows|ForEach-Object{Join-Path "$work/source" $_.name})
+        $classpath=@(foreach($row in $libraries|Where-Object {$_.name.EndsWith('.jar')}){
+            $target=Join-Path "$work/runtime" $row.name
+            Copy-Item -LiteralPath $row.path -Destination $target
+            if((Get-FileHash -LiteralPath $target).Hash-ine$row.sha256){throw 'TEST-INVENTORY: pinned JAR changed while staging'}
+            [pscustomobject]@{path=$target;sha256=$row.sha256}
+        })
+        $libraryPath=$classpath.path -join [IO.Path]::PathSeparator
+        $compile=@('-J-Xmx256m','-J-XX:ActiveProcessorCount=2','-J-XX:TieredStopAtLevel=1',('-J-Djava.io.tmpdir='+$work+'/runtime'),'-proc:none','--release','21','-encoding','UTF-8','-cp',$libraryPath,'-d',"$work/classes")+@($sourceRows|ForEach-Object{Join-Path "$work/source" $_.name})
         Invoke-RentzInventoryProcess -Executable (Join-Path $JavaHome 'bin/javac.exe') -CommandArgs $compile -Runtime "$work/runtime"|Set-Content "$work/compile.log" -Encoding utf8NoBOM
-        $script:InventoryBootstrap=[pscustomobject]@{key=$key;work=$work;classes="$work/classes";identity=(Get-RentzInventoryClassIdentity "$work/classes");sources=$sourceRows}
+        $script:InventoryBootstrap=[pscustomobject]@{key=$key;work=$work;classes="$work/classes";identity=(Get-RentzInventoryClassIdentity "$work/classes");libraries=$classpath}
     }
     $bootstrap=$script:InventoryBootstrap
+    Assert-RentzInventoryJars $bootstrap
     if((Get-RentzInventoryClassIdentity $bootstrap.classes)-cne$bootstrap.identity){throw 'TEST-INVENTORY: bootstrap class bytes changed'}
     $sourceBuilds=@($Layout.roots|Where-Object{$_.role-in@('main','test')}|Group-Object -Property {
         if($_.psobject.Properties['build']) {
@@ -64,19 +97,20 @@ function Get-RentzSourceInventory {
     if(-not$sourceBuilds.Count){throw 'TEST-INVENTORY: no declared source roots'}
     $bridgeRows=@(foreach($build in $sourceBuilds) {
         $roots=@($build.Group|ForEach-Object{[string]$_.role+'='+[string]$_.path})+$external
-        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'),'-cp',$bootstrap.classes,'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
+        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'),'-cp',(@($bootstrap.classes)+$bootstrap.libraries.path -join [IO.Path]::PathSeparator),'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
         $output=Invoke-RentzInventoryProcess -Executable (Join-Path $JavaHome 'bin/java.exe') -CommandArgs $command -Runtime ($bootstrap.work+'/runtime')
         $buildLines=@(($output.TrimEnd([char[]]@([char]10,[char]13)))-split [Environment]::NewLine)
         if(-not$buildLines.Count-or$buildLines[0]-cne'ATF-TEST-INVENTORY-2'){throw 'TEST-INVENTORY: bridge protocol absent'}
         $buildLines|Select-Object -Skip 1
     })
     if((Get-RentzInventoryClassIdentity $bootstrap.classes)-cne$bootstrap.identity){throw 'TEST-INVENTORY: bootstrap changed during inspection'}
+    Assert-RentzInventoryJars $bootstrap
     $entries=@(foreach($line in $bridgeRows){
         $cells=$line.Split([char]9)
         if($cells.Count-ne9-or@($cells[2..4]|Where-Object{$_-cnotin@('true','false')}).Count){throw 'TEST-INVENTORY: malformed bridge row'}
         $file=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($cells[0]))
         [pscustomobject]@{file=$file;name=$cells[1];executable=($cells[2]-ceq'true');concrete=($cells[3]-ceq'true');nested=($cells[4]-ceq'true');kind=$cells[5];layers=@(if($cells[6]){$cells[6].Split(',')});suites=@(if($cells[7]){$cells[7].Split(',')});caseClasses=@(if($cells[8]){$cells[8].Split(',')})}
     })
-    return [pscustomobject]@{entries=$entries;implementationSources=$sourceRows;bootstrap=$bootstrap.work}
+    return [pscustomobject]@{entries=$entries;implementationSources=$implementation;bootstrap=$bootstrap.work}
 }
 Export-ModuleMember -Function Get-RentzSourceInventory

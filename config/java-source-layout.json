@@ -18,6 +18,7 @@
   "roots": [
     {
       "path": "rentz-lab-app/game-core/src/main/java",
+      "module": "rentz-lab-app/game-core",
       "role": "main",
       "forbidden": [
         "android",
@@ -31,11 +32,13 @@
     },
     {
       "path": "rentz-lab-app/game-core/src/test/java",
+      "module": "rentz-lab-app/game-core",
       "role": "test",
       "forbidden": []
     },
     {
       "path": "rentz-lab-app/app/src/main/java",
+      "module": "rentz-lab-app/app",
       "role": "main",
       "forbidden": [
         "org.junit",
@@ -47,11 +50,13 @@
     },
     {
       "path": "rentz-lab-app/app/src/test/java",
+      "module": "rentz-lab-app/app",
       "role": "test",
       "forbidden": []
     },
     {
       "path": "atf-tests/src/main/java",
+      "module": "atf-tests",
       "role": "main",
       "forbidden": [
         "android"
@@ -59,16 +64,19 @@
     },
     {
       "path": "atf-tests/src/test/java",
+      "module": "atf-tests",
       "role": "test",
       "forbidden": []
     },
     {
       "path": "atf-tests/tools",
+      "module": "atf-tests",
       "role": "tools",
       "forbidden": []
     },
     {
       "path": "atf-ui-browser/src/main/java",
+      "module": "atf-ui-browser",
       "role": "main",
       "forbidden": [
         "android",
@@ -80,6 +88,7 @@
     },
     {
       "path": "atf-ui-browser/pages/src/main/java",
+      "module": "atf-ui-browser",
       "role": "main",
       "forbidden": [
         "android",
@@ -91,6 +100,7 @@
     },
     {
       "path": "atf-ui-browser/pages/tools/src/main/java",
+      "module": "atf-ui-browser",
       "role": "main",
       "forbidden": [
         "android",
@@ -102,12 +112,14 @@
     },
     {
       "path": "atf-ui-browser/tests",
+      "module": "atf-ui-browser",
       "role": "test",
       "forbidden": [],
       "build": "browser"
     },
     {
       "path": "atf-ui-browser/pages/src/test/java",
+      "module": "atf-ui-browser",
       "role": "test",
       "forbidden": [],
       "build": "browser"

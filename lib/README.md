@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM. Ghidurile sunt autonome față de sursele producătorului.
+Java 21 și Maven. Perechile JAR/POM declară dependențele tranzitive. Ghidurile sunt autonome față de sursele producătorului.
 
 | Ghid | Artefact, grup `atf.api` | Utilizare |
 |---|---|---|
@@ -11,6 +11,7 @@ Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM.
 | [Console](README.Console.md) | `atf-console` | Diagnostic Maven și IntelliJ. |
 | [Mock](README.Mock.md) | `atf-mock` | Componente și contracte HTTP offline. |
 | [Test Kit](README.TestKit.md) | `atf-test-kit` · audit și lifecycle JUnit neutru | Clasificare, comparații și suportul testelor. |
+| [Governance Kit](README.Governance.md) | `atf-governance-kit` | Admiterea surselor și inventarul sintactic folosit de Maven și lansator. |
 
 ## Integrare
 
@@ -37,7 +38,7 @@ Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependen
 
 ## Identitate și verificare
 
-- O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
+- O singură pereche JAR/POM per bibliotecă, indexul și ghidurile perechilor, direct în lib.
 - În ATF, pom.xml selectează versiunile; config/library-provenance.json păstrează hash-urile și originea.
 - [Poarta adopției](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) verifică perechile, proveniența și CodeSource; fiecare consumator califică propriul profil și classpath într-un workspace înregistrat.
 

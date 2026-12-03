@@ -1,26 +1,16 @@
 package atf.rentz.discovery;
 
+import atf.governance.jvm.JavaSourceParser;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.JavacTask;
-import java.io.IOException;
-import java.net.URI;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.JavaCompiler;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
 
 /** Syntax-only JDK parsing; no compilation, annotation processing or application-class loading. */
 final class JavaTestDeclarations {
@@ -61,60 +51,18 @@ final class JavaTestDeclarations {
     private JavaTestDeclarations() { }
 
     static Unit parse(String source) {
-        try (var parser = open()) { return parser.parse(source); }
+        try (var parser = new JavaSourceParser()) {
+            return describe(parser.parse(source));
+        }
     }
 
     static List<Unit> parseAll(List<String> sources) {
-        try (var parser = open()) {
-            return sources.stream().map(parser::parse).toList();
+        try (var parser = new JavaSourceParser()) {
+            return sources.stream().map(source -> describe(parser.parse(source))).toList();
         }
     }
 
-    static Parser open() { return new Parser(); }
-
-    /** One inspection owns the file manager; each source still gets a fresh task and diagnostics. */
-    static final class Parser implements AutoCloseable {
-        private final JavaCompiler compiler;
-        private final StandardJavaFileManager manager;
-        private boolean closed;
-
-        private Parser() {
-            compiler = ToolProvider.getSystemJavaCompiler();
-            if (compiler == null) throw new IllegalStateException("GOV-JDK: source governance requires a full JDK");
-            manager = compiler.getStandardFileManager(null, Locale.ROOT, null);
-        }
-
-        Unit parse(String source) {
-            if (closed) throw new IllegalStateException("GOV-JAVA-PARSE: parser is closed");
-            var diagnostics = new DiagnosticCollector<JavaFileObject>();
-            var input = new SimpleJavaFileObject(URI.create("string:///Governed.java"), JavaFileObject.Kind.SOURCE) {
-                @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) { return source; }
-            };
-            try {
-                var task = (JavacTask) compiler.getTask(null, manager, diagnostics,
-                        List.of("-proc:none", "--class-path", "", "--processor-path", ""), null, List.of(input));
-                CompilationUnitTree tree = task.parse().iterator().next();
-                var errors = diagnostics.getDiagnostics().stream().filter(value -> value.getKind() == Diagnostic.Kind.ERROR).toList();
-                if (!errors.isEmpty()) {
-                    var first = errors.getFirst();
-                    throw new IllegalArgumentException("GOV-JAVA-SYNTAX: line " + first.getLineNumber()
-                            + ", column " + first.getColumnNumber() + ": " + first.getMessage(Locale.ROOT));
-                }
-                return describe(tree);
-            } catch (IOException failure) {
-                throw new IllegalStateException("GOV-JAVA-PARSE: cannot inspect source", failure);
-            }
-        }
-
-        @Override public void close() {
-            if (closed) return;
-            closed = true;
-            try { manager.close(); }
-            catch (IOException failure) { throw new IllegalStateException("GOV-JAVA-PARSE: cannot close parser", failure); }
-        }
-    }
-
-    private static Unit describe(CompilationUnitTree tree) {
+    static Unit describe(CompilationUnitTree tree) {
         String owner = tree.getPackageName() == null ? "" : tree.getPackageName().toString();
         var imports = new LinkedHashMap<String, String>();
         var wildcards = new ArrayList<String>();

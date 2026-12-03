@@ -1,4 +1,22 @@
 {
+  "governanceLibrary": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g3",
+    "jar": "lib/atf-governance-kit-1.0.0-g3.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g3.pom",
+    "jarSha256": "b52ac8134cea9632827074d89143a5401fd4a371a17b555d5c579841a3b0aaa5",
+    "pomSha256": "c15985358cf4e60b6d2db710341f708d65689893cc459ff572d0ceb4d9bad2f4",
+    "producerModule": "atf-governance-kit",
+    "producerSourceInputsSha256": "3def7666262fd8f75d290af213be032e8f4f9a8eeeeafb82f8e0305982cfd156",
+    "producerCommit": "efb945f81e8703c3b957bdcb1720464aa6b5f106",
+    "dependency": {
+      "coordinate": "atf.api:atf-core:1.0.0-c6",
+      "jar": "lib/atf-core-1.0.0-c6.jar",
+      "pom": "lib/atf-core-1.0.0-c6.pom",
+      "jarSha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6",
+      "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba",
+      "role": "Qualified neutral lexical dependency; 313 producer native tests, independent byte-identical production rebuild, no removed c5 protected/public signatures."
+    }
+  },
   "consumer": "atf_j5",
   "created": "2026-11-01",
   "libraries": [

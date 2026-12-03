@@ -19,9 +19,9 @@ final class TestHierarchy {
     private final Set<String> approved;
     final AnnotationGraph annotations;
 
-    TestHierarchy(List<String> sources, Map<String, String> metadata, Set<String> approved) {
+    TestHierarchy(List<JavaTestDeclarations.Unit> sources, Map<String, String> metadata, Set<String> approved) {
         this.approved = Set.copyOf(approved);
-        units = JavaTestDeclarations.parseAll(sources);
+        units = List.copyOf(sources);
         for (var unit : units) {
             String prefix = unit.packageName().isEmpty() ? "" : unit.packageName() + ".";
             for (var type : unit.types()) collect(type, unit, prefix, prefix);
