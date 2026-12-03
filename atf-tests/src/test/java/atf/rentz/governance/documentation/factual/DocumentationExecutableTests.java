@@ -8,22 +8,30 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 /** Validates the copyable selectors in the same table that readers use. */
 final class DocumentationExecutableTests {
     private static final String MAP = "docs/rentz/ATF_ExecutableTests.md";
-    private static final String ROMANIAN_HEADER = "| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |";
-    private static final String ENGLISH_HEADER = "| Scenario | Positive method | Negative case | Minimal command |";
-    private static final Map<String, Framework> ROMANIAN = Map.of(
+    private static final String HEADER = "| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |";
+    private static final Map<String, Framework> REQUIRED = Map.of(
             "Alegerea contractului", Framework.JUPITER, "Pasul forțat", Framework.JUPITER,
             "Închiderea levatei", Framework.JUPITER, "Punctajul confirmat", Framework.JUPITER,
-            "Reluarea cu progresul realizărilor", Framework.JUNIT4);
-    private static final Map<String, Framework> ENGLISH = Map.of(
-            "Contract choice", Framework.JUPITER, "Forced pass", Framework.JUPITER,
-            "Closing the trick", Framework.JUPITER, "Confirmed scoring", Framework.JUPITER,
-            "Resuming achievement progress", Framework.JUNIT4);
+            "Reluarea cu progresul realizărilor", Framework.JUNIT4,
+            "Mutarea ilegală", Framework.JUPITER, "Jocul Automat", Framework.JUNIT4,
+            "Mâna următoare", Framework.JUPITER);
+    private static final String ENGLISH_HEADER = "| Scenario | Positive method | Negative case | Minimal command |";
+    private static final Map<String, String> ENGLISH_LABELS = Map.ofEntries(
+            Map.entry("Alegerea contractului", "Contract choice"),
+            Map.entry("Pasul forțat", "Forced pass"),
+            Map.entry("Închiderea levatei", "Closing the trick"),
+            Map.entry("Punctajul confirmat", "Confirmed scoring"),
+            Map.entry("Reluarea cu progresul realizărilor", "Resuming achievement progress"),
+            Map.entry("Mutarea ilegală", "Illegal move"),
+            Map.entry("Jocul Automat", "Automatic play"),
+            Map.entry("Mâna următoare", "Next hand"));
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
     private static final Pattern CASE = Pattern.compile("^\\[`(" + IDENTIFIER + ")#(" + IDENTIFIER
             + ")`\\]\\(\\.\\./\\.\\./rentz-lab-app/(game-core|app)/src/test/java/((?:" + IDENTIFIER
@@ -33,10 +41,10 @@ final class DocumentationExecutableTests {
 
     static void verify(Path project) throws IOException {
         var lines = Files.readAllLines(project.resolve(MAP));
-        var headers = lines.stream().filter(line -> line.equals(ROMANIAN_HEADER) || line.equals(ENGLISH_HEADER)).toList();
+        var headers = lines.stream().filter(line -> line.equals(HEADER) || line.equals(ENGLISH_HEADER)).toList();
         require(headers.size() == 1, 1, "one executable scenario table is required");
         String title = headers.getFirst();
-        var required = title.equals(ENGLISH_HEADER) ? ENGLISH : ROMANIAN;
+        var required = requirements(title);
         int header = lines.indexOf(title);
         require(header + 2 < lines.size() && lines.get(header + 1).equals("|---|---|---|---|"),
                 1, "one executable scenario table is required");
@@ -70,6 +78,17 @@ final class DocumentationExecutableTests {
         } catch (IllegalArgumentException invalid) {
             throw new IllegalArgumentException("DOC-EXECUTABLE-MAP " + MAP + " " + invalid.getMessage(), invalid);
         }
+    }
+
+    private static Map<String, Framework> requirements(String title) {
+        if (title.equals(HEADER)) return REQUIRED;
+        var localized = new HashMap<String, Framework>();
+        REQUIRED.forEach((scenario, framework) -> {
+            String label = ENGLISH_LABELS.get(scenario);
+            require(label != null, 1, "missing English label for scenario: " + scenario);
+            require(localized.put(label, framework) == null, 1, "duplicate English scenario label: " + label);
+        });
+        return localized;
     }
 
     private static TestVerification.Reference reference(Path project, String scenario, int line, String cell) {

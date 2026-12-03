@@ -59,8 +59,7 @@ class RentzBoundaryTest {
     }
 
     @Test void offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation() {
-        var game=RentzMatch.fromOpeningDeal(blockedAceDistribution(),11,ScoreProfile.laboratory(),0);
-        game.choose(0,Contract.WHIST,false);game.play(0,new Card(Card.Suit.CLUBS,11));
+        var game = startClubsTrick(Contract.WHIST);
         var before=views(game,4);var history=game.history();
         for(Card card:Arrays.asList(new Card(Card.Suit.DIAMONDS,14),new Card(Card.Suit.CLUBS,14),new Card(Card.Suit.CLUBS,2),null)) {
             assertThrows(IllegalStateException.class,()->game.play(1,card));
@@ -68,6 +67,63 @@ class RentzBoundaryTest {
         }
         game.play(1,new Card(Card.Suit.CLUBS,8));assertEquals(2,game.observe(0).turn());
     }
+
+    @Test void followingLeadSuitAdvancesWithoutClosingTrick() {
+        var game = startClubsTrick(Contract.WHIST);
+        var card = clubs(8);
+        assertEquals(List.of(card), game.observe(1).legal());
+
+        game.play(1, card);
+
+        var after = game.observe(0);
+        assertEquals(2, after.turn());
+        assertEquals(List.of(new TrickRules.Play(0, clubs(11)), new TrickRules.Play(1, card)), after.trick());
+    }
+
+    @Test void nextHandAfterOneSettledTrickPreservesScoreAndHistory() {
+        var game = startClubsTrick(Contract.TEN_CLUBS);
+        game.play(1, clubs(8));
+        game.play(2, clubs(9));
+        game.play(3, clubs(10));
+        var completed = game.observe(0);
+        var history = game.history();
+        assertEquals(RentzMatch.Phase.DEAL_END, completed.phase());
+        assertEquals(List.of(100, 0, 0, 0), completed.totals());
+        assertEquals(1, history.size());
+
+        game.nextHand();
+
+        var next = game.observe(0);
+        assertEquals(RentzMatch.Phase.CHOOSE, next.phase());
+        assertEquals(2, next.handNumber());
+        assertEquals(1, next.chooser());
+        assertEquals(completed.totals(), next.totals());
+        assertEquals(history, game.history());
+    }
+
+    @Test void nextHandBeforeSettlementPreservesTheCurrentTrick() {
+        var game = startClubsTrick(Contract.TEN_CLUBS);
+        var before = views(game, 4);
+        var history = game.history();
+        assertEquals(1, game.observe(0).trick().size());
+
+        assertThrows(IllegalStateException.class, game::nextHand);
+
+        assertEquals(before, views(game, 4));
+        assertEquals(history, game.history());
+    }
+
+    private static RentzMatch startClubsTrick(Contract contract) {
+        var game = RentzMatch.fromOpeningDeal(blockedAceDistribution(), 11, ScoreProfile.laboratory(), 0);
+        game.choose(0, contract, false);
+        game.play(0, clubs(11));
+        return game;
+    }
+
+    private static Card clubs(int rank) {
+        return new Card(Card.Suit.CLUBS, rank);
+    }
+
 
     @ParameterizedTest @ValueSource(ints={3,4,5,6})
     void chooserLeadsEachBaseContractAtEveryTableSize(int players) {
