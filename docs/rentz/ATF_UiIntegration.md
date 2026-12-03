@@ -168,6 +168,13 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 - Continuarea „Next hand” rămâne ușor de atins, dar nu mai domină banda Rentz: ținta păstrează 48 dp, umplerea vizuală este retrasă fin pe verticală și orizontală, iar lățimea este plafonată la 220 dp. Componenta verifică profilurile uzuale și mesele de 3–6 locuri; proba nativă confirmă dimensiunile efective pe ecran compact.
 - Ecranul de punctaj afișează mâna confirmată. Revenirea la tablă păstrează revizia și continuarea. [Proba Android](ATF_Android.md#livrabile-și-limite)
 
+## Decizia cadrului mesei Android
+
+[Planul cadrului](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentation.java) citește faza confirmată, actorul, animația activă și disponibilitatea comenzilor. Randarea aplică planul și păstrează programarea după primul cadru vizibil.
+
+- Sosirea sau colectarea păstrează masa până la decontare. Reluarea mesei închise păstrează aceeași mână pentru inspecție.
+- Acțiunile din meniul mesei verifică din nou cadrul când sunt livrate. O selecție întârziată nu schimbă ruta unui cadru nou.
+
 ## Traseul minim de calificare
 
 1. Rulați componentele aplicației prin `scripts/test-rentz-android-jvm.ps1`, cu workspace și cache externe înregistrate.

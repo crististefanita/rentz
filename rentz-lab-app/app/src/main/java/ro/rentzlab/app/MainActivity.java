@@ -24,10 +24,12 @@ import ro.rentzlab.app.ui.score.RentzScoreContent;
 import ro.rentzlab.app.ui.score.rankings.RentzRankingsContent;
 import ro.rentzlab.app.profile.RentzRankings;
 import ro.rentzlab.app.ui.table.*;
+import ro.rentzlab.app.ui.table.presentation.RentzTablePresentation;
 import ro.rentzlab.app.ui.window.WindowContent;
 import ro.rentzlab.app.ui.window.BackNavigation;
 import ro.rentzlab.core.*;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.function.Supplier;
 
@@ -189,15 +191,20 @@ public final class MainActivity extends Activity {
     private void game(long frame) {
         var session = controller.session();
         if (session == null) { route("MENU"); return; }
-        var view = session.view(); var copy = copy();
-        boolean forcedPass = session.hasForcedHumanPass();
-        boolean playable = view.phase() == RentzMatch.Phase.CHOOSE || view.phase() == RentzMatch.Phase.PLAY;
-        if (!playable) stopAutoPlay();
-        boolean automatedHumanTurn = autoPlay && session.hasPendingHumanDecision();
-        boolean automaticTurn = session.hasPendingBotTurn() || forcedPass || automatedHumanTurn;
+        var view = session.view();
+        var copy = copy();
+        if (!RentzTablePresentation.playable(view.phase())) stopAutoPlay();
+
         long now = SystemClock.uptimeMillis();
-        var visible = preview.display(view, now); boolean holding = preview.remaining(now) > 0;
-        boolean arrival = preview.arrival(now);
+        var visible = preview.display(view, now);
+        var transition = preview.arrival(now) ? RentzTablePresentation.Transition.ARRIVAL
+                : preview.remaining(now) > 0 ? RentzTablePresentation.Transition.COLLECTION
+                        : RentzTablePresentation.Transition.NONE;
+        var settlement = RentzScoreContent.currentHand(view, session.history(), copy);
+        var presentation = new RentzTablePresentation(view.phase(), RentzTablePresentation.turn(session), transition,
+                autoPlay, controller.isBusy(), settlement.isPresent(), showSettledTable);
+        showSettledTable = presentation.reviewTable();
+
         var permit = new InputPermit(session.save().commands().size(), frame);
         Runnable next = () -> command(permit, () -> new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
         var names = session.displayNames(copy.humanName(profile.preferredName()));
@@ -205,44 +212,49 @@ public final class MainActivity extends Activity {
             var saved = session.save();
             rankings.record(saved.players(), saved.difficulty().name(), saved.seed(), names, view.totals());
         }
-        var settlement = RentzScoreContent.currentHand(view, session.history(), copy);
-        if (settlement.isEmpty()) showSettledTable = false;
-        if (!holding && !showSettledTable && settlement.isPresent()) {
-            var row = settlement.get();
-            var progressSlot = new RentzHandScoreScreen(views).show(copy, row, names, view.players() * 8,
-                    RentzScoreContent.finalStandings(view),
-                    view.phase() == RentzMatch.Phase.DEAL_END ? next : null, !controller.isBusy(),
-                    this::openHistory, () -> { showSettledTable = true; redraw(); }, () -> route("MENU"));
-            var notice = controller.takeAchievementNotice(view.handNumber());
-            if (notice != null) {
-                achievementPopup = AchievementPopup.show(views, progressSlot, copy, notice, this::dismissAchievementPopup);
-                display.postDelayed(this::dismissAchievementPopup, 8000);
-            }
-            if (BuildConfig.DEBUG && view.contract() == Contract.RENTZ) {
-                afterFirstFrame(progressSlot, frame, () -> traceTurn("rentz-score-visible", frame));
-            }
-            return;
+        if (presentation.showSettlement()) {
+            renderSettlement(frame, view, copy, names, settlement.orElseThrow(), presentation, next);
+        } else {
+            renderTable(frame, view, copy, names, visible, presentation, permit, next);
         }
+    }
+
+    private void renderSettlement(long frame, RentzMatch.Observation view, RentzUiText copy, List<String> names,
+            RentzScoreContent.Row row, RentzTablePresentation presentation, Runnable next) {
+        var progressSlot = new RentzHandScoreScreen(views).show(copy, row, names, view.players() * 8,
+                RentzScoreContent.finalStandings(view), presentation.nextHandAvailable() ? next : null, !presentation.busy(),
+                this::openHistory, () -> { showSettledTable = true; redraw(); }, () -> route("MENU"));
+        var notice = controller.takeAchievementNotice(view.handNumber());
+        if (notice != null) {
+            achievementPopup = AchievementPopup.show(views, progressSlot, copy, notice, this::dismissAchievementPopup);
+            display.postDelayed(this::dismissAchievementPopup, 8000);
+        }
+        if (BuildConfig.DEBUG && view.contract() == Contract.RENTZ) {
+            afterFirstFrame(progressSlot, frame, () -> traceTurn("rentz-score-visible", frame));
+        }
+    }
+
+    private void renderTable(long frame, RentzMatch.Observation view, RentzUiText copy, List<String> names,
+            List<TrickRules.Play> visible, RentzTablePresentation presentation, InputPermit permit, Runnable next) {
         var page = views.gamePage(); views.applyTableWindowChrome();
         var options = new Button(this); options.setText("☰"); options.setTextSize(20); options.setAllCaps(false);
         options.setBackgroundColor(android.graphics.Color.TRANSPARENT); options.setTextColor(android.graphics.Color.WHITE);
         options.setContentDescription(copy.text("Options", "Opțiuni"));
-        options.setEnabled(!arrival && (autoPlay || !automaticTurn && !controller.isBusy()));
+        options.setEnabled(presentation.optionsEnabled());
         options.setOnClickListener(ignored -> {
             if (!gameFrame(frame) || controller.isBusy() && !autoPlay) return;
             var menu = new PopupMenu(this, options);
             for (var entry : RentzGameMenu.items(copy,
                     new RentzGameMenu.Actions(this::openLiveScoreboard, this::openHistory, this::profile,
                     this::openRankings, () -> route("MENU"), () -> { stopAutoPlay(); redraw(); }, autoPlay))) {
-                menu.getMenu().add(entry.label()).setOnMenuItemClickListener(item -> {
-                    entry.action().run(); return true;
-                });
+                menu.getMenu().add(entry.label()).setOnMenuItemClickListener(item ->
+                        RentzGameMenu.select(() -> gameFrame(frame) && (!controller.isBusy() || autoPlay), entry.action()));
             }
             menu.show();
         });
         var header = RentzGameHeader.content(copy, view.handNumber(), view.players() * 8,
-                view.contract(), view.blind(), autoPlay, playable,
-                !arrival && !automaticTurn && !controller.isBusy());
+                view.contract(), view.blind(), presentation.autoPlay(), RentzTablePresentation.playable(view.phase()),
+                presentation.toggleEnabled());
         page.addView(RentzGameHeader.build(views, copy, header, options, checked -> {
             if (!gameFrame(frame)) return;
             if (checked) autoPlay = true;
@@ -254,52 +266,62 @@ public final class MainActivity extends Activity {
                 () -> choose(permit, frame, false), () -> choose(permit, frame, true),
                 next,
                 id -> command(permit, () -> new GameSession.Command(GameSession.Action.PLAY, 0, RentzTableContent.selected(controller.session().view(), id), null, false)));
-        var panel = new RentzTablePanel(this, view, copy, names, automaticTurn || controller.isBusy() || holding,
-                holding, arrival, forcedPass, visible, actions);
+        var panel = new RentzTablePanel(this, view, copy, names, presentation.inputPaused(),
+                presentation.holding(), presentation.transition() == RentzTablePresentation.Transition.ARRIVAL,
+                presentation.turn() == RentzTablePresentation.Turn.FORCED_PASS, visible, actions);
         page.addView(panel, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        if (arrival) {
-            if (preview.awaitingFirstFrame()) afterFirstFrame(panel, frame, () -> {
-                preview.markVisible(SystemClock.uptimeMillis());
-                traceTurn("rentz-arrival-visible", frame);
-                finishArrivalAfterDeadline(frame);
-            });
-            else finishArrivalAfterDeadline(frame);
-        } else if (holding) {
-            if (preview.awaitingFirstFrame()) afterFirstFrame(panel, frame, () -> {
-                preview.markVisible(SystemClock.uptimeMillis());
-                preview.collection(SystemClock.uptimeMillis()).ifPresent(target ->
-                        traceTurn("collection-visible-seat-" + target.winner(), frame));
-                animateCollection(panel, frame);
-            });
-            else animateCollection(panel, frame);
-        } else if (automaticTurn && !controller.isBusy()) {
-            traceTurn("schedule-request", frame);
-            Runnable move;
-            if (forcedPass) {
-                move = () -> command(permit, () -> new GameSession.Command(GameSession.Action.PASS, 0, null, null, false));
-            } else if (automatedHumanTurn) {
-                move = controller::resumeHumanTurn;
-            } else {
-                move = controller::resume;
-            }
-            TurnPacing.afterVisibleFrame(automaticTurn,
-                    preview.remaining(SystemClock.uptimeMillis()) > 0,
-                    action -> afterFirstFrame(panel, frame, action),
-                    () -> gameFrame(frame) && !controller.isBusy(),
-                    (action, delay) -> {
-                        traceTurn("delay-scheduled-" + delay, frame);
-                        display.postDelayed(() -> {
-                            traceTurn("delay-fired", frame);
-                            action.run();
-                        }, delay);
-                    },
-                    () -> {
-                        traceTurn("automatic-action-start", frame);
-                        move.run();
-                        traceTurn("automatic-action-return", frame);
-                    });
+        switch (presentation.followUp()) {
+            case ARRIVAL -> renderArrival(panel, frame);
+            case COLLECTION -> renderCollection(panel, frame);
+            case PASS, DELEGATE, BOT -> scheduleTurn(panel, frame, permit, presentation.followUp());
+            case NONE -> { }
         }
     }
+
+    private void renderArrival(RentzTablePanel panel, long frame) {
+        if (preview.awaitingFirstFrame()) afterFirstFrame(panel, frame, () -> {
+            preview.markVisible(SystemClock.uptimeMillis());
+            traceTurn("rentz-arrival-visible", frame);
+            finishArrivalAfterDeadline(frame);
+        });
+        else finishArrivalAfterDeadline(frame);
+    }
+
+    private void renderCollection(RentzTablePanel panel, long frame) {
+        if (preview.awaitingFirstFrame()) afterFirstFrame(panel, frame, () -> {
+            preview.markVisible(SystemClock.uptimeMillis());
+            preview.collection(SystemClock.uptimeMillis()).ifPresent(target ->
+                    traceTurn("collection-visible-seat-" + target.winner(), frame));
+            animateCollection(panel, frame);
+        });
+        else animateCollection(panel, frame);
+    }
+
+    private void scheduleTurn(RentzTablePanel panel, long frame, InputPermit permit, RentzTablePresentation.FollowUp action) {
+        Runnable move = switch (action) {
+            case PASS -> () -> command(permit, () -> new GameSession.Command(GameSession.Action.PASS, 0, null, null, false));
+            case DELEGATE -> controller::resumeHumanTurn;
+            case BOT -> controller::resume;
+            default -> throw new IllegalArgumentException("Expected an automatic table action");
+        };
+        traceTurn("schedule-request", frame);
+        TurnPacing.afterVisibleFrame(true, preview.remaining(SystemClock.uptimeMillis()) > 0,
+                callback -> afterFirstFrame(panel, frame, callback),
+                () -> gameFrame(frame) && !controller.isBusy(),
+                (callback, delay) -> {
+                    traceTurn("delay-scheduled-" + delay, frame);
+                    display.postDelayed(() -> {
+                        traceTurn("delay-fired", frame);
+                        callback.run();
+                    }, delay);
+                },
+                () -> {
+                    traceTurn("automatic-action-start", frame);
+                    move.run();
+                    traceTurn("automatic-action-return", frame);
+                });
+    }
+
     private void stopAutoPlay() {
         autoPlay = false;
         controller.cancelHumanAutomation();

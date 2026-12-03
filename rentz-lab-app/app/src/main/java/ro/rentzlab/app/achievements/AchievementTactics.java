@@ -48,10 +48,14 @@ public record AchievementTactics(Set<Fact> facts) {
         if (place >= 0 && place < 2) found.add(Fact.TOP_TWO);
     }
 
-    private record Trick(List<Play> plays, int winner) {
-        Play human() { return plays.stream().filter(p -> p.seat() == 0).findFirst().orElseThrow(); }
-        Card.Suit led() { return plays.get(0).card().suit(); }
-        boolean humanLead() { return plays.get(0).seat() == 0; }
+    private record Trick(List<Play> plays, int winner, Card humanCard, boolean humanLead, boolean offSuit) {
+        static Trick completed(List<Play> played) {
+            var plays = List.copyOf(played);
+            var lead = plays.get(0);
+            var human = plays.stream().filter(play -> play.seat() == 0).findFirst().orElseThrow().card();
+            return new Trick(plays, TrickRules.winner(plays), human, lead.seat() == 0, human.suit() != lead.card().suit());
+        }
+
         long count(Predicate<Card> card) { return plays.stream().map(Play::card).filter(card).count(); }
         boolean won() { return winner == 0; }
     }
@@ -63,13 +67,16 @@ public record AchievementTactics(Set<Fact> facts) {
             if (move.action() != GameSession.Action.PLAY) continue;
             current.add(new Play(move.seat(), move.card()));
             if (current.size() == players) {
-                tricks.add(new Trick(List.copyOf(current), TrickRules.winner(current)));
+                tricks.add(Trick.completed(current));
                 current.clear();
             }
         }
         if (tricks.isEmpty()) return;
         collectTrickCounts(tricks, found);
-        collectCardFacts(tricks, found);
+        collectPlayFacts(tricks, found);
+        collectPenaltyFacts(tricks, found);
+        collectKingFacts(tricks, found);
+        collectTenFacts(tricks, found);
     }
 
     private static void collectTrickCounts(List<Trick> tricks, EnumSet<Fact> found) {
@@ -92,56 +99,86 @@ public record AchievementTactics(Set<Fact> facts) {
         if (wins >= 4) found.add(Fact.AT_LEAST_FOUR);
     }
 
-    private static void collectCardFacts(List<Trick> tricks, EnumSet<Fact> found) {
-        int queens = 0, diamonds = 0;
-        boolean sawDiamond = false, earlyQueen = false, earlyDiamond = false;
-        boolean wonEarlier = false, lostEarlier = false, capturedKing = false;
-        for (int i = 0; i < tricks.size(); i++) {
-            var trick = tricks.get(i);
-            var card = trick.human().card();
-            boolean offSuit = card.suit() != trick.led();
+    private static void collectPlayFacts(List<Trick> tricks, EnumSet<Fact> found) {
+        for (var trick : tricks) {
+            boolean offSuit = trick.offSuit();
             if (!trick.humanLead() && !offSuit) found.add(Fact.FOLLOWED_SUIT);
             if (offSuit && !trick.won()) found.add(Fact.SAFE_DISCARD);
-            long queenCount = trick.count(c -> c.rank() == 12);
-            long diamondCount = trick.count(c -> c.suit() == Card.Suit.DIAMONDS);
+        }
+    }
+
+    private static void collectPenaltyFacts(List<Trick> tricks, EnumSet<Fact> found) {
+        int queens = 0, diamonds = 0;
+        boolean sawDiamond = false, earlyQueen = false, earlyDiamond = false;
+        for (int index = 0; index < tricks.size(); index++) {
+            var trick = tricks.get(index);
+            int queenCount = (int) trick.count(card -> card.rank() == 12);
+            int diamondCount = (int) trick.count(card -> card.suit() == Card.Suit.DIAMONDS);
             if (trick.won()) {
-                queens += (int) queenCount;
-                diamonds += (int) diamondCount;
-                earlyQueen |= i < 4 && queenCount > 0;
-                earlyDiamond |= i < 4 && diamondCount > 0;
+                queens += queenCount;
+                diamonds += diamondCount;
+                earlyQueen |= index < 4 && queenCount > 0;
+                earlyDiamond |= index < 4 && diamondCount > 0;
             } else {
                 if (queenCount > 0) found.add(Fact.QUEEN_PASSED);
-                if (card.rank() == 12 && offSuit) found.add(Fact.QUEEN_DISCARDED);
                 if (diamondCount > 0 && !sawDiamond) found.add(Fact.FIRST_DIAMOND_PASSED);
-                if (card.suit() == Card.Suit.DIAMONDS && offSuit) found.add(Fact.DIAMOND_DISCARDED);
+                addDiscardFacts(trick, found);
             }
             sawDiamond |= diamondCount > 0;
-            if (trick.count(AchievementTactics::king) > 0) {
-                capturedKing = trick.won();
-                if (!capturedKing) {
-                    found.add(Fact.KING_PASSED);
-                    if (!trick.humanLead() && !offSuit) found.add(Fact.KING_FOLLOWED);
-                    if (king(card) && offSuit) found.add(Fact.KING_DISCARDED);
-                    if (trick.humanLead()) found.add(Fact.KING_LEAD_PASSED);
-                    if (wonEarlier) found.add(Fact.KING_PASSED_AFTER_WIN);
-                }
-            }
-            if (trick.won() && trick.count(AchievementTactics::ten) > 0) {
-                found.add(Fact.TEN_CAPTURED);
-                found.add(ten(card) ? Fact.OWN_TEN : Fact.OPPONENT_TEN);
-                if (trick.humanLead()) found.add(Fact.TEN_ON_LEAD);
-                if (lostEarlier) found.add(Fact.TEN_AFTER_LOSS);
-            }
-            wonEarlier |= trick.won();
-            lostEarlier |= !trick.won();
         }
+        addAvoidanceFacts(queens, diamonds, earlyQueen, earlyDiamond, found);
+    }
+
+    private static void addDiscardFacts(Trick trick, EnumSet<Fact> found) {
+        if (!trick.offSuit()) return;
+        var card = trick.humanCard();
+        if (card.rank() == 12) found.add(Fact.QUEEN_DISCARDED);
+        if (card.suit() == Card.Suit.DIAMONDS) found.add(Fact.DIAMOND_DISCARDED);
+    }
+
+    private static void addAvoidanceFacts(int queens, int diamonds, boolean earlyQueen, boolean earlyDiamond,
+            EnumSet<Fact> found) {
         if (!earlyQueen) found.add(Fact.NO_EARLY_QUEENS);
         if (queens <= 1) found.add(Fact.AT_MOST_ONE_QUEEN);
         if (queens == 0) found.add(Fact.NO_QUEENS);
         if (!earlyDiamond) found.add(Fact.NO_EARLY_DIAMONDS);
         if (diamonds <= 2) found.add(Fact.AT_MOST_TWO_DIAMONDS);
         if (diamonds == 0) found.add(Fact.NO_DIAMONDS);
+    }
+
+    private static void collectKingFacts(List<Trick> tricks, EnumSet<Fact> found) {
+        boolean wonEarlier = false, capturedKing = false;
+        for (var trick : tricks) {
+            if (trick.count(AchievementTactics::king) > 0) {
+                capturedKing = trick.won();
+                if (!capturedKing) addKingPassedFacts(trick, wonEarlier, found);
+            }
+            wonEarlier |= trick.won();
+        }
         if (!capturedKing) found.add(Fact.NO_KING);
+    }
+
+    private static void addKingPassedFacts(Trick trick, boolean wonEarlier, EnumSet<Fact> found) {
+        found.add(Fact.KING_PASSED);
+        boolean offSuit = trick.offSuit();
+        if (!trick.humanLead() && !offSuit) found.add(Fact.KING_FOLLOWED);
+        if (king(trick.humanCard()) && offSuit) found.add(Fact.KING_DISCARDED);
+        if (trick.humanLead()) found.add(Fact.KING_LEAD_PASSED);
+        if (wonEarlier) found.add(Fact.KING_PASSED_AFTER_WIN);
+    }
+
+    private static void collectTenFacts(List<Trick> tricks, EnumSet<Fact> found) {
+        boolean lostEarlier = false;
+        for (var trick : tricks) {
+            if (!trick.won()) {
+                lostEarlier = true;
+            } else if (trick.count(AchievementTactics::ten) > 0) {
+                found.add(Fact.TEN_CAPTURED);
+                found.add(ten(trick.humanCard()) ? Fact.OWN_TEN : Fact.OPPONENT_TEN);
+                if (trick.humanLead()) found.add(Fact.TEN_ON_LEAD);
+                if (lostEarlier) found.add(Fact.TEN_AFTER_LOSS);
+            }
+        }
     }
 
     private static boolean king(Card card) { return card.suit() == Card.Suit.HEARTS && card.rank() == 13; }
