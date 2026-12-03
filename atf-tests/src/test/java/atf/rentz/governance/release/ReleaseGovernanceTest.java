@@ -3,6 +3,8 @@ package atf.rentz.governance.release;
 import atf.rentz.RentzRulePublication;
 import atf.rentz.distribution.ReleaseCatalog;
 import atf.rentz.distribution.ReleaseReadinessRag;
+import atf.rentz.governance.documentation.DocumentationGovernanceSupport;
+import atf.rentz.governance.documentation.links.DocumentationLinkGovernanceTest;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.ComponentAuditExtension;
 import java.io.IOException;
@@ -10,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -25,6 +28,21 @@ class ReleaseGovernanceTest {
     @RegisterExtension static final ComponentAuditExtension AUDIT=RentzRulePublication.scoped(ReleaseGovernanceTest.class,
             "release-governance.html","Current release policy; preparation is not Android acceptance");
     @TempDir Path temporary;
+
+    @Test
+    void currentEditionKeepsItsLinksIntoLiveDocumentation() throws IOException {
+        Path root = ReleaseCatalog.root();
+        Path catalog = root.resolve("release/index.json");
+        String current = ReleaseCatalog.read(catalog).required("currentVersion").asText();
+        assertTrue(current.matches("[0-9]+\\.[0-9]+\\.[0-9]+"), "Expected the current edition version");
+        Path edition = catalog.getParent().resolve(current);
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        for (String page : List.of("README.md", "release-notes.md", "reports/README.md")) {
+            DocumentationLinkGovernanceTest.validate(edition.resolve(page), root, violations);
+        }
+        DocumentationGovernanceSupport.assertNoViolations("published edition navigation", violations);
+    }
+
     @Test void currentReleaseMatchesGradleAndHasOneUnambiguousProductEntry() throws Exception {
         var edition=ReleaseCatalog.verify(ReleaseCatalog.root(),false);
         assertNotNull(edition,"Catalog verification returns an explicit edition");

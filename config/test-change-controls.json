@@ -3,6 +3,16 @@
   "base": "1e8841ea78c267bddc43df7ee8e1af744f5fda9d",
   "controls": [
     {
+      "proof": "ReleaseGovernanceTest Surefire XML and documentation and release Extent.",
+      "reason": "Protect links from the current immutable edition into the live documentation.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "ebdccd581611fd0a4248def7e06b976882868cb434b3c62c267e14814379f832",
+      "criterion": "Read the current version from the release catalog and validate the edition guide, notes and evidence index. Removing the live jocul anchor must expose the broken link from the current edition."
+    },
+    {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
       "reason": "Bind both adapters to the same admitted producer and verify all shared core source bytes against the pinned sources archive.",
       "path": "atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java",

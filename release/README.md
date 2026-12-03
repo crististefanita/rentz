@@ -6,15 +6,16 @@ Catalogul arată ultima ediție calificată și starea reală a descărcării. R
 
 ## Ultima ediție calificată
 
-[Rentz Lab 0.34.0](0.34.0/README.md) este ediția publicată și verificată prin descărcare. APK-ul este disponibil din README-ul principal.
+[Rentz Lab 0.34.0](0.34.0/README.md) este ediția publicată. Versiunea, APK-ul și dovezile de mai jos aparțin sursei atestate de tagul ediției.
 
-## Organizare
+| Artefact | Ce verifici | Legătură |
+|---|---|---|
+| APK și checksum | Binarul instalabil și amprenta SHA-256 publicată. | [GitHub Release v0.34.0](https://github.com/crististefanita/rentz/releases/tag/v0.34.0) |
+| Notele ediției | Schimbarea livrată și limitele profilului verificat. | [Notele ediției](0.34.0/release-notes.md) |
+| Manifest | Commitul sursă, semnătura, inventarul, dimensiunile și hash-urile. | [Manifestul ediției](0.34.0/release-validation.json) |
+| Extent și receipt-uri originale | Regresia componentelor, acceptanța nativă, buildul și descărcarea verificată. | [Indexul dovezilor](0.34.0/reports/README.md) |
 
-| Zonă | Rol |
-|---|---|
-| Dosarul ediției calificate | Note, manifest și proveniența verificărilor. |
-| Rapoarte | Rulări Extent și receipts păstrate în depozitul extern de audit. |
-| Descărcare | Linkul APK apare în README numai după publicare și verificarea asset-ului prin RAG. |
+Pentru un raport original, combină rădăcina din `qualification.evidenceRoot` cu valoarea `path` a dovezii din `qualification.evidence`, în manifest. Cheile `componentExtent` și `nativeExtent` indică cele două rapoarte HTML. Compară dimensiunea și SHA-256 înainte să îl folosești într-un audit.
 
 Catalogul surselor păstrează numai ultima ediție calificată; tagurile istorice și dovezile de audit sunt arhivate separat.
 
