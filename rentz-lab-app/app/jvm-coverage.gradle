@@ -1,0 +1,52 @@
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.testing.Test
+import org.gradle.testing.jacoco.tasks.JacocoReport
+
+apply plugin: 'jacoco'
+
+jacoco { toolVersion = '0.8.13' }
+
+def coveragePath = providers.gradleProperty('rentz.coverageDir')
+def reportDirectory = coveragePath.map { path ->
+    def target = file(path).canonicalFile
+    if (target.toPath().startsWith(rootProject.projectDir.canonicalFile.toPath())) {
+        throw new GradleException('ANDROID-COVERAGE: use a directory outside the sources')
+    }
+    target
+}
+if (coveragePath.isPresent()) {
+    layout.buildDirectory.set(layout.dir(reportDirectory.map { report ->
+        def output = new File(report.parentFile, report.name + '-build').canonicalFile
+        if (output.toPath().startsWith(rootProject.projectDir.canonicalFile.toPath())) {
+            throw new GradleException('ANDROID-COVERAGE: use a build directory outside the sources')
+        }
+        output
+    }))
+}
+def debugTests = tasks.withType(Test).matching { it.name == 'testDebugUnitTest' }
+tasks.withType(Test).configureEach {
+    jacoco.enabled = name == 'testDebugUnitTest' && coveragePath.isPresent()
+}
+tasks.register('rentzAndroidJvmCoverage', JacocoReport) {
+    group = 'verification'
+    description = 'Run Android debug JVM tests and report JaCoCo coverage of the Android Java classes.'
+    dependsOn debugTests
+    executionData.from layout.buildDirectory.file('jacoco/testDebugUnitTest.exec')
+    sourceDirectories.from file('src/main/java')
+    classDirectories.from providers.provider {
+        tasks.named('compileDebugJavaWithJavac', JavaCompile).get().destinationDirectory.get().asFile
+    }
+    reports {
+        xml.required = true
+        xml.outputLocation = layout.file(reportDirectory.map { new File(it, 'jacoco.xml') })
+        html.required = true
+        html.outputLocation = layout.dir(reportDirectory.map { new File(it, 'html') })
+    }
+    outputs.upToDateWhen { false }
+    doFirst {
+        def output = reportDirectory.get()
+        if (new File(output, 'jacoco.xml').exists() || new File(output, 'html').list()?.length) {
+            throw new GradleException('ANDROID-COVERAGE: supply a fresh rentz.coverageDir')
+        }
+    }
+}

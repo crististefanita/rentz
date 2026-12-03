@@ -42,6 +42,7 @@ public final class MainActivity extends Activity {
     private final TrickPreview preview = new TrickPreview();
     private final Handler display = new Handler(Looper.getMainLooper());
     private String screen = "MENU", historyReturn = "MENU";
+    private RentzAchievementsScreen achievementScreen;
     private final RentzAchievementsScreen.State achievements = new RentzAchievementsScreen.State();
     private final RentzAchievementsScreen.State training = new RentzAchievementsScreen.State();
     private long generation;
@@ -66,6 +67,7 @@ public final class MainActivity extends Activity {
         });
         views = new ScreenViews(this, id -> copy().selector(id), WindowContent::protect);
         picker = new RentzContractPicker(this);
+        achievementScreen = new RentzAchievementsScreen(views);
         var app = (RentzApplication) getApplication();
         boolean coldPresentation = app.claimColdPresentation();
         controller = new SessionController(app.sessions(), Executors.newSingleThreadExecutor(), this::runOnUiThread,
@@ -106,6 +108,7 @@ public final class MainActivity extends Activity {
         display.removeCallbacksAndMessages(null);
         dismissAchievementPopup();
         long frame = ++generation;
+        achievementScreen.dismissFilters();
         var copy = copy(); var menus = new RentzMenus(views);
         java.util.function.IntConsumer language = index -> { if (frame == generation) language(index); };
         switch (screen) {
@@ -113,22 +116,22 @@ public final class MainActivity extends Activity {
             case "HELP" -> menus.help(copy, GameSession.scoringProfile(), () -> route("MENU"));
             case "GAME" -> game(frame);
             case "HISTORY" -> history(frame);
-            case "ACHIEVEMENTS" -> showAchievements(copy, AchievementBrowser.Collection.GAMEPLAY);
-            case "TRAINING" -> showAchievements(copy, AchievementBrowser.Collection.TRAINING);
+            case "ACHIEVEMENTS" -> showAchievements(copy, AchievementBrowser.Collection.GAMEPLAY, frame);
+            case "TRAINING" -> showAchievements(copy, AchievementBrowser.Collection.TRAINING, frame);
             default -> menus.home(copy, profile.preferredName(), controller.session() != null, new HomeMenuContent.Actions(
                     this::profile, () -> route("SETUP"), this::resume, this::openHistory,
                     () -> route("ACHIEVEMENTS"), () -> route("HELP")), language);
         }
         publish();
     }
-    private void showAchievements(RentzUiText copy, AchievementBrowser.Collection collection) {
+    private void showAchievements(RentzUiText copy, AchievementBrowser.Collection collection, long frame) {
         var session = controller.session();
         var latest = session == null ? null : session.latestAchievementHand();
         var table = session == null ? null : new AchievementBrowser.Table(session.view().players(), session.difficulty());
         boolean isTraining = collection == AchievementBrowser.Collection.TRAINING;
-        new RentzAchievementsScreen(views).show(copy, copy.humanName(profile.preferredName()), controller.achievements(),
+        achievementScreen.show(copy, copy.humanName(profile.preferredName()), controller.achievements(),
                 latest, isTraining ? training : achievements, collection, table, this::profile,
-                () -> route("TRAINING"), this::back);
+                () -> route("TRAINING"), this::back, () -> active && frame == generation);
     }
     private void language(int index) {
         var next = index == 0 ? RentzUiText.Language.EN : RentzUiText.Language.RO;
@@ -468,6 +471,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onPause() {
         active = false; generation++; display.removeCallbacksAndMessages(null);
+        achievementScreen.dismissFilters();
         dismissAchievementPopup();
         stopAutoPlay();
         picker.dismiss();

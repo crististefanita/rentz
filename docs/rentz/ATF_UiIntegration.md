@@ -215,6 +215,7 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 - Progresul se confirmă la închiderea mâinii și se scrie atomic împreună cu partida. Jocul manual, delegarea și pasul obligatoriu au surse distincte. Jurnalele vechi păstrează creditul confirmat, iar obiectivele adăugate încep să numere de la următoarea mână confirmată.
 - Obiectivele pe zile folosesc fusul salvat și cer o distribuire distinctă pentru fiecare zi numărată. Ora provine din dispozitiv.
 - Căutarea recunoaște titlul și regula în română sau engleză, inclusiv când lipsesc diacriticele. Filtrele se combină și păstrează ordinea de învățare. Rândurile spun explicit dacă obiectivul este blocat, în progres sau deblocat.
+- Dialogul de filtre aparține cadrului Android care l-a deschis. Reconstrucția sau suspendarea închide dialogul și invalidează Apply și Reset deja livrate în coadă. Ultima selecție aplicată rămâne în starea ecranului.
 - Ecranul folosește verdele tablei și paleta locurilor la masă. Cartonașele deblocate au fundal crem și text de stare, iar bara din antet arată progresul total.
 - Lista virtualizată, fereastra de detaliu și panoul de progres sunt randate de `card-table-ui`. Rentz furnizează ordinea, textele, eligibilitatea, filtrele și datele deja confirmate.
 - Detaliul folosește aceeași evaluare ca acordarea creditului. El arată criteriul, tipul dovezii și ce a lipsit din ultima mână a partidei curente. O mână eligibilă poate avea deja credit dacă dovada a mai fost înregistrată.

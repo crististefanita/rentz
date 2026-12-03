@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "base": "625d307a82e707af75fec662276ba758e46301f8",
+  "base": "4d9998b3d408d7e56f4ab68623adef2febd9bcb9",
   "controls": [
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -49,8 +49,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release version",
-      "sha256": "822d42c24c4d4310f7c81e9af35bf48eeca9fa272f980dcd8eea919046b2d983",
-      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256."
+      "sha256": "07cee9482ad7e200a2d44f1b434f18ee4493c77656c3970bbbf133341fc14dd2",
+      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
@@ -179,8 +179,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "f3913f2e07774150e084887c5c142a50e92a40c63afee28590e70dcdf0a1642e",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
+      "sha256": "c46fe8ee6b20ef226ad69a22acd791cecb355c4305c98ae89c8600bc7a340eb1",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -659,8 +659,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android static analysis",
-      "sha256": "b03cc3bbc216d22f494f101c0d76ec723a6cf96de8f8a3662a5fa6b06d891629",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness."
+      "sha256": "63e49658f3a65a5815dcfaf3fdc980d5b4d4898f79e5f37bb1b7195f382b9c8a",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
@@ -859,6 +859,36 @@
       "owner": "Rentz Android",
       "sha256": "f1220b5f2940dd82242e13a23eb3eb8d44882108beb46d1be794308cfb04fa2e",
       "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/jvm-coverage.gradle",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "9cf063184c0f4195874f1b9a731ed9bd77ced468dcce8b70f44ee4b16ea5a0bb",
+      "criterion": "The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "6ed964481ddad61ae62c1505b2341fbc2d7535c4f68832d17503bac9f7a28c5f",
+      "criterion": "Replay accepts existing journals and valid progress, rejects an opponent continuation, and refuses malformed progress before applying the journal."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/screens/RentzAchievementFiltersTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "ece3d444eb1e2eed603fa81f670360afeffc9d38684b2ad3f91899c78244e3e6",
+      "criterion": "The current frame can apply or reset filters. Delayed callbacks from the old frame leave the query and rendered rows unchanged."
     }
   ]
 }

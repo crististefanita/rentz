@@ -97,3 +97,15 @@ PMD citește sursele Java din `src/main` și `src/test`. SpotBugs citește clase
 - `input.json` fixează sursele, clasele și regulile PMD. `pmd.xml` și `spotbugs.xml` sunt rapoartele native.
 - `result.json` confirmă acoperirea și integritatea intrărilor. Constatările sunt candidate pentru revizia codului.
 - Rularea se oprește la clase lipsă, intrări schimbate sau rapoarte incomplete. Calificarea APK-ului folosește propriul [traseu](../../docs/rentz/ATF_Android.md).
+
+### Acoperire Android JVM cu JaCoCo
+
+Alegeți o cale externă pentru fiecare rulare și folosiți aceleași teste Android JVM pentru cele două revizii comparate. Build-ul instrumentat se scrie într-un director soră extern, cu sufixul `-build`.
+
+~~~powershell
+$coverage = Join-Path $env:RENTZ_WORK_ROOT 'android-jvm-coverage'
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:rentzAndroidJvmCoverage "-Prentz.coverageDir=$coverage"
+~~~
+
+- JaCoCo citește execuția testelor Gradle și clasele Java compilate pentru aplicația debug. Raportul XML permite compararea liniilor și ramurilor pe clasă, inclusiv după mutarea unui validator.
+- Testele JVM verifică decizia pură și mutarea efectivă a stării la schimbarea cadrului. Rularea nativă rămâne rezervată widgeturilor și evenimentelor platformei. [Configurația Gradle](jvm-coverage.gradle)
