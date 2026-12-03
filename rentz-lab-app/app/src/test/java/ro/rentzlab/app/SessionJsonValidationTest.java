@@ -2,9 +2,11 @@ package ro.rentzlab.app;
 
 import ro.rentzlab.app.testing.AndroidComponentLayer;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
+import ro.rentzlab.app.achievements.AchievementCatalog;
 import ro.rentzlab.core.Contract;
 import ro.rentzlab.core.RentzMatch;
 import ro.rentzlab.ai.RentzPlayer;
@@ -15,7 +17,7 @@ import static org.junit.Assert.*;
 
 @AndroidComponentLayer
 public class SessionJsonValidationTest {
-    private static String saved(long seed) throws Exception {
+    private static String saved(long seed) throws JSONException {
         return SessionJson.saved(new GameSession(4, seed, RentzPlayer.Difficulty.NORMAL)).toString();
     }
 
@@ -100,5 +102,114 @@ public class SessionJsonValidationTest {
             assertEquals(seed, restored.save().seed());
             assertEquals(original, SessionJson.saved(restored).toString());
         }
+    }
+
+    @Test public void continuationMustBelongToTheHumanSeatBeforeReplay() throws JSONException {
+        var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
+        session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.WHIST, true));
+        for (int moves = 0; moves < 32 && session.view().phase() == RentzMatch.Phase.PLAY; moves++) {
+            var view = session.view();
+            if (view.turn() == view.seat()) {
+                session.apply(new GameSession.Command(GameSession.Action.PLAY, view.seat(), view.legal().get(0), null, false));
+            } else {
+                session.advanceBotTurn();
+            }
+        }
+        assertEquals(RentzMatch.Phase.DEAL_END, session.view().phase());
+        session.apply(new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
+        var json = SessionJson.saved(session);
+        assertEquals(session.view(), SessionJson.restore(json.toString()).view());
+
+        var commands = json.getJSONArray("commands");
+        commands.getJSONObject(commands.length() - 1).put("seat", 1);
+        assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(json.toString()));
+    }
+
+    @Test public void invalidProgressIsRejectedBeforeReplayingTheJournal() throws JSONException {
+        var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
+        var json = SessionJson.saved(session);
+        var card = new JSONObject().put("suit", "CLUBS").put("rank", 14);
+        var impossibleWhileChoosing = new JSONObject().put("action", "PLAY").put("seat", 0)
+                .put("card", card).put("contract", JSONObject.NULL).put("blind", false);
+        json.getJSONArray("commands").put(impossibleWhileChoosing);
+        json.put("achievements", new JSONObject());
+
+        var error = assertThrows(JSONException.class, () -> SessionJson.restoreCheckpoint(json.toString()));
+        assertEquals("Missing saved field", error.getMessage().split(":")[0]);
+    }
+
+    @Test public void progressRejectsUnknownSchemaBadgesAndCountsOverTheirGoal() throws JSONException {
+        var unknownSchema = progress(new JSONObject()).put("schema", 2);
+        refuseProgress(unknownSchema, "Unknown achievements schema");
+
+        var unknownBadge = progress(new JSONObject().put("unregistered-badge", new JSONArray()));
+        refuseProgress(unknownBadge, "Unknown achievement identifier");
+
+        var rows = new JSONArray()
+                .put(mark("4:31:1", "2026-12-01T20:30:00Z"))
+                .put(mark("4:32:1", "2026-12-02T20:30:00Z"));
+        refuseProgress(progress(new JSONObject().put("first-choice", rows)), "Achievement goal exceeded");
+    }
+
+    @Test public void dayProgressRequiresDistinctDealsAndIncreasingLocalDates() throws JSONException {
+        var daily = AchievementCatalog.all().stream()
+                .filter(badge -> badge.unit() == AchievementCatalog.Unit.DAY && badge.goal() >= 2)
+                .findFirst().orElseThrow();
+        String firstAt = "2026-12-01T22:30:00Z";
+        String nextAt = "2026-12-02T22:30:00Z";
+        var first = mark("4:31", firstAt);
+        var next = mark("4:32", nextAt);
+        var validRows = new JSONArray().put(first).put(next);
+        var valid = restoreProgress(progress(new JSONObject().put(daily.id(), validRows)));
+        assertEquals(2, valid.count(daily));
+        assertEquals("Europe/Bucharest", valid.profile().zone().getId());
+
+        refuseProgress(progress(new JSONObject().put(daily.id(),
+                new JSONArray().put(mark("not-a-deal", firstAt)))), "Invalid or repeated achievement evidence");
+        refuseProgress(progress(new JSONObject().put(daily.id(),
+                new JSONArray().put(first).put(mark("4:31", nextAt)))), "Invalid or repeated achievement evidence");
+        refuseProgress(progress(new JSONObject().put(daily.id(),
+                new JSONArray().put(first).put(mark("4:32", "2026-12-02T10:00:00Z")))), "Repeated or reversed achievement day");
+        refuseProgress(progress(new JSONObject().put(daily.id(),
+                new JSONArray().put(next).put(first))), "Repeated or reversed achievement day");
+    }
+
+    @Test public void checkpointBoundsRejectWrongTableSizeRosterAndActor() throws JSONException {
+        String original = saved(31);
+        for (int players : List.of(2, 7)) {
+            var json = new JSONObject(original).put("players", players);
+            assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(json.toString()));
+        }
+        var wrongRoster = new JSONObject(original).put("opponents", new JSONArray(List.of("Ana", "Paul")));
+        assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(wrongRoster.toString()));
+
+        var accepted = new JSONObject(original);
+        var legal = new JSONObject().put("action", "REVEAL").put("seat", 0)
+                .put("card", JSONObject.NULL).put("contract", JSONObject.NULL).put("blind", false);
+        accepted.getJSONArray("commands").put(legal);
+        assertEquals(RentzMatch.Phase.CHOOSE, SessionJson.restore(accepted.toString()).view().phase());
+        for (int seat : List.of(-1, 4)) {
+            legal.put("seat", seat);
+            assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(accepted.toString()));
+        }
+    }
+
+    private static JSONObject progress(JSONObject marks) throws JSONException {
+        return new JSONObject().put("schema", 1).put("profile", "00000000-0000-0000-0000-00000000002a")
+                .put("zone", "Europe/Bucharest").put("marks", marks);
+    }
+
+    private static JSONObject mark(String key, String at) throws JSONException {
+        return new JSONObject().put("key", key).put("at", at);
+    }
+
+    private static ro.rentzlab.app.achievements.AchievementProgress restoreProgress(JSONObject value) throws JSONException {
+        var json = new JSONObject(saved(31)).put("achievements", value);
+        return SessionJson.restoreCheckpoint(json.toString()).progress();
+    }
+
+    private static void refuseProgress(JSONObject value, String message) {
+        var error = assertThrows(JSONException.class, () -> restoreProgress(value));
+        assertEquals(message, error.getMessage());
     }
 }

@@ -68,3 +68,4 @@ dependencies {
 }
 apply from: 'achievement-catalog.gradle'
 apply from: 'static-analysis.gradle'
+apply from: 'jvm-coverage.gradle'

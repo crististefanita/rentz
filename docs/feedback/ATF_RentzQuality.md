@@ -20,8 +20,7 @@ Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de ment
 
 | Arie | Criteriu de închidere |
 |---|---|
-| Activitate și reconstrucția ecranului | Extrageți selecția stării ecranului din randare. Verificați printr-o probă de componentă că un callback de filtrare întârziat ajunge la ecranul care l-a inițiat sau este ignorat după reconstrucție. Păstrați textul, filtrele și navigarea la întoarcere. |
-| Validarea checkpoint-ului | Separați citirea identității, a jurnalului și a progresului. Aceleași documente vechi și curente trebuie acceptate, iar aceleași erori de structură trebuie respinse înainte de orice scriere. |
+| Decizia de afișare a mesei | Extrageți selecția stării mesei din randare. Păstrați pozițiile, disponibilitatea comenzilor, ritmul și navigarea la întoarcere în probe de componentă. |
 | Clasificarea tacticilor pentru realizări | Descompuneți acumularea faptelor unei levate. Comparați fiecare contribuție și realizare cu rezultatul existent pe aceleași mâini, inclusiv cazurile cu mai multe fapte simultane. |
 
 ## Distribuția APK

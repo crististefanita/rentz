@@ -11,6 +11,9 @@ import android.widget.Spinner;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import ro.cardtable.ui.achievements.AchievementScreen;
@@ -26,6 +29,17 @@ public final class RentzAchievementsScreen {
     public static final class State {
         private AchievementBrowser.Query query = AchievementBrowser.Query.empty();
         private final AchievementScreen.State screen = new AchievementScreen.State();
+
+        AchievementBrowser.Query query() { return query; }
+
+        Consumer<AchievementBrowser.Query> filterSubmission(BooleanSupplier current, Runnable refresh) {
+            return next -> {
+                if (!current.getAsBoolean()) return;
+                query = next;
+                screen.resetPosition();
+                refresh.run();
+            };
+        }
 
         public void save(Bundle bundle) {
             bundle.putString("achievementQuery", query.text());
@@ -53,12 +67,17 @@ public final class RentzAchievementsScreen {
 
     private final ScreenViews views;
     private AchievementScreen screen;
+    private Optional<AlertDialog> filterDialog = Optional.empty();
 
     public RentzAchievementsScreen(ScreenViews views) { this.views = views; }
 
+    public void dismissFilters() {
+        filterDialog.ifPresent(AlertDialog::dismiss);
+    }
+
     public void show(RentzUiText copy, String name, AchievementProgress progress, AchievementHand latest, State state,
             AchievementBrowser.Collection collection, AchievementBrowser.Table table, Runnable profile,
-            Runnable training, Runnable back) {
+            Runnable training, Runnable back, BooleanSupplier current) {
         boolean isTraining = collection == AchievementBrowser.Collection.TRAINING;
         var browser = new AchievementBrowser(copy, progress, latest, collection, table);
         int earned = (int) browser.unlocked();
@@ -69,7 +88,10 @@ public final class RentzAchievementsScreen {
         var profileAction = new AchievementScreen.Action(copy.text("Local profile", "Profil local") + " · " + name, profile);
         var collectionAction = isTraining
                 ? new AchievementScreen.Action(copy.text("Search and filters", "Caută și filtrează"),
-                        () -> filters(copy, browser, state, () -> refresh(copy, browser, state)))
+                        () -> {
+                            if (current.getAsBoolean()) filters(copy, browser, state.query(),
+                                    state.filterSubmission(current, () -> refresh(copy, browser, state)));
+                        })
                 : new AchievementScreen.Action(copy.training(), training);
         screen = new AchievementScreen(views, state.screen, labels, earned, browser.total(),
                 List.of(profileAction, collectionAction), new AchievementScreen.Action(copy.back(), back));
@@ -102,7 +124,7 @@ public final class RentzAchievementsScreen {
                 });
     }
 
-    private void filters(RentzUiText copy, AchievementBrowser browser, State state, Runnable refresh) {
+    private void filters(RentzUiText copy, AchievementBrowser browser, AchievementBrowser.Query query, Consumer<AchievementBrowser.Query> submit) {
         var activity = views.activity();
         var content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -114,18 +136,18 @@ public final class RentzAchievementsScreen {
         search.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});
         search.setHint(copy.text("Title or rule", "Titlu sau regulă"));
         search.setContentDescription(copy.text("Search achievements", "Caută realizări"));
-        search.setText(state.query.text());
+        search.setText(query.text());
         content.addView(search, views.matchWrap());
 
         var level = filter(content, copy.text("Difficulty", "Dificultate"), copy.text("Difficulty filter", "Filtru dificultate"),
-                copy, AchievementCatalog.Level.values(), state.query.level(), browser::level);
+                copy, AchievementCatalog.Level.values(), query.level(), browser::level);
         var contract = filter(content, copy.text("Contract", "Contract"), copy.text("Contract filter", "Filtru contract"),
-                copy, Contract.values(), state.query.contract(), copy::contract);
+                copy, Contract.values(), query.contract(), copy::contract);
         var status = filter(content, copy.text("Status", "Stare"), copy.text("Status filter", "Filtru stare"),
-                copy, AchievementBrowser.Status.values(), state.query.status(), browser::statusLabel);
+                copy, AchievementBrowser.Status.values(), query.status(), browser::statusLabel);
         var modes = new AchievementCatalog.PlayMode[]{AchievementCatalog.PlayMode.MANUAL, AchievementCatalog.PlayMode.ASSISTED};
         var mode = filter(content, copy.text("Play mode", "Mod de joc"), copy.text("Play mode filter", "Filtru mod de joc"),
-                copy, modes, state.query.mode(), value -> value == AchievementCatalog.PlayMode.MANUAL
+                copy, modes, query.mode(), value -> value == AchievementCatalog.PlayMode.MANUAL
                         ? copy.text("Manual allowed", "Permite joc manual") : copy.text("Assistance allowed", "Permite asistență"));
 
         var scroll = new ScrollView(activity);
@@ -133,21 +155,18 @@ public final class RentzAchievementsScreen {
         var dialog = new AlertDialog.Builder(activity)
                 .setTitle(copy.text("Search and filters", "Caută și filtrează"))
                 .setView(scroll)
-                .setPositiveButton(copy.text("Apply", "Aplică"), (d, button) -> apply(state,
+                .setPositiveButton(copy.text("Apply", "Aplică"), (d, button) -> submit.accept(
                         new AchievementBrowser.Query(search.getText().toString().trim(), level.value(), contract.value(),
-                                status.value(), mode.value()), refresh))
-                .setNegativeButton(copy.text("Reset", "Resetează"), (d, button) -> apply(state, AchievementBrowser.Query.empty(), refresh))
+                                status.value(), mode.value())))
+                .setNegativeButton(copy.text("Reset", "Resetează"), (d, button) -> submit.accept(AchievementBrowser.Query.empty()))
                 .create();
         if (dialog.getWindow() != null)
             dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
                     | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        dismissFilters();
+        filterDialog = Optional.of(dialog);
+        dialog.setOnDismissListener(ignored -> filterDialog = filterDialog.filter(open -> open != dialog));
         dialog.show();
-    }
-
-    private static void apply(State state, AchievementBrowser.Query query, Runnable refresh) {
-        state.query = query;
-        state.screen.resetPosition();
-        refresh.run();
     }
 
     private record Filter<E>(Spinner spinner, List<E> values) {
