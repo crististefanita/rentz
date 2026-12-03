@@ -6,7 +6,7 @@ Această arhivă păstrează documentele unui domeniu anterior. Ele sunt instant
 
 ## Inventar și retenție
 
-[Politica documentației](../../../config/documentation-policy.json) clasifică fiecare instantaneu, calea inițială și hash-urile înainte și după relocare. Textul arhivat păstrează afirmațiile originale; numai linkurile relative sunt adaptate la noul director.
+[Politica documentației](../../../config/documentation-policy.json) clasifică fiecare instantaneu, calea inițială și hash-urile. Textul arhivat păstrează afirmațiile originale. Legăturile către codul retras folosesc revizia Git care îl conține.
 
 | Material | Rol istoric |
 |---|---|
@@ -27,4 +27,4 @@ Această arhivă păstrează documentele unui domeniu anterior. Ele sunt instant
 
 Originalele nemodificate și jurnalul relocării se păstrează în depozitul extern de guvernanță. [Testul contractului](../../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) refuză un instantaneu neinventariat, un hash schimbat sau revenirea sa în traseul activ.
 
-[Documentație Rentz](../../README.md) · [Surse istorice](../../../reference-tests/README.md)
+[Documentație Rentz](../../README.md) · [Surse istorice](https://github.com/crististefanita/rentz/tree/47f17e951cb5f47ed0125017ea6b368e5b0528ff/reference-tests) · [Runner Romanian Hard](https://github.com/crististefanita/rentz/blob/47f17e951cb5f47ed0125017ea6b368e5b0528ff/scripts/run-original-romanian-hard.ps1) · [Runner partidă-model](https://github.com/crististefanita/rentz/blob/47f17e951cb5f47ed0125017ea6b368e5b0528ff/scripts/run-reference-match.ps1)

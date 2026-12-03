@@ -26,6 +26,7 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 
 | Poartă | Comportament |
 |---|---|
+| Lucru în curs | Schimbările și verificările se fac într-un worktree dedicat. Checkout-ul `main` primește integrarea după revizuirea rezultatului. |
 | Lansatoare active | Componentele, build-ul Android, arena și sanity-ul nativ refuză execuția dacă inventarul are abateri. |
 | Destinație de produs | Trebuie să fie într-o colecție declarată din depozitul extern, fără ieșire prin linkuri. |
 | Cache de build | Se creează sub `infrastructure/cache`; seeding-ul nu mută și nu rescrie dovezile istorice. |
@@ -41,7 +42,7 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 
 | Frontieră | Responsabilitate |
 |---|---|
-| Corpus înghețat | Producătorul componentelor copiază întregul `docs`, README-urile modulelor și indexul istoric; o copie incompletă nu califică inventarul. |
+| Corpus înghețat | Producătorul componentelor copiază întregul `docs` și README-urile modulelor. Testele Whist retrase sunt accesibile prin revizia Git indicată în [arhivă](../history/contract-whist/README.md). |
 | Ghid activ | Stil, legături, scheme și afirmații confruntate cu sursa; rezultatele unei rulări rămân externe. |
 | Istoric | Hash inițial și hash arhivat, cu ajustarea linkurilor relative; originalul brut și jurnalul mutării rămân în guvernanța externă. |
 | Retenție | Dovezile externe nu se mută implicit, iar eliminarea cere revizuire explicită. |

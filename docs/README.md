@@ -24,4 +24,4 @@ Documentația activă explică Rentz, modelul offline și verificarea independen
 
 ## Materiale istorice
 
-Fișierele pentru Contract Whist și feedback-urile lor sunt materiale anterioare, păstrate separat de aria normativă Rentz. [Arhiva documentară](history/contract-whist/README.md) și [indexul surselor istorice](../reference-tests/README.md) delimitează perimetrul; [politica executabilă](../config/documentation-policy.json) protejează inventarul și retenția.
+[Arhiva Contract Whist](history/contract-whist/README.md) păstrează observațiile istorice și indică revizia Git a testelor și a lansatoarelor retrase. [Politica documentară](../config/documentation-policy.json) protejează inventarul și retenția.
