@@ -1,36 +1,42 @@
 package atf.rentz.governance.documentation.factual;
 
 import atf.rentz.bindings.TestVerification;
+import atf.rentz.bindings.TestVerification.Framework;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 /** Validates the copyable selectors in the same table that readers use. */
 final class DocumentationExecutableTests {
     private static final String MAP = "docs/rentz/ATF_ExecutableTests.md";
-    private static final String MODULE = "rentz-lab-app/game-core";
-    private static final String TEST_ROOT = MODULE + "/src/test/java/";
-    private static final Map<String, List<String>> SCENARIOS_BY_HEADER = Map.of(
-            "| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |", List.of("Alegerea contractului", "Pasul forțat"),
-            "| Scenario | Positive method | Negative case | Minimal command |", List.of("Contract choice", "Forced pass"));
+    private static final String ROMANIAN_HEADER = "| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |";
+    private static final String ENGLISH_HEADER = "| Scenario | Positive method | Negative case | Minimal command |";
+    private static final Map<String, Framework> ROMANIAN = Map.of(
+            "Alegerea contractului", Framework.JUPITER, "Pasul forțat", Framework.JUPITER,
+            "Închiderea levatei", Framework.JUPITER, "Punctajul confirmat", Framework.JUPITER,
+            "Reluarea cu progresul realizărilor", Framework.JUNIT4);
+    private static final Map<String, Framework> ENGLISH = Map.of(
+            "Contract choice", Framework.JUPITER, "Forced pass", Framework.JUPITER,
+            "Closing the trick", Framework.JUPITER, "Confirmed scoring", Framework.JUPITER,
+            "Resuming achievement progress", Framework.JUNIT4);
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
     private static final Pattern CASE = Pattern.compile("^\\[`(" + IDENTIFIER + ")#(" + IDENTIFIER
-            + ")`\\]\\(\\.\\./\\.\\./" + TEST_ROOT + "((?:" + IDENTIFIER + "/)+)(" + IDENTIFIER
-            + ")\\.java\\) · (\\S.*)$");
+            + ")`\\]\\(\\.\\./\\.\\./rentz-lab-app/(game-core|app)/src/test/java/((?:" + IDENTIFIER
+            + "/)+)(" + IDENTIFIER + ")\\.java\\) · (\\S.*)$");
 
     private DocumentationExecutableTests() { }
 
     static void verify(Path project) throws IOException {
         var lines = Files.readAllLines(project.resolve(MAP));
-        var headers = lines.stream().filter(SCENARIOS_BY_HEADER::containsKey).toList();
+        var headers = lines.stream().filter(line -> line.equals(ROMANIAN_HEADER) || line.equals(ENGLISH_HEADER)).toList();
         require(headers.size() == 1, 1, "one executable scenario table is required");
         String title = headers.getFirst();
+        var required = title.equals(ENGLISH_HEADER) ? ENGLISH : ROMANIAN;
         int header = lines.indexOf(title);
         require(header + 2 < lines.size() && lines.get(header + 1).equals("|---|---|---|---|"),
                 1, "one executable scenario table is required");
@@ -47,14 +53,16 @@ final class DocumentationExecutableTests {
             var positive = reference(project, scenario, line, cells.get(2));
             var negative = reference(project, scenario, line, cells.get(3));
             require(!positive.equals(negative), line, scenario + " needs distinct positive and negative methods");
-            String command = "`mvn -o -pl " + MODULE + " '-Dtest=" + selector(positive)
-                    + "," + selector(negative) + "' test`";
-            require(cells.get(4).equals(command), line, scenario + " needs the exact Maven command " + command);
+            require(positive.framework() == negative.framework(), line, scenario + " needs both methods in one JVM runner");
+            require(required.getOrDefault(scenario, positive.framework()) == positive.framework(), line,
+                    scenario + " must stay in its documented JVM layer");
+            String command = command(positive, negative);
+            require(cells.get(4).equals(command), line, scenario + " needs the exact command " + command);
             references.add(positive);
             references.add(negative);
         }
 
-        for (String scenario : SCENARIOS_BY_HEADER.get(title)) {
+        for (String scenario : required.keySet().stream().sorted().toList()) {
             require(scenarios.contains(scenario), header + 1, "required scenario missing: " + scenario);
         }
         try {
@@ -66,15 +74,24 @@ final class DocumentationExecutableTests {
 
     private static TestVerification.Reference reference(Path project, String scenario, int line, String cell) {
         var match = CASE.matcher(cell);
-        require(match.matches() && match.group(1).equals(match.group(4)), line,
-                scenario + " needs a named game-core test method linked to its source and an observable result");
-        String owner = match.group(3).replace('/', '.') + match.group(4);
-        Path source = project.resolve(TEST_ROOT + match.group(3) + match.group(4) + ".java");
-        return new TestVerification.Reference(scenario, source, owner, match.group(2));
+        require(match.matches() && match.group(1).equals(match.group(5)), line,
+                scenario + " needs a named game-core or Android JVM test linked to its source and an observable result");
+        String module = match.group(3);
+        String owner = match.group(4).replace('/', '.') + match.group(5);
+        Path source = project.resolve("rentz-lab-app/" + module + "/src/test/java/" + match.group(4) + match.group(5) + ".java");
+        var framework = module.equals("game-core") ? Framework.JUPITER : Framework.JUNIT4;
+        return new TestVerification.Reference(scenario, source, owner, match.group(2), framework);
     }
 
-    private static String selector(TestVerification.Reference reference) {
-        return reference.owner() + "#" + reference.method();
+    private static String command(TestVerification.Reference positive, TestVerification.Reference negative) {
+        char separator = positive.framework() == Framework.JUPITER ? '#' : '.';
+        String accepted = positive.owner() + separator + positive.method();
+        String rejected = negative.owner() + separator + negative.method();
+        return switch (positive.framework()) {
+            case JUPITER -> "`mvn -o -pl rentz-lab-app/game-core '-Dtest=" + accepted + "," + rejected + "' test`";
+            case JUNIT4 -> "`.\\rentz-lab-app\\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest"
+                    + " --tests '" + accepted + "' --tests '" + rejected + "'`";
+        };
     }
 
     private static void require(boolean valid, int line, String reason) {

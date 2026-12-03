@@ -26,7 +26,7 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 |---|---|---|
 | P3 | Jurnalul comun acoperă trecerea din joc la decontare și reluare prin ambele adaptoare. Alegerea contractului și pasul forțat au încă probe separate. | Refolosiți formatul jurnalului pentru un exemplu scurt numai dacă apare o divergență între adaptoare la aceste tranziții. Asigurați o singură așteptare per stare publică. |
 
-[Harta testelor executabile](../rentz/ATF_ExecutableTests.md) verifică legăturile dintre scenarii, metode și selecția Maven pentru primele două tranziții.
+[Harta testelor executabile](../rentz/ATF_ExecutableTests.md) verifică metodele și comenzile JVM pentru regulile mesei, punctaj și reluarea cu progres.
 
 ## Distribuția APK
 
