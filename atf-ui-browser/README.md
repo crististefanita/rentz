@@ -247,4 +247,8 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 JAR-ul de teste livrează `menu-history-contract.mjs`, iar `verify-menu-history.mjs` confruntă meniul real și istoricul rendererului cu planul emis de adaptorul Android din AAR-ul fixat. Verificările includ RO/EN, AutoPlay pornit/oprit, rezultatul confirmat, 3–6 jucători, ferestre înguste și text mărit. Titlul și tabelul folosesc text normal; separatoarele apar între jucători, fără a despărți Δ de Σ.
 
+- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; Rentz proiectează rutele și callback-urile localizate.
+- Testul deschide panoul, verifică încadrarea și confirmă închiderea și callback-ul fiecărei rute.
+- Profilurile WEB acoperă lățimi de 280, 414 și 760 px, cu text-rădăcină de 16 și 24 px.
+- `rentz.css` limitează numai lățimea panoului comun pentru a-l păstra în viewport la text mărit.
 Rutele și suspendarea AI rămân în adaptoare. [Contractul comun și limitele native](../docs/rentz/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) separă componentele de acceptanța unui APK publicat.

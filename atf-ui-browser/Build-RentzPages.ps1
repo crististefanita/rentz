@@ -199,7 +199,9 @@ $rentzChoiceRender = @(
   '  if (rentzPicker) actions.append(rentzPicker);'
   '  for (const move of match.actions.filter(move => !move.key.startsWith("bid:") && !(match.header && ["auto", "auto-step"].includes(move.key))'
   '      && !move.key.startsWith("choose:") && !move.key.startsWith("blind:"))) {'
-  '    actions.append(control(move));'
+  '    const actionControl = control(move);'
+  '    if (move.key === "next") actionControl.classList?.add("rentz-next-hand");'
+  '    actions.append(actionControl);'
   '  }'
 ) -join "`n"
 $markup = $markup.Replace($choiceAnchor, $rentzChoiceRender)

@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.*;
 import ro.cardtable.ui.menu.HomeMenuContent;
+import ro.cardtable.ui.score.ScoreTableView;
 import ro.cardtable.ui.profile.PlayerNameDialog;
 import ro.cardtable.ui.screens.ScreenViews;
 import ro.rentzlab.app.lifecycle.SessionController;
@@ -20,6 +21,8 @@ import ro.rentzlab.app.ui.navigation.*;
 import ro.rentzlab.app.ui.profile.*;
 import ro.rentzlab.app.ui.screens.*;
 import ro.rentzlab.app.ui.score.RentzScoreContent;
+import ro.rentzlab.app.ui.score.rankings.RentzRankingsContent;
+import ro.rentzlab.app.profile.RentzRankings;
 import ro.rentzlab.app.ui.table.*;
 import ro.rentzlab.app.ui.window.WindowContent;
 import ro.rentzlab.app.ui.window.BackNavigation;
@@ -32,6 +35,7 @@ import java.util.function.Supplier;
 public final class MainActivity extends Activity {
     private SessionController controller;
     private ProfileSettings profile;
+    private RentzRankings rankings;
     private ScreenViews views;
     private RentzContractPicker picker;
     private final SetupSelection setup = new SetupSelection();
@@ -54,7 +58,12 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         if (BuildConfig.DEBUG) TurnTrace.install(message -> android.util.Log.d("RentzTurn", message));
-        profile = new ProfileSettings(new AndroidPreferences(this));
+        var preferences = new AndroidPreferences(this);
+        profile = new ProfileSettings(preferences);
+        rankings = new RentzRankings(new RentzRankings.Store() {
+            @Override public String read() { return preferences.get("rentz-rankings-v1", ""); }
+            @Override public void write(String value) { preferences.put("rentz-rankings-v1", value); }
+        });
         views = new ScreenViews(this, id -> copy().selector(id), WindowContent::protect);
         picker = new RentzContractPicker(this);
         var app = (RentzApplication) getApplication();
@@ -189,6 +198,10 @@ public final class MainActivity extends Activity {
         var permit = new InputPermit(session.save().commands().size(), frame);
         Runnable next = () -> command(permit, () -> new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
         var names = session.displayNames(copy.humanName(profile.preferredName()));
+        if (view.phase() == RentzMatch.Phase.MATCH_END) {
+            var saved = session.save();
+            rankings.record(saved.players(), saved.difficulty().name(), saved.seed(), names, view.totals());
+        }
         var settlement = RentzScoreContent.currentHand(view, session.history(), copy);
         if (settlement.isEmpty()) showSettledTable = false;
         if (!holding && !showSettledTable && settlement.isPresent()) {
@@ -215,9 +228,9 @@ public final class MainActivity extends Activity {
         options.setOnClickListener(ignored -> {
             if (!gameFrame(frame) || controller.isBusy() && !autoPlay) return;
             var menu = new PopupMenu(this, options);
-            for (var entry : RentzGameMenu.items(copy, settlement.isPresent(), autoPlay,
-                    new RentzGameMenu.Actions(this::openHistory, () -> { showSettledTable = false; redraw(); },
-                    () -> route("MENU"), () -> { stopAutoPlay(); redraw(); }, this::profile))) {
+            for (var entry : RentzGameMenu.items(copy,
+                    new RentzGameMenu.Actions(this::openLiveScoreboard, this::openHistory, this::profile,
+                    this::openRankings, () -> route("MENU"), () -> { stopAutoPlay(); redraw(); }, autoPlay))) {
                 menu.getMenu().add(entry.label()).setOnMenuItemClickListener(item -> {
                     entry.action().run(); return true;
                 });
@@ -350,6 +363,60 @@ public final class MainActivity extends Activity {
         } catch (Exception error) { showFailure(error); }
     }
     private void openHistory() { historyReturn = screen.equals("GAME") ? "GAME" : "MENU"; route("HISTORY"); }
+    private void openLiveScoreboard() {
+        var session = controller.session();
+        if (session == null) return;
+        var copy = copy();
+        var state = session.view();
+        var names = session.displayNames(copy.humanName(profile.preferredName()));
+        var content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(8), dp(4), dp(8), 0);
+        var summary = new TextView(this);
+        summary.setText(copy.currentScores(state.handNumber()));
+        summary.setTextSize(14);
+        summary.setTextColor(0xff65746b);
+        summary.setPadding(dp(8), dp(4), dp(8), dp(8));
+        content.addView(summary, new LinearLayout.LayoutParams(-1, -2));
+        var table = new ScrollView(this);
+        table.setFillViewport(false);
+        table.addView(new ScoreTableView(this, RentzScoreContent.liveContent(state.totals(), names, copy)));
+        content.addView(table, new LinearLayout.LayoutParams(-1,
+                Math.min(dp(420), Math.max(dp(160), getResources().getDisplayMetrics().heightPixels / 2))));
+        var builder = new AlertDialog.Builder(this).setTitle(copy.scoreSheet()).setView(content)
+                .setPositiveButton(copy.close(), null);
+        if (!session.history().isEmpty()) builder.setNeutralButton(copy.history(), null);
+        var dialog = builder.create();
+        dialog.show();
+        if (!session.history().isEmpty()) dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(ignored -> {
+            dialog.dismiss();
+            openHistory();
+        });
+    }
+    private void openRankings() {
+        var copy = copy();
+        var entries = rankings.entries();
+        var content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(8), dp(4), dp(8), 0);
+        if (entries.isEmpty()) {
+            var empty = new TextView(this);
+            empty.setText(copy.text("Complete a match to add local results.", "Încheie o partidă pentru a adăuga rezultate locale."));
+            empty.setTextSize(14);
+            empty.setTextColor(0xff65746b);
+            empty.setPadding(dp(16), dp(16), dp(16), dp(16));
+            content.addView(empty, new LinearLayout.LayoutParams(-1, -2));
+        } else {
+            var scroll = new ScrollView(this);
+            scroll.setFillViewport(false);
+            scroll.addView(new ScoreTableView(this, RentzRankingsContent.table(entries, copy)));
+            content.addView(scroll, new LinearLayout.LayoutParams(-1,
+                    Math.min(dp(520), Math.max(dp(180), getResources().getDisplayMetrics().heightPixels * 2 / 3))));
+        }
+        new AlertDialog.Builder(this).setTitle(copy.highestScores()).setView(content)
+                .setPositiveButton(copy.close(), null).show();
+    }
+    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private void history(long frame) {
         if (historyDialog != null && historyDialog.isShowing()) return;
         historyDialog = RentzHistoryView.show(this, controller.session(), copy(), profile.preferredName(), () -> {

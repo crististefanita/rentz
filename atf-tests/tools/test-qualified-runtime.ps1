@@ -17,9 +17,9 @@ Case 'Android selectors, deal transitions and history qualify offline' {
     $selection = Join-Path $product 'ui-selectors'
     & (Join-Path $PSScriptRoot 'test-ui-selectors.ps1') -RunRoot $selection
     $audit = Get-Content -Raw -LiteralPath (Join-Path $selection 'assertions.json') | ConvertFrom-Json
-    Require ($audit.status-ceq'PASS'-and$audit.checks.Count-eq108-and
-        @($audit.checks.name | Sort-Object -Unique).Count-eq108-and
-        @($audit.checks | Where-Object { !$_.passed }).Count-eq0) 'Expected 108 distinct passing comparisons across selectors, bounded scrolling, table sizes, pacing, presentation, settlement, history, bounded UI timing and current shared-menu bindings'
+    Require ($audit.status-ceq'PASS'-and$audit.checks.Count-eq112-and
+        @($audit.checks.name | Sort-Object -Unique).Count-eq112-and
+        @($audit.checks | Where-Object { !$_.passed }).Count-eq0) 'Expected 112 distinct passing comparisons across selectors, bounded scrolling, table sizes, pacing, presentation, settlement, history, bounded UI timing and current shared-menu bindings'
 }
 function Hash([string]$File){return (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash.ToLowerInvariant()}
 function Json([string]$File,$Value){ConvertTo-Json -InputObject $Value -Depth 12|Set-Content -LiteralPath $File -Encoding utf8NoBOM}
@@ -620,28 +620,34 @@ Case 'Pushed README requires one clean game section for each distribution channe
         $listedPage = 'release/README.md'
         $releaseLine = "- [Rentz Lab]($listedPage)`n"
         $browser = 'https://example.github.io/game/'
-        $browserLine = "- [Joacă online]($browser)`n"
-        $clean = "# Rentz`n`n## Jocul`n`n- [Descarcă APK-ul]($asset)`n$browserLine`n## Documentație`n`n$releaseLine"
-        Confirm-ReadmeGameLinks $clean $listedPage $asset $browser
-        $invalid = @(
-            $clean.Replace('## Jocul', '## Ediție cu acces autorizat')
-            $clean.Replace("## Jocul`n`n", "## Jocul`n`nAutentifică-te în GitHub.`n`n")
-            $clean.Replace("($asset)", "($asset) · Android 8.0+")
-            $clean.Replace('## Documentație', "## Jocul`n`n## Documentație")
-            "$clean`n- [APK vechi](https://downloads.example.test/v1.1.0/RentzLab-1.1.0.apk)`n"
-            $clean.Replace($asset, ($asset + '?redirect=1'))
-            $clean.Replace('.apk)', '_sanity.apk)')
-            $clean.Replace($releaseLine, '')
-            $clean.Replace($listedPage, 'release/old/README.md')
-            $clean.Replace($releaseLine, '').Replace("($asset)`n", "($asset)`n$releaseLine")
-            $clean.Replace($browserLine, '')
-            $clean.Replace($browser, 'https://example.github.io/foreign/')
-            "$clean`n$browserLine"
-        )
-        foreach ($candidate in $invalid) {
-            $rejected = $false
-            try { Confirm-ReadmeGameLinks $candidate $listedPage $asset $browser } catch { $rejected = $true }
-            Require $rejected "README verifier accepted invalid navigation for $repo"
+        foreach ($language in @(
+            @{heading='The game'; apkLabel='Download Rentz APK'; browserLabel='Play Rentz online'},
+            @{heading='Jocul'; apkLabel='Descarcă APK-ul Rentz'; browserLabel='Joacă Rentz online'}
+        )) {
+            $browserLine = "- [$($language.browserLabel)]($browser)`n"
+            $clean = "# Rentz`n`n## $($language.heading)`n`n- [$($language.apkLabel)]($asset)`n$browserLine`n## Documentation`n`n$releaseLine"
+            Confirm-ReadmeGameLinks $clean $listedPage $asset $browser
+            $invalid = @(
+                $clean.Replace("## $($language.heading)", '## Ediție cu acces autorizat')
+                $clean.Replace("## $($language.heading)`n`n", "## $($language.heading)`n`nAutentifică-te în GitHub.`n`n")
+                $clean.Replace("($asset)", "($asset) · Android 8.0+")
+                $clean.Replace('## Documentation', "## $($language.heading)`n`n## Documentation")
+                "$clean`n- [APK vechi](https://downloads.example.test/v1.1.0/RentzLab-1.1.0.apk)`n"
+                $clean.Replace($asset, ($asset + '?redirect=1'))
+                $clean.Replace('.apk)', '_sanity.apk)')
+                $clean.Replace($releaseLine, '')
+                $clean.Replace($listedPage, 'release/old/README.md')
+                $clean.Replace($releaseLine, '').Replace("($asset)`n", "($asset)`n$releaseLine")
+                $clean.Replace($browserLine, '')
+                $clean.Replace($browser, 'https://example.github.io/foreign/')
+                "$clean`n$browserLine"
+                $clean.Replace("## $($language.heading)", "## The game`n`n## Jocul")
+            )
+            foreach ($candidate in $invalid) {
+                $rejected = $false
+                try { Confirm-ReadmeGameLinks $candidate $listedPage $asset $browser } catch { $rejected = $true }
+                Require $rejected "README verifier accepted invalid navigation for $repo ($($language.heading))"
+            }
         }
     }
 }

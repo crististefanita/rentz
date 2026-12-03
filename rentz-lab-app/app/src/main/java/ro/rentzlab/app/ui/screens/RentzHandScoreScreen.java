@@ -3,12 +3,18 @@ package ro.rentzlab.app.ui.screens;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.app.AlertDialog;
+import android.graphics.Typeface;
+import android.graphics.drawable.InsetDrawable;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.widget.Button;
 import java.util.List;
 import ro.cardtable.ui.screens.ScreenViews;
 import ro.rentzlab.app.ui.copy.RentzUiText;
 import ro.rentzlab.app.ui.score.RentzHandDetails;
 import ro.rentzlab.app.ui.score.RentzScoreContent;
 import ro.rentzlab.app.ui.score.RentzSettlementTable;
+import ro.rentzlab.app.ui.table.RentzCardSpace;
 
 /** A completed hand gets its own score page, using the same facts as the history dialog. */
 public final class RentzHandScoreScreen {
@@ -38,7 +44,7 @@ public final class RentzHandScoreScreen {
                         .setView(new RentzHandDetails(views.activity(), row, names, copy, null, standings))
                         .setPositiveButton(copy.text("Close", "Închide"), null).show(), false);
         page.addView(details, views.matchWrap());
-        if (next != null) views.addScoreAction(page, copy.text("Next hand", "Mâna următoare"), "rentz-next-hand", canContinue, next, true);
+        if (next != null) addNextHand(page, copy.text("Next hand", "Mâna următoare"), canContinue, next);
         var actions = new LinearLayout(views.activity());
         actions.setOrientation(LinearLayout.VERTICAL);
         addAction(actions, copy.history(), history);
@@ -51,5 +57,26 @@ public final class RentzHandScoreScreen {
     private void addAction(LinearLayout actions, String label, Runnable action) {
         var button = views.scoreActionButton(label, label, true, action, false);
         actions.addView(button, views.matchWrap());
+    }
+
+    private void addNextHand(LinearLayout page, String label, boolean enabled, Runnable action) {
+        var display = views.activity().getResources().getDisplayMetrics();
+        float density = display.density;
+        int screenWidthDp = Math.round(display.widthPixels / density);
+        var metrics = RentzCardSpace.nextHandAction(Math.max(1, screenWidthDp - 44));
+        Button button = views.scoreActionButton(label, label, enabled, action, true);
+        button.setTextSize(TypedValue.COMPLEX_UNIT_SP, metrics.labelSp());
+        button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        button.setSingleLine(true);
+        button.setPadding(views.dp(8), 0, views.dp(8), 0);
+        button.setMinHeight(views.dp(metrics.touchHeightDp()));
+        button.setMinimumHeight(views.dp(metrics.touchHeightDp()));
+        button.setBackground(new InsetDrawable(button.getBackground(), views.dp(metrics.visualInsetDp()),
+                views.dp(metrics.visualInsetDp()), views.dp(metrics.visualInsetDp()),
+                views.dp(metrics.visualInsetDp())));
+        var params = new LinearLayout.LayoutParams(views.dp(metrics.widthDp()), views.dp(metrics.touchHeightDp()));
+        params.gravity = Gravity.CENTER_HORIZONTAL;
+        params.setMargins(0, views.dp(metrics.topMarginDp()), 0, views.dp(3));
+        page.addView(button, params);
     }
 }

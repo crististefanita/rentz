@@ -165,6 +165,7 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 - În WEB, aceeași acțiune produce snapshot-uri publice înainte și după fiecare carte. Înainte de randare, adaptorul validează întregul lot: actorul corespunde locului activ, fiecare pas adaugă exact o carte unică, cartea umană pleacă din mâna proprie în aceeași tranziție, iar mutările adverse păstrează mâna umană. Payload-ul nu poate conține mâini adverse; orice abatere respinge lotul înainte de prima randare, fără stare parțială. Pentru AI, indicatorul locului precedă intervalul de 550 ms, iar bifa „Joc automat” rămâne vizibilă prin păstrarea acțiunii-marker din starea anterioară; în pauza de sosire rămâne vizibilă, dar dezactivată. La patru jucători, secvența folosește banda liberă calculată din planul comun; ancorele locurilor nu se modifică. La ultima carte, snapshot-ul final rămâne vizibil pe durata sosirii de 1,8 secunde, apoi apare scorul. Componentele verifică ordinea, sloturile, checkbox-ul, geometria compactă, durata și lipsa mâinilor adverse înainte de orice verificare în browser.
 - La terminare, cadrul sosirii prezintă câștigătorul și totalul public al cărților neplasate. Fereastra de 1,8 secunde începe la prima randare. Chenarele păstrează totalurile anterioare până la scor.
 - Tabla terminală păstrează cărțile jucate și sloturile libere. În zona suprapusă, indicele lizibil se termină la marginea următoarei cărți jucate.
+- Continuarea „Next hand” rămâne ușor de atins, dar nu mai domină banda Rentz: ținta păstrează 48 dp, umplerea vizuală este retrasă fin pe verticală și orizontală, iar lățimea este plafonată la 220 dp. Componenta verifică profilurile uzuale și mesele de 3–6 locuri; proba nativă confirmă dimensiunile efective pe ecran compact.
 - Ecranul de punctaj afișează mâna confirmată. Revenirea la tablă păstrează revizia și continuarea. [Proba Android](ATF_Android.md#livrabile-și-limite)
 
 ## Traseul minim de calificare
@@ -354,15 +355,20 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 ## Meniul și aspectul istoricului
 
-`RentzGameMenu.entries` este unica proiecție localizată a meniului din joc. Adaptorul Android leagă intrările prin `TableMenuContent.bind`; browserul primește aceleași intrări serializate și le leagă prin `menuFromEntries`. Platformele dețin navigarea și ciclul de viață, fără inventare separate de etichete sau ordine.
+`RentzGameMenu` folosește API-ul comun `TableMenuContent.historyFirst`, ca meniul Whist.
 
+- Acțiunile native și intrările serializate pentru WEB folosesc aceeași ordine și etichete.
+- Platformele conectează callback-urile și ciclul de viață; regulile și destinațiile rămân ale Rentz.
+- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; `rentz.css` limitează numai lățimea panoului pentru viewporturi înguste și text mărit.
+- Componentele pornesc cu meniul închis, validează disclosure-ul, încadrarea panoului și apelarea fiecărei rute la 280/414/760 px și text-rădăcină 16/24 px.
 | Acțiune | Disponibilitate |
 |---|---|
-| Istoricul jocului | Prima acțiune, inclusiv înaintea primei mâini confirmate. |
-| Rezultate | Numai după confirmarea mâinii, potrivit fazei native. |
-| Meniul principal | După rezultatele disponibile. |
-| Oprește Auto-play | Numai cât automatizarea este selectată. |
-| Nume | Ultima acțiune; nu schimbă jurnalul partidei. |
+| Istoricul scorului | Prima acțiune, chiar înaintea primei mâini confirmate. |
+| Scorul partidei | Disponibil în orice fază; afișează totalul curent pentru toate locurile. |
+| Oprește jocul automat | Apare numai cât Auto-play este selectat; stă după scor și înaintea profilului. |
+| Numele tău | Deschide setarea locală a numelui. |
+| Clasamente | Rezultate locale, persistente și ordonate după scorul final. |
+| Meniu principal | Ultima acțiune fixă. |
 
 - Deschiderea numelui invalidează callback-urile AI vechi și suspendă controllerul. Salvarea modifică profilul, iar închiderea reactivează aceeași sesiune; un răspuns întârziat nu dublează mutarea.
 - `HistoryAppearance.REGULAR_GROUPS` stabilește text normal și separatorul Whist de două unități logice, `#71846c`. Android folosește politica în widgetul comun și titlul dialogului; Web aplică proprietățile CSS exportate, fără suprascrieri locale de contrast sau grosime.

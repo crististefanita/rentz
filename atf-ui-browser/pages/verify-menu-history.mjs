@@ -15,10 +15,10 @@ assert.ok(header.length>100);fs.mkdirSync(output,{recursive:true});const observa
 for(const plan of native.menuPlans)verifyMenuEntries(menuFromEntries,plan.entries);
 await withBrowser(process.env.ATF_BROWSER_EXECUTABLE??'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',path.join(output,'browser-profile'),async({send,evaluate})=>{
  await send('Page.enable');
- for(const plan of native.menuPlans)for(const automatic of [false,true]){
-  await send('Emulation.setDeviceMetricsOverride',{width:414,height:896,deviceScaleFactor:1,mobile:true});
+ for(const plan of native.menuPlans)for(const automatic of [false,true])for(const width of [280,414,760])for(const font of [16,24]){
+  await send('Emulation.setDeviceMetricsOverride',{width,height:896,deviceScaleFactor:1,mobile:true});
   const actual=await evaluate(`(()=>{
-   document.head.replaceChildren(Object.assign(document.createElement('meta'),{name:'viewport',content:'width=device-width, initial-scale=1'}),Object.assign(document.createElement('style'),{textContent:${JSON.stringify(css)}}));document.body.replaceChildren();document.documentElement.style.fontSize='16px';
+   document.head.replaceChildren(Object.assign(document.createElement('meta'),{name:'viewport',content:'width=device-width, initial-scale=1'}),Object.assign(document.createElement('style'),{textContent:${JSON.stringify(css)}}));document.body.replaceChildren();document.documentElement.style.fontSize='${font}px';
    for(const [key,value]of Object.entries(${JSON.stringify(palette)}))document.documentElement.style.setProperty(key,value);
    function element(tag,text='',type=''){const node=document.createElement(tag);node.textContent=text;node.className=type;return node;}
    function button(text,action,type=''){const node=element('button',text,type);node.onclick=action;return node;}
@@ -30,15 +30,30 @@ await withBrowser(process.env.ATF_BROWSER_EXECUTABLE??'C:/Program Files (x86)/Mi
    const historyFirst=(label,action,others)=>[{id:'score-history',label,action},...others];
    const menuFromEntries=${menuFromEntries.toString()};
    ${header}
-   const match={header:{mode:'RENTZ',title:'Rentz',titleSize:22,progressSize:14,bidSize:12,progress:'1/24',bids:'Whist',trump:'—',trumpDescription:'Contract'},
+   const match={header:{mode:'RENTZ',title:'Rentz',titleSize:22,progressSize:14,bidSize:12,progress:'1/24',bids:'Rentz',trump:'—',trumpDescription:'Contract'},
     center:[],actions:[],menuEntries:${JSON.stringify(plan.entries)},history:{rows:[{}]},scoreDetails:{liveTable:{}}};
-   const view=whistHeader(match);document.body.append(view);const nav=view.querySelector('details');nav.open=true;
+   const root=element('main');root.id='table';document.body.append(root);const view=whistHeader(match);root.append(view);const nav=view.querySelector('details.whist-navigation'),trigger=nav?.querySelector('summary'),popup=view.querySelector('.whist-menu-items');
+   const initiallyClosed=!!nav&&!nav.open;trigger?.click();
    const buttons=[...view.querySelectorAll('.whist-menu-items button')].filter(button=>!button.hidden);
-   const result={entries:buttons.map(button=>({id:button.classList.contains('stop-auto')?'stop-auto':button.dataset.menuAction,label:button.textContent}))};
-   buttons.forEach(button=>button.click());result.calls=calls;return result;
+   const rect=popup?.getBoundingClientRect(),triggerRect=trigger?.getBoundingClientRect(),viewport={width:document.documentElement.clientWidth,height:document.documentElement.clientHeight};
+   const idOf=button=>button.classList.contains('stop-auto')?'stop-auto':button.dataset.menuAction;
+   const result={initiallyClosed,openedByTrigger:!!nav?.open,triggerLabel:trigger?.getAttribute('aria-label'),triggerVisible:!!triggerRect&&triggerRect.width>0&&triggerRect.height>0,
+    entries:buttons.map(button=>({id:idOf(button),label:button.textContent})),popupVisible:!!rect&&rect.width>0&&rect.height>0,
+    popupBounds:rect&&{left:rect.left,top:rect.top,right:rect.right,bottom:rect.bottom},viewport,
+    popupInsideViewport:!!rect&&rect.left>=-1&&rect.top>=-1&&rect.right<=viewport.width+1&&rect.bottom<=viewport.height+1,
+    targetsInsidePopup:buttons.every(button=>{const r=button.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=rect.left-1&&r.top>=rect.top-1&&r.right<=rect.right+1&&r.bottom<=rect.bottom+1}),
+    selections:[]};
+   for(const button of buttons){if(!nav.open)trigger.click();button.click();result.selections.push({id:idOf(button),closedAfterSelection:!nav.open});}
+   trigger.click();result.reopenedForCapture=nav.open;result.calls=calls;return result;
   })()`);
-  const expected=plan.entries.filter(e=>automatic||e.id!=='stop-auto');assert.deepEqual(actual.entries,expected);assert.deepEqual(actual.calls,expected.map(e=>e.id));
-  observations.push({id:'RENTZ-MENU',name:`Rentz menu ${plan.language}, settled ${plan.settled}, AutoPlay ${automatic}`,status:'PASS',expected:{entries:expected,calls:expected.map(e=>e.id)},observed:actual,images:[]});
+  const expected=plan.entries.filter(e=>automatic||e.id!=='stop-auto');
+  const context=`${plan.language} settled=${plan.settled} auto=${automatic} viewport=${width}x896 root=${font}px`;
+  assert.equal(actual.initiallyClosed,true,`${context}: menu did not start closed`);assert.equal(actual.openedByTrigger,true,`${context}: trigger did not open menu`);assert.equal(actual.triggerLabel,setup.copy[plan.language].gameMenu,`${context}: wrong trigger label`);
+  for(const key of ['triggerVisible','popupVisible','popupInsideViewport','targetsInsidePopup'])assert.equal(actual[key],true,`${context}: ${key} failed; ${JSON.stringify(actual)}`);
+  assert.deepEqual(actual.entries,expected,`${context}: rendered entries differ from native menu plan`);
+  assert.deepEqual(actual.selections,expected.map(e=>({id:e.id,closedAfterSelection:true})));assert.equal(actual.reopenedForCapture,true);assert.deepEqual(actual.calls,expected.map(e=>e.id));
+  const images=[];if(plan.language==='ro'&&!automatic&&width===414&&font===16){const file=`rentz-menu-${plan.settled?'settled':'playing'}.png`;const png=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(output,file),Buffer.from(png.data,'base64'));images.push({file,title:`Rentz menu opened by its Whist shell trigger, width ${width}px`});}
+  observations.push({id:'RENTZ-MENU',name:`Rentz menu ${plan.language}, settled ${plan.settled}, AutoPlay ${automatic}, ${width}px, root ${font}px`,status:'PASS',expected:{initiallyClosed:true,openedByTrigger:true,entries:expected,popupInsideViewport:true,targetsInsidePopup:true,closedAfterSelection:true,calls:expected.map(e=>e.id)},observed:actual,images});
  }
  for(const language of ['ro','en'])for(const players of [3,4,5,6])for(const width of [280,414,760])for(const font of [16,32]){
   await send('Emulation.setDeviceMetricsOverride',{width,height:896,deviceScaleFactor:1,mobile:true});

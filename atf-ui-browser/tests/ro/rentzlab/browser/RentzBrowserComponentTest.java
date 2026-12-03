@@ -90,7 +90,12 @@ public final class RentzBrowserComponentTest {
                 var table = start(new RentzBrowser(() -> 190011L), players);
                 table.setLanguage(language);
                 String context = players + "/" + language + "/" + contract + "/" + blind;
-                equal("No unsupported live score route " + context, List.of("score-sheet"), RentzBrowser.unavailableMenuActions(table.view()));
+                equal("All Whist-parity menu routes are available during play " + context, List.of(), RentzBrowser.unavailableMenuActions(table.view()));
+                equal("Rentz menu order is the shared history-first order " + context,
+                        List.of("score-history", "score-sheet", "stop-auto", "settings", "rankings", "home"),
+                        table.view().menuEntries().stream().map(entry -> entry.id()).toList());
+                equal("Live score route has a current seat-total snapshot " + context,
+                        List.of(copy.text("Player", "Jucător"), "Σ:"), table.view().scoreDetails().liveTable().headings());
                 if (!blind) table.act("reveal");
                 table.act((blind ? "blind:" : "choose:") + contract.name());
                 equal("Same native contract caption " + context, copy.playedContract(contract, blind), table.view().header().bids());
@@ -102,7 +107,7 @@ public final class RentzBrowserComponentTest {
                 equal("Native settlement rows " + context, nativeTable.subList(1, nativeTable.size()), view.score().table().rows());
                 equal("Native history caption " + context, nativeRow.label(), view.history().grid().rows().get(0).status());
                 equal("Native history legend " + context, ro.rentzlab.app.ui.score.RentzScoreContent.legend(copy), view.history().grid().legend());
-                equal("Confirmed hand enables the shared score route " + context, List.of(), RentzBrowser.unavailableMenuActions(view));
+                equal("Confirmed hand keeps the same complete menu route set " + context, List.of(), RentzBrowser.unavailableMenuActions(view));
                 for (int seat = 0; seat < players; seat++) {
                     equal("Native Δ/Σ pair " + context + "/" + seat,
                             List.of(Integer.toString(nativeRow.values().get(seat).delta()), Integer.toString(nativeRow.values().get(seat).total())),

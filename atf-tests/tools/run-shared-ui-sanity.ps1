@@ -149,9 +149,9 @@ function Bounds($node){
     if(-not$m.Success){throw 'Invalid native element bounds.'}
     return @([int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,[int]$m.Groups[4].Value)
 }
-function Tap([string]$Label,[string]$Class=''){
+function Tap([string]$Label,[string]$Class='',[ValidateRange(1,12)][int]$MaxScrolls=6){
     $deadline=[datetime]::UtcNow.AddSeconds(50)
-    $node=Find-RentzVisibleControl -Label $Label -Class $Class -Deadline $deadline -ReadUi {
+    $node=Find-RentzVisibleControl -Label $Label -Class $Class -MaxScrolls $MaxScrolls -Deadline $deadline -ReadUi {
         param($limit) @(Ui $limit)
     } -Scroll {
         param($viewport,$direction)
@@ -622,10 +622,34 @@ function RentzSequenceChecks($nodes,$state){
     foreach($row in $rows){Check "One rank slot per card in suit row $row" (2*$state.view.players) @($cells|Where-Object{(Bounds $_)[1]-eq$row}).Count}
     $played=@($cells|Where-Object{$_.description-notlike'Empty slot *'})
     Check 'Publicly played cards match the actor board exactly' $state.view.board.Count $played.Count
+    if($state.view.phase-eq'DEAL_END'){
+        $next=@($nodes|Where-Object{$_.description-ceq'Next hand'-and$_.enabled-eq'true'-and$_.clickable-eq'true'})
+        Check 'A completed Rentz table exposes one enabled Next hand action' 1 $next.Count
+        if($next.Count-eq1-and$CompactConsecutive){
+            $box=Bounds $next[0];$scale=[double]$effectiveDisplay.density/160
+            Check 'Compact Next hand keeps its 48dp touch target' ([int][Math]::Round(48*$scale)) ($box[3]-$box[1])
+            Check 'Compact Next hand is capped at the refined 220dp width' $true (($box[2]-$box[0])-le[int][Math]::Round(220*$scale))
+            if($board.Count-eq1){
+                $centerOffset=[Math]::Abs(($box[0]+$box[2])-($boardBox[0]+$boardBox[2]))
+                Check 'Compact Next hand stays centered in the Rentz table' $true ($centerOffset-le2)
+            }
+        }
+    }
     $widths=@($cells|ForEach-Object{$box=Bounds $_;$box[2]-$box[0]})
     $heights=@($cells|ForEach-Object{$box=Bounds $_;$box[3]-$box[1]})
     $measurement=if($widths.Count){"$([int](($widths|Measure-Object -Minimum).Minimum))–$([int](($widths|Measure-Object -Maximum).Maximum)) px wide; $([int](($heights|Measure-Object -Minimum).Minimum))–$([int](($heights|Measure-Object -Maximum).Maximum)) px high"}else{'no native slot bounds'}
     [pscustomobject]@{name='Measured Rentz slot bounds';expected='Native bounds captured for every sequence slot';actual=$measurement;passed=($cells.Count-eq$expected)}
+}
+function RentzScoreContinuationChecks($nodes){
+    $next=@($nodes|Where-Object{$_.description-ceq'Next hand'-and$_.enabled-eq'true'-and$_.clickable-eq'true'})
+    Check 'The completed Rentz score exposes one enabled Next hand action' 1 $next.Count
+    if($next.Count-eq1){
+        $box=Bounds $next[0];$scale=[double]$effectiveDisplay.density/160
+        [int]$logicalWidth,[int]$logicalHeight=$logicalProfile.Split('x')
+        Check 'Score-page Next hand preserves a 48dp touch target' ([int][Math]::Round(48*$scale)) ($box[3]-$box[1])
+        Check 'Score-page Next hand is capped at 220dp width' $true (($box[2]-$box[0])-le[int][Math]::Round(220*$scale))
+        Check 'Score-page Next hand is centered in the viewport' $true ([Math]::Abs(($box[0]+$box[2])-$logicalWidth)-le2)
+    }
 }
 function CardLabel($card){
     $rank=switch([int]$card.rank){11{'J'}12{'Q'}13{'K'}14{'A'}default{[string]$card.rank}}
@@ -993,7 +1017,13 @@ function RunConsecutiveSubgames($state,[string]$journalFile){
             $dismiss=Get-RentzTapTarget -Nodes @(Ui) -Label 'Close achievement progress'
             if($null-ne$dismiss){TapNode $dismiss 'Close achievement progress'}
         }
-        if($contract-eq'RENTZ'){Tap 'View table'}
+        if($contract-eq'RENTZ'){
+            Observe "Subgame $deal Rentz score action stays compact" {param($captured)
+                Check 'The completed Rentz hand score is visible before continuation' 1 @($captured|Where-Object text -CEQ 'Hand score').Count
+                RentzScoreContinuationChecks $captured
+            } -UntilText 'Hand score'
+        }
+        if($contract-eq'RENTZ'){Tap 'View table' -MaxScrolls 12}
         Observe "Subgame $deal completed: $contract" {param($captured)
             GameHeadingChecks $captured $terminal
             if($deal-eq2){Check 'Dismissing the achievement panel returns to the score' 0 @($captured|Where-Object text -CEQ 'Achievement progress').Count}
@@ -1003,7 +1033,14 @@ function RunConsecutiveSubgames($state,[string]$journalFile){
                 RentzSequenceChecks $captured $terminal
             }
         }
-        if($contract-eq'RENTZ'){Tap 'Options';Tap 'Results'}
+        if($contract-eq'RENTZ'){
+            Tap 'Options';Tap 'Score sheet'
+            Observe "Subgame $deal score sheet opens from the shared game menu" {param($captured)
+                Check 'The native score sheet title is visible' 1 @($captured|Where-Object text -CEQ 'Score sheet').Count
+                Check 'The score sheet identifies the completed hand' 1 @($captured|Where-Object text -CEQ "Current scores · Hand $($terminal.view.handNumber)").Count
+            }
+            Tap 'Close'
+        }
         $startTitle="Consecutive subgame $deal starts: $contract"
         $moveTitle="Subgame $deal first human move remains visible"
         $completeTitle="Subgame $deal completed: $contract"
@@ -1109,7 +1146,7 @@ function RunConsecutiveSubgames($state,[string]$journalFile){
         Check 'Restored seat geometry' $baseSeats (SeatGeometry $captured $restored)
         TableChecks $captured $restored
     }
-    Tap 'Options';Tap 'Game history';$null=State -Screen 'HISTORY'
+    Tap 'Options';Tap 'Score history';$null=State -Screen 'HISTORY'
     $historyCount=ReadConsecutiveHistory 'Restarted score history' $selectedContracts.ToArray()
     Observe 'The confirmed rows remain after process restart' {param($captured)
         Check 'Restarted history retains all completed subgames' $consecutiveGameCount $historyCount
@@ -1289,7 +1326,7 @@ try{
     Adb @('shell','am','start','-W','-n','ro.rentzlab.app.uisanity/ro.rentzlab.app.MainActivity') 'restart-start'|Out-Null
     Tap 'Resume game';Tap 'View table';$restored=State
     Observe 'Process restart keeps the confirmed Rentz hand' {param($nodes) Check 'Restored totals' ($terminal.view.totals-join',') ($restored.view.totals-join',');Check 'No replayed command' $terminal.revision $restored.revision;Check 'Same completed phase' 'DEAL_END' $restored.view.phase;Check 'Same opponents in seat order' ($terminal.opponents-join',') ($restored.opponents-join',');TableChecks $nodes $restored}
-    Tap 'Options';Tap 'Game history';$null=State -Screen 'HISTORY'
+    Tap 'Options';Tap 'Score history';$null=State -Screen 'HISTORY'
     Observe 'Restored score history still contains the confirmed row' {param($nodes) $t=Text $nodes;Check 'History restored' $true ($t.Contains('1 · Tricks'));Check 'Restored player identity' $true ($t.Contains('Ana'))}
     if($CompactScores){RunCompactScores $terminal}
     }

@@ -120,7 +120,6 @@ function Find-RentzVisibleControl {
             if($stable-eq1){& $Pause 200;continue}
             if($direction-ceq'forward'){$direction='backward'}
         }else{$stable=0}
-        if($direction-ceq'forward'-and$forward-ge3){$direction='backward'}
         if($scrolls-ge$MaxScrolls){break}
         & $Scroll $viewports[0] $direction|Out-Null
         $scrolls++;if($direction-ceq'forward'){$forward++}

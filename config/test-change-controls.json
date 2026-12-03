@@ -53,44 +53,54 @@
       "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256."
     },
     {
-      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and published 0.33.0 qualification manifest",
-      "reason": "Promote 0.33.0 to the sole published catalog entry after authenticated and anonymous asset verification, while opening the next 0.x candidate.",
+      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
+      "reason": "Promote verified 0.34.0 to the sole published catalog entry after the signed build, RAG publication and authenticated plus anonymous download verification.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "476930255e6f8dec6279c64d31ebef93a186a9e15add19644c152ca837f552e0",
-      "criterion": "Current version and the only published edition are 0.33.0; candidate schema advances exactly to 0.34.0/versionCode 38."
+      "sha256": "809bcd1e21d222a113645ebf34bf92bbec28ed3d7c47215581fa6c117cd57694",
+      "criterion": "Current version and the only published edition are 0.34.0; the manifest binds versionCode 38, the verified source commit, APK hash, release tag, and both download channels."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
-      "reason": "Give native UI action lookup enough bounded time to receive a slow but successful Android hierarchy dump; observed 39-second dump exceeded the prior 30-second tap budget while remaining below the existing ADB command cap.",
+      "reason": "Keep the consecutive-game runner bound to the actual shared Rentz menu and qualify the compact Next hand affordance from rendered native bounds.",
       "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "739c584cd74babab13a62e82c0c5e5ecc3146f033cc2a4ad92ea3ce443d3b0f8",
-      "criterion": "Tap uses a finite 50-second deadline, at least five seconds beyond the 45-second ADB command cap; ADB transport limits and application behavior remain unchanged."
+      "sha256": "0756137516587aa0bc997988f32f19c7294335806998775815ddf7bdb9d0dd4a",
+      "criterion": "Tap uses a finite deadline and a bounded per-call scroll budget; the Rentz menu route uses Score sheet; Next hand is centered and at most 220dp wide on both the settled score page and table, with a 48dp native hit target."
     },
     {
       "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
-      "reason": "Guard the relationship between the native tap deadline and the ADB hierarchy command cap with explicit offline assertions.",
+      "reason": "Guard the native tap deadline and ensure the runner targets actual menu labels instead of retired aliases.",
       "path": "atf-tests/tools/test-ui-selectors.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "23a57cb517b3c45f97d29e5db18d121a0651e5d2bfc0a977d1b859aa9d10441c",
-      "criterion": "The selector component parses exactly one Tap deadline, requires at least 50 seconds and no more than 60 seconds, and emits the comparisons in its audit receipt."
+      "sha256": "9188e0a55434b37e9b82e111391c051ccef36a94a48768c88f1a1b9d8faab5fb",
+      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Score history, rejects Results and the obsolete Game history alias, traverses five changing score-page views within budget, and emits 112 distinct comparisons."
+    },
+    {
+      "proof": "RentzUiOracle.psm1 and the offline selector component Extent.",
+      "reason": "Keep score-page action discovery bounded while allowing deeper scroll traversal to reach the actual native control.",
+      "path": "rentz-reference/tools/RentzUiOracle.psm1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Android UI selector contract",
+      "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490",
+      "criterion": "Find-RentzVisibleControl continues in the current direction until the control, an unchanged scroll edge, the deadline, or the declared finite gesture budget is reached; it does not reverse after a fixed three gestures."
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",
-      "reason": "Keep the fixed selector assertion population synchronized with the two new bounded-wait checks.",
+      "reason": "Keep the offline README publication policy synchronized with the current English and Romanian headings and exact APK-then-browser link contract.",
       "path": "atf-tests/tools/test-qualified-runtime.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "ea32bbcd561ac00bf0698dd67dde68f28e59e939c506a81b100d04309b63c6d9",
-      "criterion": "Offline qualified-runtime control requires all 108 selector comparisons to be distinct and passing."
+      "sha256": "94d50e6d5b62713fbb3f69aec6448878e383f5d49a95d72d85e7cd040ed56fcb",
+      "criterion": "Both The game and Jocul fixtures pass; duplicate or missing localized headings, extra prose or links, wrong order, stale APKs and misplaced release-documentation links are rejected without emulator or network access."
     },
     {
       "proof": "DocumentationContractTest and full component-suite Extent.",
@@ -104,22 +114,42 @@
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
-      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets and a Rentz-only achievements pagination reset.",
+      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets, Rentz-only adapters and the compact Next hand score action.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "8bfe30dee7c50ef5418b0e4f5745bf12e18b486a66ea4fce0980bb4e800fbb81",
-      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects the Rentz-only list-scroll reset before shared pagination, leaves the shared fitter untouched and passes the full Pages component audit."
+      "sha256": "fd9da398dc8ed116e64bf530f3dd147f036767888f2c3624b7cd6a26f93e4e45",
+      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit."
     },
     {
-      "proof": "Rentz browser-rendering component audit and browser viewport acceptance.",
-      "reason": "Protect Rentz marker alignment and the bounded achievements catalogue across viewport geometry and page navigation.",
+      "proof": "Rentz score action component Extent and inline browser screenshots.",
+      "reason": "Keep the Rentz WEB score action face compact while preserving the shared accessible touch target.",
+      "path": "atf-ui-browser/pages/web/rentz.css",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "WEB–APK Rentz score presentation",
+      "sha256": "c7a34c73c3a7271292ab13b0eb50fd471fe7b279dca624edb08f88be9b6625f2",
+      "criterion": "The Next hand face is 28px at normal text scale within a minimum 48px target and expands with readable text at larger scales without affecting other actions."
+    },
+    {
+      "proof": "Rentz score action component Extent and inline browser screenshots.",
+      "reason": "Verify the localized Next hand action's WEB face and touch target across compact viewports and text scales.",
+      "path": "atf-ui-browser/pages/verify-score-actions.mjs",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "WEB–APK Rentz score presentation",
+      "sha256": "8be30d866392b6c77f48632fc1a25559d134a25488583322f095ec67d2d49b25",
+      "criterion": "All 18 language, viewport and text-scale profiles keep one reachable Next hand action, a 48px or larger target, a compact face inset by 9px and the unchanged callback sequence."
+    },
+    {
+      "proof": "Rentz browser-rendering component Extent and browser menu/photo verification.",
+      "reason": "Guard the shared Whist history-first route order and localized Rentz labels in the browser adapter.",
       "path": "atf-ui-browser/pages/verify-rentz-ui.mjs",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "1ecbdba3210c5c1bc62e0f58cfe3d9ba8fd16f5a0836265129ac73e134762586",
+      "sha256": "aa66d0a2edb826517a2dfb28cd98a0e7ecad7607d148dc154bd7c28811a3183d",
       "criterion": "The rendered empty slot is centered without affecting played faces; achievements retain readable width, visible title/pagination/close controls, scroll only the long list, and reset that list on page navigation."
     },
     {
@@ -144,13 +174,13 @@
     },
     {
       "proof": "TestChangeGovernanceTest and infrastructure component Extent.",
-      "reason": "Protect the relocated provenance manifest and keep its former root path protected for reviewed deletion.",
+      "reason": "Keep exact review requirements for protected paths and the browser score-action adapter controls.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Test change governance",
-      "sha256": "1f43f50a8acdc07c198524839c662135c862a807045dbb40cf656ecac73f7325",
-      "criterion": "Both paths are classified as protected; exact controls are still required for additions, edits and deletions."
+      "sha256": "c42f38af26d802f252fd8d491aeef5081a492c9367776d958f63f54e9a1a4365",
+      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance."
     },
     {
       "proof": "Component runner source identity plus quick and infrastructure Extent reports.",
@@ -204,13 +234,13 @@
     },
     {
       "proof": "RentzCardSpaceTest and Android JVM component Extent",
-      "reason": "Preserve the existing parallel Android card-slot alignment test while qualifying the Rentz display adapter.",
+      "reason": "Preserve shared card-slot and seat alignment while qualifying the compact Rentz continuation affordance across display profiles.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "a85bce5d2d8f7ed57d5bc2a065b85fbfd5d81ed1271661bc9bb79ec1f9e22413",
-      "criterion": "Empty sequence markers remain centered while played-card corner indices and shared seat anchors remain stable for 3–6 players and qualified display profiles."
+      "sha256": "d5e02dbec046eee649bb7e542ab5abe0bdee9188e253068d7cb3ef3f3f7e849b",
+      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
       "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",
@@ -291,6 +321,46 @@
       "owner": "Rentz release documentation governance",
       "sha256": "aae4f1f9ef6cfd2ea3c64221ed317ca6c7fd577ce9c00a5105ec8ca5446d1470",
       "criterion": "RAG accepts exactly one localized game section and still enforces the exact APK, browser, documentation links, and no extra release links."
+    },
+    {
+      "proof": "Android component Extent for local Rentz rankings.",
+      "reason": "Protect local ranking idempotence, stable seat/name/AI identity, persistence, ordering, supported table sizes and the shared top-40 bound.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/profile/RentzRankingsTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz profile component governance",
+      "sha256": "987b1dea200ac219e2753ff0e9b5bfaa4904a19977afa1970bb74eb987b04fdf",
+      "criterion": "A completed match is stored once, recreated adapters retain rows, scores sort descending with identity intact, malformed/incomplete matches and unsupported seats are refused, and the configured top-40 limit holds."
+    },
+    {
+      "proof": "Android component Extent for the native Rentz game menu.",
+      "reason": "Protect Whist history-first menu parity, localized labels, fixed route order and conditional Auto-play stop behavior.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameMenuComponentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz menu component governance",
+      "sha256": "e352836bb1338478bc51bceb523089ce852ca93b4c63fb681ad608f39e4c47ea",
+      "criterion": "RO/EN descriptors preserve history, score, conditional stop-auto, profile, rankings and home order; only active Auto-play shows stop-auto, every item calls its matching route and building the menu has no side effects."
+    },
+    {
+      "proof": "Android component Extent for score sheet, history and ranking projections.",
+      "reason": "Protect Rentz-specific score symbols and shared score widgets across 3–6 seats and both adapters.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz score component governance",
+      "sha256": "0294e3ef02e300d728ee65ed758dac74c72c1941c8cf61cb20be7d26ec1f1006",
+      "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused."
+    },
+    {
+      "proof": "test-qualified-runtime.ps1 controls.json and release-readme fixtures",
+      "reason": "Verify the pushed README policy recognizes both published languages while retaining exact channel, link-order and release-documentation constraints.",
+      "path": "scripts/verify-release-readme.ps1",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Release README publication gate",
+      "sha256": "7a79f640777ec0c807121d79c31d867cb79a018b037e2daebac0304b4952bf29",
+      "criterion": "The verifier accepts exactly one The game or Jocul section with the qualified APK then browser links; release documentation remains outside, and duplicates, redirects, stale/suffixed APK links or extra README copy are rejected."
     }
   ]
 }

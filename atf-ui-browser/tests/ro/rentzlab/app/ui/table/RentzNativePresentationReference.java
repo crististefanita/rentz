@@ -47,7 +47,7 @@ public final class RentzNativePresentationReference {
     private static List<Map<String, Object>> menuPlans() {
         var result = new ArrayList<Map<String, Object>>();
         for (boolean romanian : new boolean[]{false,true}) for (boolean settled : new boolean[]{false,true}) {
-            var entries = ro.rentzlab.app.ui.chrome.RentzGameMenu.entries(new ro.rentzlab.app.ui.copy.RentzText(romanian), settled);
+            var entries = ro.rentzlab.app.ui.chrome.RentzGameMenu.entries(new ro.rentzlab.app.ui.copy.RentzText(romanian));
             result.add(Map.of("language", romanian ? "ro" : "en", "settled", settled, "entries",
                     entries.stream().map(e -> Map.of("id",e.id(),"label",e.label())).toList()));
         }

@@ -3,6 +3,12 @@
   border: var(--whist-hint-stroke) solid var(--whist-hint-legal-line);
 }
 
+/* Keep the shared Whist menu panel inside a compact WEB viewport at enlarged text sizes. */
+#table .whist-navigation > .whist-menu-items {
+  box-sizing: border-box;
+  max-width: min(calc(var(--stage-width, 100vw) - 24px), calc(100vw - 16px));
+}
+
 .cards-on-table[data-rentz-sequence="true"] {
   display: flex;
   flex: 1 1 0;
@@ -29,6 +35,22 @@
   --whist-score-col-0: var(--rentz-score-col-0);
   --whist-score-col-1: var(--rentz-score-col-1);
   --whist-score-col-2: var(--rentz-score-col-2);
+}
+.whist-score .rentz-next-hand {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  color: #fff;
+}
+.whist-score .rentz-next-hand::before {
+  position: absolute;
+  z-index: -1;
+  inset: 9px 0;
+  border-radius: 8px;
+  background: var(--whist-accent);
+  content: "";
+  pointer-events: none;
 }
 .whist-score :is(h1, .whist-score-hand, .whist-score-winner) { font-weight: 400; }
 .rentz-score-scroll { max-width: 100%; overflow-x: auto; }

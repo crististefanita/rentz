@@ -78,6 +78,8 @@ class TestChangeGovernanceTest {
                 || path.equals("scripts/run-rentz-components.ps1") || path.equals("scripts/TestCollections.psm1")
                 || path.equals("atf-ui-browser/Build-RentzPages.ps1")
                 || path.equals("atf-ui-browser/Test-RentzBrowserComponents.ps1")
+                || path.equals("atf-ui-browser/pages/verify-score-actions.mjs")
+                || path.equals("atf-ui-browser/pages/web/rentz.css")
                 || path.equals("atf-ui-browser/pages/verify-trick-playback.mjs")
                 || path.equals("atf-ui-browser/pages/verify-rentz-ui.mjs")
                 || path.equals("atf-ui-browser/tests/rentz-web-flow.mjs")
@@ -136,7 +138,8 @@ class TestChangeGovernanceTest {
     @Test void sharedBrowserQualificationRequiresAnExactReviewForEachExecutableBoundary(@TempDir Path root) throws Exception {
         String base="a".repeat(40);
         for(String path:List.of("atf-ui-browser/Build-RentzPages.ps1",
-                "atf-ui-browser/Test-RentzBrowserComponents.ps1","atf-ui-browser/pages/verify-trick-playback.mjs")) {
+                "atf-ui-browser/Test-RentzBrowserComponents.ps1","atf-ui-browser/pages/verify-trick-playback.mjs",
+                "atf-ui-browser/pages/verify-score-actions.mjs","atf-ui-browser/pages/web/rentz.css")) {
             assertTrue(protectedPath(path),"Shared browser test entry point needs a review");
             Path file=root.resolve(path);Files.createDirectories(file.getParent());Files.writeString(file,"reviewed input");
             var policy=new ObjectMapper().createObjectNode().put("schemaVersion",1).put("base",base);

@@ -158,7 +158,7 @@ for (let players = 3; players <= 6; players++) {
     check(`${players}/${difficulty}: compiled settlement and full history have identical confirmed values`,
       view.history.grid.players.map((name,seat)=>[name,view.history.grid.rows[0].cells[seat].bid,view.history.grid.rows[0].cells[seat].total]),
       view.score.table.rows);
-    check(`${players}/${difficulty}: confirmed hand enables the native score-menu route`, [], view.rentzMenuUnavailable);
+    check(`${players}/${difficulty}: confirmed hand keeps the complete shared menu route set available`, [], view.rentzMenuUnavailable);
     const rentzDeltas = view.history.grid.rows[0].cells.map(cell => Number(cell.bid));
     const awardsByPlayers = {
       3: [300, 200, 0], 4: [300, 200, 100, 0],
