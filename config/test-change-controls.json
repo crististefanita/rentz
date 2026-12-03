@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "base": "cd2a5d0140aeadc354c003a553b2b8a7f9a5f685",
+  "base": "a2c23112195828842dd77c7e4304dba14c1cb958",
   "controls": [
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -939,6 +939,26 @@
       "owner": "Rentz Android and Web adapters",
       "sha256": "58a37b84a85290f0c781ac83cad2b537893f7aa0db1103ea27c8cf2bc5f46e10",
       "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
+    },
+    {
+      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
+      "reason": "Qualify method-level executable documentation without running a full match.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTests.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "e8d16e3998bc13376398cfbb8afe39f6c18260c96d42b6107460b4db9b20681d",
+      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Both editions retain their exact scenario names and reject a second scenario table."
+    },
+    {
+      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
+      "reason": "Qualify method-level executable documentation without running a full match.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "2064da8c972886638f0e3e6670cf21f186d52a5c586d9602544d7ba277dacccd",
+      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Both editions retain their exact scenario names and reject a second scenario table."
     }
   ]
 }
