@@ -24,8 +24,7 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 | Prioritate | Lacună observată | Criteriu de închidere |
 |---|---|---|
-| P2 | Sesiunea, permisiunea de intrare și istoricul au teste separate. Traseele Web și Android își compun separat comenzile și punctele de control. | Urmăriți același jurnal public pe ambele adaptoare și asertați același contract vizibil la alegere, mutare refuzată, delegare, decontare și reluare. Legați fiecare pas de testul JVM care explică regula și de verificarea nativă necesară. |
-| P2 | Testele catalogului pot injecta fapte tactice, iar exemplele de levate verifică separat calculul faptelor. | Urmăriți o tactică din cărți jucate până la progres salvat și rând deblocat în prezentare. Verificați în același scenariu respingerea unei dovezi duplicate și efectul delegării asupra eligibilității. |
+| P3 | Jurnalul comun acoperă trecerea din joc la decontare și reluare prin ambele adaptoare. Alegerea contractului și pasul forțat au încă probe separate. | Refolosiți formatul jurnalului pentru un exemplu scurt numai dacă apare o divergență între adaptoare la aceste tranziții. Asigurați o singură așteptare per stare publică. |
 | P3 | Harta existentă descrie ariile și clasele, iar comanda uzuală selectează o colecție largă. | Pentru fiecare parcurs important identificați metoda, comanda minimă de rulare, vecinul negativ și rezultatul observabil. Verificați automat că metoda și selecția există. |
 
 ## Distribuția APK

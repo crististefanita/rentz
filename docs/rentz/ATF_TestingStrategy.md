@@ -79,6 +79,29 @@ Un scenariu explică precondiția, acțiunea și rezultatul pe care utilizatorul
 | Reconstruiești istoricul după reluare | [Testul de replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) urmărește mâinile din jurnal și confruntă scorul și istoricul cu rezultatul reconstituit. | Persistența reală și reluarea după restart au probele dedicate Android. |
 | Acorzi credit unei tactici și arăți progresul | [Faptele din levate](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) pornesc din cărți și ordine de joc. [Testele progresului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verifică eligibilitatea și păstrarea creditului. | Un exemplu bazat pe fapte injectate califică eligibilitatea, iar extracția faptelor are propria probă. |
 
+### Același jurnal în Android și Web
+
+[Jurnalul comun](../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) conține doar comenzi confirmate și așteptările scenariului. Ambele adaptoare pornesc înaintea ultimei cărți a levatei. Verifică refuzul trecerii premature, apoi câștigarea levatei cu zecele adversarului, punctajul în ordinea locurilor, istoricul și creditul păstrat după reluare.
+
+În Android, aceeași carte cu origine delegată păstrează faptul tactic, iar obiectivul manual rămâne blocat.
+
+| Platformă | Probă executabilă | Intrare testată |
+|---|---|---|
+| Android | [RentzPublicJournalTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | Controllerul, checkpointul și modelele folosite la scor și Realizări, cu un depozit în memorie. |
+| Web | [RentzPublicJournalComponentTest](../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Comenzile locale Pages, checkpointul Web și datele efectiv trimise către istoricul și catalogul paginii. |
+
+Rulare Android din folderul aplicației.
+
+~~~powershell
+.\gradlew.bat :app:testDebugUnitTest --tests '*RentzPublicJournalTest'
+~~~
+
+Rulare Web din rădăcina proiectului. Directorul de lucru trebuie să fie în afara surselor.
+
+~~~powershell
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ComponentsOnly
+~~~
+
 ## Rulare și dovezi
 
 ### Limba rapoartelor
