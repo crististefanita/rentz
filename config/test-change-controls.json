@@ -799,8 +799,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "b3fb9d4afe2fb3ab7c5bf1b3d0d2ad06e746ac588e244213ab1ddc7fb2f29654",
-      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Bind each scenario to its lowest designated JVM runner. Require exact Gradle method selectors for Android JVM alongside the exact Maven selectors for game-core."
+      "sha256": "8979f6e855fbfc8b513e0843c2a41a8c0083342470f2a1789006271a1e45cf51",
+      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Bind each scenario to its lowest designated JVM runner. Require exact Gradle method selectors for Android JVM alongside the exact Maven selectors for game-core. Keep illegal moves and the next-hand transition in game-core, and keep opt-in and cancellation on the local Android JVM runner."
     },
     {
       "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
@@ -809,8 +809,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "9f35b0ca889739df649bce0731b49993b76fe1ef316e6bc614a9f4b81246de25",
-      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Reject an instrumented Android task, the wrong JVM layer and Jupiter, nonpublic or ignored methods in the JUnit 4 selection."
+      "sha256": "7643a913f58c35f43cff1ca012935bde4e4f6acefabf5f310cbb6f09440cee2f",
+      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Reject an instrumented Android task, the wrong JVM layer and Jupiter, nonpublic or ignored methods in the JUnit 4 selection. Reject a missing next-hand row and a wildcard that would broaden the documented Android auto-play command."
     },
     {
       "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
@@ -821,6 +821,16 @@
       "owner": "Rentz documentation governance",
       "sha256": "449c5819d3a133f26c85df982980dd4c691562a80ca9cac9f57d40407f4684ce",
       "criterion": "Pair the completed four-card trick with the same opening after only three legal plays. The incomplete trick keeps its cards and awards no points."
+    },
+    {
+      "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
+      "reason": "Document the legal action and one-trick boundary of the next hand without a full match.",
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "48a84aa96054433364c99a80fd777c684d38f7b5802a2aba264b46823dd2725a",
+      "criterion": "Check a legal follow-suit play next to the illegal inputs. Advance after one settled Ten of Clubs trick and reject an early advance without changing public state or history."
     }
   ]
 }

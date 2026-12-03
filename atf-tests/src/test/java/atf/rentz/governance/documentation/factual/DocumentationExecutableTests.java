@@ -18,7 +18,9 @@ final class DocumentationExecutableTests {
     private static final Map<String, Framework> REQUIRED = Map.of(
             "Alegerea contractului", Framework.JUPITER, "Pasul forțat", Framework.JUPITER,
             "Închiderea levatei", Framework.JUPITER, "Punctajul confirmat", Framework.JUPITER,
-            "Reluarea cu progresul realizărilor", Framework.JUNIT4);
+            "Reluarea cu progresul realizărilor", Framework.JUNIT4,
+            "Mutarea ilegală", Framework.JUPITER, "Jocul Automat", Framework.JUNIT4,
+            "Mâna următoare", Framework.JUPITER);
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
     private static final Pattern CASE = Pattern.compile("^\\[`(" + IDENTIFIER + ")#(" + IDENTIFIER
             + ")`\\]\\(\\.\\./\\.\\./rentz-lab-app/(game-core|app)/src/test/java/((?:" + IDENTIFIER
