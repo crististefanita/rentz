@@ -339,8 +339,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz menu component governance",
-      "sha256": "e352836bb1338478bc51bceb523089ce852ca93b4c63fb681ad608f39e4c47ea",
-      "criterion": "RO/EN descriptors preserve history, score, conditional stop-auto, profile, rankings and home order; only active Auto-play shows stop-auto, every item calls its matching route and building the menu has no side effects."
+      "sha256": "cc1fbf1103bfe1e639eb83d8f5eecdd67619eea5a29c3a118bb8d81abf362b91",
+      "criterion": "RO/EN descriptors preserve history, score, conditional stop-auto, profile, rankings and home order; only active Auto-play shows stop-auto, every item calls its matching route and building the menu has no side effects. The menu order remains localized. A delayed selection from a retired table frame cannot navigate."
     },
     {
       "proof": "Android component Extent for score sheet, history and ranking projections.",
@@ -379,8 +379,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz workspace governance",
-      "sha256": "e1191f13480c467fc57509754cc1772c0a9bed7a3b25c9d9c209e997e6d53665",
-      "criterion": "Remove the historical source exclusion and keep the active Java inventory unchanged."
+      "sha256": "a74375eaee6597c03fe823eb2414bc80dfaaeee5c1b27d5fd3e839463e4de35a",
+      "criterion": "Remove the historical source exclusion and keep the active Java inventory unchanged. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles. The table presentation decisions have no dependency on Android or its table renderer."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -889,6 +889,26 @@
       "owner": "Rentz Android",
       "sha256": "ece3d444eb1e2eed603fa81f670360afeffc9d38684b2ad3f91899c78244e3e6",
       "criterion": "The current frame can apply or reset filters. Delayed callbacks from the old frame leave the query and rendered rows unchanged."
+    },
+    {
+      "proof": "Gradle JVM red and green Extent, JaCoCo and native static reports, plus exact Git test-change governance.",
+      "reason": "Qualify table frame decisions and achievement facts at the JVM boundary.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "f4632b3c9720b7f9ac1163f11a5307481af4272d73efad915a1aada6f0dd1319",
+      "criterion": "The same completed public tricks yield the exact combined card and turn facts, including the absence of credit for the wrong owner."
+    },
+    {
+      "proof": "Gradle JVM red and green Extent, JaCoCo and native static reports, plus exact Git test-change governance.",
+      "reason": "Qualify table frame decisions and achievement facts at the JVM boundary.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "dbe931551b73c03d585e4d9b96a38f87bde3487c9912697d387ff42ab6771858",
+      "criterion": "Use real actor changes and forced passes plus direct frame cases for manual input, auto play, collection, settlement and the reviewed table."
     }
   ]
 }

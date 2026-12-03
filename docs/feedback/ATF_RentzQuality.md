@@ -18,10 +18,15 @@ Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de ment
 
 **P2 · Responsabil: integrarea Android și motorul de realizări.** Prioritatea se stabilește după efectul observabil și sursa semnalării. Un refuz la validarea checkpoint-ului, un rezultat modificabil și un callback ajuns la ecranul greșit cer probe independente. Semnalele din fixture-uri, listele deja imuabile și dependențele injectate se verifică în cod înainte de a deveni sarcini. [Taskul Gradle și dovezile native](../../rentz-lab-app/app/README.md)
 
-| Arie | Criteriu de închidere |
-|---|---|
-| Decizia de afișare a mesei | Extrageți selecția stării mesei din randare. Păstrați pozițiile, disponibilitatea comenzilor, ritmul și navigarea la întoarcere în probe de componentă. |
-| Clasificarea tacticilor pentru realizări | Descompuneți acumularea faptelor unei levate. Comparați fiecare contribuție și realizare cu rezultatul existent pe aceleași mâini, inclusiv cazurile cu mai multe fapte simultane. |
+Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea programată. Tacticile pornesc de la levatele confirmate și au exemple cu mai multe fapte simultane. [Exemplele aplicației](../rentz/ATF_TestingStrategy.md#scenarii-ca-documentație-executabilă)
+
+## Documentația executabilă a aplicației
+
+| Prioritate | Lacună observată | Criteriu de închidere |
+|---|---|---|
+| P2 | Sesiunea, permisiunea de intrare și istoricul au teste separate. Traseele Web și Android își compun separat comenzile și punctele de control. | Urmăriți același jurnal public pe ambele adaptoare și asertați același contract vizibil la alegere, mutare refuzată, delegare, decontare și reluare. Legați fiecare pas de testul JVM care explică regula și de verificarea nativă necesară. |
+| P2 | Testele catalogului pot injecta fapte tactice, iar exemplele de levate verifică separat calculul faptelor. | Urmăriți o tactică din cărți jucate până la progres salvat și rând deblocat în prezentare. Verificați în același scenariu respingerea unei dovezi duplicate și efectul delegării asupra eligibilității. |
+| P3 | Harta existentă descrie ariile și clasele, iar comanda uzuală selectează o colecție largă. | Pentru fiecare parcurs important identificați metoda, comanda minimă de rulare, vecinul negativ și rezultatul observabil. Verificați automat că metoda și selecția există. |
 
 ## Distribuția APK
 

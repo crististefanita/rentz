@@ -69,6 +69,16 @@ flowchart LR
 - Folosește mock-uri la frontierele procesului, stocării sau UI. Pentru reguli de joc, exercită motorul și păstrează oracolul independent.
 - Păstrează în raport intrarea relevantă, așteptarea și valoarea observată. Reconcilierea cu XML verifică inventarul și rezultatul fiecărui caz.
 
+## Scenarii ca documentație executabilă
+
+Un scenariu explică precondiția, acțiunea și rezultatul pe care utilizatorul îl poate observa. Testele de domeniu explică punctajul, iar testele de componentă explică deciziile aplicației și starea proiectată.
+
+| Parcurs | Exemplu executabil | Limita verificării |
+|---|---|---|
+| Alege un contract, joacă manual sau automat și ajungi la scor | [Cadrul mesei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java) verifică blocarea intrării, pasul forțat, tranziția la scor și revenirea la masă. | Efectul randat și gesturile țin de acceptanța Android. |
+| Reconstruiești istoricul după reluare | [Testul de replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) urmărește mâinile din jurnal și confruntă scorul și istoricul cu rezultatul reconstituit. | Persistența reală și reluarea după restart au probele dedicate Android. |
+| Acorzi credit unei tactici și arăți progresul | [Faptele din levate](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) pornesc din cărți și ordine de joc. [Testele progresului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verifică eligibilitatea și păstrarea creditului. | Un exemplu bazat pe fapte injectate califică eligibilitatea, iar extracția faptelor are propria probă. |
+
 ## Rulare și dovezi
 
 ### Limba rapoartelor
