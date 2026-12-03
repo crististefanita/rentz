@@ -64,6 +64,12 @@ final class JavaTestDeclarations {
         try (var parser = open()) { return parser.parse(source); }
     }
 
+    static List<Unit> parseAll(List<String> sources) {
+        try (var parser = open()) {
+            return sources.stream().map(parser::parse).toList();
+        }
+    }
+
     static Parser open() { return new Parser(); }
 
     /** One inspection owns the file manager; each source still gets a fresh task and diagnostics. */

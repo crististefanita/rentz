@@ -39,6 +39,28 @@ class TestSourceInventoryTest {
         assertEquals(List.of("atf.testkit.AtfComponentTest"), inventory.getFirst().layers());
     }
 
+    @Test void annotationDefinitionsAreScopedToOneInventoryEvenAfterAnInvalidRevision() throws Exception {
+        Path sources = Files.createDirectories(root.resolve("src"));
+        Path marker = sources.resolve("Marker.java");
+        Files.writeString(sources.resolve("Observed.java"),
+                "package p; @atf.testkit.AtfComponentTest class Observed { @Marker void runs() {} }");
+        Files.writeString(marker, "package p; @org.junit.jupiter.api.Test @interface Marker {}");
+        var expected = TestSourceInventory.scan(root, List.of(sources));
+        assertEquals(List.of("p.Observed"), expected.stream().filter(TestSourceInventory.Entry::executable)
+                .map(TestSourceInventory.Entry::name).toList());
+
+        Files.writeString(marker, "package p; @interface Marker {}");
+        assertTrue(TestSourceInventory.scan(root, List.of(sources)).stream()
+                .noneMatch(TestSourceInventory.Entry::executable));
+
+        Files.writeString(marker, "package p; @interface Marker {");
+        var invalid = assertThrows(IllegalArgumentException.class, () -> TestSourceInventory.scan(root, List.of(sources)));
+        assertTrue(invalid.getMessage().contains("GOV-JAVA-SYNTAX: line 1, column"));
+
+        Files.writeString(marker, "package p; @org.junit.jupiter.api.Test @interface Marker {}");
+        assertEquals(expected, TestSourceInventory.scan(root, List.of(sources)));
+    }
+
     @Test void compositionMayBeDeclaredInMainWhileHelpersAndAnnotationsRemainMetadata() throws Exception {
         Path main = Files.createDirectories(root.resolve("main/p"));
         Path tests = Files.createDirectories(root.resolve("test/p"));

@@ -21,12 +21,12 @@ final class TestHierarchy {
 
     TestHierarchy(List<String> sources, Map<String, String> metadata, Set<String> approved) {
         this.approved = Set.copyOf(approved);
-        units = sources.stream().map(JavaTestDeclarations::parse).toList();
+        units = JavaTestDeclarations.parseAll(sources);
         for (var unit : units) {
             String prefix = unit.packageName().isEmpty() ? "" : unit.packageName() + ".";
             for (var type : unit.types()) collect(type, unit, prefix, prefix);
         }
-        var graph = new HashMap<>(TestLayers.annotations(sources));
+        var graph = new HashMap<>(TestLayers.annotationSources(units));
         metadata.forEach(graph::putIfAbsent);
         annotations = new AnnotationGraph(graph);
     }
@@ -37,6 +37,10 @@ final class TestHierarchy {
             throw new IllegalArgumentException("TEST-INVENTORY: duplicate type " + name);
         type.nested().forEach(child -> collect(child, unit, name + ".", binaryName + "$"));
     }
+    JavaTestDeclarations.Unit unit(int source) {
+        return units.get(source);
+    }
+
     List<TestLayers.Inspection> inspect(int source, boolean strict) {
         var result = new ArrayList<TestLayers.Inspection>();
         var unit = units.get(source);

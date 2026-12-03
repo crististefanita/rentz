@@ -13,6 +13,7 @@ Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei.
 | Unitar | Regula izolată, calculul sau validarea unei intrări controlate. | [Motorul](../../rentz-lab-app/game-core/README.md) și suitele JVM ale modulului responsabil. |
 | Componentă | Contractul motorului, al proiecției UI, al codec-ului sau al adaptorului de raportare, cu date controlate și rezultat observabil. | Maven și Android JVM prin [colecția de regresie](ATF_Qualification.md#colecții-și-populații). |
 | Integrare | Jocul simulat cu motorul și politicile reale, refacerea stării din jurnal sau reconcilierea rapoartelor cu dovezile originale. | [Arena offline](ATF_Learning.md) și [calificarea](ATF_Qualification.md). |
+| Componentă Web | Motorul TeaVM compilat, proiecția și comenzile din renderer, cu stări și timp controlate. | [Adaptorul Web](../../atf-ui-browser/README.md) descrie verificările Node și separă rezultatele lor de observațiile în browser. |
 | E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](ATF_Android.md). |
 
 ## Când mutăm o verificare

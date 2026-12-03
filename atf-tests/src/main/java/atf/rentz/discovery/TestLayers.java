@@ -18,12 +18,13 @@ public final class TestLayers {
         return new TestHierarchy(List.of(source), annotations, Set.of()).inspect(0, false);
     }
     public static Map<String, String> annotations(List<String> sources) {
+        return annotationSources(JavaTestDeclarations.parseAll(sources));
+    }
+
+    static Map<String, String> annotationSources(List<JavaTestDeclarations.Unit> units) {
         var result = new HashMap<String, String>();
-        try (var parser = JavaTestDeclarations.open()) {
-            for (String source : sources) {
-                var unit = parser.parse(source);
-                for (var type : unit.types()) collect(type, unit, unit.packageName(), result);
-            }
+        for (var unit : units) {
+            for (var type : unit.types()) collect(type, unit, unit.packageName(), result);
         }
         return Map.copyOf(result);
     }
