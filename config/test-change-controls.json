@@ -119,8 +119,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "51b9f888efdb9e7adf6d0ea3053e114fbc63008468152880ae78e2385d8a635c",
-      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit. The build runs the native layout policy and the Web layout endpoint on the same seat matrix, and refuses a missing or altered test fixture."
+      "sha256": "02d59f82bb2f1a327c59691f51d63d9f80ce802f4db7a4649113b9730d5dbb20",
+      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit. The build runs the native layout policy and the Web layout endpoint on the same seat matrix, and refuses a missing or altered test fixture. Run the shared public journal through the Pages JVM contract before packaging. The component-only invocation stops before TeaVM, browser or device work."
     },
     {
       "proof": "Rentz score action component Extent and inline browser screenshots.",
@@ -761,6 +761,36 @@
       "owner": "Rentz Android",
       "sha256": "dbe931551b73c03d585e4d9b96a38f87bde3487c9912697d387ff42ab6771858",
       "criterion": "Use real actor changes and forced passes plus direct frame cases for manual input, auto play, collection, settlement and the reviewed table."
+    },
+    {
+      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
+      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
+      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android and Web adapters",
+      "sha256": "1d79211fef042db9e787eded3958b8800403d58156fdfeb221af73d8df893d3c",
+      "criterion": "Use the fixture journal to prove a premature Next hand preserves the page, then verify exact score and history, displayed achievement credit and stable progress after a stale repeat and reload."
+    },
+    {
+      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
+      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android and Web adapters",
+      "sha256": "8b8f3a334265c98e179e53c26802689fbb38d67c245d5dd84ad71fe09c20e097",
+      "criterion": "Replay the fixture via SessionController and compare score and history. Observe one durable credit and its row, no duplicated credit after restore, and no manual credit for the same delegated move."
+    },
+    {
+      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
+      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
+      "path": "rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android and Web adapters",
+      "sha256": "58a37b84a85290f0c781ac83cad2b537893f7aa0db1103ea27c8cf2bc5f46e10",
+      "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
     }
   ]
 }
