@@ -331,4 +331,13 @@ public final class RentzScoreContentTest {
                 Contract.WHIST, false, true, List.of(), List.of(), List.of(), List.of(), totals,
                 List.of(), List.of(), List.of(), List.of(), List.of(), Set.of());
     }
+
+    @Test public void confirmedScoreDetailOwnsItsContributions() {
+        var points = new HandScoring.Contribution(Contract.QUEENS, 1, -30);
+        var source = new ArrayList<>(List.of(points));
+        var detail = new RentzScoreContent.Detail(0, 1, new RentzScoreContent.Value(-30, 70), source);
+        source.clear();
+        audit.equal("Confirmed score detail keeps its original contributions", List.of(points), detail.contributions());
+        audit.rejects("Confirmed score contributions cannot be mutated", UnsupportedOperationException.class, detail.contributions()::clear);
+    }
 }

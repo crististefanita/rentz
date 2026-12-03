@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "base": "26e363372e212df9e0318b7d4ae119e8e04513ac",
+  "base": "625d307a82e707af75fec662276ba758e46301f8",
   "controls": [
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -349,8 +349,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz score component governance",
-      "sha256": "0294e3ef02e300d728ee65ed758dac74c72c1941c8cf61cb20be7d26ec1f1006",
-      "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused."
+      "sha256": "d38f9f1fd4340d187922744c0fca3837f63d43b2eb80d7154e0b2371e3860a6e",
+      "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused. The confirmed detail retains its original contributions after input mutation and rejects writes through the accessor."
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and release-readme fixtures",
@@ -839,6 +839,26 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "sha256": "4922826c4f6c8641f0d046a42900d7859b0fef06f3a423d0e95481160affb89b"
+    },
+    {
+      "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance.",
+      "reason": "Introduce a direct regression for the Android static-review finding.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "554fad51eb68d3ca09697ea2222b7a1145a50b963e37863a28186b3fe440ffcf",
+      "criterion": "Mutating the input cannot alter a published achievement notice, and both its list and preview reject mutation."
+    },
+    {
+      "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance.",
+      "reason": "Introduce a direct regression for the Android static-review finding.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "f1220b5f2940dd82242e13a23eb3eb8d44882108beb46d1be794308cfb04fa2e",
+      "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle."
     }
   ]
 }
