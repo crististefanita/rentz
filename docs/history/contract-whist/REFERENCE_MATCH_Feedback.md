@@ -36,6 +36,6 @@ aplicației-model.
 Defectele neutre Extent/fallback aparțin J0. J5 păstrează doar contractul
 consumerului aplicației-model și dovada că fixture-ul este complet.
 
-[Runner J5](../../../scripts/run-reference-match.ps1) ·
+[Runner J5](https://github.com/crististefanita/rentz/blob/47f17e951cb5f47ed0125017ea6b368e5b0528ff/scripts/run-reference-match.ps1) ·
 [Testarea Whist Lab în J4](../../../../atf_j4/atf-test-android/README.md) ·
 [Feedback J0 Reporting](../../../../atf_j0/docs/feedback/README.md)

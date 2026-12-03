@@ -42,7 +42,7 @@ function Get-AtfPowerShellFiles {
             if($item.Attributes-band[IO.FileAttributes]::ReparsePoint){$item;continue}
             $relative=[IO.Path]::GetRelativePath($ProjectRoot,$item.FullName).Replace('\','/')
             if($item.PSIsContainer){
-                if($relative-match'^(\.git|\.idea)(/|$)|^(atf-test-kit|atf-tests|rentz-lab-app/game-core)/target(/|$)|^rentz-lab-app/((app|game-core)/)?build(/|$)|^rentz-lab-app/(algorithm-build/)?\.gradle(/|$)'){continue}
+                if($relative-match'^(\.git|\.idea)(/|$)|^(atf-tests|rentz-lab-app/game-core)/target(/|$)|^rentz-lab-app/((app|game-core)/)?build(/|$)|^rentz-lab-app/(algorithm-build/)?\.gradle(/|$)'){continue}
                 $pending.Push($item.FullName)
             }elseif($item.Extension-in@('.ps1','.psm1')){$item}
         }
