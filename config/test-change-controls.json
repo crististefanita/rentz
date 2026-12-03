@@ -791,6 +791,26 @@
       "owner": "Rentz Android and Web adapters",
       "sha256": "58a37b84a85290f0c781ac83cad2b537893f7aa0db1103ea27c8cf2bc5f46e10",
       "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
+    },
+    {
+      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
+      "reason": "Qualify method-level executable documentation without running a full match.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTests.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "b42d060096083d59b7ad93745377d1aca263a87d43266c03032e449b05f7cefe",
+      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets."
+    },
+    {
+      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
+      "reason": "Qualify method-level executable documentation without running a full match.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "ccf11d9e083ddfa6500a4ab9085174a7677a4b005db59835b64a55c52e3db432",
+      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links."
     }
   ]
 }
