@@ -1,5 +1,6 @@
 package atf.rentz.governance.documentation.factual;
 
+import atf.governance.markdown.MarkdownSource;
 import atf.rentz.governance.documentation.DocumentationGovernanceSupport;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,7 +25,6 @@ final class DocumentationNativeFlow {
             + "([1-9][0-9]*) mâini complete, cu ([\\p{L}_]+) prima\\.");
     private static final Pattern ENGLISH_CLAIM = Pattern.compile("(?:- )?" + Pattern.quote(ENGLISH_LABEL)
             + "([1-9][0-9]*) complete hands, with ([\\p{L}_]+) first\\.");
-    private static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
 
     private DocumentationNativeFlow() { }
 
@@ -57,25 +57,18 @@ final class DocumentationNativeFlow {
     private static void inspectGuide(Path root, String guide, String count, String first,
                                      List<DocumentationGovernanceSupport.Violation> issues) throws IOException {
         Path file = root.resolve(guide);
-        List<String> lines = Files.isRegularFile(file) ? Files.readAllLines(file) : List.of();
-        String fence = "";
+        var document = MarkdownSource.parse(Files.isRegularFile(file) ? Files.readString(file) : "");
         boolean found = false;
-        String label = guide.equals("README.md") ? ENGLISH_LABEL : ROMANIAN_LABEL;
-        Pattern claimPattern = guide.equals("README.md") ? ENGLISH_CLAIM : ROMANIAN_CLAIM;
-        for (int i = 0; i < lines.size(); i++) {
-            String line = lines.get(i);
-            var delimiter = FENCE.matcher(line);
-            if (delimiter.matches()) {
-                String run = delimiter.group(1);
-                if (fence.isEmpty()) fence = run;
-                else if (run.charAt(0) == fence.charAt(0) && run.length() >= fence.length()
-                        && delimiter.group(2).isBlank()) fence = "";
-                continue;
-            }
-            if (!fence.isEmpty() || !(line.startsWith(label) || line.startsWith("- " + label))) continue;
-            var claim = claimPattern.matcher(line);
+        for (var source : document.lines()) {
+            String line = source.text();
+            String statement = line.startsWith("- ") ? line.substring(2) : line;
+            Pattern pattern;
+            if (statement.startsWith(ENGLISH_LABEL)) pattern = ENGLISH_CLAIM;
+            else if (statement.startsWith(ROMANIAN_LABEL)) pattern = ROMANIAN_CLAIM;
+            else continue;
+            var claim = pattern.matcher(line);
             if (found || !claim.matches() || !count.equals(claim.group(1)) || !first.equalsIgnoreCase(claim.group(2))) {
-                add(issues, root, guide, i + 1, "DOC-NATIVE-GUIDE", line, expected(count, first));
+                add(issues, root, guide, source.number(), "DOC-NATIVE-GUIDE", line, expected(count, first));
             }
             found = true;
         }

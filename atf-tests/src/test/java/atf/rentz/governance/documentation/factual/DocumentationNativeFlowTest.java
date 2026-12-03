@@ -32,10 +32,16 @@ class DocumentationNativeFlowTest {
         write("atf-tests/README.md", "# Ghid\n\n" + CLAIM.replace("Rentz prima", "Whist prima") + "\n");
         write("docs/rentz/ATF_Android.md", "# Ghid\n\n```markdown\n" + CLAIM + "\n```\n");
         write("docs/rentz/ATF_Release.md", "# Ghid\n\n" + CLAIM + "\n\n" + CLAIM + "\n");
+        write("docs/rentz/ATF_TestingStrategy.md", ENGLISH_CLAIM + "\n\n" + CLAIM + "\n");
         var findings = DocumentationNativeFlow.inspect(fixture);
         assertEquals(List.of("README.md:3", "atf-tests/README.md:3", "docs/rentz/ATF_Android.md:1",
-                "docs/rentz/ATF_Release.md:5"), findings.stream().map(issue ->
+                "docs/rentz/ATF_Release.md:5", "docs/rentz/ATF_TestingStrategy.md:3"), findings.stream().map(issue ->
                 issue.file().toString().replace('\\', '/') + ":" + issue.line()).toList());
+        for (String guide : GUIDES) write(guide, "- " + ENGLISH_CLAIM + "\n");
+        write("README.md", CLAIM + "\n");
+        write("atf-tests/README.md", "~~~markdown\n" + CLAIM + "\n~~~\n<!--\n" + CLAIM
+                + "\n-->\n- " + ENGLISH_CLAIM + "\n");
+        assertEquals(List.of(), DocumentationNativeFlow.inspect(fixture));
     }
 
     @Test void executableDriftIsDetectedEvenWhenTheDocumentationStillSaysThree() throws Exception {
