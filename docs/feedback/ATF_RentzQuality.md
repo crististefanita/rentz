@@ -14,6 +14,16 @@ Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de ment
 - Profilul contextual rămâne separat de candidatul cu dovadă publică. Reguli locale plauzibile sau componente verzi nu justifică păstrarea lor într-un candidat care pierde comparația pereche.
 - Integrarea Android trebuie să transporte registrul public complet și să alinieze codec-ul, identitatea politicii și APK-ul înaintea calificării native. Componentele JVM nu închid această frontieră.
 
+## Analiza statică Android
+
+**P2 · Responsabil: integrarea Android și motorul de realizări.** Prioritatea se stabilește după efectul observabil și sursa semnalării. Un refuz la validarea checkpoint-ului, un rezultat modificabil și un callback ajuns la ecranul greșit cer probe independente. Semnalele din fixture-uri, listele deja imuabile și dependențele injectate se verifică în cod înainte de a deveni sarcini. [Taskul Gradle și dovezile native](../../rentz-lab-app/app/README.md)
+
+| Arie | Criteriu de închidere |
+|---|---|
+| Activitate și reconstrucția ecranului | Extrageți selecția stării ecranului din randare. Verificați printr-o probă de componentă că un callback de filtrare întârziat ajunge la ecranul care l-a inițiat sau este ignorat după reconstrucție. Păstrați textul, filtrele și navigarea la întoarcere. |
+| Validarea checkpoint-ului | Separați citirea identității, a jurnalului și a progresului. Aceleași documente vechi și curente trebuie acceptate, iar aceleași erori de structură trebuie respinse înainte de orice scriere. |
+| Clasificarea tacticilor pentru realizări | Descompuneți acumularea faptelor unei levate. Comparați fiecare contribuție și realizare cu rezultatul existent pe aceleași mâini, inclusiv cazurile cu mai multe fapte simultane. |
+
 ## Distribuția APK
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |

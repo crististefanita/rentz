@@ -2,6 +2,10 @@ package ro.rentzlab.app.lifecycle;
 
 import ro.rentzlab.app.testing.AndroidComponentLayer;
 
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import org.junit.Test;
 import ro.rentzlab.app.GameSession;
 import ro.rentzlab.app.SessionJson;
@@ -31,5 +35,35 @@ public class SessionRepositoryTest {
         var storage=new LifecycleFixture.Memory();storage.saved="{";var owner=new SessionRepository(storage).claim();
         try{owner.load();fail("Invalid checkpoint accepted");}catch(org.json.JSONException expected){}
         assertEquals("{",storage.saved);assertEquals(0,storage.writes);
+    }
+
+    @Test public void claimingAndPersistingDoNotUseThePublicMonitor() throws ExecutionException, InterruptedException {
+        var storage = new LifecycleFixture.Memory();
+        var repository = new SessionRepository(storage);
+        var previous = repository.claim();
+        var game = new GameSession(4, 99, RentzPlayer.Difficulty.NORMAL);
+        var transition = new FutureTask<Boolean>(() -> {
+            try (var current = repository.claim()) {
+                current.commit(game);
+                return current.publishIfCurrent(game, "GAME", false);
+            }
+        });
+        var worker = new Thread(transition, "rentz-repository-monitor-test");
+        try {
+            synchronized (repository) {
+                worker.start();
+                try {
+                    assertTrue(transition.get(3, TimeUnit.SECONDS));
+                } catch (TimeoutException timeout) {
+                    throw new AssertionError("Session ownership must not depend on the caller's repository monitor", timeout);
+                }
+            }
+        } finally {
+            transition.cancel(true);
+            worker.join(3000);
+        }
+        assertFalse(previous.isCurrent());
+        assertNotNull(storage.saved);
+        assertNotNull(storage.actor);
     }
 }

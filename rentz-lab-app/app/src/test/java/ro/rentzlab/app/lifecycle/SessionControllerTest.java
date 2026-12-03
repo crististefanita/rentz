@@ -11,7 +11,11 @@ import ro.rentzlab.app.ui.copy.RentzUiText;
 import ro.rentzlab.app.ui.table.RentzTableContent;
 import ro.rentzlab.app.ui.table.TrickPreview;
 import ro.rentzlab.core.*;
+import ro.rentzlab.app.achievements.AchievementCatalog;
+import ro.rentzlab.app.achievements.AchievementProgress;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import static org.junit.Assert.*;
 
 @AndroidComponentLayer
@@ -256,5 +260,17 @@ public class SessionControllerTest {
             worker.next();
             delivery.all();
         }
+    }
+
+    @Test public void achievementNoticeOwnsItsChangesAndPreview() {
+        var badge = AchievementCatalog.badges().get(0);
+        var change = new AchievementProgress.Change(badge, badge.goal());
+        var source = new ArrayList<>(List.of(change));
+        var notice = new SessionController.AchievementNotice(1, false, source);
+        source.clear();
+        assertEquals(List.of(change), notice.changes());
+        assertEquals(List.of(change), notice.previewChanges());
+        assertThrows(UnsupportedOperationException.class, () -> notice.changes().clear());
+        assertThrows(UnsupportedOperationException.class, () -> notice.previewChanges().clear());
     }
 }

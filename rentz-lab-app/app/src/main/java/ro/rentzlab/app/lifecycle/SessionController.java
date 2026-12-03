@@ -13,6 +13,8 @@ import java.util.concurrent.FutureTask;
 /** Owner checkpoints; background work only sees a detached replay of immutable input. */
 public final class SessionController implements AutoCloseable {
     public record AchievementNotice(int hand, boolean matchEnd, List<AchievementProgress.Change> changes) {
+        public AchievementNotice { changes = List.copyOf(changes); }
+
         public List<AchievementProgress.Change> previewChanges() {
             if (changes.size() <= 2 || !changes.get(0).unlocked()) return changes.subList(0, Math.min(2, changes.size()));
             var partial = changes.stream().filter(change -> !change.unlocked()).findFirst();

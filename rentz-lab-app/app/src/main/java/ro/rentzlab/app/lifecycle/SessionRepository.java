@@ -6,33 +6,40 @@ import ro.rentzlab.app.achievements.AchievementProgress;
 import ro.rentzlab.app.profile.LocalProfile;
 import java.time.Clock;
 import java.util.Objects;
+import java.util.Optional;
 
 /** App-lifetime persistence boundary shared by Activity instances. */
 public final class SessionRepository {
     private final SessionStorage storage;
     private final LocalProfile profile;
     private final Clock clock;
-    private long generation;
+    private final Object ownershipLock = new Object();
+    private Optional<Owner> activeOwner = Optional.empty();
     public SessionRepository(SessionStorage storage){this(storage, null, Clock.systemUTC());}
     public SessionRepository(SessionStorage storage, LocalProfile profile, Clock clock) {
         this.storage = Objects.requireNonNull(storage);
         this.profile = profile;
         this.clock = Objects.requireNonNull(clock);
     }
-    public synchronized Owner claim(){return new Owner(++generation);}
+    public Owner claim() {
+        synchronized (ownershipLock) {
+            var claimed = new Owner();
+            activeOwner = Optional.of(claimed);
+            return claimed;
+        }
+    }
+
     public final class Owner implements AutoCloseable {
-        private final long ticket;
-        private boolean retired;
         private boolean loaded;
         private GameSession.Saved durable;
         private int durableHandCount;
         private AchievementProgress progress;
-        private Owner(long ticket){this.ticket=ticket;}
-        public boolean isCurrent(){synchronized(SessionRepository.this){return current();}}
-        private boolean current(){return !retired&&ticket==generation;}
+        private Owner() { }
+        public boolean isCurrent(){synchronized(ownershipLock){return current();}}
+        private boolean current(){return activeOwner.isPresent() && activeOwner.get() == this;}
         private void requireCurrent(){if(!current())throw new IllegalStateException("Obsolete session owner");}
         public GameSession load() throws Exception {
-            synchronized(SessionRepository.this){
+            synchronized(ownershipLock){
                 requireCurrent();
                 String saved = storage.read();
                 var checkpoint = saved == null ? null : SessionJson.restoreCheckpoint(saved);
@@ -47,7 +54,7 @@ public final class SessionRepository {
             }
         }
         public AchievementProgress commit(GameSession session) throws Exception {
-            synchronized(SessionRepository.this){
+            synchronized(ownershipLock){
                 requireCurrent();
                 if (!loaded && profile != null) load();
                 var next = progress;
@@ -68,22 +75,24 @@ public final class SessionRepository {
             }
         }
         public AchievementProgress progress() {
-            synchronized (SessionRepository.this) {
+            synchronized (ownershipLock) {
                 requireCurrent();
                 return progress;
             }
         }
         public void publish(GameSession session,String screen,boolean busy) throws Exception {
-            synchronized(SessionRepository.this){requireCurrent();storage.write("actor-view.json",SessionJson.actor(session,screen,busy).toString());}
+            synchronized(ownershipLock){requireCurrent();storage.write("actor-view.json",SessionJson.actor(session,screen,busy).toString());}
         }
         public boolean publishIfCurrent(GameSession session,String screen,boolean busy) throws Exception {
-            synchronized(SessionRepository.this){if(!current())return false;publish(session,screen,busy);return true;}
+            synchronized(ownershipLock){if(!current())return false;publish(session,screen,busy);return true;}
         }
         public boolean runIfCurrent(Runnable action){
-            synchronized(SessionRepository.this){if(!current())return false;action.run();return true;}
+            synchronized(ownershipLock){if(!current())return false;action.run();return true;}
         }
         @Override public void close(){
-            synchronized(SessionRepository.this){if(current())generation++;retired=true;}
+            synchronized (ownershipLock) {
+                if (current()) activeOwner = Optional.empty();
+            }
         }
     }
 }

@@ -41,6 +41,10 @@ Comanda umană se salvează înaintea următorului cadru. Worker-ul reconstruie�
 | Salvarea continuării | Verificarea proprietarului și IO sunt în aceeași secțiune serializată; un eșec nu adoptă candidatul. |
 | Callback | Este executat numai pentru proprietarul activ; un callback deja pus în coadă poate deveni invalid. |
 
+- Repository-ul serializează revendicarea, verificarea proprietarului și scrierea sub un monitor privat.
+- Identitatea handle-ului activ stabilește proprietarul. Închiderea unui handle revocat păstrează proprietarul curent.
+- Notificările de realizări și detaliile de scor păstrează copii independente ale listelor primite.
+
 ## Joc automat pentru locul tău
 
 Bifa **Joc automat** deleagă deciziile pentru mâna curentă și pornește debifată.
