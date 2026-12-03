@@ -22,7 +22,9 @@ public final class RentzScoreContent {
     public record Row(int hand, int chooser, Contract contract, String label, List<Value> values, HandScoring scoring) {
         public Row { values = List.copyOf(values); }
     }
-    public record Detail(int seat, int place, Value score, List<HandScoring.Contribution> contributions) { }
+    public record Detail(int seat, int place, Value score, List<HandScoring.Contribution> contributions) {
+        public Detail { contributions = List.copyOf(contributions); }
+    }
     public record Standing(int seat, int place, int total) { }
     private RentzScoreContent() { }
 
