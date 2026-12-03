@@ -100,6 +100,7 @@ class TestChangeGovernanceTest {
                 || path.equals("atf-tests/tools/test-ui-selectors.ps1")
                 || path.equals("atf-tests/tools/test-workspace-governance.ps1")
                 || path.equals("rentz-lab-app/app/build.gradle") || path.equals("release/index.json")
+                || path.equals("rentz-lab-app/app/static-analysis.gradle") || path.equals("rentz-lab-app/app/android-analysis-pmd.xml")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/retrieval/ReleaseCorpusSearch.java")

@@ -170,7 +170,7 @@ Colecția de infrastructură execută porțile pe copia înghețată. [Inventaru
 | Identitatea regulilor | [Manifestul validatorilor](../../config/documentation-validators.json) identifică sursa comună și octeții adaptați; probele negative păstrează vecinul valid. | Adaptor sursă temporar pentru guvernanță; API-ul generic împachetat rămâne o cerință separată în feedback. |
 | Schimbarea porților | [Controlul Git](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) confruntă diferențele reale cu baza explicită și [controalele exacte](../../config/test-change-controls.json). | Controlul unei schimbări nu este acceptanța comportamentului produsului. |
 
-Ierarhia, adnotările și rândurile colecției folosesc aceiași arbori sintactici într-o inspecție. Definițiile adnotărilor se recitesc la următoarea inspecție. La refactorizare, comparați inventarele pe aceleași rădăcini și verificați refuzul unei surse invalide urmat de acceptarea sursei reparate.
+[Governance Kit](../../lib/README.Governance.md) admite rădăcinile Maven și pe cele declarate pentru Android și Web. Încărcarea din lansator verifică perechile JAR/POM, iar un singur lot sintactic pe build furnizează ierarhia, adnotările și rândurile colecției. Probe separate verifică rădăcinile suprapuse, sursa invalidă și revenirea după remediere.
 
 ### Revizuirea unei schimbări de test
 

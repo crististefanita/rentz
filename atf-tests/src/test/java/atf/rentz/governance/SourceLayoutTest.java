@@ -182,12 +182,27 @@ class SourceLayoutTest {
     @Test
     void reactorAndBinaryOwnershipMatchTheDeclaredPerimeter() throws Exception {
         Path root = locateProjectRoot();
-        assertEquals(strings(policy(root).required("mavenModules")),
-                SourceInventory.declaredModules(root.resolve("pom.xml")));
-        for (String name : List.of("atf-core", "atf-reporting", "atf-console", "atf-mock", "atf-test-kit",
-                "atf-governance-kit", "atf-reporting-tests")) {
-            assertFalse(Files.exists(root.resolve(name)), name);
+        var layout = policy(root);
+        var maven = SourceInventory.maven(root, Set.of(".git", ".idea", ".gradle", "target", "build", "release", "lib", "ui-library"));
+        var modules = SourceInventory.reactorModules(root, maven.poms());
+        assertEquals(strings(layout.required("mavenModules")), modules);
+        assertEquals(modules.size() + 1, maven.poms().size(), "All discovered POMs must have reactor ownership");
+        var declared = new ArrayList<SourceRoot>();
+        var declaredMaven = new java.util.HashSet<SourceRoot>();
+        for (var entry : layout.required("roots")) {
+            String owner = entry.required("module").asText();
+            Path module = SourceRoot.resolveDirectory(root, owner);
+            Path directory = SourceRoot.resolveDirectory(root, entry.required("path").asText());
+            var selected = SourceRoot.admit(root, module, module.relativize(directory).toString(),
+                    entry.required("role").asText().equals("test"));
+            declared.add(selected);
+            if (modules.contains(owner) && !entry.required("role").asText().equals("tools")) declaredMaven.add(selected);
         }
+        assertEquals(declaredMaven, Set.copyOf(maven.roots()), "Maven main and test roots must match the mixed-source registry");
+        SourceInventory.requireDistinctRoots(root, declared);
+        assertFalse(SourceInventory.requireFiles(root, declared).isEmpty());
+        for (String name : List.of("atf-core", "atf-governance-kit", "atf-reporting", "atf-console", "atf-mock",
+                "atf-test-kit", "atf-reporting-tests")) assertFalse(Files.exists(root.resolve(name)), name);
     }
 
     @Test

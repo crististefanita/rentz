@@ -1,8 +1,10 @@
 package atf.rentz.discovery;
 
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Base64;
@@ -20,47 +22,46 @@ public final class TestSourceInventory {
     }
     public static List<Entry> scan(Path project, List<Path> roots, java.util.Set<Path> testRoots,
                                    java.util.Set<String> externalNonTestBases) throws IOException {
-        var files = new ArrayList<Path>();
-        var checked = new java.util.HashSet<Path>();
-        if (roots.isEmpty()) throw new IllegalArgumentException("TEST-INVENTORY: declared source roots required");
-        var admitted = new ArrayList<atf.governance.sources.SourceRoot>();
+        Path root = project.toAbsolutePath().normalize();
+        var checked = testRoots.stream().map(path -> path.toAbsolutePath().normalize()).toList();
+        var admitted = new ArrayList<SourceRoot>();
         for (Path source : roots) {
             Path absolute = source.toAbsolutePath().normalize();
-            String relative = project.toAbsolutePath().normalize().relativize(absolute).toString().replace('\\', '/');
-            Path directory = atf.governance.sources.SourceRoot.resolveDirectory(project, relative);
-            var declared = new atf.governance.sources.SourceRoot(project.toAbsolutePath().normalize(), directory,
-                    testRoots.stream().map(p -> p.toAbsolutePath().normalize()).anyMatch(absolute::equals));
-            admitted.add(declared);
+            if (!absolute.startsWith(root) || absolute.equals(root)) {
+                throw new IllegalArgumentException("TEST-INVENTORY: missing or escaped source root " + source);
+            }
+            admitted.add(SourceRoot.admit(root, root, root.relativize(absolute).toString(), checked.contains(absolute)));
         }
         try {
-            atf.governance.sources.SourceInventory.requireDistinctRoots(project, admitted);
+            SourceInventory.requireDistinctRoots(root, admitted);
         } catch (IOException invalid) {
-            throw new IllegalArgumentException("TEST-INVENTORY: invalid source-root ownership", invalid);
-        }
-        for (var source : admitted) {
-            var enrolled = atf.governance.sources.SourceInventory.files(source.directory());
-            files.addAll(enrolled);
-            if (source.test()) checked.addAll(enrolled);
-        }
-        if (files.isEmpty()) throw new IllegalArgumentException("TEST-INVENTORY: empty Java source inventory");
-        var sources = new ArrayList<String>();
-        for (Path file : files) sources.add(Files.readString(file));
-        var hierarchy = new TestHierarchy(sources, java.util.Map.of(), externalNonTestBases);
-        var result = new ArrayList<Entry>();
-        for (int index = 0; index < files.size(); index++) {
-            var unit = hierarchy.unit(index);
-            var inspections = hierarchy.inspect(index, checked.contains(files.get(index)));
-            for (var inspection : inspections) {
-                String top = inspection.name().split("\\.")[0];
-                var type = unit.types().stream().filter(t -> t.name().equals(top)).findFirst().orElseThrow();
-                String name = unit.packageName().isEmpty() ? inspection.name() : unit.packageName() + "." + inspection.name();
-                result.add(new Entry(project.toAbsolutePath().normalize().relativize(files.get(index)).toString().replace('\\', '/'),
-                        name, inspection.executable(), type.concrete(), inspection.name().contains("."),
-                        type.kind().name(), inspection.layers(), inspection.suites()));
+            if (invalid.getMessage().startsWith("GOV-SOURCE-OVERLAP:")) {
+                throw new IllegalArgumentException(invalid.getMessage(), invalid);
             }
+            throw invalid;
         }
-        result.sort(Comparator.comparing(Entry::file).thenComparing(Entry::name));
-        return List.copyOf(result);
+        var files = SourceInventory.requireFiles(root, admitted);
+        try (var context = JavaSourceContext.analyze(root, files)) {
+            var sources = context.sources();
+            var units = sources.stream().map(source -> JavaTestDeclarations.describe(source.facts().tree())).toList();
+            var hierarchy = new TestHierarchy(units, java.util.Map.of(), externalNonTestBases);
+            var result = new ArrayList<Entry>();
+            for (int index = 0; index < sources.size(); index++) {
+                var source = sources.get(index);
+                var unit = units.get(index);
+                var inspections = hierarchy.inspect(index, checked.stream().anyMatch(source.path()::startsWith));
+                for (var inspection : inspections) {
+                    String top = inspection.name().split("\\.")[0];
+                    var type = unit.types().stream().filter(t -> t.name().equals(top)).findFirst().orElseThrow();
+                    String name = unit.packageName().isEmpty() ? inspection.name() : unit.packageName() + "." + inspection.name();
+                    result.add(new Entry(source.relativePath().toString().replace('\\', '/'), name,
+                            inspection.executable(), type.concrete(), inspection.name().contains("."),
+                            type.kind().name(), inspection.layers(), inspection.suites()));
+                }
+            }
+            result.sort(Comparator.comparing(Entry::file).thenComparing(Entry::name));
+            return List.copyOf(result);
+        }
     }
 
     /** Versioned TSV bridge; source paths are Base64, so whitespace cannot alter row boundaries. */

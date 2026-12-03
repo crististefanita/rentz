@@ -44,6 +44,8 @@ final class LibraryAdoption {
         }
     }
     private static void verifyProducer(Path root,JsonNode kit) throws Exception {
+        require(kit.path("producerModule").asText().equals("atf-governance-kit")
+                && kit.path("producerCommit").asText().matches("[0-9a-f]{40}"),"LIB-PRODUCER-SNAPSHOT");
         var inputs=new ArrayList<PublishedLibrary.SourceInput>();
         for(var input:kit.required("producerInputFiles")) inputs.add(new PublishedLibrary.SourceInput(input.required("path").asText(),input.required("sha256").asText()));
         var proof=kit.required("nativeQualification");

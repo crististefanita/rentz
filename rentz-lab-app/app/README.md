@@ -82,3 +82,18 @@ Lansatorul pregătește [workspace-ul înregistrat](../../docs/rentz/ATF_Infrast
 | Componente JVM | Sesiunea, validarea JSON și intercalările modelului de lifecycle; fără APK sau controlul dispozitivului. |
 | [Acceptanță Android](../../docs/rentz/ATF_Android.md) | Instalarea, controalele efective, afișarea și repornirea procesului pe configurația folosită; o mână nu califică o partidă completă. |
 | Prezentare extinsă | RO/EN și profilul au componente și sanity focalizat; accesibilitatea completă, matricea afișajului și paritatea cu referința cer probe distincte. |
+
+### Analiză statică Gradle
+
+Rulați dintr-un worktree cu JDK 21, SDK Android și cache-ul Gradle pregătit. Alegeți o cale externă nouă pentru rapoarte.
+
+~~~powershell
+$review = Join-Path $env:RENTZ_WORK_ROOT 'android-static-review'
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:rentzAndroidStaticAnalysis "-Prentz.analysisDir=$review"
+~~~
+
+PMD citește sursele Java din `src/main` și `src/test`. SpotBugs citește clasele produse de javac pentru varianta debug și testele JVM. [Sarcina Gradle](static-analysis.gradle)
+
+- `input.json` fixează sursele, clasele și regulile PMD. `pmd.xml` și `spotbugs.xml` sunt rapoartele native.
+- `result.json` confirmă acoperirea și integritatea intrărilor. Constatările sunt candidate pentru revizia codului.
+- Rularea se oprește la clase lipsă, intrări schimbate sau rapoarte incomplete. Calificarea APK-ului folosește propriul [traseu](../../docs/rentz/ATF_Android.md).

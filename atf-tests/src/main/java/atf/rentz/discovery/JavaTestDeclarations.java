@@ -77,7 +77,7 @@ final class JavaTestDeclarations {
         try (var parser = open()) { return parser.parseAll(sources); }
     }
 
-    private static Unit describe(CompilationUnitTree tree) {
+    static Unit describe(CompilationUnitTree tree) {
         String owner = tree.getPackageName() == null ? "" : tree.getPackageName().toString();
         var imports = new LinkedHashMap<String, String>();
         var wildcards = new ArrayList<String>();

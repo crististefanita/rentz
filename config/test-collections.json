@@ -43,6 +43,7 @@
         "ReportNarrativeGovernanceTest",
         "RuleBindingGovernanceTest",
         "SourceLayoutTest",
+        "AndroidStaticAnalysisTest",
         "DocumentationContractTest",
         "Library*Test",
         "RentzRulePublication*Test",

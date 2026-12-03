@@ -650,7 +650,8 @@
         "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba",
         "role": "Qualified neutral lexical dependency; 313 producer native tests, independent byte-identical production rebuild, no removed c5 protected/public signatures."
       }
-    ]
+    ],
+    "producerCommit": "351f868a1e9012f9b95937858230c6f24c259209"
   },
   "consumer": "atf_j5",
   "created": "2026-11-01",
