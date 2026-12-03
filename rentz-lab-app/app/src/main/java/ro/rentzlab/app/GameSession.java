@@ -20,6 +20,9 @@ public final class GameSession {
         }
         public Command {
             Objects.requireNonNull(origin);
+            if (action == Action.NEXT_HAND && seat != 0) {
+                throw new IllegalArgumentException("Only the human seat advances to the next hand");
+            }
             if (((origin == Origin.MANUAL || origin == Origin.DELEGATED) && seat != 0)
                     || (origin == Origin.AUTOMATIC && seat == 0 && action != Action.PASS)) {
                 throw new IllegalArgumentException("Command origin differs from actor");

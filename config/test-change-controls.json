@@ -49,8 +49,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release version",
-      "sha256": "822d42c24c4d4310f7c81e9af35bf48eeca9fa272f980dcd8eea919046b2d983",
-      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+      "sha256": "07cee9482ad7e200a2d44f1b434f18ee4493c77656c3970bbbf133341fc14dd2",
+      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
@@ -179,8 +179,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Test change governance",
-      "sha256": "fe27fe3021174c0de67e04a2e4ae7257d231cca44731c4b0fc377f9374463494",
-      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+      "sha256": "00787c0930844baa0cd164760f5baf34ce6a8e2a68e68eaaa7fb8e41e7dc326b",
+      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance. Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -659,8 +659,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android static analysis",
-      "sha256": "d3ce7b2b96d5080c40b081042d194f37a4f11014404bb4b59cddc1603474d9d1",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+      "sha256": "cabe04472c82051c994ae7b52fe6956f3cd5ae7be041433cd86087c56c77842b",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
       "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
@@ -711,6 +711,36 @@
       "owner": "Rentz Android",
       "sha256": "f1220b5f2940dd82242e13a23eb3eb8d44882108beb46d1be794308cfb04fa2e",
       "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/jvm-coverage.gradle",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "9cf063184c0f4195874f1b9a731ed9bd77ced468dcce8b70f44ee4b16ea5a0bb",
+      "criterion": "The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "6ed964481ddad61ae62c1505b2341fbc2d7535c4f68832d17503bac9f7a28c5f",
+      "criterion": "Replay accepts existing journals and valid progress, rejects an opponent continuation, and refuses malformed progress before applying the journal."
+    },
+    {
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
+      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/screens/RentzAchievementFiltersTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android",
+      "sha256": "ece3d444eb1e2eed603fa81f670360afeffc9d38684b2ad3f91899c78244e3e6",
+      "criterion": "The current frame can apply or reset filters. Delayed callbacks from the old frame leave the query and rendered rows unchanged."
     }
   ]
 }

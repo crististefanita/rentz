@@ -81,6 +81,12 @@ Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâ
 - O scriere neatomică nu este fallback implicit; eroarea păstrează checkpoint-ul anterior și ajunge la proprietar.
 - Publicarea debug eșuată este diagnosticată separat și nu rescrie sau resetează checkpoint-ul privat.
 
+### Citirea checkpoint-ului
+
+- Decodorul validează identitatea partidei, tipurile din jurnal și proveniența progresului înainte de replay. Reluarea verifică legalitatea deciziilor cu motorul jocului.
+- Opțiunile absente din jurnalele istorice își păstrează valorile implicite. Continuarea unei mâini aparține locului uman, iar progresul separat păstrează aceleași chei, praguri și zile locale.
+- O eroare de structură sau replay revocă încărcarea și păstrează checkpoint-ul anterior. [Contractul documentului salvat](../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+
 ## Verificare și reutilizare
 
 [Componentele de lifecycle](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) folosesc cozi și executori controlați, repository comun și IO injectabil. Testele intercalează explicit pauza, revendicarea, calculul și livrarea, fără `sleep` sau emulator.
