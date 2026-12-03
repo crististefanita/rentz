@@ -285,6 +285,19 @@ $nativeMetrics = Join-Path $run 'rentz-native-sequence-metrics.tsv'
 $nativeReferenceRuntime = @($nativeReferenceClasses, $nativeUiClasses, $nativeCoreJar) -join [IO.Path]::PathSeparator
 & java -cp $nativeReferenceRuntime 'ro.rentzlab.app.ui.table.RentzNativeSequenceMetricsReference' | Set-Content -LiteralPath $nativeMetrics -Encoding utf8
 if ($LASTEXITCODE -ne 0) { throw 'Could not emit native Rentz sequence layout metrics.' }
+$nativeCoreFixturePath = $nativeCorePin[0].path -replace '\.jar$', '-test-fixtures.jar'
+$fixturePin = @($nativeUiProvenance.files | Where-Object { $_.path -eq $nativeCoreFixturePath })
+$nativeCoreFixtures = Join-Path (Join-Path $checkout 'rentz-lab-app/ui-library') $nativeCoreFixturePath
+if ($fixturePin.Count -ne 1 -or !(Test-Path -LiteralPath $nativeCoreFixtures -PathType Leaf) -or
+        (Get-FileHash -Algorithm SHA256 -LiteralPath $nativeCoreFixtures).Hash -ine $fixturePin[0].sha256) {
+    throw 'The seat continuity oracle must come from the pinned Card Table test-fixtures JAR.'
+}
+$continuityClasspath = @($nativeReferenceRuntime, $classes, $classpath, $nativeCoreFixtures) -join [IO.Path]::PathSeparator
+$continuitySource = Join-Path $pages 'src/test/java/ro/rentzlab/app/ui/table/RentzSeatContinuityTest.java'
+& javac --release 17 -encoding UTF-8 -cp $continuityClasspath -d $nativeReferenceClasses $continuitySource
+if ($LASTEXITCODE -ne 0) { throw 'Rentz seat continuity contract compilation failed.' }
+& java -cp $continuityClasspath 'ro.rentzlab.app.ui.table.RentzSeatContinuityTest'
+if ($LASTEXITCODE -ne 0) { throw 'Rentz Android and Web seat continuity contract failed.' }
 $nativePresentation = Join-Path $run 'rentz-native-presentation.json'
 & java -cp (@($nativeReferenceRuntime, $classpath) -join [IO.Path]::PathSeparator) `
     'ro.rentzlab.app.ui.table.RentzNativePresentationReference' | Set-Content -LiteralPath $nativePresentation -Encoding utf8

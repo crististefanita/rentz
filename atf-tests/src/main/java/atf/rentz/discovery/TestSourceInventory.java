@@ -48,7 +48,6 @@ public final class TestSourceInventory {
         var hierarchy = new TestHierarchy(sources, java.util.Map.of(), externalNonTestBases);
         var result = new ArrayList<Entry>();
         for (int index = 0; index < files.size(); index++) {
-            String source = sources.get(index);
             var unit = hierarchy.unit(index);
             var inspections = hierarchy.inspect(index, checked.contains(files.get(index)));
             for (var inspection : inspections) {

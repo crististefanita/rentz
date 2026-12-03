@@ -114,13 +114,13 @@
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
-      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets, Rentz-only adapters and the compact Next hand score action.",
+      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets, Rentz-only adapters and the compact Next hand score action. Verify seat continuity through the pinned Whist test-fixture oracle.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Browser adapter qualification",
-      "sha256": "fd9da398dc8ed116e64bf530f3dd147f036767888f2c3624b7cd6a26f93e4e45",
-      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit."
+      "sha256": "51b9f888efdb9e7adf6d0ea3053e114fbc63008468152880ae78e2385d8a635c",
+      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit. The build runs the native layout policy and the Web layout endpoint on the same seat matrix, and refuses a missing or altered test fixture."
     },
     {
       "proof": "Rentz score action component Extent and inline browser screenshots.",
@@ -574,18 +574,18 @@
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/AnnotationGraph.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "c55c3e56c3cdc80108d6502b2ff4e624d399e06df7726865e2acd80f543773eb"
+      "sha256": "e82f3064fcd579ebf52e9ac398cc2d9c6bbed293d5c1b11b484c008540d6fe38"
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -594,8 +594,8 @@
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestHierarchy.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -604,8 +604,8 @@
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -614,13 +614,13 @@
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "f9dd1dadd7af11789e35ed8b8b3360bf211ae856e32570811c5cd54c249b96a1"
+      "sha256": "fcd7b5518cde6591675ccf3c038a823e9b33424f40698d71ba8e07e5405ac623"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
@@ -789,6 +789,26 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "sha256": "4922826c4f6c8641f0d046a42900d7859b0fef06f3a423d0e95481160affb89b"
+    },
+    {
+      "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
+      "reason": "Reuse parsed source and annotation definitions only within the owning inventory, while preserving hierarchy and syntax rejection.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/source/TestSourceInventoryTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz source inventory",
+      "sha256": "dd069208573cb973144d616687672d5ea8f4be4e2b31f033a5159fd90ecb6aa7",
+      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution."
+    },
+    {
+      "proof": "RentzSeatContinuityTest in the staged Pages component build and real-diff TestChangeGovernanceTest.",
+      "reason": "Verify the native layout policy and the Web layout endpoint with one pinned Whist oracle.",
+      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/app/ui/table/RentzSeatContinuityTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android and Web adapters",
+      "sha256": "0da4e825889620fca4205c4291910bb82992dc4b24772defcbe8268038e4a53a",
+      "criterion": "Exercise 3–6 seats at compact, standard and large-text sizes, covering Rentz arrival and trick collection. Reject every one-unit seat displacement and a missing seat in both adapters."
     }
   ]
 }
