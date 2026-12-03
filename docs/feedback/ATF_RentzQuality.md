@@ -25,7 +25,8 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 | Prioritate | Lacună observată | Criteriu de închidere |
 |---|---|---|
 | P3 | Jurnalul comun acoperă trecerea din joc la decontare și reluare prin ambele adaptoare. Alegerea contractului și pasul forțat au încă probe separate. | Refolosiți formatul jurnalului pentru un exemplu scurt numai dacă apare o divergență între adaptoare la aceste tranziții. Asigurați o singură așteptare per stare publică. |
-| P3 | Harta existentă descrie ariile și clasele, iar comanda uzuală selectează o colecție largă. | Pentru fiecare parcurs important identificați metoda, comanda minimă de rulare, vecinul negativ și rezultatul observabil. Verificați automat că metoda și selecția există. |
+
+[Harta testelor executabile](../rentz/ATF_ExecutableTests.md) verifică legăturile dintre scenarii, metode și selecția Maven pentru primele două tranziții.
 
 ## Distribuția APK
 

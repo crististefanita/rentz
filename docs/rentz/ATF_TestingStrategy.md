@@ -79,6 +79,8 @@ Un scenariu explică precondiția, acțiunea și rezultatul pe care utilizatorul
 | Reconstruiești istoricul după reluare | [Testul de replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) urmărește mâinile din jurnal și confruntă scorul și istoricul cu rezultatul reconstituit. | Persistența reală și reluarea după restart au probele dedicate Android. |
 | Acorzi credit unei tactici și arăți progresul | [Faptele din levate](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) pornesc din cărți și ordine de joc. [Testele progresului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verifică eligibilitatea și păstrarea creditului. | Un exemplu bazat pe fapte injectate califică eligibilitatea, iar extracția faptelor are propria probă. |
 
+[Harta testelor executabile](ATF_ExecutableTests.md) leagă alegerea contractului și pasul forțat de două metode exacte și de comanda Maven care le rulează.
+
 ### Același jurnal în Android și Web
 
 [Jurnalul comun](../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) conține doar comenzi confirmate și așteptările scenariului. Ambele adaptoare pornesc înaintea ultimei cărți a levatei. Verifică refuzul trecerii premature, apoi câștigarea levatei cu zecele adversarului, punctajul în ordinea locurilor, istoricul și creditul păstrat după reluare.
