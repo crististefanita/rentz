@@ -1,23 +1,17 @@
 package atf.rentz.bindings;
 
+import atf.governance.jvm.JavaSourceParser;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
-import com.sun.source.util.JavacTask;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Stream;
 import javax.lang.model.element.Modifier;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.ToolProvider;
 
 /** Source eligibility only: compilation, JUnit discovery and execution remain separate gates. */
 public final class TestVerification {
@@ -45,26 +39,25 @@ public final class TestVerification {
 
     public static void requireAll(List<Reference> references) throws IOException {
         if (references.isEmpty()) return;
-        var compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) throw new IllegalStateException("JDK compiler required for test declaration bindings");
-        try (var files = compiler.getStandardFileManager(null, Locale.ROOT, StandardCharsets.UTF_8)) {
+        try (var parser = new JavaSourceParser()) {
             var units = new HashMap<Path, CompilationUnitTree>();
             for (var reference : references) {
                 Path source = reference.source().toAbsolutePath().normalize();
                 if (!Files.isRegularFile(source)) throw rejected(reference, "source file is missing");
                 var unit = units.get(source);
                 if (unit == null) {
-                    var diagnostics = new DiagnosticCollector<JavaFileObject>();
-                    var task = (JavacTask) compiler.getTask(null, files, diagnostics, List.of("-proc:none"), null,
-                            files.getJavaFileObjects(source));
-                    unit = task.parse().iterator().next();
-                    var error = diagnostics.getDiagnostics().stream()
-                            .filter(d -> d.getKind() == Diagnostic.Kind.ERROR).findFirst();
-                    if (error.isPresent()) throw rejected(reference, "invalid Java syntax at line " + error.get().getLineNumber());
+                    try {
+                        unit = parser.parseFiles(List.of(source)).getFirst();
+                    } catch (JavaSourceParser.SyntaxException invalid) {
+                        throw rejected(reference, "invalid Java syntax at line " + invalid.problems().getFirst().line());
+                    }
                     units.put(source, unit);
                 }
                 require(unit, reference);
             }
+        } catch (IllegalStateException failure) {
+            if (failure.getCause() instanceof IOException io) throw io;
+            throw failure;
         }
     }
 
