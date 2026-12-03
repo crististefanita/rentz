@@ -199,7 +199,7 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "b6183c0f67e1449bde64f8b55d341893fe18502fff2fb83b76f7fce94965d702",
+      "sha256": "cc9d97db1cca85ad98affa1e1e045910f8c92b1934612ca05bcb95442b44d7f7",
       "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
@@ -249,7 +249,7 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "c4f3114c1fcbff59f58bd52cd0fb75fbc808a92e67837c1c118ef7d17cd3c49a",
+      "sha256": "560c98937918b23f952c0d15d9310a2997651fa5d8dc20d254e87804d0e93e21",
       "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
