@@ -11,6 +11,8 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.stream.Stream;
 import javax.lang.model.element.Modifier;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
@@ -19,7 +21,25 @@ import javax.tools.ToolProvider;
 
 /** Source eligibility only: compilation, JUnit discovery and execution remain separate gates. */
 public final class TestVerification {
-    public record Reference(String rule, Path source, String owner, String method) { }
+    public enum Framework {
+        JUPITER(Set.of("org.junit.jupiter.api.Test", "org.junit.jupiter.params.ParameterizedTest"),
+                "unambiguous Jupiter @Test or @ParameterizedTest declaration required"),
+        JUNIT4(Set.of("org.junit.Test"), "unambiguous JUnit 4 @Test declaration required");
+
+        private final Set<String> testMarkers;
+        private final String missingMarker;
+
+        Framework(Set<String> testMarkers, String missingMarker) {
+            this.testMarkers = testMarkers;
+            this.missingMarker = missingMarker;
+        }
+    }
+
+    public record Reference(String rule, Path source, String owner, String method, Framework framework) {
+        public Reference(String rule, Path source, String owner, String method) {
+            this(rule, source, owner, method, Framework.JUPITER);
+        }
+    }
 
     private TestVerification() { }
 
@@ -68,9 +88,22 @@ public final class TestVerification {
         if (flags.contains(Modifier.PRIVATE) || flags.contains(Modifier.STATIC) || flags.contains(Modifier.ABSTRACT)
                 || method.getBody() == null || method.getReturnType() == null || !method.getReturnType().toString().equals("void"))
             throw rejected(reference, "test method must be an instance void method with a body");
+        var framework = reference.framework();
         boolean marked = method.getModifiers().getAnnotations().stream()
-                .anyMatch(annotation -> JupiterMethodMarkers.recognizes(unit, owner, annotation.getAnnotationType().toString()));
-        if (!marked) throw rejected(reference, "unambiguous Jupiter @Test or @ParameterizedTest declaration required");
+                .anyMatch(annotation -> JUnitMethodMarkers.recognizes(unit, owner,
+                        annotation.getAnnotationType().toString(), framework.testMarkers));
+        if (!marked) throw rejected(reference, framework.missingMarker);
+        if (framework == Framework.JUNIT4) requireJUnit4(unit, owner, method, reference);
+    }
+
+    private static void requireJUnit4(CompilationUnitTree unit, ClassTree owner, MethodTree method, Reference reference) {
+        if (!owner.getModifiers().getFlags().contains(Modifier.PUBLIC)
+                || !method.getModifiers().getFlags().contains(Modifier.PUBLIC) || !method.getParameters().isEmpty())
+            throw rejected(reference, "JUnit 4 requires a public class and public no-argument method");
+        boolean ignored = Stream.concat(owner.getModifiers().getAnnotations().stream(), method.getModifiers().getAnnotations().stream())
+                .anyMatch(annotation -> JUnitMethodMarkers.recognizes(unit, owner,
+                        annotation.getAnnotationType().toString(), Set.of("org.junit.Ignore")));
+        if (ignored) throw rejected(reference, "JUnit 4 method is ignored");
     }
 
     private static IllegalArgumentException rejected(Reference reference, String reason) {
