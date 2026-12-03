@@ -12,6 +12,7 @@ JAR-ul `atf-governance-kit` selectat deține mecanismele comune de calitate. Ren
 | Verificarea pachetelor și coeziunii | `JavaSourceRules` și `PackageCohesionRules` |
 | Inspectarea unei perechi fizice JAR/POM | `PublishedLibrary` |
 | Parsarea sigură a XML-ului local | `XmlDocuments` cu `DtdPolicy.REJECT` |
+| Citirea constatărilor native Android PMD și SpotBugs | `NativeAnalyzerDocument`; Rentz deține cele șase reguli PMD și inventarul exact al claselor compilate |
 
 ## Responsabilități
 

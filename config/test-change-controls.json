@@ -659,8 +659,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android static analysis",
-      "sha256": "d3ce7b2b96d5080c40b081042d194f37a4f11014404bb4b59cddc1603474d9d1",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+      "sha256": "b03cc3bbc216d22f494f101c0d76ec723a6cf96de8f8a3662a5fa6b06d891629",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness."
     },
     {
       "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
@@ -669,8 +669,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android static analysis",
-      "sha256": "dd4fc23821f3934fe39b1687f2d2c0d5e698b4341bb9422ef02c760b131c3cd6",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
+      "sha256": "f512d224cbed5bcb2220edb1b26ff1e0e93c87bb2c9ac4b244a478f51da3bcb6",
+      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness."
     },
     {
       "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",

@@ -13,6 +13,7 @@ Revizia înlocuiește mecanismele reutilizabile de calitate cu binarul comun sel
 | Biblioteci fizice | Verificările locale XML, de hash și arhivă duplicau mecanismele producătorului | Verificarea comună a perechii păstrează toate refuzurile originale de corupere și verifică arhiva încărcată efectiv |
 | Puntea originală de surse | Bootstrap-ul bazat numai pe JDK nu poate încărca biblioteca comună adoptată | Compilarea/execuția folosesc perechile GovKit/Core fixate exact și refuză octeții modificați |
 | Narațiunea rapoartelor | Textul autorului era parsat în sarcini repetate ale compilatorului | Un lot sintactic comun păstrează limita dovezii localizate și controalele negative/reparate |
+| Analiză Android | Gradle decoda XML-ul nativ prin convenții locale | Cititorul comun validează PMD și SpotBugs. Rentz verifică exact clasele debug și de test JVM și deține cele șase reguli PMD |
 
 Calificarea nativă este în așteptare. Niciun rând de mai sus nu declară succesul consumatorului, iar numărul testelor producătorului nu reprezintă teste Rentz.
 
