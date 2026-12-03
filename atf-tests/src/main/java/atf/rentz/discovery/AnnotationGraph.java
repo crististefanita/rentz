@@ -37,16 +37,14 @@ final class AnnotationGraph {
         var inherited = new ArrayList<String>();
         var symbols = new HashMap<>(known);
         symbols.put("java.lang.annotation.Inherited", "");
-        {
-            for (String name : names) {
-                String qualified = unit.qualified(name, symbols);
-                String source = known.get(qualified);
-                if (source == null || source.isEmpty()) continue;
-                var declaration = parsed.get(qualified);
-                if (declaration.types().stream().flatMap(t -> t.annotations().stream())
-                        .anyMatch(a -> declaration.qualified(a, symbols).equals("java.lang.annotation.Inherited")))
-                    inherited.add(name);
-            }
+        for (String name : names) {
+            String qualified = unit.qualified(name, symbols);
+            String source = known.get(qualified);
+            if (source == null || source.isEmpty()) continue;
+            var declaration = parsed.get(qualified);
+            if (declaration.types().stream().flatMap(t -> t.annotations().stream())
+                    .anyMatch(a -> declaration.qualified(a, symbols).equals("java.lang.annotation.Inherited")))
+                inherited.add(name);
         }
         return resolve(inherited, unit, TestLayers.LAYERS);
     }
