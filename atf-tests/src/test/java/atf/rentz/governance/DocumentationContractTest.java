@@ -1,6 +1,7 @@
 package atf.rentz.governance;
 
 import atf.testkit.AtfComponentTest;
+import atf.governance.markdown.MarkdownSource;
 
 import org.junit.jupiter.api.Test;
 import com.fasterxml.jackson.databind.*;
@@ -23,14 +24,15 @@ class DocumentationContractTest {
         for(String path:List.of("rentz-lab-app/README.md","rentz-lab-app/game-core/README.md","rentz-lab-app/app/README.md")){
             String text=Files.readString(root().resolve(path));assertTrue(text.contains("run-rentz-components.ps1"),path);
             assertTrue(text.contains("PowerShell 7")&&text.contains("JDK 21"),path);
-            assertFalse(text.contains("copie temporară completă"),"An unregistered copy is not an executable infrastructure contract: "+path);
+            assertFalse(text.contains("copie temporară completă") || text.contains("complete temporary copy"),"An unregistered copy is not an executable infrastructure contract: "+path);
         }
     }
     @Test void mainReadmeOverviewAndTechnologyStackMatchCanonicalBuildDeclarations()throws Exception{
         String readme=Files.readString(root().resolve("README.md"));
-        assertTrue(readme.contains("## At a glance"),"The main guide starts with a concise English overview");
-        assertTrue(readme.contains("## Technology stack — execution, reporting, and verification"),"The main guide exposes the verified stack");
-        assertTrue(readme.contains("## The game"),"The current APK and browser links remain in the game section");
+        requireLocalizedSections(readme);
+        assertThrows(AssertionError.class, () -> requireLocalizedSections(
+                "## Pe scurt\n## Technology stack — execution, reporting, and verification\n## Jocul"));
+        requireLocalizedSections("## Pe scurt\n## Stack tehnologic — execuție, raportare și verificare\n## Jocul");
 
         String maven=Files.readString(root().resolve("pom.xml"));
         String gameCore=Files.readString(root().resolve("rentz-lab-app/game-core/build.gradle"));
@@ -92,6 +94,19 @@ class DocumentationContractTest {
         if(!node.isTextual()||!node.textValue().matches("[A-Za-z0-9_-]+(?:/[A-Za-z0-9_.-]+)+")||Arrays.asList(node.textValue().split("/")).contains(".."))throw new IllegalArgumentException("Safe project path required");
         return node.textValue();
     }
+    private static void requireLocalizedSections(String readme) {
+        var headings = MarkdownSource.parse(readme).visibleLines().stream()
+                .filter(line -> line.startsWith("## ")).toList();
+        assertFalse(headings.isEmpty(), "Start the guide with its visible localized overview");
+        boolean english = headings.getFirst().equals("## At a glance");
+        assertTrue(english || headings.getFirst().equals("## Pe scurt"), "Start with At a glance or Pe scurt");
+        String stack = english ? "## Technology stack — execution, reporting, and verification"
+                : "## Stack tehnologic — execuție, raportare și verificare";
+        String game = english ? "## The game" : "## Jocul";
+        int stackIndex = headings.indexOf(stack);
+        assertTrue(stackIndex > 0 && headings.indexOf(game) > stackIndex,
+                "Place the verified stack and game links after the overview in the same language");
+    }
     private static void requireReadmeVersion(String readme,String source,String regex,String label){
         var matcher=java.util.regex.Pattern.compile(regex).matcher(source);
         assertTrue(matcher.find(),"Canonical declaration exists for "+label);
@@ -123,8 +138,8 @@ class DocumentationContractTest {
             require(launchers.add(doc)&&files.containsKey(doc)&&registered.contains(script)&&Files.isRegularFile(root().resolve(script)),"Unregistered launcher");
             require(collections.required("collections").has(collection),"Undeclared collection");
             String text=new String(files.get(doc),java.nio.charset.StandardCharsets.UTF_8);
-            require(text.contains(script.replace('/','\\')+" -Collection "+collection)&&text.contains("rădăcina proiectului")&&text.contains(row.required("shell").asText())&&text.contains(row.required("jdk").asText()),"Incomplete startup route");
-            require(row.required("sdk").isBoolean()&&(!row.get("sdk").booleanValue()||text.contains("SDK Android")),"SDK precondition");
+            require(text.contains(script.replace('/','\\')+" -Collection "+collection)&&(text.contains("rădăcina proiectului") || text.contains("project root"))&&text.contains(row.required("shell").asText())&&text.contains(row.required("jdk").asText()),"Incomplete startup route");
+            require(row.required("sdk").isBoolean()&&(!row.get("sdk").booleanValue()||text.contains("SDK Android") || text.contains("Android SDK")),"SDK precondition");
         }
         require(launchers.equals(Set.of("rentz-lab-app/README.md","rentz-lab-app/game-core/README.md","rentz-lab-app/app/README.md")),"Module route population");
     }
