@@ -1,0 +1,134 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import groovy.xml.XmlSlurper
+import java.security.MessageDigest
+import org.gradle.api.tasks.compile.JavaCompile
+
+// Authored debug sources and the corresponding real javac outputs, including JVM tests.
+configurations {
+    rentzPmd
+    rentzSpotBugs
+}
+dependencies {
+    rentzPmd 'net.sourceforge.pmd:pmd-cli:7.17.0'
+    rentzPmd 'net.sourceforge.pmd:pmd-java:7.17.0'
+    rentzSpotBugs 'com.github.spotbugs:spotbugs:4.10.5'
+}
+
+def analysisDirectory = {
+    def configured = providers.gradleProperty('rentz.analysisDir').orNull
+    if (!configured) throw new GradleException('ANDROID-ANALYSIS: supply a fresh external rentz.analysisDir')
+    def target = file(configured).toPath().toAbsolutePath().normalize()
+    if (target.startsWith(rootProject.projectDir.toPath().toAbsolutePath().normalize())) {
+        throw new GradleException('ANDROID-ANALYSIS: reports belong outside the source tree')
+    }
+    target.toFile()
+}
+def hash = { File source -> MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() }
+def authored = [main: file('src/main/java'), test: file('src/test/java')]
+def compiler = { String role ->
+    tasks.named(role == 'main' ? 'compileDebugJavaWithJavac' : 'compileDebugUnitTestJavaWithJavac', JavaCompile).get()
+}
+def compiled = { String role -> compiler(role).destinationDirectory.get().asFile }
+def rules = file('android-analysis-pmd.xml')
+def describe = { File root, String glob ->
+    fileTree(root).matching { include glob }.files.sort { it.path }.collect {
+        [path: root.toPath().relativize(it.toPath()).toString().replace('\\', '/'), sha256: hash(it)]
+    }
+}
+def inventory = {
+    authored.collectEntries { role, source ->
+        def types = describe(compiled(role), '**/*.class')
+        def files = describe(source, '**/*.java')
+        if (!files || !types) throw new GradleException("ANDROID-ANALYSIS-SCOPE: missing authored or compiled " + role)
+        [(role): [sources: files, classes: types]]
+    }
+}
+
+def prepare = tasks.register('prepareRentzAndroidStaticAnalysis') {
+    dependsOn 'compileDebugJavaWithJavac', 'compileDebugUnitTestJavaWithJavac'
+    doLast {
+        def directory = analysisDirectory()
+        if (directory.exists() || !directory.mkdirs()) {
+            throw new GradleException('ANDROID-ANALYSIS: the external report directory must be fresh')
+        }
+        def input = [schemaVersion: 1, module: ':app', variant: 'debug', startedAt: System.currentTimeMillis(),
+                pmdRulesSha256: hash(rules), scope: inventory()]
+        new File(directory, 'input.json').setText(JsonOutput.prettyPrint(JsonOutput.toJson(input)), 'UTF-8')
+    }
+}
+
+def pmdReview = tasks.register('rentzAndroidPmd', JavaExec) {
+    dependsOn prepare
+    mainClass = 'net.sourceforge.pmd.cli.PmdCli'
+    classpath = configurations.rentzPmd
+    maxHeapSize = '384m'
+    doFirst {
+        args 'check', '--dir', authored.values()*.absolutePath.join(','), '--rulesets', rules.absolutePath,
+                '--format', 'xml', '--report-file', new File(analysisDirectory(), 'pmd.xml').absolutePath,
+                '--no-cache', '--no-fail-on-violation'
+    }
+}
+
+def bugReview = tasks.register('rentzAndroidSpotBugs', JavaExec) {
+    dependsOn prepare
+    mustRunAfter pmdReview
+    mainClass = 'edu.umd.cs.findbugs.LaunchAppropriateUI'
+    classpath = configurations.rentzSpotBugs
+    maxHeapSize = '512m'
+    doFirst {
+        // Resolve host-JDK internals before the Android SDK's public Java stubs.
+        def runtime = javaLauncher.get().metadata.installationPath.file('lib/jrt-fs.jar').asFile
+        if (!runtime.isFile()) throw new GradleException('ANDROID-ANALYSIS: Java runtime image is missing')
+        def dependencies = ([runtime] + androidComponents.sdkComponents.bootClasspath.get()*.asFile
+                + compiler('main').classpath.files + compiler('test').classpath.files)
+                .findAll { it.exists() }.unique()
+        args '-textui', '-effort:max', '-low', '-xml:withMessages', '-output',
+                new File(analysisDirectory(), 'spotbugs.xml').absolutePath, '-auxclasspath',
+                dependencies*.absolutePath.join(File.pathSeparator), compiled('main').absolutePath,
+                compiled('test').absolutePath
+    }
+}
+
+def openReport = { File directory, String name, String schema, long startedAt ->
+    def path = new File(directory, name)
+    if (!path.isFile() || !path.length() || path.lastModified() < startedAt) {
+        throw new GradleException('ANDROID-ANALYSIS-REPORT: missing, empty or stale ' + name)
+    }
+    def report = new XmlSlurper(false, false, false).parse(path)
+    if (report.name() != schema) throw new GradleException('ANDROID-ANALYSIS-REPORT: wrong schema for ' + name)
+    report
+}
+
+tasks.register('rentzAndroidStaticAnalysis') {
+    group = 'verification'
+    description = 'Review authored Android and JVM-test sources and compiled classes with PMD and SpotBugs.'
+    dependsOn pmdReview, bugReview
+    doLast {
+        def directory = analysisDirectory()
+        def inputFile = new File(directory, 'input.json')
+        def input = new JsonSlurper().parse(inputFile)
+        if (input.scope != inventory() || input.pmdRulesSha256 != hash(rules)) {
+            throw new GradleException('ANDROID-ANALYSIS-DRIFT: inputs changed during review')
+        }
+        def pmd = openReport(directory, 'pmd.xml', 'pmd', input.startedAt)
+        def bugs = openReport(directory, 'spotbugs.xml', 'BugCollection', input.startedAt)
+        if (pmd.error.size() || pmd.configerror.size() || bugs.Errors.Error.size() || bugs.Errors.MissingClass.size()) {
+            throw new GradleException('ANDROID-ANALYSIS-NATIVE: incomplete processing. Missing classes: ' + bugs.Errors.MissingClass.collect { it.text() })
+        }
+        def expected = input.scope.values().collectMany { it.classes }
+                .collect { it.path.replace('/', '.').replaceFirst(/\.class$/, '') }.toSet()
+        def observed = bugs.FindBugsSummary.PackageStats.ClassStats.collect { it.@class.text() }.toSet()
+        if (observed != expected) {
+            throw new GradleException("ANDROID-ANALYSIS-POPULATION: missing " + (expected - observed)
+                    + ", foreign " + (observed - expected))
+        }
+        def outputs = ['pmd.xml', 'spotbugs.xml'].collectEntries { name -> [(name): hash(new File(directory, name))] }
+        def result = [status: 'COMPLETE', inputSha256: hash(inputFile), reportSha256: outputs,
+                sourceCounts: input.scope.collectEntries { role, scope -> [(role): scope.sources.size()] },
+                classCounts: input.scope.collectEntries { role, scope -> [(role): scope.classes.size()] },
+                findings: [pmd: pmd.file.violation.size(), spotBugs: bugs.BugInstance.size()]]
+        new File(directory, 'result.json').setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)), 'UTF-8')
+        logger.lifecycle('Audited Android source and bytecode coverage: ' + result)
+    }
+}

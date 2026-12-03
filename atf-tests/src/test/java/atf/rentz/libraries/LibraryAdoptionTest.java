@@ -28,6 +28,12 @@ class LibraryAdoptionTest {
         assertEquals("atf_j5",provenance.required("consumer").asText(),"Local acceptance must belong to this consumer");
     }
     @Test void theCurrentFivePhysicalPairsHaveAnExplicitConsumerAdoptionGate()throws Exception{
+        var legacy = LibraryAdoption.inspect(root()).stream().filter(pair -> !pair.name().equals("governance-kit")).toList();
+        assertEquals(java.util.Set.of("core", "reporting", "console", "mock", "test-kit"),
+                legacy.stream().map(LibraryAdoption.Pair::name).collect(java.util.stream.Collectors.toSet()));
+        for (var pair : legacy) LibraryAdoption.loaded(pair, Class.forName(pair.marker()));
+    }
+    @Test void theCurrentPhysicalPairsHaveAnExplicitConsumerAdoptionGate()throws Exception{
         assertTrue(Files.isRegularFile(root().resolve("config/library-adoption.json")),"A permanent, executable consumer manifest is required");
         assertTrue(Files.isRegularFile(root().resolve("config/library-provenance.json")),"Pinned producer bytes and origins belong with the other executable configuration");
         assertFalse(Files.exists(root().resolve("library-provenance.json")),"Library provenance must not sit in the project root");
@@ -72,13 +78,14 @@ class LibraryAdoptionTest {
         var p=(ObjectNode)LibraryAdoption.JSON.readTree(folder.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("governanceLibrary").required("dependencies").get(0)).put("jarSha256",LibraryAdoption.hash(pair.jar()));LibraryAdoption.JSON.writeValue(folder.resolve("config/library-provenance.json").toFile(),p);rejects(folder,"LIB-EMBEDDED-POM");
     }
     @Test void commonProducerEvidenceRefusesChangedSourceDigestAndFailedQualificationThenAcceptsRepair()throws Exception{
-        for(String field:List.of("source","native")){
+        for(String field:List.of("source","native","commit")){
             Path folder=fixture();Path file=folder.resolve("config/library-provenance.json");byte[] original=Files.readAllBytes(file);
             var manifest=(ObjectNode)LibraryAdoption.JSON.readTree(file.toFile());var kit=(ObjectNode)manifest.required("governanceLibrary");
             if(field.equals("source"))((ObjectNode)kit.required("producerInputFiles").get(0)).put("sha256","0".repeat(64));
-            else ((ObjectNode)kit.required("nativeQualification")).put("failures",1);
+            else if(field.equals("native")) ((ObjectNode)kit.required("nativeQualification")).put("failures",1);
+            else kit.put("producerCommit","unreviewed");
             LibraryAdoption.JSON.writeValue(file.toFile(),manifest);
-            rejects(folder,field.equals("source")?"LIB-INPUTS-DIGEST":"LIB-NATIVE-CATALOG");
+            rejects(folder,field.equals("source")?"LIB-INPUTS-DIGEST":field.equals("native")?"LIB-NATIVE-CATALOG":"LIB-PRODUCER-SNAPSHOT");
             Files.write(file,original);assertEquals(6,LibraryAdoption.inspect(folder).size());
         }
     }

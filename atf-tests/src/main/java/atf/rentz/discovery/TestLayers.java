@@ -15,7 +15,7 @@ public final class TestLayers {
     public record Inspection(String name, boolean executable, List<String> layers, List<ReportSuite> suites) { }
     private TestLayers() { }
     public static List<Inspection> inspect(String source, Map<String, String> annotations) {
-        return new TestHierarchy(List.of(source), annotations, Set.of()).inspect(0, false);
+        return new TestHierarchy(List.of(JavaTestDeclarations.parse(source)), annotations, Set.of()).inspect(0, false);
     }
     public static Map<String, String> annotations(List<String> sources) {
         return sources.isEmpty() ? Map.of() : annotationSources(JavaTestDeclarations.parseAll(sources));

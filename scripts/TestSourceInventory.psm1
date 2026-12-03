@@ -10,7 +10,7 @@ function Invoke-RentzInventoryProcess {
     try{
         if(-not$process.Start()){throw 'TEST-INVENTORY: process did not start'}
         $stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync()
-        if(-not$process.WaitForExit(60000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw 'TEST-INVENTORY: bounded parser deadline exceeded'}
+        if(-not$process.WaitForExit(60000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw "TEST-INVENTORY: bounded parser deadline exceeded ($([IO.Path]::GetFileName($Executable)))"}
         if(-not$stdout.Wait(5000)-or-not$stderr.Wait(5000)){throw 'TEST-INVENTORY: parser streams did not finish'}
         $output=$stdout.GetAwaiter().GetResult();$diagnostic=$stderr.GetAwaiter().GetResult()
         if($process.ExitCode-ne0){throw "TEST-INVENTORY: parser failed. $diagnostic $output"}
@@ -97,7 +97,7 @@ function Get-RentzSourceInventory {
                 $bindings+=('-Drentz.governance.dependency.'+$index+'.'+$field+'='+$dependency.$field)
             }
         }
-        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'))+$bindings+@('-cp',($bootstrap.classes+[IO.Path]::PathSeparator+$dependencyClasspath),'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
+        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'))+$bindings+@('-cp',($bootstrap.classes+[IO.Path]::PathSeparator+$dependencyClasspath),'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
         $output=Invoke-RentzInventoryProcess -Executable (Join-Path $JavaHome 'bin/java.exe') -CommandArgs $command -Runtime ($bootstrap.work+'/runtime')
         $buildLines=@(($output.TrimEnd([char[]]@([char]10,[char]13)))-split [Environment]::NewLine)
         if(-not$buildLines.Count-or$buildLines[0]-cne'ATF-TEST-INVENTORY-2'){throw 'TEST-INVENTORY: bridge protocol absent'}
