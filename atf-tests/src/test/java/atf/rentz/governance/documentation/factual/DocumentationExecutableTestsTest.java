@@ -54,17 +54,20 @@ class DocumentationExecutableTestsTest {
 
     @Test void missingScenarioAndAnOutOfScopeLinkAreRefused() throws Exception {
         writeFixtures();
-        writeMap(table().replace(coreRow("Pasul forțat", "passes", "refusesPass"), ""));
-        assertFinding("Pasul forțat", "missing", () -> DocumentationExecutableTests.verify(project));
+        writeMap(table().replace(coreRow("Mâna următoare", "startsNext", "refusesEarlyNext"), ""));
+        assertFinding("Mâna următoare", "missing", () -> DocumentationExecutableTests.verify(project));
 
         writeMap(table().replace("/game-core/src/test/", "/app/src/androidTest/"));
         assertFinding("Alegerea contractului", "game-core", () -> DocumentationExecutableTests.verify(project));
     }
 
-    @Test void androidResumeMustKeepAnExactLocalJvmSelector() throws Exception {
+    @Test void androidScenariosMustKeepExactLocalJvmSelectors() throws Exception {
         writeFixtures();
         writeMap(table().replace(":app:testDebugUnitTest", ":app:connectedDebugAndroidTest"));
         assertFinding(RESUME, "exact", () -> DocumentationExecutableTests.verify(project));
+
+        writeMap(table().replace("--tests 'demo.AndroidExample.startsAutomation'", "--tests 'demo.AndroidExample.*'"));
+        assertFinding("Jocul Automat", "exact", () -> DocumentationExecutableTests.verify(project));
 
         writeMap(table().replace("/app/src/test/java/demo/AndroidExample", "/game-core/src/test/java/demo/AndroidExample"));
         assertFinding(RESUME, "documented JVM layer", () -> DocumentationExecutableTests.verify(project));
@@ -112,6 +115,10 @@ class DocumentationExecutableTestsTest {
                     @Test void holdsTrick() {}
                     @Test void scores() {}
                     @Test void rejectsInvalidScore() {}
+                    @Test void acceptsMove() {}
+                    @Test void rejectsMove() {}
+                    @Test void startsNext() {}
+                    @Test void refusesEarlyNext() {}
                 }
                 """);
     }
@@ -122,6 +129,8 @@ class DocumentationExecutableTestsTest {
                 import org.junit.Test;
                 public class AndroidExample {
                     @Test public void restoresProgress() {}
+                    @Test public void startsAutomation() {}
+                    @Test public void cancelsAutomation() {}
                 """ + "    " + negative + "\n}\n");
     }
 
@@ -137,7 +146,10 @@ class DocumentationExecutableTestsTest {
                 .replace("Alegerea contractului", "Contract choice").replace("Pasul forțat", "Forced pass")
                 .replace("Închiderea levatei", "Closing the trick")
                 .replace("Punctajul confirmat", "Confirmed scoring")
-                .replace("Reluarea cu progresul realizărilor", "Resuming achievement progress");
+                .replace("Reluarea cu progresul realizărilor", "Resuming achievement progress")
+                .replace("Mutarea ilegală", "Illegal move")
+                .replace("Jocul Automat", "Automatic play")
+                .replace("Mâna următoare", "Next hand");
     }
 
     private static String table() {
@@ -150,9 +162,16 @@ class DocumentationExecutableTestsTest {
                 + coreRow("Pasul forțat", "passes", "refusesPass")
                 + coreRow("Închiderea levatei", "finishesTrick", "holdsTrick")
                 + coreRow("Punctajul confirmat", "scores", "rejectsInvalidScore")
-                + row(RESUME, "app", "AndroidExample", "restoresProgress", "rejectsDelegation",
-                        ".\\rentz-lab-app\\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest"
-                        + " --tests 'demo.AndroidExample.restoresProgress' --tests 'demo.AndroidExample.rejectsDelegation'");
+                + androidRow(RESUME, "restoresProgress", "rejectsDelegation")
+                + coreRow("Mutarea ilegală", "acceptsMove", "rejectsMove")
+                + androidRow("Jocul Automat", "startsAutomation", "cancelsAutomation")
+                + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext");
+    }
+
+    private static String androidRow(String title, String positive, String negative) {
+        return row(title, "app", "AndroidExample", positive, negative,
+                ".\\rentz-lab-app\\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest"
+                        + " --tests 'demo.AndroidExample." + positive + "' --tests 'demo.AndroidExample." + negative + "'");
     }
 
     private static String coreRow(String title, String positive, String negative) {
