@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "base": "a2c23112195828842dd77c7e4304dba14c1cb958",
+  "base": "018e7d66a3d93a19ce4933794546bf70dd764baf",
   "controls": [
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -947,8 +947,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "e8d16e3998bc13376398cfbb8afe39f6c18260c96d42b6107460b4db9b20681d",
-      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Both editions retain their exact scenario names and reject a second scenario table."
+      "sha256": "83964a5110ca297ac5c11275946d73d8e1b3e4e12027a2e3b353f6796bc0074e",
+      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Bind each scenario to its lowest designated JVM runner. Require exact Gradle method selectors for Android JVM alongside the exact Maven selectors for game-core. Both editions retain their exact scenario names and reject a second scenario table."
     },
     {
       "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
@@ -957,8 +957,18 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "2064da8c972886638f0e3e6670cf21f186d52a5c586d9602544d7ba277dacccd",
-      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Both editions retain their exact scenario names and reject a second scenario table."
+      "sha256": "390b2dc02a4dd42cda404d3018ba5b68ca105e40d75fbb0e295173620b10671f",
+      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Reject an instrumented Android task, the wrong JVM layer and Jupiter, nonpublic or ignored methods in the JUnit 4 selection. Both editions retain their exact scenario names and reject a second scenario table."
+    },
+    {
+      "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
+      "reason": "Document trick closure and its nearest negative at the game-core component layer.",
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "449c5819d3a133f26c85df982980dd4c691562a80ca9cac9f57d40407f4684ce",
+      "criterion": "Pair the completed four-card trick with the same opening after only three legal plays. The incomplete trick keeps its cards and awards no points."
     }
   ]
 }

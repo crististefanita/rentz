@@ -110,11 +110,30 @@ class RentzSequenceTest {
         mutable.set(0,10000);assertEquals(300,copy.finishRewards().get(0));
     }
     @Test void publicEventsKeepActorAndBoardContextAfterACompletedTrick(){
-        var match=new RentzMatch(4,6,ScoreProfile.laboratory());match.choose(0,Contract.WHIST,false);
-        for(int action=0;action<4;action++){int actor=match.observe(0).turn();match.play(actor,LabPolicy.card(match.observe(actor)));}
+        var match = whistAfterOpeningPlays(4);
         var view=match.observe(0);assertEquals(5,view.events().size());assertTrue(view.trick().isEmpty());
         assertEquals(Set.of(0,1,2,3),new HashSet<>(view.events().subList(1,5).stream().map(RentzMatch.TurnEvent::seat).toList()));
         assertEquals(view.seen(),view.events().stream().filter(e->e.action()==RentzMatch.Action.PLAY).map(RentzMatch.TurnEvent::card).toList());
         assertThrows(UnsupportedOperationException.class,()->view.events().clear());
+    }
+
+    @Test void incompleteWhistTrickKeepsItsCardsAndAwardsNothing() {
+        var match = whistAfterOpeningPlays(3);
+        var view = match.observe(0);
+        assertEquals(RentzMatch.Phase.PLAY, view.phase());
+        assertEquals(3, view.turn());
+        assertEquals(List.of(0, 1, 2), view.trick().stream().map(TrickRules.Play::seat).toList());
+        assertEquals(List.of(0, 0, 0, 0), view.dealPoints());
+        assertTrue(match.history().isEmpty());
+    }
+
+    private static RentzMatch whistAfterOpeningPlays(int count) {
+        var match = new RentzMatch(4, 6, ScoreProfile.laboratory());
+        match.choose(0, Contract.WHIST, false);
+        for (int action = 0; action < count; action++) {
+            int actor = match.observe(0).turn();
+            match.play(actor, LabPolicy.card(match.observe(actor)));
+        }
+        return match;
     }
 }
