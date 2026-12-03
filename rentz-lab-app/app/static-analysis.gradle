@@ -90,14 +90,30 @@ def bugReview = tasks.register('rentzAndroidSpotBugs', JavaExec) {
     }
 }
 
-def openReport = { File directory, String name, String schema, long startedAt ->
-    def path = new File(directory, name)
-    if (!path.isFile() || !path.length() || path.lastModified() < startedAt) {
-        throw new GradleException('ANDROID-ANALYSIS-REPORT: missing, empty or stale ' + name)
+def nativeReport = { File directory, String tool, long startedAt ->
+    def report = new File(directory, tool + '.xml')
+    if (!report.isFile() || !report.length() || report.lastModified() < startedAt) {
+        throw new GradleException('ANDROID-ANALYSIS-REPORT: missing, empty or stale ' + report.name)
     }
-    def report = new XmlSlurper(false, false, false).parse(path)
-    if (report.name() != schema) throw new GradleException('ANDROID-ANALYSIS-REPORT: wrong schema for ' + name)
     report
+}
+
+// Load the selected reader only when reviewing reports. Ordinary Android builds need no analysis classpath.
+def readReports = { File directory, long startedAt ->
+    def repository = rootProject.projectDir.parentFile
+    def record = new JsonSlurper().parse(new File(repository, 'config/library-provenance.json')).governanceLibrary
+    def archive = new File(repository, record.jar).canonicalFile
+    def descriptor = new File(repository, record.pom).canonicalFile
+    def library = new File(repository, 'lib').canonicalFile
+    if (archive.parentFile != library || descriptor.parentFile != library ||
+            !archive.isFile() || !descriptor.isFile() || hash(archive) != record.jarSha256 || hash(descriptor) != record.pomSha256) {
+        throw new GradleException('ANDROID-ANALYSIS-READER: restore the selected governance JAR and POM')
+    }
+    def reports = ['pmd', 'spotbugs'].collectEntries { tool -> [(tool): nativeReport(directory, tool, startedAt)] }
+    new URLClassLoader([archive.toURI().toURL()] as URL[], ClassLoader.getPlatformClassLoader()).withCloseable { loader ->
+        def reader = loader.loadClass('atf.governance.reports.NativeAnalyzerDocument')
+        reports.collectEntries { tool, file -> [(tool): reader.read(tool, file.toPath())] }
+    }
 }
 
 tasks.register('rentzAndroidStaticAnalysis') {
@@ -111,14 +127,15 @@ tasks.register('rentzAndroidStaticAnalysis') {
         if (input.scope != inventory() || input.pmdRulesSha256 != hash(rules)) {
             throw new GradleException('ANDROID-ANALYSIS-DRIFT: inputs changed during review')
         }
-        def pmd = openReport(directory, 'pmd.xml', 'pmd', input.startedAt)
-        def bugs = openReport(directory, 'spotbugs.xml', 'BugCollection', input.startedAt)
-        if (pmd.error.size() || pmd.configerror.size() || bugs.Errors.Error.size() || bugs.Errors.MissingClass.size()) {
-            throw new GradleException('ANDROID-ANALYSIS-NATIVE: incomplete processing. Missing classes: ' + bugs.Errors.MissingClass.collect { it.text() })
-        }
+        def reports = readReports(directory, input.startedAt as long)
         def expected = input.scope.values().collectMany { it.classes }
                 .collect { it.path.replace('/', '.').replaceFirst(/\.class$/, '') }.toSet()
-        def observed = bugs.FindBugsSummary.PackageStats.ClassStats.collect { it.@class.text() }.toSet()
+        // Android accepts ClassStats only inside the original package summary for this variant.
+        def summary = new XmlSlurper(false, false, false).parse(new File(directory, 'spotbugs.xml')).FindBugsSummary
+        def observed = summary.PackageStats.ClassStats.collect { it.@class.text() }.toSet()
+        if (reports.spotbugs.analyzedClasses().toSet() != observed) {
+            throw new GradleException('ANDROID-ANALYSIS-POPULATION: unexpected class outside its package summary')
+        }
         if (observed != expected) {
             throw new GradleException("ANDROID-ANALYSIS-POPULATION: missing " + (expected - observed)
                     + ", foreign " + (observed - expected))
@@ -127,7 +144,7 @@ tasks.register('rentzAndroidStaticAnalysis') {
         def result = [status: 'COMPLETE', inputSha256: hash(inputFile), reportSha256: outputs,
                 sourceCounts: input.scope.collectEntries { role, scope -> [(role): scope.sources.size()] },
                 classCounts: input.scope.collectEntries { role, scope -> [(role): scope.classes.size()] },
-                findings: [pmd: pmd.file.violation.size(), spotBugs: bugs.BugInstance.size()]]
+                findings: [pmd: reports.pmd.observations().size(), spotBugs: reports.spotbugs.observations().size()]]
         new File(directory, 'result.json').setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)), 'UTF-8')
         logger.lifecycle('Audited Android source and bytecode coverage: ' + result)
     }

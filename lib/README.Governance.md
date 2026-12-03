@@ -12,6 +12,7 @@ The selected `atf-governance-kit` JAR owns common quality mechanisms. Rentz supp
 | Check packages and cohesion | `JavaSourceRules` and `PackageCohesionRules` |
 | Inspect a physical JAR/POM pair | `PublishedLibrary` |
 | Parse local XML securely | `XmlDocuments` with `DtdPolicy.REJECT` |
+| Read native Android PMD and SpotBugs findings | `NativeAnalyzerDocument`; Rentz owns the six PMD rules and exact compiled-class census |
 
 ## Ownership
 
