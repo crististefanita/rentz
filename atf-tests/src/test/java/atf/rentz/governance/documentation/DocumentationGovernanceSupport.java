@@ -14,8 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Shared discovery and diagnostic vocabulary for documentation governance tests. */
 public final class DocumentationGovernanceSupport {
-    private static final DocumentationProfile ROOT_PROFILE = profile("en", List.of("At a glance", "Pe scurt"));
-    private static final DocumentationProfile MODULE_PROFILE = profile("ro", List.of("Pe scurt"));
+    private static final DocumentationProfile GUIDE_PROFILE = profile("en", List.of("At a glance", "Pe scurt"));
 
     private DocumentationGovernanceSupport() {
     }
@@ -47,9 +46,6 @@ public final class DocumentationGovernanceSupport {
     }
 
     public static void validateShared(Path path, Path root, List<Violation> violations, DocumentationGovernance.Rule rule) {
-        String relative = root.toAbsolutePath().normalize().relativize(path.toAbsolutePath().normalize()).toString().replace('\\','/');
-        var profile = relative.equals("README.md") || relative.equals("lib/README.md") || relative.equals("lib/README.Governance.md")
-                || relative.equals("docs/governance/Shared_Governance.md") ? ROOT_PROFILE : MODULE_PROFILE;
         List<String> lines;
         try {
             lines = Files.readAllLines(path);
@@ -63,7 +59,7 @@ public final class DocumentationGovernanceSupport {
         if (rule == DocumentationGovernance.Rule.LINKS) {
             DocumentationLocalLinks.validate(path, root, lines, DocumentationLocalLinks.Profile.references(), findings);
         } else {
-            findings.addAll(DocumentationGovernance.validate(root, path, lines, profile, rule));
+            findings.addAll(DocumentationGovernance.validate(root, path, lines, GUIDE_PROFILE, rule));
         }
         for (var finding : findings) {
             violations.add(new Violation(finding.code(), finding.file(), finding.line(),

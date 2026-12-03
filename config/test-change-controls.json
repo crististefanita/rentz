@@ -103,14 +103,14 @@
       "criterion": "Both The game and Jocul fixtures pass; duplicate or missing localized headings, extra prose or links, wrong order, stale APKs and misplaced release-documentation links are rejected without emulator or network access."
     },
     {
-      "proof": "DocumentationContractTest and full component-suite Extent.",
-      "reason": "Validate the English main README and derive the reported Reporting version from the live Maven declaration.",
+      "proof": "DocumentationContractTest and DocumentationControlsTest",
+      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "9b4534873b69a2cd7ecc913a14b23486dc93ecab9528bb86b7ef24a67ee6a320",
-      "criterion": "The main README sections are English, canonical stack values and source links match the build, and Reporting is resolved from the root POM rather than a retired literal."
+      "owner": "Rentz executable documentation",
+      "sha256": "b1f200400386d1b66730b623c11ce7b646ad2412e70f7263be7814b540d62906",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links."
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
@@ -213,14 +213,14 @@
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
     },
     {
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "proof": "DocumentationContractTest and DocumentationControlsTest",
+      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz shared governance adoption",
-      "sha256": "e4374e44b57a20d932397840695b91f89d4d716e8d79d2105e9207d5944b68fc",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
+      "owner": "Rentz executable documentation",
+      "sha256": "4733e0e40f8156c8410c1c529e4262867d36998071275842aaf94b96631c05b3",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -654,13 +654,13 @@
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
+      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links.",
+      "proof": "DocumentationContractTest and DocumentationControlsTest",
+      "owner": "Rentz executable documentation",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "222926400b80f58bf41be7d528b34b68c3f859933e020cc0b963dcfa0c1b0cf8"
+      "sha256": "3334d037aa874ee0c00aade4d7036eeeb5ca6cc7c3b36206dc3c25edaba61d1f"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",

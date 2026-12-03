@@ -40,6 +40,13 @@ class DocumentationControlsTest {
         String good = "# Contract\n\n## Pe scurt\n\nMecanism stabil.\n";
         String fence = String.valueOf((char)96).repeat(3);
         assertEquals(List.of(), inspect(good));
+        Path module = Files.createDirectories(root.resolve("sample")).resolve("README.md");
+        for (String overview : List.of("At a glance", "Pe scurt")) {
+            Files.writeString(module, "# Module\n\n## " + overview + "\n\nStable contract.\n");
+            var findings = new ArrayList<DocumentationGovernanceSupport.Violation>();
+            DocumentationReadmeStructureGovernanceTest.validate(module, root, findings);
+            assertEquals(List.of(), findings, overview);
+        }
         for (String defect : List.of(
                 "# Alt titlu\n", "#### Salt\n",
                 "<span>Text</span>\n",
