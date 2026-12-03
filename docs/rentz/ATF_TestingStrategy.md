@@ -58,7 +58,9 @@ flowchart LR
 <details>
 <summary>Legendă și limite</summary>
 
-Fixture-ul fixează intrarea și interfața exercitată. Oracolul stabilește rezultatul așteptat înaintea comparației. Extent publică observațiile și diagnosticul capturate în execuție, cu identitatea suitei și a cazului.
+- Fixture-ul fixează intrarea și interfața exercitată.
+- Oracolul stabilește rezultatul așteptat înaintea comparației.
+- Extent publică observațiile și diagnosticul capturate în execuție, cu identitatea suitei și a cazului.
 
 </details>
 

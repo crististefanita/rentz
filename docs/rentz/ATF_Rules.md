@@ -47,7 +47,8 @@ flowchart LR
 <details>
 <summary>Legendă: închiderea nu se repetă</summary>
 
-Închiderea adaugă o singură înregistrare și un singur delta de scor. Distribuirea următoare este comandă distinctă; observația terminală păstrează numărul mâinii încheiate, fără a inventa o mână suplimentară.
+- Închiderea adaugă o singură înregistrare și un singur delta de scor.
+- Distribuirea următoare este comandă distinctă; observația terminală păstrează numărul mâinii încheiate, fără a inventa o mână suplimentară.
 
 </details>
 
@@ -109,7 +110,8 @@ flowchart LR
 <details>
 <summary>Legendă: eligibil înseamnă că mai are cărți</summary>
 
-Actorul terminat nu primește mutare suplimentară de la as și nu este ținta săriturii. Cu doi actori rămași, cartea minimă poate readuce tura la cel care a pus-o; condiția terminală are prioritate când ultimul loc este determinat.
+- Actorul terminat nu primește mutare suplimentară de la as și nu este ținta săriturii.
+- Cu doi actori rămași, cartea minimă poate readuce tura la cel care a pus-o; condiția terminală are prioritate când ultimul loc este determinat.
 
 </details>
 

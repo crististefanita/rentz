@@ -27,7 +27,9 @@ flowchart LR
 <details>
 <summary>Legendă: worker-ul nu salvează și nu mută sesiunea activă</summary>
 
-Comanda umană se salvează înaintea următorului cadru. Worker-ul reconstruiește o copie din `GameSession.Saved`, iar livrarea autorizată salvează o singură tură și adoptă rezultatul. Politicile Normal/Hard primesc numai observația actorului.
+- Comanda umană se salvează înaintea următorului cadru.
+- Worker-ul reconstruiește o copie din `GameSession.Saved`, iar livrarea autorizată salvează o singură tură și adoptă rezultatul.
+- Politicile Normal/Hard primesc numai observația actorului.
 
 </details>
 

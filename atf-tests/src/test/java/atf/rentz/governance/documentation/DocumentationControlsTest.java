@@ -1,5 +1,6 @@
 package atf.rentz.governance.documentation;
 
+import atf.governance.documentation.DocumentationGovernance.Rule;
 import atf.rentz.RentzRulePublication;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.ComponentAuditExtension;
@@ -31,6 +32,7 @@ class DocumentationControlsTest {
         DocumentationProseGovernanceTest.validate(file, root, result);
         DocumentationDiagramGovernanceTest.validate(file, root, result);
         DynamicPathDocumentationArchitectureTest.validatePaths(file, root, result);
+        DynamicPathDocumentationArchitectureTest.validateGeneratedReportNames(file, root, result);
         DocumentationLinkGovernanceTest.validate(file, root, result);
         return result;
     }
@@ -44,7 +46,8 @@ class DocumentationControlsTest {
                 "Una. Două. Trei. Patru.\n",
                 "[Link](absent.md#inexistent)\n",
                 fence + "mermaid\nflowchart LR\nA --> B\n" + fence + "\n",
-                "C:" + (char)92 + "Users" + (char)92 + "local\n")) {
+                "C:" + (char)92 + "Users" + (char)92 + "local\n",
+                "`ui-atf-extent-report-2026-01-01.html`\n")) {
             assertFalse(inspect(good + "\n" + defect).isEmpty(), defect);
             assertEquals(List.of(), inspect(good));
         }
@@ -60,6 +63,42 @@ class DocumentationControlsTest {
         assertTrue(violations.stream().allMatch(issue -> issue.code().equals("DOC-README-ANCHOR")
                 && issue.file().equals(Path.of("README.md")) && issue.line() == 5
                 && issue.fix().contains("restore the destination heading")), violations::toString);
+    }
+
+    @Test void fencedStyleExamplesAreIgnoredButTheSameLiveBulletIsRejected() throws Exception {
+        Path readme = root.resolve("README.md");
+        Files.writeString(readme, "# Owner\n\n~~~text\n<span>literal</span>\n+ example\n~~~\n\n+ live bullet\n");
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        DocumentationStyleGovernanceTest.validate(readme, root, violations);
+        assertEquals(List.of("DOC-STYLE-BULLET"), violations.stream().map(issue -> issue.code()).toList());
+        var finding = violations.getFirst();
+        assertEquals(Path.of("README.md"), finding.file());
+        assertEquals(8, finding.line());
+        assertFalse(finding.fix().isBlank());
+    }
+
+    @Test void aReferencedOwnerMustResolveInsideTheCheckout() throws Exception {
+        Files.writeString(root.resolve("owner.md"), "## Stable heading\n");
+        String guide = "# Contract\n\n## Pe scurt\n\n[Contract][owner]\n\n";
+        assertEquals(List.of(), inspect(guide + "[owner]: owner.md#stable-heading\n"));
+        var violations = inspect(guide + "[owner]: %2e%2e/owner.md\n");
+        assertEquals(List.of("DOC-LINK-PORTABILITY"), violations.stream().map(issue -> issue.code()).toList());
+        assertEquals(Path.of("README.md"), violations.getFirst().file());
+        assertFalse(violations.getFirst().fix().isBlank());
+    }
+
+    @Test void aDiagramLegendNeedsAnExplanationAsWellAsASummary() throws Exception {
+        Path guide = root.resolve("README.md");
+        String diagram = "```mermaid\nflowchart LR\nA -->|citește| B\n```\n\n";
+        String legend = "<details>\n<summary>Legendă</summary>\n\n";
+        Files.writeString(guide, diagram + legend + "</details>\n");
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        DocumentationDiagramGovernanceTest.validate(guide, root, violations);
+        assertEquals(List.of("DOC-LEGEND-BULLETS"), violations.stream().map(issue -> issue.code()).toList());
+        Files.writeString(guide, diagram + legend + "- Săgeata indică citirea din sursă.\n\n</details>\n");
+        violations.clear();
+        DocumentationDiagramGovernanceTest.validate(guide, root, violations);
+        assertEquals(List.of(), violations);
     }
 
     @Test void existingFilesOutsideTheCheckoutCannotSatisfyTheDocumentationContract() throws Exception {
@@ -87,28 +126,38 @@ class DocumentationControlsTest {
     @Test void adaptedValidatorsKeepTheirDeclaredSourceIdentity() throws Exception {
         Path project = GovernanceProject.root();
         var manifest = new ObjectMapper().readTree(project.resolve("config/documentation-validators.json").toFile());
-        assertEquals("documentation-governance-source-adapter-v1", manifest.required("sourceContract").asText());
-        var paths = new java.util.HashSet<String>();
-        for (var row : manifest.required("sources")) {
-            String relative = row.required("path").asText();
-            assertTrue(paths.add(relative));
-            assertFalse(relative.contains(".."));
-            assertTrue(row.required("sha256").asText().matches("[a-f0-9]{64}"));
-            Path file = project.resolve("atf-tests/src/test/java/atf/rentz/governance/documentation").resolve(relative);
-            String actual = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
-            assertEquals(row.required("adaptedSha256").asText(), actual, relative);
+        assertEquals(3, manifest.required("schemaVersion").intValue());
+        assertEquals("documentation-governance-consumer-v3", manifest.required("sourceContract").asText());
+        assertEquals("atf_j0",manifest.required("owner").asText());
+        var role=new ObjectMapper().readTree(project.resolve("config/library-provenance.json").toFile()).required("governanceLibrary");
+        var identity=atf.governance.LibraryIdentity.loaded(atf.governance.documentation.DocumentationGovernance.class);
+        atf.governance.publication.PublishedLibrary.verifyPair(project,new atf.governance.publication.PublishedLibrary.Pair(
+                role.required("coordinate").asText(),role.required("jar").asText(),role.required("pom").asText(),
+                role.required("jarSha256").asText(),role.required("pomSha256").asText()),identity);
+        assertTrue(identity.archive(),"Documentation source identity belongs to the selected shared archive");
+        var binaryRules = new java.util.EnumMap<Rule, String>(Rule.class);
+        for (var row : manifest.required("sharedRules")) {
+            String adapter = row.required("adapter").asText();
+            for (var rule : row.required("rules")) {
+                assertNull(binaryRules.put(Rule.valueOf(rule.asText()), adapter), adapter);
+            }
         }
-        assertEquals(java.util.Set.of("DocumentationDiagramGovernanceTest.java", "DocumentationStyleGovernanceTest.java",
-                "DocumentationProseGovernanceTest.java", "DynamicPathDocumentationArchitectureTest.java",
-                "DocumentationReadmeStructureGovernanceTest.java", "DocumentationGovernanceSupport.java",
-                "links/DocumentationLinkGovernanceTest.java", "links/DocumentationLocalLinks.java",
-                "links/MarkdownAnchorIndex.java"), paths);
+        assertEquals(java.util.Map.of(
+                Rule.STRUCTURE, "DocumentationReadmeStructureGovernanceTest.java",
+                Rule.STYLE, "DocumentationStyleGovernanceTest.java",
+                Rule.PROSE, "DocumentationProseGovernanceTest.java",
+                Rule.DIAGRAM, "DocumentationDiagramGovernanceTest.java",
+                Rule.LINKS, "links/DocumentationLinkGovernanceTest.java",
+                Rule.PATHS, "DynamicPathDocumentationArchitectureTest.java",
+                Rule.ARTIFACT_NAMES, "DynamicPathDocumentationArchitectureTest.java"), binaryRules);
+        assertEquals(java.util.EnumSet.allOf(Rule.class), binaryRules.keySet());
     }
     @Test void rootReadmeIntroducesArchitectureAndEvidenceBeforeTheFirstGame() throws Exception {
         String readme = Files.readString(GovernanceProject.root().resolve("README.md"));
-        int architecture = readme.indexOf("## ATF architecture");
-        int evidence = readme.indexOf("## Verification and delivery");
-        int firstGame = readme.indexOf("## First game");
+        boolean romanian = readme.contains("## Pe scurt");
+        int architecture = readme.indexOf(romanian ? "## Arhitectura ATF" : "## ATF architecture");
+        int evidence = readme.indexOf(romanian ? "## Verificare și livrare" : "## Verification and delivery");
+        int firstGame = readme.indexOf(romanian ? "## Prima partidă" : "## First game");
         assertTrue(architecture >= 0 && evidence > architecture && firstGame > evidence,
                 "Architecture and verification orient the reader before the gameplay tutorial");
     }
@@ -117,22 +166,14 @@ class DocumentationControlsTest {
         Path project = GovernanceProject.root();
         Pattern internalAlias = Pattern.compile("(?i)(?<![\\p{Alnum}])(?:atf[-_]j5|j5)(?![\\p{Alnum}])");
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
-        try (var files = Files.walk(project)) {
-            for (Path file : files.filter(Files::isRegularFile)
-                    .filter(path -> path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".md"))
-                    .filter(path -> DocumentationGovernanceSupport.isGovernedMarkdown(project, path))
-                    .toList()) {
-                String relative = project.relativize(file).toString().replace('\\', '/');
-                if (relative.startsWith(".git/") || relative.startsWith("target/")
-                        || DocumentationGovernanceSupport.isImmutableReleaseSnapshot(relative)) continue;
-                var lines = Files.readAllLines(file);
-                for (int index = 0; index < lines.size(); index++) {
-                    if (internalAlias.matcher(lines.get(index)).find()) {
-                        violations.add(DocumentationGovernanceSupport.violation("DOC-PRODUCT-NAME", project,
-                                file, index + 1, lines.get(index).trim(),
-                                "user-facing documentation names the product Rentz and does not expose its internal workspace alias",
-                                "replace the internal alias with Rentz or a product-neutral description"));
-                    }
+        for (Path file : DocumentationGovernanceSupport.governedMarkdown(project)) {
+            var lines = Files.readAllLines(file);
+            for (int index = 0; index < lines.size(); index++) {
+                if (internalAlias.matcher(lines.get(index)).find()) {
+                    violations.add(DocumentationGovernanceSupport.violation("DOC-PRODUCT-NAME", project,
+                            file, index + 1, lines.get(index).trim(),
+                            "user-facing documentation names the product Rentz and does not expose its internal workspace alias",
+                            "replace the internal alias with Rentz or a product-neutral description"));
                 }
             }
         }
@@ -143,11 +184,10 @@ class DocumentationControlsTest {
         Path project = GovernanceProject.root();
         var policy = new ObjectMapper().readTree(project.resolve("config/documentation-policy.json").toFile());
         var expected = new java.util.TreeSet<Path>();
-        var actual = new java.util.TreeSet<Path>();
+        var actual = new java.util.TreeSet<>(DocumentationGovernanceSupport.governedMarkdown(project));
         var layout = new ObjectMapper().readTree(project.resolve("config/java-source-layout.json").toFile());
         try (var walk = Files.walk(project)) {
             for (var file : walk.filter(Files::isRegularFile).toList()) {
-                if (DocumentationGovernanceSupport.isGovernedMarkdown(project, file)) actual.add(file);
                 String relative = project.relativize(file).toString().replace('\\', '/');
                 boolean excluded = false;
                 for (var entry : layout.required("excludedTrees")) {

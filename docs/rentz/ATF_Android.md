@@ -47,7 +47,9 @@ flowchart LR
 <details>
 <summary>Legendă: observarea nu înlocuiește controlul interfeței</summary>
 
-Fișierul debug este numai citit pentru sincronizare și decizie. Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native. Jurnalul privat ajunge numai la oracol și registrul expunerii, niciodată la funcția de decizie.
+- Fișierul debug este numai citit pentru sincronizare și decizie.
+- Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.
+- Jurnalul privat ajunge numai la oracol și registrul expunerii, niciodată la funcția de decizie.
 
 </details>
 

@@ -17,15 +17,22 @@
     <junit.version>5.11.0</junit.version>
     <jackson.version>2.17.2</jackson.version>
     <atf.consumer.profile>android</atf.consumer.profile>
-    <atf.core.version>1.0.0-c5</atf.core.version>
+    <atf.core.version>1.0.0-c6</atf.core.version>
+    <atf.governance-kit.version>1.0.0-g5</atf.governance-kit.version>
     <atf.reporting.version>1.0.0-j27</atf.reporting.version>
     <atf.console.version>1.0.0-c3</atf.console.version>
     <atf.mock.version>1.0.0-m3</atf.mock.version>
     <atf.testkit.version>1.0.0-k6</atf.testkit.version>
     <atf.test.heap.max>1g</atf.test.heap.max>
+    <atf.coverage.argLine></atf.coverage.argLine>
   </properties>
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>atf.api</groupId>
+        <artifactId>atf-core</artifactId>
+        <version>${atf.core.version}</version>
+      </dependency>
       <dependency>
         <groupId>com.fasterxml.jackson</groupId>
         <artifactId>jackson-bom</artifactId>
@@ -74,6 +81,16 @@
             </configuration>
           </execution>
           <execution>
+            <id>bootstrap-governance-kit</id>
+            <phase>validate</phase>
+            <goals><goal>install-file</goal></goals>
+            <configuration>
+              <file>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governance-kit.version}.jar</file>
+              <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-governance-kit-${atf.governance-kit.version}.pom</pomFile>
+              <generatePom>false</generatePom>
+            </configuration>
+          </execution>
+          <execution>
             <id>bootstrap-console-library</id>
             <phase>validate</phase>
             <goals>
@@ -115,7 +132,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <workingDirectory>${project.basedir}</workingDirectory>
-          <argLine>-Xms32m -Xmx${atf.test.heap.max} -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC</argLine>
+          <argLine>@{atf.coverage.argLine} -Xms32m -Xmx${atf.test.heap.max} -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC</argLine>
         </configuration>
       </plugin>
     </plugins>
@@ -147,4 +164,63 @@
       </plugins>
     </pluginManagement>
   </build>
+  <profiles>
+    <profile>
+      <id>code-quality</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.13</version>
+            <configuration>
+              <propertyName>atf.coverage.argLine</propertyName>
+            </configuration>
+            <executions>
+              <execution>
+                <id>collect-coverage</id>
+                <goals><goal>prepare-agent</goal></goals>
+              </execution>
+              <execution>
+                <id>write-coverage</id>
+                <phase>verify</phase>
+                <goals><goal>report</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-maven-plugin</artifactId>
+            <version>4.9.3.0</version>
+            <configuration>
+              <xmlOutput>true</xmlOutput>
+            </configuration>
+            <executions>
+              <execution>
+                <id>analyze-bytecode</id>
+                <phase>verify</phase>
+                <goals><goal>spotbugs</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-pmd-plugin</artifactId>
+            <version>3.26.0</version>
+            <configuration>
+              <includeTests>true</includeTests>
+              <targetJdk>21</targetJdk>
+            </configuration>
+            <executions>
+              <execution>
+                <id>analyze-source</id>
+                <phase>verify</phase>
+                <goals><goal>pmd</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

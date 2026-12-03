@@ -22,6 +22,10 @@
     {
       "name": "test-kit",
       "marker": "atf.testkit.assertions.RecordedAssertions"
+    },
+    {
+      "name": "governance-kit",
+      "marker": "atf.governance.LibraryIdentity"
     }
   ],
   "guides": [
@@ -30,6 +34,7 @@
     "README.Reporting.md",
     "README.Console.md",
     "README.Mock.md",
-    "README.TestKit.md"
+    "README.TestKit.md",
+    "README.Governance.md"
   ]
 }

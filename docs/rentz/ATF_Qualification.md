@@ -16,7 +16,8 @@ flowchart LR
 <details>
 <summary>Legendă: identitatea și comportamentul sunt verificări complementare</summary>
 
-Hash-ul identifică octeții declarați, nu demonstrează singur corectitudinea sau autenticitatea producătorului. Probele de comportament rulează clasele din JAR-ul efectiv, iar documentele și rezultatele istorice rămân legate de execuția lor originală.
+- Hash-ul identifică octeții declarați, nu demonstrează singur corectitudinea sau autenticitatea producătorului.
+- Probele de comportament rulează clasele din JAR-ul efectiv, iar documentele și rezultatele istorice rămân legate de execuția lor originală.
 
 </details>
 
@@ -121,7 +122,8 @@ flowchart LR
 <details>
 <summary>Legendă: declarația nu este rezultat de execuție</summary>
 
-Catalogul verifică prima relație. JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției; o legătură validă nu dovedește rularea metodei, rezolvarea parametrilor sau fidelitatea regulii față de produsul original.
+- Catalogul verifică prima relație.
+- JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției; o legătură validă nu dovedește rularea metodei, rezolvarea parametrilor sau fidelitatea regulii față de produsul original.
 
 </details>
 
@@ -193,7 +195,8 @@ flowchart LR
 <details>
 <summary>Legendă: descriptorul păstrează octeții calificați, nu îi redefinește</summary>
 
-[Listenerul](../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit. Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.
+- [Listenerul](../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
+- Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.
 
 </details>
 

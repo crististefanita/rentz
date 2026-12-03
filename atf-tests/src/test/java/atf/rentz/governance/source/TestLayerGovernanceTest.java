@@ -61,6 +61,16 @@ class TestLayerGovernanceTest {
         assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of(nativeRoot,browserRoot)));
     }
 
+    @Test void sharedInventoryRejectsEscapedEmptyAndOverlappingRootsThenAcceptsRepair(@org.junit.jupiter.api.io.TempDir java.nio.file.Path root) throws Exception {
+        var source=java.nio.file.Files.createDirectories(root.resolve("owned"));
+        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of()));
+        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of(source)));
+        assertThrows(java.io.IOException.class,()->TestSourceInventory.scan(root,List.of(root.resolve("../outside"))));
+        java.nio.file.Files.writeString(source.resolve("Case.java"),"package example; class Case { @org.junit.jupiter.api.Test void run() {} }");
+        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of(source,source)));
+        assertEquals(1,TestSourceInventory.scan(root,List.of(source)).size());
+    }
+
     @Test void qualifiedComposedAndModifierAnnotationsResolveWithoutLabelingFixtures() {
         String test = "package p; public @atf.testkit.AtfComponentTest class Case { @org.junit.jupiter.api.Test void run() {} }";
         assertEquals(List.of("atf.testkit.AtfComponentTest"), TestLayers.inspect(test, Map.of()).getFirst().layers());

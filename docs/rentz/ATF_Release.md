@@ -39,7 +39,10 @@ flowchart LR
 <details>
 <summary>Legendă: surse, dovezi și publicare</summary>
 
-Tagul identifică sursa calificată a APK-ului. Commitul editorial poate fi ulterior. O corecție de prezentare păstrează tagul, binarul și dovada originale. Validarea navigării în browser cere o probă separată.
+- Tagul identifică sursa calificată a APK-ului.
+- Commitul editorial poate fi ulterior.
+- O corecție de prezentare păstrează tagul, binarul și dovada originale.
+- Validarea navigării în browser cere o probă separată.
 
 </details>
 

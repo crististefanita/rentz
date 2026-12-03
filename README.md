@@ -51,7 +51,7 @@ flowchart LR
 - **Browser adapter.** Connects the page to the same Java session, projects public information only, and keeps the profile in the browser's local storage.
 - **Shared Card Table Browser.** Provides the adaptive shell, dialogs, and controls reused by the adapter.
 - **Rentz engine.** Owns state, legal moves, and scoring. AI policies receive only the observation allowed to the player.
-- **atf-tests.** Adds scenarios, independent oracles, and governance. It verifies the engine directly and observes the app through native Android paths. Test Kit and Reporting support assertions and evidence.
+- **atf-tests:** Adds scenarios, independent oracles, and governance; It verifies the engine directly and observes the app through native Android paths; Test Kit and Reporting support assertions and evidence.
 
 </details>
 
@@ -61,7 +61,7 @@ flowchart LR
 | [App · `rentz-lab-app/app`](rentz-lab-app/app/README.md) | Gradle module. Session, persistence, table, scores, and achievements. |
 | [Browser adapter · `atf-ui-browser`](atf-ui-browser/README.md) | Projects the Rentz session into the shared shell, with local state and visible move playback. |
 | [Verification · `atf-tests`](atf-tests/README.md) | Maven module. Rentz scenarios, offline evaluation, governance, and acceptance adapters. |
-| [ATF libraries · `lib`](lib/README.md) | JAR/POM pairs for Core, Reporting, Console, Mock, and Test Kit, with provenance checks. |
+| [ATF libraries · `lib`](lib/README.md) | Binary Core, Reporting, Console, Mock, Test Kit and Governance pairs, with local provenance checks. |
 | [UI library · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
 | [Reference app](rentz-reference/README.md) | Observation of the original app and provenance of the rules. |
 
@@ -99,6 +99,8 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 - **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/ATF_Release.md)
 
 ## Documentation
+
+[Shared governance](docs/governance/Shared_Governance.md) explains the binary mechanisms, local policy and original native acceptance.
 
 - [Rentz documentation map](docs/README.md)
 - [Offline evaluation of AI players](docs/rentz/ATF_Learning.md)

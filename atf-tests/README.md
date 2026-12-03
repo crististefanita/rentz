@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legendă: verdictul precede publicarea</summary>
 
-Test Kit păstrează rezultatul comparației efective. Publicatorul mapează fazele și valorile către API-ul bibliotecii, fără să reevalueze regula sau să implementeze un renderer.
+- Test Kit păstrează rezultatul comparației efective.
+- Publicatorul mapează fazele și valorile către API-ul bibliotecii, fără să reevalueze regula sau să implementeze un renderer.
 
 </details>
 

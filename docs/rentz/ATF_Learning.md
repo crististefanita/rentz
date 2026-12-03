@@ -41,7 +41,8 @@ flowchart LR
 <details>
 <summary>Legendă: lumi ipotetice, nu secrete ale mesei reale</summary>
 
-Politica primește `Observation`, nu `RentzMatch`, generatorul sau fișierele arenei. Simulatorul poate urmări consecințele unei distribuiri ipotetice; aceasta nu devine observație a cărților reale adverse.
+- Politica primește `Observation`, nu `RentzMatch`, generatorul sau fișierele arenei.
+- Simulatorul poate urmări consecințele unei distribuiri ipotetice; aceasta nu devine observație a cărților reale adverse.
 
 </details>
 
@@ -77,7 +78,9 @@ flowchart LR
 <details>
 <summary>Legendă</summary>
 
-Dovada folosește bugetul rămas după căutare, cu un plafon de 4.096 tranziții. Se aplică sub-jocurilor pe levate. Profilul de capturi publice rămâne separat pentru evaluare.
+- Dovada folosește bugetul rămas după căutare, cu un plafon de 4.096 tranziții.
+- Se aplică sub-jocurilor pe levate.
+- Profilul de capturi publice rămâne separat pentru evaluare.
 
 </details>
 
@@ -132,7 +135,10 @@ flowchart LR
 <details>
 <summary>Legendă: alegerea consumă o resursă viitoare, fără acces la viitorul real</summary>
 
-`fromPublicProgress` validează rotația, portofoliul, fondul, alocarea pe locuri și cumulul din registrul public. `FullMatchRollout.restore` confruntă totalurile și rejucarea mâinii curente. Lipsa istoricului complet refuză obiectivul de partidă. [Contractul registrului](ATF_Architecture.md#admiterea-scorurilor-din-registru)
+- `fromPublicProgress` validează rotația, portofoliul, fondul, alocarea pe locuri și cumulul din registrul public.
+- `FullMatchRollout.restore` confruntă totalurile și rejucarea mâinii curente.
+- Lipsa istoricului complet refuză obiectivul de partidă.
+- [Contractul registrului](ATF_Architecture.md#admiterea-scorurilor-din-registru)
 
 </details>
 
@@ -162,7 +168,8 @@ flowchart LR
 <details>
 <summary>Legendă: aceeași limită nu înseamnă același lucru consumat</summary>
 
-`RolloutBudget` numără alegerea, rejucarea publică și tranzițiile înainte din continuare. Sampling-ul, alocarea obiectelor și timpul procesorului nu sunt unități ale acestui plafon; duratele măsurate rămân vizibile separat.
+- `RolloutBudget` numără alegerea, rejucarea publică și tranzițiile înainte din continuare.
+- Sampling-ul, alocarea obiectelor și timpul procesorului nu sunt unități ale acestui plafon; duratele măsurate rămân vizibile separat.
 
 </details>
 
@@ -189,7 +196,13 @@ flowchart LR
 <details>
 <summary>Legendă: evaluarea nouă nu ajustează retrospectiv candidatul</summary>
 
-Registrul înregistrează expunerea înaintea rulării, inclusiv în caz de întrerupere. Modificarea candidatului sau numelui directorului nu redeschide distribuirile deja văzute; ele rămân disponibile pentru diagnostic, cu rolul original păstrat.
+- Registrul înregistrează expunerea înaintea rulării, inclusiv în caz de întrerupere.
+- Modificarea candidatului sau numelui directorului nu redeschide distribuirile deja văzute; ele rămân disponibile pentru diagnostic, cu rolul original păstrat.
+
+</details>
+
+<details>
+<summary>Condiții de validare</summary>
 
 Documentul registrului are schemă închisă: cheile duplicate, documentele suplimentare, tipurile coercibile și câmpurile necunoscute sunt refuzate înaintea scrierii. O intrare invalidă păstrează octeții existenți; nu declanșează resetarea registrului. [Regresiile de validare](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) confruntă fiecare refuz cu vecinul valid și cu memoria expunerilor anterioare.
 
@@ -266,7 +279,14 @@ flowchart LR
 <details>
 <summary>Legendă: identitatea așteptată nu se recapturează din rezultat</summary>
 
-[PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere. Rezultatul nu furnizează propriul reper de acceptare. Producătorul CLI verifică această frontieră înaintea publicării și păstrează verdictul în admission.json.
+- [PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
+- Rezultatul nu furnizează propriul reper de acceptare.
+- Producătorul CLI verifică această frontieră înaintea publicării și păstrează verdictul în admission.json.
+
+</details>
+
+<details>
+<summary>Implementare și verificări</summary>
 
 ```text
 Profil solicitat + protocol → setări cu bugetul experimentului
@@ -334,6 +354,14 @@ flowchart LR
 
 <details>
 <summary>Legendă: fiecare etapă deține un motiv distinct de schimbare</summary>
+
+- Progresul public validează programul și profilul.
+- Continuarea jocului și resursele de căutare au responsabilități separate.
+
+</details>
+
+<details>
+<summary>Implementare și verificări</summary>
 
 | Responsabilitate | Implementare și invariantă |
 |---|---|

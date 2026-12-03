@@ -1,0 +1,66 @@
+# Shared governance in Rentz
+
+## At a glance
+
+Rentz consumes the common governance library as a binary. Shared mechanisms inspect evidence; local policies decide what Rentz must prove. The original JUnit tests remain the acceptance authority.
+
+```mermaid
+flowchart LR
+    Policy["Local policy"] -->|selects| Gate["JUnit gate"]
+    Source["Project files"] -->|supplies| Gate
+    Gate -->|delegates| Library["Governance JAR"]
+    Library -->|returns| Findings["Actionable findings"]
+    Gate -->|records| Evidence["XML and Extent"]
+```
+
+<details>
+<summary><strong>Legend — ownership and evidence</strong></summary>
+
+- **Local policy** defines source roots, build variants, layer names and document owners.
+- **Governance JAR** owns canonical admission, syntax parsing, document checks and physical publication verification.
+- **JUnit gate** retains its test identity and original adversarial controls. A producer pass does not replace consumer acceptance.
+- **Evidence** records the executed cases. An HTML presentation does not turn an unexecuted case into a pass.
+
+</details>
+
+## Reuse and local responsibility
+
+| Concern | Shared mechanism | Rentz responsibility |
+|---|---|---|
+| Documentation | Structure, prose, style, diagrams, links and portability | Active/historical inventory, orientation headings and native owner tests |
+| Java source quality | Canonical roots, syntax facts, package checks and cohesion | Declared Maven/Android/browser builds, forbidden dependencies and Android compatibility |
+| Test discovery | Compiler admission and literal suite-selector extraction | Inherited override semantics, reviewed external bases and platform layer names |
+| Library delivery | Physical pair hashes, coordinates and exact embedded POM | Accepted publications, marker namespace, flat inventory and provenance schema |
+| Reports | The selected Reporting JAR and native JUnit evidence | Business comparisons, collection identity and original evidence authority |
+
+The inheritance graph remains a documented compatibility boundary. It models interface defaults, generic overrides, nested binary suite names and inherited annotations. Replacing it with a simpler annotation matcher would lose existing acceptance behavior.
+
+## Native checks and failure hints
+
+| Gate | A rejected example | Repair |
+|---|---|---|
+| `LibraryAdoptionTest` | A rehashed JAR embeds a different POM | Restore the exact qualified JAR/POM pair |
+| `TestLayerGovernanceTest` | Ambiguous or cyclic markers, escaped or empty roots | Repair the declaration or explicit source policy |
+| `SourceLayoutTest` | A copied documentation engine or wrong package | Delegate to the common library; restore the physical package owner |
+| `DocumentationControlsTest` | A removed link anchor or unexplained diagram legend | Repair the referenced owner and retain an explanatory legend |
+
+Failures retain stable rule IDs and file/line hints where available. Never repair a failure by deleting its oracle, accepting an empty inventory or regenerating provenance around altered bytes.
+
+## Reports and execution
+
+Extent comes from the same Reporting distribution used by the producer. Rentz adds its scenario narration and audited comparisons through its local publication adapter. Source inventory, native XML and collection receipts remain separate evidence.
+
+<details>
+<summary><strong>Run the focused Maven checks</strong></summary>
+
+From the project root, with JDK 21 and the selected physical pairs present:
+
+```powershell
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' -Dsurefire.failIfNoSpecifiedTests=false test
+```
+
+This command runs existing component and governance tests. It does not execute Android acceptance or browser E2E.
+
+</details>
+
+See the [consumer guide](../../lib/README.Governance.md), [native source policy](../../config/java-source-layout.json), [documentation rule bindings](../../config/documentation-validators.json) and [Reporting contract](../../lib/README.Reporting.md).

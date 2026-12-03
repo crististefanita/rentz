@@ -1,63 +1,77 @@
-# Biblioteci ATF
+# ATF libraries
 
-## Pe scurt
+## At a glance
 
-Java 21 și Maven; cinci JAR-uri, cu dependențele tranzitive declarate în POM. Ghidurile sunt autonome față de sursele producătorului.
+Six binary JAR/POM pairs supply reusable ATF mechanisms. JDK 21 and Maven consume their declared transitive dependencies; Rentz owns local policy and acceptance.
 
-| Ghid | Artefact, grup `atf.api` | Utilizare |
+| Guide | Artifact in `atf.api` | Responsibility |
 |---|---|---|
-| [Core](README.Core.md) | `atf-core` | HTTP, configurație, JSON și lifecycle. |
-| [Reporting](README.Reporting.md) | `atf-reporting` | Extent/fallback și dovezi auditabile. |
-| [Console](README.Console.md) | `atf-console` | Diagnostic Maven și IntelliJ. |
-| [Mock](README.Mock.md) | `atf-mock` | Componente și contracte HTTP offline. |
-| [Test Kit](README.TestKit.md) | `atf-test-kit` · audit și lifecycle JUnit neutru | Clasificare, comparații și suportul testelor. |
+| [Core](README.Core.md) | `atf-core` | HTTP, configuration, JSON and lifecycle |
+| [Reporting](README.Reporting.md) | `atf-reporting` | Extent/fallback and auditable evidence |
+| [Console](README.Console.md) | `atf-console` | Maven and IDE diagnostics |
+| [Mock](README.Mock.md) | `atf-mock` | Offline HTTP components and contracts |
+| [Test Kit](README.TestKit.md) | `atf-test-kit` | Classification, evaluated comparisons and JUnit lifecycle |
+| [Governance](README.Governance.md) | `atf-governance-kit` | Shared source, documentation and publication checks |
 
-## Integrare
+<a id="integrare"></a>
 
-1. Într-un workspace creat prin [infrastructura proiectului](../docs/rentz/ATF_Infrastructure.md), `mvn -B -ntp -N validate` instalează perechile din lib în repository-ul Maven selectat.
-2. Declarați dependența în modulul apelant; coordonatele și versiunea sunt în POM-ul alăturat JAR-ului.
-3. IntelliJ folosește același JDK și repository Maven; reîncărcați POM-ul rădăcină.
+## Integration
+
+1. Use an isolated workspace admitted by the [project infrastructure](../docs/rentz/ATF_Infrastructure.md).
+2. Bootstrap the physical pairs into the selected private Maven repository.
+3. Declare dependencies in the calling module and use the same JDK/repository for IDE import.
 
 <details>
-<summary>Consumer nou, fără reactor ATF</summary>
+<summary><strong>Bootstrap and reuse outside the ATF reactor</strong></summary>
 
-Copiați perechile JAR/POM în `lib` în proiectul nou. Din rădăcina copiei de lucru temporare, setați un repository Maven dedicat cu o cale absolută. Pentru rulări Rentz, folosiți workspace-ul și cache-ul înregistrate conform [infrastructurii proiectului](../docs/rentz/ATF_Infrastructure.md).
+From the project root:
 
 ```powershell
-$consumerMavenRepo = '<cale-absoluta-catre-cache-ul-Maven-dedicat>'
+mvn -B -ntp -N validate
+```
+
+For another consumer, copy the exact JAR/POM pairs into its `lib` directory and install them into its dedicated repository:
+
+```powershell
+$consumerMavenRepo = '<absolute-path-to-private-Maven-cache>'
 Get-ChildItem lib\*.pom | ForEach-Object {
     mvn "-Dmaven.repo.local=$consumerMavenRepo" org.apache.maven.plugins:maven-install-plugin:3.2.0:install-file "-Dfile=$([IO.Path]::ChangeExtension($_.FullName,'jar'))" "-DpomFile=$($_.FullName)" -DgeneratePom=false
-    if ($LASTEXITCODE) { throw "Instalare eșuată: $($_.Name)" }
+    if ($LASTEXITCODE) { throw "Installation failed: $($_.Name)" }
 }
 ```
 
-Declarați, de exemplu, `atf.api:atf-reporting:<versiunea din POM>` în dependențe. Folosiți scope `compile` pentru suport în `src/main` și `test` pentru `src/test`. Selectați același repository la comenzile Maven ulterioare și la importul IntelliJ.
+Use the coordinate/version from the standalone POM. Main-scope support needs compile scope; test-only wrappers use test scope. Do not copy implementation classes into the consumer.
 
 </details>
 
-## Identitate și verificare
+<a id="identitate-și-verificare"></a>
 
-- O singură pereche JAR/POM per bibliotecă, indexul și cele cinci ghiduri, direct în lib.
-- În ATF, pom.xml selectează versiunile; config/library-provenance.json păstrează hash-urile și originea.
-- [Poarta adopției](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) verifică perechile, proveniența și CodeSource; fiecare consumator califică propriul profil și classpath într-un workspace înregistrat.
+## Identity and acceptance
 
-## Alegerea verificării minime
+- Keep one selected JAR/POM pair per library, this index and the six guides directly in `lib`.
+- The root POM selects versions; [provenance](../config/library-provenance.json) binds physical bytes and origin.
+- The [adoption gate](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) checks physical pairs and actual loaded classes.
+- Producer qualification and Rentz acceptance are separate. A rehashed archive cannot conceal a different embedded POM.
 
-| Bibliotecă | Punctul de pornire | Contractul observabil |
+<a id="alegerea-verificării-minime"></a>
+
+## Minimum observable check
+
+| Library | Start with | Observe |
 |---|---|---|
-| Core | [Exemplul minim](README.Core.md#exemplu-minim) | Construirea URL-ului și păstrarea preciziei JSON. |
-| Reporting | [Exemplul minim](README.Reporting.md#exemplu-minim) | Publicarea încheiată, urmată de propagarea comparației eșuate. |
-| Console | [Exemplul minim](README.Console.md#exemplu-minim) | Mesaj vizibil sau consolă dezactivată, după politica explicită. |
-| Mock | [Exemplul minim](README.Mock.md#exemplu-minim) | Configurația și cererea produc răspunsul ori fallback-ul declarat. |
-| Test Kit | [Exemplul minim](README.TestKit.md#exemplu-minim) | Comparație evaluată o dată, PASS/FAIL și cauza JUnit păstrate. |
+| Core | [Minimal example](README.Core.md#exemplu-minim) | URL construction and exact JSON decimals |
+| Reporting | [Minimal example](README.Reporting.md#exemplu-minim) | Completed publication and propagated failed comparison |
+| Console | [Minimal example](README.Console.md#exemplu-minim) | Visible diagnostics or explicitly disabled output |
+| Mock | [Minimal example](README.Mock.md#exemplu-minim) | Configured response or declared fallback |
+| Test Kit | [Minimal example](README.TestKit.md#exemplu-minim) | One evaluation, preserved PASS/FAIL and JUnit cause |
+| Governance | [Local guide](README.Governance.md) | Original negative refusal followed by an accepted repair |
 
-Verificați întâi compilarea pe perechile fizice JAR/POM, apoi comportamentul fragmentului. Contractele aplicației, transportul real și prezentarea interactivă se califică separat în consumer.
+<a id="mentenanță-și-feedback"></a>
 
-## Mentenanță și feedback
+## Maintenance and feedback
 
-Producătorul ATF deține codul, testele native și împachetarea. [Manifestul de proveniență](../config/library-provenance.json) identifică sursa și octeții livrați. [Feedbackul local](../docs/feedback/README.md#biblioteci-comune) descrie datele necesare pentru transfer.
+The producer owns implementation, native tests and packaging. Rentz reports the selected coordinate, hashes, reproduction, observed result and acceptance criterion through [local feedback](../docs/feedback/README.md#biblioteci-comune).
 
 <a id="shared-library-source"></a>
 
-> **Sursa bibliotecilor:** [Catalog · ATF J0](https://github.com/crististefanita/atf_j0/blob/HEAD/lib/README.md).
-> POM-ul, proveniența și testele acestui proiect stabilesc versiunea consumată și acceptanța locală.
+The [producer catalog](https://github.com/crististefanita/atf_j0/blob/main/lib/README.md) explains common ownership. The local POM, provenance and tests determine the consumed version and acceptance.

@@ -71,7 +71,8 @@ class TestChangeGovernanceTest {
     }
 
     static boolean protectedPath(String path) {
-        return path.equals("pom.xml") || path.endsWith("/pom.xml")
+        return path.equals("config/library-adoption.json") || path.equals("atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java") || path.equals("atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java") || path.equals("atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java") || path.equals("atf-tests/src/main/java/atf/rentz/discovery/TestHierarchy.java") || path.equals("atf-tests/src/main/java/atf/rentz/discovery/AnnotationGraph.java")
+                || path.equals("pom.xml") || path.endsWith("/pom.xml")
                 || path.contains("/src/test/") || path.equals("config/test-collections.json")
                 || path.equals("config/java-source-layout.json") || path.equals("config/documentation-policy.json")
                 || path.equals("config/documentation-validators.json")

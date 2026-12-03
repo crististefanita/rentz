@@ -4,23 +4,12 @@ import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.JavacTask;
-import java.io.IOException;
-import java.net.URI;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
-import javax.tools.Diagnostic;
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaFileObject;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.JavaCompiler;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
 
 /** Syntax-only JDK parsing; no compilation, annotation processing or application-class loading. */
 final class JavaTestDeclarations {
@@ -66,46 +55,26 @@ final class JavaTestDeclarations {
 
     static Parser open() { return new Parser(); }
 
-    /** One inspection owns the file manager; each source still gets a fresh task and diagnostics. */
+    /** Shared compiler admission; local projection preserves inherited-method signatures. */
     static final class Parser implements AutoCloseable {
-        private final JavaCompiler compiler;
-        private final StandardJavaFileManager manager;
-        private boolean closed;
+        private final atf.governance.jvm.JavaSourceParser delegate = new atf.governance.jvm.JavaSourceParser();
 
-        private Parser() {
-            compiler = ToolProvider.getSystemJavaCompiler();
-            if (compiler == null) throw new IllegalStateException("GOV-JDK: source governance requires a full JDK");
-            manager = compiler.getStandardFileManager(null, Locale.ROOT, null);
-        }
+        Unit parse(String source) { return describe(delegate.parse(source)); }
 
-        Unit parse(String source) {
-            if (closed) throw new IllegalStateException("GOV-JAVA-PARSE: parser is closed");
-            var diagnostics = new DiagnosticCollector<JavaFileObject>();
-            var input = new SimpleJavaFileObject(URI.create("string:///Governed.java"), JavaFileObject.Kind.SOURCE) {
-                @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) { return source; }
-            };
-            try {
-                var task = (JavacTask) compiler.getTask(null, manager, diagnostics,
-                        List.of("-proc:none", "--class-path", "", "--processor-path", ""), null, List.of(input));
-                CompilationUnitTree tree = task.parse().iterator().next();
-                var errors = diagnostics.getDiagnostics().stream().filter(value -> value.getKind() == Diagnostic.Kind.ERROR).toList();
-                if (!errors.isEmpty()) {
-                    var first = errors.getFirst();
-                    throw new IllegalArgumentException("GOV-JAVA-SYNTAX: line " + first.getLineNumber()
-                            + ", column " + first.getColumnNumber() + ": " + first.getMessage(Locale.ROOT));
-                }
-                return describe(tree);
-            } catch (IOException failure) {
-                throw new IllegalStateException("GOV-JAVA-PARSE: cannot inspect source", failure);
+        List<Unit> parseAll(List<String> sources) {
+            if (sources.isEmpty()) throw new IllegalArgumentException("TEST-INVENTORY: empty source inventory");
+            var snapshots = new LinkedHashMap<java.nio.file.Path, String>();
+            for (int i = 0; i < sources.size(); i++) {
+                snapshots.put(java.nio.file.Path.of("Source" + i + ".java"), sources.get(i));
             }
+            return delegate.parseSources(snapshots).stream().map(JavaTestDeclarations::describe).toList();
         }
 
-        @Override public void close() {
-            if (closed) return;
-            closed = true;
-            try { manager.close(); }
-            catch (IOException failure) { throw new IllegalStateException("GOV-JAVA-PARSE: cannot close parser", failure); }
-        }
+        @Override public void close() { delegate.close(); }
+    }
+
+    static List<Unit> parseAll(List<String> sources) {
+        try (var parser = open()) { return parser.parseAll(sources); }
     }
 
     private static Unit describe(CompilationUnitTree tree) {
@@ -121,12 +90,18 @@ final class JavaTestDeclarations {
             else if (imports.putIfAbsent(name.substring(name.lastIndexOf('.') + 1), name) != null)
                 throw new IllegalArgumentException("GOV-ANNOTATION-AMBIGUOUS: duplicate type import");
         }
-        var types = tree.getTypeDecls().stream().filter(ClassTree.class::isInstance)
-                .map(ClassTree.class::cast).map(JavaTestDeclarations::describe).toList();
+        var shared = atf.governance.jvm.JavaTestDeclarations.describe(tree, Set.of(
+                "SelectPackages", "SelectClasses", "IncludeTags", "IncludeEngines", "IncludeClassNamePatterns",
+                "ExcludeTags", "ExcludePackages", "ExcludeClassNamePatterns"));
+        var types = new ArrayList<Type>();
+        int ordinal = 0;
+        for (var declaration : tree.getTypeDecls()) if (declaration instanceof ClassTree type) {
+            types.add(describe(type, shared.types().get(ordinal++)));
+        }
         return new Unit(owner, Map.copyOf(imports), List.copyOf(wildcards), header.toString(), types);
     }
 
-    private static Type describe(ClassTree tree) {
+    private static Type describe(ClassTree tree, atf.governance.jvm.JavaTestDeclarations.Type shared) {
         var annotations = tree.getModifiers().getAnnotations().stream().map(value -> value.getAnnotationType().toString()).toList();
         var methods = new ArrayList<Method>();
         var nested = new ArrayList<Type>();
@@ -137,14 +112,14 @@ final class JavaTestDeclarations {
                         variables(method.getTypeParameters()), Set.copyOf(method.getModifiers().getFlags()),
                         method.getModifiers().getAnnotations().stream().map(value -> value.getAnnotationType().toString()).toList(),
                         method.getBody() != null));
-            else if (member instanceof ClassTree type) nested.add(describe(type));
+            else if (member instanceof ClassTree type) nested.add(describe(type, shared.nested().get(nested.size())));
         }
         var parents = new ArrayList<String>();
         if (tree.getExtendsClause() != null) parents.add(tree.getExtendsClause().toString());
         tree.getImplementsClause().forEach(parent -> parents.add(parent.toString()));
         return new Type(tree.getSimpleName().toString(), tree.getKind(), Set.copyOf(tree.getModifiers().getFlags()),
                 annotations, List.copyOf(methods), List.copyOf(nested), tree.getKind() == Tree.Kind.ANNOTATION_TYPE ? tree.toString() : "",
-                selectors(tree), List.copyOf(parents), variables(tree.getTypeParameters()));
+                shared.selectors(), List.copyOf(parents), variables(tree.getTypeParameters()));
     }
 
     private static Map<String, String> variables(List<? extends com.sun.source.tree.TypeParameterTree> parameters) {
@@ -160,24 +135,4 @@ final class JavaTestDeclarations {
         return tree.toString();
     }
 
-    private static Map<String, List<String>> selectors(ClassTree tree) {
-        var result = new LinkedHashMap<String, List<String>>();
-        for (var annotation : tree.getModifiers().getAnnotations()) {
-            String name = annotation.getAnnotationType().toString().replaceAll(".*\\.", "");
-            if (!Set.of("SelectPackages", "SelectClasses", "IncludeTags", "IncludeEngines",
-                    "IncludeClassNamePatterns", "ExcludeTags", "ExcludePackages", "ExcludeClassNamePatterns").contains(name)) continue;
-            var values = new ArrayList<String>();
-            for (var argument : annotation.getArguments()) selectorValues(argument, values);
-            if (result.put(name, List.copyOf(values)) != null) throw new IllegalArgumentException("Duplicate suite selector: " + name);
-        }
-        return Map.copyOf(result);
-    }
-    private static void selectorValues(com.sun.source.tree.ExpressionTree expression, List<String> values) {
-        if (expression instanceof com.sun.source.tree.AssignmentTree named) selectorValues(named.getExpression(), values);
-        else if (expression instanceof com.sun.source.tree.NewArrayTree array) {
-            if (array.getInitializers() != null) array.getInitializers().forEach(value -> selectorValues(value, values));
-        } else if (expression instanceof com.sun.source.tree.LiteralTree literal && literal.getValue() instanceof String value) values.add(value);
-        else if (expression instanceof com.sun.source.tree.MemberSelectTree member && member.getIdentifier().contentEquals("class")) values.add(member.getExpression().toString());
-        else throw new IllegalArgumentException("Suite selector requires explicit string or class literals: " + expression);
-    }
 }

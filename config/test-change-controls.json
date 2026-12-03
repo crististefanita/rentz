@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "base": "1e8841ea78c267bddc43df7ee8e1af744f5fda9d",
+  "base": "b548f5853375931e7018e6c9a80e0040501214bb",
   "controls": [
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -153,34 +153,34 @@
       "criterion": "The rendered empty slot is centered without affecting played faces; achievements retain readable width, visible title/pagination/close controls, scroll only the long list, and reset that list on page navigation."
     },
     {
-      "proof": "LibraryAdoptionTest and component-suite Extent.",
-      "reason": "Resolve immutable producer provenance from the configuration inventory instead of the project root.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "atf-tests/src/test/java/atf/rentz/libraries/LibraryAdoption.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Library adoption governance",
-      "sha256": "1b0e54744af243b9f703606f620287ba3299712011961125d51e0028d29768a3",
-      "criterion": "Library adoption still verifies every pinned JAR/POM byte, producer input and loaded class origin using config/library-provenance.json."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "e89c9b4aa236ceff21becba7e91c6c43ffe647c3b4d768b13935d09f2ad7bda8",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
-      "proof": "mvn -pl atf-tests -am test \"-Dtest=LibraryAdoptionTest,LibraryUsageTest,ComponentSuiteExtentReportTest\"",
-      "reason": "Guard the canonical config location and ensure root provenance is absent without weakening mutation checks. Read the expected Reporting coordinate independently from the root POM instead of a retired version literal.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "atf-tests/src/test/java/atf/rentz/libraries/LibraryAdoptionTest.java",
-      "expires": "2026-12-07",
+      "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "J0 library adoption in Rentz",
-      "sha256": "744325e2e42dd1861e5cd823e50e6a30de1762b41dc1f838b067613be86f761b",
-      "criterion": "Canonical config provenance exists and root provenance is absent; exactly one root Reporting version selects the expected coordinate. Hash, ownership, physical origin, embedded POM, catalog escape and source-shadow mutation checks remain rejected."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "d7ccd97df0a013a3fac0fea959493d49d71f052bc3b5b25bff6f5fe499fae367",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
-      "proof": "TestChangeGovernanceTest and infrastructure component Extent.",
-      "reason": "Keep exact review requirements for protected paths and the browser score-action adapter controls.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Test change governance",
-      "sha256": "c42f38af26d802f252fd8d491aeef5081a492c9367776d958f63f54e9a1a4365",
-      "criterion": "The browser score-action renderer, CSS and verifier require current exact-hash controls; missing, expired or changed-byte reviews fail governance."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "8d1db97d50bbe450ff7c9428e95dd9ece72ecc984361e364646fb6019781ba4b",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -193,14 +193,14 @@
       "criterion": "Keep the historical document index in the docs snapshot without copying retired Whist executable sources."
     },
     {
-      "proof": "LibraryAdoptionTest and component-suite Extent against the current ATF library set.",
-      "reason": "Refresh the canonical provenance inventory for the verified J0 library versions now consumed by the project.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "config/library-provenance.json",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Library adoption governance",
-      "sha256": "0f58db048658ba823e6597e90fd53e66e6ba134b6899ea1d7ca116733422a451",
-      "criterion": "JAR and POM identities, source inputs, producer attestations, and loaded class origins remain checked against the pinned inventory."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "b6183c0f67e1449bde64f8b55d341893fe18502fff2fb83b76f7fce94965d702",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
       "proof": "Git old-path SHA equals config copy SHA; LibraryAdoptionTest asserts absence at root.",
@@ -213,14 +213,14 @@
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
     },
     {
-      "proof": "DocumentationControlsTest and full component-suite Extent.",
-      "reason": "Keep the main README English architecture and verification path ahead of the first-game guide while scanning active docs for internal aliases.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "564aa47223cf55f724e5645cb7c52735489439755e93c76f5b135c79744c38cf",
-      "criterion": "The English main guide keeps its ordered architecture/verification/tutorial sections; active Markdown contains no internal workspace alias."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "e4374e44b57a20d932397840695b91f89d4d716e8d79d2105e9207d5944b68fc",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -243,14 +243,14 @@
       "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
-      "proof": "LibraryAdoptionTest and the full offline component-suite Extent.",
-      "reason": "Align the Maven consumer coordinates with the current verified Core, Reporting, Console, Mock, and Test Kit libraries.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
       "path": "pom.xml",
-      "expires": "2027-01-31",
+      "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "ATF library adoption",
-      "sha256": "ddb68d2caec39a1ce4d64dc7837aeb50c6a0f312465f72a41d51407b1bd03728",
-      "criterion": "The root POM selects the same pinned coordinates whose JAR/POM bytes and class origins are verified by LibraryAdoptionTest."
+      "owner": "Rentz shared governance adoption",
+      "sha256": "c4f3114c1fcbff59f58bd52cd0fb75fbc808a92e67837c1c118ef7d17cd3c49a",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
@@ -363,14 +363,14 @@
       "criterion": "The verifier accepts exactly one The game or Jocul section with the qualified APK then browser links; release documentation remains outside, and duplicates, redirects, stale/suffixed APK links or extra README copy are rejected."
     },
     {
-      "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire inactive Whist verification paths and retain Git provenance for the historical material.",
       "path": "config/documentation-policy.json",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz workspace governance",
-      "sha256": "7b61b1519645081fe455adf27f3632d6e2f224ab3c3a191fe83f5300b32dc148",
-      "criterion": "Pin the historical document after its retired runner link points to the exact Git revision."
+      "sha256": "de5d9c02f260b99fbdc9e3d01010056e3a4f1f95d8682cd5a61d4201fdfeaa48"
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -561,6 +561,234 @@
       "owner": "Rentz workspace governance",
       "sha256": "e71ad54d8e2d2f3998a1e5bf873a1324196fdc337e873ac10afb326910c75daf",
       "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
+    },
+    {
+      "path": "atf-tests/pom.xml",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "3040b9c32b4eb36548c4530274331db1d03fb6e412d1982a658010fcc066177b"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/AnnotationGraph.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "c55c3e56c3cdc80108d6502b2ff4e624d399e06df7726865e2acd80f543773eb"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "5bac1ba8ddc915f83a1e8912aa7c6858df3b213d83eefc647cbe7f26720bdc25"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestHierarchy.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "3cd308cf135467924c0478655831e4800e9674241292f2a4748df2bf5349965a"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "6d779cfc5988f2ba4e02dc4f42c0d1d5addd4142d9c285f614b671689ec008aa"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "f9dd1dadd7af11789e35ed8b8b3360bf211ae856e32570811c5cd54c249b96a1"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "9b0c6b9b9376edbe52952815bc47451bf29402e0a2f00e375a3dc4cfb6f6f2ae"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "b6dd2329bf227fccc6cbc5d2294254b0072254943cdc1ff54b37f44ce6fad16f"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "75258b870b24bb18e51253aea5a037f28d65329ae3901917fcd5b9ad2830c240"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "222926400b80f58bf41be7d528b34b68c3f859933e020cc0b963dcfa0c1b0cf8"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "f3710cf5f4b4799171a87fc75e1eae9d21c3d3ba9043d562f0763fb68dd7fa3c"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "c534f09320fd4049b0ce333902d2aaee1f80ac612d5d174942487e3425089967"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationStyleGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "a655bfe75f5e806529811d23bdfc78b212ef4310f263a9c42edd69cd323f5ed7"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DynamicPathDocumentationArchitectureTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "917e2bb8b6806a5899d559136146104f72133b1cb9207e7a5dce18d766d9065c"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLinkGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "e0a2699a3fb44757833b9a5cec8f112446f2a92b07e3253f7398f86ace4dd1b5"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLocalLinks.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": true
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/MarkdownAnchorIndex.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": true
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "1232a304427761c1f34c8da18f38075d1e0f0f904d06097a0addb2612ec9d585"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/reporting/ReportNarrativeGovernanceTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "90ca626664c158f72b5594912ad7a4e4b3773281efe2b0f182115afe6459837c"
+    },
+    {
+      "path": "config/documentation-validators.json",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "c7a1ec487ac8de0430f84941264c89c8fed153f7e5a9603beca373fe6acd36c0"
+    },
+    {
+      "path": "config/library-adoption.json",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "12a99d03316d758a8dfcdeda741b0450a8e4df45c632fbd3d6dcef679ecd3ceb"
+    },
+    {
+      "path": "scripts/TestSourceInventory.psm1",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "8b8fc442c5eb33b0d2d2d45e702d8cd785bd6e2957b354ebbf677b9dd78146f8"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutPolicyTest.java",
+      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
+      "owner": "Rentz shared governance adoption",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "sha256": "4922826c4f6c8641f0d046a42900d7859b0fef06f3a423d0e95481160affb89b"
     }
   ]
 }

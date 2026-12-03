@@ -48,7 +48,9 @@ flowchart LR
 <details>
 <summary>Legendă: salvarea reproductibilă nu este intrarea jucătorului</summary>
 
-Fișierul privat conține seed-ul și comenzile acceptate, necesare restaurării. Politica primește numai observația permisă; în build-ul debug, aceeași proiecție poate fi citită de adaptorul de acceptanță. Un fișier incompatibil este păstrat, fără resetare automată.
+- Fișierul privat conține seed-ul și comenzile acceptate, necesare restaurării.
+- Politica primește numai observația permisă; în build-ul debug, aceeași proiecție poate fi citită de adaptorul de acceptanță.
+- Un fișier incompatibil este păstrat, fără resetare automată.
 
 </details>
 

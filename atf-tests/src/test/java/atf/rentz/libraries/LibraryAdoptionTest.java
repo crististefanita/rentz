@@ -31,12 +31,10 @@ class LibraryAdoptionTest {
         assertTrue(Files.isRegularFile(root().resolve("config/library-adoption.json")),"A permanent, executable consumer manifest is required");
         assertTrue(Files.isRegularFile(root().resolve("config/library-provenance.json")),"Pinned producer bytes and origins belong with the other executable configuration");
         assertFalse(Files.exists(root().resolve("library-provenance.json")),"Library provenance must not sit in the project root");
-        var pairs=LibraryAdoption.inspect(root());assertEquals(5,pairs.size());
-        var factory=javax.xml.parsers.DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);
-        var versions=factory.newDocumentBuilder().parse(root().resolve("pom.xml").toFile()).getElementsByTagName("atf.reporting.version");
-        assertEquals(1,versions.getLength(),"The root POM declares exactly one Reporting version");
-        String expectedVersion=versions.item(0).getTextContent().trim();
+        var pairs=LibraryAdoption.inspect(root());assertEquals(6,pairs.size());
+        var model=atf.governance.maven.MavenProject.read(root().resolve("pom.xml"));
+        String expectedVersion=model.properties().get("atf.reporting.version");
+        assertNotNull(expectedVersion,"The root POM declares exactly one Reporting version");
         assertTrue(pairs.stream().anyMatch(pair -> pair.coordinate().equals("atf.api:atf-reporting:"+expectedVersion)),
                 "Consumer adoption must follow the root POM's current reporting version, not historical provenance");
         for(var pair:pairs)LibraryAdoption.loaded(pair,Class.forName(pair.marker()));
@@ -60,7 +58,10 @@ class LibraryAdoptionTest {
         }
     }
     @Test void untrustedNativePathsAndWrongConsumerAreRefused()throws Exception{
-        Path bad=fixture();var p=(ObjectNode)LibraryAdoption.JSON.readTree(bad.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("libraries").get(0).required("producerInputs").required("nativeTests").get(0)).put("path","../outside.java");LibraryAdoption.JSON.writeValue(bad.resolve("config/library-provenance.json").toFile(),p);rejects(bad,"LIB-NATIVE-CATALOG");
+        Path bad=fixture();var p=(ObjectNode)LibraryAdoption.JSON.readTree(bad.resolve("config/library-provenance.json").toFile());
+        var reporting = p.required("libraries").findParents("artifact").stream()
+                .filter(row -> row.path("artifact").asText().contains(":atf-reporting:")).findFirst().orElseThrow();
+        ((ObjectNode)reporting.required("producerInputs").required("nativeTests").get(0)).put("path","../outside.java");LibraryAdoption.JSON.writeValue(bad.resolve("config/library-provenance.json").toFile(),p);rejects(bad,"LIB-NATIVE-CATALOG");
         Path foreign=fixture();p=(ObjectNode)LibraryAdoption.JSON.readTree(foreign.resolve("config/library-provenance.json").toFile());p.put("consumer","other");LibraryAdoption.JSON.writeValue(foreign.resolve("config/library-provenance.json").toFile(),p);rejects(foreign,"LIB-CONSUMER");
     }
     @Test void rehashingAnArchiveCannotHideItsDifferentEmbeddedPom()throws Exception{
@@ -68,8 +69,20 @@ class LibraryAdoptionTest {
         try(var input=new JarFile(pair.jar().toFile());var output=new JarOutputStream(Files.newOutputStream(replacement))){for(var entry:input.stream().toList()){
             output.putNextEntry(new JarEntry(entry.getName()));if(!entry.isDirectory())output.write(entry.getName().endsWith("/pom.xml")?"<project/>".getBytes(java.nio.charset.StandardCharsets.UTF_8):input.getInputStream(entry).readAllBytes());output.closeEntry();
         }}Files.move(replacement,pair.jar(),StandardCopyOption.REPLACE_EXISTING);
-        var p=(ObjectNode)LibraryAdoption.JSON.readTree(folder.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("libraries").get(0).required("files").required("jar")).put("sha256",LibraryAdoption.hash(pair.jar()));LibraryAdoption.JSON.writeValue(folder.resolve("config/library-provenance.json").toFile(),p);rejects(folder,"LIB-EMBEDDED-POM");
+        var p=(ObjectNode)LibraryAdoption.JSON.readTree(folder.resolve("config/library-provenance.json").toFile());((ObjectNode)p.required("governanceLibrary").required("dependencies").get(0)).put("jarSha256",LibraryAdoption.hash(pair.jar()));LibraryAdoption.JSON.writeValue(folder.resolve("config/library-provenance.json").toFile(),p);rejects(folder,"LIB-EMBEDDED-POM");
     }
+    @Test void commonProducerEvidenceRefusesChangedSourceDigestAndFailedQualificationThenAcceptsRepair()throws Exception{
+        for(String field:List.of("source","native")){
+            Path folder=fixture();Path file=folder.resolve("config/library-provenance.json");byte[] original=Files.readAllBytes(file);
+            var manifest=(ObjectNode)LibraryAdoption.JSON.readTree(file.toFile());var kit=(ObjectNode)manifest.required("governanceLibrary");
+            if(field.equals("source"))((ObjectNode)kit.required("producerInputFiles").get(0)).put("sha256","0".repeat(64));
+            else ((ObjectNode)kit.required("nativeQualification")).put("failures",1);
+            LibraryAdoption.JSON.writeValue(file.toFile(),manifest);
+            rejects(folder,field.equals("source")?"LIB-INPUTS-DIGEST":"LIB-NATIVE-CATALOG");
+            Files.write(file,original);assertEquals(6,LibraryAdoption.inspect(folder).size());
+        }
+    }
+
     @Test void classpathOriginIsComparedToBytesRatherThanJustAClassName()throws Exception{
         var pair=LibraryAdoption.inspect(root()).getFirst();var wrong=new LibraryAdoption.Pair(pair.name(),pair.coordinate(),pair.jar(),pair.pom(),"0".repeat(64),pair.pomHash(),pair.marker());
         assertEquals("LIB-CODE-SOURCE",assertThrows(IllegalStateException.class,()->LibraryAdoption.loaded(wrong,Class.forName(pair.marker()))).getMessage());

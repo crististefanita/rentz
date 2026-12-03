@@ -6,7 +6,8 @@
   ],
   "activeFiles": [
     "docs/README.md",
-    "docs/history/contract-whist/README.md"
+    "docs/history/contract-whist/README.md",
+    "docs/governance/Shared_Governance.md"
   ],
   "historyRoot": "docs/history/contract-whist",
   "retention": {
