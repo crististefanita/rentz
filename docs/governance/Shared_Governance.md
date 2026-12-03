@@ -1,0 +1,66 @@
+# Guvernanța comună în Rentz
+
+## Pe scurt
+
+Rentz consumă biblioteca comună de guvernanță în format binar. Mecanismele comune inspectează dovezile; politicile locale stabilesc ce trebuie să demonstreze Rentz. Testele JUnit originale rămân autoritatea acceptanței.
+
+```mermaid
+flowchart LR
+    Policy["Politică locală"] -->|selectează| Gate["Poartă JUnit"]
+    Source["Fișiere proiect"] -->|furnizează| Gate
+    Gate -->|deleagă| Library["JAR guvernanță"]
+    Library -->|returnează| Findings["Constatări utile"]
+    Gate -->|înregistrează| Evidence["XML și Extent"]
+```
+
+<details>
+<summary><strong>Legendă — responsabilități și dovezi</strong></summary>
+
+- **Politica locală** definește rădăcinile surselor, variantele de build, numele nivelurilor și proprietarii documentelor.
+- **JAR-ul de guvernanță** deține admiterea canonică, parsarea sintactică, verificările documentelor și ale distribuției fizice.
+- **Poarta JUnit** își păstrează identitatea testului și controalele adverse originale. Trecerea producătorului nu înlocuiește acceptanța consumatorului.
+- **Dovezile** înregistrează cazurile executate. Prezentarea HTML nu transformă un caz neexecutat în succes.
+
+</details>
+
+## Reutilizare și responsabilitate locală
+
+| Domeniu | Mecanism comun | Responsabilitate Rentz |
+|---|---|---|
+| Documentație | Structură, proză, stil, diagrame, legături și portabilitate | Inventar activ/istoric, titluri de orientare și teste native ale proprietarilor |
+| Calitatea surselor Java | Rădăcini canonice, fapte sintactice, pachete și coeziune | Build-uri Maven/Android/browser declarate, dependențe interzise și compatibilitate Android |
+| Descoperirea testelor | Admiterea compilatorului și extragerea selectorilor literali | Semantica suprascrierilor moștenite, baze externe revizuite și niveluri de platformă |
+| Livrarea bibliotecilor | Hash-uri ale perechilor, coordonate și POM încorporat exact | Distribuții acceptate, namespace marker, inventar plat și schema provenienței |
+| Rapoarte | JAR-ul Reporting selectat și dovezile JUnit native | Comparații de business, identitatea colecției și autoritatea dovezii originale |
+
+Graful moștenirii rămâne o limită documentată de compatibilitate. Modelează metode implicite din interfețe, suprascrieri generice, nume binare ale suitelor imbricate și adnotări moștenite. Înlocuirea lui cu o potrivire simplă a adnotărilor ar pierde comportamente existente de acceptanță.
+
+## Verificări native și indicații la eșec
+
+| Poartă | Exemplu refuzat | Reparație |
+|---|---|---|
+| `LibraryAdoptionTest` | Un JAR cu hash recalculat încorporează alt POM | Restabiliți perechea JAR/POM calificată exactă |
+| `TestLayerGovernanceTest` | Markeri ambigui ori ciclici, rădăcini evadate ori goale | Reparați declarația sau politica explicită a surselor |
+| `SourceLayoutTest` | Motor de documentație copiat sau pachet greșit | Delegați bibliotecii comune; restabiliți proprietarul fizic al pachetului |
+| `DocumentationControlsTest` | Ancoră eliminată sau legendă fără explicații | Reparați proprietarul referit și păstrați o legendă explicativă |
+
+Eșecurile păstrează ID-uri stabile de regulă și indicații de fișier/linie unde sunt disponibile. Nu reparați un eșec eliminând oracolul, acceptând un inventar gol ori regenerând proveniența în jurul unor octeți modificați.
+
+## Rapoarte și execuție
+
+Extent provine din aceeași distribuție Reporting folosită de producător. Rentz adaugă narațiunea scenariilor și comparațiile auditabile prin adaptorul local de publicare. Inventarul surselor, XML-ul nativ și recipisele colecției rămân dovezi separate.
+
+<details>
+<summary><strong>Rulați verificările Maven țintite</strong></summary>
+
+Din rădăcina proiectului, cu JDK 21 și perechile fizice selectate prezente:
+
+```powershell
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' -Dsurefire.failIfNoSpecifiedTests=false test
+```
+
+Comanda rulează teste existente de componentă și guvernanță. Nu execută acceptanța Android ori E2E în browser.
+
+</details>
+
+Consultați [ghidul consumatorului](../../lib/README.Governance.md), [politica nativă a surselor](../../config/java-source-layout.json), [asocierile regulilor de documentație](../../config/documentation-validators.json) și [contractul Reporting](../../lib/README.Reporting.md).

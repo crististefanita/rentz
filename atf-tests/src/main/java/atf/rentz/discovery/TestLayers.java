@@ -20,8 +20,7 @@ public final class TestLayers {
     public static Map<String, String> annotations(List<String> sources) {
         var result = new HashMap<String, String>();
         try (var parser = JavaTestDeclarations.open()) {
-            for (String source : sources) {
-                var unit = parser.parse(source);
+            for (var unit : parser.parseAll(sources)) {
                 for (var type : unit.types()) collect(type, unit, unit.packageName(), result);
             }
         }

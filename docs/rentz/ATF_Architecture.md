@@ -17,7 +17,8 @@ flowchart LR
 <details>
 <summary>Legendă: actorul și oracolul au intrări distincte</summary>
 
-Motorul deține distribuirea completă. Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
+- Motorul deține distribuirea completă.
+- Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
 
 </details>
 
@@ -95,7 +96,8 @@ flowchart LR
 <details>
 <summary>Legendă: fixture-ul aparține constructorului și oracolului</summary>
 
-Fiecare loc are opt cărți, iar reuniunea lor este exact pachetul mesei, fără duplicate sau cărți lipsă. Copiile sunt imuabile; actorul nu primește obiectul distribuirii și nu vede cărți prin alegerea pe nevăzute.
+- Fiecare loc are opt cărți, iar reuniunea lor este exact pachetul mesei, fără duplicate sau cărți lipsă.
+- Copiile sunt imuabile; actorul nu primește obiectul distribuirii și nu vede cărți prin alegerea pe nevăzute.
 
 </details>
 

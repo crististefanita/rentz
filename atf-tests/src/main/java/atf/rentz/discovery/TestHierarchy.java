@@ -21,7 +21,7 @@ final class TestHierarchy {
 
     TestHierarchy(List<String> sources, Map<String, String> metadata, Set<String> approved) {
         this.approved = Set.copyOf(approved);
-        units = sources.stream().map(JavaTestDeclarations::parse).toList();
+        units = JavaTestDeclarations.parseAll(sources);
         for (var unit : units) {
             String prefix = unit.packageName().isEmpty() ? "" : unit.packageName() + ".";
             for (var type : unit.types()) collect(type, unit, prefix, prefix);
@@ -30,6 +30,8 @@ final class TestHierarchy {
         metadata.forEach(graph::putIfAbsent);
         annotations = new AnnotationGraph(graph);
     }
+    JavaTestDeclarations.Unit unit(int source) { return units.get(source); }
+
     private void collect(JavaTestDeclarations.Type type, JavaTestDeclarations.Unit unit, String prefix, String binaryPrefix) {
         String name = prefix + type.name();
         String binaryName = binaryPrefix + type.name();

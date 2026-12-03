@@ -51,7 +51,7 @@ flowchart LR
 - **Adaptor browser.** Conectează pagina locală la aceeași sesiune Java, proiectează numai informația publică și păstrează profilul în stocarea locală a browserului.
 - **Card Table Browser comun.** Oferă shell-ul adaptiv, dialogurile și controalele reutilizate de adaptor.
 - **Motor Rentz.** Deține starea, mutările legale și scorul. Politicile AI primesc observația permisă jucătorului.
-- **atf-tests.** Adaugă scenarii, oracole independente și guvernanță. Verifică motorul direct și observă aplicația prin traseul Android nativ. Test Kit și Reporting susțin aserțiunile și dovezile.
+- **atf-tests:** Adaugă scenarii, oracole independente și guvernanță; Verifică motorul direct și observă aplicația prin traseul Android nativ; Test Kit și Reporting susțin aserțiunile și dovezile.
 
 </details>
 
@@ -61,7 +61,7 @@ flowchart LR
 | [Aplicație · `rentz-lab-app/app`](rentz-lab-app/app/README.md) | Modul Gradle. Sesiune, persistență, masă, scor și realizări. |
 | [Adaptor browser · `atf-ui-browser`](atf-ui-browser/README.md) | Proiectează sesiunea Rentz în shell-ul comun, cu stare locală și playback vizibil al mutărilor. |
 | [Verificare · `atf-tests`](atf-tests/README.md) | Modul Maven. Scenarii Rentz, evaluare offline, guvernanță și adaptoare de acceptanță. |
-| [Biblioteci ATF · `lib`](lib/README.md) | Perechi JAR/POM pentru Core, Reporting, Console, Mock și Test Kit, cu verificări de proveniență. |
+| [Biblioteci ATF · `lib`](lib/README.md) | Perechi JAR/POM pentru Core, Reporting, Console, Mock, Test Kit și Governance, cu verificări de proveniență. |
 | [Bibliotecă UI · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Repository Maven local folosit de Gradle pentru dependențele de produs. |
 | [Aplicația de referință](rentz-reference/README.md) | Observarea aplicației originale și proveniența regulilor. |
 
@@ -99,6 +99,8 @@ Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerSh
 - **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/ATF_Release.md)
 
 ## Documentație
+
+[Guvernanța comună](docs/governance/Shared_Governance.md) explică mecanismele binare, politica locală și acceptanța nativă originală.
 
 - [Harta documentației Rentz](docs/README.md)
 - [Evaluarea offline a jucătorilor AI](docs/rentz/ATF_Learning.md)

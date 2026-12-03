@@ -23,6 +23,30 @@ function Get-RentzInventoryClassIdentity {
         [IO.Path]::GetRelativePath($Classes,$_.FullName)+'='+((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash)
     })-join'|')
 }
+function Get-RentzGovernanceDependencies {
+    param([Parameter(Mandatory)][string]$Owner)
+    $root=[IO.Path]::GetFullPath($Owner)
+    $manifest=Get-Content -Raw -LiteralPath (Join-Path $root 'config/library-provenance.json')|ConvertFrom-Json -Depth 100
+    $kit=$manifest.governanceLibrary
+    if($null-eq$kit-or$kit.coordinate-cnotmatch'^atf[.]api:atf-governance-kit:[A-Za-z0-9_.-]+$'){throw 'TEST-INVENTORY: explicit Governance publication required'}
+    $core=@($kit.dependencies|Where-Object{$_.coordinate-cmatch'^atf[.]api:atf-core:[A-Za-z0-9_.-]+$'})
+    if($core.Count-ne1){throw 'TEST-INVENTORY: exactly one selected Core dependency required'}
+    $rows=@()
+    foreach($descriptor in @($kit,$core[0])){
+        $parts=$descriptor.coordinate.Split(':')
+        $files=@{}
+        foreach($extension in @('jar','pom')){
+            $relative='lib/'+$parts[1]+'-'+$parts[2]+'.'+$extension
+            $hash=$descriptor.($extension+'Sha256')
+            if($descriptor.$extension-cne$relative-or$relative.Contains('..')-or$hash-cnotmatch'^[0-9a-f]{64}$'){throw 'TEST-INVENTORY: canonical pinned dependency pair required'}
+            $file=Join-Path $root $relative
+            if(-not(Test-Path -LiteralPath $file -PathType Leaf)-or(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()-cne$hash){throw 'TEST-INVENTORY: selected dependency bytes differ from provenance'}
+            $files[$extension]=$file
+        }
+        $rows+=[pscustomobject]@{coordinate=$descriptor.coordinate;jar=$files.jar;pom=$files.pom;jarRelative=$descriptor.jar;pomRelative=$descriptor.pom;jarSha256=$descriptor.jarSha256;pomSha256=$descriptor.pomSha256}
+    }
+    return ,$rows
+}
 function Get-RentzSourceInventory {
     param([Parameter(Mandatory)][string]$ProjectRoot,[Parameter(Mandatory)]$Layout,
           [string]$InventorySourceRoot=(Split-Path -Parent $PSScriptRoot),
@@ -36,7 +60,9 @@ function Get-RentzSourceInventory {
         if(-not(Test-Path -LiteralPath $file -PathType Leaf)){throw "TEST-INVENTORY: implementation source absent: $name"}
         [pscustomobject]@{name=$name;path=$file;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash}
     })
-    $key=$JavaHome+'|'+(($sourceRows|ForEach-Object{$_.name+'='+$_.sha256})-join'|')
+    $dependencies=Get-RentzGovernanceDependencies -Owner $InventorySourceRoot
+    $dependencyClasspath=($dependencies|ForEach-Object{$_.jar})-join[IO.Path]::PathSeparator
+    $key=$JavaHome+'|'+(($sourceRows|ForEach-Object{$_.name+'='+$_.sha256})-join'|')+'|'+(($dependencies|ForEach-Object{$_.coordinate+'='+$_.jarSha256+'='+$_.pomSha256})-join'|')
     if($null-eq$script:InventoryBootstrap-or$script:InventoryBootstrap.key-ne$key){
         $work=New-AtfWorkspace -Kind governance -ProjectRoot $owner
         New-Item -ItemType Directory "$work/source","$work/classes","$work/runtime"|Out-Null
@@ -44,7 +70,7 @@ function Get-RentzSourceInventory {
             Copy-Item -LiteralPath $row.path -Destination (Join-Path "$work/source" $row.name)
             if((Get-FileHash -LiteralPath (Join-Path "$work/source" $row.name)).Hash-ne$row.sha256){throw 'TEST-INVENTORY: implementation changed while copying'}
         }
-        $compile=@('-J-Xmx256m',('-J-Djava.io.tmpdir='+$work+'/runtime'),'-proc:none','--release','21','-encoding','UTF-8','-d',"$work/classes")+@($sourceRows|ForEach-Object{Join-Path "$work/source" $_.name})
+        $compile=@('-J-Xmx256m',('-J-Djava.io.tmpdir='+$work+'/runtime'),'-proc:none','--release','21','-encoding','UTF-8','-cp',$dependencyClasspath,'-d',"$work/classes")+@($sourceRows|ForEach-Object{Join-Path "$work/source" $_.name})
         Invoke-RentzInventoryProcess -Executable (Join-Path $JavaHome 'bin/javac.exe') -CommandArgs $compile -Runtime "$work/runtime"|Set-Content "$work/compile.log" -Encoding utf8NoBOM
         $script:InventoryBootstrap=[pscustomobject]@{key=$key;work=$work;classes="$work/classes";identity=(Get-RentzInventoryClassIdentity "$work/classes");sources=$sourceRows}
     }
@@ -64,7 +90,14 @@ function Get-RentzSourceInventory {
     if(-not$sourceBuilds.Count){throw 'TEST-INVENTORY: no declared source roots'}
     $bridgeRows=@(foreach($build in $sourceBuilds) {
         $roots=@($build.Group|ForEach-Object{[string]$_.role+'='+[string]$_.path})+$external
-        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'),'-cp',$bootstrap.classes,'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
+        $bindings=@('-Drentz.governance.libraryOwner='+[IO.Path]::GetFullPath($InventorySourceRoot))
+        for($index=0;$index-lt$dependencies.Count;$index++){
+            $dependency=$dependencies[$index]
+            foreach($field in @('coordinate','jarRelative','pomRelative','jarSha256','pomSha256')){
+                $bindings+=('-Drentz.governance.dependency.'+$index+'.'+$field+'='+$dependency.$field)
+            }
+        }
+        $command=@('-Xmx256m','-XX:ActiveProcessorCount=2',('-Djava.io.tmpdir='+$bootstrap.work+'/runtime'))+$bindings+@('-cp',($bootstrap.classes+[IO.Path]::PathSeparator+$dependencyClasspath),'atf.rentz.discovery.TestSourceInventory',[IO.Path]::GetFullPath($ProjectRoot))+$roots
         $output=Invoke-RentzInventoryProcess -Executable (Join-Path $JavaHome 'bin/java.exe') -CommandArgs $command -Runtime ($bootstrap.work+'/runtime')
         $buildLines=@(($output.TrimEnd([char[]]@([char]10,[char]13)))-split [Environment]::NewLine)
         if(-not$buildLines.Count-or$buildLines[0]-cne'ATF-TEST-INVENTORY-2'){throw 'TEST-INVENTORY: bridge protocol absent'}
@@ -77,6 +110,6 @@ function Get-RentzSourceInventory {
         $file=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($cells[0]))
         [pscustomobject]@{file=$file;name=$cells[1];executable=($cells[2]-ceq'true');concrete=($cells[3]-ceq'true');nested=($cells[4]-ceq'true');kind=$cells[5];layers=@(if($cells[6]){$cells[6].Split(',')});suites=@(if($cells[7]){$cells[7].Split(',')});caseClasses=@(if($cells[8]){$cells[8].Split(',')})}
     })
-    return [pscustomobject]@{entries=$entries;implementationSources=$sourceRows;bootstrap=$bootstrap.work}
+    return [pscustomobject]@{entries=$entries;implementationSources=$sourceRows;bootstrap=$bootstrap.work;dependencies=$dependencies}
 }
 Export-ModuleMember -Function Get-RentzSourceInventory

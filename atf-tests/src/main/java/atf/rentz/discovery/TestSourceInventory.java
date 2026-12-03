@@ -22,36 +22,34 @@ public final class TestSourceInventory {
                                    java.util.Set<String> externalNonTestBases) throws IOException {
         var files = new ArrayList<Path>();
         var checked = new java.util.HashSet<Path>();
+        if (roots.isEmpty()) throw new IllegalArgumentException("TEST-INVENTORY: declared source roots required");
+        var admitted = new ArrayList<atf.governance.sources.SourceRoot>();
         for (Path source : roots) {
             Path absolute = source.toAbsolutePath().normalize();
-            if (!absolute.startsWith(project.toAbsolutePath().normalize()) || !Files.isDirectory(absolute)) {
-                throw new IllegalArgumentException("TEST-INVENTORY: missing or escaped source root " + source);
-            }
-            Files.walkFileTree(absolute, new java.nio.file.SimpleFileVisitor<>() {
-                @Override public java.nio.file.FileVisitResult preVisitDirectory(Path directory, java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
-                    if (Files.isSymbolicLink(directory) || !directory.toAbsolutePath().normalize().equals(directory.toRealPath())) {
-                        throw new IOException("TEST-INVENTORY: linked source directory");
-                    }
-                    return java.nio.file.FileVisitResult.CONTINUE;
-                }
-                @Override public java.nio.file.FileVisitResult visitFile(Path file, java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
-                    if (Files.isSymbolicLink(file) || !file.toAbsolutePath().normalize().equals(file.toRealPath())) throw new IOException("TEST-INVENTORY: linked source file");
-                    if (file.toString().endsWith(".java")) {
-                        files.add(file);
-                        if (testRoots.stream().map(p -> p.toAbsolutePath().normalize()).anyMatch(absolute::equals)) checked.add(file);
-                    }
-                    return java.nio.file.FileVisitResult.CONTINUE;
-                }
-            });
+            String relative = project.toAbsolutePath().normalize().relativize(absolute).toString().replace('\\', '/');
+            Path directory = atf.governance.sources.SourceRoot.resolveDirectory(project, relative);
+            var declared = new atf.governance.sources.SourceRoot(project.toAbsolutePath().normalize(), directory,
+                    testRoots.stream().map(p -> p.toAbsolutePath().normalize()).anyMatch(absolute::equals));
+            admitted.add(declared);
         }
-        if (files.stream().distinct().count() != files.size()) throw new IllegalArgumentException("TEST-INVENTORY: overlapping source roots");
+        try {
+            atf.governance.sources.SourceInventory.requireDistinctRoots(project, admitted);
+        } catch (IOException invalid) {
+            throw new IllegalArgumentException("TEST-INVENTORY: invalid source-root ownership", invalid);
+        }
+        for (var source : admitted) {
+            var enrolled = atf.governance.sources.SourceInventory.files(source.directory());
+            files.addAll(enrolled);
+            if (source.test()) checked.addAll(enrolled);
+        }
+        if (files.isEmpty()) throw new IllegalArgumentException("TEST-INVENTORY: empty Java source inventory");
         var sources = new ArrayList<String>();
         for (Path file : files) sources.add(Files.readString(file));
         var hierarchy = new TestHierarchy(sources, java.util.Map.of(), externalNonTestBases);
         var result = new ArrayList<Entry>();
         for (int index = 0; index < files.size(); index++) {
             String source = sources.get(index);
-            var unit = JavaTestDeclarations.parse(source);
+            var unit = hierarchy.unit(index);
             var inspections = hierarchy.inspect(index, checked.contains(files.get(index)));
             for (var inspection : inspections) {
                 String top = inspection.name().split("\\.")[0];
@@ -69,6 +67,15 @@ public final class TestSourceInventory {
     /** Versioned TSV bridge; source paths are Base64, so whitespace cannot alter row boundaries. */
     public static void main(String[] args) throws Exception {
         if (args.length < 2) throw new IllegalArgumentException("TEST-INVENTORY: project and declared roots required");
+        Path owner=Path.of(System.getProperty("rentz.governance.libraryOwner",args[0])).toAbsolutePath().normalize();
+        var anchors=List.of(atf.governance.sources.SourceInventory.class,atf.core.files.AtfJavaSourceReferences.class);
+        for(int index=0;index<anchors.size();index++){
+            String prefix="rentz.governance.dependency."+index+".";
+            var pair=new atf.governance.publication.PublishedLibrary.Pair(
+                    System.getProperty(prefix+"coordinate",""),System.getProperty(prefix+"jarRelative",""),
+                    System.getProperty(prefix+"pomRelative",""),System.getProperty(prefix+"jarSha256",""),System.getProperty(prefix+"pomSha256",""));
+            atf.governance.publication.PublishedLibrary.verifyPair(owner,pair,atf.governance.LibraryIdentity.loaded(anchors.get(index)));
+        }
         Path project = Path.of(args[0]).toAbsolutePath().normalize();
         var roots = new ArrayList<Path>();
         var tests = new java.util.HashSet<Path>();

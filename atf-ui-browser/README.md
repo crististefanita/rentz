@@ -18,7 +18,8 @@ flowchart LR
 <details>
 <summary>Legendă</summary>
 
-Cartea și actorul ajung la browser prin observația publică. Sesiunea este proprietarul stării partidei.
+- Cartea și actorul ajung la browser prin observația publică.
+- Sesiunea este proprietarul stării partidei.
 
 </details>
 
@@ -99,7 +100,8 @@ sequenceDiagram
 <details>
 <summary>Legendă</summary>
 
-Săgețile punctate întorc observațiile publice. Așteptarea fixează ritmul redării cărților AI, iar scorul confirmat încheie mâna.
+- Săgețile punctate întorc observațiile publice.
+- Așteptarea fixează ritmul redării cărților AI, iar scorul confirmat încheie mâna.
 
 </details>
 
@@ -137,7 +139,8 @@ flowchart LR
 <details>
 <summary>Legendă</summary>
 
-Duratele provin din `TrickCollectionMotion`, aceeași bibliotecă folosită de Android. Secvența Rentz rămâne distinctă: păstrează șirurile pe masă și folosește sosirea finală, fără colectare de levate.
+- Duratele provin din `TrickCollectionMotion`, aceeași bibliotecă folosită de Android.
+- Secvența Rentz rămâne distinctă: păstrează șirurile pe masă și folosește sosirea finală, fără colectare de levate.
 
 </details>
 
