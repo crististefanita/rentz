@@ -293,24 +293,24 @@
       "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
     },
     {
-      "proof": "DocumentationNativeFlowTest and full component-suite Extent.",
-      "reason": "Validate the English release-flow statement in README while retaining the Romanian claim in the detailed guides.",
+      "proof": "DocumentationNativeFlowTest and native documentation qualification",
+      "reason": "Read the single visible native release claim in either published language through the shared Markdown reader.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlow.java",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "d1e71b011b74f1001f56e25385e58e44b512bf1e783eedcfda92a3362debd985",
-      "criterion": "The main README and Romanian operational guides each make exactly one accurate release-flow claim matching the runner and RAG."
+      "owner": "Rentz executable documentation",
+      "sha256": "896df787b828519f87283bb76789117c75930ba7fa701a7a489b0831b7cb9802",
+      "criterion": "Match runner count and opener. Reject mixed-language duplicates, malformed claims and fence-only examples. Restoring one visible localized claim passes."
     },
     {
-      "proof": "DocumentationNativeFlowTest and full component-suite Extent.",
-      "reason": "Cover English overview claims and preserve the Romanian native-flow wording used by detailed guides.",
+      "proof": "DocumentationNativeFlowTest and native documentation qualification",
+      "reason": "Read the single visible native release claim in either published language through the shared Markdown reader.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "70a95cc5c368af094aecc1edb727f043e4d92d5c47f569473650bdf3cb9e3ab6",
-      "criterion": "Component fixtures accept the correct language-specific claim and reject incorrect counts, first games, fenced claims, and duplicates."
+      "owner": "Rentz executable documentation",
+      "sha256": "44f140e93a13735b2e5c089198a22d3ad954f498e96b176b30966be31a218e2a",
+      "criterion": "Match runner count and opener. Reject mixed-language duplicates, malformed claims and fence-only examples. Restoring one visible localized claim passes."
     },
     {
       "proof": "ReleaseGovernanceTest and the full offline infrastructure Extent.",
