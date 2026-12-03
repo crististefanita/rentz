@@ -63,11 +63,16 @@ class TestLayerGovernanceTest {
 
     @Test void sharedInventoryRejectsEscapedEmptyAndOverlappingRootsThenAcceptsRepair(@org.junit.jupiter.api.io.TempDir java.nio.file.Path root) throws Exception {
         var source=java.nio.file.Files.createDirectories(root.resolve("owned"));
-        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of()));
-        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of(source)));
-        assertThrows(java.io.IOException.class,()->TestSourceInventory.scan(root,List.of(root.resolve("../outside"))));
+        for (var roots : java.util.List.of(List.<java.nio.file.Path>of(), List.of(source))) {
+            var empty = assertThrows(java.io.IOException.class, () -> TestSourceInventory.scan(root, roots));
+            assertTrue(empty.getMessage().contains("GOV-SOURCE-INVENTORY-EMPTY"));
+        }
+        var escaped = assertThrows(IllegalArgumentException.class,
+                () -> TestSourceInventory.scan(root, List.of(root.resolve("../outside"))));
+        assertTrue(escaped.getMessage().contains("TEST-INVENTORY: missing or escaped source root"));
         java.nio.file.Files.writeString(source.resolve("Case.java"),"package example; class Case { @org.junit.jupiter.api.Test void run() {} }");
-        assertThrows(IllegalArgumentException.class,()->TestSourceInventory.scan(root,List.of(source,source)));
+        var overlap = assertThrows(IllegalArgumentException.class, () -> TestSourceInventory.scan(root, List.of(source, source)));
+        assertTrue(overlap.getMessage().contains("GOV-SOURCE-OVERLAP"));
         assertEquals(1,TestSourceInventory.scan(root,List.of(source)).size());
     }
 
