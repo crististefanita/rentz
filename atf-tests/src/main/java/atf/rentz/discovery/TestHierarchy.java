@@ -26,7 +26,7 @@ final class TestHierarchy {
             String prefix = unit.packageName().isEmpty() ? "" : unit.packageName() + ".";
             for (var type : unit.types()) collect(type, unit, prefix, prefix);
         }
-        var graph = new HashMap<>(TestLayers.annotations(sources));
+        var graph = new HashMap<>(TestLayers.annotationSources(units));
         metadata.forEach(graph::putIfAbsent);
         annotations = new AnnotationGraph(graph);
     }
