@@ -127,10 +127,27 @@ class SourceLayoutTest {
         try (var analysis = JavaSourceContext.analyze(root, List.of(file))) {
             assertTrue(LegacyImplementationRules.inspect(analysis, DOCUMENTATION_OWNERSHIP).isEmpty());
         }
+
+        Path binding = root.resolve("atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java");
+        Files.createDirectories(binding.getParent());
+        Files.writeString(binding, """
+                package atf.rentz.bindings;
+                class TestVerification {
+                    Object parser() { return javax.tools.ToolProvider.getSystemJavaCompiler(); }
+                }
+                """);
+        try (var analysis = JavaSourceContext.analyze(root, List.of(binding))) {
+            var findings = LegacyImplementationRules.inspect(analysis, DOCUMENTATION_OWNERSHIP);
+            assertEquals(List.of("GOV-LEGACY-FACADE"), findings.stream().map(LegacyImplementationRules.Finding::code).toList());
+            assertEquals(root.relativize(binding), findings.getFirst().file());
+            assertFalse(findings.getFirst().hint().isBlank());
+        }
     }
 
     private static LegacyImplementationRules.Profile documentationOwnership() {
         return LegacyImplementationRules.Profile.consumer(List.of(
+                facade("atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java", "atf.rentz.bindings.TestVerification",
+                        "atf.governance.jvm.JavaSourceParser"),
                 facade("atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java", "atf.rentz.discovery.JavaTestDeclarations",
                         "atf.governance.jvm.JavaSourceParser", "atf.governance.jvm.JavaTestDeclarations"),
                 facade("atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java", "atf.rentz.discovery.TestSourceInventory",

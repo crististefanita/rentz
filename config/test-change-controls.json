@@ -645,12 +645,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The Rentz binding facade must invoke the published JavaSourceParser; the previous local compiler route produces a diagnostic with the physical source and a repair hint.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "79e2f47827c41eac1595e4502171c167ff2086e89f2861ec3474acce81498a56"
+      "sha256": "57c95c87a662c38617d18fe9f20c997237c80ebce5a52737c08d73429bc2e1e9"
     },
     {
       "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
