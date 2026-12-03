@@ -370,7 +370,7 @@
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "de5d9c02f260b99fbdc9e3d01010056e3a4f1f95d8682cd5a61d4201fdfeaa48"
+      "sha256": "3ef297e9b8d479c87911d5293597e146eeb263dd9a8a12c6e0a0382dd8cdef38"
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
