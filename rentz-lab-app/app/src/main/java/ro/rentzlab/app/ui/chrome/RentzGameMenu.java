@@ -3,6 +3,7 @@ package ro.rentzlab.app.ui.chrome;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
 import ro.cardtable.ui.menu.TableMenuContent;
 import ro.rentzlab.app.ui.copy.RentzText;
 
@@ -39,6 +40,12 @@ public final class RentzGameMenu {
         others.add(new TableMenuContent.Item("rankings", copy.highestScores(), actions.scores()));
         others.add(new TableMenuContent.Item("home", copy.mainMenu(), actions.home()));
         return TableMenuContent.historyFirst(copy.history(), actions.history(), others);
+    }
+
+    public static boolean select(BooleanSupplier current, Runnable action) {
+        if (!current.getAsBoolean()) return false;
+        action.run();
+        return true;
     }
 
     private RentzGameMenu() { }
