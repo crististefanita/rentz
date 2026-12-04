@@ -1,112 +1,118 @@
-# Transferul mecanismelor de testare și învățare
+<a id="transferul-mecanismelor-de-testare-și-învățare"></a>
+# Reusing test and learning mechanisms
 
-Ghidul explică ce a preluat Rentz și ce poate reutiliza un joc nou. Echipa jocului deține regulile, oracolele și promovarea politicilor; bibliotecile comune oferă infrastructura de verificare și publicare.
+This guide explains what Rentz adopted and what another game can reuse. Each game team owns its rules, oracles and policy promotion. Shared libraries supply verification and reporting.
 
-## Ce reutilizăm
+<a id="ce-reutilizăm"></a>
+## Reusable mechanisms
 
-| Mecanism | Reutilizare | Limită |
+| Mechanism | Reuse | Scope |
 |---|---|---|
-| Biblioteci comune | Perechi fizice JAR/POM și proveniență păstrate. | API JVM de testare; nu se introduce în runtime-ul Android al jocului. |
-| Test Kit | Clasificare, comparații evaluate, lifecycle și port de publicare. | Așteptarea și semantica domeniului aparțin testului Rentz. |
-| Publicare | Același API și stil Extent. | Publicator nou, fără tipuri de licitație sau scor Whist. |
-| Izolare | Copie temporară, cache și rezultate externe. | Identități și spațiu de date Rentz proprii. |
-| Prezentare | Coordonare, accesibilitate și separarea modelului de controale. | Un consumator validează separat modelul ecranului și dispozitivele sale. |
+| Shared libraries | Preserve physical JAR/POM pairs and provenance. | The JVM testing API stays outside the game's Android runtime. |
+| Test Kit | Classification, evaluated comparisons, lifecycle and the publication interface. | The Rentz test owns the expected value and its meaning. |
+| Reporting | The same API and Extent style. | A game-specific publisher can implement its own bidding and scoring vocabulary. |
+| Isolation | A disposable checkout, cache and external results. | Rentz owns its data directory and input identities. |
+| Presentation | Coordination, accessibility and separation between the model and controls. | Each consumer verifies its own screen model and devices. |
 
-Proiectul nu copiază motorul Whist, algoritmul aplicației originale sau activele ei. Cartela de punctaj, atuul, licitația și seriile sunt concepte ale altui domeniu și nu intră implicit în modelul Rentz.
+The Whist engine, the original app's algorithm and its assets remain with their owners. Scorecards, trump, bidding and sequences from another game require an explicitly defined Rentz rule before adoption.
 
-## Lecții aplicate
+<a id="lecții-aplicate"></a>
+## Lessons applied
 
 ```mermaid
 flowchart LR
-    OBS[Observație] -->|primește statut| CLAIM[Afirmație]
-    CLAIM -->|definește| CASE[Componentă independentă]
-    CASE -->|califică| MODEL[Model de domeniu]
-    MODEL -->|permite| ADAPTER[Adaptor de produs]
+    OBS[Observation] -->|given a status| CLAIM[Claim]
+    CLAIM -->|defines| CASE[Independent component]
+    CASE -->|qualifies| MODEL[Domain model]
+    MODEL -->|enables| ADAPTER[Product adapter]
 ```
 
 <details>
-<summary>Legendă: infrastructura comună nu confirmă o regulă nouă</summary>
+<summary>Legend · Shared infrastructure and game-specific rules</summary>
 
-- Kitul și biblioteca păstrează comparația evaluată.
-- Regula și oracolul se definesc în noul domeniu; aceeași prezentare HTML nu implică aceeași legalitate sau aceeași semnificație a scorului.
+- Test Kit and Reporting preserve the evaluated comparison.
+- The new domain defines its own rules and oracle. The same HTML can display different scoring and legal moves.
 
 </details>
 
-- Declarația autorului, observația și ipoteza au stări separate înaintea implementării.
-- Profilul YAML executabil, manifestul regulilor și catalogul observațiilor parțiale au consumatori și limite distincte; necunoscutul nu devine implicit zero sau valoare de preset.
-- Politica primește observație, nu obiectul sesiunii cu mâinile adverse.
-- Istoricul public păstrează actorul și contextul acțiunii, astfel încât inferența să nu piardă informația după închiderea levatei.
-- O comandă refuzată păstrează starea; închiderea și următoarea distribuire sunt operații distincte.
-- O distribuire controlată validează întregul pachet și înlocuiește numai distribuirea declarată; datele oracolului nu intră în observația politicii.
-- Rezolvarea unei referințe din manifest nu echivalează cu execuția testului sau confirmarea semantică a regulii; fiecare are calificare proprie.
-- Testele JVM și API-urile Android se califică separat; versiunea limbajului nu stabilește disponibilitatea metodei pe dispozitiv.
-- Captura folosește cale nouă și confirmarea producerii ei; codul de ieșire zero nu autorizează reutilizarea unui XML anterior.
-- Identitatea dependenței și accesul concurent sunt contracte distincte: un cache comun nu se rescrie cât timp un proces folosește JAR-urile sale, iar classpath-ul exclude intrările goale implicite.
-- O sesiune reproductibilă poate folosi seed și comenzi acceptate, fără ca aceste informații private să intre în decizia actorului. Restaurarea cere aceeași identitate de schemă, profil și politică; compatibilitatea nu se presupune după o schimbare de reguli.
-- Observarea stării debug poate sincroniza un test, dar nu înlocuiește interacțiunea: butoanele și cărțile sunt acționate prin interfață, iar oracolul citește separat jurnalul privat.
-- Protocolul dintre procese păstrează caracterele Unicode independent de consola gazdei. Etichetele transportate în JSON folosesc escape-uri Unicode și sunt confruntate după decodare înainte de controlul interfeței.
-- Progresul monitorizat folosește checkpointuri numerotate și imuabile. Cititorii nu concurează cu rescrierea unui singur fișier, iar datele de monitorizare nu înlocuiesc receipt-ul final al testului.
+- Classify the author's statement, an observation and a hypothesis separately before implementation.
+- The executable YAML profile, rule manifest and partial-observation catalog have different readers and limits. An unknown value remains unknown until evidence supports a value or preset.
+- The policy receives the player's observation. Opponents' hands stay in the session.
+- Public history retains the player and action context, so inference can still use them after a trick closes.
+- A refused command preserves state. Closing a hand and dealing again are separate operations.
+- A controlled deal checks the entire deck and replaces only the declared deal. Oracle data stays outside the policy's observation.
+- Resolving a manifest reference, executing its test and confirming the rule's meaning each require their own evidence.
+- Qualify JVM tests and Android APIs separately. The Java language version does not establish device method availability.
+- Capture evidence at a fresh path and verify it was produced. A zero exit code alone cannot justify reusing an earlier XML.
+- Verify dependency identity and concurrent access independently. A process using cached JARs retains those bytes throughout its run. Reject implicit empty classpath entries.
+- A reproducible session can retain the seed and accepted commands privately. Restoration checks schema, profile and policy identity, including compatibility after rule changes.
+- Debug observation can synchronize a check. Exercise buttons and cards through their controls while the oracle reads the private log independently.
+- The interprocess protocol preserves Unicode independently of the host console. JSON carries escaped labels. Compare their decoded values before operating the UI.
+- Monitor progress with numbered, immutable checkpoints. Readers can observe them without racing a single overwritten file. The final test receipt owns the result.
 
-## Ce cere un consumator nou
+<a id="ce-cere-un-consumator-nou"></a>
+## Requirements for another game
 
-| Lecție strategică reutilizabilă | Aplicare în alt joc |
+| Reusable strategy principle | Applying it in another game |
 |---|---|
-| Obiectiv înainte de ponderi | Separați punctele medii, probabilitatea modelată de victorie și resursele rămase; numiți explicit orizontul. |
-| Viitor ipotetic comun | Comparați alternativele pe aceleași scenarii fezabile, fără acces la viitorul real al simulatorului. |
-| Memorie publică suficientă | Reconstruiți progresul și resursele consumate dintr-un registru imuabil; nu transmiteți jurnalul privat politicii. |
-| Orizont lung cu model finit | Testați separat reconstrucția și calitatea continuării; o simulare mai lungă poate agrava eroarea modelului. |
-| Unitate experimentală | Agregați pozițiile corelate înaintea intervalului de incertitudine; o rotație nu este o distribuire nouă. |
-| Dreptul de a refuza promovarea | Păstrați reperul, lotul rezervat și rezultatele negative; o implementare corectă nu implică progres strategic. |
-| Control la aceeași poziție | Înlocuiți numai actorul evaluat; o masă uniform mai slabă nu este termenul de comparație pentru progresul versiunii noi. |
-| Model propriu și advers | Rafinarea continuării proprii nu rescrie implicit comportamentul adversarilor; declarați și testați ambele roluri. |
-| Limită și consum | Numărați lucrul reproductibil și măsurați timpul separat; același plafon nu dovedește același cost consumat. |
-| Dovadă înainte de sampling | O frontieră demonstrabilă public poate închide o decizie; păstrați incertitudinea unde premisa nu este confirmată. |
-| Oprire fără favorizare | Confirmați un scenariu numai după toate alternativele; o evaluare incompletă nu justifică preferința pentru prima opțiune. |
+| Objective before weights | Distinguish average points, modeled win probability and remaining resources. Name the horizon. |
+| Common hypothetical future | Compare choices on the same feasible scenarios while keeping the simulator's actual future hidden. |
+| Sufficient public memory | Rebuild progress and consumed resources from an immutable ledger. Keep the private log away from the policy. |
+| Long horizon, finite model | Test state reconstruction separately from continuation quality. A longer simulation can amplify model error. |
+| Experimental unit | Aggregate correlated positions before estimating uncertainty. A rotation reuses the same deal. |
+| Declining promotion | Preserve the reference, reserved evaluation set and negative results. Correct implementation still requires evidence of strategic improvement. |
+| Control in the same seat | Replace only the player under evaluation. An entire table of weaker opponents changes the comparison. |
+| Own and opponent models | Define and test both roles. Refining the evaluated player's continuation leaves the opponent model under its own policy. |
+| Limit and consumption | Count reproducible work and measure duration separately. Identical limits can produce different actual costs. |
+| Proof before sampling | A bound established from public evidence can settle a choice. Preserve uncertainty when its premise is unconfirmed. |
+| Unbiased stopping | Commit a scenario only after evaluating all alternatives. An incomplete evaluation gives the first choice no priority. |
 
-Definiți pachetul, regulile, rolurile, observația, acțiunile, terminarea și unitățile scorului înaintea reutilizării interfeței. Configurația testării primește rădăcină și inventar explicite; căile sau modulele proiectului-sursă nu devin precondiții ascunse.
+Define the deck, rules, roles, observations, actions, termination and score units before reusing the interface. Supply an explicit root and inventory to test configuration. Consumers can then work independently of the source project's paths and modules.
 
-| Regim | Identitate și limită |
+| Regime | Identity and scope |
 |---|---|
-| Generare | Joc, variantă, generator, profil, seed și poziții; același seed din alt joc nu identifică aceeași distribuție. |
-| Primă distribuire explicită | Identitatea fixture-ului și seed-ul continuării se păstrează separat; comparația politicilor nu editează rezultatele. |
-| Evaluare rezervată | O partidă văzută nu devine rezervată prin schimbarea numelui directorului. |
-| Progres strategic | O stare controlată permite comparație reproductibilă; calificarea cere și evaluare pe date noi. |
+| Generation | Include game, variant, generator, profile, seed and positions. Identical seeds in different games can produce different deals. |
+| Explicit first deal | Keep fixture identity and continuation seed separate. A policy comparison preserves the observed results. |
+| Reserved evaluation | A deal already seen remains exposed even after its directory is renamed. |
+| Strategic progress | Controlled states provide reproducibility. Qualification also needs fresh evaluation data. |
 
-## Aplicare la Hold’em
+<a id="aplicare-la-holdem"></a>
+## Applying the approach to Hold’em
 
-Folosiți regulile Hold’em pentru a defini observația actorului și oracolul de decontare. Începeți cu verificări mici înaintea partidelor pereche.
+Use Hold’em rules to define player observations and the settlement oracle. Start with small cases before playing paired matches.
 
-- Observația actorului expune mâna proprie, masa, stivele, acțiunile și istoricul textual.
-- Arena locală invocă politica actorului din observația lui, cu seed și buget controlate.
+- The player's observation exposes their hand, the board, stacks, actions and textual history.
+- The local arena calls each player's policy with that player's observation, controlled seed and budget.
 
 ```mermaid
 flowchart LR
-    RULES[Reguli confirmate] -->|definesc| ENGINE[Motor și oracol independent]
-    ENGINE -->|proiectează| VIEW[Observația actorului]
-    VIEW -->|alimentează| POLICY[Politică și buget]
-    POLICY -->|se compară în| ARENA[Arena cu loturi separate]
-    ARENA -->|decide| GATE[Promovare sau păstrarea reperului]
+    RULES[Confirmed rules] -->|define| ENGINE[Engine and independent oracle]
+    ENGINE -->|project| VIEW[Player observation]
+    VIEW -->|feeds| POLICY[Policy and budget]
+    POLICY -->|compared in| ARENA[Arena with separate deal sets]
+    ARENA -->|decides| GATE[Promote or retain reference]
 ```
 
 <details>
-<summary>Legendă: fiecare frontieră are un contract propriu</summary>
+<summary>Legend · Responsibility at each boundary</summary>
 
-- Motorul aplică regula; oracolul confruntă rezultatul.
-- Arena poate vedea distribuirea pentru replay, dar politica vede numai observația.
-- Lotul de reglaj permite reluare și ajustări; lotul de evaluare califică un candidat înghețat.
+- The engine applies the rule. The oracle checks its outcome.
+- The arena can see the deal for replay. The policy sees only the player's observation.
+- The tuning set permits replay and adjustment. The evaluation set qualifies a frozen candidate.
 
 </details>
 
-| Ordine | Preluăm mecanismul | Definim și verificăm în Hold’em |
+| Order | Reused mechanism | What Hold’em must define and verify |
 |---|---|---|
-| 1. Reguli și oracol | [Statutul regulii](ATF_Rules.md#domeniu-și-statut), profil separat de strategie, comandă refuzată fără efect. | Stive, blinduri și ordine heads-up, sumă de call și unitatea de raise. Distingeți all-in sub minim de redeschiderea acțiunii. La decontare verificați eligibilitatea pe fiecare pot, egalitățile și regula jetonului impar. Confirmați variantele înainte de implementare. |
-| 2. Observație și replay | [Proiecție proprie și jurnal separat](ATF_Learning.md#informația-permisă), aceleași acțiuni acceptate la reluare. | Copiați colecțiile din observație și tipizați actorul, strada, acțiunea, suma și convenția sumei. Schimbați numai cărțile adverse, pachetul ascuns sau seed-ul dealerului: aceeași vedere și același seed separat al politicii trebuie să dea aceeași decizie. |
-| 3. Componente | [Fixture mic și control negativ](ATF_Components.md#oracol-și-control-negativ), proprietăți și evaluator separat de AI. | Verificați conservarea jetoanelor la fiecare tranziție, refuzul fără schimbarea stării, clasarea celor mai bune cinci cărți cu un oracol independent și decontarea poturilor. Verificați invarianța la redenumirea culorilor și digestul replay-ului. |
-| 4. Politică | [Ponderi contextualizate](ATF_Learning.md#reguli-tactice-și-ponderi), limite explicite, rezervă legală și reper fix. | Porniți de la decizii legale și deterministe. Separați clasificarea mâinii, pot odds, textură și poziție de estimarea equity și de distribuția ponderată a mâinilor adverse. Pe stări mici, confruntați samplingul cu enumerarea exactă. |
-| 5. Evaluare | [Separarea distribuirilor](ATF_Learning.md#identitatea-distribuirii-și-expunerea), comparație pereche și refuz înainte de execuție. | Înghețați regulile, generatorul, politica, bugetul și metrica. Rejucați aceeași distribuire la poziții echivalente cu aceiași adversari; agregați întâi la nivelul distribuirii sau al sesiunii dacă stivele trec între mâini. Raportați big blinds la 100 de mâini, incertitudinea, drawdown-ul și costul. |
+| 1. Rules and oracle | [Rule status](ATF_Rules.md#domeniu-și-statut), a profile separate from strategy and refused commands without side effects. | Define stacks, blinds, heads-up order, call amount and raise unit. Distinguish a below-minimum all-in from reopening action. Verify pot eligibility, ties and the odd-chip rule. Confirm variants before implementation. |
+| 2. Observation and replay | [Player projection and private log](ATF_Learning.md#informația-permisă), with the same accepted actions after resumption. | Copy observation collections and type the player, street, action, amount and amount convention. Change only opponents' cards, the hidden deck or dealer seed. The same view and separate policy seed must yield the same decision. |
+| 3. Components | [Small fixture and negative control](ATF_Components.md#oracol-și-control-negativ), properties and an evaluator independent of the AI. | Verify chip conservation at every transition, refused commands without state changes, the best five-card ranking against an independent oracle and settlement of pots. Check suit-renaming invariance and replay digest. |
+| 4. Policy | [Contextual weights](ATF_Learning.md#reguli-tactice-și-ponderi), explicit limits, a legal fallback and a fixed reference. | Start with deterministic legal decisions. Distinguish hand classification, pot odds, texture and position from equity estimation and weighted opponent ranges. Compare sampling against exact enumeration on small states. |
+| 5. Evaluation | [Separate deal sets](ATF_Learning.md#identitatea-distribuirii-și-expunerea), paired comparison and pre-execution refusal. | Freeze rules, generator, policy, budget and metric. Replay each deal at equivalent positions against the same opponents. Aggregate by deal, or by session if stacks carry across hands. Report big blinds per 100 hands, uncertainty, drawdown and cost. |
 
-Transferați prin bibliotecile comune și adaptoare locale. Pragurile, ponderile, scorurile, seed-urile, replay-urile, codul Android și regulile Rentz rămân în jocul lor. Începeți local; eventualul transport se verifică separat cu mock-uri.
+Adopt shared libraries through local adapters. Thresholds, weights, scores, seeds, replays, Android code and Rentz rules stay with the game. Start locally and verify any transport separately with mocks.
 
-## Responsabilități rămase
+<a id="responsabilități-rămase"></a>
+## Remaining responsibilities
 
-[Feedback-ul Rentz](../feedback/ATF_Rentz.md) deține confirmarea regulilor și integrarea viitoare. Cerințele generice pentru biblioteci sau API-ul guvernanței urmează responsabilul comun indicat în [feedback](../feedback/README.md), cu probe și identitate de binar.
+[Rentz feedback](../feedback/ATF_Rentz.md) owns rule confirmation and future integration. Send reusable library or governance API requirements to the common owner identified in [feedback](../feedback/README.md), with a reproduction and the selected binary identity.

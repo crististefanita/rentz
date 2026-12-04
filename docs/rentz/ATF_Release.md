@@ -1,281 +1,290 @@
-# Livrarea și distribuția Rentz Lab
+# Rentz Lab release and distribution
 
-## Pe scurt
+## At a glance
 
-Livrarea Rentz Lab identifică APK-ul Android semnat, sursa construirii, porțile trecute și copia descărcată. Dosarul din Git documentează ediția, iar canalul GitHub Releases distribuie binarul.
+A Rentz Lab release identifies the signed Android APK, its build source, the gates it passed and the downloaded copy. Git holds the release dossier. GitHub Releases distributes the binary.
 
-## Stări și responsabilități
+## States and responsibilities
 
-| Stare | Criteriu |
+| State | Criterion |
 |---|---|
-| DRAFT | Metadate și documente inspectabile; fără binar sau descărcare calificată. |
-| PREPARED | Porțile locale Android au trecut. Dosarul candidatului verifică APK-ul semnat și integritatea lui. |
-| PUBLISHED | Tagul identifică sursele calificate. APK-ul publicat și copia descărcată sunt confruntate în canalul declarat. |
+| DRAFT | Metadata and documents can be inspected. Binary and download qualification are pending. |
+| PREPARED | Local Android gates passed. The candidate dossier verifies the signed APK and its integrity. |
+| PUBLISHED | The tag identifies the qualified sources. The published APK and downloaded copy match on the declared channel. |
 
-## Calificarea iOS
+<a id="calificarea-ios"></a>
 
-Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventuală livrare iOS cere o țintă nativă, propriul artefact semnat și porți explicite de calificare și distribuție. [Criteriile de extindere](../feedback/ATF_Rentz.md#platforma-ios)
+## iOS qualification
 
-## Versiunea candidatului și staging
+The current catalog and RAG gates qualify the Android APK. An iOS delivery would require a native target, its own signed artifact and explicit qualification and distribution gates. [Extension criteria](../feedback/ATF_Rentz.md#platforma-ios)
 
-- `release/index.json` separă `currentVersion` de `candidate.version` și `candidate.versionCode`; pregătirea candidatului nu schimbă linkul produsului.
-- O schimbare care cere release, inclusiv o refactorizare, avansează minorul. Catalogul permite omiterea minorilor care nu au fost publicați. O ruptură de compatibilitate justifică următorul major. `versionCode` crește și corespunde valorilor Gradle.
-- Candidatele și rezultatele se pregătesc în workspace-ul Rentz alocat, în afara checkout-ului. Rapoartele și APK-urile rămân sub rădăcina de date configurată prin `RENTZ_DATA_ROOT`, niciodată în TEMP arbitrar.
-- Runner-ele folosesc workspace-uri externe înregistrate `components-<id>`, cu descriptor pentru proprietar, tip, ID și `sourceRoot`; RAG acceptă stagingul Android JVM numai când toate valorile corespund politicii și candidatului fixat.
-- Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.
-- După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
+## Candidate version and staging
+
+- `release/index.json` separates `currentVersion` from `candidate.version` and `candidate.versionCode`. Preparing a candidate preserves the product link.
+- A release-worthy change, including a refactor, increments the minor version. The catalog permits unused minor versions. A compatibility break warrants the next major version. Increment `versionCode` and match Gradle.
+- Prepare candidates and results in the allocated Rentz workspace outside the checkout. Reports and APKs reside under the data root configured through `RENTZ_DATA_ROOT`.
+- Runners use registered external `components-<id>` workspaces with descriptors for owner, type, ID and `sourceRoot`. RAG accepts Android JVM staging only when every value matches the policy and pinned candidate.
+- Promotion to `main` preserves the commit, manifest, reports, APK and checksum. Changed bytes require new qualification.
+- After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
+
 ```mermaid
 flowchart LR
-    SOURCE[Snapshot identificat] -->|testează fără dispozitiv| CHECK[Componente și guvernanță]
-    CHECK -->|construiește| ARTIFACT[APK izolat de test]
-    ARTIFACT -->|rulează| UIE2E[3 jocuri și Extent nativ]
-    UIE2E -->|furnizează dovezi| RAG[Verdict RAG]
-    RAG -->|permite semnarea| READY[Dosar calificat]
-    RAG -->|oprește buildul| BLOCKED[Diagnostic în staging]
-    READY -->|publică draftul confruntat| RELEASE[GitHub Release]
-    RELEASE -->|descarcă și confruntă octeții| FILE[Copie completă]
+    SOURCE[Identified snapshot] -->|tests without a device| CHECK[Components and governance]
+    CHECK -->|builds| ARTIFACT[Isolated test APK]
+    ARTIFACT -->|runs| UIE2E[Three hands and native Extent]
+    UIE2E -->|supplies evidence| RAG[RAG verdict]
+    RAG -->|permits signing| READY[Qualified dossier]
+    RAG -->|stops the build| BLOCKED[Staging diagnostic]
+    READY -->|publishes verified draft| RELEASE[GitHub Release]
+    RELEASE -->|downloads and reconciles bytes| FILE[Complete copy]
 ```
 
 <details>
-<summary>Legendă: surse, dovezi și publicare</summary>
+<summary>Legend — sources, evidence and publication</summary>
 
-- Tagul identifică sursa calificată a APK-ului.
-- Commitul editorial poate fi ulterior.
-- O corecție de prezentare păstrează tagul, binarul și dovada originale.
-- Validarea navigării în browser cere o probă separată.
+- The tag identifies the APK's qualified source.
+- An editorial commit may follow.
+- A presentation correction retains the original tag, binary and execution evidence.
+- Browser navigation requires its own check.
 
 </details>
 
-## Ordinea calificării Android curente
+<a id="ordinea-calificării-android-curente"></a>
 
-- Descărcați APK-ul ediției active și checksum-ul în `distribution/incoming/<versiune>` din depozitul extern.
-- Comparați dimensiunea și SHA-256 cu manifestul înainte de regresie. Catalogul citește APK-ul și checksum-ul din `distribution/incoming/<versiune>` sub rădăcina externă de date. Git păstrează documentația și manifestul.
+## Android qualification sequence
 
-Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite:
+- Download the active edition's APK and checksum into `distribution/incoming/<version>` in the external store.
+- Before regression, compare its size and SHA-256 with the manifest. The catalog reads those files under the external data root. Git retains documentation and the manifest.
 
-```powershell
-.\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot <worktree-Rentz-inregistrat>
-.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun <regresie-trecuta> -RunRoot <build-izolat>
-.\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification <build-izolat>\ui-sanity-build-qualification.json -ComponentRun <regresie-trecuta> -ConsecutiveSubgames -CompactConsecutive -RunRoot <rulare-nativa>
-.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz trei jocuri consecutive' -ComponentRun <regresie-trecuta> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <RAG-prebuild>
-```
-
-După verdictul `readyForProductBuild=true`, construiți produsul cu identitatea de semnare provisionată. Builderul primește cele două dosare de acceptanță și recalculează verdictul pe sursa calificată înainte de staging Android și semnare.
+Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches. The variables below identify registered worktrees and external run directories.
 
 ```powershell
-.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun <regresie-trecuta> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <build-produs>
-.\scripts\run-release-rag.ps1 -Question 'gate:release-build APK Rentz semnat' -ComponentRun <regresie-trecuta> -BuildRun <build-produs> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <RAG-final>
+.\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
+.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
+.\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification (Join-Path $isolatedBuild 'ui-sanity-build-qualification.json') -ComponentRun $passedRegression -ConsecutiveSubgames -CompactConsecutive -RunRoot $nativeRun
+.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
-RAG citește dovezile originale, aplică verificările de calificare și înregistrează verdictul.
+After `readyForProductBuild=true`, use the provisioned signing identity to build the product. The builder receives both acceptance dossiers and recalculates the verdict against the qualified source before Android staging and signing.
 
-- Evaluatorul Java primește rădăcina permanentă `rentz_back/.imp`, calculată din Git common directory. `RENTZ_DATA_ROOT` poate selecta numai această rădăcină sau un descendent al ei. Workspace-ul de componente se înregistrează pe rădăcina sursei testate. RAG validează aceeași rădăcină la citirea dovezii Android JVM, inclusiv când scriptul este lansat din alt checkout.
-- `READY_FOR_MAIN_PROMOTION_REVIEW` permite revizuirea operatorului.
-- Publicarea și probele de descărcare au porți proprii.
+```powershell
+.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
+.\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
+```
 
-- **Calificare locală:** regresie, Extent, Android JVM, build și acceptanța nativă obligatorie trebuie legate de același commit.
-- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+RAG reads the original evidence, applies the qualification checks and records its verdict.
 
-Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Extent confruntă separat capturile și comparațiile originale. Un raport alterat păstrează verdictul execuției și blochează calificarea. [Contractele distribuției](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
-- **Distribuție reproductibilă.** Numai traseul consecutiv pornește varianta de test cu distribuția fixă declarată în Gradle. Din meniul normal se alege Rentz, apoi adversarii reali aleg Levate și Whist. Runnerul confruntă seed-ul din jurnal cu configurația și cere trei contracte distincte. Produsul folosește ceasul pentru partidele noi. [Configurația Android](../../rentz-lab-app/app/build.gradle) · [Proba de componentă](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
-- **Jocuri și afișaj.** Varianta `ro.rentzlab.app.uisanity` joacă în aceeași partidă contracte distincte până la `DEAL_END`. Profilul compact folosește 720 × 1280 pixeli, densitate 360 și text la 150%. Raportul verifică locurile, scorurile, istoricul după reluare și replay-ul independent, cu capturi native inline Base64. [Poarta RAG](../../atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java) · [Probe de release](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
-- **Legătura cu produsul:** RAG confruntă commitul și manifestul sursei, APK-ul de produs, APK-ul UI-sanity, raportul Extent și runnerul. Varianta UI-sanity este pachet de test distinct; hash-ul ei nu este raportat drept hash-ul APK-ului produs.
-- **Profil de acceptanță:** runnerul citește dimensiunea logică, densitatea și scala de font din Android. RAG cere profilul compact efectiv și dimensiunea logică la fiecare checkpoint. Pierderea temporară a rădăcinii UI Automator se reîncearcă în limite, iar fiecare tap cere ierarhie proaspătă. Controalele dintr-un `ScrollView` propriu sunt căutate cu un buget finit de gesturi și observații. O ierarhie întârziată este recitită înaintea altui gest; căutarea poate reveni o singură dată spre început. O țintă ambiguă, dezactivată, străină sau observată după termen nu produce atingere.
-- **Realizări:** acceptanța verifică panoul de progres la primul punctaj manual, închiderea și reluarea fără o notificare repetată. Totalul de obiective vine din catalog. În Antrenament verifică separat filtrul Greu, căutarea și eligibilitatea. Traseul include repornirea și redenumirea profilului.
-- **Build după acceptanță:** folosiți `-UiSanityOnly` pentru pachetul de test. RAG poate verifica probele native cu `-UiBuildRun` înaintea buildului de produs. Porniți buildul semnat după `readyForProductBuild=true`, apoi rulați RAG cu ambele dosare.
-- **Joc automat:** acceptanța nativă joacă prima carte din Rentz manual, apoi bifează delegarea și cere mutări proprii în jurnalul public până la scor. Tabla finală este verificată după deschiderea ei din ecranul de punctaj.
-- **Promovare:** lipsa, FAIL-ul sau o captură fără verificare păstrează candidatul în `STAGED_CANDIDATE_ONLY`. Numai trecerea porților `native-ui` și `native-ui-report`, alături de regresie și build, permite `READY_FOR_MAIN_PROMOTION_REVIEW`; publicarea remote rămâne o etapă separată.
-- **Staging:** `ReleaseCatalog` verifică separat ediția publicată local și pasul de versiune al candidatului.
-- **Revizuire:** după trecerea porților locale, RAG poate raporta `READY_FOR_MAIN_PROMOTION_REVIEW`; operatorul decide promovarea.
-- **Publicare:** rularea locală lasă porțile remote la `NOT_RUN`. Verificarea după push folosește dovada GitHub autentificată și răspunsul anonim, prin `verify-release-readme.ps1`; opțiunea `-Restricted` se folosește numai pentru un canal privat explicit.
+- The Java evaluator receives the permanent `rentz_back/.imp` root derived from the Git common directory. `RENTZ_DATA_ROOT` may select this root or a descendant. Register the component workspace against the tested source. RAG checks the same root when reading Android JVM evidence, including invocations from another checkout.
+- `READY_FOR_MAIN_PROMOTION_REVIEW` permits operator review.
+- Publication and download checks have their own gates.
 
-- Lansatorul verifică workspace-ul și colecția completă, apoi scrie indexul și raportul într-un director extern nou. Filtrele `gate:`, `class:` și `version:` sunt exacte; sunt returnate cel mult cinci citări cu commit, cale, linii și SHA-256.
-- Corpusul este allowlistat și verificat înainte de indexare. Testele negative acoperă lipsa sursei, fragmente ostile și date sensibile; textul recuperat nu are autoritate de execuție sau verdict.
-- Căutarea furnizează citările, indexul și semnalul de abținere. Calificarea citește separat receiptele originale și păstrează abținerea drept motiv de blocare a verdictului, cu starea porților consemnată din dovezi.
-- La scriere, o schimbare a snapshotului revocă eligibilitatea pentru build și revizuirea promovării. Raportul păstrează stările și diagnosticele porților deja citite. [Responsabilitățile distribuției](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
-- Poarta Extent confruntă fiecare suită și caz cu receipt-ul execuției și amprenta manifestului de sursă. Hash-ul HTML verifică integritatea fișierului; identitatea și rezultatele se verifică separat. [Dovezile componentei](ATF_Components.md#execuție)
-- Pentru o regresie Maven eșuată înainte de Android JVM, lansatorul selectează classpath-ul din XML-urile Surefire ale modulului `atf-tests`, inclusiv dacă `game-core` apare primul. RAG păstrează `offline-regression = FAIL`, `android-jvm = NOT_RUN` și `aggregate = BLOCKED`. [Probe de guvernanță](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
-- Diagnosticul scrie `release-rag-failure-extent.html` alături de raportul JSON. Extent leagă verdictul de hash-urile receipt-ului și raportului de componentă originale.
-- Buildul folosește numai sursa fixată din receipt-ul regresiei. [Criteriile RAG rămase](../feedback/ATF_Release_RAG.md)
+- **Local qualification** binds regression, Extent, Android JVM, build and required native acceptance to the same commit.
+- **Android release path.** 3 complete hands, with Rentz first.
 
-- **Cache concurent:** folosiți `-MavenRepository <cache-dedicat>` la calificare când alte procese pot încărca aceleași JAR-uri; calea rămâne în `infrastructure/cache`. Nu opriți procesele altui proprietar și nu transformați eroarea de înlocuire într-un rezultat verde.
-- **Izolare:** staging-ul este workspace-ul temporar înregistrat de uneltele de release Rentz, în afara sursei și a TEMP-ului Windows. APK-ul, rapoartele și dovada originală rămân în depozitul extern. În `release/<versiune>` se publică documentele și manifestul ediției curente. Catalogul păstrează o singură ediție publicată, iar candidatul are un câmp separat în index. Poarta `local-catalog` refuză orice APK sau checksum găsit sub `release` și verifică binarul în `distribution/incoming/<versiune>` din rădăcina de date. Actualizați indexul și linkurile din README numai după descărcarea verificată.
-- **Istoric:** Păstrați la căile originale dovezile citite de RAG și tagurile de sursă. Retragerea unei intrări GitHub Release urmează verificarea ediției noi. [Verificarea după curățare](ATF_Infrastructure.md#verificare-după-curățare)
-- **Commit fixat:** pregătiți candidatul DRAFT într-un worktree Rentz dintr-un workspace alocat de uneltele de release. Regresia refuză un worktree modificat și verifică din nou commit-ul, populația și hash-urile la final.
-- **Intrări Android:** build-ul Release preia automat sursa din receipt-ul regresiei. Confruntă întregul inventar Android JVM, inclusiv configurația Gradle, resursele și biblioteca UI. Opțiunea `-UiSanity` produce separat varianta izolată și comparațiile pentru Extent din același snapshot.
-- **Teste:** se păstrează populațiile Maven și Android JVM, fără FAIL, erori sau skip-uri; o selecție scurtă nu se redenumește regresie. Testele de guvernanță și controalele negative ale descărcării se execută offline înainte de publicare.
-- **Build:** verifică sursa calificată, pachetul, versiunea, SDK-urile, caracterul nedebuggable, certificatul și alinierea. Numele final este `RentzLab-<versiune>.apk`.
-- **Produs:** acceptanța nativă cu trei jocuri consecutive complete este obligatorie pentru fiecare APK candidat, inclusiv pentru refactorizări. Include Rentz și două contracte distincte, are rezervare proprie, registru de expuneri izolat și Extent auditat; registrul comun de învățare rămâne nemodificat. Lipsa ei nu devine PASS.
-- **Date:** primul APK semnat are o identitate de cheie separată de prototipurile Debug. Nu dezinstalați automat un prototip cu date pentru a forța instalarea release-ului; migrarea datelor este o operație distinctă.
+The native verifier derives the execution verdict from the receipt. Extent validation independently reconciles the original captures and comparisons. A modified report blocks qualification and preserves the actual execution verdict. [Distribution contracts](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
 
-## Conservarea sesiunii Android
+- **Reproducible deal.** Only the consecutive path starts the test variant with the fixed deal declared in Gradle. Select Rentz from the normal menu. The real opponents subsequently choose Tricks and Whist. The runner compares the journal seed with configuration and requires three distinct contracts. The product uses the clock for new games. [Android configuration](../../rentz-lab-app/app/build.gradle) · [Component check](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
+- **Games and display.** The `ro.rentzlab.app.uisanity` variant plays distinct contracts in one match to `DEAL_END`. The compact profile uses 720 × 1280 pixels, density 360 and text at 150%. The report checks seats, scores, history after resume and independent replay with inline Base64 native captures. [RAG gate](../../atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java) · [Release checks](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
+- **Product identity.** RAG reconciles source commit and manifest, product APK, UI-sanity APK, Extent report and runner. The test variant has its own package and digest.
+- **Acceptance profile.** The runner reads logical dimensions, density and font scale from Android. RAG requires the actual compact profile and logical dimensions at each checkpoint. UI Automator root loss has bounded retries. Each tap requires a fresh hierarchy. Searching an owned `ScrollView` has finite gesture and observation budgets. A delayed hierarchy is reread before another gesture, with at most one return toward the start. An ambiguous, disabled, foreign or late target receives no tap.
+- **Achievements.** At the first manual score, check the progress panel, dismissal and resume without a duplicate notification. The catalog supplies the goal count. Training separately checks the Hard filter, search and eligibility. The path includes restart and profile rename.
+- **Build after acceptance.** Use `-UiSanityOnly` for the test package. RAG checks the native evidence with `-UiBuildRun` before the product build. Start the signed build after `readyForProductBuild=true` and rerun RAG with both dossiers.
+- **AutoPlay.** Play the first Rentz card manually, delegate play and require the player's own moves in the public journal through scoring. Reopen the final board from the score screen and check it.
+- **Promotion.** Missing evidence, FAIL or an unverified capture keeps the candidate in `STAGED_CANDIDATE_ONLY`. Passing `native-ui` and `native-ui-report` together with regression and build permits `READY_FOR_MAIN_PROMOTION_REVIEW`. Remote publication is a separate step.
+- **Staging.** `ReleaseCatalog` checks the locally published edition and candidate version increment independently.
+- **Review.** The operator decides on promotion after local gates pass.
+- **Publication.** A local run leaves remote gates at `NOT_RUN`. After push, `verify-release-readme.ps1` uses authenticated GitHub evidence and the anonymous response. Use `-Restricted` only for an explicitly private channel.
 
-Runnerul păstrează **aceeași rezervare** în pregătire, execuție și restaurare. Schimbarea fazei se scrie sub blocarea exclusivă a fișierului, fără o stare intermediară liberă.
+- The launcher verifies workspace and full collection, then writes its index and report to a new external directory. Exact `gate:`, `class:` and `version:` filters return at most five citations with commit, path, lines and SHA-256.
+- The corpus is allowlisted and checked before indexing. Negative cases cover missing source, hostile fragments and sensitive data. Retrieved text cannot authorize commands or verdicts.
+- Search supplies citations, index and an abstention signal. Qualification reads original receipts separately. Abstention blocks the aggregate verdict while preserving each gate's observed state.
+- A snapshot change during writing revokes eligibility for build and promotion review. The report retains states and diagnostics already read. [Distribution responsibilities](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
+- The Extent gate reconciles every suite and case with the execution receipt and source manifest fingerprint. The HTML hash checks file integrity. Separate checks verify identities and results. [Component evidence](ATF_Components.md#execuție)
+- If Maven regression fails before Android JVM, the launcher takes the classpath from `atf-tests` Surefire XML even if `game-core` appears first. RAG records `offline-regression = FAIL`, `android-jvm = NOT_RUN` and `aggregate = BLOCKED`. [Governance checks](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
+- Diagnostics write `release-rag-failure-extent.html` alongside JSON. Extent ties the verdict to the original component receipt and report hashes.
+- Build only from the source pinned by the regression receipt. [Open RAG criteria](../feedback/ATF_Release_RAG.md)
+
+- **Concurrent cache.** Use `-MavenRepository <dedicated-cache>` under `infrastructure/cache` when another process might load the same JARs. Preserve other owners' processes and record replacement failures.
+- **Isolation.** Release tools register staging outside source and Windows TEMP. Keep APK, reports and original proof in the external store. Publish the active edition's documents and manifest under `release/<version>`. The catalog retains one published edition with the candidate in its own index field. `local-catalog` rejects APKs or checksums under `release` and verifies the binary under external `distribution/incoming/<version>`. Update the index and README links after verifying the download.
+- **History.** Retain original evidence paths and source tags. Verify the new edition before retiring an older GitHub Release. [Post-cleanup check](ATF_Infrastructure.md#verificare-după-curățare)
+- **Pinned commit.** Prepare DRAFT in a Rentz worktree allocated by the release tools. Regression rejects a dirty worktree and rechecks commit, population and hashes at completion.
+- **Android inputs.** The Release build obtains its source from the regression receipt. It reconciles the complete Android JVM inventory, including Gradle configuration, resources and UI library. `-UiSanity` produces the isolated variant and Extent comparisons from the same snapshot.
+- **Tests.** Retain full Maven and Android JVM populations with zero failures, errors or skips. Governance tests and negative download controls run offline before publication.
+- **Build.** Check qualified source, package, version, SDKs, non-debuggable status, certificate and alignment. The final filename follows `RentzLab-<version>.apk`.
+- **Product.** Every APK candidate, including refactors, requires three consecutive complete native hands. The path includes Rentz and two distinct contracts, its own lease, an isolated exposure registry and audited Extent. The shared learning registry is preserved.
+- **Data.** The first signed APK has its own key identity, separate from Debug prototypes. Migrating a prototype's data requires an explicit operation.
+
+## Preserve the Android session
+
+The runner holds the same lease through preparation, execution and restore. Phase changes are written under the exclusive file lock so ownership remains continuous.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PREPARE: rezervare exclusivă
-    PREPARE --> TEST: backup verificat înainte de dezinstalare
-    TEST --> RESTORE: succes sau eșec al testului
-    RESTORE --> [*]: date și afișaj verificate, eliberare proprie
-    RESTORE --> Recuperare: restaurare incompletă
-    Recuperare --> RESTORE: același proprietar și backup intact
+    state "Recovery" as Recuperare
+    [*] --> PREPARE: exclusive lease
+    PREPARE --> TEST: backup verified before uninstall
+    TEST --> RESTORE: test passes or fails
+    RESTORE --> [*]: data and display verified, owned lease released
+    RESTORE --> Recuperare: restoration incomplete
+    Recuperare --> RESTORE: same owner and intact backup
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- PREPARE conservă pachetul izolat; TEST execută acceptanța; RESTORE verifică datele și afișajul.
-- Săgețile numesc precondiția tranziției. Recuperarea păstrează proprietarul și copia originală până la închiderea verificată.
+- PREPARE preserves the isolated package. TEST runs acceptance. RESTORE verifies data and display.
+- Arrow labels give transition preconditions. Recovery retains ownership and the original copy until verified closure.
 
 </details>
 
-| Fază | Contract |
+| Phase | Contract |
 |---|---|
-| Pregătire | Dacă pachetul izolat există, salvează APK-ul, arhiva și manifestul fișierelor înaintea primei comenzi distructive. Absența inițială este înregistrată explicit. |
-| Execuție | Verifică proprietarul înainte și după fiecare comandă. Niciun pachet principal nu este țintă de ștergere. |
-| Restaurare | Refuză un APK instalat necunoscut; reinstalează doar copia originală verificată și compară fișierele după cale, lungime și SHA-256. UID-ul și timpii arhivei nu definesc egalitatea conținutului. |
-| Închidere | Recitește afișajul și pachetele protejate. Eliberează numai rezervarea proprie și numai după restaurare; la eroare păstrează rezervarea și copia pentru recuperare. |
+| Prepare | When the isolated package exists, retain its APK, archive and file manifest before the first destructive command. Record initial absence explicitly. |
+| Execute | Check ownership before and after each command. Main packages are outside the deletion scope. |
+| Restore | Reject an unknown installed APK. Reinstall only the verified original copy and compare files by path, length and SHA-256. UID and archive times are independent of content equality. |
+| Close | Reread the display and protected packages. Release only the owned lease after restoration. On error retain the lease and backup for recovery. |
 
-Poarta nativă cere amprentele transportului, oracolului și conservării, precum și dovada restaurării din aceeași rezervare. Mock-urile verifică proprietarul străin, răspunsul pierdut după dezinstalare, arhivele nesigure și fișierele alterate. Acceptanța pe dispozitiv califică separat efectul real al instalării și al restaurării. [Orchestrare](../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Conservare](../../rentz-reference/tools/RentzSandbox.psm1) · [Probe offline](../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
+The native gate requires fingerprints for transport, oracle and preservation, plus restore evidence from the same lease. Mocks cover a foreign owner, a lost response after uninstall, unsafe archives and altered files. Device acceptance independently qualifies actual installation and restoration. [Orchestration](../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Preservation](../../rentz-reference/tools/RentzSandbox.psm1) · [Offline checks](../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
 
-## Retragerea edițiilor publice
+## Retire public editions
 
-Retragerea este o operație explicită după publicare. Un raport local ori un link funcțional, luat separat, nu autorizează ștergerea.
+Retirement is an explicit post-publication operation. It requires both original qualification and current channel verification.
 
 ```mermaid
 flowchart LR
-    Q[Calificare originală: șapte porți] -->|fixează| E[Două Extent originale și octeții descărcați]
-    E -->|condiționează| R[README remote și descărcări noi]
-    R -->|precedă| L[Rezervarea comună de promovare]
-    L -->|protejează| A[Recitire autoritate și arhivare metadata]
-    A -->|autorizează| D[DELETE numai pentru ediții stabile mai vechi]
-    D -->|cere| C[Confirmare prin inventarul remote]
-    C -->|fundamentează| P[Receipt separat și Extent]
+    Q[Original qualification: seven gates] -->|pins| E[Two original Extent reports and downloaded bytes]
+    E -->|qualifies| R[Remote README and fresh downloads]
+    R -->|precedes| L[Shared promotion lease]
+    L -->|protects| A[Recheck authority and archive metadata]
+    A -->|authorizes| D[DELETE older stable editions only]
+    D -->|requires| C[Confirm in remote inventory]
+    C -->|supports| P[Separate receipt and Extent]
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- Calificarea originală descrie produsul publicat, iar verificarea curentă descrie canalul și uneltele retragerii.
-- Fiecare săgeată exprimă o precondiție. Numai confirmarea inventarului permite raportarea unei ediții drept retrasă.
+- Original qualification identifies the published product. Current verification identifies the channel and retirement tools.
+- Each arrow marks a precondition. An edition is reported as retired only after inventory confirmation.
 
 </details>
 
-- **Două surse de dovadă.** Regresia curentă califică uneltele care execută retragerea. Calificarea originală fixează versiunea, commitul produsului, APK-ul și cele două rapoarte originale. Niciuna nu este rescrisă pentru a o adapta la HEAD.
-- **Autoritate actuală.** Verifică dreptul de scriere, `main`, tagul exact, `latest` și singurul link APK din README. Descarcă din nou APK-ul și checksum-ul, autentificat și anonim, cu SHA-256 și CRC. Repetă verificarea autorității sub aceeași rezervare folosită la promovare și înaintea fiecărui DELETE.
-- **Arie limitată.** Compară numeric versiunile stabile. Păstrează ediția curentă, drafturile, prerelease-urile, etichetele fără versiune și toate tagurile sursei. Arhivează metadata ediției și asset-urilor înainte de ștergere; tagurile au numai operații de citire în adaptorul retragerii.
-- **Răspuns incert.** Nu repetă DELETE automat. Recitește inventarul; dacă rezultatul nu poate fi confirmat, păstrează rezervarea pentru recuperare. O încercare nouă are propriul dosar de audit și confruntă din nou starea remote.
+- **Two evidence sources.** Current regression qualifies the retirement tools. Original qualification pins product version, commit, APK and both original reports. Each retains its original source.
+- **Current authority.** Verify write access, `main`, exact tag, `latest` and the single APK link in the README. Download the APK and checksum again with and without authentication. Verify SHA-256 and CRC. Recheck authority under the promotion lease before each DELETE.
+- **Bounded scope.** Compare stable versions numerically. Retain the current edition, drafts, prereleases, non-version labels and every source tag. Archive release and asset metadata before deletion. The retirement adapter has read-only operations for tags.
+- **Uncertain response.** After a DELETE, reread the inventory. Keep the lease for recovery if the result cannot be confirmed. A new attempt has its own audit dossier and rereads the remote state.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'retragere ediții publice' `
+.\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
   -OriginalQualification $originalRag -ReadmeVerification $verifiedReadme `
   -PublicationEvidence $originalDownloads `
   -OriginalComponentExtent $componentExtent -OriginalNativeExtent $nativeExtent
 ```
 
-- **Intrări:** variabilele indică dovezi originale păstrate extern, în inventarul ATF. Verificarea README recitește ambele Extent și declară eligibilitatea.
-- **Ieșiri:** comanda produce `release-retirement.json`, `release-retirement-extent.html`, descărcări noi și metadata arhivate.
-- **Acces:** credențiala existentă se citește din mediul procesului sau din Git Credential Manager; nu intră în argumente sau rapoarte.
-- **Refuz:** lipsa unui raport, un SHA diferit, un README vechi, o ediție stabilă mai nouă ori un cont fără scriere blochează retragerea.
+- **Inputs.** Variables point to original external evidence in the ATF inventory. README verification rereads both Extent reports and declares eligibility.
+- **Outputs.** The command produces `release-retirement.json`, `release-retirement-extent.html`, fresh downloads and archived metadata.
+- **Access.** The existing credential comes from the process environment or Git Credential Manager. Keep it out of arguments and reports.
+- **Refusal.** A missing report, changed SHA, stale README, newer stable edition or account without write permission blocks retirement.
 
-[Politică și mock-uri](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleaseRetirementTest.java) · [Admiterea dovezilor](../../atf-tests/src/main/java/atf/rentz/distribution/retirement/RetirementEvidence.java)
+[Policy and mocks](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleaseRetirementTest.java) · [Evidence admission](../../atf-tests/src/main/java/atf/rentz/distribution/retirement/RetirementEvidence.java)
 
-## Semnare și păstrarea cheii
+## Signing and key custody
 
-- Cheia Rentz se păstrează în `.atf-signing` din checkout-ul principal. Toate worktree-urile folosesc această locație. Directorul este privat și exclus din Git.
-- Parola aleatoare este protejată cu Windows DPAPI pentru utilizatorul curent. Procesul Java o primește prin mediu, fără argumente, loguri sau valori în Gradle.
-- Inițializarea refuză o identitate parțială și nu rotește automat cheia. Pierderea cheii afectează actualizările: păstrați backup-ul cheii și o recuperare securizată a credențialei, inclusiv pentru schimbarea contului sau a calculatorului.
-- [Contractul Android de semnare](https://developer.android.com/studio/publish/app-signing) deține compatibilitatea actualizărilor; `targetSdk` nu demonstrează singur funcționarea pe toate versiunile Android.
+- The Rentz key lives in `.atf-signing` under the primary checkout. All worktrees use this private, Git-excluded location.
+- Windows DPAPI protects the random password for the current user. The Java process receives it through the environment. It stays out of command arguments, logs and Gradle values.
+- Initialization rejects a partial identity. Key rotation is explicit. Losing the key affects updates. Keep a backup and secure credential recovery procedure for account or machine changes.
+- The [Android app signing contract](https://developer.android.com/studio/publish/app-signing) governs update compatibility. Qualification on each supported Android version requires runtime evidence.
 
-## Dosar și raportare
+## Dossier and reporting
 
-| Fișier | Rol |
+| File | Role |
 |---|---|
-| release/index.json | Versiunea curentă și repository-ul; sursa păstrează numai dosarul ediției active. |
-| release-validation.json | Identitatea binarului, starea, calificarea și inventarul hash-urilor. |
-| README și release-notes | Descărcare și capabilități confirmate; testele se explică prin legătura către reports. |
-| reports/README | Scopul fiecărei selecții, proveniența, suprapunerile și limitele ei. |
-| HTML Extent | Comparații capturate, diagnostice originale și corpuri inline; folderele cu copii redundante nu sunt livrabilul de audit. |
-| XML și receipt | Numărare independentă și identitatea intrărilor; nu substituie expected/actual necapturat. |
+| `release/index.json` | Current version and repository. The source retains only the active edition's dossier. |
+| `release-validation.json` | Binary identity, state, qualification and hash inventory. |
+| README and release notes | Download and confirmed capabilities, with a link to reports for test detail. |
+| reports/README | Scope, provenance, overlaps and boundaries of each selection. |
+| Extent HTML | Captured comparisons, original diagnostics and inline bodies. This HTML is the audit deliverable. |
+| XML and receipt | Independent counts and input identity. Only comparisons captured at execution can establish expected and actual values. |
 
-- `atf-reporting` este dependența modulului Maven `atf-tests`; versiunea vine din proprietatea `atf.reporting.version`, iar testul de adopție verifică perechea JAR/POM și SHA-256 din [proveniența consumerului](../../config/library-provenance.json).
-- Colecția de componente produce Extent din XML-urile Surefire originale și reconciliază fiecare suită, testcase și total. Raportul nu inventează aserțiuni de domeniu pe care XML-ul nu le păstrează.
-- Sanity-ul Android produce Extent prin aceeași bibliotecă. RAG confruntă fiecare checkpoint în ordinea execuției, cu toate perechile așteptat și observat, și verifică octeții PNG inline față de captura originală. Capturile identice pot referi aceeași imagine încorporată. Ierarhia nativă rămâne în dosarul de dovezi.
-- Receipt-ul păstrează versiunea și hash-ul JAR-ului, sursa, intrările, rezultatul și digestul HTML. APK-ul și raportul rămân artefacte externe.
+- The Maven `atf-tests` module depends on `atf-reporting`. Its version comes from `atf.reporting.version`. The adoption test verifies the JAR/POM pair and SHA-256 in [consumer provenance](../../config/library-provenance.json).
+- Component Extent uses original Surefire XML and reconciles every suite, case and total. XML alone cannot reconstruct unrecorded domain assertions.
+- Android sanity publishes through the same library. RAG reconciles each checkpoint in execution order with every expected/observed pair. It compares inline PNG bytes with original captures. Identical captures may share one embedded image. The native hierarchy stays in the evidence directory.
+- The receipt records the JAR version and hash, source, inputs, outcome and HTML digest. The APK and report remain external artifacts.
 
-[Politica de reproducere a sursei](ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace.
+The [source reproduction policy](ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing.
 
-## Publicare și descărcare
+## Publication and download
 
-| Contract | Aplicare |
+| Contract | Application |
 |---|---|
-| Canal | GitHub Releases public, în repository-ul Rentz. |
-| Identitate | URL-ul fixează repository-ul, tagul numeric și `RentzLab-<versiune>.apk`. |
-| Descărcare | Receipts separate pentru acces autentificat și anonim, confruntate cu APK-ul semnat. |
-| Canal privat | Fluxurile restricționate sunt probe ale infrastructurii pentru un canal explicit, separate de distribuția curentă. |
+| Channel | Public GitHub Releases in the Rentz repository. |
+| Identity | The URL pins the repository, numeric tag and `RentzLab-<version>.apk`. |
+| Download | Separate authenticated and anonymous receipts, reconciled with the signed APK. |
+| Private channel | Restricted flows are infrastructure checks for an explicitly selected channel. Their evidence is separate from current public distribution. |
 
-1. Promovați commitul calificat pe `main`, creați tagul pe sursa calificată și publicați APK-ul semnat cu checksum în repository-ul Rentz. Pentru un canal privat explicit, porniți [reluarea publicării](#reluarea-publicării-github) cu artefactul semnat și checksum-ul lui.
-2. Citiți receipt-ul publicării înaintea pregătirii catalogului. La întrerupere, păstrați același jurnal și recitiți starea remote.
-3. Verificați README → release curent → asset: bytes efectivi, SHA-256 și toate CRC-urile. Un răspuns 404 salvat cu extensia APK rămâne eroare.
-4. Păstrați distinct accesul autentificat, accesul fără sesiune și blocarea browserului. Tokenul API nu se transmite originilor CDN; o probă Android poate consuma numai redirectul temporar al asset-ului, fără expunerea lui în rapoarte.
-5. Rulați intrarea explicită de acceptanță a distribuției cu classpath-ul calificat și tokenul numai în mediu. Nu o includeți implicit în regresia offline.
-6. Actualizați catalogul și secțiunea **Jocul** din README conform [contractului de navigare](#linkurile-din-readme).
-7. După push, rulați `scripts/verify-release-readme.ps1` (adăugați `-Restricted` numai pentru un canal privat explicit) cu raportul RAG calificat și directorul probelor de distribuție. Verificatorul citește README-ul din commitul remote, confruntă linkurile și octeții descărcați și salvează `readme-publication` în depozitul extern.
-8. Retrageți edițiile anterioare când `readme-publication.retirement.allowed` este `true`. Pe lângă tagul `latest` și descărcarea autentificată, verificatorul recitește Extent-ul componentelor și cel nativ. Pentru apelul direct, transmiteți `-ComponentExtent` și `-NativeExtent` cu căile fișierelor originale.
-9. Păstrați tagurile Git și dovezile de audit. După retragere, confruntați din nou inventarul și descărcarea ediției curente.
+1. Promote the qualified commit to `main`, tag the qualified source and publish the signed APK and checksum in the Rentz repository. For an explicitly private channel, start [publication recovery](#reluarea-publicării-github) with the signed artifact and checksum.
+2. Read the publication receipt before preparing the catalog. After interruption retain the same journal and reread the remote state.
+3. Follow README → current release → asset. Verify actual bytes, SHA-256 and all CRCs. A saved 404 response with an APK extension fails.
+4. Distinguish authenticated access, anonymous access and browser blocking. Keep the API token away from CDN origins. An Android check can use the temporary asset redirect while keeping it out of reports.
+5. Run the explicit distribution acceptance entry with the qualified classpath and token in the environment. This check is separate from offline regression.
+6. Update the catalog and the README's game section under the [navigation contract](#linkurile-din-readme).
+7. After push, run `scripts/verify-release-readme.ps1` with the qualified RAG report and distribution evidence directory. Add `-Restricted` only for an explicitly private channel. The verifier reads the remote commit's README, reconciles links and downloaded bytes and saves `readme-publication` in the external store.
+8. Retire earlier editions when `readme-publication.retirement.allowed` is `true`. In addition to verifying `latest` and the authenticated download, the verifier rereads component and native Extent. Direct calls use `-ComponentExtent` and `-NativeExtent` with the original file paths.
+9. Retain Git tags and audit evidence. After retirement, recheck inventory and download of the current edition.
 
-[Calificarea componentelor](ATF_Qualification.md) · [Protocolul Android](ATF_Android.md) · [Catalogul livrării](../../release/README.md)
+[Component qualification](ATF_Qualification.md) · [Android protocol](ATF_Android.md) · [Delivery catalog](../../release/README.md)
 
-### Reluarea publicării GitHub
+<a id="reluarea-publicării-github"></a>
 
-Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul GitHub Releases](https://docs.github.com/en/rest/releases/releases). Lansatorul folosește `GH_TOKEN`, `GITHUB_TOKEN` sau acreditarea Git existentă, păstrată numai în memoria procesului. Păstrați același jurnal în `.imp` între încercări și un director nou pentru fiecare rulare RAG.
+### Resume GitHub publication
+
+From the qualified checkout, use Git credentials for the tag and the [GitHub Releases API](https://docs.github.com/en/rest/releases/releases). The launcher uses `GH_TOKEN`, `GITHUB_TOKEN` or the existing Git credential in process memory. Retain the same journal under `.imp` across attempts and use a new directory for each RAG run.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'publicare GitHub' `
+.\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
 
-| Stare observată | Efect |
+| Observed state | Effect |
 |---|---|
-| Sursa calificată se află pe `main`, iar repository-ul sursei este public și permite scrierea | RAG recitește toate cele șapte porți și reconciliază un singur tag în același repository. Nu deduce un canal separat. |
-| Există un draft unic pentru tag | Confirmă release ID și salvează identitatea înainte de upload. Verifică inventarul complet al draftului. |
-| GitHub confirmă crearea, iar draftul încă lipsește din inventar | Salvează ID-ul și citește inventarul de cel mult trei ori. Un ID diferit, un duplicat, o sursă diferită sau o ediție stabilă mai nouă opresc publicarea. |
-| APK-ul sau checksum-ul are nume, stare, mărime și SHA-256 identice | Reutilizează fișierul și încarcă doar ce lipsește. |
-| Repo-ul de distribuție are o ediție stabilă mai nouă | Refuză promovarea cu `PUBLICATION-NEWER-STABLE`. Trimite zero cereri `PATCH`. |
-| Inventarul publicării este incomplet ori un tag stabil are format necunoscut | Oprește promovarea. Verifică accesul API și tagurile din canal înainte de reluare. |
-| Draftul are ambele artefacte exacte și versiunea este admisă | Publică draftul verificat și recitește starea. |
-| Ediția căutată este deja publicată și verificată | Refolosește ID-ul și artefactele prin citire, inclusiv după publicarea altei ediții. |
-| Tagul, draftul sau artefactul diferă ori răspunsul la scriere se pierde | Oprește operația. Următoarea rulare recitește starea și jurnalul înainte să decidă următoarea scriere. |
+| Qualified source on `main`, public writable source repository | Reread all seven gates and reconcile one tag in the same repository. |
+| Unique draft for the tag | Confirm the release ID, save the identity before upload and verify the full draft inventory. |
+| GitHub confirms creation but the draft is absent from inventory | Record the ID and read the inventory up to three times. A different ID, duplicate, different source or newer stable edition stops publication. |
+| APK or checksum has identical name, state, size and SHA-256 | Reuse that file and upload only missing assets. |
+| Distribution repository has a newer stable edition | Refuse promotion with `PUBLICATION-NEWER-STABLE` and zero `PATCH` requests. |
+| Publication inventory incomplete or stable tag format unknown | Stop promotion. Check API access and channel tags before resuming. |
+| Draft has both exact artifacts and the version is admitted | Publish the verified draft and reread its state. |
+| Requested edition already published and verified | Reuse ID and artifacts through reads, including after another edition has been published. |
+| Tag, draft or asset differs, or the write response is lost | Stop and reread remote state and the journal on the next attempt before deciding on a write. |
 
-- Dacă draftul rămâne invizibil, RAG înregistrează `PUBLICATION-DRAFT-NOT-VISIBLE` și păstrează ID-ul pentru reluare. Încărcarea pornește după confirmarea identității.
-- **Inventar.** Citește toate paginile canalului și compară numeric tagurile stabile `vMAJOR.MINOR.PATCH`. Exclude drafturile și prerelease-urile.
-- **Momentul verificării.** Verifică ordinea înaintea scrierilor în GitHub și din nou imediat înainte de promovare.
-- **Recitirea porților.** Valorile întregi din raport și din evaluarea curentă trebuie să fie egale exact. Un număr schimbat sau înlocuit cu text blochează publicarea.
-- **Jurnal și raport.** Jurnalul fixează repository-urile, tagul, commitul, hash-urile și ID-ul observat. Raportul Extent păstrează pașii confirmați și diagnosticul ultimei încercări. [Implementare și mock-uri](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
+- If the draft remains invisible, record `PUBLICATION-DRAFT-NOT-VISIBLE` and keep the ID for resume. Upload begins after identity confirmation.
+- **Inventory.** Read all channel pages. Compare stable `vMAJOR.MINOR.PATCH` tags numerically. Exclude drafts and prereleases.
+- **Timing.** Verify order before GitHub writes and immediately before promotion.
+- **Gate reread.** Integer values must match exactly between the report and the current evaluation. Replacing a count with text or changing its value blocks publication.
+- **Journal and report.** The journal pins repositories, tag, commit, hashes and observed ID. Extent records confirmed steps and the latest attempt diagnostic. [Implementation and mocks](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
 
-- **Descărcare independentă.** Comanda descarcă APK-ul și checksum-ul cu și fără autentificare. Verifică tagul exact, `latest`, inventarul, SHA-256 și toate CRC-urile arhivei.
-- **Dovezi și navigare.** Păstrează receipt-urile și Extent în `publication-resume/distribution`. README-ul remote se verifică separat după actualizarea linkului.
-- **Reluare.** O descărcare eșuată păstrează jurnalul; următoarea încercare reconciliază release-ul existent fără upload sau promovare repetată.
+- **Independent download.** Download APK and checksum with and without authentication. Verify exact tag, `latest`, inventory, SHA-256 and every archive CRC.
+- **Evidence and navigation.** Retain receipts and Extent in `publication-resume/distribution`. Verify the remote README separately after updating its link.
+- **Resume.** A failed download preserves the journal. The next attempt reconciles the existing release through reads before any additional upload or promotion.
 
-### Rezervarea canalului de promovare
+### Reserve the promotion channel
 
-Fiecare canal de distribuție are o referință Git comună, `refs/tags/atf-rentz-promotion-lock`. Procesul o creează numai dacă este liberă și înregistrează în Extent SHA-ul proprietarului. Operarea cere acces Git pentru crearea și ștergerea acelei referințe.
+Each channel has a shared Git reference, `refs/tags/atf-rentz-promotion-lock`. The process creates it only when available and records the owner's SHA in Extent. This requires permission to create and delete the reference.
 
-| Stare | Efect |
+| State | Effect |
 |---|---|
-| Canal liber | Rezervă canalul cu un SHA unic. Recitește draftul, artefactele și edițiile stabile după obținerea rezervării. |
-| Canal ocupat | Întoarce `PUBLICATION-CHANNEL-IN-USE`, cu zero cereri `PATCH` din încercarea blocată. |
-| Promovare confirmată sau oprire înainte de PATCH | Eliberează referința numai dacă SHA-ul proprietarului corespunde. |
-| PATCH trimis cu rezultat incert | Păstrează rezervarea. Administratorul confruntă identitatea raportată cu starea de pe GitHub. |
+| Free channel | Take the lease with a unique SHA. Reread the draft, assets and stable editions after acquisition. |
+| Occupied channel | Return `PUBLICATION-CHANNEL-IN-USE`. The blocked attempt sends zero `PATCH` requests. |
+| Confirmed promotion or stop before PATCH | Release the reference only when the owner SHA matches. |
+| PATCH sent with uncertain result | Retain the lease. The administrator reconciles the reported identity with the actual GitHub state. |
 
-Rezervarea acoperă operatorii care publică prin RAG. Pentru recuperare, confirmați oprirea proprietarului și rezultatul cererii PATCH înainte de preluare.
+The lease coordinates publishers that use RAG. Before taking over, confirm the owner has stopped and determine the outcome of its PATCH request.
 
-1. Citiți SHA-ul curent și confruntați-l cu dovada operației.
-2. Ștergeți referința condiționat folosind SHA-ul confirmat.
-3. Reluați verificarea versiunii din jurnalul propriu.
+1. Read the current SHA and compare it with the original operation evidence.
+2. Delete the reference conditionally against that confirmed SHA.
+3. Resume version verification from the operator's own journal.
 
 ```powershell
 $ref = 'refs/tags/atf-rentz-promotion-lock'
@@ -283,79 +292,83 @@ git ls-remote --refs $channel $ref
 git push "--force-with-lease=${ref}:$ownerSha" $channel ":${ref}"
 ```
 
-`$channel` este URL-ul Git al canalului de distribuție, iar `$ownerSha` este SHA-ul confirmat pentru operația închisă. [Condiția Git pentru actualizarea referinței](https://git-scm.com/docs/git-push) · [Probe de coordonare](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePromotionCoordinationTest.java)
+`$channel` is the Git URL of the distribution channel. `$ownerSha` is the confirmed SHA of the completed operation. [Git reference update condition](https://git-scm.com/docs/git-push) · [Coordination checks](../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePromotionCoordinationTest.java)
 
-### Calificarea permisiunilor pe GitHub
+<a id="calificarea-permisiunilor-pe-github"></a>
 
-Folosiți un repository privat de test fără ediții și trei conturi GitHub distincte. Două conturi au drept de citire și scriere, iar al treilea poate citi. Alegeți explicit canalul de test și furnizați credențialele în mediul procesului, prin mecanismul local de secrete.
+### Verify GitHub permissions
 
-| Variabilă | Identitatea verificată |
+Use an empty private test repository with no releases and three distinct GitHub accounts. Two accounts need read/write access and the third needs read access. Select the test channel explicitly and supply credentials through the process environment using the local secrets mechanism.
+
+| Variable | Verified identity |
 |---|---|
-| `RENTZ_PROMOTION_WRITER_A` | Primul cont cu citire și scriere |
-| `RENTZ_PROMOTION_WRITER_B` | Al doilea cont cu citire și scriere |
-| `RENTZ_PROMOTION_READER` | Contul cu citire |
+| `RENTZ_PROMOTION_WRITER_A` | First read/write account |
+| `RENTZ_PROMOTION_WRITER_B` | Second read/write account |
+| `RENTZ_PROMOTION_READER` | Read-only account |
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'calificare permisiuni canal' `
+.\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
 
-- **Identitate.** API-ul confirmă ID-uri de utilizator distincte și același ID de repository privat. Comenzile Git folosesc credențiala rolului curent, limitată la URL-ul de test.
-- **Drepturi.** Cititorul primește refuz de la serviciul Git de scriere și rezervarea rămâne liberă. Operatorii o obțin pe rând, iar un SHA străin păstrează rezervarea curentă.
-- **Dovadă.** `promotion-channel.json` identifică sursa și amprenta raportului Extent. O rulare incompletă rămâne `BLOCKED`. Certificarea APK-ului are porțile din [ordinea calificării Android](#ordinea-calificării-android-curente).
+- **Identity.** The API confirms distinct user IDs and one private repository ID. Git uses the credential for the current role, scoped to the test URL.
+- **Rights.** The Git write service rejects the reader and the lease stays free. Writers acquire it in turn. A foreign SHA leaves current ownership intact.
+- **Evidence.** `promotion-channel.json` identifies source and Extent fingerprint. An incomplete run stays `BLOCKED`. APK certification uses the [Android qualification sequence](#ordinea-calificării-android-curente).
 
-[Controalele offline ale probei](../../atf-tests/src/test/java/atf/rentz/distribution/publication/GitHubPromotionQualificationTest.java) · [Identități în API-ul GitHub](https://docs.github.com/en/rest/users/users) · [Permisiuni de repository](https://docs.github.com/en/rest/repos/repos#get-a-repository)
+[Offline qualification controls](../../atf-tests/src/test/java/atf/rentz/distribution/publication/GitHubPromotionQualificationTest.java) · [GitHub API identities](https://docs.github.com/en/rest/users/users) · [Repository permissions](https://docs.github.com/en/rest/repos/repos#get-a-repository)
 
-### Linkurile din README
+<a id="linkurile-din-readme"></a>
 
-README-ul principal introduce jocul și arhitectura ATF. După publicare, secțiunea **Jocul** conține exact două legături: APK-ul calificat, apoi jocul online. Catalogul și ghidul livrării rămân în secțiunile de documentație.
+### README links
 
-| Stare | Legături în ordine |
+The main README introduces the game and ATF architecture. After publication its game section contains exactly two links in order, first the qualified APK and then the online game. The catalog and delivery guide remain in documentation sections.
+
+| State | Links in order |
 |---|---|
-| `DRAFT` | Dosarul ediției |
-| `PREPARED` | Dosarul ediției, APK-ul local |
-| `PUBLISHED`, acces restricționat | APK-ul direct verificat, jocul online |
-| `PUBLISHED`, acces public | APK-ul GitHub direct verificat, jocul online |
+| `DRAFT` | Edition dossier |
+| `PREPARED` | Edition dossier, local APK |
+| `PUBLISHED`, restricted access | Verified direct APK, online game |
+| `PUBLISHED`, public access | Verified direct GitHub APK, online game |
 
-Catalogul verifică unicitatea secțiunii, ordinea și adresele. Verificatorul post-publicare cere aceeași formă în README-ul remote. Condițiile de acces, compatibilitatea Android și dovezile ediției se citesc în documentele de distribuție și în dosarul ediției.
+The catalog checks that the section is unique and verifies link order and URLs. After publication the verifier requires the same structure in the remote README. Distribution documents and the edition dossier record access conditions, Android compatibility and edition evidence.
 
-Testele verifică README-ul activ față de catalogul curent. Indisponibilitatea are fixture separat, validat pozitiv înaintea mutărilor negative; publicarea unei ediții nu anulează controalele pentru canalul dispărut.
+Tests compare the active README with the current catalog. A separate unavailable-channel fixture passes a positive baseline before negative mutations. Publishing an edition retains these unavailable-channel controls.
 
-### Distribuție cu autentificare
+### Authenticated distribution
 
-Distribuiți candidatul numai după calificarea RAG locală și verificarea semnăturii. Folosiți un canal cu acces restricționat la conturile permise. Un prerelease GitHub dintr-un repository public are aceeași vizibilitate publică a artefactelor.
+Distribute a candidate after local RAG qualification and signature verification. Select a channel restricted to authorized accounts. A GitHub prerelease in a public repository has public assets.
 
-- Confirmați prin API că repository-ul GitHub al artefactelor este privat înainte de upload. Un repository privat separat, al aceluiași proprietar, permite păstrarea accesului existent la surse. Tagul din ambele repository-uri identifică același commit calificat.
-- Verificați permisiunile și descărcați APK-ul și fișierul SHA-256 din GitHub Releases cu un cont autorizat. Confruntați dimensiunea, digestul și numele fișierului cu binarul calificat. Păstrați dovada în dosarul extern, fără acreditări sau URL-uri temporare.
-- Registrul `release/restricted-<versiune>.json` leagă release-ul și asset-ul privat de manifestul ediției active. Catalogul refuză o a doua rută de descărcare în README.
-- După push, folosiți `verify-release-readme.ps1 -Restricted` cu raportul RAG local calificat și proba de descărcare autentificată. `run-release-rag.ps1 -PublicationEvidence <dovezi> -RestrictedPublication` transmite și rapoartele din rulările calificate.
-- `retirement.extentEvidence` păstrează calea, lungimea, SHA-256 și commitul fiecărui Extent verificat. Un fișier lipsă, modificat sau atribuit altei surse blochează retragerea. Verificarea descărcării are verdict propriu.
+- Before upload, confirm via API that the GitHub artifact repository is private. A separate private repository with the same owner can preserve existing source access. Tags in both repositories must identify the same qualified commit.
+- With an authorized account, verify permissions and download the APK and SHA-256 file from GitHub Releases. Compare size, digest and filename with the qualified binary. Keep evidence externally, excluding credentials and temporary URLs.
+- `release/restricted-<version>.json` binds the private release and asset to the active edition manifest. The catalog rejects a second download route in the README.
+- After push, call `verify-release-readme.ps1 -Restricted` with the qualified local RAG report and authenticated download evidence. `run-release-rag.ps1 -PublicationEvidence <evidence> -RestrictedPublication` also passes the qualified run reports.
+- `retirement.extentEvidence` retains path, length, SHA-256 and source commit of each verified Extent report. Missing, altered or foreign-source reports block retirement. Download verification records a separate verdict.
 
-### APK de test
+### Test APK
 
-Varianta `ui-sanity` are pachet și artefact separat pentru acceptanța Android. Secțiunea **Jocul** păstrează linkul ediției de produs calificate până la publicarea succesorului. Poarta `release-build` confruntă `versionName` din APK-ul semnat cu versiunea numerică din catalog și cere numele exact `RentzLab-<versiune>.apk`.
+The `ui-sanity` variant has a separate package and artifact for Android acceptance. The game section keeps the qualified product edition link until its successor is published. The `release-build` gate checks `versionName` in the signed APK against the numeric catalog version and requires the exact `RentzLab-<version>.apk` filename.
 
-### Proba Android a APK-ului livrat
+### Android check of the shipped APK
 
-- Identificați APK-ul folosit de fiecare probă nativă. Dacă măsurătorile folosesc un APK de test, notați-i hash-ul separat.
-- Pentru acceptanța binarului livrat, instalați APK-ul semnat cu hash-ul din manifest și verificați identitatea instalată.
-- Executați o probă scurtă de pornire și reluare. La upgrade, comparați salvarea înainte și după instalare pornind din versiunea publicată anterior.
+- Identify the APK used by every native check. Record the test APK hash separately when it supplied measurements.
+- For shipped-binary acceptance, install the signed APK identified by the manifest and verify the installed identity.
+- Exercise startup and resume. For an upgrade, begin with the previously published edition and compare saved state before and after installation.
 
-## Acceptanța live a descărcării
+## Live download acceptance
 
-Din rădăcina proiectului, după publicare, cu JDK 21 și descriptorul componentelor trecute:
+After publication, run from the project root with JDK 21 and the descriptor from passing components.
 
 ```powershell
-$runtime = Get-Content -Raw <ComponentRun>/native-runtime.json | ConvertFrom-Json
-& java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path <director-extern-nou>
+$runtime = Get-Content -Raw (Join-Path $componentRun 'native-runtime.json') | ConvertFrom-Json
+& java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path $newExternalDirectory
 ```
 
-- Tokenul se citește din `GH_TOKEN` sau `GITHUB_TOKEN`; nu se transmite ca argument și nu intră în rapoarte.
-- Intrarea cere starea PUBLISHED și identitatea curentă verificată; produce șase comparații efective și diagnostic FAIL la eroare, fără fallback la o versiune anterioară.
-- Componentele offline califică separat oracolul comparațiilor, metadata și transportul loopback. Raportul live rămâne distinct de navigarea browserului și de instalarea Android.
+- The process reads its token from `GH_TOKEN` or `GITHUB_TOKEN`. Keep it out of arguments and reports.
+- The entry requires PUBLISHED and a verified current identity. It makes six actual comparisons. Errors produce a FAIL diagnostic without falling back to an older version.
+- Offline components independently qualify the comparison oracle, metadata and loopback transport. Live download acceptance, browser navigation and Android installation each have separate results.
 
-## Corpuri complete în dosarul de audit
+## Full bodies in the audit dossier
 
-- Raportul de livrare configurează explicit `new ReportingSettings(240, ReportingSettings.DISABLE_BODY_DISPLAY_LIMIT)`: bugetul aserțiunii rămâne separat de păstrarea integrală a corpului. Setarea implicită a corpului este un preview de 100 de caractere, nu o arhivă recuperabilă prin expandare.
-- Deschideți efectiv scenariul, faza și fiecare disclosure de corp în browserul offline; verificați ultima aserțiune și textul integral al dovezii. Nu considerați prezența unui titlu sau a prefixului JSON drept audit complet.
-- Dacă prezentarea a trunchiat o probă capturată, regenerați numai HTML-ul din aceleași intrări, păstrând verdictul și durata execuției originale. Fără replay implicit sau nou rezultat JUnit dedus.
+- The release report explicitly uses `new ReportingSettings(240, ReportingSettings.DISABLE_BODY_DISPLAY_LIMIT)`. The assertion budget is separate from full body retention. The default 100-character body preview cannot restore the remainder when expanded.
+- In the offline browser, open the scenario, phase and each body disclosure. Check the final assertion and complete evidence text. A title or JSON prefix alone is insufficient to confirm full retention.
+- If presentation truncates captured evidence, regenerate only the HTML from the same inputs. Preserve the actual verdict and duration without rerunning tests or inferring new JUnit outcomes.

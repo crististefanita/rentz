@@ -1,177 +1,186 @@
-# Contractele de joc Rentz
+<a id="contractele-de-joc-rentz"></a>
+# Rentz game contracts
 
-## Domeniu și statut
+<a id="domeniu-și-statut"></a>
+## Scope and status
 
-Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. [Proveniența](ATF_RuleSources.md) distinge declarația autorului de interpretarea laboratorului; profilul provizoriu nu reprezintă un preset original calificat.
+The base model has eight subgames and tables of three to six players. [Provenance](ATF_RuleSources.md) distinguishes the author's statements from the lab's interpretation. The provisional profile has not qualified as an original preset.
 
-| Termen | Unitate în model |
+| Term | Unit in the model |
 |---|---|
-| Partidă | Întregul program de alegeri al tuturor locurilor. |
-| Mână | O distribuire de opt cărți pentru fiecare jucător, cu un sub-joc ales. |
-| Sub-joc | Obiectivul și punctajul aplicate acelei distribuiri; nu este o licitație de levate. |
-| Levată | Câte o carte de la fiecare loc, cu un singur capturator. |
-| Secvență | Șir de cărți din aceeași culoare, extins pe tablă; nu formează levată. |
+| Match | The full schedule of choices for all seats. |
+| Hand | One deal of eight cards per player under one selected subgame. |
+| Subgame | The objective and scoring applied to that deal. There is no trick bid. |
+| Trick | One card from each seat, captured by a single player. |
+| Sequence | A run of cards in the same suit extended on the table. Cards remain in the row. |
 
-## Pregătirea mesei
+<a id="pregătirea-mesei"></a>
+## Preparing the table
 
-| Jucători | Cărți totale | Ranguri modelate | Deschiderea secvențelor |
+| Players | Deck size | Ranks in play | Opening rank for sequences |
 |---:|---:|---|---|
 | 3 | 24 | 9–A | Q |
 | 4 | 32 | 7–A | J |
 | 5 | 40 | 5–A | 10 |
 | 6 | 48 | 3–A | 9 |
 
-- Fiecare jucător primește opt cărți distincte; nu există atu întors sau rest în pachetul activ.
-- Jocurile Rentz noi deschid fiecare culoare cu rangul superior dintre cele două centrale ale pachetului activ.
-- Jurnalele cu politică explicită păstrează rangul ales la început. Pentru un jurnal vechi fără acest câmp se folosește rangul median istoric.
-- Primul alegător și sensul rotației rămân reguli separate de rangul de deschidere.
+- Each player receives eight distinct cards. The active deck has no remaining cards or turned-up trump.
+- A new Rentz game opens each suit with the higher of the active deck's two middle ranks.
+- Logs that declare a policy keep their original opening rank. Older logs without the field use the historical median.
+- The choice of first player and direction of rotation are independent of the opening rank.
 
-## Alegerea și programul
+<a id="alegerea-și-programul"></a>
+## Selection and schedule
 
-- Alegătorul selectează un sub-joc disponibil pentru el; selecția se consumă o singură dată.
-- Fiecare jucător alege fiecare sub-joc de bază o dată: partida modelată are `8 × jucători` mâini.
-- Alegătorul inițial este parametru; alegerea trece apoi circular la următorul loc, independent de câștigătorul levatelor.
-- Autorul declară că alegătorul deschide mâna. Eventualele excepții de deschidere Rentz, precum o carte impusă dintr-o anumită culoare, cer confirmare separată.
-- Alegerea pe nevăzute se angajează înaintea dezvăluirii; ulterior este refuzată fără consumarea sub-jocului.
-- Când alegătorului îi mai rămâne un singur sub-joc, alegerea pe nevăzute este refuzată chiar dacă mâna este încă ascunsă; alegerea obișnuită rămâne disponibilă.
+- The chooser selects one of their available subgames. The choice is consumed once.
+- Every player chooses each base subgame once, giving the modeled match `8 × players` hands.
+- The initial chooser is a parameter. Selection then rotates to the next seat independently of the trick winner.
+- The author states that the chooser leads the hand. Rentz-specific exceptions, such as a compulsory card of a particular suit, require separate confirmation.
+- A blind choice commits before the hand is revealed. A later blind attempt is rejected without consuming a subgame.
+- A player with only one available subgame cannot choose blind, even with a hidden hand. The ordinary choice remains available.
 
 ```mermaid
 flowchart LR
-    CHOOSE[Alegere] -->|angajează profilul| PLAY[Mutări legale]
-    PLAY -->|atinge condiția terminală| SCORE[Închidere și scor]
-    SCORE -->|mai sunt alegeri| NEXT[Următoarea mână]
-    NEXT -->|rotește alegătorul| CHOOSE
-    SCORE -->|alegeri epuizate| END[Partidă încheiată]
+    CHOOSE[Choice] -->|commits profile| PLAY[Legal moves]
+    PLAY -->|reach terminal condition| SCORE[Close and score]
+    SCORE -->|choices remain| NEXT[Next hand]
+    NEXT -->|rotates chooser| CHOOSE
+    SCORE -->|choices exhausted| END[Match complete]
 ```
 
 <details>
-<summary>Legendă: închiderea nu se repetă</summary>
+<summary>Legend · Closing a hand once</summary>
 
-- Închiderea adaugă o singură înregistrare și un singur delta de scor.
-- Distribuirea următoare este comandă distinctă; observația terminală păstrează numărul mâinii încheiate, fără a inventa o mână suplimentară.
+- Closing a hand adds one ledger entry and one score adjustment.
+- Dealing again is a separate command. The terminal observation retains the number of the hand just completed.
 
 </details>
 
-## Sub-jocurile cu levate
+<a id="sub-jocurile-cu-levate"></a>
+## Trick-taking subgames
 
-| Sub-joc | Obiectiv și punctare | Închiderea modelată |
+| Subgame | Objective and scoring | Modeled ending |
 |---|---|---|
-| Levate | Evită levatele; fiecare se penalizează. | După cele opt levate. |
-| Dame | Evită cele patru dame; fiecare damă capturată se penalizează. | După levata în care este capturată ultima damă. |
-| Carouri | Evită cărțile de caro; fiecare se penalizează. | După levata în care este capturat ultimul caro din pachetul mesei. |
-| Regele de cupă | Evită K♥; câștigătorul levatei îl capturează și primește penalizarea. | După stabilirea câștigătorului acelei levate. |
-| Totale | Cumulează levatele, damele, carourile și K♥. | După toate cărțile. |
-| Whist | Câștigă levate; fiecare aduce recompensa configurată. | După cele opt levate. |
-| Zece de treflă | Capturează 10♣ pentru recompensa configurată. | După levata cu 10♣, conform instrucțiunii din APK. |
+| Tricks | Avoid tricks. Each trick incurs a penalty. | After eight tricks. |
+| Queens | Avoid all four queens. Each captured queen incurs a penalty. | At the end of the trick capturing the last queen. |
+| Diamonds | Avoid diamonds. Each captured diamond incurs a penalty. | At the end of the trick capturing the last diamond in the active deck. |
+| King of Hearts | Avoid K♥. The trick winner captures it and receives the penalty. | Once that trick's winner is established. |
+| Totals | Combine penalties for tricks, queens, diamonds and K♥. | After all cards have been played. |
+| Whist | Take tricks. Each earns the configured reward. | After eight tricks. |
+| Ten of Clubs | Capture 10♣ for the configured reward. | After the trick containing 10♣, as instructed in the APK. |
 
-- Într-o partidă nouă, punctarea levatei decisive închide contractul cu țintă fixă. Cărțile rămase în mâini nu generează levate.
-- Jurnalele mai vechi păstrează regula anterioară pentru Dame și Carouri, astfel încât comenzile și scorurile lor să poată fi reluate.
+- In a new match, scoring the decisive trick closes a fixed-target contract. Cards left in players' hands create no further tricks.
+- Older logs retain the previous Queens and Diamonds endings so that their commands and scores can be replayed.
 
-Instrucțiunile declară urmarea obligatorie a culorii cerute și câștigul rangului maxim din acea culoare. În lipsa culorii se poate arunca orice altă carte; **nu există atu, licitație de levate sau tăiere obligatorie preluată din Whistul românesc**.
+Players must follow suit, and the highest card of the led suit wins. A player void in that suit may discard any other card. The model has no trump, trick bidding or mandatory ruff from Romanian Whist.
 
-O carte de altă culoare poate contribui la penalizare, dar nu câștigă levata. În Totale, Q♦ contribuie ca damă și ca diamant; K♥ contribuie separat, împreună cu penalizarea levatei.
+An off-suit card can contribute a penalty without winning the trick. In Totals, Q♦ counts both as a queen and a diamond. K♥ adds its own penalty alongside the trick penalty.
 
-## Rentz: secvențe fără levate
+<a id="rentz-secvențe-fără-levate"></a>
+## Rentz sequence play
 
-Fiecare culoare are un șir propriu, deschis la rangul mesei din tabel în jocurile noi. Apoi se poate pune numai vecinul imediat inferior sau superior al intervalului deja deschis. Sesiunile salvate cu regula J păstrează valetul la reluare.
+Each suit has its own row, which new games open at the rank in the table above. A player can then extend either end by exactly one rank. Saved games with the jack-opening rule still open with the jack after restoration.
 
-| Situație | Efect în model |
+| Situation | Effect in the model |
 |---|---|
-| Culoare nedeschisă | Numai rangul de deschidere este permis. |
-| Șir existent | Se extinde cu un rang la un singur capăt. |
-| Carte deja pusă sau sub rangul minim | Refuz, fără schimbarea tablei. |
-| Există carte legală | Pasul voluntar este refuzat. |
-| Nu există carte legală | Pas; tura trece la următorul eligibil. |
-| As și cărți rămase | Același actor primește tura; poate ajunge la pas dacă nu are continuare. |
-| Carte minimă | Următorul actor eligibil este sărit exact o dată. |
-| Mână golită | Se atribuie locul de sosire; actorul iese din rotație. |
-| Toți în afară de unul au terminat | Se punctează în ordinea sosirii. Ultimul loc primește singurul zero. |
+| Unopened suit | Only its opening rank is legal. |
+| Existing row | Extend one end by one rank. |
+| Card already played or below the minimum rank | Reject the move without changing the table. |
+| Legal card available | Reject a voluntary pass. |
+| No legal card | Pass play to the next eligible player. |
+| Ace with cards remaining | The same player takes another turn and may have to pass. |
+| Lowest card | Skip the next eligible player exactly once. |
+| Player empties their hand | Assign their place in the finish order and remove them from rotation. |
+| All but one player have finished | Award points by finish order. Last place receives the only zero. |
 
-Profilul de laborator acordă 300 de puncte câștigătorului. La mesele de 4–6 jucători, bugetul rămâne 600 de puncte. Doar ultimul loc primește zero.
+The lab profile awards 300 points to the winner. At four- to six-player tables the awards still total 600. Only last place receives zero.
 
-| Jucători | Premii în ordinea sosirii |
+| Players | Awards in finish order |
 |---|---|
 | 3 | 300 · 200 · 0 |
 | 4 | 300 · 200 · 100 · 0 |
 | 5 | 300 · 175 · 100 · 25 · 0 |
 | 6 | 300 · 150 · 75 · 50 · 25 · 0 |
 
-Alegerea pe nevăzute dublează premiile. Sesiunile cu profil istoric își păstrează punctajul la reluare.
+Choosing blind doubles the awards. Sessions with a historical profile retain its scoring after restoration.
 
 ```mermaid
 flowchart LR
-    CARD[Carte legală] -->|actualizează| FINISH[Locuri de sosire]
-    FINISH -->|jocul continuă| EFFECT[Efectul rangului]
-    EFFECT -->|as și cărți rămase| SAME[Același actor]
-    EFFECT -->|carte minimă| SKIP[Sare un eligibil]
-    EFFECT -->|alt rang| NEXT[Următorul eligibil]
+    CARD[Legal card] -->|updates| FINISH[Finish order]
+    FINISH -->|game continues| EFFECT[Rank effect]
+    EFFECT -->|ace with cards remaining| SAME[Same player]
+    EFFECT -->|lowest card| SKIP[Skip one eligible player]
+    EFFECT -->|other rank| NEXT[Next eligible player]
 ```
 
 <details>
-<summary>Legendă: eligibil înseamnă că mai are cărți</summary>
+<summary>Legend · A player remains eligible while holding cards</summary>
 
-- Actorul terminat nu primește mutare suplimentară de la as și nu este ținta săriturii.
-- Cu doi actori rămași, cartea minimă poate readuce tura la cel care a pus-o; condiția terminală are prioritate când ultimul loc este determinat.
+- A player with no remaining cards gets no extra turn from an ace and cannot be skipped.
+- With two players left, the lowest card can return the turn to its owner. Finishing the last placing takes precedence.
 
 </details>
 
-Efectele asului, cărții minime și pasul fără continuare sunt declarate de autor. Eliminarea actorilor terminați și prioritățile frontierelor rămân interpretări explicite ale modelului; declarația nu califică automat execuția originală.
+The author describes the ace, lowest-card and compulsory-pass effects. Removal of finished players and precedence of competing boundaries are explicit model interpretations. An author's statement alone does not establish how the original executable behaved.
 
-## Punctaj și siguranță numerică
+<a id="punctaj-și-siguranță-numerică"></a>
+## Scoring and numeric safety
 
-[Profilul tipizat](../../config/rentz-score-profiles.yaml) declară penalizările, recompensele și câte o grilă de sosire pentru fiecare mărime a mesei. Profilul este `LABORATORY_ONLY`. Valorile preset-urilor originale „Classic” și „Traditional” rămân neconfirmate.
+The [typed profile](../../config/rentz-score-profiles.yaml) declares penalties, rewards and a finish-award schedule for each table size. Its status is `LABORATORY_ONLY`. Values for the original “Classic” and “Traditional” presets remain unconfirmed.
 
-[Observațiile parțiale](../../config/rentz-reference-observations.yaml) păstrează separat magnitudinile vizibile în capturile oficiale pentru patru jucători:
+The [partial observations](../../config/rentz-reference-observations.yaml) record the following values visible in official four-player screenshots.
 
-| Contribuție | Valoare afișată | Limită |
+| Contribution | Displayed value | Scope |
 |---|---:|---|
-| Levată negativă | −50 | Preset-ul nu este identificat în captură. |
-| Damă | −40 | Unitate pe damă capturată. |
-| Caro | −30 | Unitate pe carte de caro. |
-| K♥ | −200 | Penalizarea cărții țintă. |
-| 10♣ | +200 | Recompensa cărții țintă. |
-| Prima sosire Rentz | +400 | Eticheta identifică explicit primul loc. |
+| Negative trick | −50 | The screenshot does not identify the preset. |
+| Queen | −40 | Per captured queen. |
+| Diamond | −30 | Per diamond. |
+| K♥ | −200 | Penalty for the target card. |
+| 10♣ | +200 | Reward for the target card. |
+| First Rentz finisher | +400 | The label explicitly identifies first place. |
 
-Foaia publicată arată și mulțimea premiilor `0, 100, 200, 400`, fără eticheta fiecărui loc de sosire. Aceste valori nu identifică automat „Classic”, „Traditional”, punctajul Whist pe levată sau premiile meselor de alte dimensiuni.
+The published score sheet also shows `0, 100, 200, 400` without identifying every finishing position. Those values do not determine the Classic or Traditional preset, Whist reward per trick or awards at other table sizes.
 
-Catalogul parțial refuză numele de preset, folosirea ca profil runtime și înlocuirea necunoscutului cu zero. Scorurile sale nu înlocuiesc implicit profilul de laborator; [proveniența](ATF_RuleSources.md) deține această frontieră.
+The observation catalog prevents assigning an unconfirmed preset, using partial data as a runtime profile or treating an unknown value as zero. The [provenance guide](ATF_RuleSources.md) defines the boundary between these observations and the lab profile.
 
 ```text
-Totale = −penalizare_levată
-         −număr_dame × penalizare_damă
-         −număr_carouri × penalizare_caro
-         −indicator_K_cupă × penalizare_rege
+Totals = −trick_penalty
+         −queen_count × queen_penalty
+         −diamond_count × diamond_penalty
+         −king_of_hearts_indicator × king_penalty
 
-Delta_pe_nevăzute = 2 × Delta_normală
-Total_nou = Total_anterior + Delta_mână
+Blind_delta = 2 × Normal_delta
+New_total = Previous_total + Hand_delta
 ```
 
-Dublarea se aplică fiecărui jucător o singură dată, inclusiv premiilor de sosire. Motorul respinge înaintea partidei profilul care poate depăși domeniul întregului; calculul pur verifică și operațiile numerice individuale.
+Doubling applies once per player, including finish awards. Before a match, the engine rejects profiles that could exceed the integer range. The scoring calculation also checks individual arithmetic operations.
 
-| Fapt public | Momentul actualizării în laborator |
+| Public fact | When the lab updates it |
 |---|---|
-| Punctele mâinii cu levate | După completarea levatei; cartea penalizată nu identifică singură capturatorul penalizat. |
-| Totalurile partidei | La închiderea mâinii. |
-| Sosiri și puncte în secvențe | Sosirile apar pe parcurs; punctele se acordă când ultimul loc este determinat. |
+| Trick-hand points | On completion of the trick. A penalty card alone does not identify which player will capture it. |
+| Match totals | At hand closure. |
+| Sequence finishes and points | Publish finish order as players go out. Award points when the last place is determined. |
 
-Aceste frontiere sunt contracte ale laboratorului, distincte de prezentarea aplicației originale.
+These boundaries describe the laboratory model. The presentation of the original application has a separate evidence requirement.
 
-## Informație și obiectivul deciziei
+<a id="informație-și-obiectivul-deciziei"></a>
+## Information and decision objectives
 
-| Context | Informație permisă și obiectiv |
+| Context | Permitted information and objective |
 |---|---|
-| Alegere | Numai sub-jocurile rămase; mâna proprie devine disponibilă după dezvăluire. Pe nevăzute, alegerea precede accesul la ea. |
-| Joc negativ | Evitarea contribuțiilor penalizate, nu evitarea abstractă a oricărei cărți mari. Obiectul capturat și câștigătorul levatei sunt lucruri distincte. |
-| Whist și zece de treflă | Capturarea recompenselor declarate; nu există obiectiv licitat și nici bonus de serie importat. |
-| Secvențe | Terminarea înaintea adversarilor, în limitele continuărilor legale și ale efectelor de rang. Culoarea cerută de o levată nu există aici. |
-| Inferență | Cărți proprii, mutări publice, pas la frontiera respectivă, dimensiuni, puncte și sosiri. Nu mâini adverse ori ordinea viitoare a pachetului. |
+| Choosing | Choose among remaining subgames. The player can see their hand after revealing it. A blind choice precedes that access. |
+| Negative subgame | Avoid the contributions that incur penalties. The captured object and the player winning the trick have different roles. |
+| Whist and Ten of Clubs | Capture the declared rewards. These subgames have no bid objective or imported streak bonus. |
+| Sequences | Finish before opponents using legal continuations and rank effects. There is no led suit. |
+| Inference | Own cards, public moves, passes at their actual boundary, hand sizes, points and finish order. Opponents' hands and future deck order remain hidden. |
 
-Manifestul YAML descrie regulile și certitudinea lor; profilul de scor conține puncte, **nu ponderi de strategie învățate**. [Jucătorii Normal/Hard](ATF_Learning.md) au mecanisme și bugete distincte, cu un reper păstrat pentru comparație. Calificarea se separă pe sub-joc, poziție și număr de jucători; câștigul agregat nu dovedește înțelegerea tuturor regulilor.
+The YAML manifest describes the rules and confidence in them, while the scoring profile supplies points. [Normal and Hard players](ATF_Learning.md) have separate strategy weights, mechanisms and budgets, with a retained reference for comparison. Qualify separately by subgame, position and player count because aggregate gains alone cannot establish mastery of every rule.
 
-## Conservare și limite
+<a id="conservare-și-limite"></a>
+## Conservation and limits
 
-Invarianta este `cărți rămase în mâini + cărți jucate = pachet activ`. O mână închisă anticipat păstrează cărți nejucate; acestea nu primesc automat puncte și nu intră artificial în levata câștigătoare.
+The invariant is `cards in hands + cards played = active deck`. A hand that closes early retains unplayed cards. Those cards score no points automatically and do not enter the winning trick.
 
-Profilul de bază nu implementează Totale plus, sub-jocuri dezactivate, refuzul distribuirii sau o alegere finală obligatoriu pe nevăzute. [Feedback-ul](../feedback/ATF_Rentz.md) păstrează aceste diferențe, fără import implicit din altă variantă.
+The base profile does not implement Totals Plus, disabled subgames, redealing on request or a mandatory blind final choice. [Feedback](../feedback/ATF_Rentz.md) tracks these differences and their evidence requirements.
 
-[Componente](ATF_Components.md) · [Surse](ATF_RuleSources.md) · [Motor](../../rentz-lab-app/game-core/README.md) · [Transferul mecanismului](ATF_Transfer.md#aplicare-la-holdem)
+[Components](ATF_Components.md) · [Sources](ATF_RuleSources.md) · [Engine](../../rentz-lab-app/game-core/README.md) · [Transferring the mechanism](ATF_Transfer.md#aplicare-la-holdem)

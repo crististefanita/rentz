@@ -58,3 +58,43 @@ The current hierarchy adapter keeps these behaviors. A smaller annotation matche
 - Preserve failed attempts separately and count each final test identity once.
 - Keep commands, raw XML and diagnostic logs in the external run workspace; record their hashes in the acceptance receipt.
 - Close an acceptance item only after its original negative and repaired cases execute successfully.
+
+## Language coverage
+
+The 20 migration guides and the executable test map have English and Romanian editions. The other 33 Markdown paths contained identical Romanian source on both branches at review.
+
+| Unchanged source | Documents | Next action |
+|---|---:|---|
+| Active project guides | 24 | The Rentz documentation owner will translate all 24 on main and verify headings, anchors, diagrams and incoming links against main_RO. See the [documentation index](../README.md). |
+| Historical Contract Whist material | 6 | Keep the original record and distinguish its language when referenced. |
+| Release 0.34.0 records | 3 | Retain the released source and identify it as a Romanian record. |
+
+<details>
+<summary>Active translation inventory · 24 guides, 17,564 words at review</summary>
+
+- [atf-tests/src/main/java/atf/rentz/distribution/README.md](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
+- [docs/README.md](../README.md)
+- [docs/feedback/ATF_Release_RAG.md](ATF_Release_RAG.md)
+- [docs/feedback/ATF_Rentz.md](ATF_Rentz.md)
+- [docs/feedback/ATF_RentzQuality.md](ATF_RentzQuality.md)
+- [docs/feedback/ATF_Rentz_Achievements_ToDo.md](ATF_Rentz_Achievements_ToDo.md)
+- [docs/feedback/ATF_Rentz_UI_ToDo.md](ATF_Rentz_UI_ToDo.md)
+- [docs/rentz/ATF_Documentation.md](../rentz/ATF_Documentation.md)
+- [docs/rentz/ATF_Infrastructure.md](../rentz/ATF_Infrastructure.md)
+- [docs/rentz/ATF_Retention.md](../rentz/ATF_Retention.md)
+- [docs/rentz/ATF_RuleSources.md](../rentz/ATF_RuleSources.md)
+- [docs/rentz/ATF_UiIntegration.md](../rentz/ATF_UiIntegration.md)
+- [docs/rentz/README.md](../rentz/README.md)
+- [lib/README.Console.md](../../lib/README.Console.md)
+- [lib/README.Core.md](../../lib/README.Core.md)
+- [lib/README.Mock.md](../../lib/README.Mock.md)
+- [lib/README.Reporting.md](../../lib/README.Reporting.md)
+- [lib/README.TestKit.md](../../lib/README.TestKit.md)
+- [release/README.md](../../release/README.md)
+- [rentz-lab-app/README.md](../../rentz-lab-app/README.md)
+- [rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
+- [rentz-lab-app/game-core/README.md](../../rentz-lab-app/game-core/README.md)
+- [rentz-lab-app/ui-library/README.md](../../rentz-lab-app/ui-library/README.md)
+- [rentz-reference/README.md](../../rentz-reference/README.md)
+
+</details>

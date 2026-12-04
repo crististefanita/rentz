@@ -1,111 +1,118 @@
-# Prezentarea Android Rentz
+<a id="prezentarea-android-rentz"></a>
+# Rentz Android presentation
 
-## Pe scurt
+<a id="pe-scurt"></a>
+## At a glance
 
-Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu trei până la șase locuri, adversari Normal/Hard, cărți proprii, alegerea sub-jocului și istoricul punctelor. Interfața consumă nucleul vizual comun, cu profil de laborator și reguli Rentz proprii; calificarea fidelității față de aplicația originală rămâne distinctă.
+The native app presents the Rentz engine to three to six players, who can choose Normal or Hard opponents, see their own cards, select a subgame and review scores. It combines the shared visual library with the lab profile and Rentz rules. Fidelity to the original app has its own acceptance criteria.
 
-[Nucleul UI](../../docs/rentz/ATF_UiIntegration.md) este consumat în configurația live: meniu, editor de nume, temă, chenare, geometrie, mână și depuneri. [Atlasul prezentării](src/main/java/ro/rentzlab/app/ui/README.md) delimitează adaptoarele Rentz, iar [feedback-ul](../../docs/feedback/ATF_Rentz_UI_ToDo.md) păstrează diferențele încă necalificate.
+The [UI library](../../docs/rentz/ATF_UiIntegration.md) supplies the menu, name editor, theme, borders, layout geometry, hand and card placements in the live configuration. The [presentation guide](src/main/java/ro/rentzlab/app/ui/README.md) describes the Rentz adapters. The [feedback register](../../docs/feedback/ATF_Rentz_UI_ToDo.md) tracks differences still awaiting qualification.
 
-- Pe masă, bifa **Joc automat** îi dă AI-ului locul tău pentru mâna curentă. Debifezi oricând, iar controlul revine automat la tine la scor sau la revenirea în aplicație. [Contractul delegării](../../docs/rentz/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
-- **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- At the table, **Auto play** (`Joc automat`) delegates your seat to the AI for the current hand. You can turn it off at any time. You regain control when the hand is scored or the app resumes. [Delegating a seat](../../docs/rentz/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
+- **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/ATF_UiIntegration.md#realizări-și-profil-local)
 
-## Responsabilități
+<a id="responsabilități"></a>
+## Responsibilities
 
-| Componentă | Contract |
+| Component | Contract |
 |---|---|
-| [MainActivity](src/main/java/ro/rentzlab/app/MainActivity.java) | Rute, lifecycle și emiterea unei comenzi pentru cadrul UI curent; compoziția este delegată. |
-| [Prezentare Rentz](src/main/java/ro/rentzlab/app/ui/README.md) | Texte, profil, proiecții publice, secvențe, istoric și prezentarea levatei timp de 1,5 secunde. |
-| [Perechea UI/core fixată](../ui-library/README.md) | `card-table-ui:0.3` oferă adaptorul Android, iar `card-table-core:0.3` oferă contractele portabile; manifestul verifică hash-urile și proveniența ambelor, fără motor Whist sau clase ATF în pachete. |
-| [RentzApplication](src/main/java/ro/rentzlab/app/RentzApplication.java) | Un singur repository al sesiunii în proces, partajat între instanțele activității. |
-| [SessionController](src/main/java/ro/rentzlab/app/lifecycle/SessionController.java) | Checkpoint pe proprietar, calcul pe copie separată și refuzul rezultatelor ori callback-urilor depășite. |
-| [SessionRepository](src/main/java/ro/rentzlab/app/lifecycle/SessionRepository.java) | Generația proprietarului și serializarea verificării identității cu scrierea sau callback-ul. |
-| [FileSessionStorage](src/main/java/ro/rentzlab/app/lifecycle/FileSessionStorage.java) | Înlocuire atomică din staging unic în cache; fișierele canonice și originale refuzate sunt păstrate. |
-| [GameSession](src/main/java/ro/rentzlab/app/GameSession.java) | Comenzi validate de motor și jurnal reproductibil; UI-ul avansează câte o tură automatizată, iar simulările offline pot consuma turele până la următoarea decizie umană. |
-| [SessionJson](src/main/java/ro/rentzlab/app/SessionJson.java) | Serializare explicită; observația actorului și jurnalul privat sunt documente distincte. |
-| [SavedJson](src/main/java/ro/rentzlab/app/SavedJson.java) | Citire strictă a unui singur document și valori exacte înaintea restaurării. |
-| [Componente de sesiune](src/test/java/ro/rentzlab/app/GameSessionTest.java) | Refuz fără jurnalizare, restaurare, istoric și frontiera informației. |
-| [Componente UI proprii](src/test/java/ro/rentzlab/app/ui/) | Contracte Rentz reale, proiecții publice, profil, permis de cadru, scor și AAR; comparații capturate la evaluare. |
-| [Istoric adaptiv](src/main/java/ro/rentzlab/app/ui/score/README.md) | Antet fix vertical și coloană fixă orizontal. P și T sunt aliniate și preluate din mâinile confirmate. |
-| [Componente ale salvării](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) | Intrări invalide, limite numerice, compatibilitate explicită și vecini valizi. |
-| [Componente de lifecycle](src/test/java/ro/rentzlab/app/lifecycle/) | Intercalări deterministe, proprietar înlocuit, anulare ignorată, refuz IO și livrări întârziate, fără emulator. |
+| [MainActivity](src/main/java/ro/rentzlab/app/MainActivity.java) | Handles routes, lifecycle events and commands from the current UI frame. Other components compose the view. |
+| [Rentz presentation](src/main/java/ro/rentzlab/app/ui/README.md) | Owns text, profiles, public projections, sequences, history and the 1.5-second trick presentation. |
+| [Pinned UI and core pair](../ui-library/README.md) | `card-table-ui:0.3` supplies the Android adapter. `card-table-core:0.3` supplies portable contracts. The manifest checks the origin and hashes of both packages and excludes the Whist engine and ATF classes. |
+| [RentzApplication](src/main/java/ro/rentzlab/app/RentzApplication.java) | Owns one process-wide session repository shared across activity instances. |
+| [SessionController](src/main/java/ro/rentzlab/app/lifecycle/SessionController.java) | Saves an owner-bound checkpoint, computes on a separate copy and rejects stale results or callbacks. |
+| [SessionRepository](src/main/java/ro/rentzlab/app/lifecycle/SessionRepository.java) | Tracks the owner generation and serializes the identity check with each write or callback. |
+| [FileSessionStorage](src/main/java/ro/rentzlab/app/lifecycle/FileSessionStorage.java) | Atomically replaces a save from a unique cache staging file. It preserves canonical files and rejected originals. |
+| [GameSession](src/main/java/ro/rentzlab/app/GameSession.java) | Validates commands through the engine and keeps a replayable log. The UI advances one automated turn at a time. Offline simulations can continue until the next human decision. |
+| [SessionJson](src/main/java/ro/rentzlab/app/SessionJson.java) | Serializes the player's observation and the private log into separate documents. |
+| [SavedJson](src/main/java/ro/rentzlab/app/SavedJson.java) | Reads exactly one complete document and checks exact values before restoration. |
+| [Session components](src/test/java/ro/rentzlab/app/GameSessionTest.java) | Verify rejection without logging, restoration, history and the boundary on information available to a player. |
+| [Rentz UI components](src/test/java/ro/rentzlab/app/ui/) | Exercise public projections, the player profile, frame permission, scoring and the AAR. They capture comparisons when evaluated. |
+| [Adaptive history](src/main/java/ro/rentzlab/app/ui/score/README.md) | Keeps the header fixed vertically and the first column fixed horizontally. P and T are aligned and derived from confirmed hands. |
+| [Save components](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) | Exercise invalid inputs, numeric limits, explicit compatibility and valid neighboring cases. |
+| [Lifecycle components](src/test/java/ro/rentzlab/app/lifecycle/) | Exercise deterministic interleavings, replaced owners, ignored cancellation, I/O refusal and delayed delivery on the JVM. |
 
-La prima reluare după pornirea procesului, masa poate prezenta ultima levată confirmată din jurnal, dacă sesiunea se află încă la limita ei. Termenul vizual pornește la primul cadru pregătit și continuă la redesenare. [Contractul prezentării](src/main/java/ro/rentzlab/app/ui/README.md#continuitate-și-limite)
+On the first resume after process startup, the table can display the last confirmed trick from the log if the session has not advanced past its boundary. Its display period starts with the first ready frame and continues across redraws. [Presentation contract](src/main/java/ro/rentzlab/app/ui/README.md#continuitate-și-limite)
 
-[Contractul de lifecycle](../../docs/rentz/ATF_Lifecycle.md) explică ordinea checkpoint-urilor, reluarea și limita calificării JVM. Politica AI primește numai observația permisă, chiar dacă motorul de fundal reconstruiește privat partida din seed și jurnal.
+The [lifecycle contract](../../docs/rentz/ATF_Lifecycle.md) explains checkpoint order, resumption and the scope of JVM qualification. The AI policy receives only the permitted observation while the background engine privately reconstructs the game from the seed and log.
 
-## Salvare și reluare
+<a id="salvare-și-reluare"></a>
+## Saving and resuming
 
 ```mermaid
 flowchart LR
-    UI[Control nativ] -->|trimite| COMMAND[Comandă]
-    COMMAND -->|validează| CORE[Motor Rentz]
-    CORE -->|confirmă| LOG[Jurnal privat]
-    LOG -->|înlocuiește atomic| FILE[Fișier intern]
-    FILE -->|rejoacă la pornire| CORE
-    CORE -->|proiectează| VIEW[Observație proprie]
+    UI[Native control] -->|sends| COMMAND[Command]
+    COMMAND -->|validates| CORE[Rentz engine]
+    CORE -->|confirms| LOG[Private log]
+    LOG -->|atomically replaces| FILE[Internal file]
+    FILE -->|replays at startup| CORE
+    CORE -->|projects| VIEW[Player observation]
 ```
 
 <details>
-<summary>Legendă: salvarea reproductibilă nu este intrarea jucătorului</summary>
+<summary>Legend · Saved state and player input</summary>
 
-- Fișierul privat conține seed-ul și comenzile acceptate, necesare restaurării.
-- Politica primește numai observația permisă; în build-ul debug, aceeași proiecție poate fi citită de adaptorul de acceptanță.
-- Un fișier incompatibil este păstrat, fără resetare automată.
+- The private file contains the seed and accepted commands required to restore the game.
+- The policy receives only the permitted observation. In a debug build, the acceptance adapter can read the same projection.
+- An incompatible file is retained for diagnosis. Restoration stops before any reset.
 
 </details>
 
-## Contractul documentului salvat
+<a id="contractul-documentului-salvat"></a>
+## Saved document contract
 
-Citirea folosește același [JsonReader strict](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html) în JVM și Android. `org.json` păstrează valorile validate și serializarea; parserul său textual nu decide acceptarea salvării. Versiunea dependenței este declarată în [build](build.gradle).
+Android and the JVM use the same [strict JsonReader](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html) to decide whether to accept input. `org.json` holds validated values and handles serialization. The [build](build.gradle) declares the dependency version.
 
-| Frontieră | Contract |
+| Boundary | Contract |
 |---|---|
-| Document | Un obiect complet, fără chei duplicate, comentarii, sintaxă permisivă sau conținut ulterior; imbricarea are limită explicită în cititor. |
-| Numere | Token întreg zecimal exact, fără fracții, exponenți sau șiruri numerice; seed-ul păstrează întregul domeniu `long`, iar câmpurile `int` au limită proprie. |
-| Formă | Câmpuri obligatorii și opționale explicite, tipuri reale de text și boolean; câmpurile necunoscute sunt refuzate. |
-| Comenzi | Loc valid, rang întreg și payload specific acțiunii; apoi motorul confruntă legalitatea fiecărei comenzi rejucate. |
-| Compatibilitate | Formatul vechi poate lipsi de câmpul `rules`. Profilul de punctaj trebuie să corespundă regulilor jurnalului, iar replay-ul păstrează premiile acelui profil. |
-| Refuz | Codec-ul nu scrie fișiere și nu repară implicit intrarea; eroarea ajunge la proprietarul persistenței, care păstrează salvarea incompatibilă. |
+| Document | Accept one complete object within the reader's explicit nesting limit. Reject duplicate keys, comments, permissive syntax and trailing content. |
+| Numbers | Require exact decimal integer tokens. Reject fractions, exponents and numeric strings. The seed supports the entire `long` range. Each `int` field has its own limit. |
+| Shape | Declare required and optional fields. Require actual strings and booleans. Reject unknown fields. |
+| Commands | Check the seat, integer rank and action-specific payload. The engine then verifies each replayed command against its rules. |
+| Compatibility | An older save can omit `rules`. Its scoring profile must match the logged rules, and replay preserves that profile's awards. |
+| Rejection | The codec reports the error without writing to disk or changing the input. The persistence owner retains the incompatible save. |
 
-## Verificare
+<a id="verificare"></a>
+## Verification
 
-Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile Gradle/Maven pregătite:
+Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared Gradle and Maven caches.
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection android-jvm
 ```
 
-Lansatorul pregătește [workspace-ul înregistrat](../../docs/rentz/ATF_Infrastructure.md) și descriptorul runtime înaintea testelor JVM. Calificarea completă offline folosește `regression`.
+The launcher prepares the [registered workspace](../../docs/rentz/ATF_Infrastructure.md) and runtime descriptor before the JVM tests. Use `regression` for full offline qualification.
 
-| Arie | Ce califică |
+| Area | What it qualifies |
 |---|---|
-| Componente JVM | Sesiunea, validarea JSON și intercalările modelului de lifecycle; fără APK sau controlul dispozitivului. |
-| [Acceptanță Android](../../docs/rentz/ATF_Android.md) | Instalarea, controalele efective, afișarea și repornirea procesului pe configurația folosită; o mână nu califică o partidă completă. |
-| Prezentare extinsă | RO/EN și profilul au componente și sanity focalizat; accesibilitatea completă, matricea afișajului și paritatea cu referința cer probe distincte. |
+| JVM components | Session behavior, JSON validation and lifecycle interleavings, independently of APK installation or device control. |
+| [Android acceptance](../../docs/rentz/ATF_Android.md) | Installation, real controls, display and process restart on the tested configuration. A single hand covers only part of a complete match. |
+| Extended presentation | Focused components and sanity checks cover RO/EN and the profile. Full accessibility, the display matrix and parity with the reference need separate evidence. |
 
-### Analiză statică Gradle
+### Gradle static analysis
 
-Rulați dintr-un worktree cu JDK 21, SDK Android și cache-ul Gradle pregătit. Alegeți o cale externă nouă pentru rapoarte.
+Run from a worktree with JDK 21, the Android SDK and a prepared Gradle cache. Choose a new external directory for the reports.
 
 ~~~powershell
 $review = Join-Path $env:RENTZ_WORK_ROOT 'android-static-review'
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:rentzAndroidStaticAnalysis "-Prentz.analysisDir=$review"
 ~~~
 
-PMD citește sursele Java din `src/main` și `src/test`. SpotBugs citește clasele produse de javac pentru varianta debug și testele JVM. [Sarcina Gradle](static-analysis.gradle)
+PMD reads Java sources from `src/main` and `src/test`. SpotBugs reads the javac output for the debug variant and its JVM tests. [Gradle task](static-analysis.gradle)
 
-- `input.json` fixează sursele, clasele și regulile PMD. `pmd.xml` și `spotbugs.xml` sunt rapoartele native.
-- `result.json` confirmă acoperirea și integritatea intrărilor. Constatările sunt candidate pentru revizia codului.
-- Rularea se oprește la clase lipsă, intrări schimbate sau rapoarte incomplete. Calificarea APK-ului folosește propriul [traseu](../../docs/rentz/ATF_Android.md).
+- `input.json` pins the sources, classes and PMD rules. `pmd.xml` and `spotbugs.xml` are the original analyzer reports.
+- `result.json` confirms input coverage and integrity. Findings are candidates for code review.
+- Missing classes, changed inputs or incomplete reports stop the run. The APK has its own [qualification path](../../docs/rentz/ATF_Android.md).
 
-### Acoperire Android JVM cu JaCoCo
+<a id="acoperire-android-jvm-cu-jacoco"></a>
+### Android JVM coverage with JaCoCo
 
-Alegeți o cale externă pentru fiecare rulare și folosiți aceleași teste Android JVM pentru cele două revizii comparate. Build-ul instrumentat se scrie într-un director soră extern, cu sufixul `-build`.
+Choose an external directory for each run. Execute the same Android JVM tests on both revisions. The instrumented build uses a sibling directory whose name ends in `-build`.
 
 ~~~powershell
 $coverage = Join-Path $env:RENTZ_WORK_ROOT 'android-jvm-coverage'
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:rentzAndroidJvmCoverage "-Prentz.coverageDir=$coverage"
 ~~~
 
-- JaCoCo citește execuția testelor Gradle și clasele Java compilate pentru aplicația debug. Raportul XML permite compararea liniilor și ramurilor pe clasă, inclusiv după mutarea unui validator.
-- Testele JVM verifică decizia pură și mutarea efectivă a stării la schimbarea cadrului. Rularea nativă rămâne rezervată widgeturilor și evenimentelor platformei. [Configurația Gradle](jvm-coverage.gradle)
+- JaCoCo reads Gradle test execution data and the Java classes compiled for the debug app. Use its XML report to compare lines and branches per class, including after moving a validator.
+- JVM tests exercise the decision and the resulting state change when a frame is replaced. Native tests cover platform widgets and events. [Gradle configuration](jvm-coverage.gradle)

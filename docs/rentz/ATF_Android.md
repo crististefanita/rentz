@@ -1,99 +1,101 @@
-# Acceptanța aplicației Android locale
+# Local Android application acceptance
 
-## Domeniu
+## Scope
 
-Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de laborator declarat. Aplicația locală și aplicația originală au pachete, date și calificări distincte; un succes local nu confirmă preset-urile sau interfața referinței.
+The native adapter uses the offline engine and players with the declared lab profile. The local and reference applications have separate packages, data and qualifications. Local acceptance covers the lab application, while reference presets and interface fidelity require their own evidence.
 
-## Admitere
+## Admission
 
-| Poartă | Contract |
+| Gate | Contract |
 |---|---|
-| Surse | Copie temporară, identitate SHA-256 și verificarea modificărilor concurente. |
-| Componente | Motorul și sesiunea Android trec fără teste dezactivate. |
-| APK | SHA-256, certificat, pachet și versiune identificabile înainte de instalare. |
-| Resursă | Rezervare exclusivă atomică; fiecare comandă ADB verifică proprietarul. |
-| Date | Fișierele interne de sesiune sunt arhivate și confruntate înaintea testului și după restaurare; APK-ul preexistent trebuie identificat exact. |
-| Actualizare | Numai predecesor calificat, același certificat și date de sesiune goale. Alt binar sau o sesiune care cere migrare opresc actualizarea. |
-| Afișaj | Configurația inițială este citită și confruntată la închidere, fără redimensionare implicită. |
+| Source | Create an isolated copy, record its SHA-256 identity and check for concurrent changes. |
+| Components | The engine and Android session pass with all selected tests enabled. |
+| APK | Identify the SHA-256, certificate, package and version before installation. |
+| Resource | Acquire an atomic exclusive lease. Each ADB command verifies the owner. |
+| Data | Archive and compare internal session files before testing and after restoration. Identify any previously installed APK exactly. |
+| Update | Require a qualified predecessor, the same certificate and empty session data. A different binary or a session requiring migration blocks the update. |
+| Display | Read the initial configuration and check it again on close. Resizing requires an explicit selection. |
 
-[Build-ul izolat](../../scripts/build-rentz-android.ps1) se execută în afara surselor, cu SDK-ul și dependențele pregătite. Intrarea Gradle completă include `:game-core:test`, `:app:testDebugUnitTest` și `:app:assembleDebug`; intrarea `algorithm-build` rămâne disponibilă fără SDK.
+The [isolated build](../../scripts/build-rentz-android.ps1) runs outside the source tree with the SDK and dependencies prepared. The full Gradle entry includes `:game-core:test`, `:app:testDebugUnitTest` and `:app:assembleDebug`. The `algorithm-build` entry runs without an SDK.
 
-## Acțiune și verificare
+## Action and verification
 
-| Componentă | Responsabilitate |
+| Component | Responsibility |
 |---|---|
-| [Transport ADB](../../rentz-reference/tools/RentzAndroid.psm1) | Verifică rezervarea, execută comenzi și extrage ierarhia și captura asociate aceleiași încercări. |
-| [Oracolul UI](../../rentz-reference/tools/RentzUiOracle.psm1) | Așteaptă eticheta sau revizia cerută, alege controalele și respinge observația întârziată. Primește observații prin porturi care pot fi simulate offline. |
-| [Runnerul nativ](../../atf-tests/tools/run-shared-ui-sanity.ps1) | Leagă acțiunile de porturile concrete și publică în Extent doar cadrul admis de oracol, cu comparațiile scenariului. |
+| [ADB transport](../../rentz-reference/tools/RentzAndroid.psm1) | Verifies the lease, runs commands and retrieves a hierarchy and capture from the same attempt. |
+| [UI oracle](../../rentz-reference/tools/RentzUiOracle.psm1) | Waits for the requested label or revision, chooses controls and rejects stale observations. Its observation interfaces support offline fixtures. |
+| [Native runner](../../atf-tests/tools/run-shared-ui-sanity.ps1) | Binds actions to concrete interfaces. Publishes the frame admitted by the oracle and its scenario comparisons to Extent. |
 
-- O captură validă cu altă etichetă declanșează o nouă încercare. La expirarea bugetului, verificatorul scenariului rămâne neapelat, iar checkpoint-ul lipsește.
-- Receipt-ul nativ identifică prin SHA-256 runnerul, transportul și oracolul. Un modul schimbat blochează calificarea. [Porțile RAG](ATF_Release.md)
-- Regresia offline verifică ierarhia întârziată, selecția controalelor, trecerea la mâna următoare și punctajul terminal. Aceeași funcție cere o singură apăsare, observații cu revizie crescătoare și mâna imediat următoare. Un actor blocat, o revizie veche sau un scor prematur opresc scenariul.
-- Comparația rândurilor indexate din istoric folosește aceeași funcție în probele offline și în traseul Android. Ea recunoaște contractele dublate, deduplică paginile suprapuse și numără doar contractele confirmate.
-- Receipt-ul runtime indică `productFixtures/ui-selectors/assertions.json` pentru comparațiile cu observații simulate. [Probele offline](../../atf-tests/tools/test-ui-selectors.ps1) · [Alegerea probelor Android](ATF_TestingStrategy.md#alegerea-probelor-android)
+- A valid capture with an unexpected label starts another attempt. If the time budget expires, the scenario verifier remains uncalled and no checkpoint is recorded.
+- The native receipt identifies the runner, transport and oracle by SHA-256. A changed module blocks qualification. [RAG gates](ATF_Release.md)
+- Offline regressions cover a delayed hierarchy, control selection, advancement to the next hand and the terminal score. The same function requires a single tap, increasing observation revisions and the immediately following hand. A stuck actor, stale revision or premature score stops the scenario.
+- Offline and Android checks share the function that compares indexed history rows. It recognizes doubled contracts, deduplicates overlapping pages and counts confirmed contracts.
+- The runtime receipt identifies `productFixtures/ui-selectors/assertions.json` for comparisons under simulated observations. [Offline checks](../../atf-tests/tools/test-ui-selectors.ps1) · [Choosing Android checks](ATF_TestingStrategy.md#alegerea-probelor-android)
 
 ```mermaid
 flowchart LR
-    VIEW[Observație proprie debug] -->|alimentează exclusiv| PLAYER[Jucător independent]
-    PLAYER -->|propune etichetă legală| DRIVER[Adaptor nativ]
-    DRIVER -->|apasă control vizibil| APP[Aplicație Android]
-    APP -->|salvează| LOG[Jurnal privat]
-    LOG -->|rejoacă separat| ORACLE[Oracol de tranziții]
-    APP -->|capturează afișajul integral| PNG[PNG original]
-    ORACLE -->|produce expected și actual| RESULT[Publicare ATF]
-    PNG -->|atașează inline base64| RESULT
+    VIEW[Player's debug observation] -->|feeds only| PLAYER[Independent player]
+    PLAYER -->|proposes a legal label| DRIVER[Native adapter]
+    DRIVER -->|presses visible control| APP[Android app]
+    APP -->|saves| LOG[Private log]
+    LOG -->|replays separately| ORACLE[Transition oracle]
+    APP -->|captures full screen| PNG[Original PNG]
+    ORACLE -->|supplies expected and actual| RESULT[ATF report]
+    PNG -->|embeds as base64| RESULT
 ```
 
 <details>
-<summary>Legendă: observarea nu înlocuiește controlul interfeței</summary>
+<summary>Legend — observations and native actions</summary>
 
-- Fișierul debug este numai citit pentru sincronizare și decizie.
-- Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.
-- Jurnalul privat ajunge numai la oracol și registrul expunerii, niciodată la funcția de decizie.
+- The debug file is read only for synchronization and decision-making.
+- Starting a match, selecting a subgame and playing cards all use native controls. Deals, outcomes and states come from the application.
+- Only the oracle and exposure registry receive the private journal. The decision function sees the player's observation.
 
 </details>
 
-## Livrabile și limite
+<a id="livrabile-și-limite"></a>
 
-- Sanity-ul UI comun instalează varianta izolată `ro.rentzlab.app.uisanity` și verifică meniul, profilul, limbile, o mână, istoricul și restart-ul. [Lansatorul](../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Protocolul integrării](ATF_UiIntegration.md)
-- `-SeatExtremes` rulează separat la 3, 5 și 6 locuri. Compară chenarele din selector cu chenarele după prima atingere legală în Rentz și Levate, la 720 × 1280, 360 dpi și font 1,5. Verifică marcajul actorului și încadrarea secvențelor, cu capturi native în Extent.
-- `-TableEndings` rulează câte o mână Rentz la 3, 5 și 6 locuri pe același profil compact. Corelează logul monoton al actorului cu o comandă confirmată pe cadru. Capturile arată jocul, scorul confirmat și tabla terminală redeschisă.
-- `-TableEndings -ShortTables` folosește 720 × 1040, 360 dpi și font 1,5. Măsoară cadrul sosirii și primul scor Rentz, apoi colectarea primei levate către câștigătorul calculat din cărțile publice. Evaluează locurile, mâna, continuarea și secvența față de spațiul Android efectiv.
-- Proba indicilor folosește numai zona vizibilă până la următoarea carte jucată. Compară identitatea cărților cu tabla publică și măsoară prezența cernelii rangului și culorii în PNG-ul real. [Separarea verificărilor](ATF_TestingStrategy.md#alegerea-probelor-android)
-- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+## Deliverables and boundaries
 
-- `-ConsecutiveSubgames` rulează traseul în aceeași partidă. Capturile compară chenarele la fiecare limită de mână, iar auditul verifică grila, istoricul după restart și jurnalul prin replay independent. Extent păstrează capturile native inline. Componentele acoperă 3–6 locuri, iar proba de release folosește patru locuri la profilul compact.
-- Opțiunea `-HistoryOnly` verifică istoricul gol și încărcarea unui jurnal de 48 de mâini produs de componente. Gesturile urmăresc lățimea completă a ultimei coloane, apoi ultima mână, cu verificări de aliniere și de conservare a reviziei. Android califică gesturile și afișarea pe profilul executat, iar jocul din jurnal provine din execuția de componentă. [Contractul istoricului](ATF_UiIntegration.md#istoricul-adaptiv-rentz)
-- `-HistoryOnly -HistoryMatrix` folosește fontul 1,5 la 360 dpi. Proba scurtează dialogul deschis, verifică schimbarea containerului derulabil și readuce fereastra la înălțimea inițială. Lansatorul salvează și restaurează dimensiunea, densitatea și fontul emulatorului în cadrul aceleiași rezervări. [Lansatorul](../../atf-tests/tools/run-shared-ui-sanity.ps1)
-- Dialogul Android System UI permite cel mult două acțiuni **Wait** identificate din ierarhia de sistem. Fiecare acțiune păstrează captura și ierarhia, iar runnerul cere o observație proaspătă înainte de a evalua aplicația. Un dialog persistent oprește rularea cu `ANDROID_SYSTEM_UI_ANR` și dovezile capturate.
-- Rezervarea reîncearcă un conflict de partajare pentru cel mult patru secunde. Eliberarea confruntă identificatorul și dispozitivul sub același lock exclusiv, iar erorile de curățare se păstrează separat.
-- `-HistoryOnly -HistoryDetails` deschide două mâini din jurnalul restaurat pentru detaliile punctajului și revenirea în grilă. Receipt-ul buildului leagă jurnalul calificat de fixture prin SHA-256. Proba verifică profilul și premiile înregistrate. [Contractul detaliului](ATF_UiIntegration.md#detaliul-unei-mâini)
+- The shared UI sanity check installs the isolated `ro.rentzlab.app.uisanity` variant and checks menu, profile, languages, one hand, history and restart. [Launcher](../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Integration protocol](ATF_UiIntegration.md)
+- `-SeatExtremes` runs separately with 3, 5 and 6 seats. It compares seat frames at selection and after the first legal tap in Rentz and Tricks at 720 × 1280, 360 dpi and 1.5 font scale. Native captures in Extent show the active-seat marker and sequence fit.
+- `-TableEndings` plays one Rentz hand at 3, 5 and 6 seats on the same compact profile. It reconciles the monotonic actor log with one confirmed command per frame. Captures show play, the confirmed score and the reopened terminal board.
+- `-TableEndings -ShortTables` uses 720 × 1040, 360 dpi and 1.5 font scale. It measures the finish frame and first Rentz score, then the collection of the first trick by the winner calculated from public cards. It checks seats, hand, continuation and sequence against the actual Android space.
+- The index check uses only the visible area up to the next played card. It compares card identities with the public board and measures visible pixels for rank and suit in the actual PNG. [Verification levels](ATF_TestingStrategy.md#alegerea-probelor-android)
+- **Android release path.** 3 complete hands, with Rentz first.
 
-### Așteptarea comenzilor UI
+- `-ConsecutiveSubgames` plays the path within the same game. Captures compare seat frames at every hand boundary. The audit checks the grid, history after restart and an independent journal replay. Extent embeds native screenshots. Components cover 3–6 seats. The release check uses four seats on the compact profile.
+- `-HistoryOnly` checks empty history and loads a 48-hand journal produced by components. Gestures traverse the full width of the final column and then reach the last hand. The check verifies alignment and preserved revision. Android qualifies gestures and display on the executed profile. The component run owns the recorded games. [History contract](ATF_UiIntegration.md#istoricul-adaptiv-rentz)
+- `-HistoryOnly -HistoryMatrix` uses 1.5 font scale at 360 dpi. It reduces the height of the open dialog, verifies the scroll container change and restores the original window height. The launcher saves and restores emulator dimensions, density and font within the same lease. [Launcher](../../atf-tests/tools/run-shared-ui-sanity.ps1)
+- For an Android System UI dialog, the runner permits up to two **Wait** actions identified through the system hierarchy. Each action retains its screenshot and hierarchy. A fresh observation is required before evaluating the application. A persistent dialog stops the run with `ANDROID_SYSTEM_UI_ANR` and the captured evidence.
+- On a sharing conflict the lease retries for up to four seconds. Release checks the lease identifier and device under the same exclusive lock. Cleanup errors retain their own diagnostics.
+- `-HistoryOnly -HistoryDetails` opens two restored hands, checks score details and returns to the grid. The build receipt binds the qualified journal to its fixture by SHA-256. The check verifies the recorded profile and awards. [Hand detail contract](ATF_UiIntegration.md#detaliul-unei-mâini)
 
-Comanda ADB pentru o ierarhie are un plafon de 45 s. Așteptarea unei acțiuni vizibile (`Tap`) este de 50 s: include o marjă de 5 s pentru întoarcerea procesului și validarea cadrului, fără a transforma căutarea într-o așteptare nelimitată. Testul de selectori verifică acest raport; plafonul transportului ADB rămâne neschimbat.
+### UI command deadlines
 
-| Ce se verifică | Nivelul potrivit |
+An ADB hierarchy command has a 45-second deadline. Waiting for a visible `Tap` action allows 50 seconds, including five seconds for process return and frame validation. The selector test verifies this relationship independently of the ADB transport deadline.
+
+| Check | Appropriate level |
 |---|---|
-| Încadrarea levatei și a cărților în centru, pentru 3–6 locuri, fonturi și densități | Componente JVM cu dimensiuni măsurate controlat. Oracolul compară limita în pixeli cu dimensiunea din formula folosită de randare. |
-| Cărțile rămase după finalul secvenței | Componenta confruntă sloturile afișate cu evenimentele publice de joc ale motorului. |
-| Tranzițiile între contracte și reluarea sesiunii | Componentele acoperă tranzițiile și replay-ul. Traseul de release verifică efectele la atingere, geometria și reluarea efectivă a procesului. |
-| Raster, fonturi și gesturi | Probe native focalizate pe tabla Rentz sau istoricul compact, după zona modificată. |
+| Center fit of tricks and cards for 3–6 seats, fonts and densities | JVM components with controlled measurements. The oracle compares the pixel limit with the dimension supplied by the rendering formula. |
+| Cards still displayed at sequence completion | The component compares displayed slots with the engine's public play events. |
+| Contract transitions and session resume | Components cover transitions and replay. The release path checks touch effects, geometry and actual process resume. |
+| Rasterization, fonts and gestures | Focused native checks of the Rentz board or compact history according to the changed area. |
 
-- [Lansatorul prototipului](../../atf-tests/tools/run-android-sanity.ps1) acceptă contractul UI istoric și refuză `card-table-ui-v1` înainte de ADB. [Controlul de preflight](../../atf-tests/tools/test-qualified-runtime.ps1)
-- Decizia externă cere observația locului aflat la tură. Proba JVM verifică alegerea și cartea legală, iar CLI exercită contractul JSON și Unicode. [Testul deciziei](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlowTest.java)
-- Traseul curent folosește alegeri scriptate pentru reproductibilitate. [Oracolul Java](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlow.java) confruntă proiecția publică după replay-ul independent al jurnalului.
+- The [prototype launcher](../../atf-tests/tools/run-android-sanity.ps1) accepts the historical UI contract and rejects `card-table-ui-v1` before ADB. [Preflight control](../../atf-tests/tools/test-qualified-runtime.ps1)
+- External decisions require the active seat's observation. The JVM check verifies the choice and legal card. The CLI exercises the JSON and Unicode contracts. [Decision test](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlowTest.java)
+- The current path uses scripted choices for reproducibility. The [Java oracle](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlow.java) reconciles the public projection after independently replaying the journal.
 
-| Livrabil sau limită | Contract |
+| Deliverable or boundary | Contract |
 |---|---|
-| Compilare Maven | Adaptorul aparține source-set-ului de test; nu se compilează manual o copie Java din `tools`. |
-| [Publicatorul UI](../../atf-tests/src/test/java/atf/rentz/android/reporting/RentzUiIntegrationReport.java) | Comparațiile componentelor sunt capturate când se evaluează. Pașii nativi includ acțiuni măsurate, assert-uri, PNG original și ierarhie inline; eticheta generică UI nu atribuie controlul Android către Playwright. |
-| Descriptorul `native-runtime.json` | Numele complet al clasei, classpath explicit și identitatea sursei și clasei compilate; lansatorul verifică descriptorul și păstrează snapshot-ul calificat. |
-| [Lifecycle](ATF_Lifecycle.md) | Checkpoint, proprietate și calcul de fundal; probele JVM preced calibrarea nativă pentru pauză, relansare și erori de filesystem. |
-| Calificare | Compilarea și testarea CLI nu constituie execuție pe dispozitiv. |
-| Dovezi externe | Comparații evaluate, acțiuni, capturi originale și identitatea binarului. |
-| Populație | O distribuire nu califică toate sub-jocurile, partida completă, toate rezoluțiile sau fidelitatea față de referință. |
-| Eroare | Dovezile sunt păstrate și verdictul rămâne eșuat. |
-| Închidere | Eliberează numai tokenul propriu; nu suprascrie alt proprietar și nu resetează datele altor produse. |
+| Maven compilation | The adapter belongs to the test source set. Use its compiled class from the qualified build. |
+| [UI publisher](../../atf-tests/src/test/java/atf/rentz/android/reporting/RentzUiIntegrationReport.java) | Capture component comparisons when evaluated. Native steps include measured actions, assertions, the original PNG and inline hierarchy. The generic UI label retains the Android driver's ownership. |
+| `native-runtime.json` descriptor | Fully qualified class name, explicit classpath, source identity and compiled class identity. The launcher verifies the descriptor and keeps the qualified snapshot. |
+| [Lifecycle](ATF_Lifecycle.md) | Checkpoint, ownership and background computation. JVM checks precede native calibration for pause, relaunch and filesystem errors. |
+| Qualification | CLI compilation and tests qualify the CLI. Device execution needs native evidence. |
+| External evidence | Evaluated comparisons, actions, original captures and binary identity. |
+| Population | One deal covers its own subgame, display and application. A full match, all resolutions and reference fidelity each need separate evidence. |
+| Failure | Retain the evidence and failing verdict. |
+| Close | Release only the owned token. Other owners and products retain their data. |
 
-Jurnalul numește versiunea regulilor separat de profilul numeric și politica jucătorului. Formatul vechi cunoscut poate fi reluat numai dacă toate comenzile rămân valide; o alegere incompatibilă oprește restaurarea și păstrează fișierul original.
+The journal identifies the rules version separately from the numeric profile and player policy. A known legacy format can resume only if every command remains valid. An incompatible choice stops restoration and preserves the original file.

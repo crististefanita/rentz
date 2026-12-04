@@ -1,257 +1,262 @@
-# Adaptorul WEB Rentz
+# Rentz browser adapter
 
-## Pe scurt
+## At a glance
 
-Adaptorul livrează aceeași partidă Rentz în browser, folosind motorul Rentz și shell-ul comun Card Table Browser. `GameSession` rămâne sursa regulilor, a comenzilor legale, a AI-ului și a scorului. Adaptorul transformă comenzile locale ale paginii în comenzi pentru sesiunea comună și proiectează numai informația publică; mâinile adversarilor nu sunt trimise către interfață.
+The browser shares the Rentz engine with Android and uses the Card Table Browser shell to display the game. Its adapter passes page actions to `GameSession`, which owns rules, legal commands, AI and scoring. Players see their own hand and public observations while opponents' hands stay inside the engine.
 
 ```mermaid
 flowchart LR
-    U[Interfața WEB] -->|acțiune + revizie| P[Adaptor RentzPage]
-    P -->|apelează| S[BrowserSession comun]
-    S -->|comandă| G[GameSession Rentz]
-    G -->|folosește| C[game-core Rentz]
-    G -->|observație publică| P
-    P -->|JSON local| U
-    U -->|salvează| L[(localStorage: profil, progres, reluare)]
+    U[Browser UI] -->|action and revision| P[RentzPage adapter]
+    P -->|calls| S[Shared BrowserSession]
+    S -->|sends command| G[Rentz GameSession]
+    G -->|uses| C[Rentz game-core]
+    G -->|public observation| P
+    P -->|local JSON| U
+    U -->|saves| L[(localStorage: profile, progress, replay)]
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- Cartea și actorul ajung la browser prin observația publică.
-- Sesiunea este proprietarul stării partidei.
+- The played card and actor reach the browser through a public observation.
+- The session owns the game state.
 
 </details>
 
-Shell-ul comun gestionează masa, dialogurile, comenzile cu revizie, animațiile și aspectul adaptiv. Rentz păstrează conținutul specific jocului: cele opt sub-jocuri, succesiunea cărților, punctajul, profilul, realizările și istoria.
+The shell owns the table, dialogs, revision-bound commands, animations and responsive layout. Rentz owns the eight subgames, card sequence, scoring, profile content, achievements and history.
 
-### Resursele publicate
+### Published resources
 
-O revizie de conținut identifică întregul pachet încărcat de browser.
+One content revision identifies the complete browser bundle.
 
-| Responsabilitate | Contract |
+| Responsibility | Contract |
 |---|---|
-| Actualizare | HTML-ul, importurile statice și dinamice, workerul, stilurile și fontul cer aceeași revizie în URL. |
-| Coerență | Browserul care a deschis o ediție anterioară încarcă împreună shell-ul și adaptorul noi. |
-| Integritate | Build-ul recitește manifestul și fiecare amprentă; refuză dependențele lipsă și împachetarea repetată. |
-| Persistență | Profilul și sesiunea păstrează cheia locală existentă. |
+| Update | HTML, static and dynamic imports, worker, styles and font request the same revision in their URLs. |
+| Consistency | A browser on an older edition loads the new shell and adapter together. |
+| Integrity | The build rereads the manifest and each fingerprint. It rejects missing dependencies and repeated packaging. |
+| Persistence | The profile and session retain the existing local storage key. |
 
-Consumatorul fixează Card Table Browser 0.6. [Receipt-ul curent](lib/browser-build.json) și [receipt-ul versionat](lib/browser-build-0.6.json) leagă runtime-ul și JAR-ul de teste de commitul Whist și de amprentele SHA-256. Fontul comun `CardTableSuits` redă simbolurile de culoare în secvența Rentz; build-ul verifică prezența fontului și a licenței sale în pachetul static.
+The consumer pins Card Table Browser 0.6 through the [current receipt](lib/browser-build.json) and [versioned receipt](lib/browser-build-0.6.json), which bind runtime and test JARs to the Whist commit and SHA-256 digests. The shared `CardTableSuits` font draws suit symbols in Rentz order. The build checks that the static bundle contains both the font and its license.
 
-### Reutilizarea prezentării native
+### Reuse native presentation
 
-`RentzCardSpace.profile` leagă ambele adaptoare de aceleași componente neutre. O modificare de contract nu schimbă forma sau scara cărții depuse.
+`RentzCardSpace.profile` binds both adapters to the same neutral components. Changing the contract leaves the played card's shape and scale intact.
 
-| Responsabilitate comună | Consum în Rentz | Verificare rapidă |
+| Shared responsibility | Rentz use | Verification |
 |---|---|---|
-| Locuri și levată | `TableGeometry.BoardSpec`, `TableSizing`, `PlayedCardMetrics`; `boardProfile` transmite explicit sloturile către renderer. | Aceleași dreptunghiuri și sloturi pentru 3–6 locuri, măsurate în AAR și în motorul Web compilat. |
-| Fețe și marcaj | `CardFaceMetrics`, `HandLayoutMetrics`, `PlayedCardStyle`, `CardHighlight`. | Fixture-ul tipografic livrat în JAR-ul de teste se confruntă cu AAR-ul; funcția reală `placePlayed` primește DOM mock. |
-| Scor și istoric | `RentzScoreContent` proiectează o singură dată valorile confirmate; `RentzScoreLayout` selectează rolurile Jucător/Δ:/Σ: din `ScoreGridStyle`. WEB transmite proiecția direct rendererului comun. | Aceleași rânduri, totaluri, etichete și multiplicatori în ambele adaptoare; reprezentările contradictorii sunt refuzate. |
-| Meniu | `RentzGameMenu` specializează `TableMenuContent`; WEB filtrează rutele indisponibile folosind aceeași proiecție. Modulele comune `table-menu` și `profile` păstrează callbacks și închiderea. | Scor indisponibil înainte de confirmarea mâinii; istoric direct, oprire condiționată, păstrarea rutelor WEB de profil și clasamente. |
-| Automat | `TurnPacing` furnizează cadența; `auto-game` deține programarea în browser. Controllerul Android păstrează reviziile și lifecycle-ul. | Ceas controlat pentru oprire, pauză, reluare și sosirea la scor; callback-ul nativ întârziat nu modifică alt ecran. |
-| Secvența Rentz | Adaptorul cere banda liberă și dezactivează poziționarea unei cărți per loc. Punctele sloturilor goale și rangurile de deschidere ne jucate se centrează în indexul vizibil; rangul și simbolul cărților depuse rămân în colțul indexului, la fel ca în APK. | Ancore comune neschimbate; aceeași regulă de aliniere este verificată în adaptorul Android și DOM/CSS pentru 3–6 locuri. |
-| Fereastra Realizări | Corpul listei WEB derulează înăuntrul dialogului când detaliile depășesc înălțimea vizibilă; antetul, paginarea și închiderea rămân în dialog. APK-ul folosește lista și detaliul derulabil din componenta comună. | Contractul CSS și clasele DOM sunt verificate în componente; preview-ul WEB verifică vizual detalii extinse fără decuparea comenzilor. |
+| Seats and tricks | `TableGeometry.BoardSpec`, `TableSizing` and `PlayedCardMetrics` define geometry. `boardProfile` supplies explicit slots to the renderer. | The AAR and compiled web engine produce the same rectangles and slots for 3–6 seats. |
+| Faces and highlights | `CardFaceMetrics`, `HandLayoutMetrics`, `PlayedCardStyle` and `CardHighlight`. | The test JAR typography fixture is compared with the AAR. The real `placePlayed` function receives a mock DOM. |
+| Score and history | `RentzScoreContent` projects confirmed values once. `RentzScoreLayout` selects the Player, Δ: and Σ: roles from `ScoreGridStyle`. The browser passes the projection directly to the shared renderer. | Both adapters produce the same rows, totals, labels and multipliers. Contradictory representations are rejected. |
+| Menu | `RentzGameMenu` specializes `TableMenuContent`. The web adapter filters unavailable routes from the same projection. Shared `table-menu` and `profile` modules own callbacks and dismissal. | Check score availability after hand confirmation, direct history, conditional stop and the browser's profile and leaderboard routes. |
+| Automatic play | `TurnPacing` supplies the cadence. `auto-game` schedules browser turns. The Android controller owns revisions and lifecycle. | A controlled clock verifies stop, pause, resume and arrival at the score. A delayed native callback cannot change another screen. |
+| Rentz sequence | The adapter requests the free card band and disables per-seat placement. Empty slot dots and unplayed opening ranks are centered in the visible index. Played ranks and suits stay in the index corner as in the APK. | Shared anchors stay fixed. Android and DOM/CSS check the same alignment rule for 3–6 seats. |
+| Achievements dialog | Expanded details scroll within the browser dialog while its header, pagination and close action remain inside. The APK uses the shared scrollable list and detail view. | Components verify CSS and DOM classes. A browser preview checks that expanded details leave the controls visible. |
 
-Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri cu levate, la aceeași fereastră și scară de font. Numărul de locuri schimbă sloturile, nu scara feței; ferestrele foarte scunde păstrează în Android adaptarea explicită la bugetul măsurat. [Integrarea nativă](../docs/rentz/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
+All seven trick-taking subgames use the same face size at a given viewport and font scale. Seat count changes slot placement. On very short Android windows, the adapter fits cards to the measured height. [Native integration](../docs/rentz/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
 
-`RentzText` conține vocabularul portabil al jocului. `RentzUiText` îl adaptează la dialogurile native; browserul compilează modelul portabil fără clase Android. Istoricul păstrează aceeași paletă și același separator, iar măsurătorile simulate verifică ferestre compacte, înalte și font mărit; rasterizarea și gesturile se califică separat pe platformă.
+The browser compiles the portable vocabulary in `RentzText` independently of Android classes, while `RentzUiText` adapts it to native dialogs. History shares the palette and separator. Simulated measurements cover compact and tall windows and increased font size, and platform qualification covers rasterization and gestures.
 
-### Secvența vizibilă a unei mâini Rentz
+### Visible sequence of a Rentz hand
 
-- La o mutare umană, feedback-ul comun ridică mai întâi cartea selectată.
-- Adaptorul proiectează apoi același snapshot în două locuri: cartea pleacă din mâna proprie, iar slotul public din secvența Rentz devine jucat.
-- Pentru fiecare carte AI, locul activ rămâne vizibil după primul cadru și înaintea intervalului de 550 ms; tabla avansează cu o singură carte la fiecare pas.
-- Bifa „Joc automat” rămâne în antet pe toate cadrele de redare: adaptorul păstrează numai acțiunea-marker `auto-step` din starea anterioară, fără să expună butoanele de carte în timpul animației.
-- Cărțile Rentz legale păstrează evidențierea din APK și când jocul automat este activ: conturul și umplerea folosesc tokenurile `CardHighlight.IN_PLACE` ale shell-ului comun. Modul automat dezactivează atingerea, nu și semnalizarea; regula WEB se aplică numai când secvența Rentz este pe masă.
-- Snapshot-urile conțin doar mâna proprie și secvența publică, niciodată mâinile adversarilor.
+- For a human move, the shared feedback first raises the selected card.
+- The adapter projects one snapshot into two places. The card leaves the player's hand and its public Rentz slot becomes occupied.
+- For each AI card, the active seat remains visible after the first frame and before the 550 ms delay. Each step advances the board by one card.
+- The AutoPlay checkbox stays in the header throughout playback. The adapter retains the previous state's `auto-step` marker and suppresses card buttons during animation.
+- Legal Rentz cards retain the APK highlight in automatic mode. Outline and fill use the shell's `CardHighlight.IN_PLACE` tokens. Automatic play disables tapping. This browser rule applies while the Rentz sequence is on the table.
+- Each snapshot contains only the player's own hand and the public sequence.
 
-- La secvență păstrăm ancorele comune ale locurilor și măsurăm banda disponibilă între casetele efective, fără o distanță fixă dedusă dintr-un singur ecran.
-- `RentzPageLayout` reutilizează `TableGeometry.fullWidthCardBand` pentru secvența cu 3–6 locuri. Rectangulele jucătorilor și geometria mâinii rămân exact cele comune; levatele păstrează centrul rezervat de `BoardSpec`.
-- Rândurile citesc `clientWidth` și `clientHeight`, înainte de transformarea comună a scenei. Scalarea paginii se aplică o singură dată, inclusiv fonturilor indicilor.
-- Inset-urile specifice se aplică exclusiv secvenței Rentz; celelalte sub-jocuri consumă sloturile și dimensiunile comune.
+- Shared seat anchors stay fixed. The adapter measures the available band between the actual seat boxes.
+- `RentzPageLayout` uses `TableGeometry.fullWidthCardBand` for 3–6 seats. Player rectangles and hand geometry come from the shared layout. Trick-taking games retain the center reserved by `BoardSpec`.
+- Rows read `clientWidth` and `clientHeight` before the shared scene transform. Page scaling applies once to geometry and index fonts.
+- Rentz-specific insets apply only to the sequence. Other subgames use the shared slots and dimensions.
 
-- Înainte de prima randare, adaptorul validează întregul lot de snapshot-uri.
-- Fiecare pas trebuie să schimbe exact un slot liber în carte jucată; la mutarea umană, aceeași carte trebuie să dispară din mâna proprie, iar mutarea adversarului nu poate modifica mâna umană.
-- Locul activ trebuie să corespundă actorului, iar payload-ul nu poate conține colecții de mâini adverse.
-- Dacă un cadru este invalid, lotul este refuzat integral: tabla nu ajunge într-o stare WEB parțial actualizată.
+- The adapter validates the entire snapshot batch before the first render.
+- Each step must change exactly one free slot into a played card. A human move must remove the same card from the player's hand. An opponent move must leave that hand intact.
+- The active seat must match the actor. The payload must exclude opponents' hand collections.
+- An invalid frame rejects the whole batch and leaves the previously displayed board intact.
 
 ```mermaid
 sequenceDiagram
-    participant J as Jucător
-    participant W as Shell WEB comun
-    participant A as Adaptor Rentz
-    participant S as Sesiune Rentz
-    J->>W: Selectează o carte legală
-    W->>W: Ridică cartea
-    W->>A: Trimite acțiunea și revizia
-    A->>S: Aplică mutarea și avansează AI-ul
-    S-->>A: Snapshot-uri publice înainte/după fiecare carte
-    A-->>W: Playback ordonat, fără mâini adverse
-    W->>W: Elimină cartea proprie și actualizează secvența
-    loop Pentru fiecare carte AI
-        W->>W: Marchează locul activ și așteaptă cadrul + 550 ms
-        W->>W: Afișează următorul slot Rentz
+    participant J as Player
+    participant W as Shared browser shell
+    participant A as Rentz adapter
+    participant S as Rentz session
+    J->>W: Select a legal card
+    W->>W: Raise the card
+    W->>A: Send the action and revision
+    A->>S: Apply the move and advance the AI
+    S-->>A: Public snapshots before and after each card
+    A-->>W: Ordered playback with opponents' hands hidden
+    W->>W: Remove the player's card and update the sequence
+    loop For each AI card
+        W->>W: Highlight the active seat and wait one frame plus 550 ms
+        W->>W: Show the next Rentz slot
     end
-    opt Mâna Rentz s-a încheiat
-        W->>W: Arată sosirea 1,8 s, apoi scorul confirmat
+    opt Rentz hand has ended
+        W->>W: Show the finish for 1.8 s, then the confirmed score
     end
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- Săgețile punctate întorc observațiile publice.
-- Așteptarea fixează ritmul redării cărților AI, iar scorul confirmat încheie mâna.
+- Dotted arrows return public observations.
+- The wait paces AI cards. The confirmed score closes the hand.
 
 </details>
 
-## Contractul de compatibilitate cu APK-ul
+## APK compatibility contract
 
-- Adaptorul WEB nu implementează o a doua versiune a jocului.
-- Testele compilează aceleași surse `game-core` și `GameSession` pe care le folosește APK-ul, apoi verifică stratul de browser la granița publică.
-- Sursa WEB proprie `PlayerNames` există numai în compilarea TeaVM: înlocuiește apelurile Unicode indisponibile în acel runtime, iar testul ei compară rezultatele direct cu biblioteca de nume folosită de APK.
-- Codul nativ și APK-ul nu sunt schimbate de această adaptare.
+- The web adapter delegates game rules to the common engine.
+- Tests compile the same `game-core` and `GameSession` sources used by the APK and exercise the browser layer at its public boundary.
+- The browser `PlayerNames` source is specific to TeaVM. It substitutes Unicode calls unavailable in that runtime. Its test compares results directly with the APK name library.
+- This substitution is restricted to the browser build.
 
-### Scor și clasament comune
+### Shared scoring and standings
 
-- `ScoreSettlement` păstrează ordinea de sosire la Rentz; la celelalte sub-jocuri păstrează ordinea locurilor.
-- Fiecare rând de rezultat adaptează delta, totalul confirmat și contribuțiile din istoricul motorului.
-- Rezultatul folosește rendererul comun de punctaj: un rând pentru fiecare jucător și coloanele Jucător, Δ:, Σ:, cu text normal și legendă imediat sub tabel. Contribuțiile exacte rămân în „Detalii de punctaj”.
-- Istoricul complet păstrează două coloane Δ și Σ, fără două puncte, pentru fiecare loc și identifică mâna împreună cu sub-jocul. `rentz-score.mjs` adaptează cele două prezentări fără să recalculeze puncte.
-- Fluxul WEB verifică același contract de etichete ca rendererul și adaptorul Android; probele rapide includ un scor valid și refuzul etichetelor învechite.
-- `ScoreStandings` aplică departajarea competitivă și eticheta totalului final folosite de APK.
-- Testele compară adaptoarele Android și WEB cu rezultatul motorului pentru mese de 3–6 jucători și verifică un singur zero la Rentz.
+- `ScoreSettlement` preserves finish order for Rentz and seat order for the other subgames.
+- Each result row adapts the delta, confirmed total and contributions from engine history.
+- The shared score renderer displays one row per player, with Player, Δ: and Σ: columns in normal-weight text. The legend follows the table. Exact contributions remain in Score details.
+- Full history uses Δ and Σ columns for each seat, without colons, and identifies the hand and subgame. `rentz-score.mjs` adapts both views without recalculating points.
+- The web flow checks the same label contract as the renderer and Android adapter. Fast controls accept a valid score and reject obsolete labels.
+- `ScoreStandings` applies the competitive tie-break and final-total label used in the APK.
+- Tests compare both adapters against the engine result for 3–6 players and verify exactly one zero in Rentz.
 
-### Levatele folosesc animația comună
+### Shared trick animation
 
-Pentru toate sub-jocurile cu levate, `RentzTable` proiectează fiecare carte acceptată într-un `PlayStep`, inclusiv cartea proprie. Rendererul comun `playCards` marchează actorul, depune cărțile în ordinea jocului și păstrează masa completă până la colectare. Mutarea manuală este imediată; o mutare automată păstrează ritmul `TurnPacing`.
+For every trick-taking subgame, `RentzTable` projects each accepted card, including the player's own, into a `PlayStep`. The shared `playCards` renderer highlights the actor, plays cards in order and keeps the full trick visible until collection. Manual moves are immediate and automatic moves follow `TurnPacing`.
 
 ```mermaid
 flowchart LR
-    A[Actor marcat] -->|depune| B[O carte depusă]
-    B -->|verifică| C{Levată completă?}
-    C -->|Nu| A
-    C -->|Da| D[Toate fețele vizibile: 1.000 ms]
-    D -->|colectează| E[Colectare la câștigător: 500 ms]
-    E -->|continuă| F[Levată nouă sau punctaj]
+    A[Highlighted player] -->|plays| B[Card on table]
+    B -->|checks| C{Trick complete?}
+    C -->|No| A
+    C -->|Yes| D[All cards face up for 1,000 ms]
+    D -->|collects| E[Cards move to winner over 500 ms]
+    E -->|continues| F[Next trick or score]
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- Duratele provin din `TrickCollectionMotion`, aceeași bibliotecă folosită de Android.
-- Secvența Rentz rămâne distinctă: păstrează șirurile pe masă și folosește sosirea finală, fără colectare de levate.
+- `TrickCollectionMotion` supplies the durations on Android and the web.
+- The Rentz sequence keeps its rows on the table and plays the final arrival animation. Trick collection applies to the other seven subgames.
 
 </details>
 
-Componentele verifică ordinea evenimentelor, toate pozițiile jucătorului propriu, câștigătorul și temporizarea la 3–6 locuri. Testul cu ceas și DOM simulat execută funcția comună extrasă din pachet, inclusiv cu mișcare redusă; numai finalizarea colectării permite golirea mesei. Proba MCP confirmă fețele și tabelul realmente randate.
+Components check event order, each possible human seat, the winner and timing for 3–6 seats. A controlled clock and simulated DOM exercise the packaged shared function, including reduced motion and keeping the table visible until collection completes. The MCP browser check observes the rendered faces and table.
 
-| Strat | Verifică fără emulator | Ce protejează |
+| Layer | Checks without an emulator | Contract protected |
 |---|---|---|
-| Componente JVM | Validarea configurării comune; 3–6 jucători și Normal/Greu; reguli, acțiuni legale, treceri automate, rezultate și istoric; profil, realizări și checkpoint; contractele de nume și punctaj; ordinea snapshot-urilor Rentz și cele 550 ms după primul cadru al locului activ, comparate cu biblioteca UI Android fixată | Motorul, regulile și ritmul de decizie rămân aliniate cu APK-ul, iar proiecția WEB nu schimbă rezultatul sesiunii |
-| Paritate cu biblioteca APK | NFC, limita de zece puncte Unicode, intrări valide/invalide și lista deterministă de adversari, comparate cu JAR-ul `card-table-names`; profilul TeaVM verifică și zece litere Unicode din afara planului de bază, apoi respinge a unsprezecea; normalizarea se compară cu sursa Android `DisplayName` | Shim-urile necesare TeaVM nu schimbă contractul de profil Android |
-| Componente pentru API-ul TeaVM și adaptorul DOM | Pornire pentru 3–6 locuri și Normal/Greu; cărți ascunse până la dezvăluire; alegerea Rentz; ancora de deschidere pentru fiecare dimensiune de masă; mutări legale; o mână Rentz completă; cadrele reale ale motorului trec prin adaptorul DOM cu randare mock; placa finală coincide cu starea confirmată; sosirea Rentz înaintea scorului; punctaj, progres, reluare și următoarea mână | Motorul compilat și secvența WEB reală respectă contractele APK fără DOM sau emulator |
-| Componente DOM și transport local | Validarea atomică a tuturor snapshot-urilor; identitatea cărții mutate din mână pe secvență; mâna neschimbată la mutările adverse; locul activ înaintea întârzierii; acțiunile legale din mână identice cu sloturile legale din secvență înainte și după `auto-step`; evidențierea legală în mod manual și automat; bifa „Joc automat” prezentă la fiecare cadru; geometria centrului la 3–6 locuri; selectorul și antetul contractului selectat; sosirea Rentz de 1,8 secunde și revenirea la scor | Un payload inconsistent nu poate produce randare parțială; cardurile legale rămân marcate când automatizarea oprește atingerea, iar checkbox-ul nu clipește în redare; spațiul la patru locuri crește fără să schimbe ancorele comune; shell-ul nu afișează panoul Whist „Atu” |
-| Verificare în browser MCP | Patru locuri, Greu, Rentz complet și încă un sub-joc complet; Δ:/Σ: în rezultat și istoricul ambelor mâini; cumul pe fiecare loc, reluare prin reîncărcare și cărți depuse pe ecran compact și înalt | Integrarea dintre controalele reale, browser, worker, persistență și artefactele construite |
+| JVM components | Shared configuration, 3–6 players, Normal and Hard, rules, legal actions, automatic transitions, results, history, profile, achievements and checkpoints. Names, scoring, ordered Rentz snapshots and the 550 ms delay are compared with the pinned Android UI library. | Rules and decision timing match the APK. The browser projection preserves the session result. |
+| APK library parity | Compare NFC, the ten-code-point limit, valid and invalid names and deterministic opponents with `card-table-names`. TeaVM admits ten supplementary-plane letters and rejects the eleventh. Normalization is compared with Android `DisplayName`. | The TeaVM substitutions preserve the Android profile contract. |
+| TeaVM API and DOM adapter | Start at 3–6 seats on Normal or Hard. Verify hidden cards before reveal, Rentz selection and opening anchors, legal moves, a full Rentz hand, arrival before scoring, progress, restore and the next hand. Real engine frames pass through the adapter with mock rendering. The final board must equal the confirmed state. | The compiled engine and adapter preserve the APK contracts independently of a physical device or live browser DOM. |
+| DOM and local transport | Validate the entire batch, played-card identity, unchanged human hand on opponent turns, active-seat pacing and matching legal hand/sequence slots before and after `auto-step`. Check highlights, checkbox, 3–6 seat geometry, selector and header, 1.8 s arrival and return to score. | Invalid payloads cannot cause partial rendering. Legal cards and AutoPlay remain visible through playback. Four-seat space expands with fixed anchors. The Whist trump panel stays absent. |
+| MCP browser check | Four seats on Hard, a full Rentz hand and another distinct subgame, result Δ:/Σ:, two-hand history, cumulative scores per seat, reload and played cards in compact and tall viewports. | Real controls, browser, worker, persistence and built artifacts work together. |
 
-- Build-ul verifică hash-urile JAR-urilor comune fixate.
-- Testul `hand-presentation.mjs` din pachetul de teste comun este rulat cu setup-ul Rentz: verifică hint-ul pentru o atingere greșită, ridicarea cărții legale, anularea și aplicarea unică a mutării, fără browser sau emulator.
-- Build-ul execută și contractele comune de meniu și tipografie, comparația AAR–TeaVM a mesei și testele modulului comun AutoPlay. Mock-urile înlocuiesc numai măsurarea DOM și așteptarea; geometria și programatorul rămân cele livrate de bibliotecă.
+- The build verifies the pinned shared JAR digests.
+- The shared `hand-presentation.mjs` test runs with Rentz setup. It checks feedback for an invalid tap, raising a legal card, cancellation and applying a move exactly once. It needs no browser or emulator.
+- The build also runs shared menu and typography contracts, compares AAR and TeaVM table behavior and executes shared AutoPlay tests. Mocks supply only DOM measurement and waiting. Geometry and scheduling come from the shipped library.
 
-- Aceste verificări înlocuiesc verificările de logică, stare, alegeri AI, scor, istoric, profil și realizări care altfel ar fi repetate prin emulator.
-- Se folosesc aceleași surse de motor, aceleași comenzi `GameSession` și același JAR nativ de nume ca bază de comparație; testele nu simulează sau injectează rezultatele partidei.
+- Component checks cover logic, state, AI choices, scoring, history, profile and achievements.
+- They use the actual engine sources, `GameSession` commands and native name JAR. The engine produces the game outcomes.
 
-- La o acțiune Rentz, adaptorul trimite snapshot-uri publice pentru cartea umană și fiecare carte AI din acel răspuns.
-- Shell-ul redă fiecare pas în ordinea jocului, iar antetul folosește cele două rânduri Android — progresul mâinii și contractul ales — fără titlu duplicat sau panou de atu.
-- Bifa de joc automat rămâne vizibilă și în cadrele intermediare, inclusiv când următorul actor este un adversar; în scurta pauză de sosire rămâne vizibilă, dar este dezactivată.
-- La sosirea terminală automatizarea se oprește pentru a păstra vizibil scorul. La încheiere, adaptorul păstrează ultimul snapshot cu secvența completă pe masă, prezintă sosirea timp de 1,8 secunde, apoi afișează scorul confirmat.
-- Playback-ul este tranzitoriu și nu intră în checkpoint sau profil; reluarea unei partide terminate afișează direct scorul.
+- For each Rentz action, the adapter sends public snapshots for the human card and every AI card in that response.
+- The shell replays moves in game order. The header uses the two Android rows for hand progress and selected contract. It omits a duplicate title and trump panel.
+- AutoPlay stays visible during intermediate frames, including opponent turns. The brief arrival pause keeps the checkbox visible and disabled.
+- At terminal arrival, automatic play stops so that the score remains visible. The adapter holds the final complete sequence for 1.8 s and then shows the confirmed score.
+- Playback is transient. Checkpoints and profiles omit it. Restoring a completed game shows the score directly.
 
-- Rămân dependente de un dispozitiv Android numai proprietățile platformei native: instalarea APK-ului, lifecycle-ul și restaurarea prin sistemul Android, inset-urile și fonturile furnizorului, gesturile tactile reale și performanța pe hardware.
-- Ele nu sunt criterii pentru validarea logicii jocului în browser.
-- Pagina WEB se califică separat prin testele de browser și prin publicarea reală.
+- Native device qualification covers APK installation, Android lifecycle and system-driven restoration, vendor insets and fonts, real touch gestures and hardware performance.
+- Browser game logic has its own acceptance criteria.
+- Browser checks and actual publication qualify the web page separately.
 
-## Compilare și verificări locale
+<a id="compilare-și-verificări-locale"></a>
 
-Necesită PowerShell 7, JDK 21, Maven și Node.js 24. Toate clasele generate, cache-urile și paginile construite se scriu într-un director extern checkout-ului.
+## Local build and verification
+
+The build requires PowerShell 7, JDK 21, Maven and Node.js 24. Generated classes, caches and pages belong in a directory outside the checkout.
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<director extern pentru artefactele Rentz>'
+$env:RENTZ_WORK_ROOT = '<external Rentz artifacts directory>'
 $components = Join-Path $env:RENTZ_WORK_ROOT 'browser-components'
 $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Test-RentzBrowserComponents.ps1 -WorkRoot $components
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $pages
 ```
 
-`Test-RentzBrowserComponents.ps1` rulează testele JVM ale adaptorului și ale sesiunii comune, apoi extrage runtime-ul și testul versionate și verifică toate cele 51 de cazuri din contractul de viewport. Build-ul WEB rulează, în ordine, testele JVM ale endpoint-ului, comparația cu biblioteca APK, compilarea TeaVM, verificările Node asupra motorului generat și verificările DOM. O eroare la oricare strat oprește build-ul.
+`Test-RentzBrowserComponents.ps1` runs JVM tests for the adapter and shared session, extracts the versioned runtime and test bundle, and checks all 51 viewport cases. The web build runs endpoint JVM tests, compares the APK library, compiles TeaVM, verifies the generated engine with Node and runs DOM checks. A failure at any layer stops the build.
 
-### Acceptanța WEB prin browser MCP
+<a id="acceptanța-web-prin-browser-mcp"></a>
 
-[Fluxul reutilizabil](tests/rentz-web-flow.mjs) primește TAB-ul MCP și un callback care salvează captura JPEG originală și checkpoint-ul în directorul extern al rulării. Comenzile trec numai prin controalele publice. Scriptul nu injectează distribuiri, scoruri sau rezultate.
+### Web acceptance through the MCP browser
 
-| Pas | Verificare |
+The [reusable flow](tests/rentz-web-flow.mjs) receives the MCP tab and a callback that writes the original JPEG and checkpoint to the external run directory. It drives public controls. The session supplies the deals, scores and outcomes.
+
+| Step | Check |
 |---|---|
-| `achievements()` înainte de `start()` | Deschide catalogul prin meniul real, extinde criteriile unei realizări, verifică progresul, derularea dialogului și navigarea la pagina următoare; apoi închide dialogul. Fiecare observație este salvată ca punct de control pentru raportul Extent. |
-| `start()` | Configurează patru locuri, Greu, dezvăluie cărțile și alege Rentz din dropdown. |
-| `waitForScore()` → `score(1)` | Așteaptă sfârșitul real și confruntă premiile 300/200/100/0, perechile Δ:/Σ: și detaliile. Așteptarea este limitată la 40 de secunde pe apel. |
-| `next()` → `waitForScore()` → `score(n)` | Termină următorul sub-joc; verifică identitatea și cumulul. Continuă până există și un sub-joc distinct de Rentz. |
-| `history()` → `restore()` | Confruntă toate rândurile, numele și legenda înainte și după reîncărcare. |
-| `geometry(titlu)` | Măsoară DOM-ul vizibil cu cărți depuse: patru rânduri, patru locuri, checkbox prezent și nicio intersecție cu jucătorii. |
+| `achievements()` before `start()` | Open the catalog through the real menu. Expand one achievement's criteria and verify progress, dialog scrolling and next-page navigation. Close the dialog. Save each observation as a checkpoint for Extent. |
+| `start()` | Set four seats and Hard, reveal the cards and select Rentz from the dropdown. |
+| `waitForScore()` → `score(1)` | Wait for the actual finish. Check 300/200/100/0 awards, Δ:/Σ: pairs and details. Each wait is capped at 40 seconds. |
+| `next()` → `waitForScore()` → `score(n)` | Complete the next subgame. Check identity and cumulative score. Continue until the history includes a subgame distinct from Rentz. |
+| `history()` → `restore()` | Compare all rows, names and the legend before and after reloading. |
+| `geometry(title)` | Measure the visible DOM with played cards. Require four rows, four seats, a visible checkbox and no overlap with seat boxes. |
 
-AI-ul poate alege legitim din nou Rentz pentru alt alegător. În acel caz, etapa pentru un sub-joc distinct se continuă prin controalele normale; repetarea legală nu este defect de produs și nu califică singură scenariul mixt.
+A different chooser may legitimately select Rentz again. Continue using the public controls until a second subgame appears. A legal repeat alone leaves the mixed scenario unqualified.
 
-Verificările numerice extinse, cazurile de refuz și matricea 3–6 locuri rămân în componente. DOM-ul mock folosește chiar rendererul din JAR; motorul compilat joacă două mâini consecutive și verifică istoricul după restaurare. `component-comparisons` păstrează comparațiile evaluate de build pentru raportare, fără reconstruirea verdictului din numărul de linii al logului.
+Components cover extended numeric checks, rejection cases and the 3–6 seat matrix, with the mock DOM exercising the renderer from the JAR. The compiled engine plays two consecutive hands and checks history after restore. The build stores the comparisons it actually evaluated in `component-comparisons` for reporting.
 
-[Publicatorul Extent](tests/atf/rentz/browser/reporting/RentzWebAcceptanceReport.java) consumă comparațiile și checkpoint-urile.
+The [Extent publisher](tests/atf/rentz/browser/reporting/RentzWebAcceptanceReport.java) consumes comparisons and checkpoints.
 
-- Folosește biblioteca Reporting declarată de checkout-ul calificat.
-- Păstrează originalele JPEG/PNG; pentru contractul PNG al bibliotecii reîncodifică numai pixelii decodați, fără corecție vizuală.
-- Distinge candidatul local, pagina publică, browserul mobil offline și calificarea APK.
+- It uses the Reporting library declared by the qualified checkout.
+- It retains original JPEG/PNG files. For the library's PNG contract it re-encodes only the decoded pixels, without visual correction.
+- It distinguishes the local candidate, public page, offline mobile browser and APK qualification.
 
-## Pornire locală
+## Start locally
 
-Folosiți lansatorul și un build extern:
+Use the launcher with an external build directory.
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<director extern pentru artefactele Rentz>'
+$env:RENTZ_WORK_ROOT = '<external Rentz artifacts directory>'
 $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 .\atf-ui-browser\Start-RentzBrowser.ps1 -WorkRoot $local
 ```
 
-## Publicare
+## Publication
 
-Workflow-ul `.github/workflows/rentz-pages.yml` publică pachetul static din `main` numai după ce trec testele JVM native și verificările adaptorului și ale motorului compilat. Profilul și reluarea rămân în `localStorage`, pe dispozitivul browserului; pagina nu trimite datele într-un serviciu extern.
+The `.github/workflows/rentz-pages.yml` workflow publishes the static bundle from `main` after the native JVM tests and checks of the adapter and compiled engine pass. The browser stores profile and replay data on the device in `localStorage`.
 
-README-ul principal va lega jocul online după ce workflow-ul publică pagina și URL-ul trece verificarea anonimă. Un build local sau un URL de preview nu este adresă publică de joc.
+The main README links to the published game. Public acceptance requires an anonymous check of that URL. Local builds and preview URLs have separate identities.
 
-## Surse
+## Sources
 
-- [Regulile și arhitectura motorului Rentz](../rentz-lab-app/game-core/README.md)
-- [JAR-ul comun Card Table Browser 0.6](lib/atf-ui-browser-0.6.jar) · [checksum](lib/atf-ui-browser-0.6.jar.sha256)
-- [JAR-ul comun de teste de componentă 0.6](lib/atf-ui-browser-0.6-tests.jar) · [checksum](lib/atf-ui-browser-0.6-tests.jar.sha256)
-- [Receipt-ul versionat 0.6](lib/browser-build-0.6.json)
+- [Rentz game rules and engine architecture](../rentz-lab-app/game-core/README.md)
+- [Shared Card Table Browser 0.6 JAR](lib/atf-ui-browser-0.6.jar) · [checksum](lib/atf-ui-browser-0.6.jar.sha256)
+- [Shared 0.6 component test JAR](lib/atf-ui-browser-0.6-tests.jar) · [checksum](lib/atf-ui-browser-0.6-tests.jar.sha256)
+- [Versioned 0.6 receipt](lib/browser-build-0.6.json)
 
-### Textul scorului și continuitatea comună
+### Shared score text and continuity
 
-- Textele scorului Web folosesc scara comună 1,5 o singură dată. Rolul dialogului de calcul rămâne explicit în adaptor; regulile și valorile provin din Rentz.
-- JAR-ul de teste livrează și `shared-presentation.test.mjs`: constructorul real, ordinea AI/jucător, colectarea și tipografia în Chromium. Probele specifice Rentz păstrează oraclele celor șapte contracte de levate și ale secvenței.
-- Build-ul Pages extrage și verifică toate contractele din aceeași listă. Exporturile de playback vin din JAR-ul fixat; lipsa unui fișier oprește calificarea înaintea executării adaptorului.
-- Contractele portabile și comparațiile DOM nu înlocuiesc acceptanța pixelilor Android. Artefactul Android nu se schimbă prin actualizarea JAR-ului Web.
+- Web score text applies the common 1.5 scale once. The adapter explicitly selects the calculation dialog role. Rentz supplies the rules and values.
+- The test JAR also ships `shared-presentation.test.mjs` for the real constructor, AI/player order, collection and typography in Chromium. Rentz retains independent expectations for the seven trick-taking contracts and the sequence.
+- The Pages build extracts and verifies all contracts from the same list. Playback exports come from the pinned JAR. A missing file stops qualification before the adapter runs.
+- Portable contracts and DOM comparisons have their own scope. Android pixel acceptance requires native checks. Updating the browser JAR leaves the Android artifact intact.
 
-## Acțiunile scorului
+## Score actions
 
-Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50% peste rolurile de bază 16/14. Adaptorul Android folosește fabrica `ScreenViews.scoreActionButton`; Web folosește aceleași tokenuri exportate din bibliotecă.
+Result actions use the shared 24/21 logical-unit roles, 50% larger than the 16/14 base roles. Android uses `ScreenViews.scoreActionButton`. Web consumes the same library tokens.
 
-- Etichetele lungi se împachetează, iar înălțimea urmează conținutul cu țintă tactilă minimă de 48 de unități. Pagina completă rămâne derulabilă.
-- Cifrele tabelului, punctele și dialogurile generice își păstrează rolurile; profilul, regulile și callback-urile rămân ale jocului.
-- Testele consumă JAR-ul comun de teste și compară rolurile cu AAR-ul efectiv. Acoperiți RO/EN, ferestre scunde, text mărit și ultima acțiune, fără a echivala componentele cu rasterizarea nativă.
+- Long labels wrap. Height follows content with a minimum 48-unit touch target. The full page remains scrollable.
+- Table numbers, points and generic dialogs retain their own roles. The game owns its profile, rules and callbacks.
+- Tests use the shared test JAR and compare its roles with the actual AAR. Check Romanian and English, short windows, increased text and the last action. Native rasterization has a separate check.
 
-## Meniu și istoric comune
+## Shared menu and history
 
-JAR-ul de teste livrează `menu-history-contract.mjs`, iar `verify-menu-history.mjs` confruntă meniul real și istoricul rendererului cu planul emis de adaptorul Android din AAR-ul fixat. Verificările includ RO/EN, AutoPlay pornit/oprit, rezultatul confirmat, 3–6 jucători, ferestre înguste și text mărit. Titlul și tabelul folosesc text normal; separatoarele apar între jucători, fără a despărți Δ de Σ.
+The test JAR supplies `menu-history-contract.mjs`, and `verify-menu-history.mjs` compares the actual menu and history renderer with the Android adapter's plan from the pinned AAR. Coverage includes Romanian and English, AutoPlay on and off, a confirmed result, 3–6 players, narrow windows and increased text. Titles and tables use normal-weight text, with separators between players that keep each Δ/Σ pair together.
 
-- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; Rentz proiectează rutele și callback-urile localizate.
-- Testul deschide panoul, verifică încadrarea și confirmă închiderea și callback-ul fiecărei rute.
-- Profilurile WEB acoperă lățimi de 280, 414 și 760 px, cu text-rădăcină de 16 și 24 px.
-- `rentz.css` limitează numai lățimea panoului comun pentru a-l păstra în viewport la text mărit.
-Rutele și suspendarea AI rămân în adaptoare. [Contractul comun și limitele native](../docs/rentz/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) separă componentele de acceptanța unui APK publicat.
+- The shared Whist shell owns the hamburger control and `.whist-navigation` panel. Rentz projects localized routes and callbacks.
+- The test opens the panel, verifies its fit and checks dismissal and the callback for each route.
+- Browser profiles cover widths of 280, 414 and 760 px with root text at 16 and 24 px.
+- `rentz.css` limits only the shared panel width to fit the viewport at increased font sizes.
+
+The adapters own routes and AI suspension. The [shared contract and native boundaries](../docs/rentz/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) distinguish component checks from acceptance of a published APK.

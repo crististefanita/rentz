@@ -1,104 +1,111 @@
-# Proprietarul sesiunii și calculul de fundal
+<a id="proprietarul-sesiunii-și-calculul-de-fundal"></a>
+# Session ownership and background computation
 
 ## Contract
 
-O activitate poate fi suspendată sau înlocuită în timp ce AI-ul calculează. Comanda umană acceptată trebuie să rămână reluabilă, iar rezultatul vechi nu poate modifica sesiunea curentă, fișierul sau interfața noului proprietar.
+Android can suspend or replace an activity while the AI is thinking. An accepted human command must remain recoverable. A result from the old activity must have no authority over the current session, file or UI.
 
-| Componentă | Responsabilitate |
+| Component | Responsibility |
 |---|---|
-| `RentzApplication` | Deține un repository pentru procesul aplicației; activitățile nu creează magazine independente pentru același fișier. |
-| `SessionRepository.Owner` | Identitate revocabilă; un proprietar nou invalidează scrierile, publicarea și callback-urile celui vechi. |
-| `SessionController` | Salvează comanda acceptată și execută, la cererea mesei, o singură tură AI pe o copie separată. |
-| `FileSessionStorage` | Scrie și sincronizează un staging unic înaintea înlocuirii atomice; nu decide proprietarul. |
-| `MainActivity` | Conectează evenimentele Android și afișajul la aceste contracte, fără calcul AI sau scriere directă. |
+| `RentzApplication` | Owns one repository for the application process. Activities that use the same file share this repository. |
+| `SessionRepository.Owner` | Identifies the current owner. Claiming ownership invalidates the previous owner's writes, publications and callbacks. |
+| `SessionController` | Saves accepted commands. When the table requests a turn, it executes one AI turn on a separate copy. |
+| `FileSessionStorage` | Writes and synchronizes a unique staging file before atomic replacement. The repository decides ownership. |
+| `MainActivity` | Connects Android events and the display to these contracts. The controller handles calculation and persistence. |
 
-## De la comandă la rezultat
+<a id="de-la-comandă-la-rezultat"></a>
+## From command to result
 
 ```mermaid
 flowchart LR
-    HUMAN[Comandă umană] -->|validează pe copie| CHECKPOINT[Checkpoint durabil]
-    CHECKPOINT -->|afișează actorul| FRAME[Cadru de masă]
-    FRAME -->|după pauza de tură| WORK[O tură AI pe copie]
-    WORK -->|livrează candidat| GUARD[Proprietar și revizie]
-    GUARD -->|acceptă numai dacă actual| STORE[Înlocuire atomică]
-    STORE -->|precede| ADOPT[Adoptare și afișare]
+    HUMAN[Human command] -->|validated on a copy| CHECKPOINT[Durable checkpoint]
+    CHECKPOINT -->|shows current player| FRAME[Table frame]
+    FRAME -->|after turn delay| WORK[One AI turn on a copy]
+    WORK -->|submits candidate| GUARD[Owner and revision]
+    GUARD -->|accept only if current| STORE[Atomic replacement]
+    STORE -->|precedes| ADOPT[Adopt and display]
 ```
 
 <details>
-<summary>Legendă: worker-ul nu salvează și nu mută sesiunea activă</summary>
+<summary>Legend · Saving a worker result</summary>
 
-- Comanda umană se salvează înaintea următorului cadru.
-- Worker-ul reconstruiește o copie din `GameSession.Saved`, iar livrarea autorizată salvează o singură tură și adoptă rezultatul.
-- Politicile Normal/Hard primesc numai observația actorului.
+- The session saves the human command before the next frame.
+- The worker rebuilds a copy from `GameSession.Saved`. Once authorized, delivery saves one turn and adopts its result.
+- Normal and Hard policies receive only the acting player's observation.
 
 </details>
 
-| Moment | Invariantă |
+| Moment | Invariant |
 |---|---|
-| Acceptarea comenzii | Refuzul regulii sau al scrierii păstrează sesiunea anterioară; un checkpoint acceptat precede calculul adversarilor. |
-| Prezentarea turei | Cadrul marchează actorul curent, apoi așteaptă 550 ms înainte de o mutare AI. Colectarea levatei se încheie înaintea cadrului următorului actor. |
-| Alegerea adversarului | Panoul central păstrează o înălțime minimă și când nu are controale. Geometria poate astfel încheia măsurarea mesei înainte de programarea turei AI. |
-| Calcul | Nu există scrieri sau acces la controalele Android; modificările aparțin numai copiei. |
-| Livrare | Generația, sesiunea capturată și jurnalul ei trebuie să fie încă actuale. |
-| Salvarea continuării | Verificarea proprietarului și IO sunt în aceeași secțiune serializată; un eșec nu adoptă candidatul. |
-| Callback | Este executat numai pentru proprietarul activ; un callback deja pus în coadă poate deveni invalid. |
+| Accepting a command | A rejected rule or write leaves the previous session intact. The accepted checkpoint precedes the opponents' calculations. |
+| Presenting a turn | The frame highlights the current player and waits 550 ms before an AI move. Collection of a trick finishes before the next player's frame. |
+| Choosing an opponent | The center panel retains a minimum height when it has no controls. The table can finish measurement before scheduling the AI turn. |
+| Computing | The worker changes only its copy. It does not write files or access Android controls. |
+| Delivering | The generation, captured session and its log must still match. |
+| Saving the continuation | The identity check and I/O are serialized together. A failed write leaves the candidate unadopted. |
+| Running a callback | Only the active owner can run it. A callback can lose authority after it enters the queue. |
 
-- Repository-ul serializează revendicarea, verificarea proprietarului și scrierea sub un monitor privat.
-- Identitatea handle-ului activ stabilește proprietarul. Închiderea unui handle revocat păstrează proprietarul curent.
-- Notificările de realizări și detaliile de scor păstrează copii independente ale listelor primite.
+- The repository serializes ownership claims, owner checks and writes under a private monitor.
+- The active handle identifies the current owner. Closing a revoked handle preserves the current owner.
+- Achievement notifications and score details each keep an independent copy of the list they receive.
 
-## Joc automat pentru locul tău
+<a id="joc-automat-pentru-locul-tău"></a>
+## Auto play for your seat
 
-Bifa **Joc automat** deleagă deciziile pentru mâna curentă și pornește debifată.
+The **Auto play** (`Joc automat`) checkbox delegates decisions for the current hand. It starts unchecked.
 
-- Politica folosește dificultatea partidei și observația locului tău.
-- La alegerea contractului, AI-ul dezvăluie mâna și alege un contract disponibil.
-- La joc, AI-ul aplică o mutare legală după pauza vizuală obișnuită. Pasul obligatoriu în Rentz se aplică și în modul manual.
+- The policy uses the match difficulty and your seat's observation.
+- When choosing a contract, the AI reveals the hand and selects an available contract.
+- During play, the AI makes a legal move after the usual visual delay. The compulsory Rentz pass also applies in manual play.
 
-| Eveniment | Efect |
+| Event | Effect |
 |---|---|
-| Debifezi jocul automat | O decizie proprie aflată în așteptare își pierde dreptul de a fi salvată. Tura adversarului poate continua. |
-| Ieși din masă sau aplicația intră în pauză | Acordul se încheie. La revenire pornești de la ultima mutare salvată, cu bifa oprită. |
-| Mâna se punctează | AI-ul se oprește la scor. Jucătorul pornește mâna următoare. |
+| You turn off auto play | A pending decision for your seat loses permission to save. An opponent's turn can continue. |
+| You leave the table or pause the app | Delegation ends. When you return, the table resumes at the last saved move with the checkbox off. |
+| The hand is scored | The AI stops at the score. The player starts the next hand. |
 
-Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâne în activitate, astfel că formatul salvării este același. [Componentele Joc automat](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) verifică o alegere legală, revocarea unei decizii aflate în livrare și mâini complete de Rentz și Whist până la scor.
+Delegated and manual moves share the same command log. The activity holds the checkbox state, so the save format stays the same. [Auto play components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) cover a legal choice, revocation during delivery and complete Rentz and Whist hands through scoring.
 
-## Suspendare, înlocuire și reluare
+<a id="suspendare-înlocuire-și-reluare"></a>
+## Suspension, replacement and resumption
 
-| Eveniment | Comportament |
+| Event | Behavior |
 |---|---|
-| Activare | Revendică proprietatea și citește checkpoint-ul curent. Activează sesiunea după încărcare. Dacă citirea eșuează, eliberează proprietatea și permite reîncercarea pe același controller. |
-| Pauză sau oprire | Invalidează cadrul și generația, anulează temporizatorul și cererea, apoi retrage dreptul de scriere. La reluare, masa pornește de la ultima mutare salvată. |
-| Distrugere | Închide controller-ul și executorul; un controller închis nu se reactivează. |
-| Activitate nouă | Revocă proprietarul anterior prin repository-ul comun; închiderea vechiului handle nu îl poate revoca pe cel nou. |
-| Rejecție de executor | Eliberează starea ocupată; candidatul nesalvat nu devine sesiune curentă. |
+| Activation | Claim ownership and read the current checkpoint. Activate the session after loading. A failed read releases ownership so the same controller can retry. |
+| Pause or stop | Invalidate the frame and generation, cancel the timer and request, then revoke write permission. Resumption starts at the last saved move. |
+| Destruction | Close the controller and executor. A closed controller cannot reactivate. |
+| New activity | The shared repository revokes the previous owner. Closing the old handle cannot revoke the new one. |
+| Executor rejects work | Release the busy state. The unsaved candidate cannot become the current session. |
 
-Întreruperea este o cerere de anulare, nu oprirea forțată a unui thread. Un calcul care o ignoră poate termina, însă generația și proprietarul îi refuză rezultatul. Limitele de acțiuni și bugetul căutării rămân responsabilități distincte ale motorului și politicilor.
+Interruption requests cancellation. A calculation that ignores the request may finish, but its generation and owner can no longer deliver the result. The engine limits actions, and the policies account for search budgets.
 
-## Fișiere și erori
+<a id="fișiere-și-erori"></a>
+## Files and errors
 
-- `session.json` este checkpoint-ul privat. `actor-view.json` publică starea mâinii și scorurile locului observator în varianta debug, fără seed, mâini adverse sau lista mâinilor încheiate. Auditul reface lista din jurnal și o confruntă separat cu istoricul din interfață.
-- Staging-ul fiecărei scrieri este unic și se află în cache-ul aplicației, separat de datele canonice; nu se reutilizează un nume comun `.tmp`.
-- După eroare se elimină numai staging-ul propriei scrieri; fișierul original și alte fișiere din cache rămân intacte.
-- O scriere neatomică nu este fallback implicit; eroarea păstrează checkpoint-ul anterior și ajunge la proprietar.
-- Publicarea debug eșuată este diagnosticată separat și nu rescrie sau resetează checkpoint-ul privat.
+- `session.json` is the private checkpoint. In debug builds, `actor-view.json` publishes hand state and scores for the observing seat. It omits the seed, opposing hands and completed-hand list. The audit reconstructs that list from the log and checks it against the UI history.
+- Each write creates a unique staging file in the application cache, separate from canonical data. Concurrent writes never share a `.tmp` name.
+- On error, the writer removes only its own staging file. The original and other cached files remain intact.
+- If atomic replacement fails, the previous checkpoint survives and the owner receives the error.
+- A failed debug publication is diagnosed separately. It cannot reset or rewrite the private checkpoint.
 
-### Citirea checkpoint-ului
+<a id="citirea-checkpoint-ului"></a>
+### Reading a checkpoint
 
-- Decodorul validează identitatea partidei, tipurile din jurnal și proveniența progresului înainte de replay. Reluarea verifică legalitatea deciziilor cu motorul jocului.
-- Opțiunile absente din jurnalele istorice își păstrează valorile implicite. Continuarea unei mâini aparține locului uman, iar progresul separat păstrează aceleași chei, praguri și zile locale.
-- O eroare de structură sau replay revocă încărcarea și păstrează checkpoint-ul anterior. [Contractul documentului salvat](../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+- Before replay, the decoder validates the game identity, the types of log entries and the origin of recorded progress. During replay, the game engine checks that each decision was legal.
+- Older logs retain the defaults for options they omit. The human seat controls whether a hand continues. Progress stored separately preserves the same keys, thresholds and local calendar days.
+- A malformed checkpoint or failed replay cancels loading and preserves the previous checkpoint. [Saved document contract](../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
 
-## Verificare și reutilizare
+<a id="verificare-și-reutilizare"></a>
+## Verification and reuse
 
-[Componentele de lifecycle](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) folosesc cozi și executori controlați, repository comun și IO injectabil. Testele intercalează explicit pauza, revendicarea, calculul și livrarea, fără `sleep` sau emulator.
+The [lifecycle components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) use controlled queues and executors, a shared repository and injectable I/O. Tests explicitly interleave pausing, claiming ownership, computation and delivery, without `sleep` or an emulator.
 
-| Nivel | Ce confruntă | Limită |
+| Level | What it checks | Scope |
 |---|---|---|
-| Componente | Checkpoint durabil, rezultat depășit, revizie schimbată, erori IO, executor respins și reluare. | Nu execută lifecycle-ul sistemului Android. |
-| Adaptor de fișiere JVM | Staging unic, înlocuire reală și refuz fără pierderea originalului. | Filesystem-ul și performanța Android se calibrează separat. |
-| Compilare Android | Tipurile, compoziția aplicației și apelurile către controller. | Nu reprezintă acceptanță pe dispozitiv. |
+| Components | Durable checkpoint, stale result, changed revision, I/O errors, rejected executor and resumption. | Android operating-system lifecycle callbacks require separate observation. |
+| JVM file adapter | Unique staging, actual replacement and refusal that preserves the original. | Android filesystem behavior and performance are calibrated separately. |
+| Android compilation | Types, application composition and calls into the controller. | Device acceptance requires its own run. |
 
-Mecanismul transferabil este separarea dintre stare, calcul, proprietate și IO. Comenzile, restaurarea și deciziile Rentz rămân adaptoare ale domeniului; nu se mută în bibliotecile comune doar pentru a reutiliza forma coordonatorului.
+The reusable mechanism separates state, computation, ownership and I/O. Commands, restoration and Rentz decisions belong to the game. Another consumer can adapt the coordinator without importing those rules.
 
-[Arhitectură](ATF_Architecture.md) · [Contractul salvării](../../rentz-lab-app/app/README.md) · [Acceptanță Android](ATF_Android.md)
+[Architecture](ATF_Architecture.md) · [Save contract](../../rentz-lab-app/app/README.md) · [Android acceptance](ATF_Android.md)

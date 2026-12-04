@@ -1,47 +1,49 @@
-# Atlasul prezentării Rentz
+# Rentz presentation
 
-## Pe scurt
+## At a glance
 
-Aplicația proiectează observația publică Rentz în renderer-ele `card-table-ui`. Regulile, jurnalul și calculul adversarilor rămân în proprietarii existenți; UI-ul nu primește seed sau mâini adverse.
+The application projects the public Rentz observation into the `card-table-ui` renderers. The engine owns rules and the journal, while the AI owns opponent decisions. The UI receives neither the deal seed nor opponents' hands.
 
-| Pachet | Contract esențial |
+| Package | Contract |
 |---|---|
-| [copy](copy/RentzUiText.java) | RO/EN, implicit EN, etichete și cele opt sub-jocuri Rentz. |
-| [profile](profile/ProfileSettings.java) | Nume NFC de 1–10 puncte de cod, preferințe durabile și refuzuri IO vizibile; identitatea locului rămâne stabilă. |
-| [navigation](navigation/InputPermit.java) | Alegeri păstrate și o singură comandă pentru revizia și ruta cadrului curent. |
-| [table](table/RentzTableContent.java) | Numai mâna dezvăluită, legalitatea curentă, actorul motorului, depuneri publice și sloturile reale de secvențe. |
-| [score](score/README.md) | Proiecția confirmată în ordinea locurilor, măsurarea lățimilor și grila adaptivă a istoricului. |
-| [screens](screens/RentzMenus.java) | Meniu, configurare, alegerea sub-jocului și [punctajul mâinii](screens/RentzHandScoreScreen.java). Masa păstrează viewportul fix, iar detaliile de scor pot derula. |
-| [window](window/WindowContent.java) | Spațiul util și insets furnizate explicit widgeturilor comune. |
-| [collection](collection/UiLists.java) | Liste ordonate și imutabile prin API-uri Java 8 disponibile pe Android-ul minim. |
+| [copy](copy/RentzUiText.java) | Romanian and English text, English by default, labels and all eight Rentz subgames. |
+| [profile](profile/ProfileSettings.java) | NFC names of 1–10 code points, durable preferences and visible I/O failures. Seat identity stays stable. |
+| [navigation](navigation/InputPermit.java) | Retains choices and admits a single command for the current frame revision and route. |
+| [table](table/RentzTableContent.java) | The revealed hand, current legal moves, the engine's active player, public plays and actual sequence slots. |
+| [score](score/README.md) | Confirmed results in seat order, measured widths and the responsive history grid. |
+| [screens](screens/RentzMenus.java) | Menu, setup, contract selection and [hand score](screens/RentzHandScoreScreen.java). The table has a fixed viewport. Score details can scroll. |
+| [window](window/WindowContent.java) | Provides usable space and insets explicitly to the shared widgets. |
+| [collection](collection/UiLists.java) | Ordered, immutable lists using Java 8 APIs available on the minimum Android version. |
 
 ```mermaid
 flowchart LR
-    MODEL[Observație Rentz] -->|proiectează public| ADAPTER[Adaptor Rentz]
-    ADAPTER -->|alimentează| SHARED[Renderer comun]
-    SHARED -->|emite identitate| GUARD[Permis de cadru]
-    GUARD -->|validează ruta și revizia| COMMAND[Comandă Rentz]
+    MODEL[Rentz observation] -->|projects public information| ADAPTER[Rentz adapter]
+    ADAPTER -->|feeds| SHARED[Shared renderer]
+    SHARED -->|emits selection identity| GUARD[Frame permit]
+    GUARD -->|validates route and revision| COMMAND[Rentz command]
 ```
 
 <details>
-<summary>Legendă: desen comun, autoritate locală</summary>
+<summary>Legend — shared rendering and local command ownership</summary>
 
-- Rendererul trimite identitatea selectată.
-- Adaptorul o rezolvă în legalitatea curentă, iar controllerul checkpoint-ează înaintea calculului pe copie separată; navigarea sau suspendarea invalidează callback-ul vechi.
+- The renderer sends the selected identity.
+- The adapter resolves it against the current legal moves. The controller checkpoints before calculating on a separate copy. Navigation or suspension invalidates the earlier callback.
 
 </details>
 
-## Continuitate și limite
+<a id="continuitate-și-limite"></a>
 
-- `TrickPreview` observă evenimente publice noi și furnizează cărțile și locul câștigător către animatorul comun. Fereastra este 1500 ms, cu deplasare, micșorare și estompare în ultimele 500 ms.
-- Prima reluare după pornirea rece arată din jurnal ultima levată confirmată, dacă partida este încă la limita acelei levate. Bugetul începe la primul cadru pregătit pentru desen. Redesenarea folosește termenul existent, iar reluările din același proces continuă de la masa curentă.
-- O levată parțială și sub-jocul Rentz păstrează afișarea lor curentă. Colectarea din checkpoint este o operație de prezentare și lasă jurnalul și punctajul neschimbate.
-- Mâna vizibilă urmează ordinea ♠ ♥ ♣ ♦ și rangul crescător. Adaptorul rezolvă selecția prin identitatea cărții și legalitatea curentă.
-- În tura manuală, o atingere respinsă marchează temporar cartea în roșu și arată alternativele legale în auriu. În sub-jocul Rentz, marcajul cărților legale rămâne vizibil și la delegare.
-- Același loc primește același nume de adversar la masă, pe depuneri și în istoric. Chenarul afișează Δ și Σ, iar descrierea accesibilă citește complet punctele și totalul.
-- După ultima levată, ecranul de punctaj folosește rândul confirmat din istoric. Jucătorul poate continua, reveni la masă sau deschide istoricul.
-- [Sugestia AI](screens/ContractAdvice.java) folosește numai observația mâinii dezvăluite și opțiunile legale ale jucătorului. Dialogul anulează calculul dacă alegerea se închide sau ecranul se schimbă.
-- Tabla Rentz folosește rangul de deschidere real al motorului pentru fiecare număr de locuri. Slotul gol și ancora nu sunt cărți depuse.
-- UI-ul afișează locul activ după primul cadru și așteaptă 550 ms înaintea fiecărei mutări automate; pasa forțată folosește aceeași pauză. Calculul rămâne în worker, iar animația de zbor pentru fiecare carte adversă este o calificare separată.
+## Continuity and boundaries
 
-[Contractul aplicației](../../../../../../../README.md)
+- `TrickPreview` observes new public events and supplies the cards and winning seat to the shared animator. The window lasts 1,500 ms. Movement, shrinking and fading occur in the final 500 ms.
+- The first resume after a cold start shows the last confirmed trick from the journal when the game is still at that trick boundary. Timing starts at the first drawable frame. Redraws use the existing deadline. Subsequent resumes in the same process continue from the current table.
+- A partial trick and the Rentz sequence keep their current display. Collecting from a checkpoint is a presentation operation. The journal and score retain their recorded values.
+- The visible hand uses ♠ ♥ ♣ ♦ order and ascending rank. The adapter resolves selections by card identity and current legality.
+- On a manual turn a rejected tap briefly marks the card red and legal alternatives gold. The Rentz sequence keeps legal cards highlighted when play is delegated.
+- Each opponent has the same seat name at the table, on played cards and in history. The frame shows Δ and Σ. Its accessible description spells out the points and total.
+- After the last trick, the score screen uses the confirmed history row. The player can continue, return to the table or open history.
+- [AI advice](screens/ContractAdvice.java) uses only the revealed hand observation and the player's legal choices. The dialog cancels the calculation when the choice closes or the screen changes.
+- The Rentz board uses the engine's actual opening rank for each seat count. Empty slots and opening anchors represent available positions.
+- The UI displays the active seat after the first frame and waits 550 ms before each automatic move, including a forced pass. Calculation runs on the worker. Per-opponent card-flight animation has a separate qualification.
+
+[Application contract](../../../../../../../README.md)

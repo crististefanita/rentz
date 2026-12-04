@@ -1,115 +1,119 @@
-# Arhitectura domeniului Rentz
+# Rentz domain architecture
 
-## Limite
+## Boundaries
 
-Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplicației originale. Testarea ATF folosește JDK 21; modelul este compilat pentru Java 17 și are și o intrare Gradle exclusiv JVM.
+The Java engine is independent of Android, HTML reporting and the original application's algorithm. ATF uses JDK 21 for testing. The model targets Java 17 and also has a standalone Gradle JVM entry point.
 
 ```mermaid
 flowchart LR
-    CONFIG[Profil de scor] -->|configurează| ENGINE[Stare și reguli]
-    ENGINE -->|proiectează| OBS[Observația actorului]
-    OBS -->|alimentează| POLICY[Jucător Normal sau Hard]
-    POLICY -->|propune| ACTION[Acțiune]
-    ACTION -->|validează și aplică| ENGINE
-    ORACLE[Oracol independent] -->|confruntă| ENGINE
+    CONFIG[Scoring profile] -->|configures| ENGINE[State and rules]
+    ENGINE -->|projects| OBS[Player observation]
+    OBS -->|feeds| POLICY[Normal or Hard player]
+    POLICY -->|proposes| ACTION[Action]
+    ACTION -->|validates and applies| ENGINE
+    ORACLE[Independent oracle] -->|checks| ENGINE
 ```
 
 <details>
-<summary>Legendă: actorul și oracolul au intrări distincte</summary>
+<summary>Legend — player and oracle inputs</summary>
 
-- Motorul deține distribuirea completă.
-- Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
+- The engine owns the complete deal.
+- The policy receives only the acting player's hand and public facts. The oracle can use additional information independently of that policy.
 
 </details>
 
-| Componentă | Contract |
+| Component | Contract |
 |---|---|
-| `Card`, `Contract` | Pachet și vocabularul celor opt sub-jocuri. |
-| `OpeningDeal` | Partiție imuabilă și completă a pachetului pentru o primă distribuire controlată. |
-| `TrickRules` | Legalitate și câștigător fără atu. |
-| `RentzBoard` | Deschidere și extindere contiguă pe culori. |
-| `ScoreProfile` | Punctaj, cumul și protecție numerică. |
-| `RentzMatch` | Faze, alegător, rotație, refuz, închidere și istoric. |
-| `Observation` | Mână proprie, dimensiuni adverse, masă, evenimente publice și registru imuabil al mâinilor încheiate. |
-| `MatchUtility`, `FullMatchRollout` | Separă obiectivele finale și continuarea ipotetică; [învățarea](ATF_Learning.md) definește portofoliul rămas și limitele candidatului offline. |
-| `LabPolicy` | Reper determinist și explicabil, fără calificare expert. |
-| `RentzPlayer`, `TacticalPolicy`, `SearchPolicy` | Port Normal/Hard, tactică publică și compararea alternativelor pe lumi comune. |
-| `KnowledgeSampler`, `PolicySettings` | Distribuiri ipotetice fezabile și buget/ponderi distincte de regulile de scor. |
-| `DecisionEvaluator`, `RolloutBudget` | Evaluare în pachetul `ai.search`, cu lot comun atomic și plafon de tranziții. Măsurarea lucrului nu este o limită de timp CPU. |
-| `TargetTactics` | Dovada țintei și costul local în `ai.tactics`; politica proprie și modelul adversarilor au roluri separate. |
-| `RuleProfiles` | Citire strictă a profilului YAML în infrastructura JVM. |
-| `RuleCatalog` | Proveniență parțială și legături ale manifestului către API-ul și declarațiile de test curente. |
-| `OfflineArena`, `EvaluationRegistry` | Jocuri complete CPU, comparare pereche, expunerea datelor și retenția externă. |
-| `GameSession`, `SessionJson` | Comenzi ale adaptorului Android, jurnal privat reproductibil și observație publică serializată separat. |
-| `SavedJson` | Cititor strict comun JVM/Android; document unic și numere exacte înaintea validării formei și rejucării comenzilor. |
-| `MainActivity`, `RentzApplication` | Prezentare nativă și compoziția unui repository unic în proces; fără calcul AI sau scriere directă în activitate. |
-| `SessionController`, `SessionRepository`, `FileSessionStorage` | Checkpoint, copie separată, proprietar revocabil și înlocuire atomică; [contractul de lifecycle](ATF_Lifecycle.md) deține intercalările. |
+| `Card`, `Contract` | Deck and vocabulary for the eight subgames. |
+| `OpeningDeal` | An immutable, complete deck partition for a controlled first deal. |
+| `TrickRules` | Legal plays and determination of the winner without trump. |
+| `RentzBoard` | Opening and contiguous extension by suit. |
+| `ScoreProfile` | Scoring, accumulation and numeric bounds. |
+| `RentzMatch` | Phases, chooser, rotation, refusal, closure and history. |
+| `Observation` | Own hand, opponent hand sizes, table, public events and an immutable ledger of completed hands. |
+| `MatchUtility`, `FullMatchRollout` | Separate final objectives from hypothetical continuation. The [learning guide](ATF_Learning.md) defines the remaining contract portfolio and the boundaries of the offline candidate. |
+| `LabPolicy` | A deterministic, explainable baseline. Expert-level play requires independent qualification. |
+| `RentzPlayer`, `TacticalPolicy`, `SearchPolicy` | Normal/Hard interface, public tactics and comparison of alternatives across the same hypothetical deals. |
+| `KnowledgeSampler`, `PolicySettings` | Feasible hypothetical deals and separate budgets and weights for play policy and scoring rules. |
+| `DecisionEvaluator`, `RolloutBudget` | The `ai.search` package evaluates an atomic shared batch within a transition cap. The work count is independent of elapsed CPU time. |
+| `TargetTactics` | Target evidence and local cost in `ai.tactics`. The acting player's policy and opponent model have separate roles. |
+| `RuleProfiles` | Strict reading of the YAML profile in JVM infrastructure. |
+| `RuleCatalog` | Partial provenance and bindings from the manifest to current APIs and test declarations. |
+| `OfflineArena`, `EvaluationRegistry` | Full CPU games, paired comparisons, data exposure and external retention. |
+| `GameSession`, `SessionJson` | Android adapter commands, a reproducible private journal and separately serialized public observations. |
+| `SavedJson` | Strict reader shared by JVM and Android. Requires a single document and exact numbers before validating shape and replaying commands. |
+| `MainActivity`, `RentzApplication` | Native presentation and composition of one repository per process. AI calculation and writes belong outside the activity. |
+| `SessionController`, `SessionRepository`, `FileSessionStorage` | Checkpoint, separate working copy, revocable ownership and atomic replacement. The [lifecycle contract](ATF_Lifecycle.md) governs interleavings. |
 
-## Memoria publică
+## Public memory
 
-Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` deține politicile și inferența. AI consumă observația motorului; motorul nu importă politica. [Inventarul Java](../../config/java-source-layout.json) și guvernanța permanentă protejează această direcție și rădăcinile Maven/Android.
+`ro.rentzlab.core` owns the model and rules, and `ro.rentzlab.ai` owns policies and inference. AI consumes the engine observation. The [Java inventory](../../config/java-source-layout.json) and governance checks protect that dependency direction and the Maven and Android roots.
 
-| Informație | Contract |
+| Information | Contract |
 |---|---|
-| Mâna proprie | Poate rămâne ascunsă înaintea alegerii pe nevăzute; în joc este vizibilă actorului. |
-| Observație publică | Dimensiunile adverse, angajamentul pe nevăzute, punctele mâinii, totalurile, ordinea sosirilor și evenimentele publice; exclude seed-ul și mâinile adverse. |
-| Stabilitate | Listele produse de motor sunt copii imuabile; mutările ulterioare nu rescriu o observație deja primită. `completedHands` păstrează și vectorii de puncte/totaluri imuabili. |
-| Eveniment | Actorul, acțiunea, cartea și dimensiunea tablei înaintea acțiunii. |
-| Pas | Descrie frontiera curentă; alte mutări pot deschide continuări, deci nu dovedește imposibilitatea permanentă de a juca. |
+| Own hand | May remain hidden before a blind choice. It becomes visible to the acting player during play. |
+| Public observation | Opponent hand sizes, blind commitment, hand points, totals, finish order and public events. The deal seed and opposing cards remain private. |
+| Stability | The engine returns immutable lists. Later moves cannot change an observation already delivered. `completedHands` also retains immutable vectors of points and totals. |
+| Event | Actor, action, card and board size before the action. |
+| Pass | Records the current boundary of play. A later move may open a continuation. |
 
-### Admiterea scorurilor din registru
+<a id="admiterea-scorurilor-din-registru"></a>
 
-[PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) verifică programul, fondul, intervalele, cumulul și alocarea pe locuri înainte de construirea unei continuări. La alegerea pe nevăzute se aplică multiplicatorul și unităților, și premiilor.
+### Admit scores from the ledger
 
-| Contract | Condiție suplimentară pentru alocare |
+[PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) checks the schedule, pool, ranges, cumulative scores and seat allocation before constructing a continuation. A blind choice multiplies both scoring units and awards.
+
+| Contract | Additional allocation requirement |
 |---|---|
-| Levate, Dame, Carouri și Whist | Fiecare scor este multiplu al unității contractului. Un fond nul permite numai zero pe toate locurile. |
-| Regele de cupă și Zece de treflă | Întreaga valoare nenulă revine unui singur loc. |
-| Rentz | Valorile pe locuri formează o permutare a premiilor primelor poziții din profil, câte una pentru fiecare jucător. Egalitățile și zerourile își păstrează multiplicitatea. |
-| Totale | Trebuie să existe o alocare a celor opt levate și a cărților cu penalizare care produce vectorul. Dama de caro contribuie la ambele categorii la același loc, iar o levată are exact câte o carte de la fiecare jucător. |
+| Tricks, Queens, Diamonds and Whist | Every score is a multiple of the contract unit. A zero pool requires zero at every seat. |
+| King of Hearts and Ten of Clubs | Exactly one seat receives the entire nonzero value. |
+| Rentz | Seat values form a permutation of the first awards in the profile, one per player. Ties and zeros retain their multiplicity. |
+| Totals | The vector must be achievable by allocating eight tricks and the penalty cards. The queen of diamonds contributes to both categories at the same seat. Each trick contains exactly one card from each player. |
 
-[Alocarea pentru Totale](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) caută pe numerele de capturi rămase și memorează stările refuzate. Limita pe loc depinde de dimensiunea pachetului, cu cel mult 1.728 de combinații de numărători la șase jucători.
+The [Totals allocator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) searches the remaining capture counts and memoizes rejected states. The per-seat bound depends on deck size, with at most 1,728 counter combinations at six players.
 
-Un registru admis certifică o alocare aritmetică compatibilă cu scorul și programul. Legalitatea ordinii de joc, a câștigătorilor și a distribuirii efective se stabilește prin auditul tranzițiilor pe cărți.
+An admitted ledger establishes an arithmetic allocation consistent with the schedule and score. A card-level transition audit establishes whether the actual deal, play order and winners were legal.
 
-## Configurație și trasabilitate
+<a id="configurație-și-trasabilitate"></a>
 
-| Intrare | Consumator | Contract |
+## Configuration and traceability
+
+| Input | Consumer | Contract |
 |---|---|---|
-| [Punctaj](../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Configurație executabilă, tipizată, cu identitate de laborator și probă de paritate cu fabrica Java. |
-| [Manifest](../../config/rentz-rules.yaml) | `RuleCatalog.claims` și auditul legăturilor | Statut, proveniență și referințe către implementare și componente; nu interpretează strategie. |
-| [Observații](../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Informație numerică parțială despre sursă, cu necunoscute păstrate; nu produce profil executabil. |
-| [Strategie Hard](../../config/rentz-hard-policy.yaml) și [profil contextual](../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Obiectiv, tactică, număr de lumi și plafon de tranziții tipizate; dovada publică este separată de euristicile experimentale. |
+| [Scoring](../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Executable typed configuration with a lab identity. A parity check compares it with the Java factory. |
+| [Manifest](../../config/rentz-rules.yaml) | `RuleCatalog.claims` and the binding audit | Status, provenance and references to implementation and components. Strategy has its own inputs. |
+| [Observations](../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Partial numeric source information with unknowns preserved. These observations cannot create an executable profile on their own. |
+| [Hard strategy](../../config/rentz-hard-policy.yaml) and [contextual profile](../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Typed objective, tactics, hypothetical deal count and transition cap. Public evidence is tracked separately from experimental heuristics. |
 
-Toate intrările refuză chei duplicate, câmpuri necunoscute și documente YAML suplimentare. Schimbarea unei reguli cere reconcilierea codului, componentelor și statutului; auditul legăturilor nu demonstrează semantic adevărul regulii sau execuția testului indicat.
+Every input rejects duplicate keys, unknown fields and extra YAML documents. A rule change requires reconciliation of code, components and status. A binding audit establishes the reference, while correctness and actual execution each require their own evidence.
 
-## Distribuiri controlate
+## Controlled deals
 
 ```mermaid
 flowchart LR
-    FIXTURE[Distribuire explicită] -->|validează partiția| DEAL[OpeningDeal]
-    DEAL -->|înlocuiește numai prima distribuire| ENGINE[Motor Rentz]
-    ENGINE -->|proiectează mâna proprie| ACTOR[Observație permisă]
-    SEED[Seed de continuare] -->|distribuie mâinile următoare| ENGINE
+    FIXTURE[Explicit deal] -->|validates partition| DEAL[OpeningDeal]
+    DEAL -->|replaces first deal only| ENGINE[Rentz engine]
+    ENGINE -->|projects player's hand| ACTOR[Permitted observation]
+    SEED[Continuation seed] -->|deals subsequent hands| ENGINE
 ```
 
 <details>
-<summary>Legendă: fixture-ul aparține constructorului și oracolului</summary>
+<summary>Legend — the constructor and oracle own the fixture</summary>
 
-- Fiecare loc are opt cărți, iar reuniunea lor este exact pachetul mesei, fără duplicate sau cărți lipsă.
-- Copiile sunt imuabile; actorul nu primește obiectul distribuirii și nu vede cărți prin alegerea pe nevăzute.
+- Each seat has eight cards. Their union is exactly the table's deck, with no duplicates or missing cards.
+- The copies are immutable. The acting player receives only its permitted observation and cannot reveal cards through a blind choice.
 
 </details>
 
-`fromOpeningDeal` permite cazuri mici și reproductibile fără editarea stării interne, rezultate injectate sau interfață Android. Seed-ul de continuare afectează numai distribuirile ulterioare; cunoașterea fixture-ului de către oracol nu se transmite politicii și nu califică forța ei de joc.
+`fromOpeningDeal` makes small cases reproducible through the public constructor, independent of Android or injected outcomes. The continuation seed affects only subsequent deals. The oracle can inspect the fixture privately while playing strength has its own qualification.
 
-## Adaptorul Android
+## Android adapter
 
-Compoziția, geometria și auditul sunt limite separate ale adaptorului nativ. Alegerile sub-jocurilor, tabla, scorul și observațiile au semantica Rentz; atuul, licitațiile și seriile Whist nu devin reguli reutilizate.
+Composition, geometry and auditing have separate native boundaries. Contract choices, board, score and observations retain Rentz semantics. Whist trump, bidding and series remain specific to Whist.
 
-Compatibilitatea Android se califică pe API-ul și runtime-ul efectiv. Testele JVM nu confirmă disponibilitatea metodelor Java pe dispozitiv sau randarea WebView ori nativă; [protocolul evoluției](ATF_Learning.md) separă politicile, arena și admiterea E2E.
+Android compatibility requires the actual API and runtime. JVM tests cover separate contracts from on-device Java method availability, WebView and native rendering. The [learning protocol](ATF_Learning.md) distinguishes policies, arena evaluation and E2E admission.
 
-| Limită de sesiune | Contract |
+| Session boundary | Contract |
 |---|---|
-| Restaurare | Repetă comenzile acceptate, cu aceeași identitate de profil și politică. |
-| Proiecție debug | Exclude seed-ul și mâinile adverse; [protocolul Android](ATF_Android.md) separă intrările jucătorului și oracolului. |
+| Restore | Replay the accepted commands with the same profile and policy identity. |
+| Debug projection | Excludes the seed and opposing hands. The [Android protocol](ATF_Android.md) separates player and oracle inputs. |

@@ -1,378 +1,384 @@
-# Construirea și evaluarea jucătorilor Rentz
+# Building and evaluating Rentz players
 
-## Domeniu și limite
+## Scope and limits
 
-Jucătorii urmăresc punctele profilului configurat, cu mâna proprie și informația publică. Modelul de reguli rămâne separat de strategie; paritatea cu preset-urile aplicației originale este [criteriu deschis](ATF_RuleSources.md).
+Players optimize points under the configured profile using their own hand and public information. Rules and strategy have separate models. Equivalence with the original application's presets is an [open criterion](ATF_RuleSources.md).
 
-| Politică | Alegerea sub-jocului | Alegerea cărții |
+| Policy | Subgame choice | Card choice |
 |---|---|---|
-| Reper păstrat, `LabPolicy` | Estimare simplă după rangul propriu. | Rang minim în negative și maxim în pozitive ori secvențe. |
-| Normal, `RentzPlayer` | Reperul simplu de alegere, cu limita declarată. | Reguli tactice publice, fără lumi adverse simulate. |
-| Hard, `RentzPlayer` | Compară jocurile disponibile pe aceleași lumi ipotetice. | Mutare forțată, regulă publică a asului sau comparație prin continuarea mâinii. |
+| Retained baseline, `LabPolicy` | Simple estimate from the player's own ranks. | Lowest rank in negative contracts and highest in positive contracts or sequences. |
+| Normal, `RentzPlayer` | Simple baseline choice within its declared limit. | Public tactical rules without simulated opposing deals. |
+| Hard, `RentzPlayer` | Compares available games across the same hypothetical deals. | A forced move, the public ace rule or a comparison through hand continuations. |
 
-Hard folosește un buget explicit de lumi și tranziții. [Politica implicită](../../config/rentz-policy.yaml) declară tactica și bugetul aplicației. Profilurile offline păstrează separat reperul de comparație, dovezile locale, euristicile și evaluarea partidei complete.
+Hard has explicit hypothetical-deal and transition budgets. The [default policy](../../config/rentz-policy.yaml) declares the application's tactics and budget. Offline profiles keep the evaluation baseline, local proof, heuristics and full-match evaluation separate.
 
-| Profil | Mecanism evaluat |
+| Profile | Mechanism under evaluation |
 |---|---|
-| [Hard cu dovadă publică](../../config/rentz-hard-policy.yaml) | Păstrează tactica legacy și închide numai captura demonstrabilă a țintei la obiectivul mâinii. |
-| [Contextual experimental](../../config/rentz-contextual-policy.yaml) | Adaugă costul cărții și eliminarea penalității în continuarea proprie; o regulă locală corectă poate avea efect strategic negativ. |
-| [Partidă experimentală](../../config/rentz-match-policy.yaml) | Evaluează obiectivul terminal cu bugete aliniate; nu este implicitul produsului. |
-| [Victorie și capturi publice](../../config/rentz-victory-policy.yaml) | Păstrează marja până la ultima mână, apoi folosește clasamentul final. Adaugă capturi certe și enumerarea finalurilor mici. |
+| [Hard with public proof](../../config/rentz-hard-policy.yaml) | Retains legacy tactics. Short-circuits a decision only for a demonstrable target capture under the hand objective. |
+| [Experimental contextual](../../config/rentz-contextual-policy.yaml) | Adds card cost and penalty disposal to the player's own continuation. A locally correct rule can still hurt match strategy. |
+| [Experimental match](../../config/rentz-match-policy.yaml) | Evaluates the terminal objective with matched budgets. The product default remains separate. |
+| [Victory and public captures](../../config/rentz-victory-policy.yaml) | Uses hand margin until the final hand and final standings thereafter. Adds certain captures and enumeration of small endgames. |
 
-| Obiectiv explicit | Orizont și utilitate | Limită |
+| Objective | Horizon and utility | Boundary |
 |---|---|---|
-| `HAND_MARGIN` | Finalul mâinii: puncte proprii minus media adversarilor. | Nu folosește poziția în clasamentul final. |
-| `MATCH_POINTS` | Finalul partidei: totalul propriu. | Maximizarea punctelor poate alege alt risc decât câștigarea partidei. |
-| `MATCH_WIN_SHARE` | Finalul partidei: unu împărțit între liderii egali, zero pentru ceilalți. | Frecvență condiționată de lumile și continuarea simulate, fără probabilitate reală calibrată. |
-| `MATCH_WIN_LAST_HAND` | Marja mâinii până la ultima distribuire. În ultima mână, media creditului de victorie are prioritate, apoi distanța față de cel mai bine clasat rival. | Obiectiv terminal numai când mâna curentă încheie partida. |
-| `MATCH_WIN_PROVEN` | Pornește de la alegerea pe marja mâinii. În finalurile scurte de levată, o poate înlocui cu o carte care garantează primul loc. | Cere o dovadă completă în limita bugetului și păstrează alegerea inițială când dovada lipsește. |
+| `HAND_MARGIN` | End of hand, own points minus opponents' mean. | Final match rank is outside the objective. |
+| `MATCH_POINTS` | End of match, player's final total. | Maximizing points may favor a different risk from winning the match. |
+| `MATCH_WIN_SHARE` | End of match, one divided among tied leaders and zero for everyone else. | A conditional frequency under the sampled deals and continuations. Real-world probability requires calibration. |
+| `MATCH_WIN_LAST_HAND` | Hand margin until the final deal. On the final hand, prioritize mean win credit, then distance from the best rival. | Uses the terminal objective only when the current hand closes the match. |
+| `MATCH_WIN_PROVEN` | Starts from the hand-margin choice. In short trick endings it can replace that choice with a card guaranteeing first place. | Requires complete proof within budget. Retains the initial choice without it. |
 
-## Informația permisă
+<a id="informația-permisă"></a>
+
+## Permitted information
 
 ```mermaid
 flowchart LR
-    OBS[Mână proprie și evenimente publice] -->|impune restricții| KNOW[Memorie fezabilă]
-    KNOW -->|construiește| WORLDS[Lumi ipotetice comune]
-    WORLDS -->|compară alternative la orizontul declarat| ROLL[Continuări ale mâinii sau partidei]
-    ROLL -->|măsoară punctele| DECIDE[Decizie legală]
-    SECRET[Cărți reale adverse și seed de distribuire] -->|rămân numai în| ORACLE[Oracolul arenei]
+    OBS[Player hand and public events] -->|constrain| KNOW[Feasible card assignments]
+    KNOW -->|construct| WORLDS[Shared hypothetical deals]
+    WORLDS -->|compare choices at the declared horizon| ROLL[Hand or match continuations]
+    ROLL -->|measure points| DECIDE[Legal decision]
+    SECRET[Actual opponents' cards and deal seed] -->|remain with| ORACLE[Arena oracle]
 ```
 
 <details>
-<summary>Legendă: lumi ipotetice, nu secrete ale mesei reale</summary>
+<summary>Legend — hypothetical deals and actual private cards</summary>
 
-- Politica primește `Observation`, nu `RentzMatch`, generatorul sau fișierele arenei.
-- Simulatorul poate urmări consecințele unei distribuiri ipotetice; aceasta nu devine observație a cărților reale adverse.
+- The policy receives `Observation`. The match object, generator and arena files belong to other roles.
+- The simulator can follow the consequences of a hypothetical deal. It never learns the actual opponents' cards from that construction.
 
 </details>
 
-| Fapt public | Restricția folosită | Limită |
+| Public fact | Constraint | Boundary |
 |---|---|---|
-| Carte jucată | Este eliminată din necunoscute și atribuită actorului public. | Nu se elimină altă carte de același rang. |
-| Aruncare în afara culorii cerute | Actorul nu mai poate avea acea culoare în cărțile rămase. | O culoare pe care nu a fost obligat să o urmeze nu devine automat absentă. |
-| Pas în Rentz | Actorul nu putea avea o carte jucabilă la tabla din acel moment. | Continuările deschise ulterior rămân posibile. |
-| Dimensiunea mâinii | Limitează capacitatea fiecărui loc. | Nu identifică rangurile singură. |
-| Istoric public al mâinilor | Reface totalurile, rotația și sub-jocurile rămase fiecărui alegător. | Nu reconstruiește cărțile reale adverse sau seed-ul real. |
+| Played card | Remove that card from the unknown set and assign it to the public actor. | Other cards of the same rank remain possible. |
+| Discard outside the led suit | The actor cannot hold the led suit among the remaining cards. | A suit the actor was free to discard cannot be inferred absent. |
+| Pass in Rentz | The actor held no playable card on the board at that moment. | Later moves can open additional continuations. |
+| Hand size | Constrains the capacity of each seat. | Does not identify ranks by itself. |
+| Public hand history | Reconstructs totals, rotation and subgames remaining to each chooser. | Actual opposing cards and the real deal seed remain private. |
 
-`KnowledgeSampler` folosește potrivire între cărți și locuri disponibile, cu ordine aleatorizată. Distribuirile respectă restricțiile și sunt reluate pe istoricul public; uniformitatea, probabilitățile calibrate și intențiile adversarului nu sunt demonstrate de această construcție.
+`KnowledgeSampler` matches cards to available seats in randomized order and replays candidate deals that satisfy the constraints against public history. This establishes feasibility. Uniform sampling, calibrated probabilities and opponent intentions require separate evidence.
 
-Profilul de victorie încearcă și enumerarea la cel mult șase cărți necunoscute.
+The victory profile also tries enumeration when at most six cards remain unknown.
 
-- Construiește atribuiri distincte care respectă mărimea mâinilor și culorile excluse de jocul public.
-- Folosește setul complet dacă încape în bugetul de lumi și tranziții pentru toate alternativele. Peste oricare plafon, revine la eșantionare.
-- Limitează enumerarea la evaluarea mâinii curente, inclusiv când aceasta încheie partida.
+- Build distinct assignments that respect hand sizes and suits excluded by public play.
+- Use the full enumeration when all alternatives fit within the deal and transition budgets. Otherwise fall back to sampling.
+- Limit enumeration to the current hand, including a hand that ends the match.
 
-### Dovada de victorie din ultimele levate
+### Prove victory in the final tricks
 
-În ultima mână a partidei, dacă fiecare loc are cel mult două cărți și actorul are două mutări legale, Hard poate verifica distribuirea rămasă și toate răspunsurile legale. Pornește de la alegerea pe marjă și o schimbă numai când aceea nu garantează primul loc, iar alternativa câștigă fără egalitate în toate continuările. Motorul existent verifică obligația de culoare, câștigătorul levatei și scorul, inclusiv închiderea la captura țintei.
+On the last hand, when each seat has at most two cards and the actor has two legal moves, Hard can examine remaining deals and every legal response. It changes the margin choice only if that choice fails to guarantee first place and the alternative wins outright in every continuation. The existing engine checks following suit, trick winners and scoring, including closure on target capture.
 
 ```mermaid
 flowchart LR
-    BASE[Alegere pe marja mâinii] -->|declanșează| WORLDS[Distribuiri compatibile]
-    WORLDS -->|constrâng| PLAYS[Răspunsuri legale]
-    PLAYS -->|determină| RANK[Scor final pentru fiecare continuare]
-    RANK -->|certifică alternativa| MOVE[Schimbă cartea]
-    RANK -->|păstrează alegerea| BASE
+    BASE[Hand-margin choice] -->|starts| WORLDS[Compatible deals]
+    WORLDS -->|constrain| PLAYS[Legal responses]
+    PLAYS -->|determine| RANK[Final score per continuation]
+    RANK -->|certifies an alternative| MOVE[Switch card]
+    RANK -->|keeps original choice| BASE
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary>Legend</summary>
 
-- Dovada folosește bugetul rămas după căutare, cu un plafon de 4.096 tranziții.
-- Se aplică sub-jocurilor pe levate.
-- Profilul de capturi publice rămâne separat pentru evaluare.
+- The proof uses the budget remaining after search, capped at 4,096 transitions.
+- It applies to trick-taking contracts.
+- The public-capture profile has a separate evaluation.
 
 </details>
 
-## Reguli tactice și ponderi
+<a id="reguli-tactice-și-ponderi"></a>
 
-| Context | Mecanism | Tip |
+## Tactical rules and weights
+
+| Context | Mechanism | Interpretation |
 |---|---|---|
-| Negativ, actor fără culoarea cerută | Elimină penalitatea disponibilă. La penalități egale, protejează ieșirile mici și preferă culorile scurte când adversarii mai au cărți din ele. | Numără cărțile nevăzute mai mari și mai mici din culoare. |
-| Negativ, toate cărțile din culoarea cerută pierd | Joacă rangul cel mai mare care pierde sigur. De exemplu, sub damă, joacă valetul și păstrează cartea mai mică. | Normal aplică regula direct, iar Hard închide decizia pe baza levatei publice. |
-| Negativ, la deschiderea levatei | Dacă toate cărțile adverse rămase din culoare sunt mai mari, tactica locală folosește cea mai mare ieșire sigur pierzătoare. | Păstrează rangurile mici pentru alte levate. Hard poate compara continuările. |
-| Negativ, ultimul actor obligat să câștige | Candidatul minimizează costul propriei cărți, apoi elimină puterea mare la cost egal. | Penalitatea deja pe masă este aceeași pentru toate alternativele. |
-| Zece de treflă cu dovadă publică | Fără treflă mai mare necunoscută în afara mâinii, folosește ieșirea câștigătoare și capturează ținta. | În `HAND_MARGIN`, dovada închide decizia fără sampling; nu certifică orizontul complet. |
-| Whist pozitiv, ultimul loc | Câștigă cu cel mai mic câștigător disponibil. | Rang verificabil în levata completată. |
-| Zece de treflă, levată imposibil de câștigat | Păstrează ținta dacă există altă aruncare legală. | Regulă locală, fără promisiune de captură viitoare. |
-| Secvențe | Ponderează cărțile proprii conectate, frontierele eliberate și apropierea actorului sărit de terminare. | Caracteristici recalculate din context. |
-| As legal în secvențe | Elimină asul cu tură suplimentară, păstrând celelalte continuări legale. | Scurtătură publică, în varianta laboratorului. |
+| Negative contract, actor void in led suit | Discard an available penalty. At equal penalty, protect low exit cards and prefer shorter suits when opponents still hold them. | Count higher and lower unseen cards of the suit. |
+| Negative contract, every legal card of the suit loses | Play the highest card certain to lose. Under a queen, play the jack and retain a smaller card. | Normal applies the rule directly. Hard closes the decision from the public trick. |
+| Negative contract, leading the trick | When every remaining opposing card of the suit is higher, lead the highest safe loser. | Retains low ranks for later tricks. Hard may compare continuations. |
+| Negative contract, last actor forced to win | Minimize the cost of the played card. At equal cost discard the higher strength. | Penalties already on the table are common to every alternative. |
+| Ten of Clubs with public proof | With no higher unknown club outside the hand, use the winning play to capture the target. | Under `HAND_MARGIN`, proof closes the decision without sampling. It does not certify the full-match horizon. |
+| Positive Whist, final seat | Win with the lowest available winner. | The completed trick verifies the rank. |
+| Ten of Clubs, unwinnable trick | Retain the target when another legal discard exists. | A local rule. Future capture remains uncertain. |
+| Sequences | Weight connected cards in the player's hand, opened ends and how close a skipped actor is to finishing. | These features are recomputed from context. |
+| Legal ace in sequences | Play the ace for an extra turn while preserving the other legal continuations. | A public shortcut in the lab variant. |
 
-În profilul de victorie, o carte mai mare rămasă poate amenința levata curentă numai dacă un loc care urmează o poate deține.
+In the victory profile, a remaining higher card can threaten the current trick only if a later seat could hold it.
 
-- La Whist, câștigătorul sigur cel mai mic departajează estimările egale. Căutarea evaluează și păstrarea câștigătorilor prin cedarea levatei.
-- La Zece de treflă, captura sigură închide decizia când ținta este deja în levată sau chiar cartea jucată.
+- In Whist, the lowest certain winner breaks ties between equal estimates. Search also considers losing the trick to retain winners.
+- In Ten of Clubs, a certain capture closes the decision when the target is already in the trick or is the card being played.
 
-Coeficienții din `PolicySettings` sunt fixați de candidat. Contextul se schimbă după mutări; coeficienții nu se rescriu automat după o victorie sau înfrângere.
+The candidate fixes the coefficients in `PolicySettings`. Context changes after a move. Outcomes do not automatically rewrite the coefficients.
 
-| Intrare | Consum efectiv |
+| Input | Actual use |
 |---|---|
-| YAML de strategie | `PolicyInputs` verifică schema, parametrii și legăturile către cod/teste. Schema reperului are probă de paritate cu fabrica; schema candidatului declară separat obiectivul complet. |
-| Arena JVM | Protocolul fixează fișierul de politică, obiectivul, bugetul și familiile înainte de expunerea datelor. `HARD_REFERENCE` este reper de evaluare păstrat, nu al treilea nivel din meniu. |
-| Aplicația Android | Folosește `PolicySettings.defaults()` din APK cu tactica `PUBLIC_VOID_AWARE`. Politica de referință pentru comparații rămâne `handMarginReference()`. |
+| Strategy YAML | `PolicyInputs` validates the schema, parameters and code/test bindings. The baseline schema is checked against the factory. The candidate schema separately declares its complete objective. |
+| JVM arena | The protocol pins the policy file, objective, budget and families before data exposure. `HARD_REFERENCE` is a retained evaluation baseline. The menu exposes Normal and Hard. |
+| Android application | Uses `PolicySettings.defaults()` from the APK with `PUBLIC_VOID_AWARE` tactics. `handMarginReference()` remains the comparison policy. |
 
-Schimbarea valorilor implicite cere actualizarea configurației, a fabricii și a verificării lor, apoi reconstruirea candidatului. Un profil diferit transmis explicit motorului are identitate distinctă în evaluare.
+Changing defaults requires updating the configuration, factory and parity check, then rebuilding the candidate. A different profile supplied explicitly to the engine has a separate evaluation identity.
 
 ```text
-utilitate = puncte_proprii − media_punctelor_adverse
-estimare  = media_utilităților_lumilor
-alegere   = estimare − pondere_risc × abatere_standard
+utility  = own_points − mean_opponent_points
+estimate = mean_utility_across_deals
+choice   = estimate − risk_weight × standard_deviation
 ```
 
-Aceeași colecție de lumi este folosită pentru toate alternativele dintr-o decizie. Formula selectează utilitatea obiectivului declarat; numai reperul `HAND_MARGIN` folosește expresia marjei din prima linie.
+Every alternative in one decision uses the same hypothetical deals. The formula uses the declared objective's utility. Only `HAND_MARGIN` uses the margin expression on the first line.
 
-## Orizontul întregii partide
+## Full-match horizon
 
 ```mermaid
 flowchart LR
-    LEDGER[Rezultate publice imuabile] -->|refac totaluri și alegeri rămase| RESTORE[Stare ipotetică validată]
-    SAMPLE[Mână proprie și lume fezabilă] -->|furnizează distribuirea curentă| RESTORE
-    RESTORE -->|aplică alternativa și evenimentele publice| FUTURE[Continuare tactică până la terminare]
-    SHUFFLE[Seed ipotetic comun alternativelor] -->|distribuie mâinile viitoare| FUTURE
-    FUTURE -->|evaluează obiectivul final| UTILITY[Utilitate comparabilă]
+    LEDGER[Immutable public results] -->|restore totals and remaining choices| RESTORE[Validated hypothetical state]
+    SAMPLE[Player hand and feasible deal] -->|supply current deal| RESTORE
+    RESTORE -->|applies choice and public events| FUTURE[Tactical play to completion]
+    SHUFFLE[Hypothetical seed shared across choices] -->|deals future hands| FUTURE
+    FUTURE -->|scores final objective| UTILITY[Comparable utility]
 ```
 
 <details>
-<summary>Legendă: alegerea consumă o resursă viitoare, fără acces la viitorul real</summary>
+<summary>Legend — each choice consumes a future option</summary>
 
-- `fromPublicProgress` validează rotația, portofoliul, fondul, alocarea pe locuri și cumulul din registrul public.
-- `FullMatchRollout.restore` confruntă totalurile și rejucarea mâinii curente.
-- Lipsa istoricului complet refuză obiectivul de partidă.
-- [Contractul registrului](ATF_Architecture.md#admiterea-scorurilor-din-registru)
+- `fromPublicProgress` validates rotation, portfolio, pool, seat allocation and cumulative points from the public ledger.
+- `FullMatchRollout.restore` checks totals and replays the current hand.
+- Missing complete history rejects the match objective.
+- [Ledger contract](ATF_Architecture.md#admiterea-scorurilor-din-registru)
 
 </details>
 
-| Mecanism | Contract și limită |
+| Mechanism | Contract and boundary |
 |---|---|
-| Alocarea sub-jocurilor | Alegerea curentă dispare din portofoliul alegătorului; continuarea consumă toate alegerile rămase în ordinea legală. |
-| Viitor comun | Alternativele primesc aceleași distribuiri ipotetice viitoare, derivate din sampler; seed-ul real nu este intrare. |
-| Actorii simulați | Continuarea proprie poate folosi tactica nouă; adversarii păstrează modelul tactic legacy declarat și văd numai mâna ipotetică proprie. Nu există căutare Hard recursivă sau citire a dificultății reale a adversarului. |
-| Cost | Număr maxim de lumi și plafon de tranziții pe decizie; timpul și lucrul efectiv sunt păstrate separat. |
-| Egalitate de utilitate | Obiectivele complete folosesc marja față de lider numai la egalitate a estimării primare în toleranța numerică. |
-| Istoric validat | Se verifică consistența registrului, nu se demonstrează retrospectiv legalitatea fiecărei cărți din mâinile deja încheiate. |
-| Eroare de model | O continuare mai lungă poate amplifica o tactică slabă sau variația distribuirilor; nu demonstrează forță mai mare. |
+| Subgame allocation | The current choice leaves the chooser's portfolio. The continuation consumes all remaining choices in legal order. |
+| Shared future | Alternatives receive the same future hypothetical deals derived from the sampler. The actual seed is private. |
+| Simulated actors | The player's continuation may use new tactics. Opponents retain the declared legacy tactical model and see only their own hypothetical hands. There is no recursive Hard search or access to the actual opponent's difficulty. |
+| Cost | Cap hypothetical deals and transitions per decision. Record actual work and elapsed time separately. |
+| Equal utility | Full-match objectives use margin against the leader only when primary estimates tie within numeric tolerance. |
+| Validated history | The ledger establishes internal consistency. Historical card-by-card legality requires its own transition audit. |
+| Model error | Longer continuations may amplify poor tactics or deal variance. A longer horizon alone establishes no advantage. |
 
-[Regresiile situaționale](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) separă punctele de victorie, avantajul public de cărțile curente și observația permisă de secretele reale. Componentele tactice păstrează separat aruncarea penalității, pasul, asul și frontierele de sosire.
+[Situational regressions](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) distinguish points from victory, public advantage from current cards and permitted observation from private facts. Tactical components separately retain penalties, pass, ace and finish boundaries.
 
-## Buget și comparabilitate
+## Budget and comparability
 
 ```mermaid
 flowchart LR
-    LIMIT[Plafoane declarate] -->|limitează tranzițiile| BATCH[O lume comună tuturor alternativelor]
-    BATCH -->|confirmă toate continuările| COMMIT[Estimări comparabile]
-    BATCH -->|refuză lotul incomplet| STOP[Oprire simetrică]
-    STOP -->|păstrează loturile complete| COMMIT
-    STOP -->|fără lot complet| FALLBACK[Tactică publică explicită]
+    LIMIT[Declared limits] -->|cap transitions| BATCH[One deal shared by all choices]
+    BATCH -->|confirms all continuations| COMMIT[Comparable estimates]
+    BATCH -->|rejects incomplete batch| STOP[Symmetric stop]
+    STOP -->|keeps completed batches| COMMIT
+    STOP -->|without a complete batch| FALLBACK[Explicit public tactic]
 ```
 
 <details>
-<summary>Legendă: aceeași limită nu înseamnă același lucru consumat</summary>
+<summary>Legend — equal limits and actual work</summary>
 
-- `RolloutBudget` numără alegerea, rejucarea publică și tranzițiile înainte din continuare.
-- Sampling-ul, alocarea obiectelor și timpul procesorului nu sunt unități ale acestui plafon; duratele măsurate rămân vizibile separat.
+- `RolloutBudget` counts the choice, public replay and forward transitions of the continuation.
+- Sampling, object allocation and CPU time have separate costs. Measured duration remains visible.
 
 </details>
 
-| Frontieră | Contract |
+| Boundary | Contract |
 |---|---|
-| Lot comun | O lume contribuie numai după încheierea tuturor alternativelor; un prefix favorabil primei cărți nu intră în medie. |
-| Buget epuizat | Se folosesc loturile comune complete; dacă lipsesc, decizia raportează fallback public, fără estimări parțiale. |
-| Receipt de decizie | Lumi cerute/completate, alternative, tranziții, plafon și epuizare; mutările forțate și dovezile publice nu inventează sampling. |
-| Setări comparabile | Numărul maxim de lumi, plafonul de tranziții și riscul sunt aliniate; raportul arată și consumul efectiv, fallback-urile și timpul în decizii. |
-| Orizont lung | Poate consuma mult mai multe tranziții la aceleași plafoane; egalitatea parametrilor nu este egalitate de latență sau precizie. |
-| Reproductibilitate | Profilurile vechi păstrează tactica legacy; schema strategiei contextualizează obiectivul, tactica și plafonul. Un candidat nou nu rescrie politica implicită. |
+| Shared batch | A deal contributes only after every alternative completes. A favorable prefix for the first card cannot enter the mean. |
+| Budget exhausted | Use complete shared batches. With none, report the public fallback and exclude partial estimates. |
+| Decision receipt | Record requested and completed deals, alternatives, transitions, cap and exhaustion. Forced moves and public proofs record only work actually performed. |
+| Comparable settings | Match maximum deals, transition cap and risk. Also report actual consumption, fallbacks and decision time. |
+| Long horizon | It may use far more transitions under the same caps. Latency and precision can differ even with equal parameters. |
+| Reproducibility | Old profiles retain legacy tactics. The strategy schema identifies objective, tactics and cap. A new candidate has no implicit effect on the product default. |
 
-## Îmbunătățire și evaluare
+## Improvement and evaluation
 
 ```mermaid
 flowchart LR
-    DEV[Distribuiri de dezvoltare] -->|localizează pierderea| QUESTION[Întrebare despre o decizie]
-    QUESTION -->|restrânge| CASE[Regresie mică]
-    CASE -->|califică| FREEZE[Surse și protocol înghețate]
-    FREEZE -->|admite prin registru| FRESH[Evaluare nouă]
-    FRESH -->|arată progres sau regresie| REVIEW[Decizie explicită]
+    DEV[Development deals] -->|locate loss| QUESTION[Decision to investigate]
+    QUESTION -->|narrows| CASE[Focused regression]
+    CASE -->|qualifies| FREEZE[Frozen source and protocol]
+    FREEZE -->|pass exposure register| FRESH[Fresh evaluation]
+    FRESH -->|shows improvement or regression| REVIEW[Review decision]
 ```
 
 <details>
-<summary>Legendă: evaluarea nouă nu ajustează retrospectiv candidatul</summary>
+<summary>Legend — freeze the candidate before fresh evaluation</summary>
 
-- Registrul înregistrează expunerea înaintea rulării, inclusiv în caz de întrerupere.
-- Modificarea candidatului sau numelui directorului nu redeschide distribuirile deja văzute; ele rămân disponibile pentru diagnostic, cu rolul original păstrat.
+- The registry records exposure before the run, including interrupted attempts.
+- Changing a candidate or directory name cannot reopen exposed deals. They remain available for diagnosis under their original role.
 
 </details>
 
 <details>
-<summary>Condiții de validare</summary>
+<summary>Validation conditions</summary>
 
-Documentul registrului are schemă închisă: cheile duplicate, documentele suplimentare, tipurile coercibile și câmpurile necunoscute sunt refuzate înaintea scrierii. O intrare invalidă păstrează octeții existenți; nu declanșează resetarea registrului. [Regresiile de validare](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) confruntă fiecare refuz cu vecinul valid și cu memoria expunerilor anterioare.
+The registry uses a closed schema. Duplicate keys, extra documents, coerced types and unknown fields are rejected before writing. Invalid input preserves existing bytes. The [validation regressions](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) compare each refusal with a valid neighbor and the record of previous exposures.
 
 </details>
 
-| Mecanism | Verificare |
+| Mechanism | Check |
 |---|---|
-| Comparare pereche | Pentru Hard, controlul înlocuiește numai actorul evaluat cu Hard legacy la aceeași poziție; aceiași adversari și aceeași distribuire. Familia Normal desemnează adversarii, nu un control complet Normal. |
-| Corectitudinea jocului | `OfflineGameAudit` recalculează legalitatea publică, capturatorul, punctele și terminarea, separat de politica evaluată. |
-| Identitatea datelor | Namespace-ul jocului, versiunea generatorului, numărul de jucători și starea efectivă a generatorului. Protocolul păstrează seed-ul original pentru reproducere, iar sursa candidatului are identitate separată. |
-| Promovare | Protocol `FRESH_EVALUATION`, familiile Normal și Hard păstrat, limită inferioară pozitivă pe obiectivul primar și credit de victorie fără regresie în fiecare familie. Bugetele inegale, familia lipsă sau datele insuficiente refuză promovarea. |
-| Retenție | Rezumatul păstrează toate comparațiile; numai pierderi reprezentative și un câștig de contrast păstrează jurnalul complet. |
-| Diagnostic | O pierdere nu etichetează automat mutarea drept greșită; regresia cere o regulă, o invariantă sau o comparație independentă. |
+| Paired comparison | For Hard, replace only the evaluated player with legacy Hard at the same seat. Keep opponents and deal identical. The Normal family describes the opponents. |
+| Game correctness | `OfflineGameAudit` independently recomputes public legality, winning player, points and termination. |
+| Data identity | Game namespace, generator version, player count and effective generator state. Retain the original seed for reproduction and identify candidate source separately. |
+| Promotion | Require `FRESH_EVALUATION`, both Normal and retained Hard families, a positive lower bound on the primary objective and no win-credit regression in either family. Unequal budgets, absent families or insufficient data reject promotion. |
+| Retention | The summary keeps every comparison. Full journals are retained for representative losses and one contrasting win. |
+| Diagnosis | A loss alone cannot label a move incorrect. A regression requires a rule, invariant or independent comparison. |
 
-### Identitatea distribuirii și expunerea
+<a id="identitatea-distribuirii-și-expunerea"></a>
 
-[DealSeed](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) definește identitatea pentru generatorul `jvm-shuffle-eight-cards-v1`. Cei 48 de biți inferiori ai seed-ului identifică starea efectivă la inițializarea generatorului. Aceeași stare și același număr de jucători repetă fluxul distribuirilor.
+### Deal identity and exposure
 
-| Frontieră | Regulă |
+[DealSeed](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) defines identity for `jvm-shuffle-eight-cards-v1`. The low 48 seed bits identify its effective initial state. Identical state and player count repeat the stream of deals.
+
+| Boundary | Rule |
 |---|---|
-| Protocol și lot | Două valori cu aceeași stare efectivă refuză lotul înainte de simulare. Aceeași verificare protejează intrarea directă în registru. |
-| Istoric | Registrul citește istoricul v1 și păstrează ordinea intrărilor la trecerea în v2. Un refuz păstrează octeții vechi, inclusiv când istoricul conține mai multe etichete ale aceleiași stări. |
-| Dezvoltare | Reluarea intenționată este permisă pentru același seed original când toate expunerile care corespund stării sunt de dezvoltare și au aceeași etichetă. |
-| Evaluare rezervată | Arena cere registrul v2 revizuit și asociat căii comune. O stare expusă anterior pentru aceeași masă refuză evaluarea nouă. O stare rezervată refuză reutilizarea ulterioară în dezvoltare. |
-| Agregare | `ClusteredEvaluation` refuză aliasurile înainte de bootstrap și grupează toate rotațiile aceleiași stări. Pragul este de opt clustere, cu o corecție pentru numărul familiilor declarate. |
+| Protocol and batch | Two values with the same effective state reject the batch before simulation. Direct registry admission performs the same check. |
+| History | The registry reads v1 history and preserves entry order during v2 migration. Rejection retains old bytes, including histories with multiple labels for one state. |
+| Development | Intentional replay of the same original seed is permitted when all matching exposures were for development and have the same label. |
+| Reserved evaluation | The arena requires a reviewed v2 registry bound to the shared path. Prior exposure for the same table rejects fresh evaluation. A reserved state cannot later be reused for development. |
+| Aggregation | `ClusteredEvaluation` rejects aliases before bootstrapping and groups all rotations of the same state. The minimum is eight clusters, with a correction for the declared family count. |
 
-Arena și lansatoarele native folosesc registrul comun din rădăcina de date a instalării. Lansatorul arenei și punctul de intrare Java refuză o cale alternativă. Copierea registrului v2 păstrează asocierea cu destinația originală.
+The arena and native launchers use the common registry under the installation's data root. Both the arena launcher and Java entry point reject alternative paths. A copied v2 registry stays bound to its original destination.
 
-- **Revizie.** Proprietarul verifică expunerile, declară responsabilul și păstrează referința deciziei. Un istoric gol cere o revizie explicită pentru o instalare curată.
-- **Migrare.** Inițializarea atomică păstrează ordinea intrărilor existente. Revizia poate adăuga expuneri la finalul istoricului. [Comanda de inițializare](../../atf-tests/README.md#inițializarea-registrului)
+- **Review.** Verify exposures, name the reviewer and keep the decision reference. An empty history requires an explicit clean-install review.
+- **Migration.** Atomic initialization retains existing entry order. The review may append exposures. [Initialization command](../../atf-tests/README.md#inițializarea-registrului)
 
-La schimbarea generatorului, definiți întâi echivalența distribuirilor și tratamentul istoricului.
+Define deal equivalence and history handling before changing the generator.
 
-#### Expunerea în calificarea nativă
+#### Exposure during native qualification
 
-| Etapă | Contract |
+| Stage | Contract |
 |---|---|
-| Înaintea distribuirii | Lansatorul obține un marcaj în registrul comun, sub același lock. O evaluare rezervată refuză pornirea cât timp există o expunere nativă nerezolvată. |
-| Jurnal disponibil | La captură, lansatorul asociază SHA-256 cu tokenul prin `bind-exposure`. `complete-exposure` verifică octeții jurnalului și înregistrează seed-ul, numărul de jucători și hash-ul. Marcajul se eliberează după scrierea atomică. Jurnalul de istoric este înregistrat înainte de încărcare. |
-| Publicare | Receipt-ul păstrează numele, SHA-256 și tokenul jurnalului. Raportorul verifică dovezile și păstrează accesul la receipt-urile istorice. |
+| Before dealing | Under the same lock, the launcher creates a marker in the shared registry. Outstanding native exposures block reserved evaluation. |
+| Journal available | At capture, `bind-exposure` binds the journal's SHA-256 to its token. `complete-exposure` verifies the bytes and registers the seed, player count and hash. Release the marker after the atomic write. Register a history journal before loading it. |
+| Publication | The receipt retains journal name, SHA-256 and token. The reporter verifies the evidence and preserves access to historical receipts. |
 
-Pentru un traseu care pornește o partidă sau încarcă un jurnal, folosiți un rezultat de componente care califică adaptorul nativ. Indicați directorul prin ComponentRun dacă build-ul nu îl declară. Traseul de ajutor rămâne fără expunere de distribuiri.
+For a path that starts a match or loads a journal, use a component result that qualifies the native adapter. Set `ComponentRun` when the build does not declare the directory. Help-only paths expose no deals.
 
-- **Reluare.** Reexecutați `complete-exposure <jurnal> <registru> <token>` prin classpath-ul calificat. O înregistrare cu același token și SHA-256 este recunoscută inclusiv după eliberarea marcajului. Reluarea păstrează rezervările altor rulări.
-- **Întrerupere înainte de asociere.** Verificați jurnalul original în dovezile rulării, apoi folosiți `bind-exposure <registru> <token> <sha256>`. Păstrați marcajul când captura lipsește sau identitatea ei rămâne incertă.
-- **Recuperarea unui marcaj vechi.** Un marcaj cu token simplu urmează aceeași verificare a capturii. Dacă registrul conține deja o expunere pentru token, asocierea verificată trebuie să confirme și seed-ul și numărul de jucători înregistrate.
+- **Resume.** Rerun `complete-exposure <journal> <registry> <token>` through the qualified classpath. An existing row with the same token and SHA-256 is recognized after marker release. Other runs retain their leases.
+- **Interrupted before binding.** Verify the original journal in the run evidence, then call `bind-exposure <registry> <token> <sha256>`. Retain the marker if the capture is missing or uncertain.
+- **Recover an old marker.** A plain-token marker requires the same capture check. If the registry already has an exposure under that token, the verified binding must also confirm its recorded seed and player count.
 
-[Componentele registrului](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) verifică jurnalul străin, octeții modificați, blocarea aliasului distribuirii și reluarea după scriere.
+[Registry components](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) check a foreign journal, changed bytes, rejection of a deal alias and recovery after writing.
 
-| Interpretare | Regulă |
+| Interpretation | Rule |
 |---|---|
-| Obiectiv primar | Diferența de marjă, puncte finale sau credit de victorie, aleasă înaintea expunerii; celelalte metrici rămân secundare. |
-| Incertitudine | Bootstrap finit, determinist, cu limită unilaterală; nu este garanție universală sau corecție pentru încercări adaptive nedeclarate. |
-| Insuficiență | Limita inferioară este `null`; rotațiile nu măresc artificial numărul de distribuiri independente. |
-| Reper păstrat | Tactica și ponderile reperului rămân fixe; `matchedReferenceSettings` aliniază numărul de lumi, riscul și plafonul de tranziții cu candidatul. Profilul de comparație nu este un nivel nou în meniu. |
-| Ne-promovare | Un raport poate refuza progresul strategic chiar dacă toate tranzițiile sunt legale și componentele trec. Reperul produsului rămâne neschimbat. |
-| Identitate | Rezumatul păstrează politica, setările efective, sursa înghețată și classpath-ul; o evaluare JVM nu inventează identitatea unui APK nou. |
+| Primary objective | Choose margin difference, final points or win credit before exposure. Other metrics remain secondary. |
+| Uncertainty | A finite, deterministic bootstrap supplies a one-sided bound. Its scope excludes undeclared adaptive trials. |
+| Insufficient data | The lower bound is `null`. Seat rotations cannot increase the number of independent deals. |
+| Retained baseline | Fix baseline tactics and weights. `matchedReferenceSettings` aligns deal count, risk and transition cap with the candidate. The comparison profile stays outside the menu. |
+| No promotion | A report can reject strategic progress even when all transitions are legal and all components pass. The product baseline is retained. |
+| Identity | The summary records policy, effective settings, frozen source and classpath. An APK requires its own identity, separate from JVM evaluation. |
 
-## Admiterea rezultatelor reluate
+## Admit replayed results
 
-Poarta compară scorul fiecărui braț și suma adversarilor cu limitele conservatoare ale profilului de încredere. Programul include toate cele opt contracte pentru fiecare alegător, penalitățile repetate în Totale și posibilitatea dublării. Suma adversarilor folosește contribuțiile comune ale cărților și premiile posibile de sosire. [Regresii de frontieră](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
+The gate compares each arm's score and opponent sum with conservative bounds from the trusted profile. The schedule includes all eight contracts for each chooser, repeated penalties in Totals and possible doubling. The opponent sum accounts for shared card contributions and possible finish awards. [Boundary regressions](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
 
-Limitele elimină scorurile imposibile ca magnitudine; auditul tranzițiilor rămâne dovada rezultatului efectiv.
+These bounds eliminate impossible magnitudes. The transition audit establishes the actual result.
 
 ```mermaid
 flowchart LR
-    EXPECTED[Context de încredere] -->|confruntă| ID[Identitatea declarației]
-    RESULT[Rezultat primit] -->|furnizează| ID
-    ID -->|admite| PAIRS[Populație completă de perechi]
-    PAIRS -->|recalculează| AGG[Clustere, costuri și evaluare]
-    AGG -->|separă| VERDICT[Coerență și promovare]
+    EXPECTED[Trusted context] -->|checks| ID[Declared identity]
+    RESULT[Received result] -->|supplies| ID
+    ID -->|admits| PAIRS[Complete set of pairs]
+    PAIRS -->|recomputes| AGG[Clusters, costs and evaluation]
+    AGG -->|separates| VERDICT[Consistency and promotion]
 ```
 
 <details>
-<summary>Legendă: identitatea așteptată nu se recapturează din rezultat</summary>
+<summary>Legend — derive expectations from trusted inputs</summary>
 
-- [PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
-- Rezultatul nu furnizează propriul reper de acceptare.
-- Producătorul CLI verifică această frontieră înaintea publicării și păstrează verdictul în admission.json.
+- [PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
+- The result cannot define its own acceptance baseline.
+- The CLI producer verifies this boundary before publication and records its verdict in `admission.json`.
 
 </details>
 
 <details>
-<summary>Implementare și verificări</summary>
+<summary>Implementation and checks</summary>
 
 ```text
-Profil solicitat + protocol → setări cu bugetul experimentului
-                             ├→ obiectiv → metrică pe distribuiri
-                             └→ politici efective → actori → jocuri pereche
-Intrări de încredere → aceeași rezolvare → confruntare cu rezumatul și costul
+Requested profile + protocol → settings with experiment budget
+                              ├→ objective → metric across deals
+                              └→ effective policies → actors → paired games
+Trusted inputs → same resolution → compare with summary and cost
 ```
 
-| Actor | Configurație folosită la joc |
+| Actor | Configuration used in play |
 |---|---|
-| HARD | Profilul solicitat, cu numărul de lumi al protocolului. |
-| HARD_REFERENCE | Tactică legacy, obiectiv de căutare HAND_MARGIN și ponderile reperului. Numărul de lumi, riscul și plafonul de tranziții sunt potrivite cu profilul solicitat. |
-| NORMAL | Politică euristică, fără căutare pe lumi. |
-| BASELINE | Alegerile deterministe ale LabPolicy, fără căutare pe lumi. |
+| HARD | Requested profile with the protocol's deal count. |
+| HARD_REFERENCE | Legacy tactics, `HAND_MARGIN` search objective and baseline weights. Deal count, risk and transition cap match the requested profile. |
+| NORMAL | Heuristic policy without hypothetical-deal search. |
+| BASELINE | Deterministic `LabPolicy` choices without hypothetical-deal search. |
 
-Pentru un candidat cu căutare, controlul folosește HARD_REFERENCE la locul evaluat. Pentru ceilalți candidați, controlul folosește politica familiei la întreaga masă. Raportul Extent afișează profilul cerut separat de actorii efectivi și compară plafoanele când ambii actori evaluați folosesc căutare.
+For a search candidate, the control uses HARD_REFERENCE at the evaluated seat. For other candidates it uses the family policy at every seat. Extent displays the requested profile separately from the actual actors. It compares caps when both evaluated actors use search.
 
 </details>
 
-| Intrare sau etapă | Contract |
+| Input or stage | Contract |
 |---|---|
-| Context independent | Protocolul și sursa calificată provin din receipt-urile verificate. Politica și profilul de scor se citesc din snapshot-ul fixat. Contextul Expected se construiește din aceste intrări. |
-| Declarație completă | declaredProtocol păstrează inclusiv candidat, ordine, seed-uri, jucători, lumi, retenție și fișier de politică. Un rezumat istoric fără această declarație rămâne lizibil, fără admitere retrospectivă. |
-| Configurație și politică efectivă | Protocolul suprascrie numărul de lumi. [ArenaPolicies](../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) leagă obiectivul evaluării de actorul candidat și, pentru fiecare familie, de adversari și control. Rezumatele fără această declarație rămân lizibile și sunt refuzate la admitere. |
-| Profilul de scor executat | Rezumatul, partidele reținute și Extent păstrează profilul tipizat folosit pentru ambele brațe. Admiterea compară penalizările, recompensele și ordinea premiilor cu profilul de încredere. Un rezumat istoric fără profil poate fi citit și este refuzat la admitere. |
-| Lansare CLI | Manifestul cu amprente verificate trebuie să includă fișierul de scor. Profilul citit din snapshot configurează rularea și furnizează așteptarea la admitere. |
-| Perechi | Exact o pereche pentru fiecare familie, seed și loc. Se verifică actorii, diferența de marjă, creditul și costurile înaintea agregării. |
-| Marjă și credit | Marja este scorul locului minus media adversarilor. Creditul este zero la înfrângere și 1/k când k jucători împart primul loc. O marjă pozitivă permite și înfrângerea. Creditul pozitiv la marjă zero cere egalitatea întregii mese. |
-| Filtre numerice pentru scor | În fiecare braț, scorul final și suma adversarilor implicată de marjă sunt multipli ai divizorului comun al contribuțiilor profilului de încredere. Suma adversarilor trebuie să fie întreagă. Profilul cu contribuții zero impune egalitatea întregii mese. |
-| Deficitul adversarilor | Pentru un lider cu credit pozitiv, fiecare loc aflat sub primul loc contribuie cu minimum un pas de scor la deficitul total. Admiterea calculează deficitul din suma întreagă verificată. |
-| Recalculare | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) reface agregările, costurile, clusterele și bootstrap-ul din perechi. Comparația include întregul rezultat, nu doar flag-ul promotes primit. |
-| Retenție | Numele jurnalelor trebuie să corespundă selecției declarate de protocol. Validarea numelor nu verifică octeții fișierelor externe. |
+| Independent context | The protocol and qualified source come from verified receipts. Read policy and scoring profile from the pinned snapshot. Construct `Expected` from those inputs. |
+| Complete declaration | `declaredProtocol` records candidate, order, seeds, players, deal count, retention and policy file. A historical summary without it is readable but ineligible for retrospective admission. |
+| Effective configuration and policy | The protocol overrides the deal count. [ArenaPolicies](../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) binds the objective to the candidate actor and, for each family, opponents and control. Admission rejects summaries missing this declaration. |
+| Executed scoring profile | The summary, retained games and Extent record the typed profile used for both arms. Admission compares penalties, rewards and award order with the trusted profile. A historical summary lacking it remains readable and ineligible. |
+| CLI launch | The hash-verified manifest must include the score file. Its frozen profile configures the run and provides the independent acceptance expectation. |
+| Pairs | Require exactly one pair per family, seed and seat. Check actors, margin difference, credit and costs before aggregation. |
+| Margin and credit | Margin is seat score minus the opponent mean. Credit is zero for a loss and 1/k when k players share first place. A positive margin can accompany a loss. Positive credit at zero margin requires a tie across the table. |
+| Numeric score filters | In each arm, the final score and the opponent sum implied by the margin must be multiples of the common divisor of the trusted profile's contributions. The opponent sum must be integral. Zero contributions require a table-wide tie. |
+| Opponent deficit | For a leader with positive credit, each lower-ranked seat contributes at least one scoring step to the total deficit. Admission computes the deficit from the verified integer sum. |
+| Recalculation | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) rebuilds aggregates, costs, clusters and bootstrap from pairs. It compares the complete result, including the received `promotes` flag. |
+| Retention | Journal names must match the protocol's declared selection. External file bytes have a separate integrity check. |
 
-| Verdict | Interpretare |
+| Verdict | Interpretation |
 |---|---|
-| Incoerent | Refuz înaintea interpretării progresului; diagnosticul identifică frontiera încălcată. |
-| Coerent, fără promovare | Date complete, dar etapă de dezvoltare, insuficiență ori criteriu strategic neîndeplinit. Pierderea nu este o eroare de infrastructură. |
-| Coerent, eligibil | Numai evaluarea nouă care trece criteriile strategice existente în toate familiile; pragurile și profilul produsului nu se schimbă prin admitere. |
+| Inconsistent | Reject before interpreting progress. The diagnostic identifies the violated boundary. |
+| Consistent, no promotion | Data is complete but the phase is development, evidence is insufficient or a strategic criterion failed. A strategic loss is a valid experiment outcome. |
+| Consistent, eligible | Only fresh evaluation passing the existing strategic criteria in every family is eligible. Admission neither changes thresholds nor selects the product profile. |
 
-[Componentele de admitere](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) păstrează vecinul complet și coruperi independente ale identității, populației, bugetului și agregărilor. API-ul public de promovare cere context explicit; forma fără Expected nu mai este disponibilă.
+[Admission components](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) retain a complete valid neighbor and independent corruptions of identity, population, budget and aggregates. The public promotion API requires explicit context. Calls without `Expected` are unsupported.
 
-Admiterea verifică structura și coerența perechilor declarate. Nu autentifică un fișier primit și nu rejucă fiecare carte; proveniența artefactului, inventarul runtime-ului și auditul tranzițiilor au contracte separate. Un expeditor care fabrică întregul set de date nu devine de încredere prin simpla coerență aritmetică.
+Admission verifies the structure and consistency of declared pairs. Provenance, runtime inventory and card-by-card replay have separate contracts. A fabricated dataset can be arithmetically consistent.
 
-## Trecerea către produs și interfață
+## Bring a policy into the product and UI
 
-| Etapă | Criteriu înaintea extinderii |
+| Stage | Criterion before extending scope |
 |---|---|
-| Motor și politici | Componente trecute, observație permisă, limită de cost și jocuri offline validate. |
-| Aplicație locală | Adaptorul Android consumă fabrica implicită și portul `RentzPlayer`; candidatul complet rămâne offline. Codec-ul debug nu transportă încă registrul `completedHands` către un jucător extern; promovarea cere integrare și calificare separate. |
-| Aplicație originală | Pachet și profil identificate, ecran utilizabil, reguli neconfirmate păstrate distinct. |
-| E2E | Scenarii pornite și parcurse prin interfață, rezervare exclusivă, date și afișaj păstrate, capturi native și scor confruntat cu oracolul. |
+| Engine and policies | Passing components, permitted observation, bounded cost and validated offline games. |
+| Local application | The Android adapter uses the default factory and `RentzPlayer` interface. The full candidate remains offline. The debug codec does not yet carry `completedHands` to an external player. Promotion needs separate integration and qualification. |
+| Original application | Identify package and profile, establish a usable screen and retain unresolved rules as open. |
+| E2E | Start and play scenarios through the interface under an exclusive lease. Preserve data and display, retain native captures and compare scores with the oracle. |
 
-O partidă offline sau un rezultat injectat nu se raportează ca joc prin interfață. [Transferul](ATF_Transfer.md) păstrează lecțiile reutilizabile; [componentele](ATF_Components.md) și [feedback-ul](../feedback/ATF_Rentz.md) dețin verificarea și lacunele active.
+Offline games and injected results keep their own execution identities. The [transfer guide](ATF_Transfer.md) records reusable lessons. [Components](ATF_Components.md) and [feedback](../feedback/ATF_Rentz.md) own checks and active gaps.
 
-## Separarea mecanismelor și refactorizarea sigură
+## Refactor mechanisms independently
 
 ```mermaid
 flowchart LR
-    LEDGER[Registru public] -->|validează| RESTORE[Progres restaurat]
-    RESTORE -->|alimentează| MATCH[Tranziții de joc]
-    MATCH -->|simulează| WORLDS[Lumi comune]
-    WORLDS -->|agregă atomic| MOMENTS[Estimări]
-    MOMENTS -->|alimentează| FAMILY[Evaluare pereche]
+    LEDGER[Public ledger] -->|validates| RESTORE[Restored progress]
+    RESTORE -->|feeds| MATCH[Game transitions]
+    MATCH -->|simulate| WORLDS[Shared hypothetical deals]
+    WORLDS -->|aggregate atomically| MOMENTS[Estimates]
+    MOMENTS -->|feed| FAMILY[Paired evaluation]
 ```
 
 <details>
-<summary>Legendă: fiecare etapă deține un motiv distinct de schimbare</summary>
+<summary>Legend — each stage has a distinct reason to change</summary>
 
-- Progresul public validează programul și profilul.
-- Continuarea jocului și resursele de căutare au responsabilități separate.
+- Public progress validates the schedule and profile.
+- Game continuation and search resources have separate responsibilities.
 
 </details>
 
 <details>
-<summary>Implementare și verificări</summary>
+<summary>Implementation and checks</summary>
 
-| Responsabilitate | Implementare și invariantă |
+| Responsibility | Implementation and invariant |
 |---|---|
-| Progres public | [PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admite numai alocările compatibile cu programul și profilul. Rezultatul copiază datele publice în structuri imuabile. |
-| Tranziție | [RentzMatch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) păstrează fațada; traseele pentru secvențe și levate rămân distincte. |
-| Evaluare | [DecisionEvaluator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) păstrează ordinea lume–alternativă, seed-ul ipotetic și consumul plafonului. |
-| Estimări | [DecisionMoments](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admite numai loturi complete; ordinea stabilă, riscul și criteriul de departajare rămân explicite. |
-| Experiment | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) agregă rotațiile, metrica și costurile fără simulare sau I/O. OfflineArena deține execuția, registrul expunerii și retenția. |
+| Public progress | [PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admits allocations consistent with schedule and profile. It copies public data into immutable structures. |
+| Transition | [RentzMatch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) keeps its facade. Sequence and trick paths remain distinct. |
+| Evaluation | [DecisionEvaluator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) preserves deal–alternative order, hypothetical seed and transition budget accounting. |
+| Estimates | [DecisionMoments](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admits only complete batches. Stable order, risk and tie-breaking remain explicit. |
+| Experiment | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) aggregates rotations, metrics and costs independently of simulation and I/O. OfflineArena owns execution, exposure registration and retention. |
 
 </details>
 
-Refactorizarea păstrează un reper compilat înaintea schimbării și compară observațiile publice, mutările, estimările, scorurile, lumile complete, fallback-urile și tranzițiile efective. Timpul este măsurat separat: variația duratei nu dovedește schimbarea strategiei, iar o partidă identică nu înlocuiește regresiile situaționale.
+Retain a compiled baseline before refactoring and compare public observations, moves, estimates, scores, completed hypothetical deals, fallbacks and actual transitions. Measure time separately. An identical match alone cannot replace situational regressions.
 
-Protocolul, sursa și rezultatele comparației rămân în depozitul extern. Separarea responsabilităților permite schimbarea agregării sau a infrastructurii fără promovarea tacită a unui profil YAML; [transferul către alt joc](ATF_Transfer.md) păstrează această limită.
+Keep the protocol, source and comparison results in the external store. Aggregation and infrastructure can evolve independently of YAML profile promotion. The [transfer guide](ATF_Transfer.md) preserves this boundary for other games.

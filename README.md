@@ -53,7 +53,7 @@ flowchart LR
 - **Browser adapter.** Connects the page to the same Java session, projects public information only, and keeps the profile in the browser's local storage.
 - **Shared Card Table Browser.** Provides the adaptive shell, dialogs, and controls reused by the adapter.
 - **Rentz engine.** Owns state, legal moves, and scoring. AI policies receive only the observation allowed to the player.
-- **atf-tests:** Adds scenarios, independent oracles, and governance; It verifies the engine directly and observes the app through native Android paths; Test Kit and Reporting support assertions and evidence.
+- **atf-tests** runs scenarios against the engine and observes the app through native Android controls. Test Kit evaluates independent expectations. Reporting records the results.
 
 </details>
 

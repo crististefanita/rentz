@@ -1,102 +1,106 @@
-# Componentele și porțile de calificare Rentz
+# Rentz components and qualification gates
 
-## Alegerea nivelului
+## Choose a test level
 
-O regulă se verifică prin API-ul minim care îi observă efectul. Partida virtuală verifică integrarea motorului și terminarea. [Strategia de testare](ATF_TestingStrategy.md) descrie criteriile pentru mutarea verificărilor dintre niveluri.
+Exercise a rule through the smallest API that exposes its effect. A virtual match checks engine integration and termination. The [testing strategy](ATF_TestingStrategy.md) defines when to move a check between levels.
 
-| Familie | Proprietăți și frontiere | Sursă |
+| Family | Properties and boundaries | Source |
 |---|---|---|
-| Masă și pachet | Populație, unicitate, ranguri și deschidere pentru fiecare număr de jucători. | [RentzRulesTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) |
-| Levate | Culoare obligatorie, aruncare fără atu și câștigătorul culorii cerute. | [TrickRules](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/TrickRules.java) și componentele regulilor. |
-| Punctaj | Cumul, Q♦ cu două categorii, dublare unică și scor cumulativ. | [ScoreProfile](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/ScoreProfile.java) |
-| Atribuire independentă | Fiecare sub-joc cu levate, scor pe capturator, fond total, opțiunea pe nevăzute și prioritatea închiderii; sosiri și ultima mână rămasă în secvențe. | [RentzSettlementTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSettlementTest.java) |
-| Secvențe | Deschidere, vecinătate, duplicate, pas, as, carte minimă și actori terminați. | [RentzSequenceTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) |
-| Faze | Alegere consumată o dată, refuz fără mutație, închidere unică, resetarea faptelor mâinii și număr terminal corect. | Componentele sesiunii și atribuirii. |
-| Frontiere controlate | As fără continuare, carte nepermisă ori străină, alegere consumată, refuzul ultimei alegeri pe nevăzute, profil nul și distribuire fixă izolată. | [RentzBoundaryTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) |
-| Informație | Mână proprie, dimensiuni adverse și evenimente publice cu actorul păstrat. | [Contractele ATF](../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java) și componentele evenimentelor. |
-| Profil YAML | Paritate tipizată, duplicate, câmpuri necunoscute, tip greșit și statut necalificat. | `RentzRuleComponentTest` și [RuleProfiles](../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) |
-| Proveniență și trasabilitate | Observații parțiale care nu devin preset, necunoscut diferit de zero, document unic, API și declarație de test existente. | [RuleCatalog](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) și componentele ATF. |
-| Politici | Ținte negative, câștigător economic, lanț propriu, as, lumi compatibile și aceeași decizie pentru aceeași observație permisă. | [RentzAiTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) |
-| Strategie de partidă | Obiective distincte, egalități, registru public, portofoliu rămas și aceeași decizie în lumi reale ascunse diferite. | [RentzMatchStrategyTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) |
-| Rafinarea Hard | Penalitate locală, captură publică demonstrată, necunoscut păstrat, model advers separat și buget oprit simetric. | [RentzHardRefinementTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) |
-| Incertitudine | Agregare pe distribuire, rotații complete, obiectiv primar și refuzul promovării fără progres calificat. | [ClusteredEvaluationTest](../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java) și poarta arenei. |
-| Portabilitate API | Garda statică refuză fabricile `List/Set/Map.of/copyOf` în motorul fără core-library desugaring; nu este inventarul complet al API-urilor Android. | [SourceLayoutTest](../../atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java); runtime-ul nativ se califică separat. |
-| Evaluare offline | Refuzul datelor expuse, registru corupt sau concurent, oracol negativ și jurnale private numai pentru rolul evaluat. | [OfflineArenaComponentTest](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) |
-| Registru strict | Proprietăți duplicate la orice nivel, tipuri coercibile, câmpuri incompatibile și conținut suplimentar; refuz fără schimbarea octeților și păstrarea expunerii în vecinul valid. | [EvaluationRegistryValidationTest](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) |
-| Partidă virtuală | Conservare, epuizarea alegerilor, rotație, scor și limită de acțiuni. | Cazurile generate din `RentzRulesTest`. |
-| UI Rentz fără dispozitiv | Meniu RO/EN, profil, reveal, selecție legală, actor, secvențe, scor, restaurare și callback-uri depășite; comparații capturate în execuție. | [Componente UI](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/) și [atlas](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/README.md). |
-| Levate WEB:Android fără dispozitiv | Cele șapte contracte cu levate × 3–6 locuri: chenare fixe, fiecare număr intermediar de cărți, actor înaintea mutării și colectare înaintea scorului. WEB execută funcțiile livrate cu ceas și DOM simulate; verifică poziția și dimensiunea fiecărei copii animate, ținta câștigătorului și eșantioanele mișcării din setup-ul compilat. Android JVM verifică limita pornită la primul cadru vizibil. | [Motor compilat și playback comun](../../atf-ui-browser/pages/verify-trick-contracts.mjs), [geometrie binară](../../atf-ui-browser/pages/verify-shared-ui.mjs) și [TrickPreviewTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/TrickPreviewTest.java). |
-| Istoric adaptiv fără dispozitiv | Dimensiuni pe 3–6 locuri, valori cu semn, legendă pe mai multe rânduri și 288 de perechi Δ/Σ din 48 de mâini. Codec-ul reface jurnalul folosit de sanity. | [Componentele istoricului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/) și [contractul grilei](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md). |
-| Selectori nativi fără dispozitiv | Item AdapterView neclickabil, vecin dezactivat, text pasiv și ținte ambigue. | [Probele selectorilor](../../atf-tests/tools/test-ui-selectors.ps1). |
-| Sesiune Android fără dispozitiv | Refuz fără jurnalizare, proiecție proprie, reluare deterministă, identități incompatibile și eligibilitatea pe nevăzute la ultima alegere. | [GameSessionTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java), executat prin Gradle. |
-| Codec fără dispozitiv | Document unic strict, tipuri și domenii numerice exacte, payload de comandă, format vechi explicit și restaurare validă. | [SessionJsonValidationTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java), executat prin Gradle. |
-| Infrastructură fără dispozitiv | Descoperirea scripturilor, citiri TEMP cu domeniu explicit, API-uri alternative și linkuri refuzate fără urmărire. | [Controale PowerShell](../../atf-tests/tools/test-workspace-governance.ps1), incluse de lansator înaintea Maven. |
-| Lifecycle fără dispozitiv | Checkpoint durabil, pauză, proprietar înlocuit, calcul necooperant, callback întârziat și refuz IO fără adoptarea candidatului. | [Componente de lifecycle](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) și [contractul](ATF_Lifecycle.md). |
-| CLI nativ fără dispozitiv | Proces Java real pentru decizie publică, audit, expunere și erori; transport Unicode și scor public corupt confruntat cu vecinul valid. | [RentzNativeFlowTest](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlowTest.java). |
-| Guvernanță Java | Inventar complet, pachet și cale, coeziune fără derogări, importuri și direcția model–AI. | [SourceLayoutTest](../../atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java). |
-| Adopție binară | Perechi fizice, proveniență, CodeSource, refuzuri și contracte publice. | [Componentele bibliotecilor](../../atf-tests/src/test/java/atf/rentz/libraries/). |
-| Publicare | Temporizare, diagnostic, faze de eroare, cauze combinate și artefacte Extent/fallback. | [Adaptorul și probele sale](../../atf-tests/src/test/java/atf/rentz/RentzRulePublicationTest.java). |
-| Selecție și proces | Populație explicită, proprietar schimbat, timeout, captură nouă și cleanup. | [Controale runtime](../../atf-tests/tools/test-runtime-controls.ps1). |
+| Table and deck | Population, uniqueness, ranks and opening rank for every player count. | [RentzRulesTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) |
+| Tricks | Following suit, discarding without trump and the winning card in the led suit. | [TrickRules](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/TrickRules.java) and rule components. |
+| Scoring | Accumulated contributions, Q♦ in two categories, doubling once and cumulative score. | [ScoreProfile](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/ScoreProfile.java) |
+| Independent settlement | Each trick-taking contract, points per capturing player, total pool, blind choice and closure priority. In the sequence, finish order and the last remaining hand. | [RentzSettlementTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSettlementTest.java) |
+| Sequences | Opening, adjacent ranks, duplicates, pass, ace, lowest card and players who have finished. | [RentzSequenceTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) |
+| Phases | Consume each choice once, reject without mutation, close once, reset hand facts and reach the correct terminal count. | Session and settlement components. |
+| Controlled boundaries | Ace with no continuation, illegal or foreign card, previously consumed choice, refusal of a blind final choice, null profile and an isolated fixed deal. | [RentzBoundaryTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) |
+| Information | Own hand, opponent hand sizes and public events that retain the actor. | [ATF contracts](../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java) and event components. |
+| YAML profile | Typed parity, duplicate and unknown fields, wrong types and unqualified status. | `RentzRuleComponentTest` and [RuleProfiles](../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) |
+| Provenance and traceability | Keep observations partial and unknown values distinct from zero. Require a single document and existing API and test declarations. | [RuleCatalog](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) and ATF components. |
+| Policies | Penalty targets, economical winning plays, the player's own sequence, ace, compatible deals and the same decision for the same permitted observation. | [RentzAiTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) |
+| Match strategy | Distinct objectives, ties, public ledger, remaining contract portfolio and the same decision across different hidden actual deals. | [RentzMatchStrategyTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) |
+| Hard policy refinement | Local penalty, demonstrable public capture, preserved uncertainty, a separate opponent model and symmetric budget stops. | [RentzHardRefinementTest](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) |
+| Uncertainty | Aggregate by deal, complete rotations and primary objective. Reject promotion without qualified progress. | [ClusteredEvaluationTest](../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java) and the arena gate. |
+| API portability | A static guard rejects `List/Set/Map.of/copyOf` factories in the engine, which has no core-library desugaring. Its scope is this API family. | [SourceLayoutTest](../../atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java). The native runtime is qualified separately. |
+| Offline evaluation | Reject exposed data, a corrupt or concurrently used registry and a negative oracle result. Retain private logs only for the evaluated role. | [OfflineArenaComponentTest](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) |
+| Strict registry | Reject duplicate properties at any level, coerced types, incompatible fields and extra content. Rejection preserves bytes and the valid neighbor retains its exposure. | [EvaluationRegistryValidationTest](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) |
+| Virtual match | Conservation, exhaustion of choices, rotation, scoring and the action limit. | Generated cases in `RentzRulesTest`. |
+| Rentz UI without a device | Romanian and English menus, profile, reveal, legal choice, actor, sequences, score, restore and stale callbacks. Comparisons are captured during execution. | [UI components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/) and the [presentation guide](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/README.md). |
+| Browser and Android tricks without a device | Seven trick-taking contracts at 3–6 seats. Check fixed frames, intermediate card counts, actor before move and collection before score. The browser runs shipped functions with a simulated clock and DOM. Check each animated copy's position and size, winner target and motion samples from the compiled setup. Android JVM checks timing from the first visible frame. | [Compiled engine and shared playback](../../atf-ui-browser/pages/verify-trick-contracts.mjs), [binary geometry](../../atf-ui-browser/pages/verify-shared-ui.mjs) and [TrickPreviewTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/TrickPreviewTest.java). |
+| Adaptive history without a device | Sizes at 3–6 seats, signed values, a multiline legend and 288 Δ/Σ pairs from 48 hands. The codec reconstructs the journal used by the sanity check. | [History components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/) and [grid contract](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md). |
+| Native selectors without a device | Non-clickable AdapterView item, disabled neighbor, passive text and ambiguous targets. | [Selector checks](../../atf-tests/tools/test-ui-selectors.ps1). |
+| Android session without a device | Refusal without journaling, the player's projection, deterministic restore, incompatible identities and blind eligibility at the last choice. | [GameSessionTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java), run by Gradle. |
+| Codec without a device | One strict document, exact types and numeric ranges, command payload, explicit legacy format and valid restore. | [SessionJsonValidationTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java), run by Gradle. |
+| Infrastructure without a device | Script discovery, explicitly scoped TEMP reads, alternative APIs and rejection of links without following them. | [PowerShell controls](../../atf-tests/tools/test-workspace-governance.ps1), run before Maven. |
+| Lifecycle without a device | Durable checkpoint, pause, replaced owner, noncooperative calculation, delayed callback and I/O refusal without adopting the candidate. | [Lifecycle components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) and [contract](ATF_Lifecycle.md). |
+| Native CLI without a device | A real Java process handles public decisions, audit, exposure and errors. Check Unicode transport and a corrupt public score against a valid neighbor. | [RentzNativeFlowTest](../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlowTest.java). |
+| Java governance | Complete inventory, package and path, cohesion without waivers, imports and dependency direction between model and AI. | [SourceLayoutTest](../../atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java). |
+| Binary adoption | Physical pairs, provenance, loaded `CodeSource`, rejection cases and public contracts. | [Library components](../../atf-tests/src/test/java/atf/rentz/libraries/). |
+| Publication | Timing, diagnostics, failing phases, combined causes and Extent/fallback artifacts. | [Adapter and its checks](../../atf-tests/src/test/java/atf/rentz/RentzRulePublicationTest.java). |
+| Selection and process | Explicit population, changed owner, timeout, fresh capture and cleanup. | [Runtime controls](../../atf-tests/tools/test-runtime-controls.ps1). |
 
-[Politica sursei](../../config/java-source-layout.json) declară modulele și rădăcinile mixte, plus metadatele, materialele istorice și arborii generați excluși explicit. Un director generat este exclus prin calea sa completă; un pachet Java cu același nume rămâne guvernat. Orice Java activ din afara rădăcinilor este refuzat, iar `tools` nu devine un source-set compilat prin simpla prezență a unui fișier.
+The [source policy](../../config/java-source-layout.json) declares modules, mixed roots and exact exclusions for metadata, historical material and generated trees. Exclusions match the full generated path, so a Java package with the same name stays governed. Active Java outside the roots is rejected, and adding a file under `tools` cannot make it a compiled source set.
 
-## Oracol și control negativ
+<a id="oracol-și-control-negativ"></a>
+
+## Independent oracle and negative control
 
 ```mermaid
 flowchart LR
-    RULE[Regulă formală] -->|definește| EXPECTED[Așteptare independentă]
-    FIXTURE[Stare legală] -->|exercită| API[API al motorului]
-    API -->|produce| ACTUAL[Rezultat observat]
-    EXPECTED -->|confruntă| CHECK[Comparație]
-    ACTUAL -->|alimentează| CHECK
+    RULE[Formal rule] -->|defines| EXPECTED[Independent expectation]
+    FIXTURE[Legal state] -->|exercises| API[Engine API]
+    API -->|produces| ACTUAL[Observed result]
+    EXPECTED -->|checks| CHECK[Comparison]
+    ACTUAL -->|feeds| CHECK
 ```
 
 <details>
-<summary>Legendă: modelul nu își votează corectitudinea</summary>
+<summary>Legend — independent expectations</summary>
 
-- Suma cumulativă, cardurile conservate și refuzul unei comenzi au proprietăți independente.
-- O medie de joc, o alegere a botului sau simplul acord cu aceeași funcție auxiliară nu justifică singure rezultatul așteptat.
+- The cumulative total, card conservation and refusal of a command have independently observable properties.
+- An average score, a bot choice or agreement with the production helper cannot establish the expected result by itself.
 
 </details>
 
-- Pentru cumul, așteptarea păstrează separat fiecare contribuție și factorul pe nevăzute.
-- Pentru atribuire, oracolul recalculează câștigătorul, contribuția și fondul total, fără apel la funcțiile de punctare ori câștigător ale motorului. Profilul cu valori distincte detectează și confundarea contribuțiilor.
-- Pentru as și carte minimă, oracolul urmărește locurile eligibile după mutare, inclusiv revenirea la actor cu doi jucători rămași.
-- Pentru refuz, captura observației de dinainte trebuie să fie egală cu cea de după eroare.
-- Distribuirile controlate verifică toate observațiile și istoricul după refuz; nu se limitează la mâna actorului care a emis comanda.
-- Pentru terminare, limita de acțiuni detectează buclele, iar istoricul verifică alegerea fiecărui sub-joc o singură dată.
-- Efectele speciale ale secvențelor nu se aplică în celelalte sub-jocuri; această frontieră are componentă separată.
+- For cumulative scoring, keep each contribution and the blind multiplier separate in the expectation.
+- For settlement, recompute the winner, contribution and total pool independently of the engine's winner and scoring functions. A profile with distinct values exposes swapped contributions.
+- For the ace and lowest card, follow the eligible seats after the move, including a return to the actor with two players remaining.
+- For a rejected command, compare the snapshot before the action with the snapshot after the error.
+- Controlled deals check every observation and history after rejection, including players who did not issue the command.
+- For termination, use an action bound to detect loops and the history to check each subgame was chosen exactly once.
+- A separate component check confines special sequence effects to that subgame.
 
-## Execuție
+<a id="execuție"></a>
 
-Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite:
+## Execution
+
+Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches.
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression
 ```
 
-Lansatorul copiază sursele, bibliotecile și workflow-urile în același manifest verificat prin hash. Verifică populațiile Maven și Android JVM și păstrează XML-urile în afara proiectului. [Calificarea offline](ATF_Qualification.md) deține colecțiile și porțile; Test Kit înregistrează comparațiile efectiv evaluate, iar [publicatorul](../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) transmite rezultatul bibliotecii Extent.
+The launcher copies source, libraries and workflows into one hash-verified manifest, reconciles the Maven and Android JVM populations and retains XML outside the project. [Offline qualification](ATF_Qualification.md) owns the collections and gates. Test Kit records the comparisons actually evaluated, and the [publisher](../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) sends their outcome to the Extent library.
 
-| Dovadă | Ce poate verifica cititorul |
+| Evidence | What the reader can verify |
 |---|---|
-| `component-suite-extent.html` | Suitele și cazurile din XML-urile Maven și Android JVM. Antetul păstrează proveniența, iar comparația arată totalurile, suitele goale și starea runnerului. |
-| `component-suite-input.json` | Pentru fiecare suită, modulul, numele, calea XML, SHA-256 și totalurile. Identitatea sursei și colecția sunt comune întregii selecții. |
-| `release-contracts/suite-reporting-contract.html` | Probe pentru coerența Extent cu XML, inclusiv refuzul unei suite goale și al unei rulări care are diagnostic de execuție. |
-| `release-contracts/documentation-governance.html` | Comparațiile efective ale controalelor de documentație, inclusiv diagnosticul unei legături neportabile și vecinul valid. |
-| Rapoartele contractelor de domeniu și release | Așteptarea, rezultatul observat și diagnosticul capturate de adaptorul Test Kit în testele care îl folosesc. |
+| `component-suite-extent.html` | Suites and cases from Maven and Android JVM XML. The header records provenance. The comparison shows counts, empty suites and runner state. |
+| `component-suite-input.json` | Module, name, XML path, SHA-256 and counts for each suite. Source identity and collection cover the entire selection. |
+| `release-contracts/suite-reporting-contract.html` | Checks Extent against XML, including rejection of an empty suite or a run with a failure diagnostic. |
+| `release-contracts/documentation-governance.html` | Evaluated documentation controls, including the diagnostic for a nonportable link and a valid neighboring link. |
+| Domain and release contract reports | Expected value, observed value and diagnostic captured through Test Kit by participating tests. |
 
-Distribuirile generate păstrează identitatea testului care le exercită. Publicatorul calculează SHA-256 și parsează aceiași octeți XML. Calificarea cere cel puțin un caz în fiecare suită, zero eșecuri, erori și omisiuni și execuție încheiată fără diagnostic de eșec.
+Generated deals retain the identity of the test that exercises them. The publisher calculates SHA-256 and parses the same XML bytes. Qualification requires at least one case per suite, zero failures, errors or skips and an execution that finished without a failure diagnostic.
 
-La calificare, RAG verifică SHA-256 al manifestului și al receipt-ului de execuție, apoi confruntă exact suitele selectate cu rezultatele Maven și Android JVM. Reface profilul de audit din XML-urile originale și verifică identitatea și rezultatul fiecărei suite și al fiecărui caz în HTML-ul existent. Dovezile se citesc din directoarele canonice ale rulării.
+The RAG reads evidence from the run's canonical directories and verifies manifest and execution receipt hashes. It reconciles the selected suites with Maven and Android JVM results. It then rebuilds the audit profile from the original XML and checks every suite and case identity and outcome against the existing HTML.
 
-## Interpretarea rezultatului
+## Interpret the result
 
-| Rezultat | Ce califică | Frontieră |
+| Result | Scope | Remaining boundary |
 |---|---|---|
-| Componentă verde | Contractul modelat în domeniul ei. | Nu confirmă preset-ul original, grafica, funcțiile comerciale sau nivelul expert. |
-| Distribuiri generate | Regresia proprietăților motorului. | Nu sunt loturi rezervate de antrenare; învățarea cere identități și partiții proprii. |
-| Auditul manifestului | Clasă deținătoare și declarație de test eligibilă, cu mutanți negativi. | Nu dovedește execuția testului, independența oracolului sau adevărul sursei. |
+| Passing component | Modeled contract within that component's scope. | The original preset, graphics, commercial features and expert playing strength each need their own evidence. |
+| Generated deals | Regression of engine properties. | Reserved learning data has its own identities and partitions. |
+| Manifest audit | Owning class and eligible test declaration, including negative mutations. | Execution, oracle independence and the truth of the external source need additional evidence. |
 
-Statutul din [manifest](../../config/rentz-rules.yaml) se schimbă numai cu probă nouă. [Arhitectura](ATF_Architecture.md) separă sursa, configurația, observația și evaluarea jucătorilor.
+Change status in the [manifest](../../config/rentz-rules.yaml) only when new evidence arrives. The [architecture](ATF_Architecture.md) distinguishes source, configuration, observation and player evaluation.
 
-Pentru alt joc, păstrați forma verificării: precondiție minimă, acțiune, rezultat calculat separat și un control negativ care arată ce respinge oracolul. [Planul de transfer](ATF_Transfer.md#aplicare-la-holdem) arată cum se aplică această formă la Hold’em.
+To reuse the approach for another game, choose a minimal precondition, act through the public API, calculate the result independently and include a negative control that demonstrates what the oracle rejects. The [transfer plan](ATF_Transfer.md#aplicare-la-holdem) applies this method to Hold’em.

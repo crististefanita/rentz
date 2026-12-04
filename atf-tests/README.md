@@ -1,114 +1,116 @@
-# Componentele și integrarea Rentz
+# Rentz components and integration
 
-## Pe scurt
+## At a glance
 
-Modulul specializează integrarea ATF pentru regulile Rentz. Citește profilul tipizat, verifică frontierele domeniului și transmite comparațiile evaluate bibliotecii de raportare comune.
+This module connects the ATF to the Rentz rule set. It reads the typed profile, verifies domain boundaries and passes evaluated comparisons to the shared reporting library.
 
-## Flux
+## Flow
 
 ```mermaid
 flowchart LR
-    TEST[Componentă Rentz] -->|evaluează prin| KIT[Test Kit]
-    KIT -->|păstrează| CHECK[Comparații și verdict]
-    CHECK -->|adaptează| PUB[Publicator Rentz]
-    PUB -->|apelează| JAR[Bibliotecă de raportare]
+    TEST[Rentz component] -->|evaluates with| KIT[Test Kit]
+    KIT -->|records| CHECK[Comparisons and verdict]
+    CHECK -->|feeds| PUB[Rentz publisher]
+    PUB -->|calls| JAR[Reporting library]
 ```
 
 <details>
-<summary>Legendă: verdictul precede publicarea</summary>
+<summary>Legend — the verdict precedes publication</summary>
 
-- Test Kit păstrează rezultatul comparației efective.
-- Publicatorul mapează fazele și valorile către API-ul bibliotecii, fără să reevalueze regula sau să implementeze un renderer.
+- Test Kit records the outcome of the comparison that actually ran.
+- The publisher maps phases and values to the library API. The reporting library owns rendering.
 
 </details>
 
-## Surse și verificare
+## Sources and verification
 
-| Sursă | Contract |
+| Source | Contract |
 |---|---|
-| [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Citire YAML strictă și identitate explicită de laborator. |
-| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Valori parțiale și legături la implementare și declarații JUnit eligibile; [analiza sintactică](../docs/rentz/ATF_Qualification.md#legăturile-manifestelor-către-teste) rămâne distinctă de execuție. |
-| [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Un singur document, fără chei duplicate sau ignorarea unui document suplimentar. |
-| [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | Buget, ponderi finite și legături ale regulilor tactice la cod și componente. |
-| [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Agregarea pură a rotațiilor, metricei și costurilor; independentă de simulare și I/O. |
-| [OfflineArena](src/main/java/atf/rentz/OfflineArena.java) | Partide complete CPU, control pereche, locuri rotite și selecția jurnalelor. |
-| [OfflineGameAudit](src/main/java/atf/rentz/OfflineGameAudit.java) | Tranziții, legalitate, câștigător și scor recalculate separat de politică. |
-| [EvaluationRegistry](src/main/java/atf/rentz/EvaluationRegistry.java) | Expunere atomică și refuzul reutilizării datelor rezervate. |
-| [RentzRuleComponentTest](src/test/java/atf/rentz/RentzRuleComponentTest.java) | Profil, cumul, lipsa atuului, blind și observație permisă. |
-| [RentzRulePublication](src/test/java/atf/rentz/RentzRulePublication.java) | Rezultatul Kitului publicat prin Extent. |
+| [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Strict YAML parsing and an explicit lab profile identity. |
+| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Partial values and links to the implementation and eligible JUnit declarations. [Syntax analysis](../docs/rentz/ATF_Qualification.md#legăturile-manifestelor-către-teste) checks the binding before execution. |
+| [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Requires exactly one document and rejects duplicate keys or additional documents. |
+| [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | A budget, finite weights and links from tactical rules to code and components. |
+| [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Aggregates rotations, metrics and costs independently of simulation and I/O. |
+| [OfflineArena](src/main/java/atf/rentz/OfflineArena.java) | Full CPU games, paired controls, rotated seats and log selection. |
+| [OfflineGameAudit](src/main/java/atf/rentz/OfflineGameAudit.java) | Recalculates transitions, move legality, the winner and the score independently of the policy. |
+| [EvaluationRegistry](src/main/java/atf/rentz/EvaluationRegistry.java) | Records exposure atomically and rejects reuse of reserved data. |
+| [RentzRuleComponentTest](src/test/java/atf/rentz/RentzRuleComponentTest.java) | Checks profiles, cumulative scoring, no-trump play, blind play and permitted observations. |
+| [RentzRulePublication](src/test/java/atf/rentz/RentzRulePublication.java) | Publishes the Test Kit result through Extent. |
 
-[Lansatorul componentelor](../scripts/run-rentz-components.ps1) execută copia izolată și păstrează XML-ul și HTML-ul extern. Scopul este contractul Rentz modelat; grafica, nivelul expert și echivalența cu referința au calificări distincte.
+The [component launcher](../scripts/run-rentz-components.ps1) runs an isolated copy and retains external XML and HTML. These results cover the modeled Rentz rules. Graphics, expert-level play and equivalence with the reference game each have a separate qualification.
 
-## Arena offline
+## Offline arena
 
-[Lansatorul arenei](tools/run-arena.ps1) folosește snapshot-ul compilat și classpath-ul unei rulări de componente trecute. Nu înlocuiește sursa înghețată cu HEAD și nu pornește Android.
+The [arena launcher](tools/run-arena.ps1) reuses the compiled snapshot and classpath from a passing component run. The evaluated source stays pinned to that run. The arena runs on the CPU.
 
 ```powershell
 .\atf-tests\tools\run-arena.ps1 -ComponentRun $env:RENTZ_COMPONENT_RUN -Protocol $env:RENTZ_ARENA_PROTOCOL -RunRoot $env:RENTZ_ARENA_RUN
 ```
 
-| Intrare | Contract |
+| Input | Contract |
 |---|---|
-| `RENTZ_COMPONENT_RUN` | Director extern cu `result.json`, identitatea surselor și XML-urile testelor; snapshot-ul compilat trebuie să existe. |
-| `RENTZ_ARENA_PROTOCOL` | Protocol JSON cu fază, jucători, seed-uri distincte, familii, candidat, buget și retenție. |
-| `RENTZ_ARENA_RUN` | Director extern nou; rapoartele și partidele păstrează profilul de laborator și sursa evaluată. |
+| `RENTZ_COMPONENT_RUN` | External directory containing `result.json`, source identity and test XML. The compiled snapshot must still exist. |
+| `RENTZ_ARENA_PROTOCOL` | JSON protocol declaring the phase, players, distinct seeds, families, candidate, budget and retention. |
+| `RENTZ_ARENA_RUN` | New external directory. Reports and games retain the lab profile and evaluated source identity. |
 
-[Protocolul învățării](../docs/rentz/ATF_Learning.md) separă dezvoltarea, admiterea datelor noi, progresul observat și calificarea E2E. XML-ul componentelor, rezultatul strategic și raportul narativ sunt populații și livrabile distincte.
+The [learning protocol](../docs/rentz/ATF_Learning.md) distinguishes development, admission of fresh data, observed progress and E2E qualification. Component XML, strategic results and the narrative report each describe a different population.
 
-### Inițializarea registrului
+<a id="inițializarea-registrului"></a>
 
-Arena folosește registrul comun din rădăcina datelor. Pentru prima evaluare rezervată, inițializați registrul cu istoricul v1 revizuit, responsabilul și referința reviziei.
+### Initialize the registry
+
+The arena uses the shared registry under the data root. Before the first reserved evaluation, initialize it with the reviewed v1 history, reviewer and review reference.
 
 ```powershell
 .\atf-tests\tools\run-arena.ps1 -ComponentRun $env:RENTZ_COMPONENT_RUN -ReviewedHistory $env:RENTZ_REVIEWED_HISTORY -Reviewer $env:RENTZ_REVIEWER -ReviewReference $env:RENTZ_REVIEW_REFERENCE
 ```
 
-Pentru migrarea în loc, indicați chiar registrul v1 existent. Păstrați referința reviziei împreună cu documentele care atestă expunerile. [Contractul registrului](../docs/rentz/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
+For an in-place migration, point to the existing v1 registry. Keep the review reference with the documents that establish previous exposures. [Registry contract](../docs/rentz/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
 
-## Colecții și porți offline
+## Offline collections and gates
 
-[Strategia de testare Rentz](../docs/rentz/ATF_TestingStrategy.md) definește nivelurile, responsabilitatea și dovada necesară când o verificare trece din E2E la componentă.
+The [Rentz testing strategy](../docs/rentz/ATF_TestingStrategy.md) defines test levels, ownership and the evidence required to move a check from E2E to component level.
 
-[Calificarea consumatorului](../docs/rentz/ATF_Qualification.md) deține contractele binare, selecțiile și probele de eșec. [Registrul colecțiilor](../config/test-collections.json) selectează etapele, iar lansatorul confruntă populația executată cu sursele înghețate.
+[Consumer qualification](../docs/rentz/ATF_Qualification.md) defines the binary contracts, selections and failure controls. The [collection registry](../config/test-collections.json) selects the stages. The launcher reconciles the executed population with the frozen source.
 
-| Intrare | Utilizare |
+| Entry point | Scope |
 |---|---|
-| `run-rentz-components.ps1 -Collection regression` | Intrarea standard: toate testele Maven, componentele Android JVM și controalele PowerShell. |
-| `-Collection quick` | Reguli și frontiere, adopție binară și guvernanță Java, fără etapa Gradle. |
-| `-Collection learning` | Politici și arena ca mecanism; evaluările pe partide noi cer protocol separat. |
-| `-Collection infrastructure` | Biblioteci, surse, publicare și controale runtime. |
-| `-Collection android-jvm` | Coordonare și codec prin Gradle, fără asamblare APK sau dispozitiv. |
+| `run-rentz-components.ps1 -Collection regression` | Standard selection covering all Maven tests, Android JVM components and PowerShell controls. |
+| `-Collection quick` | Rules and boundaries, binary adoption and Java governance. Omits the Gradle stage. |
+| `-Collection learning` | Policies and the arena mechanism. Evaluation against fresh games requires a separate protocol. |
+| `-Collection infrastructure` | Libraries, sources, publication and runtime controls. |
+| `-Collection android-jvm` | Coordination and codec through Gradle. Runs without building an APK or using a device. |
 
-Comenzile pornesc din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, cache-uri pregătite și SDK pentru Android JVM. Un selector gol ori fără țintă, XML lipsă, suite goale și skip-uri refuză calificarea; HTML-ul narativ nu înlocuiește inventarul probelor.
+Run these commands from the project root in PowerShell 7 with JDK 21, Maven and prepared caches. Android JVM checks also require the Android SDK. The XML inventory identifies the executions behind the narrative HTML, and qualification rejects empty or unmatched selectors, missing XML, empty suites and skipped cases.
 
-## Accesul la dependențe
+## Dependency access
 
-Componentele și arena rezervă exclusiv cache-ul Maven comun pe durata utilizării. Bootstrap-ul nu poate rescrie JAR-uri încă deschise de un proces Java; concurența este refuzată înaintea execuției, iar rezervarea se eliberează și la eroare.
+Components and the arena hold an exclusive lease on the shared Maven cache while using it. The launcher refuses concurrent access before execution. It releases the lease on failure so a later bootstrap can safely write JARs.
 
-[Componenta rezervării](tools/test-cache-lease.ps1) verifică refuzul concurent și reutilizarea după eliberare, fără Maven sau emulator. Classpath-ul arenei este explicit și legat de inventarul complet al JAR-urilor, claselor și resurselor observate înainte și după planul JUnit. [Atestarea runtime-ului](../docs/rentz/ATF_Qualification.md#identitatea-runtime-ului-calificat) este confruntată independent înaintea comenzii și după rulare.
+The [lease component](tools/test-cache-lease.ps1) checks rejection of a concurrent lease and reuse after release without Maven or a device. The arena records every JAR, class and resource observed before and after the JUnit plan. The launcher independently verifies the [runtime attestation](../docs/rentz/ATF_Qualification.md#identitatea-runtime-ului-calificat) on both sides of the command.
 
-## Guvernanța directoarelor
+## Workspace governance
 
-[Inventarul infrastructurii](../docs/rentz/ATF_Infrastructure.md) definește checkout-urile, colecțiile de dovezi și spațiile de lucru admise. Lansatoarele active verifică inventarul înaintea execuției; compilarea folosește o copie izolată cu descriptor, sub rădăcina externă documentată.
+The [infrastructure inventory](../docs/rentz/ATF_Infrastructure.md) defines the admitted checkouts, evidence collections and workspaces. Active launchers validate the inventory before execution. Compilation uses an isolated copy with a descriptor under the documented external root.
 
-| Probă | Contract |
+| Check | Contract |
 |---|---|
-| [Test live](../scripts/test-infrastructure-governance.ps1) | Refuză directoare neînregistrate, descriptor invalid, scripturi fără rol și sursele TEMP recunoscute din producători. Nu șterge automat. |
-| [Controale negative](tools/test-workspace-governance.ps1) | Cazuri independente pentru sursă, proiect, artefact, familie interzisă, identitate, parser și limitele căilor. |
+| [Live check](../scripts/test-infrastructure-governance.ps1) | Reports unregistered directories, invalid descriptors, scripts without roles and recognized TEMP-based producer sources. Cleanup is explicit. |
+| [Negative controls](tools/test-workspace-governance.ps1) | Independent cases for source, project, artifact, forbidden family, identity, parser and path boundaries. |
 
-Rezultatul roșu se păstrează înaintea curățării, iar aceleași criterii se rulează după remediere. Receipt-urile istorice nu sunt rescrise ca și cum ar fi folosit noua rădăcină.
+Retain the failing result before cleanup and rerun the same criteria after repair. Historical receipts keep their original roots.
 
-## Acceptanța Android locală
+## Local Android acceptance
 
-[Build-ul izolat](../scripts/build-rentz-android.ps1) cere o rulare de componente trecută, confruntă sursa motorului, execută testele Gradle și păstrează identitatea APK-ului. [Sanity-ul UI comun](tools/run-shared-ui-sanity.ps1) cere calificarea APK-ului izolat; [lansatorul prototipului](tools/run-android-sanity.ps1) refuză noul contract UI înaintea comenzilor de dispozitiv.
+The [isolated build](../scripts/build-rentz-android.ps1) requires a passing component run, verifies the engine source, runs the Gradle tests and records the APK identity. The [shared UI sanity check](tools/run-shared-ui-sanity.ps1) requires this isolated APK qualification. The [prototype launcher](tools/run-android-sanity.ps1) rejects the new UI contract before issuing device commands.
 
-| Mecanism | Contract |
+| Mechanism | Contract |
 |---|---|
-| [Adaptorul compilat de test](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Separă decizia independentă, auditul și publicarea; [componentele CLI](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verifică procesele fără ADB. |
-| Descriptorul `native-runtime.json` | Identifică sursa, clasa compilată și classpath-ul explicit al rulării calificate; lansatorul verifică hash-urile înaintea utilizării. |
-| [Guvernanța sursei](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Verifică [inventarul declarat](../config/java-source-layout.json): source-set-uri mixte, acoperirea fișierelor active, coeziune și limite de import. |
-| [Protocolul Android](../docs/rentz/ATF_Android.md) | Delimitează distribuirea completă, istoricul și reluarea față de o partidă completă sau echivalența cu aplicația originală. |
+| [Compiled test adapter](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Keeps the independent decision, audit and publication separate. [CLI components](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verify processes without ADB. |
+| `native-runtime.json` descriptor | Identifies the source, compiled class and explicit classpath from the qualified run. The launcher verifies their hashes before use. |
+| [Source governance](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Checks the [declared inventory](../config/java-source-layout.json) for mixed source sets, active-file coverage, cohesion and import boundaries. |
+| [Android protocol](../docs/rentz/ATF_Android.md) | Defines the scope of a full deal, history and replay. A full game and equivalence with the original application require their own evidence. |
 
-**Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+**Android release path.** 3 complete hands, with Rentz first.
 
-`-ConsecutiveSubgames` rulează traseul în aceeași partidă. Raportul păstrează geometria chenarelor, istoricul după restart și replay-ul independent al jurnalului. [Profilul compact și poarta de release](../docs/rentz/ATF_Release.md#ordinea-calificării-android-curente)
+`-ConsecutiveSubgames` runs the path within a single game. The report retains frame geometry, history after restart and an independent replay of the log. [Compact profile and release gate](../docs/rentz/ATF_Release.md#ordinea-calificării-android-curente)

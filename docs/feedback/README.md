@@ -1,69 +1,77 @@
-# Feedback și responsabilități
+<a id="feedback-și-responsabilități"></a>
+# Feedback and ownership
 
-## Pe scurt
+<a id="pe-scurt"></a>
+## At a glance
 
-[Registrul Rentz](ATF_Rentz.md) păstrează lacunele active ale regulilor, modelului și integrării. O regulă stabilă are document responsabil în [aria Rentz](../rentz/README.md); rezultatele concrete rămân în depozitul extern.
+The [Rentz register](ATF_Rentz.md) tracks open rule, modeling and integration gaps. Stable rules belong in the [Rentz guides](../rentz/README.md). Evidence from individual runs stays in external storage.
 
-- [Interfața Rentz](ATF_Rentz_UI_ToDo.md) urmărește diferențele rămase de interacțiune, geometrie și scor, cu probe de componentă și acceptanță nativă selectivă. [Biblioteca grafică](../../rentz-lab-app/ui-library/README.md) și adaptoarele Rentz au verificări separate.
-- [Integritate și calitate](ATF_RentzQuality.md) deține criteriile strategice și documentare încă deschise. Validarea, lifecycle-ul, guvernanța sursei și [calificarea consumatorului](../rentz/ATF_Qualification.md) au contracte și probe proprii; calificarea nativă rămâne separată.
-- [Feedback-ul RAG](ATF_Release_RAG.md) urmărește calificarea permisiunilor pe canalul GitHub. [Ghidul de release](../rentz/ATF_Release.md#ordinea-calificării-android-curente) deține porțile Android.
-- [Extinderea realizărilor](ATF_Rentz_Achievements_ToDo.md) urmărește obiectivele candidate, sincronizarea și probele de accesibilitate rămase. [Integrarea actuală](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- [Rentz UI feedback](ATF_Rentz_UI_ToDo.md) tracks remaining differences in interaction, geometry and scoring through component checks and targeted native evidence. The [graphics library](../../rentz-lab-app/ui-library/README.md) and Rentz adapters have separate checks.
+- [Integrity and quality](ATF_RentzQuality.md) owns outstanding strategy and documentation criteria. Validation, lifecycle, source governance and [consumer qualification](../rentz/ATF_Qualification.md) each have an owner and evidence. Native qualification records the real platform.
+- [RAG feedback](ATF_Release_RAG.md) tracks permission qualification on the GitHub channel. The [release guide](../rentz/ATF_Release.md#ordinea-calificării-android-curente) owns Android gates.
+- [Achievement expansion](ATF_Rentz_Achievements_ToDo.md) tracks candidate goals, synchronization and outstanding accessibility evidence. [Current integration](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
 
-## ToDo-uri active: prioritate /100
+<a id="todo-uri-active-prioritate-100"></a>
+## Active work ranked by priority
 
-Scorul este prioritatea de remediere, nu nota calității sau procentul de acoperire. Formula este impact/40 + lacună/30 + lucrabilitate/20 + datorie documentară/10; numerele dintre paranteze arată contribuțiile și suma lor. P1 rămâne înaintea P2, iar P2 înaintea P3; scorul ordonează doar restanțele din aceeași clasă.
+The table scores remediation priority by adding impact (40), unmet criteria (30), feasibility (20) and documentation debt (10). It shows each contribution and orders classes P1, P2, then P3. Within a class, the higher score comes first.
 
-- **Impact, maximum 40:** efectul asupra corectitudinii jocului, datelor sau unei porți obligatorii.
-- **Lacună, maximum 30:** cât din criteriul de acceptanță încă lipsește.
-- **Lucrabilitate, maximum 20:** punctaj mai mare când reproducerea și remedierea sunt delimitate și au owner; mai mic când depind de acces extern sau de o decizie de scop.
-- **Datorie documentară, maximum 10:** ambiguitatea sau contradicția din sursa de cerințe și criteriul de închidere.
+- **Impact, up to 40.** Effect on game correctness, data or a mandatory gate.
+- **Unmet criteria, up to 30.** How much of the acceptance criterion remains outstanding.
+- **Feasibility, up to 20.** A bounded reproduction, fix and owner raise the score. External access or an unresolved scope decision lowers it.
+- **Documentation debt, up to 10.** Ambiguity or contradictions between the requirement source and closure criterion.
 
-| Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
+| Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
-| 1 | **P1 · Acceptanță nativă a mesei, turei și scorului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Rămân mâna cu o carte sau fără cărți pe fereastră scundă, pasul forțat, reluarea după pauză și egalitățile. Verificați și rangurile din evantai și etichetele actorului la text mărit. |
-| 2 | **P1 · Regulile și valorile versiunii originale** · [registrul regulilor](ATF_Rentz.md) | 84 (36+26+14+8) | Confirmați independent preset-ul, valorile neetichetate și frontierele execuției originale; declarațiile din instrucțiuni nu țin loc de rulare verificată. |
-| 3 | **P1 · Bifa Automat și ritmul delegării** · [criteriile turei](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | JVM verifică alegerea unică și anularea deciziei programate. Rămân de confirmat pe APK ritmul unui cadru per mutare, cadrul actorului și anularea la navigare. |
-| 4 | **P1 · Pornirea aplicației de referință** · [registrul regulilor](ATF_Rentz.md) | 74 (31+28+9+6) | Investigația ecranului WebView negru încă cere cauză și probă reproductibilă de pornire funcțională. |
-| 5 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Baza locală există; rămân importul/sincronizarea profilului, proveniența, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă a catalogului. |
-| 6 | **P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
-| 7 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Continuarea completă offline există; promovarea cere comparație independentă pe loturi noi, sampler documentat și transportul registrului public în integrare. |
-| 8 | **P2 · Acceptanța nativă a meniului și istoricului** · [U10–U11](ATF_Rentz_UI_ToDo.md) | 78 (30+23+17+8) | Confirmați pe APK titlul și tabelul fără bold, separatoare continue, gesturile și focusul dialogului Nume; planul comun și componentele nu înlocuiesc rasterul platformei. |
-| 9 | **P2 · Variante de reguli și program configurabil** · [registrul regulilor](ATF_Rentz.md) | 77 (26+25+18+8) | „Totale plus” și sub-jocuri dezactivate nu sunt implementate; definiți contracte și teste pe fiecare variantă. |
-| 10 | **P2 · Politica numelui în dialogul comun** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | Proprietarul J4 trebuie să alinieze filtrul UTF-16 la politica de caractere a consumatorului, fără a schimba validarea Rentz locală. |
-| 11 | **P2 · Compatibilitatea sesiunilor și migrarea scorului** · [registrul regulilor](ATF_Rentz.md) | 67 (23+20+16+8) | Sesiunile vechi și opțiunile/profilurile noi au nevoie de migrare fără pierderea sau reinterpretarea datelor. |
-| 12 | **P2 · Gesturile pe antetul fix al istoricului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 65 (24+18+15+8) | Verificați tragerea și fling-ul pornite de pe antet fix; tragerea derulează, iar atingerea deschide exact un singur detaliu. |
-| 13 | **P2 · Împachetarea guvernanței reutilizabile** · [contractul generic](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Mecanismele comune sunt adoptate; calificarea nativă este în curs. Rămâne API-ul tipizat al moștenirii, cu toate oracolele Jupiter păstrate. |
-| 14 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
-| 15 | **P3 · Portabilitatea exemplului Test Kit** · [adopția Test Kit](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verificați importul IntelliJ din cache-ul izolat. Compilarea și verdictul exemplului au probă automată cu JAR-ul publicat. |
+| 1 | **P1 · Native table, turn and score acceptance** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Observe a one-card or empty hand in a short window, forced pass, resumption after pause and ties. Check ranks in the fan and actor labels with enlarged text. |
+| 2 | **P1 · Original-version rules and values** · [rule register](ATF_Rentz.md) | 84 (36+26+14+8) | Independently confirm the preset, unlabeled values and execution boundaries. Claims in the instructions require their own original-run evidence. |
+| 3 | **P1 · Auto play and delegation timing** · [turn criteria](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | The JVM verifies a single choice and cancellation of a scheduled decision. On the APK, confirm one frame per move, the actor frame and cancellation during navigation. |
+| 4 | **P1 · Starting the reference application** · [rule register](ATF_Rentz.md) | 74 (31+28+9+6) | Determine why the WebView starts black and capture a reproducible working startup. |
+| 5 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | The local foundation exists. Outstanding work includes profile import/sync, provenance, migration of thresholds and time zones, enlarged text and assistive catalog navigation. |
+| 6 | **P1 · iOS support and qualification** · [iOS criteria](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decide whether iOS is in scope. Approval would require a native target, build, tests and independent evidence. |
+| 7 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Full offline continuation exists. Promotion requires independent comparison on fresh sets, a documented sampler and transport of the public ledger in integration. |
+| 8 | **P2 · Native menu and history acceptance** · [U10–U11](ATF_Rentz_UI_ToDo.md) | 78 (30+23+17+8) | On the APK, confirm regular-weight title and table text, continuous separators, gestures and focus in the Name dialog. The shared plan and components leave raster behavior to platform qualification. |
+| 9 | **P2 · Rule variants and configurable schedules** · [rule register](ATF_Rentz.md) | 77 (26+25+18+8) | Define contracts and cases for Totals Plus and disabled subgames before implementing either variant. |
+| 10 | **P2 · Name policy in the shared dialog** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | The J4 owner must align its UTF-16 filter with the consumer's character policy while preserving Rentz validation. |
+| 11 | **P2 · Session compatibility and score migration** · [rule register](ATF_Rentz.md) | 67 (23+20+16+8) | Migrate older sessions and new profile options without losing or reinterpreting data. |
+| 12 | **P2 · Gestures on the fixed history header** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 65 (24+18+15+8) | Verify drags and flings originating on the fixed header. A drag scrolls. A tap opens exactly one detail. |
+| 13 | **P2 · Typed test inheritance** · [shared governance contract](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Qualify a reusable inheritance API against Rentz's existing Jupiter cases before moving this remaining local adapter. |
+| 14 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
+| 15 | **P3 · Test Kit example portability** · [Test Kit adoption](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verify IntelliJ import from the isolated cache. An automated test already compiles the example and checks its verdict against the published JAR. |
 
-**Citirea scorurilor:** 90–100 cere atenție imediată; 75–89 indică risc mare sau impact extins; 50–74 indică remediere planificabilă; sub 50 indică impact sau lucrabilitate redusă în comparația curentă. Nota nu închide cerința: aceasta se închide numai prin criteriul din documentul ownerului și receipt-ul aferent.
+Scores of 90–100 require immediate attention, 75–89 indicate substantial risk or impact, and 50–74 identify schedulable work. Lower scores reflect more limited impact or feasibility. Close a requirement when the owner's acceptance criterion and receipt agree.
 
-## Închidere și transfer
+<a id="închidere-și-transfer"></a>
+## Closing and transferring findings
 
-- Închideți un criteriu numai cu sursă și verificare identificate.
-- Promovați mecanismul stabil în documentul responsabil înaintea eliminării explicației din feedback.
-- Păstrați separat regulile jocului, datele unei rulări și defectele bibliotecii comune.
+- Close a criterion with an identified source and verification.
+- Move a stable mechanism into its owner's guide before removing its explanation from feedback.
+- Record game rules, individual run data and common-library defects separately.
 
-## Biblioteci comune
+<a id="biblioteci-comune"></a>
+## Shared libraries
 
 [Shared governance adoption](ATF_Shared_Governance.md) records the current mechanisms, native acceptance and remaining inheritance API boundary.
 
-Producătorul ATF deține codul, testele native și împachetarea bibliotecilor comune. O cerință către producător include versiunea JAR, SHA-256, reproducerea, așteptarea, observația și criteriul de acceptanță. [Contractele binare și probele locale](../../lib/README.md)
+The ATF producer owns the common libraries, their native tests and packaging. A producer request includes the JAR version, SHA-256, reproduction, expectation, observation and acceptance criterion. [Binary contracts and local checks](../../lib/README.md)
 
-## Materiale istorice
+<a id="materiale-istorice"></a>
+## Historical material
 
-[Arhiva Contract Whist](../history/contract-whist/README.md) păstrează separat observațiile și feedback-urile anterioare, cu inventar și retenție verificabile. Aceste instantanee nu intră în calificarea Rentz.
+The [Contract Whist archive](../history/contract-whist/README.md) preserves earlier observations and feedback under its inventory and retention rules. Rentz qualification uses current Rentz evidence.
 
-## Contract generic pentru guvernanță
+<a id="contract-generic-pentru-guvernanță"></a>
+## Shared governance contract
 
-**P2 · mecanisme comune integrate, acceptanță nativă în curs.** Această restanță privește validatorii de guvernanță și publicarea, nu biblioteca UI Card Table deja adoptată. Consumatorul adaptează numai validatorii cu identitatea sursei și a adaptării în manifest; nu copiază implementările Core, Reporting sau Kit.
+**P2 · Typed test inheritance.** The shared library now runs the common checks. Rentz still owns the rules for method overrides, inherited tests and nested containers. The [acceptance record](ATF_Shared_Governance.md) identifies the verified cases and the outstanding API contract.
 
-API-ul comun trebuie să primească rădăcina explicită, inventarul activ și politica de retenție, să expună diagnostice pe fișier și regulă și să permită controale negative fără alt reactor. Acceptanța cere același inventar, aceleași refuzuri și vecinul valid înaintea înlocuirii adaptorului local; versiunea și proveniența JAR/POM se verifică separat.
+The shared API takes the repository root, active inventory and retention policy, and returns findings that identify the file and rule. To replace a local adapter, compare its inventory with the shared result, exercise each rejection and restore a passing input. Check the JAR/POM version and provenance separately.
 
-### Inventar executabil și runtime comun
+<a id="inventar-executabil-și-runtime-comun"></a>
+### Executable inventory and runtime
 
-La împachetarea guvernanței, API-ul comun trebuie să păstreze inventarul AST pentru clasificare și selecție, cu rădăcină, source-set și apartenență la build declarate. Refuzul formelor neconforme și al octeților modificați ai bootstrap-ului are probe independente la consumator.
+The common source reader supplies compiler syntax trees for classification and selection. Rentz declares each root, source set and build. Consumer tests exercise unsupported declarations and altered bootstrap bytes independently.
 
-Calificarea runtime-ului cere lista ordonată a classpath-ului, inventarul recursiv de clase și resurse, atestarea la granițele testelor și verificarea aceleiași așteptări înainte/după lansare. Aria rămâne infrastructură de test; domeniul Rentz, observația jucătorului și semantica scorului nu se extrag în biblioteca comună.
+Runtime qualification checks the ordered classpath and recursively inventories classes and resources. The test boundary records what was loaded, and the launcher checks the same expectation before and after execution. Rentz owns the game rules, the player's observation and the meaning of the score.
 
-- **Fixture-uri Git pe Windows.** Consumatorii pot verifica materializarea unui fișier cu cale lungă, octeții și opțiunile limitate la invocare. [Proba de infrastructură](../rentz/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) arată cum se păstrează validările fizice ale workspace-ului.
+- **Windows Git fixtures.** Consumers can verify long-path materialization, file bytes and process-scoped settings. The [infrastructure check](../rentz/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) exercises the physical workspace.
