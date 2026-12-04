@@ -25,6 +25,8 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 
 </details>
 
+<a name="jocul"></a>
+
 ## Jocul
 
 - [Descarcă Rentz APK 0.34.0](https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk)
@@ -94,7 +96,7 @@ Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerSh
 .\scripts\run-rentz-components.ps1
 ```
 
-- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/ATF_TestingStrategy.md) · [Calificarea consumatorului](docs/rentz/ATF_Qualification.md)
+- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/ATF_TestingStrategy.md) · [Harta testelor executabile](docs/rentz/ATF_ExecutableTests.md) · [Calificarea consumatorului](docs/rentz/ATF_Qualification.md)
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 - **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/ATF_Release.md)
 

@@ -15,9 +15,9 @@ Documentația activă explică Rentz, modelul offline și verificarea independen
 | Cum calificăm bibliotecile și selecțiile offline? | [Calificarea consumatorului](rentz/ATF_Qualification.md) |
 | Cum evaluăm și îmbunătățim jucătorii? | [Învățare offline](rentz/ATF_Learning.md) |
 | Cine poate salva după pauză sau înlocuire? | [Lifecycle](rentz/ATF_Lifecycle.md) |
-| Cum alegem între o probă de componentă și una nativă? | [Strategia de testare](rentz/ATF_TestingStrategy.md) |
+| Cum alegem și rulăm proba minimă? | [Strategia de testare](rentz/ATF_TestingStrategy.md) · [Harta testelor executabile](rentz/ATF_ExecutableTests.md) |
 | Ce verificăm când se schimbă interfața? | [Integrarea UI](rentz/ATF_UiIntegration.md) · [Traseele Android](rentz/ATF_Android.md) |
-| Cum calificăm și publicăm o ediție Android? | [Release și livrare](rentz/ATF_Release.md) |
+| Cum calificăm o ediție și unde găsim dovezile celei publicate? | [Procesul de livrare](rentz/ATF_Release.md) · [Ediția publicată](../release/README.md) |
 | Cum menținem ghidurile aliniate cu sursa? | [Standardul documentației](rentz/ATF_Documentation.md) |
 | Unde sunt sursele, fixture-urile și rezultatele? | [Infrastructură](rentz/ATF_Infrastructure.md) · [Retenția și mutarea datelor](rentz/ATF_Retention.md) |
 | Ce reutilizăm fără reguli Whist? | [Transfer](rentz/ATF_Transfer.md) |
