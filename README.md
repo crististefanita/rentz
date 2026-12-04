@@ -25,6 +25,8 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 
 </details>
 
+<a name="jocul"></a>
+
 ## The game
 
 - [Download Rentz APK 0.34.0](https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk)
@@ -94,7 +96,7 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 .\scripts\run-rentz-components.ps1
 ```
 
-- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/ATF_TestingStrategy.md) · [Consumer qualification](docs/rentz/ATF_Qualification.md)
+- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/ATF_TestingStrategy.md) · [Executable test map](docs/rentz/ATF_ExecutableTests.md) · [Consumer qualification](docs/rentz/ATF_Qualification.md)
 - **Android release path.** 3 complete hands, with Rentz first.
 - **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/ATF_Release.md)
 

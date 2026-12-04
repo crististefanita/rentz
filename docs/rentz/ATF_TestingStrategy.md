@@ -4,7 +4,7 @@
 
 Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei. Regresia offline acoperă regulile, proiecțiile, starea salvată și integritatea dovezilor. Acceptanța Android verifică traseele care cer un dispozitiv și un APK identificat.
 
-[Componente și oracole](ATF_Components.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](ATF_Android.md) · [Standardul de documentație](ATF_Documentation.md)
+[Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](ATF_Android.md) · [Ediția publicată și dovezile ei](../../release/README.md)
 
 ## Alegerea nivelului
 
@@ -13,8 +13,10 @@ Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei.
 | Unitar | Regula izolată, calculul sau validarea unei intrări controlate. | [Motorul](../../rentz-lab-app/game-core/README.md) și suitele JVM ale modulului responsabil. |
 | Componentă | Contractul motorului, al proiecției UI, al codec-ului sau al adaptorului de raportare, cu date controlate și rezultat observabil. | Maven și Android JVM prin [colecția de regresie](ATF_Qualification.md#colecții-și-populații). |
 | Integrare | Jocul simulat cu motorul și politicile reale, refacerea stării din jurnal sau reconcilierea rapoartelor cu dovezile originale. | [Arena offline](ATF_Learning.md) și [calificarea](ATF_Qualification.md). |
-| Componentă Web | Motorul TeaVM compilat, proiecția și comenzile din renderer, cu stări și timp controlate. | [Adaptorul Web](../../atf-ui-browser/README.md) descrie verificările Node și separă rezultatele lor de observațiile în browser. |
+| Componentă Web | Adaptorul Pages în JVM, apoi contractele rendererului și ale motorului compilat pentru distribuția Web. | [Adaptorul Web](../../atf-ui-browser/README.md) descrie rularea pe JVM, probele Node și acceptanța în browser. |
 | E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](ATF_Android.md). |
+
+Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv după refuzul unei comenzi. Fluxul nativ de release are propria selecție și rulează pe un APK de test cu identitate verificată.
 
 ## Când mutăm o verificare
 
@@ -106,6 +108,15 @@ Rulare Web din rădăcina proiectului. Directorul de lucru trebuie să fie în a
 
 ## Rulare și dovezi
 
+| Scop | De unde pornești | Ce dovadă citești |
+|---|---|---|
+| O regulă sau o tranziție | [Harta executabilă](ATF_ExecutableTests.md) indică metoda, refuzul vecin și selectorul minim. | XML-ul runnerului. Extent poate publica selecția exactă împreună cu rezultatele originale. |
+| Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. | [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
+| Efect vizibil pe dispozitiv | [Acceptanța Android](ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. | Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
+| Ediție deja publicată | [Catalogul de release](../../release/README.md) duce la manifestul ediției. | APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
+
+O rulare focalizată dovedește scenariile pe care le-a selectat. Calificarea unui APK cere porțile descrise în [procesul de livrare](ATF_Release.md#ordinea-calificării-android-curente).
+
 ### Limba rapoartelor
 
 Rapoartele Extent publică în engleză titlurile, descrierile, fazele, numele comparațiilor și etichetele câmpurilor scrise de adaptoarele Rentz. Documentația proiectului și limba interfeței jocului au contracte separate.
@@ -119,9 +130,6 @@ Rapoartele Extent publică în engleză titlurile, descrierile, fazele, numele c
 
 Guvernanța verifică textele deținute de publicatori, iar componentele confruntă raportul efectiv cu valorile Unicode și verdictul capturate. Probe pentru Android, WEB și arena offline rulează fără emulator. Biblioteca Reporting păstrează textele primite; traducerea explicativă aparține adaptorului, iar originalele rămân recitibile pentru RAG.
 
-- Pentru o revizie editorială, verifică identitatea intrărilor și păstrează dovada de regresie la commitul executat. Rulează guvernanța pe noua revizie și leagă cele două dovezi prin [reconcilierea editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale).
-- Rulează regresia offline înaintea probei native. Compară inventarul așteptat cu XML-urile Maven și Android JVM. Păstrează refuzurile și aserțiunile cu valori independente în [rapoartele componentei](ATF_Components.md#execuție).
-- Runnerul componentei citește sumarul JSON al publicatorului Extent din fluxul de ieșire standard. Mesajele de diagnostic ale JVM au jurnal separat. Verdictul verifică digestul raportului și integritatea intrărilor.
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
-- RAG leagă replay-ul, capturile, versiunea și hash-ul APK-ului de test. Registrul cere amprenta jurnalului capturat înainte să elibereze rezervarea. [Poarta nativă](ATF_Release.md#ordinea-calificării-android-curente) · [Identitatea distribuirii și expunerea](ATF_Learning.md#identitatea-distribuirii-și-expunerea)
-- Păstrează contractele stabile în ghidul modulului, constatările deschise în [feedback](../feedback/README.md) și artefactele datate în depozitul extern.
+- Pentru o revizie editorială, rulează guvernanța pe noul commit și verifică identitatea intrărilor testate. [Reconcilierea editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) păstrează rapoartele la sursa care le-a produs.
+- Păstrează constatările deschise în [feedback](../feedback/README.md) și rapoartele datate în [depozitul de dovezi](ATF_Infrastructure.md).
