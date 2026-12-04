@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: desen comun, autoritate locală</summary>
+<summary><strong>Legendă: desen comun, autoritate locală</strong></summary>
 
 - Rendererul trimite identitatea selectată.
 - Adaptorul verifică identitatea selectată printre mutările legale curente. Controlerul salvează starea înainte de a calcula pe o copie separată, iar navigarea sau suspendarea invalidează apelul anterior.

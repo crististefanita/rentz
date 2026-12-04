@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary><strong>Legendă</strong></summary>
 
 - Motorul deține faptele confirmate; prezentatorul deține conținutul specific Rentz.
 - Adaptoarele primesc aceleași rânduri. Săgețile descriu fluxul datelor, nu o conversie între widgeturi Android și DOM.

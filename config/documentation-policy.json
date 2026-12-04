@@ -6,7 +6,9 @@
   ],
   "activeFiles": [
     "docs/README.md",
-    "docs/governance/Shared_Governance.md"
+    "docs/governance/Shared_Governance.md",
+    "docs/governance/README.md",
+    "docs/governance/ATF_Test_Changes_Baseline.md"
   ],
   "retention": {
     "mode": "GIT_HISTORY_ONLY",

@@ -52,7 +52,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: modelul nu își votează corectitudinea</summary>
+<summary><strong>Legendă: modelul nu își votează corectitudinea</strong></summary>
 
 - Suma cumulativă, cardurile conservate și refuzul unei comenzi au proprietăți independente.
 - O medie de joc, o alegere a botului sau simplul acord cu aceeași funcție auxiliară nu justifică singure rezultatul așteptat.

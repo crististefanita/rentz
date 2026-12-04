@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă și limite</summary>
+<summary><strong>Legendă și limite</strong></summary>
 
 - Fixture-ul fixează intrarea și interfața exercitată.
 - Oracolul stabilește rezultatul așteptat înaintea comparației.

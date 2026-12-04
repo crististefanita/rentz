@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: observarea nu înlocuiește controlul interfeței</summary>
+<summary><strong>Legendă: observarea nu înlocuiește controlul interfeței</strong></summary>
 
 - Fișierul debug este numai citit pentru sincronizare și decizie.
 - Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.

@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: identitatea și comportamentul sunt verificări complementare</summary>
+<summary><strong>Legendă: identitatea și comportamentul sunt verificări complementare</strong></summary>
 
 - Hash-ul identifică octeții declarați, nu demonstrează singur corectitudinea sau autenticitatea producătorului.
 - Probele de comportament rulează clasele din JAR-ul efectiv, iar documentele și rezultatele istorice rămân legate de execuția lor originală.
@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: declarația nu este rezultat de execuție</summary>
+<summary><strong>Legendă: declarația nu este rezultat de execuție</strong></summary>
 
 - Catalogul verifică prima relație.
 - JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției. O declarație necesită în continuare dovezi despre execuție, rezolvarea parametrilor și fidelitatea față de produsul original.
@@ -198,7 +198,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: descriptorul păstrează octeții calificați, nu îi redefinește</summary>
+<summary><strong>Legendă: descriptorul păstrează octeții calificați, nu îi redefinește</strong></summary>
 
 - [Listenerul](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
 - Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.

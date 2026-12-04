@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: infrastructura comună nu confirmă o regulă nouă</summary>
+<summary><strong>Legendă: infrastructura comună nu confirmă o regulă nouă</strong></summary>
 
 - Kitul și biblioteca păstrează comparația evaluată.
 - Regula și oracolul se definesc în noul domeniu; aceeași prezentare HTML nu implică aceeași legalitate sau aceeași semnificație a scorului.
@@ -89,7 +89,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fiecare frontieră are un contract propriu</summary>
+<summary><strong>Legendă: fiecare frontieră are un contract propriu</strong></summary>
 
 - Motorul aplică regula; oracolul confruntă rezultatul.
 - Arena poate vedea distribuirea pentru replay, dar politica vede numai observația.

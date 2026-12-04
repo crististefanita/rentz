@@ -26,7 +26,7 @@ La integrarea bibliotecii, Rentz a verificat aceeași selecție de guvernanță 
 Puntea a respins modificarea arhivei JAR și a clasei de pornire. Restaurarea octeților originali a restabilit inventarul de 282 intrări.
 
 <details>
-<summary>Sursa calificată și dovezile</summary>
+<summary><strong>Sursa calificată și dovezile</strong></summary>
 
 În ediția engleză, martorul inițial a semnalat un tip de excepție greșit în testul inventarului. Cele 15 cazuri din selecția afectată au fost reluate după corecție. Recipisa indică sursa și XML-ul fiecărui caz.
 
@@ -67,7 +67,7 @@ Cele 20 de ghiduri ale migrării și harta testelor executabile au ediții în e
 | Documente ale versiunii 0.34.0 | 3 | Păstrați sursa publicată și identificați-o drept document în limba română. |
 
 <details>
-<summary>Inventarul activ de traducere · 24 de ghiduri, 17.564 de cuvinte la revizie</summary>
+<summary><strong>Inventarul activ de traducere · 24 de ghiduri, 17.564 de cuvinte la revizie</strong></summary>
 
 - [atf-tests/src/main/java/atf/rentz/distribution/README.md](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
 - [docs/README.md](../README.md)

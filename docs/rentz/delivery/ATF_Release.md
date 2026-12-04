@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: surse, dovezi și publicare</summary>
+<summary><strong>Legendă: surse, dovezi și publicare</strong></summary>
 
 - Tagul identifică sursa calificată a APK-ului.
 - Commitul editorial poate fi ulterior.
@@ -123,7 +123,7 @@ stateDiagram-v2
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary><strong>Legendă</strong></summary>
 
 - PREPARE conservă pachetul izolat, TEST execută acceptanța, iar RESTORE verifică atât datele, cât și afișajul.
 - Săgețile numesc precondiția tranziției. Recuperarea păstrează proprietarul și copia originală până la închiderea verificată.
@@ -155,7 +155,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary><strong>Legendă</strong></summary>
 
 - Calificarea originală descrie produsul publicat, iar verificarea curentă descrie canalul și uneltele retragerii.
 - Fiecare săgeată exprimă o precondiție. Numai confirmarea inventarului permite raportarea unei ediții drept retrasă.

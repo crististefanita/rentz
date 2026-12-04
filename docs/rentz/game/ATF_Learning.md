@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: lumi ipotetice, nu secrete ale mesei reale</summary>
+<summary><strong>Legendă: lumi ipotetice, nu secrete ale mesei reale</strong></summary>
 
 - Politica primește `Observation`, nu `RentzMatch`, generatorul sau fișierele arenei.
 - Simulatorul poate urmări consecințele unei distribuiri ipotetice; aceasta nu devine observație a cărților reale adverse.
@@ -76,7 +76,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă</summary>
+<summary><strong>Legendă</strong></summary>
 
 - Dovada folosește bugetul rămas după căutare, cu un plafon de 4.096 tranziții.
 - Se aplică sub-jocurilor pe levate.
@@ -133,7 +133,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: alegerea consumă o resursă viitoare, fără acces la viitorul real</summary>
+<summary><strong>Legendă: alegerea consumă o resursă viitoare, fără acces la viitorul real</strong></summary>
 
 - `fromPublicProgress` validează rotația, portofoliul, fondul, alocarea pe locuri și cumulul din registrul public.
 - `FullMatchRollout.restore` confruntă totalurile și rejucarea mâinii curente.
@@ -166,7 +166,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: aceeași limită nu înseamnă același lucru consumat</summary>
+<summary><strong>Legendă: aceeași limită nu înseamnă același lucru consumat</strong></summary>
 
 - `RolloutBudget` numără alegerea, rejucarea publică și tranzițiile înainte din continuare.
 - Sampling-ul, alocarea obiectelor și timpul procesorului nu sunt unități ale acestui plafon; duratele măsurate rămân vizibile separat.
@@ -194,7 +194,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: evaluarea nouă nu ajustează retrospectiv candidatul</summary>
+<summary><strong>Legendă: evaluarea nouă nu ajustează retrospectiv candidatul</strong></summary>
 
 - Registrul înregistrează expunerea înaintea rulării, inclusiv în caz de întrerupere.
 - Modificarea candidatului sau numelui directorului nu redeschide distribuirile deja văzute; ele rămân disponibile pentru diagnostic, cu rolul original păstrat.
@@ -202,7 +202,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Condiții de validare</summary>
+<summary><strong>Condiții de validare</strong></summary>
 
 Documentul registrului are schemă închisă: cheile duplicate, documentele suplimentare, tipurile coercibile și câmpurile necunoscute sunt refuzate înaintea scrierii. O intrare invalidă păstrează octeții existenți; nu declanșează resetarea registrului. [Regresiile de validare](../../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) confruntă fiecare refuz cu vecinul valid și cu memoria expunerilor anterioare.
 
@@ -277,7 +277,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: identitatea așteptată nu se recapturează din rezultat</summary>
+<summary><strong>Legendă: identitatea așteptată nu se recapturează din rezultat</strong></summary>
 
 - [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
 - Rezultatul nu furnizează propriul reper de acceptare.
@@ -286,7 +286,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Implementare și verificări</summary>
+<summary><strong>Implementare și verificări</strong></summary>
 
 ```text
 Profil solicitat + protocol → setări cu bugetul experimentului
@@ -353,7 +353,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă: fiecare etapă deține un motiv distinct de schimbare</summary>
+<summary><strong>Legendă: fiecare etapă deține un motiv distinct de schimbare</strong></summary>
 
 - Progresul public validează programul și profilul.
 - Continuarea jocului și resursele de căutare au responsabilități separate.
@@ -361,7 +361,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Implementare și verificări</summary>
+<summary><strong>Implementare și verificări</strong></summary>
 
 | Responsabilitate | Implementare și invariantă |
 |---|---|
