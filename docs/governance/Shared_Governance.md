@@ -27,7 +27,7 @@ flowchart LR
 
 | Domeniu | Mecanism comun | Responsabilitate Rentz |
 |---|---|---|
-| Documentație | Structură, proză, stil, diagrame, legături și portabilitate | Inventar activ/istoric, titluri de orientare și teste native ale proprietarilor |
+| Documentație | Structură, proză, stil, diagrame, legături și portabilitate | Inventarul documentelor active, titluri de orientare și teste native ale proprietarilor |
 | Calitatea surselor Java | Rădăcini canonice, fapte sintactice, pachete și coeziune | Build-uri Maven/Android/browser declarate, dependențe interzise și compatibilitate Android |
 | Descoperirea testelor | Admiterea compilatorului și extragerea selectorilor literali | Semantica suprascrierilor moștenite, baze externe revizuite și niveluri de platformă |
 | Livrarea bibliotecilor | Hash-uri ale perechilor, coordonate și POM încorporat exact | Distribuții acceptate, namespace marker, inventar plat și schema provenienței |

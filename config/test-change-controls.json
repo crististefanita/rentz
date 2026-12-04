@@ -19,8 +19,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Android-WEB parity",
-      "sha256": "00096d72b55701baff786fccdc2eac5299457a6656d22fbf3d2a2475c3634dd9",
-      "criterion": "Reject producer, receipt, source inventory and per-file SHA-256 mismatches; execute from the offline quick collection without emulator."
+      "sha256": "e3e25aaa8d3f202ab58d1ef2c4155ffd15b88d30bc55b301d40999502b6de766",
+      "criterion": "Reject producer, receipt, source inventory and per-file SHA-256 mismatches; execute from the offline quick collection without emulator. Require the exact Android and Browser inventory of the current pinned packages."
     },
     {
       "proof": "RentzSharedPresentationTest and Android JVM Extent",
@@ -119,8 +119,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz executable documentation",
-      "sha256": "b1f200400386d1b66730b623c11ce7b646ad2412e70f7263be7814b540d62906",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links."
+      "sha256": "b30acacf6bb07113119c3fe5a361389be3c7cf166a8fc9bf4a56e6caac6db455",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths."
     },
     {
       "proof": "Rentz Pages component Extent and browser menu photo verification.",
@@ -229,8 +229,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz executable documentation",
-      "sha256": "4733e0e40f8156c8410c1c529e4262867d36998071275842aaf94b96631c05b3",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links."
+      "sha256": "47a8a283f5441a4f37469d2b6afaaa45ee3cb43e8b2f826d2e6bc0fabb757d61",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -260,7 +260,7 @@
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
       "sha256": "560c98937918b23f952c0d15d9310a2997651fa5d8dc20d254e87804d0e93e21",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded."
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
@@ -375,12 +375,12 @@
     {
       "path": "config/documentation-policy.json",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "3ef297e9b8d479c87911d5293597e146eeb263dd9a8a12c6e0a0382dd8cdef38"
+      "sha256": "ed04055650fa6ad394ef9dd4c4e209cbb0a1e10570205cf8978f8fbc75973fbc"
     },
     {
       "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
@@ -401,176 +401,6 @@
       "owner": "Rentz workspace governance",
       "sha256": "9219d9f7eaf6c81239ae60afc0d34689e88e6ccb569ce4f974f7b58c46b7f1f1",
       "criterion": "Do not exempt output trees of the retired source-only Test Kit from script inventory."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/CompleteOriginalMatchE2eTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "6c41d78d485b5a9bcbaba464adb3179d27ee27811c1f471673edc0c246820a38",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/ContractWhistGameplayE2eTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "ee51a83167aba7328369278b2977036647dd8ed30d5b2378851f66c929991c93",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalBackupObservationE2eTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "730c474a8e0f86c1e8fb40c9b163ddca6423efc89f149f513d0b4ffbff9d2492",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalContinuationBoundaryTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "735f2fd202a7fa14d863a170839bd7a9bddd181c133a2ad1e4542c8419db4101",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalInstructionReviewE2eTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "6414d95292ff774863e8ae6603ce3c4720433c3a290dade07c58fd59185c724d",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianAudit.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "12aaadef2ce3c1aeeb62ee4bc15755b1afe522b37c3599f83c72c9a47ec82a7f",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianAuditTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "267bcb6bee5ef8b08ed5eaebb23337fe6c4372b999da0997ce029b92eedaf3f7",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianDecisionReceipt.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "8dc3d3bce92ff0337e2b659a24630c504372638d444bd64c5a588b36d9eae6d4",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianDecisionReceiptTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "ac38d0fa89c142569c04e0f4ed9e6296706c2ffe712316a8fd5acff8a18f25bc",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianHardLiveE2eTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "33c71ccd780ed2deb6fcba7c1737d2b8871c09fac9985d0fe3d7b85bab11f696",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianPublicDecision.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "3e39c26b1e7fddfc075484e619e09c5a6f0eee4ef4660628bc0f4e72ec444b1d",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianPublicDecisionTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "b1f1c6046cea4620238fda6fb6fdac3fc0bd7ea2a254862ca720ea6771117a62",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianTraceReplay.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "b41ce6db000aac1abeb8236645903eb8d21c612dc550b81bff6c48e7d13c56f4",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalRomanianTraceReplayTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "04a6c2969e0db212a5da073c69c6c9feb64ca7764dbdbf4c91c000e971995ef6",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/OriginalWhistProbe.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "9aa42b8d0cff6d7e5922bf56ac60845845a71f76bf9a9f9411a80e1699b14303",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/e2e/RecordedOriginalMatchAuditTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "45cc951eb4b27d0d12a3e24ccc329b4bb0259c2e3401b0ca37ceaeac3d189afd",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
-    },
-    {
-      "proof": "Pinned Git archive inventory, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire the Contract Whist source from the active Rentz checkout after matching its historical Git revision.",
-      "path": "reference-tests/src/test/java/atf/android/suites/ContractWhistE2eSuite.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz workspace governance",
-      "sha256": "e71ad54d8e2d2f3998a1e5bf873a1324196fdc337e873ac10afb326910c75daf",
-      "criterion": "Only the exact historical path is retired. Its original Git source stays accessible and has no active Rentz caller."
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/AnnotationGraph.java",
@@ -645,7 +475,7 @@
     {
       "path": "atf-tests/pom.xml",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -705,7 +535,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -715,7 +545,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -725,17 +555,17 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
       "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links.",
+      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths.",
       "proof": "DocumentationContractTest and DocumentationControlsTest",
       "owner": "Rentz executable documentation",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "3334d037aa874ee0c00aade4d7036eeeb5ca6cc7c3b36206dc3c25edaba61d1f"
+      "sha256": "04afe10a60c8ff44b5cdcc91d039abe48f1a2a1c955a36c40e4f7995a5dba252"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -745,7 +575,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -755,7 +585,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationStyleGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -765,7 +595,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DynamicPathDocumentationArchitectureTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -775,7 +605,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLinkGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -785,7 +615,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLocalLinks.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -794,7 +624,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/MarkdownAnchorIndex.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -813,7 +643,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/reporting/ReportNarrativeGovernanceTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -823,7 +653,7 @@
     {
       "path": "config/documentation-validators.json",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -833,7 +663,7 @@
     {
       "path": "config/library-adoption.json",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",
@@ -843,7 +673,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutPolicyTest.java",
       "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded.",
+      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
       "owner": "Rentz shared governance adoption",
       "expires": "2026-12-29",

@@ -59,12 +59,11 @@ Adaptorul actual al ierarhiei păstrează comportamentele. O potrivire simplific
 
 ## Acoperirea lingvistică
 
-Cele 20 de ghiduri ale migrării și harta testelor executabile au ediții în engleză și română. Celelalte 33 de căi Markdown conțineau aceeași sursă în română pe ambele ramuri la revizie.
+Cele 20 de ghiduri ale migrării și harta testelor executabile au ediții în engleză și română. La revizie, 24 de ghiduri active și trei documente ale ediției aveau aceeași sursă în română pe ambele ramuri.
 
 | Sursă păstrată | Documente | Acțiune următoare |
 |---|---:|---|
 | Ghiduri active de proiect | 24 | Responsabilul documentației Rentz traduce toate cele 24 de ghiduri în main și verifică titlurile, ancorele, diagramele și legăturile primite față de main_RO. Consultați [indexul documentației](../README.md). |
-| Material istoric Contract Whist | 6 | Păstrați documentul original și precizați limba atunci când îl citați. |
 | Documente ale versiunii 0.34.0 | 3 | Păstrați sursa publicată și identificați-o drept document în limba română. |
 
 <details>

@@ -189,7 +189,6 @@ class DocumentationControlsTest {
 
     @Test void configuredInventoryIncludesEveryActiveGuideAndKeepsRetentionSeparate() throws Exception {
         Path project = GovernanceProject.root();
-        var policy = new ObjectMapper().readTree(project.resolve("config/documentation-policy.json").toFile());
         var expected = new java.util.TreeSet<Path>();
         var actual = new java.util.TreeSet<>(DocumentationGovernanceSupport.governedMarkdown(project));
         var layout = new ObjectMapper().readTree(project.resolve("config/java-source-layout.json").toFile());
@@ -200,9 +199,6 @@ class DocumentationControlsTest {
                 for (var entry : layout.required("excludedTrees")) {
                     if (relative.equals(entry.asText()) || relative.startsWith(entry.asText() + "/")) excluded = true;
                 }
-                for (var row : policy.required("historical")) {
-                    if (relative.equals(row.required("path").asText())) excluded = true;
-                }
                 boolean active = file.getFileName().toString().equalsIgnoreCase("README.md")
                         || relative.startsWith("docs/") && relative.endsWith(".md")
                         || relative.startsWith("lib/README.") && relative.endsWith(".md");
@@ -211,9 +207,6 @@ class DocumentationControlsTest {
         }
         assertFalse(expected.isEmpty());
         assertEquals(expected, actual, "All active guides must enter the permanent validators");
-        for (var row : policy.required("historical")) {
-            assertFalse(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve(row.required("path").asText())));
-        }
         assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve("lib/README.TestKit.md")));
         assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve("docs/rentz/ATF_Learning.md")));
     }
@@ -222,7 +215,6 @@ class DocumentationControlsTest {
         Path project = Files.createDirectory(root.resolve("release-snapshot-scope"));
         Files.createDirectories(project.resolve("config"));
         Files.writeString(project.resolve("config/java-source-layout.json"), "{\"excludedTrees\":[]}\n");
-        Files.writeString(project.resolve("config/documentation-policy.json"), "{\"historical\":[]}\n");
         Path snapshot = project.resolve("release/0.21.0/reports/README.md");
         Path releaseGuide = project.resolve("release/README.md");
         Path ownerGuide = project.resolve("docs/rentz/ATF_Release.md");

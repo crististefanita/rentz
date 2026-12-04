@@ -50,10 +50,6 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 
 Producătorul ATF deține codul, testele native și împachetarea bibliotecilor comune. O cerință către producător include versiunea JAR, SHA-256, reproducerea, așteptarea, observația și criteriul de acceptanță. [Contractele binare și probele locale](../../lib/README.md)
 
-## Materiale istorice
-
-[Arhiva Contract Whist](../history/contract-whist/README.md) păstrează separat observațiile și feedback-urile anterioare, cu inventar și retenție verificabile. Aceste instantanee nu intră în calificarea Rentz.
-
 ## Contract generic pentru guvernanță
 
 **P2 · Moștenirea tipizată a testelor.** Biblioteca execută acum verificările comune. Rentz păstrează regulile pentru suprascrierea metodelor, testele moștenite și containerele imbricate. [Dovada de acceptanță](ATF_Shared_Governance.md) identifică verificările și contractul API rămas.

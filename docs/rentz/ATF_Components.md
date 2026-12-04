@@ -38,7 +38,7 @@ O regulă se verifică prin API-ul minim care îi observă efectul. Partida virt
 | Publicare | Temporizare, diagnostic, faze de eroare, cauze combinate și artefacte Extent/fallback. | [Adaptorul și probele sale](../../atf-tests/src/test/java/atf/rentz/RentzRulePublicationTest.java). |
 | Selecție și proces | Populație explicită, proprietar schimbat, timeout, captură nouă și cleanup. | [Controale runtime](../../atf-tests/tools/test-runtime-controls.ps1). |
 
-[Politica sursei](../../config/java-source-layout.json) declară modulele și rădăcinile mixte, plus metadatele, materialele istorice și arborii generați excluși explicit. Un director generat este exclus prin calea sa completă; un pachet Java cu același nume rămâne guvernat. Orice Java activ din afara rădăcinilor este refuzat, iar `tools` nu devine un source-set compilat prin simpla prezență a unui fișier.
+[Politica sursei](../../config/java-source-layout.json) declară modulele și rădăcinile mixte, plus metadatele și arborii generați excluși explicit. Un director generat este exclus prin calea sa completă; un pachet Java cu același nume rămâne guvernat. Orice Java activ din afara rădăcinilor este refuzat, iar `tools` nu devine un source-set compilat prin simpla prezență a unui fișier.
 
 ## Oracol și control negativ
 

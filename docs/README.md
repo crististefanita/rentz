@@ -21,7 +21,3 @@ Documentația activă explică Rentz, modelul offline și verificarea independen
 | Cum menținem ghidurile aliniate cu sursa? | [Standardul documentației](rentz/ATF_Documentation.md) |
 | Unde sunt sursele, fixture-urile și rezultatele? | [Infrastructură](rentz/ATF_Infrastructure.md) · [Retenția și mutarea datelor](rentz/ATF_Retention.md) |
 | Ce reutilizăm fără reguli Whist? | [Transfer](rentz/ATF_Transfer.md) |
-
-## Materiale istorice
-
-[Arhiva Contract Whist](history/contract-whist/README.md) păstrează observațiile istorice și indică revizia Git a testelor și a lansatoarelor retrase. [Politica documentară](../config/documentation-policy.json) protejează inventarul și retenția.

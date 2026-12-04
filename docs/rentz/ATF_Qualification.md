@@ -162,7 +162,7 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 
 ## Guvernanța permanentă
 
-Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [retenția documentară](../../config/documentation-policy.json) deține instantaneele istorice, care nu devin documentație activă prin excludere tacită.
+Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [politica de retenție](../../config/documentation-policy.json) declară ghidurile active și cere păstrarea materialelor retrase în Git.
 
 | Poartă | Criteriu verificat | Frontieră |
 |---|---|---|

@@ -23,7 +23,7 @@ Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate.
 3. Păstrează mecanismele stabilizate în ghidul responsabil. Închide feedbackul după ce proba identifică sursa și criteriul.
 4. Rulează regresia offline. Validatorii locali verifică inventarul, structura, diagramele, densitatea textului, căile și ancorele. [Calificarea offline](ATF_Qualification.md#guvernanța-permanentă)
 
-Guvernanța refuză căile care ies din checkout, inclusiv când ținta există pe mașina autorului. Instantaneele istorice au inventar și hash proprii. Probele mutante verifică și un document valid în aceeași rulare. [Politica documentelor](../../config/documentation-policy.json) · [Controalele](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
+Guvernanța refuză căile care ies din checkout, inclusiv când ținta există pe mașina autorului. Ghidurile retrase se consultă la revizia Git a sursei. Documentele edițiilor publicate se verifică prin manifestul ediției. Probele mutante verifică și un document valid în aceeași rulare. [Politica documentelor](../../config/documentation-policy.json) · [Controalele](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
 
 Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile din `release/<versiune>/` rămân imuabile după publicare și sunt validate prin hash-ul payloadului din catalogul release-ului; nu se rescriu pentru a satisface reguli editoriale introduse ulterior.
 
