@@ -52,7 +52,7 @@ The consumer pins Card Table Browser 0.6 through the [current receipt](lib/brows
 | Rentz sequence | The adapter requests the free card band and disables per-seat placement. Empty slot dots and unplayed opening ranks are centered in the visible index. Played ranks and suits stay in the index corner as in the APK. | Shared anchors stay fixed. Android and DOM/CSS check the same alignment rule for 3–6 seats. |
 | Achievements dialog | Expanded details scroll within the browser dialog while its header, pagination and close action remain inside. The APK uses the shared scrollable list and detail view. | Components verify CSS and DOM classes. A browser preview checks that expanded details leave the controls visible. |
 
-All seven trick-taking subgames use the same face size at a given viewport and font scale. Seat count changes slot placement. On very short Android windows, the adapter fits cards to the measured height. [Native integration](../docs/rentz/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
+All seven trick-taking subgames use the same face size at a given viewport and font scale. Seat count changes slot placement. On very short Android windows, the adapter fits cards to the measured height. [Native integration](../docs/rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
 
 The browser compiles the portable vocabulary in `RentzText` independently of Android classes, while `RentzUiText` adapts it to native dialogs. History shares the palette and separator. Simulated measurements cover compact and tall windows and increased font size, and platform qualification covers rasterization and gestures.
 
@@ -259,4 +259,4 @@ The test JAR supplies `menu-history-contract.mjs`, and `verify-menu-history.mjs`
 - Browser profiles cover widths of 280, 414 and 760 px with root text at 16 and 24 px.
 - `rentz.css` limits only the shared panel width to fit the viewport at increased font sizes.
 
-The adapters own routes and AI suspension. The [shared contract and native boundaries](../docs/rentz/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) distinguish component checks from acceptance of a published APK.
+The adapters own routes and AI suspension. The [shared contract and native boundaries](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) distinguish component checks from acceptance of a published APK.

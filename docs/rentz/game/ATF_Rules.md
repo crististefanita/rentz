@@ -126,9 +126,9 @@ The author describes the ace, lowest-card and compulsory-pass effects. Removal o
 <a id="punctaj-și-siguranță-numerică"></a>
 ## Scoring and numeric safety
 
-The [typed profile](../../config/rentz-score-profiles.yaml) declares penalties, rewards and a finish-award schedule for each table size. Its status is `LABORATORY_ONLY`. Values for the original “Classic” and “Traditional” presets remain unconfirmed.
+The [typed profile](../../../config/rentz-score-profiles.yaml) declares penalties, rewards and a finish-award schedule for each table size. Its status is `LABORATORY_ONLY`. Values for the original “Classic” and “Traditional” presets remain unconfirmed.
 
-The [partial observations](../../config/rentz-reference-observations.yaml) record the following values visible in official four-player screenshots.
+The [partial observations](../../../config/rentz-reference-observations.yaml) record the following values visible in official four-player screenshots.
 
 | Contribution | Displayed value | Scope |
 |---|---:|---|
@@ -181,6 +181,6 @@ The YAML manifest describes the rules and confidence in them, while the scoring 
 
 The invariant is `cards in hands + cards played = active deck`. A hand that closes early retains unplayed cards. Those cards score no points automatically and do not enter the winning trick.
 
-The base profile does not implement Totals Plus, disabled subgames, redealing on request or a mandatory blind final choice. [Feedback](../feedback/ATF_Rentz.md) tracks these differences and their evidence requirements.
+The base profile does not implement Totals Plus, disabled subgames, redealing on request or a mandatory blind final choice. [Feedback](../../feedback/ATF_Rentz.md) tracks these differences and their evidence requirements.
 
-[Components](ATF_Components.md) · [Sources](ATF_RuleSources.md) · [Engine](../../rentz-lab-app/game-core/README.md) · [Transferring the mechanism](ATF_Transfer.md#aplicare-la-holdem)
+[Components](../verification/ATF_Components.md) · [Sources](ATF_RuleSources.md) · [Engine](../../../rentz-lab-app/game-core/README.md) · [Transferring the mechanism](../delivery/ATF_Transfer.md#aplicare-la-holdem)

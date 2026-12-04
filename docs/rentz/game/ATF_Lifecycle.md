@@ -64,7 +64,7 @@ The **Auto play** (`Joc automat`) checkbox delegates decisions for the current h
 | You leave the table or pause the app | Delegation ends. When you return, the table resumes at the last saved move with the checkbox off. |
 | The hand is scored | The AI stops at the score. The player starts the next hand. |
 
-Delegated and manual moves share the same command log. The activity holds the checkbox state, so the save format stays the same. [Auto play components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) cover a legal choice, revocation during delivery and complete Rentz and Whist hands through scoring.
+Delegated and manual moves share the same command log. The activity holds the checkbox state, so the save format stays the same. [Auto play components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) cover a legal choice, revocation during delivery and complete Rentz and Whist hands through scoring.
 
 <a id="suspendare-înlocuire-și-reluare"></a>
 ## Suspension, replacement and resumption
@@ -93,12 +93,12 @@ Interruption requests cancellation. A calculation that ignores the request may f
 
 - Before replay, the decoder validates the game identity, the types of log entries and the origin of recorded progress. During replay, the game engine checks that each decision was legal.
 - Older logs retain the defaults for options they omit. The human seat controls whether a hand continues. Progress stored separately preserves the same keys, thresholds and local calendar days.
-- A malformed checkpoint or failed replay cancels loading and preserves the previous checkpoint. [Saved document contract](../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+- A malformed checkpoint or failed replay cancels loading and preserves the previous checkpoint. [Saved document contract](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
 
 <a id="verificare-și-reutilizare"></a>
 ## Verification and reuse
 
-The [lifecycle components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) use controlled queues and executors, a shared repository and injectable I/O. Tests explicitly interleave pausing, claiming ownership, computation and delivery, without `sleep` or an emulator.
+The [lifecycle components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) use controlled queues and executors, a shared repository and injectable I/O. Tests explicitly interleave pausing, claiming ownership, computation and delivery, without `sleep` or an emulator.
 
 | Level | What it checks | Scope |
 |---|---|---|
@@ -108,4 +108,4 @@ The [lifecycle components](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app
 
 The reusable mechanism separates state, computation, ownership and I/O. Commands, restoration and Rentz decisions belong to the game. Another consumer can adapt the coordinator without importing those rules.
 
-[Architecture](ATF_Architecture.md) · [Save contract](../../rentz-lab-app/app/README.md) · [Android acceptance](ATF_Android.md)
+[Architecture](ATF_Architecture.md) · [Save contract](../../../rentz-lab-app/app/README.md) · [Android acceptance](../adapters/ATF_Android.md)

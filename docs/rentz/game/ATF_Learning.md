@@ -10,14 +10,14 @@ Players optimize points under the configured profile using their own hand and pu
 | Normal, `RentzPlayer` | Simple baseline choice within its declared limit. | Public tactical rules without simulated opposing deals. |
 | Hard, `RentzPlayer` | Compares available games across the same hypothetical deals. | A forced move, the public ace rule or a comparison through hand continuations. |
 
-Hard has explicit hypothetical-deal and transition budgets. The [default policy](../../config/rentz-policy.yaml) declares the application's tactics and budget. Offline profiles keep the evaluation baseline, local proof, heuristics and full-match evaluation separate.
+Hard has explicit hypothetical-deal and transition budgets. The [default policy](../../../config/rentz-policy.yaml) declares the application's tactics and budget. Offline profiles keep the evaluation baseline, local proof, heuristics and full-match evaluation separate.
 
 | Profile | Mechanism under evaluation |
 |---|---|
-| [Hard with public proof](../../config/rentz-hard-policy.yaml) | Retains legacy tactics. Short-circuits a decision only for a demonstrable target capture under the hand objective. |
-| [Experimental contextual](../../config/rentz-contextual-policy.yaml) | Adds card cost and penalty disposal to the player's own continuation. A locally correct rule can still hurt match strategy. |
-| [Experimental match](../../config/rentz-match-policy.yaml) | Evaluates the terminal objective with matched budgets. The product default remains separate. |
-| [Victory and public captures](../../config/rentz-victory-policy.yaml) | Uses hand margin until the final hand and final standings thereafter. Adds certain captures and enumeration of small endgames. |
+| [Hard with public proof](../../../config/rentz-hard-policy.yaml) | Retains legacy tactics. Short-circuits a decision only for a demonstrable target capture under the hand objective. |
+| [Experimental contextual](../../../config/rentz-contextual-policy.yaml) | Adds card cost and penalty disposal to the player's own continuation. A locally correct rule can still hurt match strategy. |
+| [Experimental match](../../../config/rentz-match-policy.yaml) | Evaluates the terminal objective with matched budgets. The product default remains separate. |
+| [Victory and public captures](../../../config/rentz-victory-policy.yaml) | Uses hand margin until the final hand and final standings thereafter. Adds certain captures and enumeration of small endgames. |
 
 | Objective | Horizon and utility | Boundary |
 |---|---|---|
@@ -156,7 +156,7 @@ flowchart LR
 | Validated history | The ledger establishes internal consistency. Historical card-by-card legality requires its own transition audit. |
 | Model error | Longer continuations may amplify poor tactics or deal variance. A longer horizon alone establishes no advantage. |
 
-[Situational regressions](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) distinguish points from victory, public advantage from current cards and permitted observation from private facts. Tactical components separately retain penalties, pass, ace and finish boundaries.
+[Situational regressions](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) distinguish points from victory, public advantage from current cards and permitted observation from private facts. Tactical components separately retain penalties, pass, ace and finish boundaries.
 
 ## Budget and comparability
 
@@ -208,7 +208,7 @@ flowchart LR
 <details>
 <summary>Validation conditions</summary>
 
-The registry uses a closed schema. Duplicate keys, extra documents, coerced types and unknown fields are rejected before writing. Invalid input preserves existing bytes. The [validation regressions](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) compare each refusal with a valid neighbor and the record of previous exposures.
+The registry uses a closed schema. Duplicate keys, extra documents, coerced types and unknown fields are rejected before writing. Invalid input preserves existing bytes. The [validation regressions](../../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) compare each refusal with a valid neighbor and the record of previous exposures.
 
 </details>
 
@@ -225,7 +225,7 @@ The registry uses a closed schema. Duplicate keys, extra documents, coerced type
 
 ### Deal identity and exposure
 
-[DealSeed](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) defines identity for `jvm-shuffle-eight-cards-v1`. The low 48 seed bits identify its effective initial state. Identical state and player count repeat the stream of deals.
+[DealSeed](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) defines identity for `jvm-shuffle-eight-cards-v1`. The low 48 seed bits identify its effective initial state. Identical state and player count repeat the stream of deals.
 
 | Boundary | Rule |
 |---|---|
@@ -238,7 +238,7 @@ The registry uses a closed schema. Duplicate keys, extra documents, coerced type
 The arena and native launchers use the common registry under the installation's data root. Both the arena launcher and Java entry point reject alternative paths. A copied v2 registry stays bound to its original destination.
 
 - **Review.** Verify exposures, name the reviewer and keep the decision reference. An empty history requires an explicit clean-install review.
-- **Migration.** Atomic initialization retains existing entry order. The review may append exposures. [Initialization command](../../atf-tests/README.md#inițializarea-registrului)
+- **Migration.** Atomic initialization retains existing entry order. The review may append exposures. [Initialization command](../../../atf-tests/README.md#inițializarea-registrului)
 
 Define deal equivalence and history handling before changing the generator.
 
@@ -256,7 +256,7 @@ For a path that starts a match or loads a journal, use a component result that q
 - **Interrupted before binding.** Verify the original journal in the run evidence, then call `bind-exposure <registry> <token> <sha256>`. Retain the marker if the capture is missing or uncertain.
 - **Recover an old marker.** A plain-token marker requires the same capture check. If the registry already has an exposure under that token, the verified binding must also confirm its recorded seed and player count.
 
-[Registry components](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) check a foreign journal, changed bytes, rejection of a deal alias and recovery after writing.
+[Registry components](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) check a foreign journal, changed bytes, rejection of a deal alias and recovery after writing.
 
 | Interpretation | Rule |
 |---|---|
@@ -269,7 +269,7 @@ For a path that starts a match or loads a journal, use a component result that q
 
 ## Admit replayed results
 
-The gate compares each arm's score and opponent sum with conservative bounds from the trusted profile. The schedule includes all eight contracts for each chooser, repeated penalties in Totals and possible doubling. The opponent sum accounts for shared card contributions and possible finish awards. [Boundary regressions](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
+The gate compares each arm's score and opponent sum with conservative bounds from the trusted profile. The schedule includes all eight contracts for each chooser, repeated penalties in Totals and possible doubling. The opponent sum accounts for shared card contributions and possible finish awards. [Boundary regressions](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
 
 These bounds eliminate impossible magnitudes. The transition audit establishes the actual result.
 
@@ -285,7 +285,7 @@ flowchart LR
 <details>
 <summary>Legend — derive expectations from trusted inputs</summary>
 
-- [PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
+- [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
 - The result cannot define its own acceptance baseline.
 - The CLI producer verifies this boundary before publication and records its verdict in `admission.json`.
 
@@ -316,14 +316,14 @@ For a search candidate, the control uses HARD_REFERENCE at the evaluated seat. F
 |---|---|
 | Independent context | The protocol and qualified source come from verified receipts. Read policy and scoring profile from the pinned snapshot. Construct `Expected` from those inputs. |
 | Complete declaration | `declaredProtocol` records candidate, order, seeds, players, deal count, retention and policy file. A historical summary without it is readable but ineligible for retrospective admission. |
-| Effective configuration and policy | The protocol overrides the deal count. [ArenaPolicies](../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) binds the objective to the candidate actor and, for each family, opponents and control. Admission rejects summaries missing this declaration. |
+| Effective configuration and policy | The protocol overrides the deal count. [ArenaPolicies](../../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) binds the objective to the candidate actor and, for each family, opponents and control. Admission rejects summaries missing this declaration. |
 | Executed scoring profile | The summary, retained games and Extent record the typed profile used for both arms. Admission compares penalties, rewards and award order with the trusted profile. A historical summary lacking it remains readable and ineligible. |
 | CLI launch | The hash-verified manifest must include the score file. Its frozen profile configures the run and provides the independent acceptance expectation. |
 | Pairs | Require exactly one pair per family, seed and seat. Check actors, margin difference, credit and costs before aggregation. |
 | Margin and credit | Margin is seat score minus the opponent mean. Credit is zero for a loss and 1/k when k players share first place. A positive margin can accompany a loss. Positive credit at zero margin requires a tie across the table. |
 | Numeric score filters | In each arm, the final score and the opponent sum implied by the margin must be multiples of the common divisor of the trusted profile's contributions. The opponent sum must be integral. Zero contributions require a table-wide tie. |
 | Opponent deficit | For a leader with positive credit, each lower-ranked seat contributes at least one scoring step to the total deficit. Admission computes the deficit from the verified integer sum. |
-| Recalculation | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) rebuilds aggregates, costs, clusters and bootstrap from pairs. It compares the complete result, including the received `promotes` flag. |
+| Recalculation | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) rebuilds aggregates, costs, clusters and bootstrap from pairs. It compares the complete result, including the received `promotes` flag. |
 | Retention | Journal names must match the protocol's declared selection. External file bytes have a separate integrity check. |
 
 | Verdict | Interpretation |
@@ -332,7 +332,7 @@ For a search candidate, the control uses HARD_REFERENCE at the evaluated seat. F
 | Consistent, no promotion | Data is complete but the phase is development, evidence is insufficient or a strategic criterion failed. A strategic loss is a valid experiment outcome. |
 | Consistent, eligible | Only fresh evaluation passing the existing strategic criteria in every family is eligible. Admission neither changes thresholds nor selects the product profile. |
 
-[Admission components](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) retain a complete valid neighbor and independent corruptions of identity, population, budget and aggregates. The public promotion API requires explicit context. Calls without `Expected` are unsupported.
+[Admission components](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) retain a complete valid neighbor and independent corruptions of identity, population, budget and aggregates. The public promotion API requires explicit context. Calls without `Expected` are unsupported.
 
 Admission verifies the structure and consistency of declared pairs. Provenance, runtime inventory and card-by-card replay have separate contracts. A fabricated dataset can be arithmetically consistent.
 
@@ -345,7 +345,7 @@ Admission verifies the structure and consistency of declared pairs. Provenance, 
 | Original application | Identify package and profile, establish a usable screen and retain unresolved rules as open. |
 | E2E | Start and play scenarios through the interface under an exclusive lease. Preserve data and display, retain native captures and compare scores with the oracle. |
 
-Offline games and injected results keep their own execution identities. The [transfer guide](ATF_Transfer.md) records reusable lessons. [Components](ATF_Components.md) and [feedback](../feedback/ATF_Rentz.md) own checks and active gaps.
+Offline games and injected results keep their own execution identities. The [transfer guide](../delivery/ATF_Transfer.md) records reusable lessons. [Components](../verification/ATF_Components.md) and [feedback](../../feedback/ATF_Rentz.md) own checks and active gaps.
 
 ## Refactor mechanisms independently
 
@@ -371,14 +371,14 @@ flowchart LR
 
 | Responsibility | Implementation and invariant |
 |---|---|
-| Public progress | [PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admits allocations consistent with schedule and profile. It copies public data into immutable structures. |
-| Transition | [RentzMatch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) keeps its facade. Sequence and trick paths remain distinct. |
-| Evaluation | [DecisionEvaluator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) preserves deal–alternative order, hypothetical seed and transition budget accounting. |
-| Estimates | [DecisionMoments](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admits only complete batches. Stable order, risk and tie-breaking remain explicit. |
-| Experiment | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) aggregates rotations, metrics and costs independently of simulation and I/O. OfflineArena owns execution, exposure registration and retention. |
+| Public progress | [PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admits allocations consistent with schedule and profile. It copies public data into immutable structures. |
+| Transition | [RentzMatch](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) keeps its facade. Sequence and trick paths remain distinct. |
+| Evaluation | [DecisionEvaluator](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) preserves deal–alternative order, hypothetical seed and transition budget accounting. |
+| Estimates | [DecisionMoments](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admits only complete batches. Stable order, risk and tie-breaking remain explicit. |
+| Experiment | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) aggregates rotations, metrics and costs independently of simulation and I/O. OfflineArena owns execution, exposure registration and retention. |
 
 </details>
 
 Retain a compiled baseline before refactoring and compare public observations, moves, estimates, scores, completed hypothetical deals, fallbacks and actual transitions. Measure time separately. An identical match alone cannot replace situational regressions.
 
-Keep the protocol, source and comparison results in the external store. Aggregation and infrastructure can evolve independently of YAML profile promotion. The [transfer guide](ATF_Transfer.md) preserves this boundary for other games.
+Keep the protocol, source and comparison results in the external store. Aggregation and infrastructure can evolve independently of YAML profile promotion. The [transfer guide](../delivery/ATF_Transfer.md) preserves this boundary for other games.

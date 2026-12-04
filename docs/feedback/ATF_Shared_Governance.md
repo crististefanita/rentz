@@ -39,7 +39,7 @@ SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766
 - **Android analysis** covered 61 debug and 39 test sources, with 143 and 71 compiled classes. G6 read 63 PMD and 74 SpotBugs findings from identical executable inputs across editions.
 - **Android JVM coverage** recorded 177 passing cases and 131 classes in JaCoCo.
 - **Journal behavior** covered an early action refusal, settlement and resume. The two editions shared 287 Web and Android source inputs at journal integration.
-- **Release selection** includes seven [map checks](../rentz/ATF_ExecutableTests.md), 32 rule-binding invocations and the gate for three published-edition links among 134 cases. The map pairs eight JVM scenarios, including an illegal move, automatic play and the next-hand transition.
+- **Release selection** includes seven [map checks](../rentz/verification/ATF_ExecutableTests.md), 32 rule-binding invocations and the gate for three published-edition links among 134 cases. The map pairs eight JVM scenarios, including an illegal move, automatic play and the next-hand transition.
 - **Rule binding** delegates Java syntax to G6’s `JavaSourceParser` and keeps the Jupiter and JUnit 4 rules in Rentz. Six differential checks preserved diagnostics, refusal order and source rereading after repair.
 
 ## Remaining reusable boundary
@@ -76,11 +76,11 @@ The 20 migration guides and the executable test map have English and Romanian ed
 - [docs/feedback/ATF_RentzQuality.md](ATF_RentzQuality.md)
 - [docs/feedback/ATF_Rentz_Achievements_ToDo.md](ATF_Rentz_Achievements_ToDo.md)
 - [docs/feedback/ATF_Rentz_UI_ToDo.md](ATF_Rentz_UI_ToDo.md)
-- [docs/rentz/ATF_Documentation.md](../rentz/ATF_Documentation.md)
-- [docs/rentz/ATF_Infrastructure.md](../rentz/ATF_Infrastructure.md)
-- [docs/rentz/ATF_Retention.md](../rentz/ATF_Retention.md)
-- [docs/rentz/ATF_RuleSources.md](../rentz/ATF_RuleSources.md)
-- [docs/rentz/ATF_UiIntegration.md](../rentz/ATF_UiIntegration.md)
+- [docs/rentz/verification/ATF_Documentation.md](../rentz/verification/ATF_Documentation.md)
+- [docs/rentz/delivery/ATF_Infrastructure.md](../rentz/delivery/ATF_Infrastructure.md)
+- [docs/rentz/delivery/ATF_Retention.md](../rentz/delivery/ATF_Retention.md)
+- [docs/rentz/game/ATF_RuleSources.md](../rentz/game/ATF_RuleSources.md)
+- [docs/rentz/adapters/ATF_UiIntegration.md](../rentz/adapters/ATF_UiIntegration.md)
 - [docs/rentz/README.md](../rentz/README.md)
 - [lib/README.Console.md](../../lib/README.Console.md)
 - [lib/README.Core.md](../../lib/README.Core.md)

@@ -6,10 +6,10 @@
 
 The native app presents the Rentz engine to three to six players, who can choose Normal or Hard opponents, see their own cards, select a subgame and review scores. It combines the shared visual library with the lab profile and Rentz rules. Fidelity to the original app has its own acceptance criteria.
 
-The [UI library](../../docs/rentz/ATF_UiIntegration.md) supplies the menu, name editor, theme, borders, layout geometry, hand and card placements in the live configuration. The [presentation guide](src/main/java/ro/rentzlab/app/ui/README.md) describes the Rentz adapters. The [feedback register](../../docs/feedback/ATF_Rentz_UI_ToDo.md) tracks differences still awaiting qualification.
+The [UI library](../../docs/rentz/adapters/ATF_UiIntegration.md) supplies the menu, name editor, theme, borders, layout geometry, hand and card placements in the live configuration. The [presentation guide](src/main/java/ro/rentzlab/app/ui/README.md) describes the Rentz adapters. The [feedback register](../../docs/feedback/ATF_Rentz_UI_ToDo.md) tracks differences still awaiting qualification.
 
-- At the table, **Auto play** (`Joc automat`) delegates your seat to the AI for the current hand. You can turn it off at any time. You regain control when the hand is scored or the app resumes. [Delegating a seat](../../docs/rentz/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
-- **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- At the table, **Auto play** (`Joc automat`) delegates your seat to the AI for the current hand. You can turn it off at any time. You regain control when the hand is scored or the app resumes. [Delegating a seat](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
+- **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 <a id="responsabilități"></a>
 ## Responsibilities
@@ -34,7 +34,7 @@ The [UI library](../../docs/rentz/ATF_UiIntegration.md) supplies the menu, name 
 
 On the first resume after process startup, the table can display the last confirmed trick from the log if the session has not advanced past its boundary. Its display period starts with the first ready frame and continues across redraws. [Presentation contract](src/main/java/ro/rentzlab/app/ui/README.md#continuitate-și-limite)
 
-The [lifecycle contract](../../docs/rentz/ATF_Lifecycle.md) explains checkpoint order, resumption and the scope of JVM qualification. The AI policy receives only the permitted observation while the background engine privately reconstructs the game from the seed and log.
+The [lifecycle contract](../../docs/rentz/game/ATF_Lifecycle.md) explains checkpoint order, resumption and the scope of JVM qualification. The AI policy receives only the permitted observation while the background engine privately reconstructs the game from the seed and log.
 
 <a id="salvare-și-reluare"></a>
 ## Saving and resuming
@@ -81,12 +81,12 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 .\scripts\run-rentz-components.ps1 -Collection android-jvm
 ```
 
-The launcher prepares the [registered workspace](../../docs/rentz/ATF_Infrastructure.md) and runtime descriptor before the JVM tests. Use `regression` for full offline qualification.
+The launcher prepares the [registered workspace](../../docs/rentz/delivery/ATF_Infrastructure.md) and runtime descriptor before the JVM tests. Use `regression` for full offline qualification.
 
 | Area | What it qualifies |
 |---|---|
 | JVM components | Session behavior, JSON validation and lifecycle interleavings, independently of APK installation or device control. |
-| [Android acceptance](../../docs/rentz/ATF_Android.md) | Installation, real controls, display and process restart on the tested configuration. A single hand covers only part of a complete match. |
+| [Android acceptance](../../docs/rentz/adapters/ATF_Android.md) | Installation, real controls, display and process restart on the tested configuration. A single hand covers only part of a complete match. |
 | Extended presentation | Focused components and sanity checks cover RO/EN and the profile. Full accessibility, the display matrix and parity with the reference need separate evidence. |
 
 ### Gradle static analysis
@@ -102,7 +102,7 @@ PMD reads Java sources from `src/main` and `src/test`. SpotBugs reads the javac 
 
 - `input.json` pins the sources, classes and PMD rules. `pmd.xml` and `spotbugs.xml` are the original analyzer reports.
 - `result.json` confirms input coverage and integrity. Findings are candidates for code review.
-- Missing classes, changed inputs or incomplete reports stop the run. The APK has its own [qualification path](../../docs/rentz/ATF_Android.md).
+- Missing classes, changed inputs or incomplete reports stop the run. The APK has its own [qualification path](../../docs/rentz/adapters/ATF_Android.md).
 
 <a id="acoperire-android-jvm-cu-jacoco"></a>
 ### Android JVM coverage with JaCoCo

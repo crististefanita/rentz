@@ -6,18 +6,18 @@
 
 Verify each requirement at the lowest level that can observe its effect. Offline regression covers rules, projections, saved state and evidence integrity. Android acceptance exercises interactions that require a device and an identified APK.
 
-[Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](ATF_Android.md) · [Published edition and evidence](../../release/README.md)
+[Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
 
 <a id="alegerea-nivelului"></a>
 ## Choosing a test level
 
 | Level | What it verifies in Rentz | Where it runs |
 |---|---|---|
-| Unit | An isolated rule, calculation or check on controlled input. | The [engine](../../rentz-lab-app/game-core/README.md) and JVM suites of the owning module. |
+| Unit | An isolated rule, calculation or check on controlled input. | The [engine](../../../rentz-lab-app/game-core/README.md) and JVM suites of the owning module. |
 | Component | The contract of the engine, UI projection, codec or reporting adapter, with controlled data and an observable result. | Maven and Android JVM through the [regression collection](ATF_Qualification.md#colecții-și-populații). |
-| Integration | A simulated game with the real engine and policies, state reconstruction from the log, or reconciliation of reports against original evidence. | The [offline arena](ATF_Learning.md) and [qualification](ATF_Qualification.md). |
-| Web component | The Pages adapter in the JVM, then renderer and compiled-engine contracts for the Web distribution. | The [Web adapter](../../atf-ui-browser/README.md) describes the JVM run, Node checks and browser acceptance. |
-| Android E2E | A user action and its visible effect in the APK, including native geometry, gestures, score settlement and resumption after restart. | The [release path](ATF_Release.md#ordinea-calificării-android-curente) and [focused checks](ATF_Android.md). |
+| Integration | A simulated game with the real engine and policies, state reconstruction from the log, or reconciliation of reports against original evidence. | The [offline arena](../game/ATF_Learning.md) and [qualification](ATF_Qualification.md). |
+| Web component | The Pages adapter in the JVM, then renderer and compiled-engine contracts for the Web distribution. | The [Web adapter](../../../atf-ui-browser/README.md) describes the JVM run, Node checks and browser acceptance. |
+| Android E2E | A user action and its visible effect in the APK, including native geometry, gestures, score settlement and resumption after restart. | The [release path](../delivery/ATF_Release.md#ordinea-calificării-android-curente) and [focused checks](../adapters/ATF_Android.md). |
 
 A focused check stops at the first state that proves its rule, including the state after a rejected command. Native release acceptance uses its own selection and starts from a qualified APK.
 
@@ -31,9 +31,9 @@ A focused check stops at the first state that proves its rule, including the sta
 
 | Invariant | Component check | Evidence retained on Android |
 |---|---|---|
-| The Hard catalog contains the correct goals in order | [AchievementFullCatalogComponentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) compares population, order, RO/EN labels and row identities with the catalog. | Open Training, apply dialog filters, check an empty result, open an entry and reset. |
-| Help displays Rentz awards for the actual seat count | [RentzScoreContentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the award matrix for three to six players and the RO/EN descriptions. | Open Help, observe representative awards and their accessibility, then return to the menu. |
-| Only a confirmed match awards the title | [GameplayAchievementComponentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) checks the saved key during a match and after confirmed first place. [SessionControllerTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifies refusal after resuming a played hand. | Observe manual credit, assisted progress and preservation of progress across restart. |
+| The Hard catalog contains the correct goals in order | [AchievementFullCatalogComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) compares population, order, RO/EN labels and row identities with the catalog. | Open Training, apply dialog filters, check an empty result, open an entry and reset. |
+| Help displays Rentz awards for the actual seat count | [RentzScoreContentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the award matrix for three to six players and the RO/EN descriptions. | Open Help, observe representative awards and their accessibility, then return to the menu. |
+| Only a confirmed match awards the title | [GameplayAchievementComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) checks the saved key during a match and after confirmed first place. [SessionControllerTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifies refusal after resuming a played hand. | Observe manual credit, assisted progress and preservation of progress across restart. |
 
 <a id="alegerea-probelor-android"></a>
 ## Choosing Android evidence
@@ -41,7 +41,7 @@ A focused check stops at the first state that proves its rule, including the sta
 | Scenario | Device-free regression | When native evidence matters |
 |---|---|---|
 | Three consecutive contracts | Simulated observations verify player transitions and scoring. Independent replay checks commands and outcomes. | Required pre-release qualification checks gestures, geometry and resumption in the same APK. |
-| Three-, five- and six-seat tables | JVM tests check geometry and match awards to observable finish order. Simulated hierarchies check marker position and reject overlapping frames or duplicated seats at settlement. | `-SeatExtremes` verifies actual placement and first touch in Rentz and Tricks. [Mock controls](../../atf-tests/tools/test-ui-selectors.ps1) |
+| Three-, five- and six-seat tables | JVM tests check geometry and match awards to observable finish order. Simulated hierarchies check marker position and reject overlapping frames or duplicated seats at settlement. | `-SeatExtremes` verifies actual placement and first touch in Rentz and Tricks. [Mock controls](../../../atf-tests/tools/test-ui-selectors.ps1) |
 | End of a Rentz hand with three, five or six seats | Mocks reject an early player, duplicate command or continuation, and a score displayed before settlement. The projection bounds the index to the visible strip. | `-TableEndings` measures the real pause, verifies rank and suit in the PNG and compares the score route with the terminal board. |
 | Finish order, collection and short screens | A controlled clock verifies the duration, retained pending awards and continuity across redraws. An oracle based on the lead suit checks the collection seat. | `-TableEndings -ShortTables` verifies frame order and actual geometry with three, five and six seats. |
 | Compact scoring | The projection checks available space, seat order and signed values. | Changes to position, text or density require a focused native check. |
@@ -49,7 +49,7 @@ A focused check stops at the first state that proves its rule, including the sta
 | Help, catalog and profile | Offline checks cover content, filters, eligibility and persistence. | Changes to navigation, keyboard, accessibility or dialog display. |
 | Rentz markers and trick collection | The engine and projection verify legal moves, markers and saved state. | Changes to raster output, pacing, reattachment after relaunch or card placement. |
 
-Choose a focused check according to the interaction that changed. Native evidence records gestures, screenshots and process resumption. [Runner options](ATF_Android.md#livrabile-și-limite)
+Choose a focused check according to the interaction that changed. Native evidence records gestures, screenshots and process resumption. [Runner options](../adapters/ATF_Android.md#livrabile-și-limite)
 
 <a id="anatomia-unui-test-auditabil"></a>
 ## Anatomy of an auditable test
@@ -84,23 +84,23 @@ A scenario describes a precondition, an action and a result the user can observe
 
 | Journey | Executable example | Verification boundary |
 |---|---|---|
-| Choose a contract, play manually or automatically, then see the score | [The table presentation test](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java) checks input locking, a forced move, the transition to scoring and the return to the table. | Android acceptance covers the rendered result and gestures. |
-| Rebuild the history after resuming | [The replay test](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) reads the hands from the log and compares the score and history with the reconstructed result. | Dedicated Android checks exercise persistence and resumption after restart. |
-| Credit a tactic and show progress | [Trick facts](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) are derived from the cards and play order. [Progress tests](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verify eligibility and retention of credit. | Injected facts exercise eligibility. A separate check verifies fact extraction. |
+| Choose a contract, play manually or automatically, then see the score | [The table presentation test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java) checks input locking, a forced move, the transition to scoring and the return to the table. | Android acceptance covers the rendered result and gestures. |
+| Rebuild the history after resuming | [The replay test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) reads the hands from the log and compares the score and history with the reconstructed result. | Dedicated Android checks exercise persistence and resumption after restart. |
+| Credit a tactic and show progress | [Trick facts](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) are derived from the cards and play order. [Progress tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verify eligibility and retention of credit. | Injected facts exercise eligibility. A separate check verifies fact extraction. |
 
 [The executable test map](ATF_ExecutableTests.md) links contract choice, card plays, tricks, scoring and session transitions to exact methods and JVM commands.
 
 <a id="același-jurnal-în-android-și-web"></a>
 ### One move log for Android and Web
 
-The [shared move log](../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) contains confirmed commands and scenario expectations. Both adapters start immediately before the final card of the trick. They reject an early advance, then check the capture of the opponent’s ten, scores in seat order, history and credit retained after resumption.
+The [shared move log](../../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) contains confirmed commands and scenario expectations. Both adapters start immediately before the final card of the trick. They reject an early advance, then check the capture of the opponent’s ten, scores in seat order, history and credit retained after resumption.
 
 On Android, a delegated play of the same card retains the tactical fact. The manual achievement stays locked.
 
 | Platform | Executable check | What it exercises |
 |---|---|---|
-| Android | [RentzPublicJournalTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | The controller, checkpoint and models used by scoring and Achievements, with an in-memory repository. |
-| Web | [RentzPublicJournalComponentTest](../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Local Pages commands, the Web checkpoint and the data passed to the page’s history and catalogue. |
+| Android | [RentzPublicJournalTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | The controller, checkpoint and models used by scoring and Achievements, with an in-memory repository. |
+| Web | [RentzPublicJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Local Pages commands, the Web checkpoint and the data passed to the page’s history and catalogue. |
 
 Run the Android check from the app directory.
 
@@ -121,10 +121,10 @@ Run the Web check from the project root. Set the working directory outside the s
 |---|---|---|
 | One rule or transition | The [executable map](ATF_ExecutableTests.md) identifies the method, its negative case and the minimal selector. | Read the runner XML. Extent can publish the exact selection with its original outcomes. |
 | Offline regression | [ATF collections](ATF_Qualification.md#colecții-și-populații) select Maven and Android JVM checks. | The [suite Extent report and execution receipt](ATF_Components.md#execuție) link the source manifest, XML inventory and verdict. |
-| Visible device behavior | [Android acceptance](ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. | Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
-| Published edition | The [release catalog](../../release/README.md) links to the edition manifest. | Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |
+| Visible device behavior | [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. | Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
+| Published edition | The [release catalog](../../../release/README.md) links to the edition manifest. | Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |
 
-A focused run proves the scenarios it selected. Qualifying an APK requires the gates in the [release process](ATF_Release.md#ordinea-calificării-android-curente).
+A focused run proves the scenarios it selected. Qualifying an APK requires the gates in the [release process](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
 <a id="limba-rapoartelor"></a>
 ### Report language
@@ -142,4 +142,4 @@ Governance checks publisher-owned text, and components compare the rendered resu
 
 - **Android release path.** 3 complete hands, with Rentz first.
 - For an editorial revision, run governance on the new commit and verify the identity of the tested inputs. [Editorial reconciliation](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) keeps reports attached to the source that produced them.
-- Keep open findings in [feedback](../feedback/README.md) and dated reports in the [evidence store](ATF_Infrastructure.md).
+- Keep open findings in [feedback](../../feedback/README.md) and dated reports in the [evidence store](../delivery/ATF_Infrastructure.md).

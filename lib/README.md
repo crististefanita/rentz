@@ -17,7 +17,7 @@ Six binary JAR/POM pairs supply reusable ATF mechanisms. JDK 21 and Maven consum
 
 ## Integration
 
-1. Use an isolated workspace admitted by the [project infrastructure](../docs/rentz/ATF_Infrastructure.md).
+1. Use an isolated workspace admitted by the [project infrastructure](../docs/rentz/delivery/ATF_Infrastructure.md).
 2. Bootstrap the physical pairs into the selected private Maven repository.
 3. Declare dependencies in the calling module and use the same JDK/repository for IDE import.
 
@@ -50,7 +50,7 @@ Use the coordinate/version from the standalone POM. Main-scope support needs com
 
 - Keep one selected JAR/POM pair per library, this index and the six guides directly in `lib`.
 - The root POM selects versions; [provenance](../config/library-provenance.json) binds physical bytes and origin.
-- The [adoption gate](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) checks physical pairs and actual loaded classes.
+- The [adoption gate](../docs/rentz/verification/ATF_Qualification.md#poarta-bibliotecilor) checks physical pairs and actual loaded classes.
 - Producer qualification and Rentz acceptance are separate. A rehashed archive cannot conceal a different embedded POM.
 
 <a id="alegerea-verificării-minime"></a>

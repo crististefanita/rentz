@@ -27,7 +27,7 @@ Inventarul verifică toate fișierele Android și Browser din manifestele adopta
 | Temporizare comună după primul cadru vizibil | Adaptorul Rentz păstrează API-ul existent, delegând intervalul și verificările de scenă la J4. |
 | Date vizibile și intenții | Punctaj, jurnal, lifecycle și aplicarea comenzii. |
 
-[Integrarea și verificarea](../../docs/rentz/ATF_UiIntegration.md) · [Componentele aplicației](../app/README.md)
+[Integrarea și verificarea](../../docs/rentz/adapters/ATF_UiIntegration.md) · [Componentele aplicației](../app/README.md)
 
 ## Regresie și livrare către Rentz
 

@@ -19,4 +19,4 @@ Acest pachet verifică identitatea declarată și achiziția APK-ului; nu implem
 | NativeExtentEvidence | Confruntă capturile PNG originale, ordinea pașilor și fiecare comparație expected/actual cu raportul nativ. |
 | ApkPayload și ReleasePaths | Hash, CRC pentru toate intrările ZIP și căi canonice, fără promovarea textului de eroare la APK. |
 
-Componentele folosesc transport loopback real și martori ZIP mici; acestea nu sunt APK-uri instalabile. Acceptanța live se selectează explicit după publicare, iar [procesul release](../../../../../../../docs/rentz/ATF_Release.md) separă dovada Android și browserul.
+Componentele folosesc transport loopback real și martori ZIP mici; acestea nu sunt APK-uri instalabile. Acceptanța live se selectează explicit după publicare, iar [procesul release](../../../../../../../docs/rentz/delivery/ATF_Release.md) separă dovada Android și browserul.

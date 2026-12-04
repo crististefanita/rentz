@@ -7,9 +7,9 @@
 The [Rentz register](ATF_Rentz.md) tracks open rule, modeling and integration gaps. Stable rules belong in the [Rentz guides](../rentz/README.md). Evidence from individual runs stays in external storage.
 
 - [Rentz UI feedback](ATF_Rentz_UI_ToDo.md) tracks remaining differences in interaction, geometry and scoring through component checks and targeted native evidence. The [graphics library](../../rentz-lab-app/ui-library/README.md) and Rentz adapters have separate checks.
-- [Integrity and quality](ATF_RentzQuality.md) owns outstanding strategy and documentation criteria. Validation, lifecycle, source governance and [consumer qualification](../rentz/ATF_Qualification.md) each have an owner and evidence. Native qualification records the real platform.
-- [RAG feedback](ATF_Release_RAG.md) tracks permission qualification on the GitHub channel. The [release guide](../rentz/ATF_Release.md#ordinea-calificării-android-curente) owns Android gates.
-- [Achievement expansion](ATF_Rentz_Achievements_ToDo.md) tracks candidate goals, synchronization and outstanding accessibility evidence. [Current integration](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- [Integrity and quality](ATF_RentzQuality.md) owns outstanding strategy and documentation criteria. Validation, lifecycle, source governance and [consumer qualification](../rentz/verification/ATF_Qualification.md) each have an owner and evidence. Native qualification records the real platform.
+- [RAG feedback](ATF_Release_RAG.md) tracks permission qualification on the GitHub channel. The [release guide](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) owns Android gates.
+- [Achievement expansion](ATF_Rentz_Achievements_ToDo.md) tracks candidate goals, synchronization and outstanding accessibility evidence. [Current integration](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 <a id="todo-uri-active-prioritate-100"></a>
 ## Active work ranked by priority
@@ -69,4 +69,4 @@ The common source reader supplies compiler syntax trees for classification and s
 
 Runtime qualification checks the ordered classpath and recursively inventories classes and resources. The test boundary records what was loaded, and the launcher checks the same expectation before and after execution. Rentz owns the game rules, the player's observation and the meaning of the score.
 
-- **Windows Git fixtures.** Consumers can verify long-path materialization, file bytes and process-scoped settings. The [infrastructure check](../rentz/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) exercises the physical workspace.
+- **Windows Git fixtures.** Consumers can verify long-path materialization, file bytes and process-scoped settings. The [infrastructure check](../rentz/delivery/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) exercises the physical workspace.

@@ -14,9 +14,9 @@ import static atf.rentz.governance.source.GovernanceProject.locateProjectRoot;
 @AtfComponentTest
 @DocumentationTarget("README.md")
 @DocumentationTarget("atf-tests/README.md")
-@DocumentationTarget("docs/rentz/ATF_Qualification.md")
-@DocumentationTarget("docs/rentz/ATF_Android.md")
-@DocumentationTarget("docs/rentz/ATF_Release.md")
+@DocumentationTarget("docs/rentz/verification/ATF_Qualification.md")
+@DocumentationTarget("docs/rentz/adapters/ATF_Android.md")
+@DocumentationTarget("docs/rentz/delivery/ATF_Release.md")
 @DocumentationTarget("release/README.md")
 class DocumentationTargetGovernanceTest {
     @Test

@@ -27,7 +27,7 @@ flowchart LR
 | Source | Contract |
 |---|---|
 | [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Strict YAML parsing and an explicit lab profile identity. |
-| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Partial values and links to the implementation and eligible JUnit declarations. [Syntax analysis](../docs/rentz/ATF_Qualification.md#legăturile-manifestelor-către-teste) checks the binding before execution. |
+| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Partial values and links to the implementation and eligible JUnit declarations. [Syntax analysis](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) checks the binding before execution. |
 | [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Requires exactly one document and rejects duplicate keys or additional documents. |
 | [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | A budget, finite weights and links from tactical rules to code and components. |
 | [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Aggregates rotations, metrics and costs independently of simulation and I/O. |
@@ -53,7 +53,7 @@ The [arena launcher](tools/run-arena.ps1) reuses the compiled snapshot and class
 | `RENTZ_ARENA_PROTOCOL` | JSON protocol declaring the phase, players, distinct seeds, families, candidate, budget and retention. |
 | `RENTZ_ARENA_RUN` | New external directory. Reports and games retain the lab profile and evaluated source identity. |
 
-The [learning protocol](../docs/rentz/ATF_Learning.md) distinguishes development, admission of fresh data, observed progress and E2E qualification. Component XML, strategic results and the narrative report each describe a different population.
+The [learning protocol](../docs/rentz/game/ATF_Learning.md) distinguishes development, admission of fresh data, observed progress and E2E qualification. Component XML, strategic results and the narrative report each describe a different population.
 
 <a id="inițializarea-registrului"></a>
 
@@ -65,13 +65,13 @@ The arena uses the shared registry under the data root. Before the first reserve
 .\atf-tests\tools\run-arena.ps1 -ComponentRun $env:RENTZ_COMPONENT_RUN -ReviewedHistory $env:RENTZ_REVIEWED_HISTORY -Reviewer $env:RENTZ_REVIEWER -ReviewReference $env:RENTZ_REVIEW_REFERENCE
 ```
 
-For an in-place migration, point to the existing v1 registry. Keep the review reference with the documents that establish previous exposures. [Registry contract](../docs/rentz/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
+For an in-place migration, point to the existing v1 registry. Keep the review reference with the documents that establish previous exposures. [Registry contract](../docs/rentz/game/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
 
 ## Offline collections and gates
 
-The [Rentz testing strategy](../docs/rentz/ATF_TestingStrategy.md) defines test levels, ownership and the evidence required to move a check from E2E to component level.
+The [Rentz testing strategy](../docs/rentz/verification/ATF_TestingStrategy.md) defines test levels, ownership and the evidence required to move a check from E2E to component level.
 
-[Consumer qualification](../docs/rentz/ATF_Qualification.md) defines the binary contracts, selections and failure controls. The [collection registry](../config/test-collections.json) selects the stages. The launcher reconciles the executed population with the frozen source.
+[Consumer qualification](../docs/rentz/verification/ATF_Qualification.md) defines the binary contracts, selections and failure controls. The [collection registry](../config/test-collections.json) selects the stages. The launcher reconciles the executed population with the frozen source.
 
 | Entry point | Scope |
 |---|---|
@@ -87,11 +87,11 @@ Run these commands from the project root in PowerShell 7 with JDK 21, Maven and 
 
 Components and the arena hold an exclusive lease on the shared Maven cache while using it. The launcher refuses concurrent access before execution. It releases the lease on failure so a later bootstrap can safely write JARs.
 
-The [lease component](tools/test-cache-lease.ps1) checks rejection of a concurrent lease and reuse after release without Maven or a device. The arena records every JAR, class and resource observed before and after the JUnit plan. The launcher independently verifies the [runtime attestation](../docs/rentz/ATF_Qualification.md#identitatea-runtime-ului-calificat) on both sides of the command.
+The [lease component](tools/test-cache-lease.ps1) checks rejection of a concurrent lease and reuse after release without Maven or a device. The arena records every JAR, class and resource observed before and after the JUnit plan. The launcher independently verifies the [runtime attestation](../docs/rentz/verification/ATF_Qualification.md#identitatea-runtime-ului-calificat) on both sides of the command.
 
 ## Workspace governance
 
-The [infrastructure inventory](../docs/rentz/ATF_Infrastructure.md) defines the admitted checkouts, evidence collections and workspaces. Active launchers validate the inventory before execution. Compilation uses an isolated copy with a descriptor under the documented external root.
+The [infrastructure inventory](../docs/rentz/delivery/ATF_Infrastructure.md) defines the admitted checkouts, evidence collections and workspaces. Active launchers validate the inventory before execution. Compilation uses an isolated copy with a descriptor under the documented external root.
 
 | Check | Contract |
 |---|---|
@@ -109,8 +109,8 @@ The [isolated build](../scripts/build-rentz-android.ps1) requires a passing comp
 | [Compiled test adapter](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Keeps the independent decision, audit and publication separate. [CLI components](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verify processes without ADB. |
 | `native-runtime.json` descriptor | Identifies the source, compiled class and explicit classpath from the qualified run. The launcher verifies their hashes before use. |
 | [Source governance](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Checks the [declared inventory](../config/java-source-layout.json) for mixed source sets, active-file coverage, cohesion and import boundaries. |
-| [Android protocol](../docs/rentz/ATF_Android.md) | Defines the scope of a full deal, history and replay. A full game and equivalence with the original application require their own evidence. |
+| [Android protocol](../docs/rentz/adapters/ATF_Android.md) | Defines the scope of a full deal, history and replay. A full game and equivalence with the original application require their own evidence. |
 
 **Android release path.** 3 complete hands, with Rentz first.
 
-`-ConsecutiveSubgames` runs the path within a single game. The report retains frame geometry, history after restart and an independent replay of the log. [Compact profile and release gate](../docs/rentz/ATF_Release.md#ordinea-calificării-android-curente)
+`-ConsecutiveSubgames` runs the path within a single game. The report retains frame geometry, history after restart and an independent replay of the log. [Compact profile and release gate](../docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)

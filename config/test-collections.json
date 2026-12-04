@@ -13,7 +13,8 @@
         "PortableUiBuildTest",
         "SourceLayoutTest",
         "ReportNarrativeGovernanceTest",
-        "DocumentationProseGovernanceTest"
+        "DocumentationProseGovernanceTest",
+        "DocumentationOrganizationGovernanceTest"
       ],
       "androidJvm": false,
       "runtimeControls": true

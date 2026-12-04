@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-**Realizări** prezintă cele 18 obiective de joc din catalogul executabil, câte șase pe nivel. **Antrenament** păstrează cele 800 de obiective și progresul lor salvat. Acest registru urmărește extinderea, importul și probele native rămase. [Integrarea ecranelor și testele](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+**Realizări** prezintă cele 18 obiective de joc din catalogul executabil, câte șase pe nivel. **Antrenament** păstrează cele 800 de obiective și progresul lor salvat. Acest registru urmărește extinderea, importul și probele native rămase. [Integrarea ecranelor și testele](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ## Cercetare și decizii
 
@@ -12,11 +12,11 @@
 | Identificatori stabili și indicatori de progres | Păstrați identificatorul independent de traducere și folosiți un contor sau o colecție de dovezi care poate fi reconstituită. [Documentația Steamworks](https://partner.steamgames.com/doc/features/achievements) |
 | Obiective zilnice într-un joc de cărți | Folosiți provocări opționale, complementare progresului permanent. Zilele active pot fi separate și realizările deja acordate nu expiră. [Microsoft Solitaire Collection](https://www.microsoft.com/en-us/edge/features/games-menu) |
 | Catalog Android propriu | Păstrați cele 800 de obiective în Antrenament. Un eventual subset Play Games Services are propriul buget. Google documentează maximum 400 de realizări pe durata de viață a jocului și 2.000 de puncte în total. [Puncte și realizări Android](https://developer.android.com/games/pgs/achievements) |
-| Contracte Rentz | Folosiți profilul de reguli activ pentru măsurare. Jocurile de evitare, captură și secvență au obiective diferite. [Regulile modelului](../rentz/ATF_Rules.md) · [Catalogul jocurilor românești](https://www.pagat.com/national/romania.html) |
+| Contracte Rentz | Folosiți profilul de reguli activ pentru măsurare. Jocurile de evitare, captură și secvență au obiective diferite. [Regulile modelului](../rentz/game/ATF_Rules.md) · [Catalogul jocurilor românești](https://www.pagat.com/national/romania.html) |
 
 ## Extinderea catalogului
 
-Fiecare obiectiv nou cere un ID stabil, texte RO/EN, prag, dovadă și profil de reguli compatibil. [Catalogul implementat și testele](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+Fiecare obiectiv nou cere un ID stabil, texte RO/EN, prag, dovadă și profil de reguli compatibil. [Catalogul implementat și testele](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ### Ordinea de învățare
 
@@ -84,11 +84,11 @@ Probele ușoare transversale folosesc repere de 1–3 acțiuni, sub-jocuri sau c
 | ACH-05 | P1 | Zilele se calculează după un fus de profil explicit, cu evenimente persistente UTC și fus salvat pe eveniment. Schimbarea orei, importul aceleiași distribuiri și două dispozitive care retrimit aceeași dovadă nu pot fabrica zile sau mâini distincte. |
 | ACH-06 | P2 | Catalogul și progresul au versiuni separate. Pragurile schimbate se migrează explicit, insignele acordate sunt monotone, iar datele importate păstrează dovada și nivelul de încredere. |
 
-ACH-02–ACH-04 au baza locală în producție. Rămân verificarea aceleiași identități după import, sincronizarea între dispozitive și migrarea pragurilor. [Contractul de integrare](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+ACH-02–ACH-04 au baza locală în producție. Rămân verificarea aceleiași identități după import, sincronizarea între dispozitive și migrarea pragurilor. [Contractul de integrare](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ## Meniu și accesibilitate
 
-Meniul, filtrarea și detaliul de eligibilitate sunt descrise în [integrarea realizărilor](../rentz/ATF_UiIntegration.md#realizări-și-profil-local).
+Meniul, filtrarea și detaliul de eligibilitate sunt descrise în [integrarea realizărilor](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local).
 
 - Adăugați ruta inversă din profil și, dacă se introduce importul, extindeți verificările de restabilire a stării.
 - Lista virtualizată folosește identități stabile. Calificați cele 800 de intrări cu text mărit și navigare TalkBack. Verificați încărcarea după migrarea profilului când apare importul.

@@ -14,7 +14,7 @@ class DocumentationNativeFlowTest {
     private static final String RUNNER = "atf-tests/tools/run-shared-ui-sanity.ps1";
     private static final String RAG = "atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java";
     private static final List<String> GUIDES = List.of("README.md", "atf-tests/README.md",
-            "docs/rentz/ATF_Android.md", "docs/rentz/ATF_Release.md", "docs/rentz/ATF_TestingStrategy.md");
+            "docs/rentz/adapters/ATF_Android.md", "docs/rentz/delivery/ATF_Release.md", "docs/rentz/verification/ATF_TestingStrategy.md");
     private static final String CLAIM = "**Traseul Android de release.** 3 mâini complete, cu Rentz prima.";
     private static final String ENGLISH_CLAIM = "**Android release path.** 3 complete hands, with Rentz first.";
 
@@ -30,12 +30,12 @@ class DocumentationNativeFlowTest {
         assertEquals(List.of(), DocumentationNativeFlow.inspect(fixture));
         write("README.md", "# Guide\n\n" + ENGLISH_CLAIM.replace("3 complete", "5 complete") + "\n");
         write("atf-tests/README.md", "# Ghid\n\n" + CLAIM.replace("Rentz prima", "Whist prima") + "\n");
-        write("docs/rentz/ATF_Android.md", "# Ghid\n\n```markdown\n" + CLAIM + "\n```\n");
-        write("docs/rentz/ATF_Release.md", "# Ghid\n\n" + CLAIM + "\n\n" + CLAIM + "\n");
-        write("docs/rentz/ATF_TestingStrategy.md", ENGLISH_CLAIM + "\n\n" + CLAIM + "\n");
+        write("docs/rentz/adapters/ATF_Android.md", "# Ghid\n\n```markdown\n" + CLAIM + "\n```\n");
+        write("docs/rentz/delivery/ATF_Release.md", "# Ghid\n\n" + CLAIM + "\n\n" + CLAIM + "\n");
+        write("docs/rentz/verification/ATF_TestingStrategy.md", ENGLISH_CLAIM + "\n\n" + CLAIM + "\n");
         var findings = DocumentationNativeFlow.inspect(fixture);
-        assertEquals(List.of("README.md:3", "atf-tests/README.md:3", "docs/rentz/ATF_Android.md:1",
-                "docs/rentz/ATF_Release.md:5", "docs/rentz/ATF_TestingStrategy.md:3"), findings.stream().map(issue ->
+        assertEquals(List.of("README.md:3", "atf-tests/README.md:3", "docs/rentz/adapters/ATF_Android.md:1",
+                "docs/rentz/delivery/ATF_Release.md:5", "docs/rentz/verification/ATF_TestingStrategy.md:3"), findings.stream().map(issue ->
                 issue.file().toString().replace('\\', '/') + ":" + issue.line()).toList());
         for (String guide : GUIDES) write(guide, "- " + ENGLISH_CLAIM + "\n");
         write("README.md", CLAIM + "\n");

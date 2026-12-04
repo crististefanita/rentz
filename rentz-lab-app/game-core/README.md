@@ -38,7 +38,7 @@ Aliasurile regulilor din YAML se rezolvă prin registrul tipizat al claselor pub
 | `DecisionEvaluator`, `RolloutBudget` | Numai lumi complet evaluate pentru toate alternativele; oprire simetrică și fallback public explicit. |
 | `TargetTactics` | Captură demonstrabilă a țintei și penalitatea propriei cărți; continuarea adversă păstrează modelul legacy declarat. |
 
-`laboratory()` este profil provizoriu, separat de preset-urile originale neconfirmate. [Regulile](../../docs/rentz/ATF_Rules.md) dețin semantica și limitele, iar [manifestul](../../config/rentz-rules.yaml) indică statutul fiecărei afirmații.
+`laboratory()` este profil provizoriu, separat de preset-urile originale neconfirmate. [Regulile](../../docs/rentz/game/ATF_Rules.md) dețin semantica și limitele, iar [manifestul](../../config/rentz-rules.yaml) indică statutul fiecărei afirmații.
 
 ## Verificare
 
@@ -48,7 +48,7 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 .\scripts\run-rentz-components.ps1 -Collection learning
 ```
 
-[Infrastructura](../../docs/rentz/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern. Selecția `learning` confruntă politicile și protocolul arenei; `regression` adaugă restul componentelor și cere SDK Android pentru etapa JVM a aplicației.
+[Infrastructura](../../docs/rentz/delivery/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern. Selecția `learning` confruntă politicile și protocolul arenei; `regression` adaugă restul componentelor și cere SDK Android pentru etapa JVM a aplicației.
 
 | Familie | Verificare |
 |---|---|
@@ -59,6 +59,6 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 | [Jucători](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Reguli tactice, lumi fezabile și aceeași decizie pentru aceeași observație. |
 | [Rafinarea Hard](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Ținte demonstrate public, incertitudine păstrată, cost local și buget fără prefix parțial de alternative. |
 
-Partida virtuală este integrare de domeniu, fără interfața originală. Componentele mici păstrează așteptări independente și refuzuri fără mutație; [strategia testării](../../docs/rentz/ATF_Components.md) explică interpretarea rezultatului.
+Partida virtuală este integrare de domeniu, fără interfața originală. Componentele mici păstrează așteptări independente și refuzuri fără mutație; [strategia testării](../../docs/rentz/verification/ATF_Components.md) explică interpretarea rezultatului.
 
-[Învățarea offline](../../docs/rentz/ATF_Learning.md) deține evoluția politicii. Nivelul Hard rămâne o politică cu buget finit și continuare tactică; testele nu îl declară optim sau infailibil.
+[Învățarea offline](../../docs/rentz/game/ATF_Learning.md) deține evoluția politicii. Nivelul Hard rămâne o politică cu buget finit și continuare tactică; testele nu îl declară optim sau infailibil.

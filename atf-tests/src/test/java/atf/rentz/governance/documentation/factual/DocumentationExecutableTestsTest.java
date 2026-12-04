@@ -57,6 +57,9 @@ class DocumentationExecutableTestsTest {
         writeMap(table().replace(coreRow("Mâna următoare", "startsNext", "refusesEarlyNext"), ""));
         assertFinding("Mâna următoare", "missing", () -> DocumentationExecutableTests.verify(project));
 
+        writeMap(table().replace("../../../rentz-lab-app/", "../../rentz-lab-app/"));
+        assertFinding("Alegerea contractului", "linked to its source", () -> DocumentationExecutableTests.verify(project));
+
         writeMap(table().replace("/game-core/src/test/", "/app/src/androidTest/"));
         assertFinding("Alegerea contractului", "game-core", () -> DocumentationExecutableTests.verify(project));
     }
@@ -93,7 +96,7 @@ class DocumentationExecutableTestsTest {
     }
 
     private void writeMap(String text) throws Exception {
-        write("docs/rentz/ATF_ExecutableTests.md", text);
+        write("docs/rentz/verification/ATF_ExecutableTests.md", text);
     }
 
     private void writeFixtures() throws Exception {
@@ -181,7 +184,7 @@ class DocumentationExecutableTestsTest {
     }
 
     private static String row(String title, String module, String owner, String positive, String negative, String command) {
-        String source = "../../rentz-lab-app/" + module + "/src/test/java/demo/" + owner + ".java";
+        String source = "../../../rentz-lab-app/" + module + "/src/test/java/demo/" + owner + ".java";
         return "| " + title + " | [`" + owner + "#" + positive + "`](" + source + ") · Stare acceptată."
                 + " | [`" + owner + "#" + negative + "`](" + source + ") · Stare refuzată."
                 + " | `" + command + "` |\n";

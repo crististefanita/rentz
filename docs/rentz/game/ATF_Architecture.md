@@ -47,7 +47,7 @@ flowchart LR
 
 ## Public memory
 
-`ro.rentzlab.core` owns the model and rules, and `ro.rentzlab.ai` owns policies and inference. AI consumes the engine observation. The [Java inventory](../../config/java-source-layout.json) and governance checks protect that dependency direction and the Maven and Android roots.
+`ro.rentzlab.core` owns the model and rules, and `ro.rentzlab.ai` owns policies and inference. AI consumes the engine observation. The [Java inventory](../../../config/java-source-layout.json) and governance checks protect that dependency direction and the Maven and Android roots.
 
 | Information | Contract |
 |---|---|
@@ -61,7 +61,7 @@ flowchart LR
 
 ### Admit scores from the ledger
 
-[PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) checks the schedule, pool, ranges, cumulative scores and seat allocation before constructing a continuation. A blind choice multiplies both scoring units and awards.
+[PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) checks the schedule, pool, ranges, cumulative scores and seat allocation before constructing a continuation. A blind choice multiplies both scoring units and awards.
 
 | Contract | Additional allocation requirement |
 |---|---|
@@ -70,7 +70,7 @@ flowchart LR
 | Rentz | Seat values form a permutation of the first awards in the profile, one per player. Ties and zeros retain their multiplicity. |
 | Totals | The vector must be achievable by allocating eight tricks and the penalty cards. The queen of diamonds contributes to both categories at the same seat. Each trick contains exactly one card from each player. |
 
-The [Totals allocator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) searches the remaining capture counts and memoizes rejected states. The per-seat bound depends on deck size, with at most 1,728 counter combinations at six players.
+The [Totals allocator](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) searches the remaining capture counts and memoizes rejected states. The per-seat bound depends on deck size, with at most 1,728 counter combinations at six players.
 
 An admitted ledger establishes an arithmetic allocation consistent with the schedule and score. A card-level transition audit establishes whether the actual deal, play order and winners were legal.
 
@@ -80,10 +80,10 @@ An admitted ledger establishes an arithmetic allocation consistent with the sche
 
 | Input | Consumer | Contract |
 |---|---|---|
-| [Scoring](../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Executable typed configuration with a lab identity. A parity check compares it with the Java factory. |
-| [Manifest](../../config/rentz-rules.yaml) | `RuleCatalog.claims` and the binding audit | Status, provenance and references to implementation and components. Strategy has its own inputs. |
-| [Observations](../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Partial numeric source information with unknowns preserved. These observations cannot create an executable profile on their own. |
-| [Hard strategy](../../config/rentz-hard-policy.yaml) and [contextual profile](../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Typed objective, tactics, hypothetical deal count and transition cap. Public evidence is tracked separately from experimental heuristics. |
+| [Scoring](../../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Executable typed configuration with a lab identity. A parity check compares it with the Java factory. |
+| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` and the binding audit | Status, provenance and references to implementation and components. Strategy has its own inputs. |
+| [Observations](../../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Partial numeric source information with unknowns preserved. These observations cannot create an executable profile on their own. |
+| [Hard strategy](../../../config/rentz-hard-policy.yaml) and [contextual profile](../../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Typed objective, tactics, hypothetical deal count and transition cap. Public evidence is tracked separately from experimental heuristics. |
 
 Every input rejects duplicate keys, unknown fields and extra YAML documents. A rule change requires reconciliation of code, components and status. A binding audit establishes the reference, while correctness and actual execution each require their own evidence.
 
@@ -116,4 +116,4 @@ Android compatibility requires the actual API and runtime. JVM tests cover separ
 | Session boundary | Contract |
 |---|---|
 | Restore | Replay the accepted commands with the same profile and policy identity. |
-| Debug projection | Excludes the seed and opposing hands. The [Android protocol](ATF_Android.md) separates player and oracle inputs. |
+| Debug projection | Excludes the seed and opposing hands. The [Android protocol](../adapters/ATF_Android.md) separates player and oracle inputs. |

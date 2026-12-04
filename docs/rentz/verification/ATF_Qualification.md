@@ -27,13 +27,13 @@ flowchart LR
 
 | Control | Source and scope |
 |---|---|
-| Declared surface | The [adoption policy](../../config/library-adoption.json) requires six libraries and their admitted guides. The [provenance manifest](../../config/library-provenance.json) owns the identities and origins. |
+| Declared surface | The [adoption policy](../../../config/library-adoption.json) requires six libraries and their admitted guides. The [provenance manifest](../../../config/library-provenance.json) owns the identities and origins. |
 | Physical pair | The root POM version, published coordinate, JAR and POM hashes and embedded POM must agree. |
 | Binary cohesion | Require one version per library. Reject nested repositories, parallel source implementations, Java sources in the JAR and classes owned by another library. |
 | Loaded class | `CodeSource` must point to a JAR whose bytes match the declared pair. |
-| Consumer contract | [Binary component tests](../../atf-tests/src/test/java/atf/rentz/libraries/) exercise JSON and URLs, Console policy, the Mock catalog and integrity refusals. |
+| Consumer contract | [Binary component tests](../../../atf-tests/src/test/java/atf/rentz/libraries/) exercise JSON and URLs, Console policy, the Mock catalog and integrity refusals. |
 | Reporting | The test adapter and public inspector reconcile Extent and fallback output with a declared population, verdicts and independent comparisons. |
-| Ownership | Rentz consumes Test Kit as a JAR/POM pair. The owner maintains its code, native tests and implementation governance. [Feedback routing](../feedback/README.md#biblioteci-comune) assigns common defects and consumer inputs to their owners. |
+| Ownership | Rentz consumes Test Kit as a JAR/POM pair. The owner maintains its code, native tests and implementation governance. [Feedback routing](../../feedback/README.md#biblioteci-comune) assigns common defects and consumer inputs to their owners. |
 
 Compare the delivery with the published pair and producer evidence, then qualify it locally. Before promotion, archive the replaced pair and its provenance externally. Use the published binary for consumer tests.
 
@@ -41,7 +41,7 @@ Compare the delivery with the published pair and producer evidence, then qualify
 
 ## Collections and populations
 
-The [PowerShell selector](../../scripts/TestCollections.psm1) reads the [collection registry](../../config/test-collections.json). The standard entry is `regression`. An unknown option, unmatched selector or unexpected XML population stops qualification.
+The [PowerShell selector](../../../scripts/TestCollections.psm1) reads the [collection registry](../../../config/test-collections.json). The standard entry is `regression`. An unknown option, unmatched selector or unexpected XML population stops qualification.
 
 | Collection | Purpose | Stages |
 |---|---|---|
@@ -55,9 +55,9 @@ The [PowerShell selector](../../scripts/TestCollections.psm1) reads the [collect
 .\scripts\run-rentz-components.ps1 -Collection regression
 ```
 
-Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches. [Infrastructure](ATF_Infrastructure.md) allocates staging and external output paths. The [Android JVM launcher](../../scripts/test-rentz-android-jvm.ps1) receives the frozen source.
+Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches. [Infrastructure](../delivery/ATF_Infrastructure.md) allocates staging and external output paths. The [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1) receives the frozen source.
 
-- A [shared executable inventory](../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) feeds classification and selection. It analyzes declared Jupiter forms, including composition, before checking naming conventions. An executable source with an unsupported shape is rejected.
+- A [shared executable inventory](../../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) feeds classification and selection. It analyzes declared Jupiter forms, including composition, before checking naming conventions. An executable source with an unsupported shape is rejected.
 - When a control checks all collections together, the selector builds plans in the requested order from the same Java inventory. Each plan checks its own selection and module membership.
 - Executed classes must match the source-derived selection. Duplicates, empty suites, failures and skipped cases reject qualification.
 - Android JVM has its own XML population and receipt, distinct from Maven tests and native Android runs.
@@ -68,7 +68,7 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 
 ## Reproduce the attested source
 
-[Git attributes](../../.gitattributes) disable text conversion for repository inputs. The same tag delivers identical bytes under either `core.autocrlf` setting. The `source-identity.json` manifest and RAG gates compare actual files by SHA-256. [Two-worktree check](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)
+[Git attributes](../../../.gitattributes) disable text conversion for repository inputs. The same tag delivers identical bytes under either `core.autocrlf` setting. The `source-identity.json` manifest and RAG gates compare actual files by SHA-256. [Two-worktree check](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)
 
 For a tag that predates this policy, start with the original manifest and verify the receipt hash. Create two isolated worktrees from the tag.
 
@@ -103,15 +103,15 @@ Run the second command from the editorial worktree. Use the same artifact store 
 
 - Outputs are `documentation-reconciliation.json` and `documentation-reconciliation.html`.
 - A failed original run or an executable change blocks composition. Archives that predate per-suite receipts retain their historical scope. A new qualification runs its collection on the pinned source.
-- This evidence covers equivalent offline inputs and documentation governance. APK, native Android and promotion each require their exact-commit gate. [Release process](ATF_Release.md)
+- This evidence covers equivalent offline inputs and documentation governance. APK, native Android and promotion each require their exact-commit gate. [Release process](../delivery/ATF_Release.md)
 
 <a id="legăturile-manifestelor-către-teste"></a>
 
 ## Bind manifests to tests
 
-The [rule catalog](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) binds each rule to its implementation and an eligible test declaration. A method reference names its class and method. The method must be declared directly in the expected class and package, with no ambiguous overload.
+The [rule catalog](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) binds each rule to its implementation and an eligible test declaration. A method reference names its class and method. The method must be declared directly in the expected class and package, with no ambiguous overload.
 
-The [syntax verifier](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) delegates Java parsing to J0’s `JavaSourceParser`.
+The [syntax verifier](../../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) delegates Java parsing to J0’s `JavaSourceParser`.
 
 - **Source handling** reads each file once per batch, closes the file manager on failure and rereads the file on the next call. Parsing performs no class generation, annotation processing or test execution.
 - **Rentz policy** checks the two JUnit engines and identifies the rule, file and method in its diagnostic. A syntax error also identifies the source line.
@@ -140,7 +140,7 @@ flowchart LR
 
 </details>
 
-The infrastructure collection owns the [binding regressions](../../atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java), which also verify the current rule and policy manifests. The verifier requires JDK 21. The Android engine has no dependency on it.
+The infrastructure collection owns the [binding regressions](../../../atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java), which also verify the current rule and policy manifests. The verifier requires JDK 21. The Android engine has no dependency on it.
 
 ## Process ownership and fresh captures
 
@@ -153,11 +153,11 @@ The infrastructure collection owns the [binding regressions](../../atf-tests/src
 | Capture | Require fresh XML, a unique remote name and a PNG signature. Retain the native bytes. Visual acceptance has its own evidence. |
 | Secondary error | Keep the primary cause and record cleanup diagnostics separately. |
 
-[Runtime controls](../../atf-tests/tools/test-runtime-controls.ps1) inject the process and lease files. Their test interfaces issue no ADB commands. The [native protocol](ATF_Android.md) describes separate device qualification.
+[Runtime controls](../../../atf-tests/tools/test-runtime-controls.ps1) inject the process and lease files. Their test interfaces issue no ADB commands. The [native protocol](../adapters/ATF_Android.md) describes separate device qualification.
 
 ## Publish and interpret results
 
-The [Reporting adapter](../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) passes evaluated comparisons and the Test Kit verdict to the publisher. Each phase retains its diagnostic and execution duration. The renderer measures publication independently.
+The [Reporting adapter](../../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) passes evaluated comparisons and the Test Kit verdict to the publisher. Each phase retains its diagnostic and execution duration. The renderer measures publication independently.
 
 | Case | Required record |
 |---|---|
@@ -168,24 +168,24 @@ The [Reporting adapter](../../atf-tests/src/test/java/atf/rentz/RentzRulePublica
 
 XML and receipts describe all executed cases. The narrative HTML presents an explicit selection of audited contracts. It does not enumerate every infrastructure probe or simulated deal.
 
-[Components](ATF_Components.md) · [Application lifecycle](ATF_Lifecycle.md) · [Learning](ATF_Learning.md)
+[Components](ATF_Components.md) · [Application lifecycle](../game/ATF_Lifecycle.md) · [Learning](../game/ATF_Learning.md)
 
 <a id="guvernanța-permanentă"></a>
 
 ## Ongoing governance
 
-The infrastructure collection runs these gates on the frozen copy. The [source inventory](../../config/java-source-layout.json) owns exact roots and exclusions. The [document retention policy](../../config/documentation-policy.json) declares the active guides and records Git as the home for retired material.
+The infrastructure collection runs these gates on the frozen copy. The [source inventory](../../../config/java-source-layout.json) owns exact roots and exclusions. The [document retention policy](../../../config/documentation-policy.json) declares the active guides and records Git as the home for retired material.
 
 | Gate | Verified criterion | Boundary |
 |---|---|---|
-| Executable layer | [Annotation resolution](../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) requires one allowed layer per build. It follows qualified forms, composition, ambiguities, cycles and nested Jupiter classes. | The source graph resolves known ancestors, substituted signatures and composed metadata. An unknown external base requires explicit refusal. Jupiter supplies an independent discovery result. |
+| Executable layer | [Annotation resolution](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) requires one allowed layer per build. It follows qualified forms, composition, ambiguities, cycles and nested Jupiter classes. | The source graph resolves known ancestors, substituted signatures and composed metadata. An unknown external base requires explicit refusal. Jupiter supplies an independent discovery result. |
 | Maven ATF | Unit, Component, Integration and E2E markers come from Test Kit. Helpers without executable tests need no marker. | A same-name marker in a different namespace rejects the source. |
 | Gradle JVM | The engine uses the `RentzComponentLayer` test marker with a Jupiter tag. The application uses `AndroidComponentLayer` as JUnit 4 metadata. | Markers belong in test sources. Production code has no ATF or test-classification imports. |
-| Active documents | [Rentz tests](../../atf-tests/src/test/java/atf/rentz/governance/documentation/) apply shared rules for structure, prose, diagrams and links. | The project selects its active documents and preserves snapshot retention rules. |
-| Rule ownership | The [validator manifest](../../config/documentation-validators.json) maps each local test to its declared rules. | The [J0 governance library](../governance/Shared_Governance.md) executes the shared checks. Rentz retains the negative cases and verifies each repair. |
-| Gate changes | The [Git control](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) compares actual differences with an explicit base and [exact controls](../../config/test-change-controls.json). | A change-control decision qualifies the change itself. Product behavior requires separate acceptance. |
+| Active documents | [Rentz tests](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) apply shared rules for structure, prose, diagrams and links. | The project selects its active documents and preserves snapshot retention rules. |
+| Rule ownership | The [validator manifest](../../../config/documentation-validators.json) maps each local test to its declared rules. | The [J0 governance library](../../governance/Shared_Governance.md) executes the shared checks. Rentz retains the negative cases and verifies each repair. |
+| Gate changes | The [Git control](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) compares actual differences with an explicit base and [exact controls](../../../config/test-change-controls.json). | A change-control decision qualifies the change itself. Product behavior requires separate acceptance. |
 
-The [Governance Kit](../../lib/README.Governance.md) admits Maven roots and the declared Android and web roots after the launcher verifies the physical JAR/POM pairs. One syntax-analysis batch per build supplies hierarchy, annotations and collection rows. Separate controls exercise overlapping roots, invalid source and successful recovery after repair.
+The [Governance Kit](../../../lib/README.Governance.md) admits Maven roots and the declared Android and web roots after the launcher verifies the physical JAR/POM pairs. One syntax-analysis batch per build supplies hierarchy, annotations and collection rows. Separate controls exercise overlapping roots, invalid source and successful recovery after repair.
 
 <a id="revizuirea-unei-schimbări-de-test"></a>
 
@@ -203,7 +203,7 @@ The launcher passes the original root explicitly and checks internal links in th
 
 ## Qualified runtime identity
 
-The [classpath inventory](../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) retains entry order and the hashes of each JAR, class and resource in directory entries. A timestamp change leaves byte identity intact. Additions and deletions change the population.
+The [classpath inventory](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) retains entry order and the hashes of each JAR, class and resource in directory entries. A timestamp change leaves byte identity intact. Additions and deletions change the population.
 
 ```mermaid
 flowchart LR
@@ -216,7 +216,7 @@ flowchart LR
 <details>
 <summary>Legend — the descriptor records the qualified bytes</summary>
 
-- The [listener](../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observes the beginning and end of the outer JUnit plan.
+- The [listener](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observes the beginning and end of the outer JUnit plan.
 - A nested execution recorder cannot replace the plan attestation. Test outcomes and binary stability are separate acceptance conditions.
 
 </details>
@@ -225,16 +225,16 @@ flowchart LR
 |---|---|
 | JUnit start and finish | The complete inventories must match. A passing test that changes the classpath invalidates qualification. |
 | Descriptor | References and hashes for the inventory and attestation, a unique token and explicit executable classpath. Missing attestation or an obsolete descriptor requires requalification. |
-| Launch | The [PowerShell verifier](../../scripts/RuntimeQualification.psm1) independently checks bytes and population before the command and after execution. It uses the previously recorded expectation. |
+| Launch | The [PowerShell verifier](../../../scripts/RuntimeQualification.psm1) independently checks bytes and population before the command and after execution. It uses the previously recorded expectation. |
 | Paths | Require absolute entries, preserve order and reject empty entries, duplicates, missing resources or linked paths. |
 | Surefire metadata | Remove the reported trailing separator only after checking the actual classloader roots. An extra implicit working directory rejects qualification. The runtime command has no empty entries. |
 | Scope | Checks run at protocol boundaries in an owned workspace with a leased cache. They do not isolate files from a hostile process that rewrites them. |
 
-The [components](../../atf-tests/src/test/java/atf/rentz/governance/runtime/) exercise capture and the listener in a separate JVM. [Launcher controls](../../atf-tests/tools/test-qualified-runtime.ps1) retain a valid neighbor while varying a helper, resource, JAR, population, order and references. They require no game or emulator.
+The [components](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/) exercise capture and the listener in a separate JVM. [Launcher controls](../../../atf-tests/tools/test-qualified-runtime.ps1) retain a valid neighbor while varying a helper, resource, JAR, population, order and references. They require no game or emulator.
 
 ## Executable source inventory
 
-The test module owns the [JDK parser](../../atf-tests/src/main/java/atf/rentz/discovery/), whose bootstrap requires no JUnit or Android runtime. The [PowerShell bridge](../../scripts/TestSourceInventory.psm1) compiles its local entry point and helpers against the pinned Governance Kit and Core in a registered workspace. It verifies their bytes before reuse and queries the selected frozen sources.
+The test module owns the [JDK parser](../../../atf-tests/src/main/java/atf/rentz/discovery/), whose bootstrap requires no JUnit or Android runtime. The [PowerShell bridge](../../../scripts/TestSourceInventory.psm1) compiles its local entry point and helpers against the pinned Governance Kit and Core in a registered workspace. It verifies their bytes before reuse and queries the selected frozen sources.
 
 - Declared Maven modules determine Maven membership. Hard-coded Android paths cannot define Maven exclusions.
 - Helpers, comments, literals and annotation types do not become suites.
@@ -244,14 +244,14 @@ The test module owns the [JDK parser](../../atf-tests/src/main/java/atf/rentz/di
 - Composed metadata follows declared inheritance. Interfaces follow the contract checked against Jupiter. Unknown external bases require an explicit decision before a class can be treated as a helper.
 - Reconcile the selected population with actual XML. Missing, extra, empty or skipped cases cannot qualify a run.
 
-The [discovery controls](../../atf-tests/tools/test-test-discovery.ps1) and the [layer gate](../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) use the same source inventory.
+The [discovery controls](../../../atf-tests/tools/test-test-discovery.ps1) and the [layer gate](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) use the same source inventory.
 
 ### Explicit hierarchy boundaries
 
 | Boundary | Contract and check |
 |---|---|
-| Sources and roles | The [layout](../../config/java-source-layout.json) separates main, test and build ownership. Production sources may have external ancestors. A suite that depends on their hierarchy requires a resolved model. |
-| External non-test interfaces | `externalNonTestBases` is an exact, reviewed declaration. The [qualified JAR check](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java) requires interfaces with no test methods and verifies the external marker contract. |
+| Sources and roles | The [layout](../../../config/java-source-layout.json) separates main, test and build ownership. Production sources may have external ancestors. A suite that depends on their hierarchy requires a resolved model. |
+| External non-test interfaces | `externalNonTestBases` is an exact, reviewed declaration. The [qualified JAR check](../../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java) requires interfaces with no test methods and verifies the external marker contract. |
 | Platform | Resolution can read JDK metadata through the platform classloader without initializing or loading application classes. |
 | Overrides and composition | The same fixture sources are analyzed, compiled in an isolated workspace and discovered independently by Jupiter. |
 | Unknown type or cycle | Reject before selection. The compiler checks semantic type validity. The actual XML population verifies execution. Other test engines require an adapter and their own evidence. |
@@ -266,9 +266,9 @@ Selected class → superclass chain → executable Nested containers
                          Surefire XML → suites and case owners
 ```
 
-The [inventory](../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) keeps the selected class name separate from the binary names of containers. Jupiter executes inherited instance containers even when the declaring ancestor is abstract. A static class annotated with `Nested` is outside this projection.
+The [inventory](../../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) keeps the selected class name separate from the binary names of containers. Jupiter executes inherited instance containers even when the declaring ancestor is abstract. A static class annotated with `Nested` is outside this projection.
 
-The [population gate](../../scripts/TestCollections.psm1) checks suite lists and the case owners in `testcase` elements for nested groups. The outer class XML may contain zero cases while an inner container XML holds the cases. A binary class shared by multiple selected roots blocks qualification because Surefire cannot attribute each case independently to its root.
+The [population gate](../../../scripts/TestCollections.psm1) checks suite lists and the case owners in `testcase` elements for nested groups. The outer class XML may contain zero cases while an inner container XML holds the cases. A binary class shared by multiple selected roots blocks qualification because Surefire cannot attribute each case independently to its root.
 
 | Report | Validation |
 |---|---|

@@ -19,7 +19,7 @@ The ATF verifies the game engine and its platform adapters in separate layers: o
 | TeaVM 0.15.0 | Compiles the Java adapter for the static browser edition. | [TeaVM dependencies](atf-ui-browser/pages/teavm-dependencies.xml) · [Browser adapter](atf-ui-browser/README.md) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Jupiter covers the engine and Maven ATF; Android app JVM tests use JUnit 4. | [Maven versions](pom.xml) · [Engine](rentz-lab-app/game-core/build.gradle) · [App](rentz-lab-app/app/build.gradle) |
 | ATF Reporting 1.0.0-j27 · ExtentReports 5.1.2 | Publishes auditable HTML reports for selected collections; individual unit tests are not automatically presented as Extent reports. | [Reporting contract](lib/README.Reporting.md) · [Library POM](lib/atf-reporting-1.0.0-j27.pom) |
-| PowerShell 7 | Coordinates isolated collections, infrastructure qualification, and the release RAG. | [Component runner](scripts/run-rentz-components.ps1) · [Release RAG runner](scripts/run-release-rag.ps1) · [Infrastructure](docs/rentz/ATF_Infrastructure.md) |
+| PowerShell 7 | Coordinates isolated collections, infrastructure qualification, and the release RAG. | [Component runner](scripts/run-rentz-components.ps1) · [Release RAG runner](scripts/run-release-rag.ps1) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md) |
 
 These values summarize the current build declarations. The linked POMs, Gradle files, and manifests remain the sources of truth.
 
@@ -67,7 +67,7 @@ flowchart LR
 | [UI library · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
 | [Reference app](rentz-reference/README.md) | Observation of the original app and provenance of the rules. |
 
-`config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `release` keeps the current edition catalog. [Configuration and traceability](docs/rentz/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/ATF_Infrastructure.md)
+`config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `release` keeps the current edition catalog. [Configuration and traceability](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md)
 
 ## Verification and delivery
 
@@ -90,26 +90,26 @@ flowchart LR
 
 </details>
 
-Maven regression and Android JVM checks run from the project root in PowerShell 7 with JDK 21 and the prepared environment. Each run keeps its evidence in a dedicated workspace. [Environment setup](docs/rentz/ATF_Infrastructure.md#creare-și-verificare)
+Maven regression and Android JVM checks run from the project root in PowerShell 7 with JDK 21 and the prepared environment. Each run keeps its evidence in a dedicated workspace. [Environment setup](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare)
 
 ```powershell
 .\scripts\run-rentz-components.ps1
 ```
 
-- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/ATF_TestingStrategy.md) · [Executable test map](docs/rentz/ATF_ExecutableTests.md) · [Consumer qualification](docs/rentz/ATF_Qualification.md)
+- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/verification/ATF_TestingStrategy.md) · [Executable test map](docs/rentz/verification/ATF_ExecutableTests.md) · [Consumer qualification](docs/rentz/verification/ATF_Qualification.md)
 - **Android release path.** 3 complete hands, with Rentz first.
-- **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/ATF_Release.md)
+- **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/delivery/ATF_Release.md)
 
 ## Documentation
 
 [Shared governance](docs/governance/Shared_Governance.md) explains the binary mechanisms, local policy and original native acceptance.
 
 - [Rentz documentation map](docs/README.md)
-- [Offline evaluation of AI players](docs/rentz/ATF_Learning.md)
+- [Offline evaluation of AI players](docs/rentz/game/ATF_Learning.md)
 - [Rentz Lab 0.34.0 edition documentation](release/0.34.0/README.md)
 - [Edition catalog](release/README.md)
 - [Active feedback](docs/feedback/README.md)
 
 ## First game
 
-Open **New game**, choose the number of players and difficulty, then select a sub-game when your turn comes. **How to play** explains the objectives, and **Continue game** reopens the saved session. [Rules and scoring](docs/rentz/ATF_Rules.md)
+Open **New game**, choose the number of players and difficulty, then select a sub-game when your turn comes. **How to play** explains the objectives, and **Continue game** reopens the saved session. [Rules and scoring](docs/rentz/game/ATF_Rules.md)
