@@ -52,7 +52,7 @@ Consumatorul fixează Card Table Browser 0.6. [Receipt-ul curent](lib/browser-bu
 | Secvența Rentz | Adaptorul cere banda liberă și dezactivează poziționarea unei cărți per loc. Punctele sloturilor goale și rangurile de deschidere ne jucate se centrează în indexul vizibil; rangul și simbolul cărților depuse rămân în colțul indexului, la fel ca în APK. | Ancore comune neschimbate; aceeași regulă de aliniere este verificată în adaptorul Android și DOM/CSS pentru 3–6 locuri. |
 | Fereastra Realizări | Corpul listei WEB derulează înăuntrul dialogului când detaliile depășesc înălțimea vizibilă; antetul, paginarea și închiderea rămân în dialog. APK-ul folosește lista și detaliul derulabil din componenta comună. | Contractul CSS și clasele DOM sunt verificate în componente; preview-ul WEB verifică vizual detalii extinse fără decuparea comenzilor. |
 
-Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri cu levate, la aceeași fereastră și scară de font. Numărul de locuri schimbă sloturile, nu scara feței; ferestrele foarte scunde păstrează în Android adaptarea explicită la bugetul măsurat. [Integrarea nativă](../docs/rentz/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
+Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri cu levate, la aceeași fereastră și scară de font. Numărul de locuri schimbă sloturile, nu scara feței; ferestrele foarte scunde păstrează în Android adaptarea explicită la bugetul măsurat. [Integrarea nativă](../docs/rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
 
 `RentzText` conține vocabularul portabil al jocului. `RentzUiText` îl adaptează la dialogurile native; browserul compilează modelul portabil fără clase Android. Istoricul păstrează aceeași paletă și același separator, iar măsurătorile simulate verifică ferestre compacte, înalte și font mărit; rasterizarea și gesturile se califică separat pe platformă.
 
@@ -254,4 +254,4 @@ JAR-ul de teste livrează `menu-history-contract.mjs`, iar `verify-menu-history.
 - Testul deschide panoul, verifică încadrarea și confirmă închiderea și callback-ul fiecărei rute.
 - Profilurile WEB acoperă lățimi de 280, 414 și 760 px, cu text-rădăcină de 16 și 24 px.
 - `rentz.css` limitează numai lățimea panoului comun pentru a-l păstra în viewport la text mărit.
-Rutele și suspendarea AI rămân în adaptoare. [Contractul comun și limitele native](../docs/rentz/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) separă componentele de acceptanța unui APK publicat.
+Rutele și suspendarea AI rămân în adaptoare. [Contractul comun și limitele native](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) separă componentele de acceptanța unui APK publicat.

@@ -19,4 +19,4 @@ Pentru un raport original, combină rădăcina din `qualification.evidenceRoot` 
 
 Catalogul surselor păstrează numai ultima ediție calificată; tagurile istorice și dovezile de audit sunt arhivate separat.
 
-[Procesul livrării](../docs/rentz/ATF_Release.md) · [Calificarea componentelor](../docs/rentz/ATF_Qualification.md)
+[Procesul livrării](../docs/rentz/delivery/ATF_Release.md) · [Calificarea componentelor](../docs/rentz/verification/ATF_Qualification.md)

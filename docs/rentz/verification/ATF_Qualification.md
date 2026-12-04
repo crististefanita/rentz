@@ -25,19 +25,19 @@ flowchart LR
 
 | Control | Sursă și limită |
 |---|---|
-| Suprafață declarată | [Politica adopției](../../config/library-adoption.json) cere cele șase biblioteci și ghidurile admise; [proveniența](../../config/library-provenance.json) deține identitățile și originea. |
+| Suprafață declarată | [Politica adopției](../../../config/library-adoption.json) cere cele șase biblioteci și ghidurile admise; [proveniența](../../../config/library-provenance.json) deține identitățile și originea. |
 | Pereche fizică | Versiunea din POM-ul rădăcină, coordonata publicată, hash-urile JAR/POM și POM-ul încorporat trebuie să corespundă. |
 | Coeziune binară | O versiune per bibliotecă, fără repository imbricat, implementări sursă paralele, surse Java în JAR sau clase străine bibliotecii. |
 | Originea clasei | `CodeSource` trebuie să fie un JAR ale cărui octeți corespund perechii declarate; prezența numelui clasei nu este suficientă. |
-| Contract consumat | [Componentele binare](../../atf-tests/src/test/java/atf/rentz/libraries/) verifică JSON și URL, politica Console, catalogul Mock și refuzurile de integritate. |
+| Contract consumat | [Componentele binare](../../../atf-tests/src/test/java/atf/rentz/libraries/) verifică JSON și URL, politica Console, catalogul Mock și refuzurile de integritate. |
 | Reporting | Adaptorul de test și inspectorul public confruntă Extent și fallback cu o populație declarată, verdicturi și comparații independente. |
-| Responsabilitate | Test Kit este consumat prin JAR/POM; codul, nativele și guvernanța implementării rămân la owner; [rutarea feedback-ului](../feedback/README.md#biblioteci-comune) separă defectele comune de intrările consumatorului. |
+| Responsabilitate | Test Kit este consumat prin JAR/POM; codul, nativele și guvernanța implementării rămân la owner; [rutarea feedback-ului](../../feedback/README.md#biblioteci-comune) separă defectele comune de intrările consumatorului. |
 
 Livrarea se compară cu perechea publicată și dovada producătorului, apoi primește acceptanță locală. Perechea înlocuită și proveniența ei se arhivează extern înaintea promovării; nu se reconstruiește biblioteca vecină pentru a satisface testele consumatorului.
 
 ## Colecții și populații
 
-[Registrul colecțiilor](../../config/test-collections.json) este interpretat de [selectorul PowerShell](../../scripts/TestCollections.psm1). Intrarea standard este `regression`; o opțiune necunoscută, un selector fără țintă sau o populație XML diferită opresc calificarea.
+[Registrul colecțiilor](../../../config/test-collections.json) este interpretat de [selectorul PowerShell](../../../scripts/TestCollections.psm1). Intrarea standard este `regression`; o opțiune necunoscută, un selector fără țintă sau o populație XML diferită opresc calificarea.
 
 | Colecție | Scop | Etape |
 |---|---|---|
@@ -51,9 +51,9 @@ Livrarea se compară cu perechea publicată și dovada producătorului, apoi pri
 .\scripts\run-rentz-components.ps1 -Collection regression
 ```
 
-Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite. [Infrastructura](ATF_Infrastructure.md) alocă staging-ul și ieșirile externe; [lansatorul Android JVM](../../scripts/test-rentz-android-jvm.ps1) primește sursa înghețată, nu o altă versiune live.
+Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite. [Infrastructura](../delivery/ATF_Infrastructure.md) alocă staging-ul și ieșirile externe; [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1) primește sursa înghețată, nu o altă versiune live.
 
-- Un [inventar executabil comun](../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) alimentează clasificarea și selecția. Formele Jupiter declarate, inclusiv compoziția, sunt analizate înaintea convenției de nume; o sursă executabilă neconformă este refuzată explicit.
+- Un [inventar executabil comun](../../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) alimentează clasificarea și selecția. Formele Jupiter declarate, inclusiv compoziția, sunt analizate înaintea convenției de nume; o sursă executabilă neconformă este refuzată explicit.
 - Când controlul verifică toate colecțiile simultan, selectorul construiește planurile în ordinea cerută din același inventar Java. Fiecare plan validează selecția și apartenența la module.
 - Clasele executate trebuie să coincidă cu selecția derivată din sursă; dublurile, suitele goale, eșecurile și skip-urile refuză calificarea.
 - Android JVM păstrează propria populație XML și receipt; nu este raportat drept test Maven sau execuție Android nativă.
@@ -62,7 +62,7 @@ Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven,
 
 ## Reproducerea sursei atestate
 
-[Atributele Git](../../.gitattributes) dezactivează conversia text pentru intrările din repository. Același tag livrează aceiași octeți indiferent de `core.autocrlf`. Manifestul `source-identity.json` și porțile RAG confruntă fișierele efective prin SHA-256. [Proba cu două worktree-uri](../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)
+[Atributele Git](../../../.gitattributes) dezactivează conversia text pentru intrările din repository. Același tag livrează aceiași octeți indiferent de `core.autocrlf`. Manifestul `source-identity.json` și porțile RAG confruntă fișierele efective prin SHA-256. [Proba cu două worktree-uri](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)
 
 Pentru un tag anterior acestei politici, porniți de la manifestul original și confirmați SHA-256 din receipt. Creați două worktree-uri izolate ale tagului.
 
@@ -95,13 +95,13 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 
 - Rezultatele sunt `documentation-reconciliation.json` și `documentation-reconciliation.html`.
 - Un rezultat original eșuat sau o diferență executabilă blochează compoziția. Arhivele dinaintea receipt-ului pe suite rămân dovezi istorice. Pentru o calificare nouă, rulează colecția pe sursa fixată.
-- Această dovadă acoperă echivalența intrărilor offline și guvernanța documentelor. Pentru APK, Android nativ și promovare rămân aplicabile porțile pe commit exact. [Procesul de release](ATF_Release.md)
+- Această dovadă acoperă echivalența intrărilor offline și guvernanța documentelor. Pentru APK, Android nativ și promovare rămân aplicabile porțile pe commit exact. [Procesul de release](../delivery/ATF_Release.md)
 
 ## Legăturile manifestelor către teste
 
-[Catalogul regulilor](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) leagă fiecare regulă de implementare și de o declarație de test eligibilă. Referința metodei are forma clasei și a numelui ei; metoda trebuie să fie declarată direct, fără supraîncărcare ambiguă, în clasa și pachetul așteptate.
+[Catalogul regulilor](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) leagă fiecare regulă de implementare și de o declarație de test eligibilă. Referința metodei are forma clasei și a numelui ei; metoda trebuie să fie declarată direct, fără supraîncărcare ambiguă, în clasa și pachetul așteptate.
 
-[Verificatorul sintactic](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) deleagă analiza Java către `JavaSourceParser` din biblioteca J0.
+[Verificatorul sintactic](../../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) deleagă analiza Java către `JavaSourceParser` din biblioteca J0.
 
 - **Prelucrarea sursei** citește fiecare fișier o singură dată în lot, închide managerul de fișiere la eroare și recitește fișierul la apelul următor. Analiza nu generează clase, nu procesează adnotări și nu execută teste.
 - **Politica Rentz** verifică cele două motoare JUnit și identifică regula, fișierul și metoda în diagnostic. O eroare de sintaxă indică și linia sursă.
@@ -130,7 +130,7 @@ flowchart LR
 
 </details>
 
-[Regresiile legăturilor](../../atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java) aparțin colecției de infrastructură și validează și manifestele curente de reguli și politici. JDK 21 este precondiție a verificatorului; motorul Android nu primește această dependență.
+[Regresiile legăturilor](../../../atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java) aparțin colecției de infrastructură și validează și manifestele curente de reguli și politici. JDK 21 este precondiție a verificatorului; motorul Android nu primește această dependență.
 
 ## Proces și captură proaspătă
 
@@ -143,11 +143,11 @@ flowchart LR
 | Captură | XML nou, nume remote unic și semnătură PNG; octeții nativi sunt păstrați. Aceste verificări nu înlocuiesc acceptanța vizuală. |
 | Eroare secundară | Închiderea nu înlocuiește cauza principală; diagnosticul de cleanup se păstrează separat. |
 
-[Controalele runtime](../../atf-tests/tools/test-runtime-controls.ps1) injectează procesul și fișierele rezervării. Porturile de test nu trimit comenzi ADB; [protocolul nativ](ATF_Android.md) păstrează calificarea pe dispozitiv separat.
+[Controalele runtime](../../../atf-tests/tools/test-runtime-controls.ps1) injectează procesul și fișierele rezervării. Porturile de test nu trimit comenzi ADB; [protocolul nativ](../adapters/ATF_Android.md) păstrează calificarea pe dispozitiv separat.
 
 ## Publicare și interpretare
 
-[Adaptorul Reporting](../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) transmite comparațiile deja evaluate și verdictul Kitului. Faza păstrează diagnosticul și durata execuției; rendererul măsoară publicarea separat.
+[Adaptorul Reporting](../../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) transmite comparațiile deja evaluate și verdictul Kitului. Faza păstrează diagnosticul și durata execuției; rendererul măsoară publicarea separat.
 
 | Probă | Ce trebuie păstrat |
 |---|---|
@@ -158,22 +158,22 @@ flowchart LR
 
 XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ rămâne o selecție explicită de contracte auditate, fără a pretinde că publică fiecare probă de infrastructură sau fiecare distribuire virtuală.
 
-[Componente](ATF_Components.md) · [Lifecycle aplicație](ATF_Lifecycle.md) · [Învățare](ATF_Learning.md)
+[Componente](ATF_Components.md) · [Lifecycle aplicație](../game/ATF_Lifecycle.md) · [Învățare](../game/ATF_Learning.md)
 
 ## Guvernanța permanentă
 
-Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [politica de retenție](../../config/documentation-policy.json) declară ghidurile active și cere păstrarea materialelor retrase în Git.
+Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [politica de retenție](../../../config/documentation-policy.json) declară ghidurile active și cere păstrarea materialelor retrase în Git.
 
 | Poartă | Criteriu verificat | Frontieră |
 |---|---|---|
-| Nivel executabil | [Rezolvarea adnotărilor](../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) cere un singur nivel permis per build; urmărește forme calificate, compoziție, ambiguități, cicluri și clase Jupiter imbricate. | Graful sursei rezolvă strămoșii cunoscuți, semnăturile substituite și metadatele compuse; baza externă necunoscută cere refuz explicit. Jupiter rămâne oracol independent. |
+| Nivel executabil | [Rezolvarea adnotărilor](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) cere un singur nivel permis per build; urmărește forme calificate, compoziție, ambiguități, cicluri și clase Jupiter imbricate. | Graful sursei rezolvă strămoșii cunoscuți, semnăturile substituite și metadatele compuse; baza externă necunoscută cere refuz explicit. Jupiter rămâne oracol independent. |
 | Maven ATF | Markerii Unit, Component, Integration și E2E provin din Kit. Clasele ajutătoare fără teste executabile nu cer marker. | Un marker din alt namespace cu același nume nu califică sursa. |
 | Gradle JVM | Motorul folosește markerul de test RentzComponentLayer cu tag Jupiter; aplicația folosește AndroidComponentLayer ca metadată JUnit 4. | Markerii sunt exclusiv în sursele de test. Producția nu importă ATF sau clasificarea de test. |
-| Documente active | [Testele Rentz](../../atf-tests/src/test/java/atf/rentz/governance/documentation/) aplică regulile comune pentru structură, proză, diagrame și linkuri. | Proiectul selectează documentele active și păstrează regulile de retenție a instantaneelor. |
-| Identitatea regulilor | [Manifestul validatorilor](../../config/documentation-validators.json) asociază fiecare test local cu regulile declarate. | [Biblioteca publicată de J0](../governance/Shared_Governance.md) execută verificările comune. Rentz păstrează cazurile negative și verifică remedierea. |
-| Schimbarea porților | [Controlul Git](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) confruntă diferențele reale cu baza explicită și [controalele exacte](../../config/test-change-controls.json). | Controlul unei schimbări nu este acceptanța comportamentului produsului. |
+| Documente active | [Testele Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) aplică regulile comune pentru structură, proză, diagrame și linkuri. | Proiectul selectează documentele active și păstrează regulile de retenție a instantaneelor. |
+| Identitatea regulilor | [Manifestul validatorilor](../../../config/documentation-validators.json) asociază fiecare test local cu regulile declarate. | [Biblioteca publicată de J0](../../governance/Shared_Governance.md) execută verificările comune. Rentz păstrează cazurile negative și verifică remedierea. |
+| Schimbarea porților | [Controlul Git](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) confruntă diferențele reale cu baza explicită și [controalele exacte](../../../config/test-change-controls.json). | Controlul unei schimbări nu este acceptanța comportamentului produsului. |
 
-[Governance Kit](../../lib/README.Governance.md) admite rădăcinile Maven și pe cele declarate pentru Android și Web. Încărcarea din lansator verifică perechile JAR/POM, iar un singur lot sintactic pe build furnizează ierarhia, adnotările și rândurile colecției. Probe separate verifică rădăcinile suprapuse, sursa invalidă și revenirea după remediere.
+[Governance Kit](../../../lib/README.Governance.md) admite rădăcinile Maven și pe cele declarate pentru Android și Web. Încărcarea din lansator verifică perechile JAR/POM, iar un singur lot sintactic pe build furnizează ierarhia, adnotările și rândurile colecției. Probe separate verifică rădăcinile suprapuse, sursa invalidă și revenirea după remediere.
 
 ### Revizuirea unei schimbări de test
 
@@ -187,7 +187,7 @@ Lansatorul transmite rădăcina originală explicit. Linkurile interne se verifi
 
 ## Identitatea runtime-ului calificat
 
-[Inventarul classpath-ului](../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) păstrează ordinea intrărilor și hash-ul fiecărui JAR, fiecărei clase și resurse din directoare. Schimbarea datei unui fișier nu schimbă identitatea octeților; adăugarea și ștergerea sunt schimbări de populație.
+[Inventarul classpath-ului](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) păstrează ordinea intrărilor și hash-ul fiecărui JAR, fiecărei clase și resurse din directoare. Schimbarea datei unui fișier nu schimbă identitatea octeților; adăugarea și ștergerea sunt schimbări de populație.
 
 ```mermaid
 flowchart LR
@@ -200,7 +200,7 @@ flowchart LR
 <details>
 <summary>Legendă: descriptorul păstrează octeții calificați, nu îi redefinește</summary>
 
-- [Listenerul](../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
+- [Listenerul](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
 - Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.
 
 </details>
@@ -209,16 +209,16 @@ flowchart LR
 |---|---|
 | Început și sfârșit JUnit | Același inventar complet; un test trecut care schimbă classpath-ul nu produce o calificare validă. |
 | Descriptor | Referințe și hash-uri către inventar și atestare, token unic și classpath executabil explicit. Lipsa atestării sau un descriptor vechi cere recalificare. |
-| Lansare | [Verificatorul PowerShell](../../scripts/RuntimeQualification.psm1) confruntă independent octeții și populația, înaintea comenzii și după execuție. Nu generează așteptarea din runtime-ul găsit după schimbare. |
+| Lansare | [Verificatorul PowerShell](../../../scripts/RuntimeQualification.psm1) confruntă independent octeții și populația, înaintea comenzii și după execuție. Nu generează așteptarea din runtime-ul găsit după schimbare. |
 | Căi | Intrări absolute, fără elemente goale, duplicate, resurse lipsă sau linkuri fizice; ordinea este păstrată. |
 | Metadata Surefire | Separatorul final raportat este eliminat numai după confruntarea rădăcinilor efective ale classloaderului. Un director de lucru implicit suplimentar refuză calificarea; comanda runtime nu conține intrări goale. |
 | Limită | Verificare la granițele protocolului, în workspace deținut și cu cache rezervat; nu este un sandbox împotriva unui proces ostil care rescrie fișiere. |
 
-[Componentele](../../atf-tests/src/test/java/atf/rentz/governance/runtime/) verifică atât capturarea, cât și listenerul într-un JVM separat. [Controalele lansatorului](../../atf-tests/tools/test-qualified-runtime.ps1) păstrează vecinul valid și modificări de helper, resursă, JAR, populație, ordine și referințe, fără pornirea jocului sau a emulatorului.
+[Componentele](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/) verifică atât capturarea, cât și listenerul într-un JVM separat. [Controalele lansatorului](../../../atf-tests/tools/test-qualified-runtime.ps1) păstrează vecinul valid și modificări de helper, resursă, JAR, populație, ordine și referințe, fără pornirea jocului sau a emulatorului.
 
 ## Inventarul sursei executabile
 
-[Parserul JDK](../../atf-tests/src/main/java/atf/rentz/discovery/) este o capabilitate a modulului de testare, fără JUnit sau Android în bootstrap. [Puntea PowerShell](../../scripts/TestSourceInventory.psm1) compilează numai parserul într-un workspace înregistrat, verifică octeții săi la reutilizare și interoghează sursele înghețate ale selecției.
+[Parserul JDK](../../../atf-tests/src/main/java/atf/rentz/discovery/) este o capabilitate a modulului de testare, fără JUnit sau Android în bootstrap. [Puntea PowerShell](../../../scripts/TestSourceInventory.psm1) compilează numai parserul într-un workspace înregistrat, verifică octeții săi la reutilizare și interoghează sursele înghețate ale selecției.
 
 - Apartenența Maven provine din modulele declarate; o cale Android fixă nu decide excluderea din Maven.
 - Clasele ajutătoare, comentariile, literalii și tipurile de adnotare nu devin suite.
@@ -228,14 +228,14 @@ flowchart LR
 - Metadatele compuse respectă moștenirea declarată; interfețele urmează contractul verificat cu Jupiter. O bază externă necunoscută nu devine automat helper.
 - Populația selectată se confruntă în continuare cu XML-urile reale; cazurile lipsă, suplimentare, goale sau omise nu pot califica rularea.
 
-[Controalele de descoperire](../../atf-tests/tools/test-test-discovery.ps1) folosesc aceeași capabilitate ca [poarta nivelurilor](../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java), nu o expresie regulată paralelă.
+[Controalele de descoperire](../../../atf-tests/tools/test-test-discovery.ps1) folosesc aceeași capabilitate ca [poarta nivelurilor](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java), nu o expresie regulată paralelă.
 
 ### Frontiere explicite ale ierarhiei
 
 | Frontieră | Contract și verificare |
 |---|---|
-| Surse și roluri | [Layout-ul](../../config/java-source-layout.json) separă main, test și apartenența la build; sursele de producție pot avea strămoși externi, dar o suită care depinde de acea ierarhie trebuie rezolvată. |
-| Interfețe externe fără teste | Lista exactă externalNonTestBases este o declarație revizuită, nu o excludere de fișiere. [Proba pe JAR-urile calificate](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java) cere interfețe fără metode de test și confruntă contractul markerilor externi. |
+| Surse și roluri | [Layout-ul](../../../config/java-source-layout.json) separă main, test și apartenența la build; sursele de producție pot avea strămoși externi, dar o suită care depinde de acea ierarhie trebuie rezolvată. |
+| Interfețe externe fără teste | Lista exactă externalNonTestBases este o declarație revizuită, nu o excludere de fișiere. [Proba pe JAR-urile calificate](../../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java) cere interfețe fără metode de test și confruntă contractul markerilor externi. |
 | Platformă | Rezolvarea poate consulta metadatele JDK prin classloaderul platformei, fără inițializarea ori încărcarea claselor aplicației. |
 | Override și compoziție | Aceleași surse de fixture sunt analizate și compilate într-un spațiu propriu, apoi descoperite de Jupiter; parserul nu își definește singur rezultatul așteptat. |
 | Necunoscut sau ciclu | Refuz înaintea selecției. Tipurile corecte semantic și execuția efectivă rămân verificate de compilator și de populația XML. Alte motoare de test cer un adaptor și probe proprii. |
@@ -250,9 +250,9 @@ Clasă selectată → lanțul superclaselor → containere Nested executabile
                          XML Surefire → suite și proprietarii cazurilor
 ```
 
-[Inventarul](../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) păstrează separat numele clasei selectate și numele binare ale containerelor. Jupiter execută containerele de instanță moștenite și când strămoșul care le declară este abstract. Un container static adnotat Nested nu intră în această proiecție.
+[Inventarul](../../../atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java) păstrează separat numele clasei selectate și numele binare ale containerelor. Jupiter execută containerele de instanță moștenite și când strămoșul care le declară este abstract. Un container static adnotat Nested nu intră în această proiecție.
 
-[Poarta populației](../../scripts/TestCollections.psm1) confruntă lista suitelor și clasele din elementele testcase pentru grupurile imbricate. Un XML al clasei exterioare poate avea zero cazuri, iar cazurile pot apărea grupate în XML-ul unui container interior. O clasă binară comună mai multor rădăcini selectate oprește calificarea, deoarece raportul Surefire nu poate atribui independent cazurile fiecărei rădăcini.
+[Poarta populației](../../../scripts/TestCollections.psm1) confruntă lista suitelor și clasele din elementele testcase pentru grupurile imbricate. Un XML al clasei exterioare poate avea zero cazuri, iar cazurile pot apărea grupate în XML-ul unui container interior. O clasă binară comună mai multor rădăcini selectate oprește calificarea, deoarece raportul Surefire nu poate atribui independent cazurile fiecărei rădăcini.
 
 | Raport | Validare |
 |---|---|

@@ -17,7 +17,7 @@
 
 ## Integrare
 
-1. Folosiți un workspace izolat admis de [infrastructura proiectului](../docs/rentz/ATF_Infrastructure.md).
+1. Folosiți un workspace izolat admis de [infrastructura proiectului](../docs/rentz/delivery/ATF_Infrastructure.md).
 2. Instalați perechile fizice în repository-ul Maven privat selectat.
 3. Declarați dependențele în modulul apelant și folosiți același JDK/repository pentru importul IDE.
 
@@ -50,7 +50,7 @@ Folosiți coordonata/versiunea POM-ului independent. Suportul din sursele main n
 
 - Păstrați o pereche JAR/POM selectată per bibliotecă, acest index și cele șase ghiduri direct în `lib`.
 - POM-ul rădăcină selectează versiunile; [proveniența](../config/library-provenance.json) leagă octeții fizici și originea.
-- [Poarta adopției](../docs/rentz/ATF_Qualification.md#poarta-bibliotecilor) verifică perechile fizice și clasele încărcate efectiv.
+- [Poarta adopției](../docs/rentz/verification/ATF_Qualification.md#poarta-bibliotecilor) verifică perechile fizice și clasele încărcate efectiv.
 - Calificarea producătorului și acceptanța Rentz sunt separate. Recalcularea hash-ului arhivei nu poate ascunde un POM încorporat diferit.
 
 <a id="alegerea-verificării-minime"></a>

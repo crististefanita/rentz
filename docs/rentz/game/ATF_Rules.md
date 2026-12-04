@@ -119,9 +119,9 @@ Efectele asului, cărții minime și pasul fără continuare sunt declarate de a
 
 ## Punctaj și siguranță numerică
 
-[Profilul tipizat](../../config/rentz-score-profiles.yaml) declară penalizările, recompensele și câte o grilă de sosire pentru fiecare mărime a mesei. Profilul este `LABORATORY_ONLY`. Valorile preset-urilor originale „Classic” și „Traditional” rămân neconfirmate.
+[Profilul tipizat](../../../config/rentz-score-profiles.yaml) declară penalizările, recompensele și câte o grilă de sosire pentru fiecare mărime a mesei. Profilul este `LABORATORY_ONLY`. Valorile preset-urilor originale „Classic” și „Traditional” rămân neconfirmate.
 
-[Observațiile parțiale](../../config/rentz-reference-observations.yaml) păstrează separat magnitudinile vizibile în capturile oficiale pentru patru jucători:
+[Observațiile parțiale](../../../config/rentz-reference-observations.yaml) păstrează separat magnitudinile vizibile în capturile oficiale pentru patru jucători:
 
 | Contribuție | Valoare afișată | Limită |
 |---|---:|---|
@@ -172,6 +172,6 @@ Manifestul YAML descrie regulile și certitudinea lor; profilul de scor conține
 
 Invarianta este `cărți rămase în mâini + cărți jucate = pachet activ`. O mână închisă anticipat păstrează cărți nejucate; acestea nu primesc automat puncte și nu intră artificial în levata câștigătoare.
 
-Profilul de bază nu implementează Totale plus, sub-jocuri dezactivate, refuzul distribuirii sau o alegere finală obligatoriu pe nevăzute. [Feedback-ul](../feedback/ATF_Rentz.md) păstrează aceste diferențe, fără import implicit din altă variantă.
+Profilul de bază nu implementează Totale plus, sub-jocuri dezactivate, refuzul distribuirii sau o alegere finală obligatoriu pe nevăzute. [Feedback-ul](../../feedback/ATF_Rentz.md) păstrează aceste diferențe, fără import implicit din altă variantă.
 
-[Componente](ATF_Components.md) · [Surse](ATF_RuleSources.md) · [Motor](../../rentz-lab-app/game-core/README.md) · [Transferul mecanismului](ATF_Transfer.md#aplicare-la-holdem)
+[Componente](../verification/ATF_Components.md) · [Surse](ATF_RuleSources.md) · [Motor](../../../rentz-lab-app/game-core/README.md) · [Transferul mecanismului](../delivery/ATF_Transfer.md#aplicare-la-holdem)

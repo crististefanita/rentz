@@ -45,4 +45,4 @@ Grila prezintă câte un rând pentru fiecare mână confirmată. Coloana din st
 - În ajutor, un loc existent cu premiu zero afișează `0`, iar un loc care nu există la acea masă are marcajul `—`. Prețurile levatelor din același ecran vin din același profil.
 - Reluarea reexecută jurnalul canonic și reconstruiește rezultatele publice. Un sumar sintetic fără detalii arată explicit lipsa lor.
 
-Stilul neutru vine din biblioteca Whist; punctajele și vocabularul rămân în adaptorul Rentz. Rendererul WEB primește tabelul canonic, fără să reconstruiască punctele din alte celule. [Istoricul adaptiv în ATF](../../../../../../../../../../docs/rentz/ATF_UiIntegration.md#istoricul-adaptiv-rentz)
+Stilul neutru vine din biblioteca Whist; punctajele și vocabularul rămân în adaptorul Rentz. Rendererul WEB primește tabelul canonic, fără să reconstruiască punctele din alte celule. [Istoricul adaptiv în ATF](../../../../../../../../../../docs/rentz/adapters/ATF_UiIntegration.md#istoricul-adaptiv-rentz)

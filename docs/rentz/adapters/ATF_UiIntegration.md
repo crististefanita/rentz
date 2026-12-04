@@ -33,7 +33,7 @@ flowchart LR
 
 </details>
 
-Adaptoarele nu recalculează puncte, premii sau clasamente. Probele de componentă confruntă rândurile cu motorul pentru toate contractele și mesele de 3–6 jucători, inclusiv nume identice, contribuții negative, limbi diferite și ordine de sosire. Contractele bibliotecii acoperă separat geometria pe rezoluții; identitatea conținutului nu demonstrează singură randarea nativă. [Prezentator](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
+Adaptoarele nu recalculează puncte, premii sau clasamente. Probele de componentă confruntă rândurile cu motorul pentru toate contractele și mesele de 3–6 jucători, inclusiv nume identice, contribuții negative, limbi diferite și ordine de sosire. Contractele bibliotecii acoperă separat geometria pe rezoluții; identitatea conținutului nu demonstrează singură randarea nativă. [Prezentator](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
 
 | Intrare comună | Responsabilitatea Rentz |
 |---|---|
@@ -51,9 +51,9 @@ Manifestul Rentz adoptă `CardTableTheme`; J4 păstrează aliasul echivalent `Ap
 
 ## Admiterea bibliotecilor de produs
 
-1. Citiți coordonatele și amprentele din [proveniența bibliotecilor UI](../../rentz-lab-app/ui-library/provenance.json) și confruntați-le cu [declarațiile Gradle](../../rentz-lab-app/app/build.gradle).
+1. Citiți coordonatele și amprentele din [proveniența bibliotecilor UI](../../../rentz-lab-app/ui-library/provenance.json) și confruntați-le cu [declarațiile Gradle](../../../rentz-lab-app/app/build.gradle).
 2. Confruntați AAR, JAR, POM, metadata, surse și SHA-256. Păstrați dependențele declarate și compatibilitatea bibliotecii `minSdk 24` cu aplicația `minSdk 26`.
-3. Folosiți o copie în [workspace-ul înregistrat](ATF_Infrastructure.md), fără build sau probe în sursa activă ori TEMP-ul Windows.
+3. Folosiți o copie în [workspace-ul înregistrat](../delivery/ATF_Infrastructure.md), fără build sau probe în sursa activă ori TEMP-ul Windows.
 4. În copia tehnică, declarați repository-ul și dependența de mai jos; rulați componentele JVM și construiți APK-ul pentru verificarea D8/manifest.
 5. Păstrați separat dovada admiterii de acceptanța meniului și mesei reale; un tip disponibil în classpath nu demonstrează randarea widgetului.
 
@@ -74,7 +74,7 @@ implementation 'ro.cardtable:card-table-core:0.3'
 implementation 'ro.cardtable:card-table-names:0.1.0'
 ```
 
-Aceste intrări sunt active în configurația live. [Repository-ul admis](../../rentz-lab-app/ui-library/README.md) păstrează artefactele și hash-urile; testele refuză dependența de motorul Whist.
+Aceste intrări sunt active în configurația live. [Repository-ul admis](../../../rentz-lab-app/ui-library/README.md) păstrează artefactele și hash-urile; testele refuză dependența de motorul Whist.
 
 ### Rolurile textului de scor
 
@@ -85,8 +85,8 @@ Acțiunile principale și secundare ale rezultatului urmează `ActionTypography.
 | Frontieră | Verificare |
 |---|---|
 | Pachetul nativ | Receipt-ul din coordonata admisă are SHA-256 în proveniență; clasele încărcate provin din AAR-ul declarat. |
-| Surse comune Android–WEB | [Paritatea receipt-urilor](../../atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java) cere același commit producător, receipt Browser curent identic cu ediția versionată și aceleași căi și hash-uri pentru toate intrările comune, verificate și față de arhiva de surse core fixată prin SHA-256; controalele negative schimbă pe rând fiecare intrare. |
-| Adaptor WEB | [Proba compilată](../../atf-ui-browser/pages/verify-shared-ui.mjs) confruntă enumerarea citită din AAR cu paleta motorului TeaVM și consumul tokenurilor în CSS-ul livrat. Un fallback CSS nu dovedește injectarea tokenului. |
+| Surse comune Android–WEB | [Paritatea receipt-urilor](../../../atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java) cere același commit producător, receipt Browser curent identic cu ediția versionată și aceleași căi și hash-uri pentru toate intrările comune, verificate și față de arhiva de surse core fixată prin SHA-256; controalele negative schimbă pe rând fiecare intrare. |
+| Adaptor WEB | [Proba compilată](../../../atf-ui-browser/pages/verify-shared-ui.mjs) confruntă enumerarea citită din AAR cu paleta motorului TeaVM și consumul tokenurilor în CSS-ul livrat. Un fallback CSS nu dovedește injectarea tokenului. |
 
 Etichetele și calculele Rentz rămân ale jocului. Actualizarea bibliotecii nu înlocuiește `Δ`/`Σ` din istoric sau `Δ:`/`Σ:` din rezultatul mâinii.
 
@@ -97,7 +97,7 @@ Etichetele și calculele Rentz rămân ale jocului. Actualizarea bibliotecii nu 
 - Comparați geometria și textele cu reperul comun, cu fixture-uri și oracole independente; declanșarea unui callback în JVM nu este tap Android.
 - Adăugați numai sanity-ul nativ necesar pentru meniu/profil, mâna și scorul efectiv, după trecerea componentelor. Rezultatele, APK-urile tehnice și logurile rămân externe.
 
-[Backlog-ul UI](../feedback/ATF_Rentz_UI_ToDo.md) deține criteriile rămase. [Calificarea offline](ATF_Qualification.md) și [acceptanța Android](ATF_Android.md) păstrează identitățile și limitele execuției.
+[Backlog-ul UI](../../feedback/ATF_Rentz_UI_ToDo.md) deține criteriile rămase. [Calificarea offline](../verification/ATF_Qualification.md) și [acceptanța Android](ATF_Android.md) păstrează identitățile și limitele execuției.
 
 ### Matricea de afișaj
 
@@ -135,7 +135,7 @@ Modelele UI păstrează date vizibile neutre. În Rentz, componentele acoperă m
 | Nume adversari | Pentru 3–6 locuri, selecția comună rezervă numele uman, iar restaurarea păstrează ordinea locurilor și a numelor. Jurnalul vechi folosește seed-ul. |
 | Mână vizibilă | Ordinea este ♠ ♥ ♣ ♦, apoi rang crescător. Proiecția păstrează identitatea și legalitatea; proba nativă verifică ordinea fizică și centrajul ultimei cărți. |
 
-[Componentele mâinii](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java)
+[Componentele mâinii](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java)
 
 ### Marcajul cărților jucabile în Rentz
 
@@ -143,7 +143,7 @@ Modelele UI păstrează date vizibile neutre. În Rentz, componentele acoperă m
 
 Componenta comună aplică stilul cărților marcate. În tura manuală, o atingere respinsă colorează temporar cartea aleasă și evidențiază toate opțiunile legale. Componentele confruntă setul marcat cu regulile după mutare manuală sau delegată, după pas și la schimbarea turei.
 
-Proba `-RentzCardMarksOnly` verifică pe emulator acțiunile accesibile și culorile capturate pentru o carte, mai multe cărți, după mutare și după pas. [Componentele de geometrie](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Runner Android](../../atf-tests/tools/run-shared-ui-sanity.ps1)
+Proba `-RentzCardMarksOnly` verifică pe emulator acțiunile accesibile și culorile capturate pentru o carte, mai multe cărți, după mutare și după pas. [Componentele de geometrie](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Runner Android](../../../atf-tests/tools/run-shared-ui-sanity.ps1)
 
 ### Schimbarea contractului la masă
 
@@ -155,13 +155,13 @@ Proba `-RentzCardMarksOnly` verifică pe emulator acțiunile accesibile și culo
 - Masa și ecranul de punctaj afișează progresul `Mâna x/y` pe primul rând și contractul pe rândul următor. Marcajul `×2` rămâne lângă contract.
 - Adaptorul browser folosește aceleași două rânduri după selectarea sub-jocului; ascunde titlul duplicat și panoul de atu din shell-ul comun Whist. Selectorul WEB păstrează numele de contract RO/EN din motor.
 
-Componentele verifică geometria pe dimensiuni controlate și premiile pe locuri. Mock-urile refuză suprapunerea chenarelor, un marcaj atribuit altui actor și un clasament cu locuri duplicate sau străine. [Geometrie](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Punctaj](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) · [Mock-uri](../../atf-tests/tools/test-ui-selectors.ps1)
+Componentele verifică geometria pe dimensiuni controlate și premiile pe locuri. Mock-urile refuză suprapunerea chenarelor, un marcaj atribuit altui actor și un clasament cu locuri duplicate sau străine. [Geometrie](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Punctaj](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) · [Mock-uri](../../../atf-tests/tools/test-ui-selectors.ps1)
 
-Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte și după schimbarea contractului, după mutări și după reluare. Proba focalizată compară selectorul și prima atingere în Rentz și Levate la 3, 5 și 6 locuri. [Poarta de release](ATF_Release.md#ordinea-calificării-android-curente) · [Proba focalizată](ATF_Android.md#livrabile-și-limite)
+Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte și după schimbarea contractului, după mutări și după reluare. Proba focalizată compară selectorul și prima atingere în Rentz și Levate la 3, 5 și 6 locuri. [Poarta de release](../delivery/ATF_Release.md#ordinea-calificării-android-curente) · [Proba focalizată](ATF_Android.md#livrabile-și-limite)
 
 ### Decontarea unei secvențe Rentz
 
-- Actorul automat primește un cadru propriu înaintea întârzierii de 550 ms. Logul APK-ului izolat leagă cadrul, pornirea și revizia comenzii confirmate. [Ciclul de viață](ATF_Lifecycle.md)
+- Actorul automat primește un cadru propriu înaintea întârzierii de 550 ms. Logul APK-ului izolat leagă cadrul, pornirea și revizia comenzii confirmate. [Ciclul de viață](../game/ATF_Lifecycle.md)
 - În WEB, aceeași acțiune produce snapshot-uri publice înainte și după fiecare carte. Înainte de randare, adaptorul validează întregul lot: actorul corespunde locului activ, fiecare pas adaugă exact o carte unică, cartea umană pleacă din mâna proprie în aceeași tranziție, iar mutările adverse păstrează mâna umană. Payload-ul nu poate conține mâini adverse; orice abatere respinge lotul înainte de prima randare, fără stare parțială. Pentru AI, indicatorul locului precedă intervalul de 550 ms, iar bifa „Joc automat” rămâne vizibilă prin păstrarea acțiunii-marker din starea anterioară; în pauza de sosire rămâne vizibilă, dar dezactivată. La patru jucători, secvența folosește banda liberă calculată din planul comun; ancorele locurilor nu se modifică. La ultima carte, snapshot-ul final rămâne vizibil pe durata sosirii de 1,8 secunde, apoi apare scorul. Componentele verifică ordinea, sloturile, checkbox-ul, geometria compactă, durata și lipsa mâinilor adverse înainte de orice verificare în browser.
 - La terminare, cadrul sosirii prezintă câștigătorul și totalul public al cărților neplasate. Fereastra de 1,8 secunde începe la prima randare. Chenarele păstrează totalurile anterioare până la scor.
 - Tabla terminală păstrează cărțile jucate și sloturile libere. În zona suprapusă, indicele lizibil se termină la marginea următoarei cărți jucate.
@@ -170,7 +170,7 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 
 ## Decizia cadrului mesei Android
 
-[Planul cadrului](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentation.java) citește faza confirmată, actorul, animația activă și disponibilitatea comenzilor. Randarea aplică planul și păstrează programarea după primul cadru vizibil.
+[Planul cadrului](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentation.java) citește faza confirmată, actorul, animația activă și disponibilitatea comenzilor. Randarea aplică planul și păstrează programarea după primul cadru vizibil.
 
 - Sosirea sau colectarea păstrează masa până la decontare. Reluarea mesei închise păstrează aceeași mână pentru inspecție.
 - Acțiunile din meniul mesei verifică din nou cadrul când sunt livrate. O selecție întârziată nu schimbă ruta unui cadru nou.
@@ -199,11 +199,11 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 
 ## Auditul cititorului Extent
 
-- [Driverul focalizat](../../atf-tests/tools/run-trick-collection-sanity.ps1) execută ultima mutare legală și reia mâna după oprirea procesului. Înregistrați fixture-ul de dezvoltare înainte de a-l expune emulatorului.
-- [Analiza cadrelor](../../atf-tests/tools/analyze-trick-collection.mjs) măsoară timestamp-urile, centrele cărților și apropierea de chenarul câștigător. Extent include cadrele și hash-urile înregistrărilor.
+- [Driverul focalizat](../../../atf-tests/tools/run-trick-collection-sanity.ps1) execută ultima mutare legală și reia mâna după oprirea procesului. Înregistrați fixture-ul de dezvoltare înainte de a-l expune emulatorului.
+- [Analiza cadrelor](../../../atf-tests/tools/analyze-trick-collection.mjs) măsoară timestamp-urile, centrele cărților și apropierea de chenarul câștigător. Extent include cadrele și hash-urile înregistrărilor.
 
-- `-CompactScores` verifică încadrarea valorilor pe două rânduri la font 1,5 și reluarea aceleiași sesiuni după schimbarea limbii. [Componentele mesei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java) verifică valorile și descrierile fiecărui loc la 3–6 jucători, în ambele limbi.
-- `-HelpAwardsOnly` verifică navigarea, afișarea și accesibilitatea unor premii reprezentative în ambele limbi. Matricea completă a premiilor și descrierilor pentru 3–6 jucători se verifică la [componentă JVM](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java).
+- `-CompactScores` verifică încadrarea valorilor pe două rânduri la font 1,5 și reluarea aceleiași sesiuni după schimbarea limbii. [Componentele mesei](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java) verifică valorile și descrierile fiecărui loc la 3–6 jucători, în ambele limbi.
+- `-HelpAwardsOnly` verifică navigarea, afișarea și accesibilitatea unor premii reprezentative în ambele limbi. Matricea completă a premiilor și descrierilor pentru 3–6 jucători se verifică la [componentă JVM](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java).
 - `-HistoryDetails` confruntă profilul jurnalului și premiile locurilor confirmate.
 
 - Spark grupează metodele sub clasă: confruntați atât populația metodelor, cât și suma comparațiilor; numărul intrărilor din stânga nu este numărul testelor.
@@ -229,7 +229,7 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 - Clasările din Realizări folosesc rezultatul terminal Rentz. Egalitățile păstrează locul comun. O partidă integral manuală cere decizii manuale confirmate de la început și permite pasul automat obligatoriu.
 - Testele cu mâini simulate verifică ordinea, pragurile, proveniența și reluarea. Partidele offline verifică disponibilitatea obiectivelor pe loturi separate. Rularea nativă are puncte distincte pentru Realizări și Antrenament.
 
-[Catalogul executabil](../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Planul calibrării](../../rentz-lab-app/config/rentz-achievement-calibration.yaml) · [Componentele Realizări](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) · [Extinderi și acceptanță](../feedback/ATF_Rentz_Achievements_ToDo.md)
+[Catalogul executabil](../../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Planul calibrării](../../../rentz-lab-app/config/rentz-achievement-calibration.yaml) · [Componentele Realizări](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) · [Extinderi și acceptanță](../../feedback/ATF_Rentz_Achievements_ToDo.md)
 
 ## Clasamentul final
 
@@ -237,7 +237,7 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 - Sortarea este numerică, descrescătoare. Totalurile egale au același loc și păstrează ordinea locurilor la masă. Următorul loc ține cont de numărul jucătorilor aflați la egalitate.
 - Clasamentul se calculează din totaluri la afișare. Istoricul confirmat și ordinea mesei rămân stabile după reluare.
 
-[Componentele clasamentului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) acoperă egalitățile, scorurile negative și cele patru mărimi de masă. [Acceptanța terminală](../feedback/ATF_Rentz_UI_ToDo.md#p1--geometrie-secvențe-și-scor) completează traseul de release cu trei mâini.
+[Componentele clasamentului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) acoperă egalitățile, scorurile negative și cele patru mărimi de masă. [Acceptanța terminală](../../feedback/ATF_Rentz_UI_ToDo.md#p1--geometrie-secvențe-și-scor) completează traseul de release cu trei mâini.
 
 ## Istoricul adaptiv Rentz
 
@@ -258,11 +258,11 @@ Grila folosește lățimi măsurate, subcoloane aliniate și antet fix. Coloana 
 | Înălțime foarte mică | Când antetul și legenda nu lasă loc pentru primul rând complet, conținutul dialogului derulează vertical în întregime. |
 | Istoric gol sau mână în curs | Se afișează numai rezultatele confirmate. Istoricul gol are un mesaj explicit. |
 
-- Testele de componentă confruntă lățimile și înălțimile și reconstruiesc toate cele 48 de mâini ale unei mese de șase din jurnalul canonic. Punctele provin din motor, iar oracolul adună separat deltele pe fiecare loc. [Componentele istoricului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/)
+- Testele de componentă confruntă lățimile și înălțimile și reconstruiesc toate cele 48 de mâini ale unei mese de șase din jurnalul canonic. Punctele provin din motor, iar oracolul adună separat deltele pe fiecare loc. [Componentele istoricului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/)
 - Extracția comună pentru istoric rămâne limitată la geometrie și stil neutru. Categoriile Rentz, modelul punctajului, legenda și descrierile accesibile rămân în adaptorul jocului; orice cod comun ulterior trebuie să accepte proiecții de date fără reguli de scor.
-- Sanity-ul `-HistoryOnly` citește `historyFixture` și `historyFixtureSha256` din receipt. Fixture-ul identifică jurnalul și valorile publice de la cele două capete ale istoricului. Traseul nativ deschide dialogul, derulează pe ambele axe și confruntă revizia și totalurile la întoarcerea în meniu. [Lansatorul Android](../../atf-tests/tools/run-shared-ui-sanity.ps1)
+- Sanity-ul `-HistoryOnly` citește `historyFixture` și `historyFixtureSha256` din receipt. Fixture-ul identifică jurnalul și valorile publice de la cele două capete ale istoricului. Traseul nativ deschide dialogul, derulează pe ambele axe și confruntă revizia și totalurile la întoarcerea în meniu. [Lansatorul Android](../../../atf-tests/tools/run-shared-ui-sanity.ps1)
 - Adaugă `-HistoryMatrix` pentru profilul compact de 720 × 1280 și fereastra scundă de 720 × 740, ambele la 360 dpi, font 1,5 și interfață EN. Proba API 28 măsoară ultimul grup de scor și rândul 48, verifică legenda la capăt și mărește din nou dialogul deschis.
-- Invariantele grilei și capcanele la extinderea testelor sunt lângă cod. [README-ul grilei](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
+- Invariantele grilei și capcanele la extinderea testelor sunt lângă cod. [README-ul grilei](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
 
 ### Detaliul unei mâini
 
@@ -275,7 +275,7 @@ Grila folosește lățimi măsurate, subcoloane aliniate și antet fix. Coloana 
 
 Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat și cu profil alternativ. Probele Android în RO/EN confruntă ajutorul și ordinea locurilor cu premiu zero după reluare.
 
-[README-ul grilei și al detaliului](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
+[README-ul grilei și al detaliului](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
 
 ### Spațiul dintre chenare
 
@@ -284,13 +284,13 @@ Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat
 | Masa comună | Levada folosește `TableGeometry.BoardSpec`, `PlayedCardsView` și ancorele `TableSeatLayout`; adaptorul măsoară casetele și rezervă separat secvența Rentz. |
 | Secvențe | Cele patru șiruri folosesc banda dintre aceleași chenare din alegerea sub-jocului. La înălțime redusă se adaptează grila în banda disponibilă. |
 | Cărțile din secvențe | Cele patru rânduri sunt centrate între chenare și folosesc lățimea mesei. La patru locuri, banda centrală folosește 23 px suplimentari fără mutarea ancorelor. Punctul unui loc liber și rangul de deschidere ne jucat sunt centrate în indexul vizibil. După depunere, rangul și simbolul rămân în colțul fizic al cărții. Textul și spațiul dintre cărți depind de dimensiunea slotului. |
-| Tura la secvențe | Cărțile legale din mâna activă au o nuanță discretă. Fiecare loc automat este afișat înainte de pauza de 550 ms; pasa forțată folosește aceeași pauză. Ordinea cadru → worker → checkpoint și anularea la lifecycle sunt definite în [contractul de lifecycle](ATF_Lifecycle.md). |
+| Tura la secvențe | Cărțile legale din mâna activă au o nuanță discretă. Fiecare loc automat este afișat înainte de pauza de 550 ms; pasa forțată folosește aceeași pauză. Ordinea cadru → worker → checkpoint și anularea la lifecycle sunt definite în [contractul de lifecycle](../game/ATF_Lifecycle.md). |
 
-- [Testul geometriei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) verifică ancorele comune, ordinea numelor și a cărților, centrajul și absența intersecțiilor la 3–6 locuri.
+- [Testul geometriei](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) verifică ancorele comune, ordinea numelor și a cărților, centrajul și absența intersecțiilor la 3–6 locuri.
 - Testele Android și WEB confirmă că marcajele goale și rangurile de deschidere Q/J/10/9 folosesc aceeași ancoră centrată la 3–6 locuri; cărțile deja jucate păstrează indexul fizic în colț. Rasterul APK rămâne o verificare separată.
 - Componenta WEB verifică aceeași regulă CSS prin clase DOM, inclusiv în ferestre compacte.
-- [Testul de adopție](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/libraries/CardUiAdoptionTest.java) leagă implementarea Android de AAR-ul comun.
-- [Feedback-ul UI](../feedback/ATF_Rentz_UI_ToDo.md) păstrează verificările de raster rămase pe dispozitiv.
+- [Testul de adopție](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/libraries/CardUiAdoptionTest.java) leagă implementarea Android de AAR-ul comun.
+- [Feedback-ul UI](../../feedback/ATF_Rentz_UI_ToDo.md) păstrează verificările de raster rămase pe dispozitiv.
 
 ### Antetul mesei și AutoPlay
 
@@ -301,7 +301,7 @@ Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat
 - Tema WEB furnizează explicit `--whist-menu-touch: 48px` și `--whist-title-gap: 8px`, corespunzătoare țintei și spațiului logic din antetul Android; componentele adaptorului și ale motorului compilat refuză lipsa acestor valori.
 - `RentzCardSpaceTest` reutilizează cele patru profile native comune (320×599, 360×740, 393×800 cu font 2× și 600×1140), peste profilele Rentz compacte, scunde și late. La 3–6 locuri compară aceleași dreptunghiuri de ancorare și verifică banda centrală.
 
-[Adaptorul antetului](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/chrome/RentzGameHeader.java) · [Componentele antetului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameHeaderComponentTest.java) · [Calificarea nativă a antetului comun](https://github.com/crististefanita/whist/blob/main/whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
+[Adaptorul antetului](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/chrome/RentzGameHeader.java) · [Componentele antetului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameHeaderComponentTest.java) · [Calificarea nativă a antetului comun](https://github.com/crististefanita/whist/blob/main/whist-lab-app/app/src/test/java/ro/whistlab/app/screens/AutoGameHeaderComponentTest.java)
 
 ### De la ultima levată la următorul sub-joc
 
@@ -334,7 +334,7 @@ Biblioteca comună deține ancorele locurilor și măsurarea mesei; adaptorul Re
 | Meniu | `RentzGameMenu` furnizează disponibilitatea rutelor peste `TableMenuContent`; adaptorul DOM păstrează callbacks și rutele WEB de profil și clasamente. | Ruta de scor cere o mână confirmată; lipsa proiecției este refuzată înainte de afișarea meniului. |
 | Automat | Cadența vine direct din `TurnPacing`. Programarea DOM și lifecycle-ul Android își păstrează proprietarii. | Oprire, pauză, revizie și livrare întârziată, folosind componentele comune și ceas controlat. |
 
-[Mecanismul și pașii MCP](../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp)
+[Mecanismul și pașii MCP](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp)
 
 Contractele livrate în JAR-ul de teste califică viewportul, feedback-ul mâinii, meniul și proporțiile feței. `verify-shared-ui.mjs` confruntă și funcția efectivă de poziționare cu referința citită din AAR; `verify-shared-automation.mjs` controlează așteptarea modulului comun, fără să copieze programatorul. Rasterul, gesturile native și bugetul ferestrelor extreme rămân verificări pe platformă.
 

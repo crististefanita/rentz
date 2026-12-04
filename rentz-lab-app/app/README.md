@@ -4,10 +4,10 @@
 
 Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu trei până la șase locuri, adversari Normal/Hard, cărți proprii, alegerea sub-jocului și istoricul punctelor. Interfața consumă nucleul vizual comun, cu profil de laborator și reguli Rentz proprii; calificarea fidelității față de aplicația originală rămâne distinctă.
 
-[Nucleul UI](../../docs/rentz/ATF_UiIntegration.md) este consumat în configurația live: meniu, editor de nume, temă, chenare, geometrie, mână și depuneri. [Atlasul prezentării](src/main/java/ro/rentzlab/app/ui/README.md) delimitează adaptoarele Rentz, iar [feedback-ul](../../docs/feedback/ATF_Rentz_UI_ToDo.md) păstrează diferențele încă necalificate.
+[Nucleul UI](../../docs/rentz/adapters/ATF_UiIntegration.md) este consumat în configurația live: meniu, editor de nume, temă, chenare, geometrie, mână și depuneri. [Atlasul prezentării](src/main/java/ro/rentzlab/app/ui/README.md) delimitează adaptoarele Rentz, iar [feedback-ul](../../docs/feedback/ATF_Rentz_UI_ToDo.md) păstrează diferențele încă necalificate.
 
-- Pe masă, bifa **Joc automat** îi dă AI-ului locul tău pentru mâna curentă. Debifezi oricând, iar controlul revine automat la tine la scor sau la revenirea în aplicație. [Contractul delegării](../../docs/rentz/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
-- **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- Pe masă, bifa **Joc automat** îi dă AI-ului locul tău pentru mâna curentă. Debifezi oricând, iar controlul revine automat la tine la scor sau la revenirea în aplicație. [Contractul delegării](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
+- **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ## Responsabilități
 
@@ -31,7 +31,7 @@ Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu tr
 
 La prima reluare după pornirea procesului, masa poate prezenta ultima levată confirmată din jurnal, dacă sesiunea se află încă la limita ei. Termenul vizual pornește la primul cadru pregătit și continuă la redesenare. [Contractul prezentării](src/main/java/ro/rentzlab/app/ui/README.md#continuitate-și-limite)
 
-[Contractul de lifecycle](../../docs/rentz/ATF_Lifecycle.md) explică ordinea checkpoint-urilor, reluarea și limita calificării JVM. Politica AI primește numai observația permisă, chiar dacă motorul de fundal reconstruiește privat partida din seed și jurnal.
+[Contractul de lifecycle](../../docs/rentz/game/ATF_Lifecycle.md) explică ordinea checkpoint-urilor, reluarea și limita calificării JVM. Politica AI primește numai observația permisă, chiar dacă motorul de fundal reconstruiește privat partida din seed și jurnal.
 
 ## Salvare și reluare
 
@@ -75,12 +75,12 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și 
 .\scripts\run-rentz-components.ps1 -Collection android-jvm
 ```
 
-Lansatorul pregătește [workspace-ul înregistrat](../../docs/rentz/ATF_Infrastructure.md) și descriptorul runtime înaintea testelor JVM. Calificarea completă offline folosește `regression`.
+Lansatorul pregătește [workspace-ul înregistrat](../../docs/rentz/delivery/ATF_Infrastructure.md) și descriptorul runtime înaintea testelor JVM. Calificarea completă offline folosește `regression`.
 
 | Arie | Ce califică |
 |---|---|
 | Componente JVM | Sesiunea, validarea JSON și intercalările modelului de lifecycle; fără APK sau controlul dispozitivului. |
-| [Acceptanță Android](../../docs/rentz/ATF_Android.md) | Instalarea, controalele efective, afișarea și repornirea procesului pe configurația folosită; o mână nu califică o partidă completă. |
+| [Acceptanță Android](../../docs/rentz/adapters/ATF_Android.md) | Instalarea, controalele efective, afișarea și repornirea procesului pe configurația folosită; o mână nu califică o partidă completă. |
 | Prezentare extinsă | RO/EN și profilul au componente și sanity focalizat; accesibilitatea completă, matricea afișajului și paritatea cu referința cer probe distincte. |
 
 ### Analiză statică Gradle
@@ -96,7 +96,7 @@ PMD citește sursele Java din `src/main` și `src/test`. SpotBugs citește clase
 
 - `input.json` fixează sursele, clasele și regulile PMD. `pmd.xml` și `spotbugs.xml` sunt rapoartele native.
 - `result.json` confirmă acoperirea și integritatea intrărilor. Constatările sunt candidate pentru revizia codului.
-- Rularea se oprește la clase lipsă, intrări schimbate sau rapoarte incomplete. Calificarea APK-ului folosește propriul [traseu](../../docs/rentz/ATF_Android.md).
+- Rularea se oprește la clase lipsă, intrări schimbate sau rapoarte incomplete. Calificarea APK-ului folosește propriul [traseu](../../docs/rentz/adapters/ATF_Android.md).
 
 ### Acoperire Android JVM cu JaCoCo
 

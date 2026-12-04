@@ -61,7 +61,7 @@ Bifa **Joc automat** deleagă deciziile pentru mâna curentă și pornește debi
 | Ieși din masă sau aplicația intră în pauză | Acordul se încheie. La revenire pornești de la ultima mutare salvată, cu bifa oprită. |
 | Mâna se punctează | AI-ul se oprește la scor. Jucătorul pornește mâna următoare. |
 
-Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâne în activitate, astfel că formatul salvării este același. [Componentele Joc automat](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) verifică o alegere legală, revocarea unei decizii aflate în livrare și mâini complete de Rentz și Whist până la scor.
+Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâne în activitate, astfel că formatul salvării este același. [Componentele Joc automat](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) verifică o alegere legală, revocarea unei decizii aflate în livrare și mâini complete de Rentz și Whist până la scor.
 
 ## Suspendare, înlocuire și reluare
 
@@ -87,11 +87,11 @@ Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâ
 
 - Decodorul validează identitatea partidei, tipurile din jurnal și proveniența progresului înainte de replay. Reluarea verifică legalitatea deciziilor cu motorul jocului.
 - Opțiunile absente din jurnalele istorice își păstrează valorile implicite. Continuarea unei mâini aparține locului uman, iar progresul separat păstrează aceleași chei, praguri și zile locale.
-- O eroare de structură sau replay revocă încărcarea și păstrează checkpoint-ul anterior. [Contractul documentului salvat](../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+- O eroare de structură sau replay revocă încărcarea și păstrează checkpoint-ul anterior. [Contractul documentului salvat](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
 
 ## Verificare și reutilizare
 
-[Componentele de lifecycle](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) folosesc cozi și executori controlați, repository comun și IO injectabil. Testele intercalează explicit pauza, revendicarea, calculul și livrarea, fără `sleep` sau emulator.
+[Componentele de lifecycle](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/) folosesc cozi și executori controlați, repository comun și IO injectabil. Testele intercalează explicit pauza, revendicarea, calculul și livrarea, fără `sleep` sau emulator.
 
 | Nivel | Ce confruntă | Limită |
 |---|---|---|
@@ -101,4 +101,4 @@ Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâ
 
 Mecanismul transferabil este separarea dintre stare, calcul, proprietate și IO. Comenzile, restaurarea și deciziile Rentz rămân adaptoare ale domeniului; nu se mută în bibliotecile comune doar pentru a reutiliza forma coordonatorului.
 
-[Arhitectură](ATF_Architecture.md) · [Contractul salvării](../../rentz-lab-app/app/README.md) · [Acceptanță Android](ATF_Android.md)
+[Arhitectură](ATF_Architecture.md) · [Contractul salvării](../../../rentz-lab-app/app/README.md) · [Acceptanță Android](../adapters/ATF_Android.md)

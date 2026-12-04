@@ -10,14 +10,14 @@ Jucătorii urmăresc punctele profilului configurat, cu mâna proprie și inform
 | Normal, `RentzPlayer` | Reperul simplu de alegere, cu limita declarată. | Reguli tactice publice, fără lumi adverse simulate. |
 | Hard, `RentzPlayer` | Compară jocurile disponibile pe aceleași lumi ipotetice. | Mutare forțată, regulă publică a asului sau comparație prin continuarea mâinii. |
 
-Hard folosește un buget explicit de lumi și tranziții. [Politica implicită](../../config/rentz-policy.yaml) declară tactica și bugetul aplicației. Profilurile offline păstrează separat reperul de comparație, dovezile locale, euristicile și evaluarea partidei complete.
+Hard folosește un buget explicit de lumi și tranziții. [Politica implicită](../../../config/rentz-policy.yaml) declară tactica și bugetul aplicației. Profilurile offline păstrează separat reperul de comparație, dovezile locale, euristicile și evaluarea partidei complete.
 
 | Profil | Mecanism evaluat |
 |---|---|
-| [Hard cu dovadă publică](../../config/rentz-hard-policy.yaml) | Păstrează tactica legacy și închide numai captura demonstrabilă a țintei la obiectivul mâinii. |
-| [Contextual experimental](../../config/rentz-contextual-policy.yaml) | Adaugă costul cărții și eliminarea penalității în continuarea proprie; o regulă locală corectă poate avea efect strategic negativ. |
-| [Partidă experimentală](../../config/rentz-match-policy.yaml) | Evaluează obiectivul terminal cu bugete aliniate; nu este implicitul produsului. |
-| [Victorie și capturi publice](../../config/rentz-victory-policy.yaml) | Păstrează marja până la ultima mână, apoi folosește clasamentul final. Adaugă capturi certe și enumerarea finalurilor mici. |
+| [Hard cu dovadă publică](../../../config/rentz-hard-policy.yaml) | Păstrează tactica legacy și închide numai captura demonstrabilă a țintei la obiectivul mâinii. |
+| [Contextual experimental](../../../config/rentz-contextual-policy.yaml) | Adaugă costul cărții și eliminarea penalității în continuarea proprie; o regulă locală corectă poate avea efect strategic negativ. |
+| [Partidă experimentală](../../../config/rentz-match-policy.yaml) | Evaluează obiectivul terminal cu bugete aliniate; nu este implicitul produsului. |
+| [Victorie și capturi publice](../../../config/rentz-victory-policy.yaml) | Păstrează marja până la ultima mână, apoi folosește clasamentul final. Adaugă capturi certe și enumerarea finalurilor mici. |
 
 | Obiectiv explicit | Orizont și utilitate | Limită |
 |---|---|---|
@@ -152,7 +152,7 @@ flowchart LR
 | Istoric validat | Se verifică consistența registrului, nu se demonstrează retrospectiv legalitatea fiecărei cărți din mâinile deja încheiate. |
 | Eroare de model | O continuare mai lungă poate amplifica o tactică slabă sau variația distribuirilor; nu demonstrează forță mai mare. |
 
-[Regresiile situaționale](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) separă punctele de victorie, avantajul public de cărțile curente și observația permisă de secretele reale. Componentele tactice păstrează separat aruncarea penalității, pasul, asul și frontierele de sosire.
+[Regresiile situaționale](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) separă punctele de victorie, avantajul public de cărțile curente și observația permisă de secretele reale. Componentele tactice păstrează separat aruncarea penalității, pasul, asul și frontierele de sosire.
 
 ## Buget și comparabilitate
 
@@ -204,7 +204,7 @@ flowchart LR
 <details>
 <summary>Condiții de validare</summary>
 
-Documentul registrului are schemă închisă: cheile duplicate, documentele suplimentare, tipurile coercibile și câmpurile necunoscute sunt refuzate înaintea scrierii. O intrare invalidă păstrează octeții existenți; nu declanșează resetarea registrului. [Regresiile de validare](../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) confruntă fiecare refuz cu vecinul valid și cu memoria expunerilor anterioare.
+Documentul registrului are schemă închisă: cheile duplicate, documentele suplimentare, tipurile coercibile și câmpurile necunoscute sunt refuzate înaintea scrierii. O intrare invalidă păstrează octeții existenți; nu declanșează resetarea registrului. [Regresiile de validare](../../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) confruntă fiecare refuz cu vecinul valid și cu memoria expunerilor anterioare.
 
 </details>
 
@@ -219,7 +219,7 @@ Documentul registrului are schemă închisă: cheile duplicate, documentele supl
 
 ### Identitatea distribuirii și expunerea
 
-[DealSeed](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) definește identitatea pentru generatorul `jvm-shuffle-eight-cards-v1`. Cei 48 de biți inferiori ai seed-ului identifică starea efectivă la inițializarea generatorului. Aceeași stare și același număr de jucători repetă fluxul distribuirilor.
+[DealSeed](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) definește identitatea pentru generatorul `jvm-shuffle-eight-cards-v1`. Cei 48 de biți inferiori ai seed-ului identifică starea efectivă la inițializarea generatorului. Aceeași stare și același număr de jucători repetă fluxul distribuirilor.
 
 | Frontieră | Regulă |
 |---|---|
@@ -232,7 +232,7 @@ Documentul registrului are schemă închisă: cheile duplicate, documentele supl
 Arena și lansatoarele native folosesc registrul comun din rădăcina de date a instalării. Lansatorul arenei și punctul de intrare Java refuză o cale alternativă. Copierea registrului v2 păstrează asocierea cu destinația originală.
 
 - **Revizie.** Proprietarul verifică expunerile, declară responsabilul și păstrează referința deciziei. Un istoric gol cere o revizie explicită pentru o instalare curată.
-- **Migrare.** Inițializarea atomică păstrează ordinea intrărilor existente. Revizia poate adăuga expuneri la finalul istoricului. [Comanda de inițializare](../../atf-tests/README.md#inițializarea-registrului)
+- **Migrare.** Inițializarea atomică păstrează ordinea intrărilor existente. Revizia poate adăuga expuneri la finalul istoricului. [Comanda de inițializare](../../../atf-tests/README.md#inițializarea-registrului)
 
 La schimbarea generatorului, definiți întâi echivalența distribuirilor și tratamentul istoricului.
 
@@ -250,7 +250,7 @@ Pentru un traseu care pornește o partidă sau încarcă un jurnal, folosiți un
 - **Întrerupere înainte de asociere.** Verificați jurnalul original în dovezile rulării, apoi folosiți `bind-exposure <registru> <token> <sha256>`. Păstrați marcajul când captura lipsește sau identitatea ei rămâne incertă.
 - **Recuperarea unui marcaj vechi.** Un marcaj cu token simplu urmează aceeași verificare a capturii. Dacă registrul conține deja o expunere pentru token, asocierea verificată trebuie să confirme și seed-ul și numărul de jucători înregistrate.
 
-[Componentele registrului](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) verifică jurnalul străin, octeții modificați, blocarea aliasului distribuirii și reluarea după scriere.
+[Componentele registrului](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) verifică jurnalul străin, octeții modificați, blocarea aliasului distribuirii și reluarea după scriere.
 
 | Interpretare | Regulă |
 |---|---|
@@ -263,7 +263,7 @@ Pentru un traseu care pornește o partidă sau încarcă un jurnal, folosiți un
 
 ## Admiterea rezultatelor reluate
 
-Poarta compară scorul fiecărui braț și suma adversarilor cu limitele conservatoare ale profilului de încredere. Programul include toate cele opt contracte pentru fiecare alegător, penalitățile repetate în Totale și posibilitatea dublării. Suma adversarilor folosește contribuțiile comune ale cărților și premiile posibile de sosire. [Regresii de frontieră](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
+Poarta compară scorul fiecărui braț și suma adversarilor cu limitele conservatoare ale profilului de încredere. Programul include toate cele opt contracte pentru fiecare alegător, penalitățile repetate în Totale și posibilitatea dublării. Suma adversarilor folosește contribuțiile comune ale cărților și premiile posibile de sosire. [Regresii de frontieră](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
 
 Limitele elimină scorurile imposibile ca magnitudine; auditul tranzițiilor rămâne dovada rezultatului efectiv.
 
@@ -279,7 +279,7 @@ flowchart LR
 <details>
 <summary>Legendă: identitatea așteptată nu se recapturează din rezultat</summary>
 
-- [PromotionAdmission](../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
+- [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
 - Rezultatul nu furnizează propriul reper de acceptare.
 - Producătorul CLI verifică această frontieră înaintea publicării și păstrează verdictul în admission.json.
 
@@ -310,14 +310,14 @@ Pentru un candidat cu căutare, controlul folosește HARD_REFERENCE la locul eva
 |---|---|
 | Context independent | Protocolul și sursa calificată provin din receipt-urile verificate. Politica și profilul de scor se citesc din snapshot-ul fixat. Contextul Expected se construiește din aceste intrări. |
 | Declarație completă | declaredProtocol păstrează inclusiv candidat, ordine, seed-uri, jucători, lumi, retenție și fișier de politică. Un rezumat istoric fără această declarație rămâne lizibil, fără admitere retrospectivă. |
-| Configurație și politică efectivă | Protocolul suprascrie numărul de lumi. [ArenaPolicies](../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) leagă obiectivul evaluării de actorul candidat și, pentru fiecare familie, de adversari și control. Rezumatele fără această declarație rămân lizibile și sunt refuzate la admitere. |
+| Configurație și politică efectivă | Protocolul suprascrie numărul de lumi. [ArenaPolicies](../../../atf-tests/src/main/java/atf/rentz/arena/ArenaPolicies.java) leagă obiectivul evaluării de actorul candidat și, pentru fiecare familie, de adversari și control. Rezumatele fără această declarație rămân lizibile și sunt refuzate la admitere. |
 | Profilul de scor executat | Rezumatul, partidele reținute și Extent păstrează profilul tipizat folosit pentru ambele brațe. Admiterea compară penalizările, recompensele și ordinea premiilor cu profilul de încredere. Un rezumat istoric fără profil poate fi citit și este refuzat la admitere. |
 | Lansare CLI | Manifestul cu amprente verificate trebuie să includă fișierul de scor. Profilul citit din snapshot configurează rularea și furnizează așteptarea la admitere. |
 | Perechi | Exact o pereche pentru fiecare familie, seed și loc. Se verifică actorii, diferența de marjă, creditul și costurile înaintea agregării. |
 | Marjă și credit | Marja este scorul locului minus media adversarilor. Creditul este zero la înfrângere și 1/k când k jucători împart primul loc. O marjă pozitivă permite și înfrângerea. Creditul pozitiv la marjă zero cere egalitatea întregii mese. |
 | Filtre numerice pentru scor | În fiecare braț, scorul final și suma adversarilor implicată de marjă sunt multipli ai divizorului comun al contribuțiilor profilului de încredere. Suma adversarilor trebuie să fie întreagă. Profilul cu contribuții zero impune egalitatea întregii mese. |
 | Deficitul adversarilor | Pentru un lider cu credit pozitiv, fiecare loc aflat sub primul loc contribuie cu minimum un pas de scor la deficitul total. Admiterea calculează deficitul din suma întreagă verificată. |
-| Recalculare | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) reface agregările, costurile, clusterele și bootstrap-ul din perechi. Comparația include întregul rezultat, nu doar flag-ul promotes primit. |
+| Recalculare | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) reface agregările, costurile, clusterele și bootstrap-ul din perechi. Comparația include întregul rezultat, nu doar flag-ul promotes primit. |
 | Retenție | Numele jurnalelor trebuie să corespundă selecției declarate de protocol. Validarea numelor nu verifică octeții fișierelor externe. |
 
 | Verdict | Interpretare |
@@ -326,7 +326,7 @@ Pentru un candidat cu căutare, controlul folosește HARD_REFERENCE la locul eva
 | Coerent, fără promovare | Date complete, dar etapă de dezvoltare, insuficiență ori criteriu strategic neîndeplinit. Pierderea nu este o eroare de infrastructură. |
 | Coerent, eligibil | Numai evaluarea nouă care trece criteriile strategice existente în toate familiile; pragurile și profilul produsului nu se schimbă prin admitere. |
 
-[Componentele de admitere](../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) păstrează vecinul complet și coruperi independente ale identității, populației, bugetului și agregărilor. API-ul public de promovare cere context explicit; forma fără Expected nu mai este disponibilă.
+[Componentele de admitere](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) păstrează vecinul complet și coruperi independente ale identității, populației, bugetului și agregărilor. API-ul public de promovare cere context explicit; forma fără Expected nu mai este disponibilă.
 
 Admiterea verifică structura și coerența perechilor declarate. Nu autentifică un fișier primit și nu rejucă fiecare carte; proveniența artefactului, inventarul runtime-ului și auditul tranzițiilor au contracte separate. Un expeditor care fabrică întregul set de date nu devine de încredere prin simpla coerență aritmetică.
 
@@ -339,7 +339,7 @@ Admiterea verifică structura și coerența perechilor declarate. Nu autentific�
 | Aplicație originală | Pachet și profil identificate, ecran utilizabil, reguli neconfirmate păstrate distinct. |
 | E2E | Scenarii pornite și parcurse prin interfață, rezervare exclusivă, date și afișaj păstrate, capturi native și scor confruntat cu oracolul. |
 
-O partidă offline sau un rezultat injectat nu se raportează ca joc prin interfață. [Transferul](ATF_Transfer.md) păstrează lecțiile reutilizabile; [componentele](ATF_Components.md) și [feedback-ul](../feedback/ATF_Rentz.md) dețin verificarea și lacunele active.
+O partidă offline sau un rezultat injectat nu se raportează ca joc prin interfață. [Transferul](../delivery/ATF_Transfer.md) păstrează lecțiile reutilizabile; [componentele](../verification/ATF_Components.md) și [feedback-ul](../../feedback/ATF_Rentz.md) dețin verificarea și lacunele active.
 
 ## Separarea mecanismelor și refactorizarea sigură
 
@@ -365,14 +365,14 @@ flowchart LR
 
 | Responsabilitate | Implementare și invariantă |
 |---|---|
-| Progres public | [PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admite numai alocările compatibile cu programul și profilul. Rezultatul copiază datele publice în structuri imuabile. |
-| Tranziție | [RentzMatch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) păstrează fațada; traseele pentru secvențe și levate rămân distincte. |
-| Evaluare | [DecisionEvaluator](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) păstrează ordinea lume–alternativă, seed-ul ipotetic și consumul plafonului. |
-| Estimări | [DecisionMoments](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admite numai loturi complete; ordinea stabilă, riscul și criteriul de departajare rămân explicite. |
-| Experiment | [FamilyAnalysis](../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) agregă rotațiile, metrica și costurile fără simulare sau I/O. OfflineArena deține execuția, registrul expunerii și retenția. |
+| Progres public | [PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) admite numai alocările compatibile cu programul și profilul. Rezultatul copiază datele publice în structuri imuabile. |
+| Tranziție | [RentzMatch](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) păstrează fațada; traseele pentru secvențe și levate rămân distincte. |
+| Evaluare | [DecisionEvaluator](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionEvaluator.java) păstrează ordinea lume–alternativă, seed-ul ipotetic și consumul plafonului. |
+| Estimări | [DecisionMoments](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/search/DecisionMoments.java) admite numai loturi complete; ordinea stabilă, riscul și criteriul de departajare rămân explicite. |
+| Experiment | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) agregă rotațiile, metrica și costurile fără simulare sau I/O. OfflineArena deține execuția, registrul expunerii și retenția. |
 
 </details>
 
 Refactorizarea păstrează un reper compilat înaintea schimbării și compară observațiile publice, mutările, estimările, scorurile, lumile complete, fallback-urile și tranzițiile efective. Timpul este măsurat separat: variația duratei nu dovedește schimbarea strategiei, iar o partidă identică nu înlocuiește regresiile situaționale.
 
-Protocolul, sursa și rezultatele comparației rămân în depozitul extern. Separarea responsabilităților permite schimbarea agregării sau a infrastructurii fără promovarea tacită a unui profil YAML; [transferul către alt joc](ATF_Transfer.md) păstrează această limită.
+Protocolul, sursa și rezultatele comparației rămân în depozitul extern. Separarea responsabilităților permite schimbarea agregării sau a infrastructurii fără promovarea tacită a unui profil YAML; [transferul către alt joc](../delivery/ATF_Transfer.md) păstrează această limită.

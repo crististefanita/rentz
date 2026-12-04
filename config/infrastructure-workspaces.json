@@ -125,5 +125,5 @@
       "reason": "Construiește căi pentru controale negative; fixture-urile și rezultatele sunt alocate exclusiv prin infrastructură."
     }
   ],
-  "documentation": "docs/rentz/ATF_Infrastructure.md"
+  "documentation": "docs/rentz/delivery/ATF_Infrastructure.md"
 }

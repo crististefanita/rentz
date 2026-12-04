@@ -17,6 +17,6 @@ Acest director deține observații și instrumente pentru pachetul oficial `com.
 | Observație în execuție | Acțiune, stare și captură native cu identitate; califică numai frontiera și configurația observate. |
 | Interpretare de laborator | Decizie explicită de modelare, distinctă de declarație și de observație; cere confirmare unde manifestul o indică. |
 
-[Manifestul regulilor](../config/rentz-rules.yaml) leagă declarațiile de resurse, cod și componente; [proveniența](../docs/rentz/ATF_RuleSources.md) păstrează necunoscutele de preset și punctaj. Legătura către un test nu înseamnă că regula originalului a fost observată în execuție.
+[Manifestul regulilor](../config/rentz-rules.yaml) leagă declarațiile de resurse, cod și componente; [proveniența](../docs/rentz/game/ATF_RuleSources.md) păstrează necunoscutele de preset și punctaj. Legătura către un test nu înseamnă că regula originalului a fost observată în execuție.
 
 Instalarea nu certifică funcționarea sau fidelitatea motorului local. [Criteriile active](../docs/feedback/ATF_Rentz.md) păstrează compatibilitatea, lipsa regulilor confirmate și calificarea instrumentelor; explorarea grafică se activează separat de componente.

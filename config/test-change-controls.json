@@ -3,14 +3,14 @@
   "base": "c71e0af6d056c5c3facbf3f0662619159f467ab9",
   "controls": [
     {
-      "proof": "ReleaseGovernanceTest Surefire XML and documentation and release Extent.",
-      "reason": "Protect links from the current immutable edition into the live documentation.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Find the live release guide in delivery without changing the registered edition.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "ebdccd581611fd0a4248def7e06b976882868cb434b3c62c267e14814379f832",
-      "criterion": "Read the current version from the release catalog and validate the edition guide, notes and evidence index. Removing the live jocul anchor must expose the broken link from the current edition."
+      "sha256": "4a2fa73d3ff3fbf7c3569a433e4b6939fef59c35da13d117b43dea28e53a565b",
+      "criterion": "The current edition links resolve and negative publication and route checks retain the same verdicts."
     },
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -33,24 +33,24 @@
       "criterion": "Primary and secondary actions match shared COMMAND; explanations match SUPPORTING at 1x, 1.5x and 2x."
     },
     {
-      "proof": "TestSourceInventoryTest and component-suite-input.json",
-      "reason": "Run the portable shared UI source parity test with the quick offline component gate.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Run the document organization control in the offline quick collection.",
       "path": "config/test-collections.json",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz test selection",
-      "sha256": "4876142f4e1366db26ee351ffc62f36fb76ea0de3f1b18ddd7ae2495731f7c45",
-      "criterion": "The selector resolves the executable test; the full regression and infrastructure collections remain independently selectable."
+      "owner": "Rentz documentation governance",
+      "sha256": "af2523acbdf1beae29122431e3c3863128a4de5d11ed97f408d5a50664ca4554",
+      "criterion": "The quick selector resolves the real JUnit governance class and introduces no platform probe."
     },
     {
-      "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire inactive Whist verification paths and retain Git provenance for the historical material.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Register the delivery infrastructure guide at its new owner path.",
       "path": "config/infrastructure-workspaces.json",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz workspace governance",
-      "sha256": "4bdb179d0201413987b2e4eed6f26b96184f2020f5f1f6fe4186dbc2967f02cc",
-      "criterion": "Reject reintroduced retired project roots and retain the active Rentz reference tools."
+      "owner": "Rentz documentation governance",
+      "sha256": "3809eb937b58739af86b1b17d89205f9991d5c498e42c736d6483b81320fd5cd",
+      "criterion": "The workspace review uses the same policy with a resolving source path."
     },
     {
       "proof": "ReleaseGovernanceTest and release 0.33.0 signed-build receipt",
@@ -223,14 +223,14 @@
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
     },
     {
-      "proof": "DocumentationContractTest and DocumentationControlsTest",
-      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Follow the relocated live guide in the shared documentation fixture.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz executable documentation",
-      "sha256": "47a8a283f5441a4f37469d2b6afaaa45ee3cb43e8b2f826d2e6bc0fabb757d61",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths."
+      "owner": "Rentz documentation governance",
+      "sha256": "8059fe4c4d4ea942edfd1eb2bff5b21a7ccdabbdbfc1c2a31f8b2bffd17d0269",
+      "criterion": "The healthy guide resolves and its mutations still produce independently identified diagnostics."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -303,24 +303,24 @@
       "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
     },
     {
-      "proof": "DocumentationNativeFlowTest and native documentation qualification",
-      "reason": "Read the single visible native release claim in either published language through the shared Markdown reader.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Resolve the live native acceptance guide from the adapters group.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlow.java",
-      "expires": "2027-01-31",
+      "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz executable documentation",
-      "sha256": "896df787b828519f87283bb76789117c75930ba7fa701a7a489b0831b7cb9802",
-      "criterion": "Match runner count and opener. Reject mixed-language duplicates, malformed claims and fence-only examples. Restoring one visible localized claim passes."
+      "owner": "Rentz documentation governance",
+      "sha256": "779c1e6950cf231acdc673447faf77120e56e0967c82f2024e8db03b61d757f2",
+      "criterion": "Keep the existing native checkpoints and evidence boundary."
     },
     {
-      "proof": "DocumentationNativeFlowTest and native documentation qualification",
-      "reason": "Read the single visible native release claim in either published language through the shared Markdown reader.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Use the relocated Android guide and unchanged native evidence assertions.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java",
-      "expires": "2027-01-31",
+      "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz executable documentation",
-      "sha256": "44f140e93a13735b2e5c089198a22d3ad954f498e96b176b30966be31a218e2a",
-      "criterion": "Match runner count and opener. Reject mixed-language duplicates, malformed claims and fence-only examples. Restoring one visible localized claim passes."
+      "owner": "Rentz documentation governance",
+      "sha256": "34c859d200ed191df9572393833abeada415d677ed0d4f7f50aaebdf61aa142c",
+      "criterion": "An unknown or unproven native step still fails the independent fixture."
     },
     {
       "proof": "ReleaseGovernanceTest and the full offline infrastructure Extent.",
@@ -781,24 +781,24 @@
       "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
     },
     {
-      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
-      "reason": "Qualify method-level executable documentation without running a full match.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Resolve the executable testing guides at their verification owner.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTests.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "57c3d9c833373494c4379e9defe0aae6053d15bfb2ce1988d8019d3af04afdf5",
-      "criterion": "Bind both cases to their exact JUnit source and exclude broader Maven selectors, duplicated cases and non-core targets. Bind each scenario to its lowest designated JVM runner. Require exact Gradle method selectors for Android JVM alongside the exact Maven selectors for game-core. Keep illegal moves and the next-hand transition in game-core, and keep opt-in and cancellation on the local Android JVM runner. Both editions retain their exact scenario names and reject a second scenario table."
+      "sha256": "36e7ad69faab3ee4d122c4af302f4d83eb4767f86ee7eb718dc9db2b6c49ad9c",
+      "criterion": "Keep the same method identities and assertions and reject false selectors."
     },
     {
-      "proof": "Focused core Surefire XML, documentation governance XML and Extent reconciled to the Git source manifest.",
-      "reason": "Qualify method-level executable documentation without running a full match.",
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Update fixture and live references to their new verification paths.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "ad47d1dc88e047db3ff3e5f00ce645f06495ed8256337d81751bcbe58275d2f4",
-      "criterion": "Validate the live map and verify actionable rejection of absent scenarios, missing or unannotated cases, aliased negatives, broad selectors and out-of-scope links. Reject an instrumented Android task, the wrong JVM layer and Jupiter, nonpublic or ignored methods in the JUnit 4 selection. Reject a missing next-hand row and a wildcard that would broaden the documented Android auto-play command. Both editions retain their exact scenario names and reject a second scenario table."
+      "sha256": "e99e98c3ff58815b506c054c5d8f712ac7a727163bc53412b0895fc6b5217c71",
+      "criterion": "The same executable rows and negative controls are exercised against the relocated guides."
     },
     {
       "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
@@ -819,6 +819,46 @@
       "owner": "Rentz documentation governance",
       "sha256": "48a84aa96054433364c99a80fd777c684d38f7b5802a2aba264b46823dd2725a",
       "criterion": "Check a legal follow-suit play next to the illegal inputs. Advance after one settled Ten of Clubs trick and reject an early advance without changing public state or history."
+    },
+    {
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Govern navigation size and group indexes.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "e654d7a5307fa06432b4d221e1ed7689631969618ff9b24707b1d3c0a5bd2fdc",
+      "criterion": "Reject a ninth navigation entry and a missing index. A real move to the indexed subgroup repairs both."
+    },
+    {
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Validate the relocated Android, qualification and release owners.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationTargetGovernanceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "fcbe8ee6c50514ed3692e4129e5bd30cf7e601ba533eb2c7298390d50db3c0bf",
+      "criterion": "Every declared owner stays inside the governed inventory and passes the same rules as the live scan."
+    },
+    {
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Repoint the infrastructure fixture to the relocated policy owner.",
+      "path": "atf-tests/tools/test-workspace-governance.ps1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "765b51eb5d2bb9470bb568266c6c9046ceb5fe3ae00fac4975867f491e9c5309",
+      "criterion": "The workspace governance fixture resolves its owner and retains the original role rejections."
+    },
+    {
+      "proof": "Surefire results and the Rentz documentation organization Extent.",
+      "reason": "Cite the new paths for release and lifecycle guidance.",
+      "path": "config/release-rag-corpus.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz documentation governance",
+      "sha256": "87a9ea8a8ed429615c3f5313653d34270abf45afa01669dab87038c4d2f2542f",
+      "criterion": "The corpus retains the original owners and gates and produces genuine live citations."
     }
   ]
 }

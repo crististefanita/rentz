@@ -4,17 +4,17 @@
 
 Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei. Regresia offline acoperă regulile, proiecțiile, starea salvată și integritatea dovezilor. Acceptanța Android verifică traseele care cer un dispozitiv și un APK identificat.
 
-[Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](ATF_Android.md) · [Ediția publicată și dovezile ei](../../release/README.md)
+[Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
 
 ## Alegerea nivelului
 
 | Nivel | Ce verifică în Rentz | Unde rulează |
 |---|---|---|
-| Unitar | Regula izolată, calculul sau validarea unei intrări controlate. | [Motorul](../../rentz-lab-app/game-core/README.md) și suitele JVM ale modulului responsabil. |
+| Unitar | Regula izolată, calculul sau validarea unei intrări controlate. | [Motorul](../../../rentz-lab-app/game-core/README.md) și suitele JVM ale modulului responsabil. |
 | Componentă | Contractul motorului, al proiecției UI, al codec-ului sau al adaptorului de raportare, cu date controlate și rezultat observabil. | Maven și Android JVM prin [colecția de regresie](ATF_Qualification.md#colecții-și-populații). |
-| Integrare | Jocul simulat cu motorul și politicile reale, refacerea stării din jurnal sau reconcilierea rapoartelor cu dovezile originale. | [Arena offline](ATF_Learning.md) și [calificarea](ATF_Qualification.md). |
-| Componentă Web | Adaptorul Pages în JVM, apoi contractele rendererului și ale motorului compilat pentru distribuția Web. | [Adaptorul Web](../../atf-ui-browser/README.md) descrie rularea pe JVM, probele Node și acceptanța în browser. |
-| E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](ATF_Android.md). |
+| Integrare | Jocul simulat cu motorul și politicile reale, refacerea stării din jurnal sau reconcilierea rapoartelor cu dovezile originale. | [Arena offline](../game/ATF_Learning.md) și [calificarea](ATF_Qualification.md). |
+| Componentă Web | Adaptorul Pages în JVM, apoi contractele rendererului și ale motorului compilat pentru distribuția Web. | [Adaptorul Web](../../../atf-ui-browser/README.md) descrie rularea pe JVM, probele Node și acceptanța în browser. |
+| E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](../delivery/ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](../adapters/ATF_Android.md). |
 
 Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv după refuzul unei comenzi. Fluxul nativ de release are propria selecție și rulează pe un APK de test cu identitate verificată.
 
@@ -27,16 +27,16 @@ Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv dup
 
 | Invariant | Verificare la componentă | Dovadă păstrată în Android |
 |---|---|---|
-| Catalogul Greu conține obiectivele corecte în ordine | [AchievementFullCatalogComponentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) confruntă populația, ordinea, etichetele RO/EN și identitățile rândurilor cu catalogul. | Traseul deschide Antrenament, aplică filtre prin dialog, verifică starea goală, deschide un rezultat și revine după resetare. |
-| Help prezintă premiile Rentz pentru locurile reale | [RentzScoreContentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) verifică matricea de premiere pentru 3–6 jucători și descrierile RO și EN. | Sanity-ul focalizat verifică deschiderea, afișarea și accesibilitatea unor premii reprezentative, apoi revenirea în meniu. |
-| Titlul se acordă numai după o partidă confirmată | [GameplayAchievementComponentTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) confruntă cheia salvată pentru o partidă în curs și pentru locul întâi confirmat. [SessionControllerTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifică refuzul și după reluarea unei mâini jucate. | Traseul dovedește creditul manual, progresul asistat și păstrarea progresului după repornire. |
+| Catalogul Greu conține obiectivele corecte în ordine | [AchievementFullCatalogComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) confruntă populația, ordinea, etichetele RO/EN și identitățile rândurilor cu catalogul. | Traseul deschide Antrenament, aplică filtre prin dialog, verifică starea goală, deschide un rezultat și revine după resetare. |
+| Help prezintă premiile Rentz pentru locurile reale | [RentzScoreContentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) verifică matricea de premiere pentru 3–6 jucători și descrierile RO și EN. | Sanity-ul focalizat verifică deschiderea, afișarea și accesibilitatea unor premii reprezentative, apoi revenirea în meniu. |
+| Titlul se acordă numai după o partidă confirmată | [GameplayAchievementComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) confruntă cheia salvată pentru o partidă în curs și pentru locul întâi confirmat. [SessionControllerTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifică refuzul și după reluarea unei mâini jucate. | Traseul dovedește creditul manual, progresul asistat și păstrarea progresului după repornire. |
 
 ## Alegerea probelor Android
 
 | Scenariu | Regresie fără dispozitiv | Când adaug proba Android |
 |---|---|---|
 | Trei contracte consecutive | Tranzițiile de actor și punctajul se verifică prin observații simulate. Replay-ul independent verifică comenzile și rezultatele. | Calificarea obligatorie înaintea release-ului verifică gesturile, geometria și reluarea în același APK. |
-| Mese de 3, 5 și 6 locuri | JVM verifică geometria și leagă premiile de ordinea observabilă a terminării. Ierarhiile simulate verifică poziția marcajului și resping chenare suprapuse sau locuri duplicate la decontare. | `-SeatExtremes` verifică poziția randată și prima atingere în Rentz și Levate. [Controale cu mock-uri](../../atf-tests/tools/test-ui-selectors.ps1) |
+| Mese de 3, 5 și 6 locuri | JVM verifică geometria și leagă premiile de ordinea observabilă a terminării. Ierarhiile simulate verifică poziția marcajului și resping chenare suprapuse sau locuri duplicate la decontare. | `-SeatExtremes` verifică poziția randată și prima atingere în Rentz și Levate. [Controale cu mock-uri](../../../atf-tests/tools/test-ui-selectors.ps1) |
 | Final de mână Rentz la 3, 5 și 6 locuri | Mock-urile resping un actor grăbit, o comandă dublă, o continuare duplicată și scorul afișat înainte de decontare. Proiecția limitează indicele la banda vizibilă. | `-TableEndings` măsoară pauza reală, verifică prezența rangului și culorii în PNG și compară ruta de scor cu tabla terminală. |
 | Sosire, colectare și ecran scund | Ceasul controlat verifică durata, păstrarea premiilor în așteptare și lipsa reluării la redesenare. Un oracol după culoarea de plecare verifică locul de colectare. | `-TableEndings -ShortTables` verifică ordinea cadrelor și geometria efectivă la 3, 5 și 6 locuri. |
 | Scor compact | Proiecția verifică spațiul, ordinea locurilor și valorile cu semn. | O schimbare a poziționării, a textului sau a densității cere proba nativă focalizată. |
@@ -44,7 +44,7 @@ Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv dup
 | Ajutor, catalog și profil | Conținutul, filtrele, eligibilitatea și persistența au probe offline. | Modificări la navigare, tastatură, accesibilitate sau afișarea dialogului. |
 | Marcaje Rentz și colectarea levatei | Motorul și proiecția verifică legalitatea, marcajele și starea salvată. | Modificări la raster, ritm, reatașarea după relansare sau așezarea cărților. |
 
-Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează gesturile, capturile și dovada reluării procesului. [Opțiunile runnerului](ATF_Android.md#livrabile-și-limite)
+Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează gesturile, capturile și dovada reluării procesului. [Opțiunile runnerului](../adapters/ATF_Android.md#livrabile-și-limite)
 
 ## Anatomia unui test auditabil
 
@@ -77,22 +77,22 @@ Un scenariu explică precondiția, acțiunea și rezultatul pe care utilizatorul
 
 | Parcurs | Exemplu executabil | Limita verificării |
 |---|---|---|
-| Alege un contract, joacă manual sau automat și ajungi la scor | [Cadrul mesei](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java) verifică blocarea intrării, pasul forțat, tranziția la scor și revenirea la masă. | Efectul randat și gesturile țin de acceptanța Android. |
-| Reconstruiești istoricul după reluare | [Testul de replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) urmărește mâinile din jurnal și confruntă scorul și istoricul cu rezultatul reconstituit. | Persistența reală și reluarea după restart au probele dedicate Android. |
-| Acorzi credit unei tactici și arăți progresul | [Faptele din levate](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) pornesc din cărți și ordine de joc. [Testele progresului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verifică eligibilitatea și păstrarea creditului. | Un exemplu bazat pe fapte injectate califică eligibilitatea, iar extracția faptelor are propria probă. |
+| Alege un contract, joacă manual sau automat și ajungi la scor | [Cadrul mesei](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java) verifică blocarea intrării, pasul forțat, tranziția la scor și revenirea la masă. | Efectul randat și gesturile țin de acceptanța Android. |
+| Reconstruiești istoricul după reluare | [Testul de replay](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) urmărește mâinile din jurnal și confruntă scorul și istoricul cu rezultatul reconstituit. | Persistența reală și reluarea după restart au probele dedicate Android. |
+| Acorzi credit unei tactici și arăți progresul | [Faptele din levate](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java) pornesc din cărți și ordine de joc. [Testele progresului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) verifică eligibilitatea și păstrarea creditului. | Un exemplu bazat pe fapte injectate califică eligibilitatea, iar extracția faptelor are propria probă. |
 
 [Harta testelor executabile](ATF_ExecutableTests.md) leagă alegerea contractului, mutările, levata, punctajul și tranzițiile sesiunii de metode exacte și de comenzi JVM.
 
 ### Același jurnal în Android și Web
 
-[Jurnalul comun](../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) conține doar comenzi confirmate și așteptările scenariului. Ambele adaptoare pornesc înaintea ultimei cărți a levatei. Verifică refuzul trecerii premature, apoi câștigarea levatei cu zecele adversarului, punctajul în ordinea locurilor, istoricul și creditul păstrat după reluare.
+[Jurnalul comun](../../../rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json) conține doar comenzi confirmate și așteptările scenariului. Ambele adaptoare pornesc înaintea ultimei cărți a levatei. Verifică refuzul trecerii premature, apoi câștigarea levatei cu zecele adversarului, punctajul în ordinea locurilor, istoricul și creditul păstrat după reluare.
 
 În Android, aceeași carte cu origine delegată păstrează faptul tactic, iar obiectivul manual rămâne blocat.
 
 | Platformă | Probă executabilă | Intrare testată |
 |---|---|---|
-| Android | [RentzPublicJournalTest](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | Controllerul, checkpointul și modelele folosite la scor și Realizări, cu un depozit în memorie. |
-| Web | [RentzPublicJournalComponentTest](../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Comenzile locale Pages, checkpointul Web și datele efectiv trimise către istoricul și catalogul paginii. |
+| Android | [RentzPublicJournalTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | Controllerul, checkpointul și modelele folosite la scor și Realizări, cu un depozit în memorie. |
+| Web | [RentzPublicJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Comenzile locale Pages, checkpointul Web și datele efectiv trimise către istoricul și catalogul paginii. |
 
 Rulare Android din folderul aplicației.
 
@@ -112,10 +112,10 @@ Rulare Web din rădăcina proiectului. Directorul de lucru trebuie să fie în a
 |---|---|---|
 | O regulă sau o tranziție | [Harta executabilă](ATF_ExecutableTests.md) indică metoda, refuzul vecin și selectorul minim. | XML-ul runnerului. Extent poate publica selecția exactă împreună cu rezultatele originale. |
 | Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. | [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
-| Efect vizibil pe dispozitiv | [Acceptanța Android](ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. | Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
-| Ediție deja publicată | [Catalogul de release](../../release/README.md) duce la manifestul ediției. | APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
+| Efect vizibil pe dispozitiv | [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. | Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
+| Ediție deja publicată | [Catalogul de release](../../../release/README.md) duce la manifestul ediției. | APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
 
-O rulare focalizată dovedește scenariile pe care le-a selectat. Calificarea unui APK cere porțile descrise în [procesul de livrare](ATF_Release.md#ordinea-calificării-android-curente).
+O rulare focalizată dovedește scenariile pe care le-a selectat. Calificarea unui APK cere porțile descrise în [procesul de livrare](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
 ### Limba rapoartelor
 
@@ -132,4 +132,4 @@ Guvernanța verifică textele deținute de publicatori, iar componentele confrun
 
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 - Pentru o revizie editorială, rulează guvernanța pe noul commit și verifică identitatea intrărilor testate. [Reconcilierea editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) păstrează rapoartele la sursa care le-a produs.
-- Păstrează constatările deschise în [feedback](../feedback/README.md) și rapoartele datate în [depozitul de dovezi](ATF_Infrastructure.md).
+- Păstrează constatările deschise în [feedback](../../feedback/README.md) și rapoartele datate în [depozitul de dovezi](../delivery/ATF_Infrastructure.md).

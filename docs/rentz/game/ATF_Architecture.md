@@ -47,7 +47,7 @@ flowchart LR
 
 ## Memoria publică
 
-Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` deține politicile și inferența. AI consumă observația motorului; motorul nu importă politica. [Inventarul Java](../../config/java-source-layout.json) și guvernanța permanentă protejează această direcție și rădăcinile Maven/Android.
+Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` deține politicile și inferența. AI consumă observația motorului; motorul nu importă politica. [Inventarul Java](../../../config/java-source-layout.json) și guvernanța permanentă protejează această direcție și rădăcinile Maven/Android.
 
 | Informație | Contract |
 |---|---|
@@ -59,7 +59,7 @@ Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` d
 
 ### Admiterea scorurilor din registru
 
-[PublicProgress](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) verifică programul, fondul, intervalele, cumulul și alocarea pe locuri înainte de construirea unei continuări. La alegerea pe nevăzute se aplică multiplicatorul și unităților, și premiilor.
+[PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) verifică programul, fondul, intervalele, cumulul și alocarea pe locuri înainte de construirea unei continuări. La alegerea pe nevăzute se aplică multiplicatorul și unităților, și premiilor.
 
 | Contract | Condiție suplimentară pentru alocare |
 |---|---|
@@ -68,7 +68,7 @@ Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` d
 | Rentz | Valorile pe locuri formează o permutare a premiilor primelor poziții din profil, câte una pentru fiecare jucător. Egalitățile și zerourile își păstrează multiplicitatea. |
 | Totale | Trebuie să existe o alocare a celor opt levate și a cărților cu penalizare care produce vectorul. Dama de caro contribuie la ambele categorii la același loc, iar o levată are exact câte o carte de la fiecare jucător. |
 
-[Alocarea pentru Totale](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) caută pe numerele de capturi rămase și memorează stările refuzate. Limita pe loc depinde de dimensiunea pachetului, cu cel mult 1.728 de combinații de numărători la șase jucători.
+[Alocarea pentru Totale](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/TotalsAllocation.java) caută pe numerele de capturi rămase și memorează stările refuzate. Limita pe loc depinde de dimensiunea pachetului, cu cel mult 1.728 de combinații de numărători la șase jucători.
 
 Un registru admis certifică o alocare aritmetică compatibilă cu scorul și programul. Legalitatea ordinii de joc, a câștigătorilor și a distribuirii efective se stabilește prin auditul tranzițiilor pe cărți.
 
@@ -76,10 +76,10 @@ Un registru admis certifică o alocare aritmetică compatibilă cu scorul și pr
 
 | Intrare | Consumator | Contract |
 |---|---|---|
-| [Punctaj](../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Configurație executabilă, tipizată, cu identitate de laborator și probă de paritate cu fabrica Java. |
-| [Manifest](../../config/rentz-rules.yaml) | `RuleCatalog.claims` și auditul legăturilor | Statut, proveniență și referințe către implementare și componente; nu interpretează strategie. |
-| [Observații](../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Informație numerică parțială despre sursă, cu necunoscute păstrate; nu produce profil executabil. |
-| [Strategie Hard](../../config/rentz-hard-policy.yaml) și [profil contextual](../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Obiectiv, tactică, număr de lumi și plafon de tranziții tipizate; dovada publică este separată de euristicile experimentale. |
+| [Punctaj](../../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Configurație executabilă, tipizată, cu identitate de laborator și probă de paritate cu fabrica Java. |
+| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` și auditul legăturilor | Statut, proveniență și referințe către implementare și componente; nu interpretează strategie. |
+| [Observații](../../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Informație numerică parțială despre sursă, cu necunoscute păstrate; nu produce profil executabil. |
+| [Strategie Hard](../../../config/rentz-hard-policy.yaml) și [profil contextual](../../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Obiectiv, tactică, număr de lumi și plafon de tranziții tipizate; dovada publică este separată de euristicile experimentale. |
 
 Toate intrările refuză chei duplicate, câmpuri necunoscute și documente YAML suplimentare. Schimbarea unei reguli cere reconcilierea codului, componentelor și statutului; auditul legăturilor nu demonstrează semantic adevărul regulii sau execuția testului indicat.
 
@@ -112,4 +112,4 @@ Compatibilitatea Android se califică pe API-ul și runtime-ul efectiv. Testele 
 | Limită de sesiune | Contract |
 |---|---|
 | Restaurare | Repetă comenzile acceptate, cu aceeași identitate de profil și politică. |
-| Proiecție debug | Exclude seed-ul și mâinile adverse; [protocolul Android](ATF_Android.md) separă intrările jucătorului și oracolului. |
+| Proiecție debug | Exclude seed-ul și mâinile adverse; [protocolul Android](../adapters/ATF_Android.md) separă intrările jucătorului și oracolului. |

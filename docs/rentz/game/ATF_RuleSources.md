@@ -25,13 +25,13 @@
 - Preset-uri „Classic” și „Traditional”, puncte configurabile și opțiuni de sub-jocuri.
 - Zece de treflă se încheie după captura țintei; secvențele permit pasul când actorul nu are continuare.
 
-Inventarul păstrează sensul regulilor, fără copierea textului comercial sau algoritmilor aplicației. [Manifestul](../../config/rentz-rules.yaml) leagă identitățile regulilor de cod și componente.
+Inventarul păstrează sensul regulilor, fără copierea textului comercial sau algoritmilor aplicației. [Manifestul](../../../config/rentz-rules.yaml) leagă identitățile regulilor de cod și componente.
 
 Instrucțiunile împachetate se citesc fără pornirea produsului, din resursele APK-ului identificat. Textul declară reguli și opțiuni; valorile dinamice ale preset-urilor, setările active și aplicarea efectivă a regulilor cer probe suplimentare.
 
 ## Observație numerică și identificarea preset-ului
 
-[Catalogul numeric](../../config/rentz-reference-observations.yaml) consemnează câmp cu câmp ce este lizibil în capturile de alegere și scor ale autorului. El păstrează URL-ul imaginii, masa observată și necunoscutele explicite; nu este profil executabil.
+[Catalogul numeric](../../../config/rentz-reference-observations.yaml) consemnează câmp cu câmp ce este lizibil în capturile de alegere și scor ale autorului. El păstrează URL-ul imaginii, masa observată și necunoscutele explicite; nu este profil executabil.
 
 | Nivel | Ce permite | Ce nu dovedește |
 |---|---|---|

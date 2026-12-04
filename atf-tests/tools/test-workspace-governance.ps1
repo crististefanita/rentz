@@ -12,10 +12,10 @@ function Case([string]$Name,[scriptblock]$Body){try{& $Body;$results.Add([pscust
 function Require([bool]$Value,[string]$Reason){if(-not$Value){throw $Reason}}
 function Setup([string]$Name){
     $base=Join-Path $fixture $Name;$p=Join-Path $base 'group/atf_j5';$d=Join-Path $base 'data';$t=Join-Path $base 'system-area'
-    New-Item -ItemType Directory -Force -Path "$p/config","$p/docs/rentz",$d,$t|Out-Null
+    New-Item -ItemType Directory -Force -Path "$p/config","$p/docs/rentz/delivery",$d,$t|Out-Null
     $policy=Get-Content -Raw -LiteralPath (Join-Path $project 'config/infrastructure-workspaces.json')|ConvertFrom-Json
     $policy.producerScripts=@();$policy.reviewedTempReaders=@();$policy|ConvertTo-Json -Depth 6|Set-Content -LiteralPath "$p/config/infrastructure-workspaces.json" -Encoding utf8NoBOM
-    '# Contract de fixture'|Set-Content -LiteralPath "$p/docs/rentz/ATF_Infrastructure.md" -Encoding utf8NoBOM
+    '# Contract de fixture'|Set-Content -LiteralPath "$p/docs/rentz/delivery/ATF_Infrastructure.md" -Encoding utf8NoBOM
     return @{project=$p;data=$d;system=$t;policy=$policy}
 }
 function Findings($case){return @(Get-AtfWorkspaceFindings -ProjectRoot $case.project -DataRoot $case.data -SystemTempRoot $case.system -Policy $case.policy)}

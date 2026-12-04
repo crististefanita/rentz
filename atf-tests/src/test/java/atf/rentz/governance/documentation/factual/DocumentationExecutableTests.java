@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
 
 /** Validates the copyable selectors in the same table that readers use. */
 final class DocumentationExecutableTests {
-    private static final String MAP = "docs/rentz/ATF_ExecutableTests.md";
+    private static final String MAP = "docs/rentz/verification/ATF_ExecutableTests.md";
     private static final String HEADER = "| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |";
     private static final Map<String, Framework> REQUIRED = Map.of(
             "Alegerea contractului", Framework.JUPITER, "Pasul forțat", Framework.JUPITER,
@@ -33,8 +33,11 @@ final class DocumentationExecutableTests {
             Map.entry("Jocul Automat", "Automatic play"),
             Map.entry("Mâna următoare", "Next hand"));
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
+    private static final String OWNER_ROUTE = Path.of(MAP).getParent().relativize(Path.of("rentz-lab-app"))
+            .toString().replace('\\', '/');
     private static final Pattern CASE = Pattern.compile("^\\[`(" + IDENTIFIER + ")#(" + IDENTIFIER
-            + ")`\\]\\(\\.\\./\\.\\./rentz-lab-app/(game-core|app)/src/test/java/((?:" + IDENTIFIER
+            + ")`\\]\\(" + Pattern.quote(OWNER_ROUTE)
+            + "/(game-core|app)/src/test/java/((?:" + IDENTIFIER
             + "/)+)(" + IDENTIFIER + ")\\.java\\) · (\\S.*)$");
 
     private DocumentationExecutableTests() { }

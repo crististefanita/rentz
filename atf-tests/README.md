@@ -27,7 +27,7 @@ flowchart LR
 | Sursă | Contract |
 |---|---|
 | [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Citire YAML strictă și identitate explicită de laborator. |
-| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Valori parțiale și legături la implementare și declarații JUnit eligibile; [analiza sintactică](../docs/rentz/ATF_Qualification.md#legăturile-manifestelor-către-teste) rămâne distinctă de execuție. |
+| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Valori parțiale și legături la implementare și declarații JUnit eligibile; [analiza sintactică](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) rămâne distinctă de execuție. |
 | [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Un singur document, fără chei duplicate sau ignorarea unui document suplimentar. |
 | [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | Buget, ponderi finite și legături ale regulilor tactice la cod și componente. |
 | [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Agregarea pură a rotațiilor, metricei și costurilor; independentă de simulare și I/O. |
@@ -53,7 +53,7 @@ flowchart LR
 | `RENTZ_ARENA_PROTOCOL` | Protocol JSON cu fază, jucători, seed-uri distincte, familii, candidat, buget și retenție. |
 | `RENTZ_ARENA_RUN` | Director extern nou; rapoartele și partidele păstrează profilul de laborator și sursa evaluată. |
 
-[Protocolul învățării](../docs/rentz/ATF_Learning.md) separă dezvoltarea, admiterea datelor noi, progresul observat și calificarea E2E. XML-ul componentelor, rezultatul strategic și raportul narativ sunt populații și livrabile distincte.
+[Protocolul învățării](../docs/rentz/game/ATF_Learning.md) separă dezvoltarea, admiterea datelor noi, progresul observat și calificarea E2E. XML-ul componentelor, rezultatul strategic și raportul narativ sunt populații și livrabile distincte.
 
 ### Inițializarea registrului
 
@@ -63,13 +63,13 @@ Arena folosește registrul comun din rădăcina datelor. Pentru prima evaluare r
 .\atf-tests\tools\run-arena.ps1 -ComponentRun $env:RENTZ_COMPONENT_RUN -ReviewedHistory $env:RENTZ_REVIEWED_HISTORY -Reviewer $env:RENTZ_REVIEWER -ReviewReference $env:RENTZ_REVIEW_REFERENCE
 ```
 
-Pentru migrarea în loc, indicați chiar registrul v1 existent. Păstrați referința reviziei împreună cu documentele care atestă expunerile. [Contractul registrului](../docs/rentz/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
+Pentru migrarea în loc, indicați chiar registrul v1 existent. Păstrați referința reviziei împreună cu documentele care atestă expunerile. [Contractul registrului](../docs/rentz/game/ATF_Learning.md#identitatea-distribuirii-și-expunerea)
 
 ## Colecții și porți offline
 
-[Strategia de testare Rentz](../docs/rentz/ATF_TestingStrategy.md) definește nivelurile, responsabilitatea și dovada necesară când o verificare trece din E2E la componentă.
+[Strategia de testare Rentz](../docs/rentz/verification/ATF_TestingStrategy.md) definește nivelurile, responsabilitatea și dovada necesară când o verificare trece din E2E la componentă.
 
-[Calificarea consumatorului](../docs/rentz/ATF_Qualification.md) deține contractele binare, selecțiile și probele de eșec. [Registrul colecțiilor](../config/test-collections.json) selectează etapele, iar lansatorul confruntă populația executată cu sursele înghețate.
+[Calificarea consumatorului](../docs/rentz/verification/ATF_Qualification.md) deține contractele binare, selecțiile și probele de eșec. [Registrul colecțiilor](../config/test-collections.json) selectează etapele, iar lansatorul confruntă populația executată cu sursele înghețate.
 
 | Intrare | Utilizare |
 |---|---|
@@ -85,11 +85,11 @@ Comenzile pornesc din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven
 
 Componentele și arena rezervă exclusiv cache-ul Maven comun pe durata utilizării. Bootstrap-ul nu poate rescrie JAR-uri încă deschise de un proces Java; concurența este refuzată înaintea execuției, iar rezervarea se eliberează și la eroare.
 
-[Componenta rezervării](tools/test-cache-lease.ps1) verifică refuzul concurent și reutilizarea după eliberare, fără Maven sau emulator. Classpath-ul arenei este explicit și legat de inventarul complet al JAR-urilor, claselor și resurselor observate înainte și după planul JUnit. [Atestarea runtime-ului](../docs/rentz/ATF_Qualification.md#identitatea-runtime-ului-calificat) este confruntată independent înaintea comenzii și după rulare.
+[Componenta rezervării](tools/test-cache-lease.ps1) verifică refuzul concurent și reutilizarea după eliberare, fără Maven sau emulator. Classpath-ul arenei este explicit și legat de inventarul complet al JAR-urilor, claselor și resurselor observate înainte și după planul JUnit. [Atestarea runtime-ului](../docs/rentz/verification/ATF_Qualification.md#identitatea-runtime-ului-calificat) este confruntată independent înaintea comenzii și după rulare.
 
 ## Guvernanța directoarelor
 
-[Inventarul infrastructurii](../docs/rentz/ATF_Infrastructure.md) definește checkout-urile, colecțiile de dovezi și spațiile de lucru admise. Lansatoarele active verifică inventarul înaintea execuției; compilarea folosește o copie izolată cu descriptor, sub rădăcina externă documentată.
+[Inventarul infrastructurii](../docs/rentz/delivery/ATF_Infrastructure.md) definește checkout-urile, colecțiile de dovezi și spațiile de lucru admise. Lansatoarele active verifică inventarul înaintea execuției; compilarea folosește o copie izolată cu descriptor, sub rădăcina externă documentată.
 
 | Probă | Contract |
 |---|---|
@@ -107,8 +107,8 @@ Rezultatul roșu se păstrează înaintea curățării, iar aceleași criterii s
 | [Adaptorul compilat de test](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Separă decizia independentă, auditul și publicarea; [componentele CLI](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verifică procesele fără ADB. |
 | Descriptorul `native-runtime.json` | Identifică sursa, clasa compilată și classpath-ul explicit al rulării calificate; lansatorul verifică hash-urile înaintea utilizării. |
 | [Guvernanța sursei](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Verifică [inventarul declarat](../config/java-source-layout.json): source-set-uri mixte, acoperirea fișierelor active, coeziune și limite de import. |
-| [Protocolul Android](../docs/rentz/ATF_Android.md) | Delimitează distribuirea completă, istoricul și reluarea față de o partidă completă sau echivalența cu aplicația originală. |
+| [Protocolul Android](../docs/rentz/adapters/ATF_Android.md) | Delimitează distribuirea completă, istoricul și reluarea față de o partidă completă sau echivalența cu aplicația originală. |
 
 **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 
-`-ConsecutiveSubgames` rulează traseul în aceeași partidă. Raportul păstrează geometria chenarelor, istoricul după restart și replay-ul independent al jurnalului. [Profilul compact și poarta de release](../docs/rentz/ATF_Release.md#ordinea-calificării-android-curente)
+`-ConsecutiveSubgames` rulează traseul în aceeași partidă. Raportul păstrează geometria chenarelor, istoricul după restart și replay-ul independent al jurnalului. [Profilul compact și poarta de release](../docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)

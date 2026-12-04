@@ -208,7 +208,7 @@ class DocumentationControlsTest {
         assertFalse(expected.isEmpty());
         assertEquals(expected, actual, "All active guides must enter the permanent validators");
         assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve("lib/README.TestKit.md")));
-        assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve("docs/rentz/ATF_Learning.md")));
+        assertTrue(DocumentationGovernanceSupport.isGovernedMarkdown(project, project.resolve("docs/rentz/game/ATF_Learning.md")));
     }
 
     @Test void immutableVersionedReleaseSnapshotsAreCheckedByTheReleaseCatalogInsteadOfActiveDocLint() throws Exception {
@@ -217,7 +217,7 @@ class DocumentationControlsTest {
         Files.writeString(project.resolve("config/java-source-layout.json"), "{\"excludedTrees\":[]}\n");
         Path snapshot = project.resolve("release/0.21.0/reports/README.md");
         Path releaseGuide = project.resolve("release/README.md");
-        Path ownerGuide = project.resolve("docs/rentz/ATF_Release.md");
+        Path ownerGuide = project.resolve("docs/rentz/delivery/ATF_Release.md");
         Files.createDirectories(snapshot.getParent());
         Files.createDirectories(ownerGuide.getParent());
         Files.writeString(snapshot, "# Immutable release receipt\n\nC:\\work\\rentz_back\n");

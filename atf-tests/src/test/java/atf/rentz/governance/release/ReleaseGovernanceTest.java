@@ -235,7 +235,7 @@ class ReleaseGovernanceTest {
         String guide = guide("PUBLISHED").replace("https://github.com/example/game/releases/tag/v1.2.0",
                 "release/1.2.0/README.md")
                 + "\n## APK de test\n\n"
-                + "- [Rentz Lab 1.3.0](docs/rentz/ATF_Release.md#apk-de-test)\n";
+                + "- [Rentz Lab 1.3.0](docs/rentz/delivery/ATF_Release.md#apk-de-test)\n";
         var failure = assertThrows(IOException.class, () -> ReleaseCatalog.verifyRestrictedGuide(guide, "example/game", "1.2.0"));
         assertEquals("RELEASE-MAIN-EXTRA-DOWNLOAD", failure.getMessage(), "The prior two-version README must fail");
     }
@@ -255,7 +255,7 @@ class ReleaseGovernanceTest {
                 preview.replace("example/private-editions", "example/other"),
                 preview.replace("-ui-sanity.apk", ".apk"),
                 preview.replace("## Documentație", "- [Ediția veche](https://example.test/RentzLab-1.2.0.apk)\n\n## Documentație"),
-                preview + "\n## APK de test\n\n[Altă versiune](docs/rentz/ATF_Release.md#apk-de-test)\n",
+                preview + "\n## APK de test\n\n[Altă versiune](docs/rentz/delivery/ATF_Release.md#apk-de-test)\n",
                 preview + "\n<a href='https://example.test/RentzLab-1.2.0.apk'>Ediția veche</a>\n")) {
             assertThrows(IOException.class, () -> ReleaseCatalog.verifyPreviewGuide(changed, repository, "1.2.0", "1.3.0", receipt));
         }
@@ -450,7 +450,7 @@ class ReleaseGovernanceTest {
     @Test void controlledReleaseQuestionsRetrieveTheirNormativeOrExecutableSourceWithinFiveResults() throws Exception {
         Path root=ReleaseCatalog.root();
         var questions=java.util.Map.of(
-                "DRAFT PREPARED PUBLISHED release states", "docs/rentz/ATF_Release.md",
+                "DRAFT PREPARED PUBLISHED release states", "docs/rentz/delivery/ATF_Release.md",
                 "source commit worktree regression receipt manifest", "scripts/run-rentz-components.ps1",
                 "APK Release signing certificate debuggable versionCode", "scripts/build-rentz-android.ps1",
                 "authenticated API download bytes SHA-256 checksum", "atf-tests/src/main/java/atf/rentz/distribution/ReleaseDownloadAcceptance.java",

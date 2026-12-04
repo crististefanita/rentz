@@ -13,7 +13,7 @@ final class DocumentationNativeFlow {
     private static final String RUNNER = "atf-tests/tools/run-shared-ui-sanity.ps1";
     private static final String RAG = "atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java";
     private static final List<String> GUIDES = List.of("README.md", "atf-tests/README.md",
-            "docs/rentz/ATF_Android.md", "docs/rentz/ATF_Release.md", "docs/rentz/ATF_TestingStrategy.md");
+            "docs/rentz/adapters/ATF_Android.md", "docs/rentz/delivery/ATF_Release.md", "docs/rentz/verification/ATF_TestingStrategy.md");
     private static final Pattern COUNT = Pattern.compile("(?m)^\\h*\\$consecutiveGameCount\\h*=\\h*([1-9][0-9]*)\\h*$");
     private static final Pattern LOOP = Pattern.compile("(?m)^\\h*for\\(\\$deal=1;\\$deal-le\\$consecutiveGameCount;\\$deal\\+\\+\\)\\{");
     private static final Pattern FIRST = Pattern.compile("(?m)^\\h*if\\(\\$deal-eq1-and\\$contract-ne'([A-Z_]+)'\\)\\{throw ");

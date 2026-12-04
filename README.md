@@ -19,7 +19,7 @@ Proiectul Rentz modelează regulile jocului în Java și verifică motorul folos
 | TeaVM 0.15.0 | Compilează adaptarea Java pentru ediția statică din browser. | [Dependențe TeaVM](atf-ui-browser/pages/teavm-dependencies.xml) · [Adaptorul WEB](atf-ui-browser/README.md) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Jupiter acoperă motorul și ATF-ul Maven; testele JVM ale aplicației Android folosesc JUnit 4. | [Versiuni Maven](pom.xml) · [Motor](rentz-lab-app/game-core/build.gradle) · [Aplicație](rentz-lab-app/app/build.gradle) |
 | ATF Reporting 1.0.0-j27 · ExtentReports 5.1.2 | Publică rapoarte HTML auditabile pentru colecțiile selectate; testele unitare individuale nu sunt prezentate automat ca rapoarte Extent. | [Contractul Reporting](lib/README.Reporting.md) · [POM-ul bibliotecii](lib/atf-reporting-1.0.0-j27.pom) |
-| PowerShell 7 | Coordonează colecțiile izolate, calificarea infrastructurii și RAG-ul de release. | [Runner componente](scripts/run-rentz-components.ps1) · [Runner RAG](scripts/run-release-rag.ps1) · [Infrastructură](docs/rentz/ATF_Infrastructure.md) |
+| PowerShell 7 | Coordonează colecțiile izolate, calificarea infrastructurii și RAG-ul de release. | [Runner componente](scripts/run-rentz-components.ps1) · [Runner RAG](scripts/run-release-rag.ps1) · [Infrastructură](docs/rentz/delivery/ATF_Infrastructure.md) |
 
 Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle și manifestele legate mai sus rămân sursele de adevăr.
 
@@ -67,7 +67,7 @@ flowchart LR
 | [Bibliotecă UI · `rentz-lab-app/ui-library`](rentz-lab-app/ui-library/README.md) | Repository Maven local folosit de Gradle pentru dependențele de produs. |
 | [Aplicația de referință](rentz-reference/README.md) | Observarea aplicației originale și proveniența regulilor. |
 
-`config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `release` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/ATF_Infrastructure.md)
+`config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `release` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/delivery/ATF_Infrastructure.md)
 
 ## Verificare și livrare
 
@@ -90,26 +90,26 @@ flowchart LR
 
 </details>
 
-Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerShell 7 cu JDK 21 și mediul pregătit. Rularea își păstrează dovezile într-un spațiu de lucru dedicat. [Pregătirea mediului](docs/rentz/ATF_Infrastructure.md#creare-și-verificare)
+Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerShell 7 cu JDK 21 și mediul pregătit. Rularea își păstrează dovezile într-un spațiu de lucru dedicat. [Pregătirea mediului](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare)
 
 ```powershell
 .\scripts\run-rentz-components.ps1
 ```
 
-- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/ATF_TestingStrategy.md) · [Harta testelor executabile](docs/rentz/ATF_ExecutableTests.md) · [Calificarea consumatorului](docs/rentz/ATF_Qualification.md)
+- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/verification/ATF_TestingStrategy.md) · [Harta testelor executabile](docs/rentz/verification/ATF_ExecutableTests.md) · [Calificarea consumatorului](docs/rentz/verification/ATF_Qualification.md)
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
-- **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/ATF_Release.md)
+- **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/delivery/ATF_Release.md)
 
 ## Documentație
 
 [Guvernanța comună](docs/governance/Shared_Governance.md) explică mecanismele binare, politica locală și acceptanța nativă originală.
 
 - [Harta documentației Rentz](docs/README.md)
-- [Evaluarea offline a jucătorilor AI](docs/rentz/ATF_Learning.md)
+- [Evaluarea offline a jucătorilor AI](docs/rentz/game/ATF_Learning.md)
 - [Documentația ediției Rentz Lab 0.34.0](release/0.34.0/README.md)
 - [Catalogul edițiilor](release/README.md)
 - [Feedback activ](docs/feedback/README.md)
 
 ## Prima partidă
 
-Deschide **Partidă nouă**, alege numărul de jucători și dificultatea, apoi selectează un sub-joc când îți vine rândul. **Cum se joacă** explică obiectivele, iar **Continuă partida** redeschide sesiunea salvată. [Reguli și punctaj](docs/rentz/ATF_Rules.md)
+Deschide **Partidă nouă**, alege numărul de jucători și dificultatea, apoi selectează un sub-joc când îți vine rândul. **Cum se joacă** explică obiectivele, iar **Continuă partida** redeschide sesiunea salvată. [Reguli și punctaj](docs/rentz/game/ATF_Rules.md)

@@ -5,9 +5,9 @@
 [Registrul Rentz](ATF_Rentz.md) păstrează lacunele active ale regulilor, modelului și integrării. O regulă stabilă are document responsabil în [aria Rentz](../rentz/README.md); rezultatele concrete rămân în depozitul extern.
 
 - [Interfața Rentz](ATF_Rentz_UI_ToDo.md) urmărește diferențele rămase de interacțiune, geometrie și scor, cu probe de componentă și acceptanță nativă selectivă. [Biblioteca grafică](../../rentz-lab-app/ui-library/README.md) și adaptoarele Rentz au verificări separate.
-- [Integritate și calitate](ATF_RentzQuality.md) deține criteriile strategice și documentare încă deschise. Validarea, lifecycle-ul, guvernanța sursei și [calificarea consumatorului](../rentz/ATF_Qualification.md) au contracte și probe proprii; calificarea nativă rămâne separată.
-- [Feedback-ul RAG](ATF_Release_RAG.md) urmărește calificarea permisiunilor pe canalul GitHub. [Ghidul de release](../rentz/ATF_Release.md#ordinea-calificării-android-curente) deține porțile Android.
-- [Extinderea realizărilor](ATF_Rentz_Achievements_ToDo.md) urmărește obiectivele candidate, sincronizarea și probele de accesibilitate rămase. [Integrarea actuală](../rentz/ATF_UiIntegration.md#realizări-și-profil-local)
+- [Integritate și calitate](ATF_RentzQuality.md) deține criteriile strategice și documentare încă deschise. Validarea, lifecycle-ul, guvernanța sursei și [calificarea consumatorului](../rentz/verification/ATF_Qualification.md) au contracte și probe proprii; calificarea nativă rămâne separată.
+- [Feedback-ul RAG](ATF_Release_RAG.md) urmărește calificarea permisiunilor pe canalul GitHub. [Ghidul de release](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) deține porțile Android.
+- [Extinderea realizărilor](ATF_Rentz_Achievements_ToDo.md) urmărește obiectivele candidate, sincronizarea și probele de accesibilitate rămase. [Integrarea actuală](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ## ToDo-uri active: prioritate /100
 
@@ -62,4 +62,4 @@ La împachetarea guvernanței, API-ul comun trebuie să păstreze inventarul AST
 
 Calificarea runtime-ului cere lista ordonată a classpath-ului, inventarul recursiv de clase și resurse, atestarea la granițele testelor și verificarea aceleiași așteptări înainte/după lansare. Aria rămâne infrastructură de test; domeniul Rentz, observația jucătorului și semantica scorului nu se extrag în biblioteca comună.
 
-- **Fixture-uri Git pe Windows.** Consumatorii pot verifica materializarea unui fișier cu cale lungă, octeții și opțiunile limitate la invocare. [Proba de infrastructură](../rentz/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) arată cum se păstrează validările fizice ale workspace-ului.
+- **Fixture-uri Git pe Windows.** Consumatorii pot verifica materializarea unui fișier cu cale lungă, octeții și opțiunile limitate la invocare. [Proba de infrastructură](../rentz/delivery/ATF_Infrastructure.md#rolurile-scripturilor-și-citirea-temp) arată cum se păstrează validările fizice ale workspace-ului.
