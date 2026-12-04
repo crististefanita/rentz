@@ -111,7 +111,10 @@ Run the second command from the editorial worktree. Use the same artifact store 
 
 The [rule catalog](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) binds each rule to its implementation and an eligible test declaration. A method reference names its class and method. The method must be declared directly in the expected class and package, with no ambiguous overload.
 
-The [syntax verifier](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) delegates Java syntax to the J0 governance library’s `JavaSourceParser`. Rentz owns the rules for the two JUnit engines and the diagnostic that identifies the rule, source file and method, with a line number for a syntax error. It reads each file once per batch, closes its file manager on failure and rereads the source on the next call. This stage performs no class generation, annotation processing or test execution.
+The [syntax verifier](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) delegates Java parsing to J0’s `JavaSourceParser`.
+
+- **Source handling** reads each file once per batch, closes the file manager on failure and rereads the file on the next call. Parsing performs no class generation, annotation processing or test execution.
+- **Rentz policy** checks the two JUnit engines and identifies the rule, file and method in its diagnostic. A syntax error also identifies the source line.
 
 | Boundary | Contract |
 |---|---|
@@ -133,7 +136,7 @@ flowchart LR
 <summary>Legend — declaration and execution</summary>
 
 - The catalog verifies the first relationship.
-- JUnit discovers tests. The launcher checks the selected population and its outcomes. A valid declaration alone leaves execution, parameter resolution and fidelity to the original product unverified.
+- JUnit discovers tests, and the launcher checks the selected population and its outcomes. A declaration still needs evidence of execution, parameter resolution and fidelity to the original product.
 
 </details>
 

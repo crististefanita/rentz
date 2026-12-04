@@ -132,7 +132,7 @@ stateDiagram-v2
 <details>
 <summary>Legend</summary>
 
-- PREPARE preserves the isolated package. TEST runs acceptance. RESTORE verifies data and display.
+- PREPARE preserves the isolated package, TEST runs acceptance, and RESTORE verifies both the data and the display.
 - Arrow labels give transition preconditions. Recovery retains ownership and the original copy until verified closure.
 
 </details>

@@ -36,13 +36,11 @@ SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766
 
 </details>
 
-Gradle analyzed 61 / 39 sources and 143 / 71 classes (Android debug / JVM tests). G6 read 63 PMD and 74 SpotBugs findings. The verified executable inputs have identical bytes in both editions.
-
-All 177 Android JVM cases passed. The JaCoCo report lists 131 measured classes.
-
-The original journal components checked an early action refusal, settlement and resume. At journal integration both editions shared 287 Web and Android source inputs. The [executable test map](../rentz/ATF_ExecutableTests.md) covers eight pairs of JVM checks, including an illegal move, automatic play and the next-hand transition. The release selection contains 134 cases per edition. These include seven map checks, 32 rule-binding invocations and the gate that follows the three links from the published edition to current documentation.
-
-Rule binding delegates Java syntax to G6’s `JavaSourceParser`. Six differential checks preserved the original diagnostics, refusal order and source reread after repair. Rentz owns the Jupiter and JUnit 4 method rules.
+- **Android analysis** covered 61 debug and 39 test sources, with 143 and 71 compiled classes. G6 read 63 PMD and 74 SpotBugs findings from identical executable inputs across editions.
+- **Android JVM coverage** recorded 177 passing cases and 131 classes in JaCoCo.
+- **Journal behavior** covered an early action refusal, settlement and resume. The two editions shared 287 Web and Android source inputs at journal integration.
+- **Release selection** includes seven [map checks](../rentz/ATF_ExecutableTests.md), 32 rule-binding invocations and the gate for three published-edition links among 134 cases. The map pairs eight JVM scenarios, including an illegal move, automatic play and the next-hand transition.
+- **Rule binding** delegates Java syntax to G6’s `JavaSourceParser` and keeps the Jupiter and JUnit 4 rules in Rentz. Six differential checks preserved diagnostics, refusal order and source rereading after repair.
 
 ## Remaining reusable boundary
 
