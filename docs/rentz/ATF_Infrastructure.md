@@ -38,13 +38,13 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 
 ## Inventarul documentației
 
-[Politica documentară](../../config/documentation-policy.json) separă rădăcinile active, indexurile și instantaneele istorice. [Contractul executabil](../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) verifică documentele neclasificate, hash-urile arhivei și rutele modulelor către lansatoare și colecții înregistrate.
+[Politica documentară](../../config/documentation-policy.json) declară rădăcinile și indexurile active. [Contractul executabil](../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) verifică documentele neclasificate, reapariția arhivelor retrase și rutele modulelor către lansatoare și colecții înregistrate.
 
 | Frontieră | Responsabilitate |
 |---|---|
-| Corpus înghețat | Producătorul componentelor copiază întregul `docs` și README-urile modulelor. Testele Whist retrase sunt accesibile prin revizia Git indicată în [arhivă](../history/contract-whist/README.md). |
+| Corpus înghețat | Producătorul componentelor copiază întregul `docs` și README-urile modulelor. |
 | Ghid activ | Stil, legături, scheme și afirmații confruntate cu sursa; rezultatele unei rulări rămân externe. |
-| Istoric | Hash inițial și hash arhivat, cu ajustarea linkurilor relative; originalul brut și jurnalul mutării rămân în guvernanța externă. |
+| Istoric Git | Materialele retrase se consultă la revizia care le conține. Dovezile unei ediții rămân indexate în manifestul ei. |
 | Retenție | Dovezile externe nu se mută implicit, iar eliminarea cere revizuire explicită. |
 
 ## Rolurile scripturilor și citirea TEMP

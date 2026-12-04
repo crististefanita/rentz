@@ -174,7 +174,7 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 
 ## Ongoing governance
 
-The infrastructure collection runs these gates on the frozen copy. The [source inventory](../../config/java-source-layout.json) owns exact roots and exclusions. The [document retention policy](../../config/documentation-policy.json) identifies historical snapshots separately from active guidance.
+The infrastructure collection runs these gates on the frozen copy. The [source inventory](../../config/java-source-layout.json) owns exact roots and exclusions. The [document retention policy](../../config/documentation-policy.json) declares the active guides and records Git as the home for retired material.
 
 | Gate | Verified criterion | Boundary |
 |---|---|---|

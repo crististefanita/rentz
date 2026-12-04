@@ -27,7 +27,7 @@ flowchart LR
 
 | Concern | Shared mechanism | Rentz responsibility |
 |---|---|---|
-| Documentation | Structure, prose, style, diagrams, links and portability | Active/historical inventory, orientation headings and native owner tests |
+| Documentation | Structure, prose, style, diagrams, links and portability | Active document inventory, orientation headings and native owner tests |
 | Java source quality | Canonical roots, syntax facts, package checks and cohesion | Declared Maven/Android/browser builds, forbidden dependencies and Android compatibility |
 | Test discovery | Compiler admission and literal suite-selector extraction | Inherited override semantics, reviewed external bases and platform layer names |
 | Library delivery | Physical pair hashes, coordinates and exact embedded POM | Accepted publications, marker namespace, flat inventory and provenance schema |

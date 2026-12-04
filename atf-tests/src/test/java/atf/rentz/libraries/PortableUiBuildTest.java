@@ -37,6 +37,33 @@ class PortableUiBuildTest {
                 Files.readAllBytes(root.resolve("atf-ui-browser/lib/browser-build.json")),
                 "The runnable Browser receipt must be byte-identical to the versioned adoption record");
     }
+    @Test void onlyManifestedUiFilesAreKeptInTheCheckout() throws Exception {
+        Path root = LibraryAdoptionTest.root();
+        var json = new ObjectMapper();
+        Path android = root.resolve("rentz-lab-app/ui-library");
+        Path browser = root.resolve("atf-ui-browser/lib");
+        var androidPin = json.readTree(android.resolve("provenance.json").toFile());
+        var browserPin = json.readTree(browser.resolve("browser-build.json").toFile());
+        assertAll(
+                () -> assertLibraryInventory(android, androidPin, "README.md", "provenance.json"),
+                () -> assertLibraryInventory(browser, browserPin, "browser-build.json",
+                        "browser-build-" + browserPin.required("version").asText() + ".json"));
+    }
+
+    private static void assertLibraryInventory(Path library, JsonNode manifest, String... descriptors) throws Exception {
+        var expected = new TreeSet<>(List.of(descriptors));
+        for (var file : manifest.required("files")) {
+            String path = file.required("path").asText();
+            assertTrue(expected.add(path), "Repeated file in UI package inventory: " + path);
+        }
+        try (var files = Files.walk(library)) {
+            var actual = new TreeSet<String>();
+            files.filter(file -> !Files.isDirectory(file, LinkOption.NOFOLLOW_LINKS))
+                    .map(file -> library.relativize(file).toString().replace('\\', '/')).forEach(actual::add);
+            assertEquals(expected, actual, "Only the admitted UI package belongs under " + library.getFileName());
+        }
+    }
+
     @Test void changingAnySharedCoreSourceCannotPassCrossPlatformQualification() throws Exception {
         Path root = LibraryAdoptionTest.root();
         var json = new ObjectMapper();

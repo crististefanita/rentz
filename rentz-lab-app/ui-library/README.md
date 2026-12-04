@@ -12,6 +12,8 @@ Repository-ul Maven local conține `ro.cardtable:card-table-ui:0.3`, `ro.cardtab
 - Actualizarea cere o nouă admitere a producătorului și rerularea componentelor Rentz; nu se înlocuiesc discret octeții unei versiuni.
 - Receipt-ul nativ este inclus în proveniență. Receipt-ul Browser curent trebuie să fie identic cu ediția versionată consumată. Paritatea binară verifică sursele și proveniența; testele de componente verifică separat adaptările Rentz. Aceasta nu pretinde identitate de pixeli între randerele Android și browser.
 
+Inventarul verifică toate fișierele Android și Browser din manifestele adoptate. Versiunile retrase se consultă la revizia Git a ediției care le-a folosit.
+
 ## Responsabilități
 
 | Comun | Specific Rentz |

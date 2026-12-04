@@ -55,11 +55,6 @@ Scores of 90–100 require immediate attention, 75–89 indicate substantial ris
 
 The ATF producer owns the common libraries, their native tests and packaging. A producer request includes the JAR version, SHA-256, reproduction, expectation, observation and acceptance criterion. [Binary contracts and local checks](../../lib/README.md)
 
-<a id="materiale-istorice"></a>
-## Historical material
-
-The [Contract Whist archive](../history/contract-whist/README.md) preserves earlier observations and feedback under its inventory and retention rules. Rentz qualification uses current Rentz evidence.
-
 <a id="contract-generic-pentru-guvernanță"></a>
 ## Shared governance contract
 

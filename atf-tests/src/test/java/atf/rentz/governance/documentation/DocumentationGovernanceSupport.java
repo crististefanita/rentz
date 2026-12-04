@@ -96,22 +96,19 @@ public final class DocumentationGovernanceSupport {
         try {
             var mapper = new ObjectMapper();
             var layout = mapper.readTree(project.resolve("config/java-source-layout.json").toFile());
-            var policy = mapper.readTree(project.resolve("config/documentation-policy.json").toFile());
             var exclusions = new ArrayList<String>();
             layout.required("excludedTrees").forEach(value -> exclusions.add(value.asText()));
-            var history = new ArrayList<String>();
-            policy.required("historical").forEach(value -> history.add(value.required("path").asText()));
-            return new Scope(project, List.copyOf(exclusions), List.copyOf(history));
+            return new Scope(project, List.copyOf(exclusions));
         } catch (IOException missing) {
             throw new IllegalStateException("DOC-INVENTORY: declared scope is unreadable", missing);
         }
     }
 
-    private record Scope(Path project, List<String> exclusions, List<String> history) {
+    private record Scope(Path project, List<String> exclusions) {
         boolean includes(Path file) {
             if (!file.startsWith(project)) return false;
             String relative = project.relativize(file).toString().replace('\\', '/');
-            if (isImmutableReleaseSnapshot(relative) || history.contains(relative)) return false;
+            if (isImmutableReleaseSnapshot(relative)) return false;
             if (exclusions.stream().anyMatch(tree -> relative.equals(tree) || relative.startsWith(tree + "/"))) return false;
             return file.getFileName().toString().equalsIgnoreCase("README.md")
                     || relative.startsWith("lib/README.") && relative.endsWith(".md")

@@ -38,7 +38,7 @@ Exercise a rule through the smallest API that exposes its effect. A virtual matc
 | Publication | Timing, diagnostics, failing phases, combined causes and Extent/fallback artifacts. | [Adapter and its checks](../../atf-tests/src/test/java/atf/rentz/RentzRulePublicationTest.java). |
 | Selection and process | Explicit population, changed owner, timeout, fresh capture and cleanup. | [Runtime controls](../../atf-tests/tools/test-runtime-controls.ps1). |
 
-The [source policy](../../config/java-source-layout.json) declares modules, mixed roots and exact exclusions for metadata, historical material and generated trees. Exclusions match the full generated path, so a Java package with the same name stays governed. Active Java outside the roots is rejected, and adding a file under `tools` cannot make it a compiled source set.
+The [source policy](../../config/java-source-layout.json) declares modules, mixed roots and exact exclusions for metadata and generated trees. Exclusions match the full generated path, so a Java package with the same name stays governed. Active Java outside the roots is rejected, and adding a file under `tools` cannot make it a compiled source set.
 
 <a id="oracol-și-control-negativ"></a>
 

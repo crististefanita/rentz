@@ -59,12 +59,11 @@ The current hierarchy adapter keeps these behaviors. A smaller annotation matche
 
 ## Language coverage
 
-The 20 migration guides and the executable test map have English and Romanian editions. The other 33 Markdown paths contained identical Romanian source on both branches at review.
+The 20 migration guides and the executable test map have English and Romanian editions. At review, 24 active guides and three release documents shared Romanian source on both branches.
 
 | Unchanged source | Documents | Next action |
 |---|---:|---|
 | Active project guides | 24 | The Rentz documentation owner will translate all 24 on main and verify headings, anchors, diagrams and incoming links against main_RO. See the [documentation index](../README.md). |
-| Historical Contract Whist material | 6 | Keep the original record and distinguish its language when referenced. |
 | Release 0.34.0 records | 3 | Retain the released source and identify it as a Romanian record. |
 
 <details>
