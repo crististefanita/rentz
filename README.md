@@ -53,7 +53,7 @@ flowchart LR
 - **Adaptor browser.** Conectează pagina locală la aceeași sesiune Java, proiectează numai informația publică și păstrează profilul în stocarea locală a browserului.
 - **Card Table Browser comun.** Oferă shell-ul adaptiv, dialogurile și controalele reutilizate de adaptor.
 - **Motor Rentz.** Deține starea, mutările legale și scorul. Politicile AI primesc observația permisă jucătorului.
-- **atf-tests:** Adaugă scenarii, oracole independente și guvernanță; Verifică motorul direct și observă aplicația prin traseul Android nativ; Test Kit și Reporting susțin aserțiunile și dovezile.
+- **atf-tests** rulează scenarii pe motor și observă aplicația prin controalele Android native. Test Kit verifică rezultate așteptate independente, iar Reporting înregistrează rezultatele observate.
 
 </details>
 

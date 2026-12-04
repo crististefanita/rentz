@@ -27,7 +27,7 @@ flowchart LR
 <summary>Legendă: desen comun, autoritate locală</summary>
 
 - Rendererul trimite identitatea selectată.
-- Adaptorul o rezolvă în legalitatea curentă, iar controllerul checkpoint-ează înaintea calculului pe copie separată; navigarea sau suspendarea invalidează callback-ul vechi.
+- Adaptorul verifică identitatea selectată printre mutările legale curente. Controlerul salvează starea înainte de a calcula pe o copie separată, iar navigarea sau suspendarea invalidează apelul anterior.
 
 </details>
 

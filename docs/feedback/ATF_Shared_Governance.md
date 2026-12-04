@@ -36,13 +36,11 @@ SHA-256 al recipisei externe de acceptanță nativă `d2af37ec6789f4e6d1e59dd156
 
 </details>
 
-Gradle a analizat 61 / 39 surse și 143 / 71 clase (Android debug / teste JVM). G6 a citit 63 constatări PMD și 74 SpotBugs. Intrările executabile verificate au aceiași octeți în ambele ediții.
-
-Toate cele 177 de cazuri JVM Android au trecut. Raportul JaCoCo enumeră 131 clase măsurate.
-
-Componentele originale ale jurnalului au verificat refuzul unei acțiuni premature, decontarea și reluarea. La integrarea jurnalului, cele două ediții aveau aceleași 287 de intrări de sursă Web și Android. [Harta testelor executabile](../rentz/ATF_ExecutableTests.md) arată opt perechi de cazuri JVM, inclusiv refuzul unei mutări ilegale, jocul automat și trecerea la mâna următoare. Selecția pentru publicare cuprinde 134 de cazuri pe ediție. Ea include șapte verificări ale hărții, 32 de invocări care verifică legarea regulilor și verificarea celor trei trimiteri din ediția publicată către documentația activă.
-
-Legarea regulilor delegă sintaxa Java către `JavaSourceParser` din G6. În șase verificări comparative, implementarea comună a păstrat diagnosticele originale, ordinea refuzurilor și recitirea sursei după remediere. Rentz păstrează regulile Jupiter și JUnit 4.
+- **Analiza Android** a cuprins 61 de surse de depanare și 39 de test, cu 143 și respectiv 71 de clase compilate. G6 a citit 63 de constatări PMD și 74 SpotBugs pentru intrări executabile identice în ambele ediții.
+- **Acoperirea JVM Android** a înregistrat 177 de cazuri trecute și 131 de clase în JaCoCo.
+- **Comportamentul jurnalului** a acoperit refuzul unei acțiuni premature, decontarea și reluarea. La integrarea jurnalului, cele două ediții aveau aceleași 287 de intrări de sursă Web și Android.
+- **Selecția pentru publicare** include șapte [verificări ale hărții](../rentz/ATF_ExecutableTests.md), 32 de invocări pentru legarea regulilor și verificarea a trei legături din ediția publicată, între cele 134 de cazuri. Harta grupează opt perechi de scenarii JVM, inclusiv refuzul unei mutări ilegale, jocul automat și trecerea la mâna următoare.
+- **Legarea regulilor** deleagă sintaxa Java către `JavaSourceParser` din G6 și păstrează regulile Jupiter și JUnit 4 în Rentz. Șase verificări comparative au confirmat diagnosticele, ordinea refuzurilor și recitirea sursei după remediere.
 
 ## Limita reutilizabilă rămasă
 

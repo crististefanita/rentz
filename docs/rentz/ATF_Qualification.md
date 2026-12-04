@@ -101,7 +101,10 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 
 [Catalogul regulilor](../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) leagă fiecare regulă de implementare și de o declarație de test eligibilă. Referința metodei are forma clasei și a numelui ei; metoda trebuie să fie declarată direct, fără supraîncărcare ambiguă, în clasa și pachetul așteptate.
 
-[Verificatorul sintactic](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) deleagă sintaxa Java către `JavaSourceParser` din biblioteca de guvernanță J0, fără generare de clase, procesarea adnotărilor sau executarea testelor. Fișierul este analizat o singură dată în lotul apelului, iar managerul de fișiere este închis și la eroare; un apel nou recitește sursa. Rentz păstrează regulile celor două motoare JUnit și diagnosticul care identifică regula, fișierul sursă și metoda, cu numărul liniei la o eroare de sintaxă.
+[Verificatorul sintactic](../../atf-tests/src/main/java/atf/rentz/bindings/TestVerification.java) deleagă analiza Java către `JavaSourceParser` din biblioteca J0.
+
+- **Prelucrarea sursei** citește fiecare fișier o singură dată în lot, închide managerul de fișiere la eroare și recitește fișierul la apelul următor. Analiza nu generează clase, nu procesează adnotări și nu execută teste.
+- **Politica Rentz** verifică cele două motoare JUnit și identifică regula, fișierul și metoda în diagnostic. O eroare de sintaxă indică și linia sursă.
 
 | Frontieră | Contract |
 |---|---|
@@ -123,7 +126,7 @@ flowchart LR
 <summary>Legendă: declarația nu este rezultat de execuție</summary>
 
 - Catalogul verifică prima relație.
-- JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției; o legătură validă nu dovedește rularea metodei, rezolvarea parametrilor sau fidelitatea regulii față de produsul original.
+- JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției. O declarație necesită în continuare dovezi despre execuție, rezolvarea parametrilor și fidelitatea față de produsul original.
 
 </details>
 

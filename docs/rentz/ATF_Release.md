@@ -125,7 +125,7 @@ stateDiagram-v2
 <details>
 <summary>Legendă</summary>
 
-- PREPARE conservă pachetul izolat; TEST execută acceptanța; RESTORE verifică datele și afișajul.
+- PREPARE conservă pachetul izolat, TEST execută acceptanța, iar RESTORE verifică atât datele, cât și afișajul.
 - Săgețile numesc precondiția tranziției. Recuperarea păstrează proprietarul și copia originală până la închiderea verificată.
 
 </details>
