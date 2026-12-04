@@ -15,7 +15,34 @@ This review replaces reusable quality mechanisms with the selected common binary
 | Report narration | Authored copy was parsed in repeated compiler tasks | One shared syntax batch retains the localized-evidence boundary and negative/repaired controls |
 | Android analysis | Gradle decoded native XML with local conventions | The shared reader validates PMD and SpotBugs. Rentz matches the exact debug and JVM-test class populations and owns its six PMD rules |
 
-Native qualification is pending. No row above is a claim that the consumer passed, and producer test counts do not count as Rentz tests.
+At library integration, Rentz qualified the same governance selection in both editions.
+
+| Check | English | Romanian |
+|---|---:|---:|
+| Passing native cases | 94/94 | 94/94 |
+| JUnit methods retained from the edition baseline | 82/82 | 78/78 |
+| Original source inventory bridge checks | 3/3 | 3/3 |
+
+The bridge rejected changes to the JAR and the bootstrap class. Restoring the original bytes recovered the inventory of 282 entries.
+
+<details>
+<summary>Qualified source and evidence</summary>
+
+The first English run detected an incorrect exception expectation in the inventory test. The 15 affected cases ran again after the correction. The receipt identifies the source and XML for each case.
+
+Qualified revision [`e640134b`](https://github.com/crististefanita/rentz/commit/e640134bbf040cff690a193269b715f1b7a9edb6).
+
+SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766d8ddd4523ca425f664685f917fb9ad3e052`.
+
+</details>
+
+Gradle analyzed 61 / 39 sources and 143 / 71 classes (Android debug / JVM tests). G6 read 63 PMD and 74 SpotBugs findings. The verified executable inputs have identical bytes in both editions.
+
+All 177 Android JVM cases passed. The JaCoCo report lists 131 measured classes.
+
+The original journal components checked an early action refusal, settlement and resume. At journal integration both editions shared 287 Web and Android source inputs. The [executable test map](../rentz/ATF_ExecutableTests.md) covers eight pairs of JVM checks, including an illegal move, automatic play and the next-hand transition. The release selection contains 134 cases per edition. These include seven map checks, 32 rule-binding invocations and the gate that follows the three links from the published edition to current documentation.
+
+Rule binding delegates Java syntax to G6’s `JavaSourceParser`. Six differential checks preserved the original diagnostics, refusal order and source reread after repair. Rentz owns the Jupiter and JUnit 4 method rules.
 
 ## Remaining reusable boundary
 
