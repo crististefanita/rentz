@@ -222,7 +222,7 @@ $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 
 Workflow-ul `.github/workflows/rentz-pages.yml` publică pachetul static din `main` numai după ce trec testele JVM native și verificările adaptorului și ale motorului compilat. Profilul și reluarea rămân în `localStorage`, pe dispozitivul browserului; pagina nu trimite datele într-un serviciu extern.
 
-README-ul principal va lega jocul online după ce workflow-ul publică pagina și URL-ul trece verificarea anonimă. Un build local sau un URL de preview nu este adresă publică de joc.
+README-ul principal oferă legătura către pagina publicată. Calificarea publică cere verificarea anonimă a acelei adrese. Un build local sau un URL de preview nu este adresă publică de joc.
 
 ## Surse
 

@@ -32,7 +32,7 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 | 10 | **P2 · Politica numelui în dialogul comun** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | Proprietarul J4 trebuie să alinieze filtrul UTF-16 la politica de caractere a consumatorului, fără a schimba validarea Rentz locală. |
 | 11 | **P2 · Compatibilitatea sesiunilor și migrarea scorului** · [registrul regulilor](ATF_Rentz.md) | 67 (23+20+16+8) | Sesiunile vechi și opțiunile/profilurile noi au nevoie de migrare fără pierderea sau reinterpretarea datelor. |
 | 12 | **P2 · Gesturile pe antetul fix al istoricului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 65 (24+18+15+8) | Verificați tragerea și fling-ul pornite de pe antet fix; tragerea derulează, iar atingerea deschide exact un singur detaliu. |
-| 13 | **P2 · Împachetarea guvernanței reutilizabile** · [contractul generic](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Mecanismele comune sunt adoptate; calificarea nativă este în curs. Rămâne API-ul tipizat al moștenirii, cu toate oracolele Jupiter păstrate. |
+| 13 | **P2 · Moștenirea tipizată a testelor** · [contractul comun](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Calificați API-ul reutilizabil de moștenire cu aceleași cazuri Jupiter înainte de a muta adaptorul local rămas. |
 | 14 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
 | 15 | **P3 · Portabilitatea exemplului Test Kit** · [adopția Test Kit](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verificați importul IntelliJ din cache-ul izolat. Compilarea și verdictul exemplului au probă automată cu JAR-ul publicat. |
 
@@ -56,7 +56,7 @@ Producătorul ATF deține codul, testele native și împachetarea bibliotecilor 
 
 ## Contract generic pentru guvernanță
 
-**P2 · mecanisme comune integrate, acceptanță nativă în curs.** Această restanță privește validatorii de guvernanță și publicarea, nu biblioteca UI Card Table deja adoptată. Consumatorul adaptează numai validatorii cu identitatea sursei și a adaptării în manifest; nu copiază implementările Core, Reporting sau Kit.
+**P2 · Moștenirea tipizată a testelor.** Biblioteca execută acum verificările comune. Rentz păstrează regulile pentru suprascrierea metodelor, testele moștenite și containerele imbricate. [Dovada de acceptanță](ATF_Shared_Governance.md) identifică verificările și contractul API rămas.
 
 API-ul comun trebuie să primească rădăcina explicită, inventarul activ și politica de retenție, să expună diagnostice pe fișier și regulă și să permită controale negative fără alt reactor. Acceptanța cere același inventar, aceleași refuzuri și vecinul valid înaintea înlocuirii adaptorului local; versiunea și proveniența JAR/POM se verifică separat.
 

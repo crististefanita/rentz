@@ -25,7 +25,7 @@ flowchart LR
 
 | Control | Sursă și limită |
 |---|---|
-| Suprafață declarată | [Politica adopției](../../config/library-adoption.json) cere cele cinci biblioteci și ghidurile admise; [proveniența](../../config/library-provenance.json) deține identitățile și originea. |
+| Suprafață declarată | [Politica adopției](../../config/library-adoption.json) cere cele șase biblioteci și ghidurile admise; [proveniența](../../config/library-provenance.json) deține identitățile și originea. |
 | Pereche fizică | Versiunea din POM-ul rădăcină, coordonata publicată, hash-urile JAR/POM și POM-ul încorporat trebuie să corespundă. |
 | Coeziune binară | O versiune per bibliotecă, fără repository imbricat, implementări sursă paralele, surse Java în JAR sau clase străine bibliotecii. |
 | Originea clasei | `CodeSource` trebuie să fie un JAR ale cărui octeți corespund perechii declarate; prezența numelui clasei nu este suficientă. |
