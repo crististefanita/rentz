@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — shared rendering and local command ownership</summary>
+<summary><strong>Legend — shared rendering and local command ownership</strong></summary>
 
 - The renderer sends the selected identity.
 - The adapter checks the selected identity against the current legal moves. The controller checkpoints before calculating on a separate copy, and navigation or suspension invalidates the earlier callback.

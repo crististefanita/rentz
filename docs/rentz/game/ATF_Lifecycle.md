@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Saving a worker result</summary>
+<summary><strong>Legend · Saving a worker result</strong></summary>
 
 - The session saves the human command before the next frame.
 - The worker rebuilds a copy from `GameSession.Saved`. Once authorized, delivery saves one turn and adopts its result.

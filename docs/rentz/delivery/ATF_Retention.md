@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — ce protejează fiecare etapă</strong></summary>
+<summary><strong>Legend — what each stage protects</strong></summary>
 
 - **Workspace.** Materializează commitul fără a include build-uri în Git.
 - **Calificare.** Produce dovezi pe sursa fixată și bibliotecile declarate.

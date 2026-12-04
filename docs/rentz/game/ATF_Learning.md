@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — hypothetical deals and actual private cards</summary>
+<summary><strong>Legend — hypothetical deals and actual private cards</strong></summary>
 
 - The policy receives `Observation`. The match object, generator and arena files belong to other roles.
 - The simulator can follow the consequences of a hypothetical deal. It never learns the actual opponents' cards from that construction.
@@ -78,7 +78,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - The proof uses the budget remaining after search, capped at 4,096 transitions.
 - It applies to trick-taking contracts.
@@ -137,7 +137,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — each choice consumes a future option</summary>
+<summary><strong>Legend — each choice consumes a future option</strong></summary>
 
 - `fromPublicProgress` validates rotation, portfolio, pool, seat allocation and cumulative points from the public ledger.
 - `FullMatchRollout.restore` checks totals and replays the current hand.
@@ -170,7 +170,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — equal limits and actual work</summary>
+<summary><strong>Legend — equal limits and actual work</strong></summary>
 
 - `RolloutBudget` counts the choice, public replay and forward transitions of the continuation.
 - Sampling, object allocation and CPU time have separate costs. Measured duration remains visible.
@@ -198,7 +198,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — freeze the candidate before fresh evaluation</summary>
+<summary><strong>Legend — freeze the candidate before fresh evaluation</strong></summary>
 
 - The registry records exposure before the run, including interrupted attempts.
 - Changing a candidate or directory name cannot reopen exposed deals. They remain available for diagnosis under their original role.
@@ -206,7 +206,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Validation conditions</summary>
+<summary><strong>Validation conditions</strong></summary>
 
 The registry uses a closed schema. Duplicate keys, extra documents, coerced types and unknown fields are rejected before writing. Invalid input preserves existing bytes. The [validation regressions](../../../atf-tests/src/test/java/atf/rentz/EvaluationRegistryValidationTest.java) compare each refusal with a valid neighbor and the record of previous exposures.
 
@@ -283,7 +283,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — derive expectations from trusted inputs</summary>
+<summary><strong>Legend — derive expectations from trusted inputs</strong></summary>
 
 - [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
 - The result cannot define its own acceptance baseline.
@@ -292,7 +292,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Implementation and checks</summary>
+<summary><strong>Implementation and checks</strong></summary>
 
 ```text
 Requested profile + protocol → settings with experiment budget
@@ -359,7 +359,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — each stage has a distinct reason to change</summary>
+<summary><strong>Legend — each stage has a distinct reason to change</strong></summary>
 
 - Public progress validates the schedule and profile.
 - Game continuation and search resources have separate responsibilities.
@@ -367,7 +367,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Implementation and checks</summary>
+<summary><strong>Implementation and checks</strong></summary>
 
 | Responsibility | Implementation and invariant |
 |---|---|

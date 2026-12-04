@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Shared infrastructure and game-specific rules</summary>
+<summary><strong>Legend · Shared infrastructure and game-specific rules</strong></summary>
 
 - Test Kit and Reporting preserve the evaluated comparison.
 - The new domain defines its own rules and oracle. The same HTML can display different scoring and legal moves.
@@ -94,7 +94,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Responsibility at each boundary</summary>
+<summary><strong>Legend · Responsibility at each boundary</strong></summary>
 
 - The engine applies the rule. The oracle checks its outcome.
 - The arena can see the deal for replay. The policy sees only the player's observation.

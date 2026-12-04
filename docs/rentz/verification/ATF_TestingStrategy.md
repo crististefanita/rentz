@@ -65,7 +65,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend and scope</summary>
+<summary><strong>Legend and scope</strong></summary>
 
 - The fixture fixes the input and the interface under test.
 - The oracle establishes the expected result before comparison.

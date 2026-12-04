@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - The played card and actor reach the browser through a public observation.
 - The session owns the game state.
@@ -98,7 +98,7 @@ sequenceDiagram
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - Dotted arrows return public observations.
 - The wait paces AI cards. The confirmed score closes the hand.
@@ -137,7 +137,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - `TrickCollectionMotion` supplies the durations on Android and the web.
 - The Rentz sequence keeps its rows on the table and plays the final arrival animation. Trick collection applies to the other seven subgames.

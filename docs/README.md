@@ -21,3 +21,7 @@ Documentația activă explică Rentz, modelul offline și verificarea independen
 | Cum menținem ghidurile aliniate cu sursa? | [Standardul documentației](rentz/verification/ATF_Documentation.md) |
 | Unde sunt sursele, fixture-urile și rezultatele? | [Infrastructură](rentz/delivery/ATF_Infrastructure.md) · [Retenția și mutarea datelor](rentz/delivery/ATF_Retention.md) |
 | Ce reutilizăm fără reguli Whist? | [Transfer](rentz/delivery/ATF_Transfer.md) |
+
+## Indexes by responsibility
+
+- [Governance](governance/README.md)

@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — identity and behavior</summary>
+<summary><strong>Legend — identity and behavior</strong></summary>
 
 - A hash identifies the declared bytes. Producer provenance and consumer behavior have their own checks.
 - Behavioral controls execute classes from the actual JAR. Historical documents and results remain bound to their original execution.
@@ -133,7 +133,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — declaration and execution</summary>
+<summary><strong>Legend — declaration and execution</strong></summary>
 
 - The catalog verifies the first relationship.
 - JUnit discovers tests, and the launcher checks the selected population and its outcomes. A declaration still needs evidence of execution, parameter resolution and fidelity to the original product.
@@ -214,7 +214,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — the descriptor records the qualified bytes</summary>
+<summary><strong>Legend — the descriptor records the qualified bytes</strong></summary>
 
 - The [listener](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observes the beginning and end of the outer JUnit plan.
 - A nested execution recorder cannot replace the plan attestation. Test outcomes and binary stability are separate acceptance conditions.

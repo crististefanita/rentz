@@ -54,7 +54,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — independent expectations</summary>
+<summary><strong>Legend — independent expectations</strong></summary>
 
 - The cumulative total, card conservation and refusal of a command have independently observable properties.
 - An average score, a bot choice or agreement with the production helper cannot establish the expected result by itself.

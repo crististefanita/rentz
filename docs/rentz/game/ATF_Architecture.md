@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — player and oracle inputs</summary>
+<summary><strong>Legend — player and oracle inputs</strong></summary>
 
 - The engine owns the complete deal.
 - The policy receives only the acting player's hand and public facts. The oracle can use additional information independently of that policy.
@@ -98,7 +98,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — the constructor and oracle own the fixture</summary>
+<summary><strong>Legend — the constructor and oracle own the fixture</strong></summary>
 
 - Each seat has eight cards. Their union is exactly the table's deck, with no duplicates or missing cards.
 - The copies are immutable. The acting player receives only its permitted observation and cannot reveal cards through a blind choice.

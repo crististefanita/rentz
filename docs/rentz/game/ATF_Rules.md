@@ -49,7 +49,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Closing a hand once</summary>
+<summary><strong>Legend · Closing a hand once</strong></summary>
 
 - Closing a hand adds one ledger entry and one score adjustment.
 - Dealing again is a separate command. The terminal observation retains the number of the hand just completed.
@@ -114,7 +114,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · A player remains eligible while holding cards</summary>
+<summary><strong>Legend · A player remains eligible while holding cards</strong></summary>
 
 - A player with no remaining cards gets no extra turn from an ace and cannot be skipped.
 - With two players left, the lowest card can return the turn to its owner. Finishing the last placing takes precedence.

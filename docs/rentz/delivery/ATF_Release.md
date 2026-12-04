@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — sources, evidence and publication</summary>
+<summary><strong>Legend — sources, evidence and publication</strong></summary>
 
 - The tag identifies the APK's qualified source.
 - An editorial commit may follow.
@@ -130,7 +130,7 @@ stateDiagram-v2
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - PREPARE preserves the isolated package, TEST runs acceptance, and RESTORE verifies both the data and the display.
 - Arrow labels give transition preconditions. Recovery retains ownership and the original copy until verified closure.
@@ -162,7 +162,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend</summary>
+<summary><strong>Legend</strong></summary>
 
 - Original qualification identifies the published product. Current verification identifies the channel and retirement tools.
 - Each arrow marks a precondition. An edition is reported as retired only after inventory confirmation.

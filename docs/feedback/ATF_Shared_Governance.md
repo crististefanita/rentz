@@ -26,7 +26,7 @@ At library integration, Rentz qualified the same governance selection in both ed
 The bridge rejected changes to the JAR and the bootstrap class. Restoring the original bytes recovered the inventory of 282 entries.
 
 <details>
-<summary>Qualified source and evidence</summary>
+<summary><strong>Qualified source and evidence</strong></summary>
 
 The first English run detected an incorrect exception expectation in the inventory test. The 15 affected cases ran again after the correction. The receipt identifies the source and XML for each case.
 
@@ -67,7 +67,7 @@ The 20 migration guides and the executable test map have English and Romanian ed
 | Release 0.34.0 records | 3 | Retain the released source and identify it as a Romanian record. |
 
 <details>
-<summary>Active translation inventory · 24 guides, 17,564 words at review</summary>
+<summary><strong>Active translation inventory · 24 guides, 17,564 words at review</strong></summary>
 
 - [atf-tests/src/main/java/atf/rentz/distribution/README.md](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
 - [docs/README.md](../README.md)

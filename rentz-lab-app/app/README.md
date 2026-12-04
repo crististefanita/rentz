@@ -50,7 +50,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend · Saved state and player input</summary>
+<summary><strong>Legend · Saved state and player input</strong></summary>
 
 - The private file contains the seed and accepted commands required to restore the game.
 - The policy receives only the permitted observation. In a debug build, the acceptance adapter can read the same projection.

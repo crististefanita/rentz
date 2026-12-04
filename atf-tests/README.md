@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — the verdict precedes publication</summary>
+<summary><strong>Legend — the verdict precedes publication</strong></summary>
 
 - Test Kit records the outcome of the comparison that actually ran.
 - The publisher maps phases and values to the library API. The reporting library owns rendering.

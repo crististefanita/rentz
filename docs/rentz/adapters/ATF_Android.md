@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — observations and native actions</summary>
+<summary><strong>Legend — observations and native actions</strong></summary>
 
 - The debug file is read only for synchronization and decision-making.
 - Starting a match, selecting a subgame and playing cards all use native controls. Deals, outcomes and states come from the application.
