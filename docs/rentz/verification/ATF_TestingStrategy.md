@@ -245,32 +245,42 @@ stateDiagram-v2
 <a id="next-hand-after-resume"></a>
 ### Mâna următoare după reluare
 
-Pornește dintr-o mână salvată cu punctaj confirmat și execută doar acțiunea Mâna următoare. Un jurnal reia mâna 2 și urmărește rotația la locul 2. Al doilea reia mâna 3 și verifică revenirea alegerii la locul 0 în mâna 4.
+Pentru fiecare masă de trei până la șase jucători, reia un jurnal fix la decontarea dinaintea ultimului alegător și la cea imediat după el. La fiecare checkpoint, redeschide jocul, avansează o dată și redeschide mâna nouă ca să verifici alegătorul și punctajul păstrat.
 
-Android JVM se oprește la rândul alegătorului. Pages execută alegerea botului înainte de a răspunde, așa că verifică alegătorul în comanda salvată și totalul reportat în interfață. Când alege jucătorul, verifică identificatorii exacți ai contractelor afișate.
+| Jucători | Avansare la ultimul bot | Revenire la jucător |
+|---|---|---|
+| 3 | Mâna 3 · locul 2 | Mâna 4 · locul 0 |
+| 4 | Mâna 4 · locul 3 | Mâna 5 · locul 0 |
+| 5 | Mâna 5 · locul 4 | Mâna 6 · locul 0 |
+| 6 | Mâna 6 · locul 5 | Mâna 7 · locul 0 |
 
-[Jurnalul pentru rotația la locul următor](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Jurnalul pentru revenirea la primul loc](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Selectoarele Android și Web](ATF_ExecutableTests.md#next-hand-after-resume)
+Android JVM se oprește la rândul alegătorului. Pages execută alegerea botului înainte de a răspunde, așa că identifică botul în comanda acceptată și verifică totalurile reportate în tabel. Când alege jucătorul, interfața expune lista exactă a contractelor rămase.
+
+[Jurnalele comune pentru mâna următoare](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Selectoarele Android și Web](ATF_ExecutableTests.md#next-hand-after-resume)
 
 ```mermaid
 stateDiagram-v2
-    accTitle: Mâna următoare după reluarea de la punctaj
-    accDescr: Reia mâna decontată, avansează o singură dată și redeschide mâna nouă. Acțiunile respinse păstrează checkpoint-ul curent.
-    state "Mână confirmată" as SETTLED
+    accTitle: Reluare înainte și după ultimul alegător
+    accDescr: Redeschide o mână confirmată și avansează o singură dată. Ultimul bot alege după penultima decontare, iar jucătorul alege după ultima decontare din rotație. Istoricul se păstrează la reluare, iar refuzurile lasă mâna nouă neschimbată.
+    state "Punctaj salvat" as SETTLED
     state "Punctaj încărcat" as LOADED
-    state "Mână și alegător noi" as ROTATED
+    state "Alege ultimul bot" as BOT
+    state "Alege jucătorul" as HUMAN
     state "Mâna nouă restaurată" as RESTORED
     SETTLED --> LOADED: reluare
-    LOADED --> ROTATED: mâna următoare
-    ROTATED --> ROTATED: avansare repetată sau contract consumat
-    ROTATED --> RESTORED: reluare din nou
+    LOADED --> BOT: avansare înainte de ultima alegere
+    LOADED --> HUMAN: avansare după ultima alegere
+    BOT --> RESTORED: reluare din nou
+    HUMAN --> RESTORED: reluare din nou
+    RESTORED --> RESTORED: avansare repetată sau contract consumat
 ```
 
 <details>
-<summary><strong>Legendă — Mâna următoare după reluarea de la punctaj</strong></summary>
+<summary><strong>Legendă — Reluare înainte și după ultimul alegător</strong></summary>
 
-- **Alegător.** Rândul trece la locul următor și revine la primul loc. Android vede rândul atribuit, iar Pages înregistrează alegerea botului.
-- **Contracte.** Zece de treflă rămâne indisponibil pentru jucător. Regele de cupă rămâne disponibil după ce l-a folosit altcineva.
-- **Total și istoric.** Rândul nou apare la decontarea mâinii următoare. Acțiunile respinse păstrează ultima salvare.
+- **Alegător.** Locurile se numără de la zero. Cele două adaptoare folosesc aceeași salvare pentru fiecare tranziție din tabel.
+- **Contracte.** La revenire, doar contractul ales deja de jucător e indisponibil. Un contract folosit de altcineva rămâne disponibil.
+- **Total și istoric.** Ambele adaptoare reportează Σ în ordinea locurilor și păstrează rândurile confirmate. Acțiunile respinse păstrează ultima salvare.
 
 </details>
 

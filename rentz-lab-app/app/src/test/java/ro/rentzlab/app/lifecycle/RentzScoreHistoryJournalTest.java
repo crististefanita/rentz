@@ -50,38 +50,39 @@ public class RentzScoreHistoryJournalTest {
     }
 
     @Test public void nextHandAfterResumeRotatesChooserAndKeepsTotals() throws Exception {
-        try (var journal = new Journal(readJournal("score-history-journal.json"))) {
-            assertTrue(journal.controller.apply(journal.closingMove()));
-            journal.reopen();
-            journal.assertSettlementAndHistory(2);
-            assertTrue(journal.controller.apply(NEXT_HAND));
-            journal.assertNextHand(3, 2);
-            assertTrue(journal.controller.session().hasPendingBotTurn());
-            journal.reopen();
-            journal.assertNextHand(3, 2);
-        }
-
-        try (var journal = new Journal(readJournal("next-hand-journal.json"))) {
-            journal.reopen();
-            journal.assertSettlementAndHistory(3);
-            assertTrue(journal.controller.apply(NEXT_HAND));
-            journal.assertWrappedHand();
-            journal.reopen();
-            journal.assertWrappedHand();
+        var fixtures = readJournal("next-hand-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            var fixture = fixtures.getJSONObject(Integer.toString(seats));
+            try (var journal = new Journal(fixture)) {
+                journal.advanceAfterResume(seats - 1);
+                journal.assertNextHand(seats, seats, seats - 1);
+                assertTrue(journal.controller.session().hasPendingBotTurn());
+                journal.reopen();
+                journal.assertNextHand(seats, seats, seats - 1);
+            }
+            try (var journal = Journal.afterLastChooser(fixture)) {
+                journal.advanceAfterResume(seats);
+                journal.assertWrappedHand(seats);
+                journal.reopen();
+                journal.assertWrappedHand(seats);
+            }
         }
     }
 
     @Test public void nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract() throws Exception {
-        try (var journal = new Journal(readJournal("next-hand-journal.json"))) {
-            journal.reopen();
-            assertTrue(journal.controller.apply(NEXT_HAND));
-            journal.reopen();
-            journal.assertWrappedHand();
-            journal.assertRejectedWithoutCheckpoint(NEXT_HAND);
-            var used = Contract.valueOf(journal.data.getString("usedContract"));
-            journal.assertRejectedWithoutCheckpoint(
-                    new GameSession.Command(GameSession.Action.CHOOSE, 0, null, used, true));
-            journal.assertWrappedHand();
+        var fixtures = readJournal("next-hand-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            var fixture = fixtures.getJSONObject(Integer.toString(seats));
+            try (var journal = Journal.afterLastChooser(fixture)) {
+                journal.advanceAfterResume(seats);
+                journal.reopen();
+                journal.assertWrappedHand(seats);
+                journal.assertRejectedWithoutCheckpoint(NEXT_HAND);
+                var used = Contract.valueOf(fixture.getString("usedContract"));
+                journal.assertRejectedWithoutCheckpoint(
+                        new GameSession.Command(GameSession.Action.CHOOSE, 0, null, used, true));
+                journal.assertWrappedHand(seats);
+            }
         }
     }
 
@@ -166,6 +167,10 @@ public class RentzScoreHistoryJournalTest {
         private final SessionController controller;
 
         Journal(JSONObject data) throws Exception {
+            this(data, data.getJSONObject("prefix"));
+        }
+
+        private Journal(JSONObject data, JSONObject checkpoint) throws Exception {
             this.data = data;
             var players = data.getJSONArray("players");
             var expectedNames = new ArrayList<String>();
@@ -173,10 +178,20 @@ public class RentzScoreHistoryJournalTest {
                 expectedNames.add(players.getString(seat));
             }
             names = List.copyOf(expectedNames);
-            storage.saved = data.getJSONObject("prefix").toString();
+            storage.saved = checkpoint.toString();
             controller = new SessionController(new SessionRepository(storage), new LifecycleFixture.Worker(),
                     Runnable::run, new LifecycleFixture.Events());
             assertTrue(controller.activate());
+        }
+
+        static Journal afterLastChooser(JSONObject fixture) throws Exception {
+            var checkpoint = new JSONObject(fixture.getJSONObject("prefix").toString());
+            var commands = checkpoint.getJSONArray("commands");
+            var lastChooser = fixture.getJSONArray("lastChooserCommands");
+            for (int index = 0; index < lastChooser.length(); index++) {
+                commands.put(lastChooser.getJSONObject(index));
+            }
+            return new Journal(fixture, checkpoint);
         }
 
         GameSession.Command closingMove() throws JSONException {
@@ -188,6 +203,14 @@ public class RentzScoreHistoryJournalTest {
         void reopen() throws Exception {
             controller.deactivate();
             assertTrue(controller.activate());
+        }
+
+        void advanceAfterResume(int settledHands) throws Exception {
+            reopen();
+            assertSettlementAndHistory(settledHands);
+            var settledRows = historyContent().rows();
+            assertTrue("Advance after " + settledHands + " confirmed hands", controller.apply(NEXT_HAND));
+            assertEquals(settledRows, historyContent().rows());
         }
 
         void assertEarlyAdvanceRefused(int hand) throws Exception {
@@ -206,25 +229,26 @@ public class RentzScoreHistoryJournalTest {
             assertEquals(writes, storage.writes);
         }
 
-        void assertNextHand(int hand, int chooser) throws JSONException {
+        void assertNextHand(int nextHand, int seats, int chooser) throws JSONException {
             var view = controller.session().view();
+            assertEquals(seats, view.players());
             assertEquals(Phase.CHOOSE, view.phase());
             assertEquals(chooser, view.chooser());
             assertEquals(chooser, view.turn());
             assertNull(view.contract());
             assertTrue(view.trick().isEmpty());
             assertEquals(java.util.Collections.nCopies(names.size(), 0), view.dealPoints());
-            assertUnsettled(hand);
+            assertUnsettled(nextHand);
             var rows = RentzScoreContent.liveContent(view.totals(), displayNames(), COPY).rows();
             assertEquals(names.size(), rows.size());
             for (int seat = 0; seat < names.size(); seat++) {
-                assertEquals(List.of(names.get(seat), expectedValues(hand - 2, seat).get(1)),
+                assertEquals(List.of(names.get(seat), expectedValues(nextHand - 2, seat).get(1)),
                         rows.get(seat).cells().stream().map(cell -> cell.text()).toList());
             }
         }
 
-        void assertWrappedHand() throws JSONException {
-            assertNextHand(4, 0);
+        void assertWrappedHand(int seats) throws JSONException {
+            assertNextHand(seats + 1, seats, 0);
             var view = controller.session().view();
             var expected = EnumSet.noneOf(Contract.class);
             var remaining = data.getJSONArray("remainingContracts");
