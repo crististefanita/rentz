@@ -88,8 +88,11 @@ public final class RentzPublicJournalComponentTest {
         int players = prefix.getInt("players");
         long seed = prefix.getLong("seed");
         var difficulty = Difficulty.valueOf(prefix.getString("difficulty"));
+        var opponents = prefix.has("opponents")
+                ? prefix.getJSONArray("opponents").toList().stream().map(String.class::cast).toList()
+                : new GameSession(players, seed, difficulty).opponentNames();
         var snapshot = new GameSession.Saved(prefix.getInt("schema"), players, seed,
-                difficulty, journal, new GameSession(players, seed, difficulty).opponentNames(),
+                difficulty, journal, opponents,
                 DealEnding.fromJournal(prefix.getString("rules")), SequenceOpening.valueOf(prefix.getString("sequenceOpening")));
         return RentzCheckpoint.encode(snapshot);
     }

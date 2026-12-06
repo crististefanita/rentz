@@ -16,15 +16,17 @@ final class DocumentationExecutableTests {
     private static final String MAP = "docs/rentz/verification/ATF_ExecutableTests.md";
     private static final String ROMANIAN_TITLE = "# Harta testelor executabile Rentz";
     private static final String SCORE_HISTORY = "Punctaj și istoric Web–Android";
+    private static final String RENTZ_FINISH = "Finalul Rentz la 3–6 jucători";
     private static final String WEB_JOURNAL = "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java";
     private static final String WEB_LINK = "- **Web.** [RentzScoreHistoryJournalComponentTest](../../../" + WEB_JOURNAL + ") · ";
-    private static final String WEB_COMMAND = ".\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork -ScoreHistoryOnly";
+    private static final String WEB_COMMAND = ".\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork ";
+    private static final Map<String, String> WEB_SELECTORS = Map.of(SCORE_HISTORY, "-ScoreHistoryOnly", RENTZ_FINISH, "-RentzFinishOnly");
     private static final Map<String, Framework> REQUIRED = Map.of(
             "Alegerea contractului", Framework.JUPITER, "Pasul forțat", Framework.JUPITER,
             "Închiderea levatei", Framework.JUPITER, "Punctajul confirmat", Framework.JUPITER,
             "Reluarea cu progresul realizărilor", Framework.JUNIT4,
             "Mutarea ilegală", Framework.JUPITER, "Jocul Automat", Framework.JUNIT4,
-            "Mâna următoare", Framework.JUPITER, SCORE_HISTORY, Framework.JUNIT4);
+            "Mâna următoare", Framework.JUPITER, SCORE_HISTORY, Framework.JUNIT4, RENTZ_FINISH, Framework.JUNIT4);
     private static final String ENGLISH_TITLE = "# Rentz executable test map";
     private static final Map<String, String> ENGLISH_LABELS = Map.ofEntries(
             Map.entry("Alegerea contractului", "Contract choice"),
@@ -34,7 +36,8 @@ final class DocumentationExecutableTests {
             Map.entry("Reluarea cu progresul realizărilor", "Resuming achievement progress"),
             Map.entry("Mutarea ilegală", "Illegal move"),
             Map.entry("Jocul Automat", "Automatic play"),
-            Map.entry("Mâna următoare", "Next hand"), Map.entry(SCORE_HISTORY, "Web–Android score and history"));
+            Map.entry("Mâna următoare", "Next hand"), Map.entry(SCORE_HISTORY, "Web–Android score and history"),
+            Map.entry(RENTZ_FINISH, "Rentz finish at 3–6 seats"));
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
     private static final String OWNER_ROUTE = Path.of(MAP).getParent().relativize(Path.of("rentz-lab-app"))
             .toString().replace('\\', '/');
@@ -75,12 +78,15 @@ final class DocumentationExecutableTests {
             int opening = index + 5;
             var commands = new ArrayList<String>();
             commands.add(command(positive, negative));
-            if (scenario.equals(english ? ENGLISH_LABELS.get(SCORE_HISTORY) : SCORE_HISTORY)) {
+            var webSelector = WEB_SELECTORS.entrySet().stream()
+                    .filter(entry -> scenario.equals(english ? ENGLISH_LABELS.get(entry.getKey()) : entry.getKey()))
+                    .map(Map.Entry::getValue).findFirst();
+            if (webSelector.isPresent()) {
                 String companion = lines.get(index + 4);
                 require(companion.startsWith(WEB_LINK) && !companion.substring(WEB_LINK.length()).isBlank()
                                 && Files.isRegularFile(project.resolve(WEB_JOURNAL)),
                         line, scenario + " needs the Web journal component and its observable result");
-                commands.add(WEB_COMMAND);
+                commands.add(WEB_COMMAND + webSelector.get());
                 opening++;
             }
             int closing = opening + commands.size() + 1;

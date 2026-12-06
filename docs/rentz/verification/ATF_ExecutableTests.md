@@ -8,7 +8,7 @@ Each scenario links executable methods to observable outcomes and gives a focuse
 
 Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history)
+[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal)
 
 <a id="contract-choice"></a>
 ### Contract choice
@@ -103,6 +103,18 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#ne
 ~~~
 
 For the Web command, set `$browserWork` to an absolute output path outside the source tree.
+
+<a id="rentz-finish-journal"></a>
+### Rentz finish at 3–6 seats
+
+- **Positive.** [`RentzScoreHistoryJournalTest#rentzFinishPreservesPlacesAwardsAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · The last action confirms the expected arrival order. Only the last finisher receives zero hand points. After resuming, the details preserve the arrival order and the single history row remains in seat order.
+- **Negative.** [`RentzScoreHistoryJournalTest#rentzFinishRejectsAdvanceBeforeTheLastAction`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Trying to start the next hand before the closing action leaves the score unconfirmed, history empty and the saved journal unchanged.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · The Pages adapter checks the same four journals, including failure to advance early and rejection of an old closing command without a new checkpoint.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishPreservesPlacesAwardsAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishRejectsAdvanceBeforeTheLastAction'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -RentzFinishOnly
+~~~
 
 ## Reading the result
 

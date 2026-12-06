@@ -181,6 +181,32 @@ flowchart LR
 
 </details>
 
+<a id="rentz-finish-evidence"></a>
+### Rentz finishing order and restored history
+
+For each table size from three to six, replay a fixed Rentz journal up to the last action. The fixture records the expected arrival order and awards for the current scoring profile. It also distinguishes the order of the awards from the seat order in the score table and history.
+
+[Shared 3–6 seat journals](../../../rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#rentz-finish-journal)
+
+```mermaid
+flowchart LR
+    accTitle: Rentz finishing order and restored history
+    accDescr: The final legal action confirms one award per seat. Both adapters compare the restored score details and history with the same expectations.
+    FIXTURE["Saved journal"] -->|replay| CLOSE["Closing card"]
+    CLOSE -->|rank| AWARDS["Arrival awards"]
+    CLOSE -->|record| HISTORY["Confirmed history"]
+    HISTORY -->|restore| RESUME["Resume"]
+```
+
+<details>
+<summary><strong>Legend — Rentz finishing order and restored history</strong></summary>
+
+- **Before the last action.** The next-hand request is refused. No score or history row is confirmed.
+- **At settlement.** The detail panel follows the arrival order. The only zero is in the hand-points column for the last finisher.
+- **After resuming.** The history retains one row in seat order. Repeating the closing move creates no extra result.
+
+</details>
+
 <a id="rulare-și-dovezi"></a>
 ## Execution and evidence
 

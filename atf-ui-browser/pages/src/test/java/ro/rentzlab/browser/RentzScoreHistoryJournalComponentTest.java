@@ -8,6 +8,7 @@ import static ro.rentzlab.browser.RentzPublicJournalComponentTest.state;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 import org.json.JSONObject;
 import ro.cardtable.browser.RentzPage;
 
@@ -16,23 +17,44 @@ public final class RentzScoreHistoryJournalComponentTest {
     private RentzScoreHistoryJournalComponentTest() { }
 
     public static void main(String[] args) throws Exception {
-        JSONObject fixture;
-        try (var input = RentzScoreHistoryJournalComponentTest.class.getResourceAsStream("/rentz/score-history-journal.json")) {
-            fixture = new JSONObject(new String(Objects.requireNonNull(input).readAllBytes(), StandardCharsets.UTF_8));
+        if (args.length == 1 && args[0].equals("rentz-finish")) {
+            verifyRentzFinish();
+            return;
         }
-        rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture);
-        confirmsDeltaTotalAndHistoryAfterResume(fixture);
+        if (args.length != 0) throw new IllegalArgumentException("Unrecognized journal scenario");
+        var fixture = readJournal("score-history-journal.json");
+        rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 1);
+        confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> assertSettlementAndHistory(fixture, view, 2));
         System.out.println("Shared Rentz score history: early advance rejected, two settlements preserved after resume.");
     }
 
-    private static void rejectsEarlyAdvanceWithoutChangingConfirmedHistory(JSONObject fixture) {
+    private static void verifyRentzFinish() throws Exception {
+        var fixtures = readJournal("rentz-finish-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            var fixture = fixtures.getJSONObject(Integer.toString(seats));
+            rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 0);
+            confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> {
+                assertSettlementAndHistory(fixture, view, 1);
+                assertRentzFinish(fixture, view);
+            });
+            System.out.println("Rentz finish: " + seats + " seats, finish order, one zero and restored history verified.");
+        }
+    }
+
+    private static JSONObject readJournal(String name) throws Exception {
+        try (var input = RentzScoreHistoryJournalComponentTest.class.getResourceAsStream("/rentz/" + name)) {
+            return new JSONObject(new String(Objects.requireNonNull(input).readAllBytes(), StandardCharsets.UTF_8));
+        }
+    }
+
+    private static void rejectsEarlyAdvanceWithoutChangingConfirmedHistory(JSONObject fixture, int priorHands) {
         RentzPage.initialize(0, 10);
         var prefix = checkpoint(fixture.getJSONObject("prefix"));
         var before = state(prefix, null);
         var snapshot = view(before);
         long revision = revision(before);
         expect("The current hand has no settlement yet", true, snapshot.isNull("score"));
-        assertHistory(fixture, snapshot, 1);
+        assertHistory(fixture, snapshot, priorHands);
 
         var rejected = action(prefix, before.getString("progress"), revision, "next");
 
@@ -43,14 +65,14 @@ public final class RentzScoreHistoryJournalComponentTest {
         expect("Rejection keeps the score and confirmed history", true, snapshot.similar(view(after)));
     }
 
-    private static void confirmsDeltaTotalAndHistoryAfterResume(JSONObject fixture) {
+    private static void confirmsDeltaTotalAndHistoryAfterResume(JSONObject fixture, Consumer<JSONObject> assertView) {
         RentzPage.initialize(0, 10);
         var prefix = checkpoint(fixture.getJSONObject("prefix"));
         var before = state(prefix, null);
         var card = fixture.getJSONObject("closingCard");
         String play = "card:" + card.getString("suit") + ":" + card.getInt("rank");
         var finished = action(prefix, before.getString("progress"), revision(before), play);
-        assertSettlementAndHistory(fixture, view(finished));
+        assertView.accept(view(finished));
 
         var saved = finished.getString("checkpoint");
         var progress = finished.getString("progress");
@@ -58,10 +80,10 @@ public final class RentzScoreHistoryJournalComponentTest {
         expect("A stale closing card cannot confirm the hand twice", 409, duplicate.getInt("status"));
         expect("A stale action emits no new checkpoint", false, duplicate.has("checkpoint"));
         RentzPage.initialize(0, 10);
-        assertSettlementAndHistory(fixture, view(state(saved, progress)));
+        assertView.accept(view(state(saved, progress)));
     }
 
-    private static void assertSettlementAndHistory(JSONObject fixture, JSONObject view) {
+    private static void assertSettlementAndHistory(JSONObject fixture, JSONObject view, int handCount) {
         var table = view.getJSONObject("score").getJSONObject("table");
         var headings = table.getJSONArray("headings");
         expect("Settlement columns", List.of("Δ:", "Σ:"), headings.toList().subList(1, headings.length()));
@@ -69,11 +91,33 @@ public final class RentzScoreHistoryJournalComponentTest {
         var names = fixture.getJSONArray("players");
         expect("Settlement has one row per seat", names.length(), rows.length());
         for (int seat = 0; seat < names.length(); seat++) {
-            var values = expectedValues(fixture, 1, seat);
+            var values = expectedValues(fixture, handCount - 1, seat);
             expect("Settlement row for seat " + seat, List.of(names.getString(seat), values.get(0), values.get(1)),
                     rows.getJSONArray(seat).toList());
         }
-        assertHistory(fixture, view, 2);
+        assertHistory(fixture, view, handCount);
+    }
+
+    private static void assertRentzFinish(JSONObject fixture, JSONObject view) {
+        var names = fixture.getJSONArray("players");
+        var order = fixture.getJSONArray("finishOrder");
+        var expectedLines = new java.util.ArrayList<String>();
+        for (int place = 0; place < order.length(); place++) {
+            int seat = order.getInt(place);
+            var points = expectedValues(fixture, 0, seat);
+            expectedLines.add((place + 1) + ". " + names.getString(seat) + " · Δ: " + points.get(0) + " · Σ: " + points.get(1));
+        }
+        var detailLines = view.getJSONObject("scoreDetails").getString("awards").lines()
+                .filter(line -> !line.isBlank() && !line.startsWith(" ")).toList();
+        expect("Rentz finish order at " + names.length() + " seats", expectedLines, detailLines);
+
+        var rows = view.getJSONObject("score").getJSONObject("table").getJSONArray("rows");
+        int zeroAwards = 0;
+        for (int seat = 0; seat < names.length(); seat++) {
+            if (rows.getJSONArray(seat).getString(1).equals("0")) zeroAwards++;
+        }
+        expect("Exactly one zero at " + names.length() + " seats", 1, zeroAwards);
+        expect("The last seat in finish order gets zero", "0", rows.getJSONArray(order.getInt(order.length() - 1)).getString(1));
     }
 
     private static void assertHistory(JSONObject fixture, JSONObject view, int handCount) {

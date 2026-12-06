@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @AtfComponentTest
 class DocumentationExecutableTestsTest {
     private static final String SCORE_HISTORY = "Punctaj și istoric Web–Android";
+    private static final String RENTZ_FINISH = "Finalul Rentz la 3–6 jucători";
     private static final String WEB_JOURNAL = "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java";
     private static final String RESUME = "Reluarea cu progresul realizărilor";
     private static final String ANDROID_NEGATIVE = "@Test public void rejectsDelegation() {}";
@@ -100,10 +101,13 @@ class DocumentationExecutableTestsTest {
         assertFinding("Alegerea contractului", "followed by a negative case", () -> DocumentationExecutableTests.verify(project));
     }
 
-    @Test void scoreHistoryRequiresTheFocusedWebCompanion() throws Exception {
+    @Test void eachSharedJournalRequiresItsFocusedWebCompanion() throws Exception {
         writeFixtures();
         writeMap(map().replace("-ScoreHistoryOnly", "-ComponentsOnly"));
         assertFinding(SCORE_HISTORY, "exact command sequence", () -> DocumentationExecutableTests.verify(project));
+
+        writeMap(map().replace("-RentzFinishOnly", "-ScoreHistoryOnly"));
+        assertFinding(RENTZ_FINISH, "exact command sequence", () -> DocumentationExecutableTests.verify(project));
 
         writeMap(map().replaceFirst("RentzScoreHistoryJournalComponentTest.java", "OtherComponentTest.java"));
         assertFinding(SCORE_HISTORY, "Web journal component", () -> DocumentationExecutableTests.verify(project));
@@ -157,6 +161,8 @@ class DocumentationExecutableTestsTest {
                     @Test public void cancelsAutomation() {}
                     @Test public void projectsHistory() {}
                     @Test public void rejectsEarlyAdvance() {}
+                    @Test public void confirmsFinish() {}
+                    @Test public void refusesEarlyFinish() {}
                 """ + "    " + negative + "\n}\n");
     }
 
@@ -175,7 +181,8 @@ class DocumentationExecutableTestsTest {
                 .replace("Reluarea cu progresul realizărilor", "Resuming achievement progress")
                 .replace("Mutarea ilegală", "Illegal move")
                 .replace("Jocul Automat", "Automatic play")
-                .replace("Mâna următoare", "Next hand").replace(SCORE_HISTORY, "Web–Android score and history");
+                .replace("Mâna următoare", "Next hand").replace(SCORE_HISTORY, "Web–Android score and history")
+                .replace(RENTZ_FINISH, "Rentz finish at 3–6 seats");
     }
 
     private static String map() {
@@ -189,14 +196,16 @@ class DocumentationExecutableTestsTest {
                 + androidRow(RESUME, "restoresProgress", "rejectsDelegation")
                 + coreRow("Mutarea ilegală", "acceptsMove", "rejectsMove")
                 + androidRow("Jocul Automat", "startsAutomation", "cancelsAutomation")
-                + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext") + scoreHistory();
+                + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext")
+                + webScenario(SCORE_HISTORY, "projectsHistory", "rejectsEarlyAdvance", "-ScoreHistoryOnly")
+                + webScenario(RENTZ_FINISH, "confirmsFinish", "refusesEarlyFinish", "-RentzFinishOnly");
     }
 
-    private static String scoreHistory() {
-        return androidRow(SCORE_HISTORY, "projectsHistory", "rejectsEarlyAdvance")
+    private static String webScenario(String title, String positive, String negative, String selector) {
+        return androidRow(title, positive, negative)
                 .replace("\n\n~~~powershell\n", "\n- **Web.** [RentzScoreHistoryJournalComponentTest](../../../"
                         + WEB_JOURNAL + ") · Aceeași stare.\n\n~~~powershell\n")
-                .replace("\n~~~\n", "\n.\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork -ScoreHistoryOnly\n~~~\n");
+                .replace("\n~~~\n", "\n.\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork " + selector + "\n~~~\n");
     }
 
     private static String androidRow(String title, String positive, String negative) {
