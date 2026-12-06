@@ -244,7 +244,7 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 
 ## Istoricul adaptiv Rentz
 
-Grila folosește lățimi măsurate, subcoloane aliniate și antet fix. Coloana fixă arată numărul mâinii, sub-jocul, alegătorul și marcajul ×2. Grupurile de scor arată **Δ:** pentru mână și **Σ:** pentru totalul confirmat.
+Grila măsoară lățimile, aliniază subcoloanele și păstrează fixă coloana cu numărul mâinii, contractul, alegătorul și marcajul ×2. Coloanele de scor folosesc **Δ** și **Σ**. Antetul rămâne fix dacă încape primul rând complet.
 
 | Proprietar | Contract |
 |---|---|
@@ -334,7 +334,7 @@ Biblioteca comună deține ancorele locurilor și măsurarea mesei; adaptorul Re
 | Prezentarea rezultatului | Refolosește grila și `ScoreGridStyle`, inclusiv ponderile native Jucător/Δ:/Σ:, fără bold. Contribuțiile apar la cerere. Istoricul complet își păstrează grila pe mâini. | Mese de 3–6, RO/EN, valori semnate și celule fără îngroșare în browser. |
 | Levate | Fiecare carte, inclusiv cea proprie, are cadru în playback. `TrickCollectionMotion` fixează afișarea și colectarea la câștigător. | Toate fețele pe masă înainte de colectare; nicio trecere la scor înainte de finalizarea ei, inclusiv cu mișcare redusă. |
 | Reluare | Păstrează toate rândurile confirmate și identitatea sub-jocului. | Rentz plus alt sub-joc, istoric înainte și după reîncărcare. |
-| Meniu | `RentzGameMenu` furnizează disponibilitatea rutelor peste `TableMenuContent`; adaptorul DOM păstrează callbacks și rutele WEB de profil și clasamente. | Ruta de scor cere o mână confirmată; lipsa proiecției este refuzată înainte de afișarea meniului. |
+| Meniu | `RentzGameMenu` furnizează disponibilitatea rutelor peste `TableMenuContent`; adaptorul DOM păstrează callbacks și rutele WEB de profil și clasamente. | Verifică disponibilitatea scorului și istoricului, oprirea condiționată a automatizării și callback-urile valide în EN și RO. |
 | Automat | Cadența vine direct din `TurnPacing`. Programarea DOM și lifecycle-ul Android își păstrează proprietarii. | Oprire, pauză, revizie și livrare întârziată, folosind componentele comune și ceas controlat. |
 
 [Mecanismul și pașii MCP](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp)

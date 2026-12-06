@@ -22,4 +22,4 @@ Lansatorul alocă un workspace înregistrat și rezultate externe, apoi verific�
 
 Rezultatul califică modelul și profilul declarat; [sursele regulilor](../docs/rentz/game/ATF_RuleSources.md) dețin limita față de aplicația originală.
 
-[Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. Instalarea nu este o condiție pentru evaluarea offline a jucătorilor.
+[Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. [Evaluarea offline](../docs/rentz/game/ATF_Learning.md) măsoară jucătorii separat de instalare.

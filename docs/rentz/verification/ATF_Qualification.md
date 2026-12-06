@@ -83,7 +83,7 @@ Păstrați checkout-ul curat și rularea `regression` care au produs dovada orig
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection infrastructure -SourceRoot $candidate -RunRoot $documentationRun
-.\scripts\run-release-rag.ps1 -Question "reconciliere editorială" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
+.\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
 ```
 
 Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit de artefacte și directoare de rulare distincte.

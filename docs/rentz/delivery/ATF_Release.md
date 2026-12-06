@@ -57,17 +57,17 @@ flowchart LR
 Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite:
 
 ```powershell
-.\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot <worktree-Rentz-inregistrat>
-.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun <regresie-trecuta> -RunRoot <build-izolat>
-.\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification <build-izolat>\ui-sanity-build-qualification.json -ComponentRun <regresie-trecuta> -ConsecutiveSubgames -CompactConsecutive -RunRoot <rulare-nativa>
-.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz trei jocuri consecutive' -ComponentRun <regresie-trecuta> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <RAG-prebuild>
+.\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
+.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
+.\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification (Join-Path $isolatedBuild 'ui-sanity-build-qualification.json') -ComponentRun $passedRegression -ConsecutiveSubgames -CompactConsecutive -RunRoot $nativeRun
+.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
 După verdictul `readyForProductBuild=true`, construiți produsul cu identitatea de semnare provisionată. Builderul primește cele două dosare de acceptanță și recalculează verdictul pe sursa calificată înainte de staging Android și semnare.
 
 ```powershell
-.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun <regresie-trecuta> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <build-produs>
-.\scripts\run-release-rag.ps1 -Question 'gate:release-build APK Rentz semnat' -ComponentRun <regresie-trecuta> -BuildRun <build-produs> -UiBuildRun <build-izolat> -NativeUiRun <rulare-nativa> -RunRoot <RAG-final>
+.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
+.\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
 
 RAG citește dovezile originale, aplică verificările de calificare și înregistrează verdictul.
@@ -185,7 +185,7 @@ flowchart LR
 - **Răspuns incert.** Nu repetă DELETE automat. Recitește inventarul; dacă rezultatul nu poate fi confirmat, păstrează rezervarea pentru recuperare. O încercare nouă are propriul dosar de audit și confruntă din nou starea remote.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'retragere ediții publice' `
+.\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
   -OriginalQualification $originalRag -ReadmeVerification $verifiedReadme `
   -PublicationEvidence $originalDownloads `
@@ -250,7 +250,7 @@ flowchart LR
 Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul GitHub Releases](https://docs.github.com/en/rest/releases/releases). Lansatorul folosește `GH_TOKEN`, `GITHUB_TOKEN` sau acreditarea Git existentă, păstrată numai în memoria procesului. Păstrați același jurnal în `.imp` între încercări și un director nou pentru fiecare rulare RAG.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'publicare GitHub' `
+.\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
@@ -313,7 +313,7 @@ Folosiți un repository privat de test fără ediții și trei conturi GitHub di
 | `RENTZ_PROMOTION_READER` | Contul cu citire |
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'calificare permisiuni canal' `
+.\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
 
@@ -363,8 +363,8 @@ Varianta `ui-sanity` are pachet și artefact separat pentru acceptanța Android.
 Din rădăcina proiectului, după publicare, cu JDK 21 și descriptorul componentelor trecute:
 
 ```powershell
-$runtime = Get-Content -Raw <ComponentRun>/native-runtime.json | ConvertFrom-Json
-& java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path <director-extern-nou>
+$runtime = Get-Content -Raw (Join-Path $componentRun 'native-runtime.json') | ConvertFrom-Json
+& java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path $newExternalDirectory
 ```
 
 - Tokenul se citește din `GH_TOKEN` sau `GITHUB_TOKEN`; nu se transmite ca argument și nu intră în rapoarte.

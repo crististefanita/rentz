@@ -180,7 +180,7 @@ Componentele verifică ordinea evenimentelor, toate pozițiile jucătorului prop
 Necesită PowerShell 7, JDK 21, Maven și Node.js 24. Toate clasele generate, cache-urile și paginile construite se scriu într-un director extern checkout-ului.
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<director extern pentru artefactele Rentz>'
+$env:RENTZ_WORK_ROOT = '<external-rentz-artifacts>'
 $components = Join-Path $env:RENTZ_WORK_ROOT 'browser-components'
 $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Test-RentzBrowserComponents.ps1 -WorkRoot $components
@@ -217,7 +217,7 @@ Verificările numerice extinse, cazurile de refuz și matricea 3–6 locuri răm
 Folosiți lansatorul și un build extern:
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<director extern pentru artefactele Rentz>'
+$env:RENTZ_WORK_ROOT = '<external-rentz-artifacts>'
 $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 .\atf-ui-browser\Start-RentzBrowser.ps1 -WorkRoot $local
 ```

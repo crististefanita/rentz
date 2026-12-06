@@ -51,3 +51,38 @@ Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile
 | Linkul APK și ediția activă | [Catalogul ediției](../../../release/index.json) și [verificatorul README](../../../scripts/verify-release-readme.ps1) | Catalogul verifică forma locală, iar poarta post-publicare confruntă README-ul remote și descărcarea. |
 
 Folosește o singură afirmație vizibilă cu eticheta **Traseul Android de release** în README-ul principal, README-ul testelor și ghidurile Android, release și strategie. Celelalte explicații trimit la contractul de release. Probele resping o afirmație absentă, duplicată, greșită sau ascunsă într-un exemplu de cod.
+
+### Paritatea edițiilor
+
+Verifică împreună commiturile Git în engleză și română. Controlul compară inventarul ghidurilor, nivelurile titlurilor, exemplele executabile, destinațiile linkurilor și topologia Mermaid. Confruntă sensul traducerii cu sursa înainte să înregistrezi cele două amprente.
+
+~~~mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: De la ediții la revizia pereche
+    accDescr: Compară cele două commituri Git, revizuiește traducerea pe sursă și fixează amprentele rezultate.
+    EN["Commit engleză"] -->|furnizează| COMPARE["Compară contractele"]
+    RO["Commit română"] -->|furnizează| COMPARE
+    COMPARE -->|cere| REVIEW["Revizuiește textul pe sursă"]
+    REVIEW -->|fixează| HASH["Două amprente"]
+    HASH -->|condiționează| CI["Control publicat"]
+~~~
+
+<details>
+<summary><strong>Legendă — De la ediții la revizia pereche</strong></summary>
+
+- Comparația citește fișierele comise din ambele obiecte Git. Editările locale și rezultatele generate au circuit separat.
+- O schimbare de text poate păstra structura. Amprenta se schimbă și cere o nouă revizie pereche.
+- Snapshoturile edițiilor, feedbackul și ghidurile importate ale bibliotecilor au propriile reguli de validare și retenție.
+
+</details>
+
+Rulează din rădăcina proiectului cu Git și Node.js 24.
+
+~~~powershell
+node --test atf-tests/tools/documentation-editions.test.mjs
+git fetch --no-tags origin main main_RO
+node atf-tests/tools/documentation-editions.mjs check origin/main origin/main_RO
+~~~
+
+Pentru candidați, transmite cele două referințe Git către `inspect`. Rezolvă diferențele, revizuiește ambele texte și copiază obiectul `review` rezultat în [registrul comun](../../../config/documentation-editions.json), pe ambele ramuri. Reverifică perechea comisă înainte de push atomic. [Comparatorul](../../../atf-tests/tools/documentation-editions.mjs) · [Workflow GitHub](../../../.github/workflows/rentz-documentation-editions.yml)

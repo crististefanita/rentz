@@ -46,4 +46,4 @@ flowchart LR
 4. Calificați o rulare nouă direct în `.imp`. Recitiți dovezile cu RAG și verificați descărcarea ediției curente.
 5. Ștergeți doar rădăcini fizice verificate, fără reparse points și fără rezervări active. Păstrați cheia, datele unice și dependențele încă referite.
 
-[Infrastructură](ATF_Infrastructure.md) · [Procesul de release](ATF_Release.md)
+[Infrastructură](ATF_Infrastructure.md#curățare-și-probe) · [Procesul de release](ATF_Release.md)
