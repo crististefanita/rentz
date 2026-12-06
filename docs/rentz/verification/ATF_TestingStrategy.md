@@ -210,7 +210,9 @@ flowchart LR
 <a id="trick-contract-evidence"></a>
 ### From closing trick to restored history
 
-One three-seat journal per contract starts before the legal card that closes its final trick. The expected scores are fixed in the shared fixture and follow the winning seat and its captured cards. Both JVM adapters replay the same commands and compare the result after resuming.
+The fixture pairs each of the seven contracts with each table size from three to six. Every saved prefix stops one legal card before settlement. Both JVM adapters replay the same commands and compare their output with fixed expected values for each seat.
+
+At six seats, Totals follows a confirmed Whist hand. That case checks both history rows and examples in which the running total differs from the current hand points.
 
 [Shared trick-contract journals](../../../rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#trick-contract-journals)
 
@@ -220,25 +222,31 @@ One three-seat journal per contract starts before the legal card that closes its
 | Queens | −25 per queen captured | Last queen, after completing the trick |
 | Diamonds | −20 per diamond captured | Last diamond, after completing the trick |
 | King of hearts | −100 for capturing K♥ | The trick that captures K♥ |
-| Totals | Sum tricks, queens, diamonds and K♥. The blind choice doubles the sum in this fixture. | Eight completed tricks |
+| Totals | Sum tricks, queens, diamonds and K♥. The three- and five-seat cases double that sum with a blind choice. | Eight completed tricks |
 | Whist | +10 for each trick. Uses the same plays as Tricks. | Eight completed tricks |
 | Ten of clubs | +100 for capturing 10♣ | The trick that captures 10♣ |
 
 ```mermaid
-flowchart LR
-    accTitle: Closing a trick and restoring its score
-    accDescr: A legal closing card commits the final trick. An early advance leaves the journal unchanged. Resuming checks the same confirmed scores and history.
-    PENDING["Pending trick"] -->|close legally| CONFIRMED["Confirmed hand"]
-    PENDING -->|advance early| UNCHANGED["Unchanged journal"]
-    CONFIRMED -->|resume| RESTORED["Restored history"]
+stateDiagram-v2
+    accTitle: From the closing card to restored history
+    accDescr: Both adapters open the same saved prefix. Early advance leaves it unchanged. The final legal card adds one row, and resuming preserves all confirmed rows.
+    state "Saved prefix · 3–6 seats" as PENDING
+    state "Confirmed points and total" as CONFIRMED
+    state "Restored history" as RESTORED
+    state "Unchanged checkpoint" as UNCHANGED
+    state "No extra row" as UNCHANGED_HISTORY
+    PENDING --> CONFIRMED: last legal card
+    PENDING --> UNCHANGED: advance early
+    CONFIRMED --> RESTORED: save and resume
+    CONFIRMED --> UNCHANGED_HISTORY: replay closing card
 ```
 
 <details>
-<summary><strong>Legend — Closing a trick and restoring its score</strong></summary>
+<summary><strong>Legend — From the closing card to restored history</strong></summary>
 
-- **Before settlement.** Request the next hand while the trick is pending. Rejection preserves the saved state and there is no confirmed row.
-- **At settlement.** Check the contract, signed points in seat order and the close boundary recorded in the fixture.
-- **After resume.** Check the same single history row and reject replay of the closing action.
+- **Before settlement.** The next-hand request is refused with one card left in the trick. The checkpoint and any earlier rows remain intact.
+- **At settlement.** Δ is the hand score and Σ is the running total for that seat. One history row is added.
+- **After resuming.** History keeps its hand order and seat order. Repeating the closing card adds no row.
 
 </details>
 
