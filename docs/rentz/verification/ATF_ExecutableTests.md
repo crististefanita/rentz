@@ -2,13 +2,13 @@
 
 ## Pe scurt
 
-Fiecare scenariu leagă două metode executabile de rezultate observabile și oferă o comandă pentru pereche. Cazul negativ verifică un refuz, un rezultat care trebuie amânat sau o acțiune neeligibilă și precizează ce stare se păstrează.
+Fiecare scenariu leagă metode executabile de rezultate observabile și oferă o comandă focalizată pentru fiecare runner implicat. Cazul negativ verifică un refuz, un rezultat care trebuie amânat sau o acțiune neeligibilă și precizează ce stare se păstrează.
 
 ## Scenarii
 
 Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand)
+[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history)
 
 <a id="contract-choice"></a>
 ### Alegerea contractului
@@ -90,9 +90,23 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#fo
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test
 ~~~
 
+<a id="web-android-score-history"></a>
+### Punctaj și istoric Web–Android
+
+- **Pozitiv.** [`RentzScoreHistoryJournalTest#confirmsDeltaTotalAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Închiderea mâinii a doua afișează separat punctele mâinii și totalul, în ordinea locurilor. Reluarea păstrează cele două rânduri din istoric, iar repetarea ultimei cărți nu adaugă un rând.
+- **Negativ.** [`RentzScoreHistoryJournalTest#rejectsEarlyAdvanceWithoutChangingConfirmedHistory`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Cererea de a avansa prea devreme păstrează starea salvată și primul rând din istoric. Mâna a doua rămâne fără punctaj confirmat.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · Adaptorul Pages verifică aceleași valori și aceeași ordine a rândurilor. Verifică și HTTP 400 la avans prematur și 409 la repetarea unei mutări cu revizie veche, fără checkpoint nou în ambele răspunsuri.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.confirmsDeltaTotalAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rejectsEarlyAdvanceWithoutChangingConfirmedHistory'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ScoreHistoryOnly
+~~~
+
+Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în afara surselor.
+
 ## Citirea rezultatului
 
-- Confirmă în XML-ul runnerului că ambele metode au rulat fără eșecuri sau cazuri omise.
+- Confirmă în XML-ul JVM că ambele metode selectate în Maven sau Gradle au rulat fără eșecuri ori omisiuni. Pentru adaptorul Web, verifică mesajul și codul de ieșire din PowerShell.
 - Maven scrie în `rentz-lab-app/game-core/target/surefire-reports/`. Gradle scrie în `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
 - Alegerea contractului rulează pentru fiecare masă de trei până la șase jucători. Împreună cu refuzul, comanda produce cinci invocări.
 

@@ -74,7 +74,7 @@ public final class RentzPublicJournalComponentTest {
         System.out.println("Shared Rentz journal: negative action, settlement, visible tactic, and resume passed.");
     }
 
-    private static String checkpoint(JSONObject prefix) {
+    static String checkpoint(JSONObject prefix) {
         var rows = prefix.getJSONArray("commands");
         var journal = new ArrayList<GameSession.Command>();
         for (int index = 0; index < rows.length(); index++) {
@@ -94,11 +94,11 @@ public final class RentzPublicJournalComponentTest {
         return RentzCheckpoint.encode(snapshot);
     }
 
-    private static JSONObject state(String checkpoint, String progress) {
+    static JSONObject state(String checkpoint, String progress) {
         return new JSONObject(RentzPage.commandLocal("/api/state", "{}", "Ana", progress, checkpoint, null));
     }
 
-    private static JSONObject action(String checkpoint, String progress, long revision, String action) {
+    static JSONObject action(String checkpoint, String progress, long revision, String action) {
         var input = new JSONObject().put("revision", Long.toString(revision)).put("action", action);
         return new JSONObject(RentzPage.commandLocal("/api/action", input.toString(), "Ana", progress, checkpoint, null));
     }
@@ -115,7 +115,7 @@ public final class RentzPublicJournalComponentTest {
         throw new AssertionError("Missing visible achievement: " + goalId);
     }
 
-    private static void expect(String step, Object expected, Object actual) {
+    static void expect(String step, Object expected, Object actual) {
         if (!expected.equals(actual))
             throw new AssertionError(step + " | expected " + expected + " | actual " + actual);
     }

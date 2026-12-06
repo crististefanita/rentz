@@ -146,6 +146,35 @@ Rulează verificarea Web din rădăcina proiectului. Setează `$browserWork` la 
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ComponentsOnly
 ~~~
 
+<a id="shared-score-history"></a>
+### Un jurnal pentru punctaj și istoric
+
+Scenariul începe înaintea ultimei cărți din mâna a doua.
+
+Ana câștigă
+
+Ana câștigă 100 în prima mână. În mâna a doua, Alex ia regele de cupă și pierde 100. Ana are atunci 0 puncte pe mână și totalul rămâne 100, astfel încât inversarea coloanelor este detectată.
+
+[Jurnal comun de punctaj și istoric](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Selectori exacți și cazuri negative](ATF_ExecutableTests.md#web-android-score-history)
+
+```mermaid
+flowchart LR
+    accTitle: Un jurnal pentru punctaj și istoric
+    accDescr: Ambele adaptoare reiau același jurnal salvat și verifică datele afișate față de aceleași valori așteptate.
+    FIXTURE["Jurnal salvat"] -->|reia| ANDROID["JVM Android"]
+    FIXTURE -->|reia| WEB["JVM Pages"]
+    ANDROID -->|compară| EXPECTED["Rânduri așteptate"]
+    WEB -->|compară| EXPECTED
+```
+
+<details>
+<summary><strong>Legendă — Un jurnal pentru punctaj și istoric</strong></summary>
+
+- **Înainte de decontare.** Avansarea prematură păstrează primul rând, iar punctajul mâinii curente rămâne ascuns.
+- **După decontare și reluare.** Ambele adaptoare păstrează aceleași două rânduri, ordinea jucătorilor, punctele cu semn și totalurile. O comandă repetată nu adaugă un rând.
+
+</details>
+
 ## Rulare și dovezi
 
 | Scop | De unde pornești | Ce dovadă citești |
