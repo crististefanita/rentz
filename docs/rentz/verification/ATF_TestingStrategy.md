@@ -61,24 +61,26 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 
 ```mermaid
 flowchart LR
-    ACTION["Valoare observată"] -->|intră în| VERDICT["Verdict nativ"]
-    ORACLE["Valoare așteptată"] -->|intră în| VERDICT
-    VERDICT -->|consemnează în| XML["XML runner"]
-    VERDICT -->|prezintă în| REPORT["Extent"]
+    accTitle: De la aserțiune la dovada rulării
+    accDescr: Valoarea observată și cea așteptată stabilesc verdictul. Runnerul îl consemnează, iar Extent îl prezintă.
+    ACTION["Valoare observată"] -->|fundamentează| VERDICT["Verdictul cazului"]
+    ORACLE["Valoare așteptată"] -->|fundamentează| VERDICT
+    VERDICT -->|se consemnează în| EVIDENCE["Dovada rulării"]
+    VERDICT -->|apare în| REPORT["Raport Extent"]
 ```
 
 <details>
 <summary><strong>Legendă — cine decide și ce arată raportul</strong></summary>
 
 - Datele controlate și acțiunea produc observația. Oracolul independent furnizează rezultatul așteptat.
-- Aserțiunea consemnează rezultatul. XML-ul runnerului identifică testele executate și verdictele.
+- Aserțiunea stabilește verdictul. Citește-l în XML-ul runnerului JVM sau în receipt-ul execuției Android, după tipul suitei.
 - Extent prezintă comparațiile și dovezile. Reconcilierea verifică dacă inventarul și verdictele corespund rulării originale.
 
 </details>
 
 - Folosește același contract de verificare când rulezi cazul singur și când îl descoperă suita.
 - Folosește mock-uri la frontierele procesului, stocării sau UI. Pentru reguli de joc, exercită motorul și păstrează oracolul independent.
-- Păstrează în raport intrarea relevantă, așteptarea și valoarea observată. Reconcilierea cu XML verifică inventarul și rezultatul fiecărui caz.
+- Păstrează în raport intrarea relevantă, așteptarea și valoarea observată. Confruntă raportul cu XML-ul sau receipt-ul Android al acelei rulări.
 
 ## Scenarii ca documentație executabilă
 

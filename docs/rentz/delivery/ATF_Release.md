@@ -26,9 +26,11 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
 ```mermaid
 flowchart LR
+    accTitle: Calificarea și publicarea ediției Rentz
+    accDescr: Componentele și APK-ul nativ de test furnizează dovezi. Verdictul RAG blochează buildul de produs sau permite semnarea și publicarea verificată.
     SOURCE[Snapshot identificat] -->|testează fără dispozitiv| CHECK[Componente și guvernanță]
     CHECK -->|construiește| ARTIFACT[APK izolat de test]
-    ARTIFACT -->|rulează| UIE2E[3 jocuri și Extent nativ]
+    ARTIFACT -->|rulează| UIE2E[3 mâini și Extent nativ]
     UIE2E -->|furnizează dovezi| RAG[Verdict RAG]
     RAG -->|permite semnarea| READY[Dosar calificat]
     RAG -->|oprește buildul| BLOCKED[Diagnostic în staging]
