@@ -79,7 +79,7 @@ Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri c
 - Dacă un cadru este invalid, lotul este refuzat integral: tabla nu ajunge într-o stare WEB parțial actualizată.
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":62,"wrap":true,"messageMargin":23,"mirrorActors":false}}}%%
+%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: Redarea cărților în Rentz
     accDescr: Shell-ul confirmă cartea jucătorului și redă câte un cadru public pentru fiecare carte AI. Tabla finală rămâne vizibilă înaintea scorului.
@@ -87,27 +87,22 @@ sequenceDiagram
     participant W as Shell Web
     participant A as Adaptor
     participant S as Sesiune
-    J->>W: Selectează o carte legală
-    W->>W: Ridică cartea
-    W->>A: Trimite acțiunea și revizia
-    A->>S: Aplică mutarea și avansează AI-ul
-    S-->>A: Cadre publice per carte
-    A-->>W: Cadre publice în ordine
-    W->>W: Elimină cartea proprie și actualizează secvența
-    loop Pentru fiecare carte AI
-        W->>W: Marchează locul, așteaptă un cadru + 550 ms
-        W->>W: Afișează următorul slot Rentz
-    end
-    opt Mâna Rentz s-a încheiat
-        W->>W: Păstrează 1,8 s, apoi arată scorul
-    end
+    J->>W: Alege cartea
+    W->>J: Ridică cartea
+    W->>A: Acțiune + revizie
+    A->>S: Mutare + AI
+    S-->>A: Cadre publice
+    A-->>W: Cadre în ordine
+    W->>J: Actualizează mâna și slotul
+    Note over J,W: Cadru AI + 550 ms
+    Note over J,W: Sosirea rămâne 1,8 s
 ```
 
 <details>
 <summary><strong>Legendă — Redarea cărților în Rentz</strong></summary>
 
-- Săgețile punctate întorc observațiile publice.
-- Așteptarea fixează ritmul redării cărților AI, iar scorul confirmat încheie mâna.
+- Shell-ul trimite mutarea legată de revizie. Săgețile întrerupte întorc cadre în ordine, cu informația publică și mâna proprie.
+- Shell-ul marchează locul activ, așteaptă un cadru plus 550 ms și afișează următoarea carte AI. La final, tabla rămâne 1,8 s înaintea scorului confirmat.
 
 </details>
 
