@@ -5,7 +5,10 @@
 The browser shares the Rentz engine with Android and uses the Card Table Browser shell to display the game. Its adapter passes page actions to `GameSession`, which owns rules, legal commands, AI and scoring. Players see their own hand and public observations while opponents' hands stay inside the engine.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Web actions and public observations
+    accDescr: The Web adapter submits revision-bound commands to the shared session. The renderer receives public observations and stores local data in the browser.
     U[Browser UI] -->|action and revision| P[RentzPage adapter]
     P -->|calls| S[Shared BrowserSession]
     S -->|sends command| G[Rentz GameSession]
@@ -16,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Web actions and public observations</strong></summary>
 
 - The played card and actor reach the browser through a public observation.
 - The session owns the game state.
@@ -76,29 +79,32 @@ The browser compiles the portable vocabulary in `RentzText` independently of And
 - An invalid frame rejects the whole batch and leaves the previously displayed board intact.
 
 ```mermaid
+%%{init: {"sequence":{"actorMargin":18,"width":62,"wrap":true,"messageMargin":23,"mirrorActors":false}}}%%
 sequenceDiagram
+    accTitle: Rentz card playback
+    accDescr: The shell confirms the player's card, then replays one public frame per AI card. The final board remains visible before the score.
     participant J as Player
-    participant W as Shared browser shell
-    participant A as Rentz adapter
-    participant S as Rentz session
+    participant W as Web shell
+    participant A as Adapter
+    participant S as Session
     J->>W: Select a legal card
     W->>W: Raise the card
     W->>A: Send the action and revision
     A->>S: Apply the move and advance the AI
-    S-->>A: Public snapshots before and after each card
-    A-->>W: Ordered playback with opponents' hands hidden
+    S-->>A: Public frames per card
+    A-->>W: Ordered public frames
     W->>W: Remove the player's card and update the sequence
     loop For each AI card
-        W->>W: Highlight the active seat and wait one frame plus 550 ms
+        W->>W: Highlight seat, wait one frame + 550 ms
         W->>W: Show the next Rentz slot
     end
     opt Rentz hand has ended
-        W->>W: Show the finish for 1.8 s, then the confirmed score
+        W->>W: Hold for 1.8 s, then show score
     end
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Rentz card playback</strong></summary>
 
 - Dotted arrows return public observations.
 - The wait paces AI cards. The confirmed score closes the hand.
@@ -127,7 +133,10 @@ sequenceDiagram
 For every trick-taking subgame, `RentzTable` projects each accepted card, including the player's own, into a `PlayStep`. The shared `playCards` renderer highlights the actor, plays cards in order and keeps the full trick visible until collection. Manual moves are immediate and automatic moves follow `TurnPacing`.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Trick display and collection
+    accDescr: A completed trick holds all cards face up before moving them to the winner. The next trick or confirmed score follows collection.
     A[Highlighted player] -->|plays| B[Card on table]
     B -->|checks| C{Trick complete?}
     C -->|No| A
@@ -137,7 +146,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Trick display and collection</strong></summary>
 
 - `TrickCollectionMotion` supplies the durations on Android and the web.
 - The Rentz sequence keeps its rows on the table and plays the final arrival animation. Trick collection applies to the other seven subgames.
@@ -185,7 +194,7 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $pages
 ```
 
-`Test-RentzBrowserComponents.ps1` runs JVM tests for the adapter and shared session, extracts the versioned runtime and test bundle, and checks all 51 viewport cases. The web build runs endpoint JVM tests, compares the APK library, compiles TeaVM, verifies the generated engine with Node and runs DOM checks. A failure at any layer stops the build.
+`Test-RentzBrowserComponents.ps1` runs JVM tests for the adapter and shared session, extracts the versioned runtime and test bundle, and runs the viewport cases from the pinned test JAR. The web build runs endpoint JVM tests, compares the APK library, compiles TeaVM, verifies the generated engine with Node and runs DOM checks. A failure at any layer stops the build.
 
 <a id="acceptanța-web-prin-browser-mcp"></a>
 

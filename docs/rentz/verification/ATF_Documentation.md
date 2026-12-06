@@ -1,20 +1,26 @@
-# Standardul de documentație Rentz
+# Rentz documentation standard
 
-## Pe scurt
+## At a glance
 
-Un README orientează cititorul către contractul care deține comportamentul. Primul ecran explică scopul, intrarea uzuală și limita de responsabilitate. Toate ghidurile active se pot citi dintr-un checkout Rentz.
+A README leads to the contract that owns the behavior. Its first screen explains purpose, the usual entry point and the responsibility boundary. Active guides are readable from a Rentz checkout.
 
-## Organizare și stil
+## Organization and style
 
-| Material | Ce conține | Unde se păstrează |
+| Material | What it contains | Where it belongs |
 |---|---|---|
-| README de modul | Scop, graniță, puncte de intrare și verificare | Lângă modul |
-| Ghid normativ | Mecanism, invariante, excepții și testul care le verifică | [Ghidurile Rentz](../README.md) |
-| Feedback | Lacună deschisă, efect, responsabil și criteriu observabil de închidere | [Registrul activ](../../feedback/README.md) |
-| Dovezi ale unei rulări | Commit, selecție, rezultat, raport și amprente | [Depozitul extern](../delivery/ATF_Infrastructure.md) |
-| Snapshot versionat de release | Dovezile unei ediții publicate, legate de payload prin hash | `release/<versiune>/` |
+| Module README | Purpose, boundary, entry points and verification | Alongside the module |
+| Contract guide | Mechanism, invariant, exception and responsible test | [Rentz guides](../README.md) |
+| Feedback | Open gap, impact, owner and observable closure criterion | [Active register](../../feedback/README.md) |
+| Run evidence | Commit, selection, outcome, report and digests | [External evidence store](../delivery/ATF_Infrastructure.md) |
+| Versioned release snapshot | Published edition evidence bound to its payload | `release/<version>/` |
 
-Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate. O diagramă răspunde la o singură întrebare. Legenda explică muchiile, responsabilitățile și limitele. Pentru detalii secundare folosește tabele scurte sau `<details>`.
+Use one main title, ordered headings and typed code blocks. Use short tables or `<details>` for supporting material.
+
+### Diagrams and legends
+
+- Give each diagram one question to answer. Use compact labels and put a short verb on each flowchart edge.
+- Keep the same nodes, relations and reading order in EN and RO. Translate the accessible title and description and give the immediate, collapsed legend a specific name.
+- State responsibilities and proof limits in the legend. At narrow widths, verify that it opens and that GitHub’s diagram dialog and zoom expose the drawing.
 
 ## Documentation groups
 
@@ -24,24 +30,24 @@ Use the [Rentz index](../README.md) to find the group, then its `README.md` to f
 
 [Organization governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java) tests the limit, an unindexed subgroup and a real responsibility split.
 
-## Revizuire și guvernanță
+## Review and governance
 
-1. Confruntă regula și comanda documentată cu sursa și verificarea responsabilă.
-2. Leagă codul, exemplele și ancorele prin căi relative din proiect. Adresele web pot identifica surse publicate.
-3. Păstrează mecanismele stabilizate în ghidul responsabil. Închide feedbackul după ce proba identifică sursa și criteriul.
-4. Rulează regresia offline. Validatorii locali verifică inventarul, structura, diagramele, densitatea textului, căile și ancorele. [Calificarea offline](ATF_Qualification.md#guvernanța-permanentă)
+1. Compare the documented behavior and command with the source and owning test.
+2. Use relative links for code, examples and anchors. Use web addresses for published sources.
+3. Keep stable mechanisms in the owning guide. Close feedback when evidence identifies the source and satisfies the closure criterion.
+4. Run offline governance. The validators check inventory, structure, diagrams, prose, paths and anchors. [Offline qualification](ATF_Qualification.md#guvernanța-permanentă)
 
-Guvernanța refuză căile care ies din checkout, inclusiv când ținta există pe mașina autorului. Ghidurile retrase se consultă la revizia Git a sursei. Documentele edițiilor publicate se verifică prin manifestul ediției. Probele mutante verifică și un document valid în aceeași rulare. [Politica documentelor](../../../config/documentation-policy.json) · [Controalele](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
+Governance rejects paths outside the checkout, even when a target exists on the author's machine. Find retired guides at their Git revision. The edition manifest verifies published documents. Negative fixtures include a valid neighbor in the same run. [Documentation policy](../../../config/documentation-policy.json) · [Controls](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
 
-Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile din `release/<versiune>/` rămân imuabile după publicare și sunt validate prin hash-ul payloadului din catalogul release-ului; nu se rescriu pentru a satisface reguli editoriale introduse ulterior.
+Style and relocation checks cover active guides. Published snapshots under `release/<version>/` retain the payload hash recorded in the catalog.
 
-## Verificarea afirmațiilor
+## Verify the claims
 
-| Afirmație | Sursă de adevăr | Control local |
+| Claim | Source of truth | Local control |
 |---|---|---|
-| Module și dependențe | [Reactorul Maven](../../../pom.xml) și [modulele Gradle](../../../rentz-lab-app/settings.gradle) | Inventarul sursei și verificările de adopție binară. |
-| Comandă și selecție offline | [Colecțiile declarate](../../../config/test-collections.json) și [lansatorul](../../../scripts/run-rentz-components.ps1) | Contractul documentar verifică lansatoarele declarate. |
-| Numărul mâinilor și ordinea nativă | [Runnerul Android](../../../atf-tests/tools/run-shared-ui-sanity.ps1) și [verificatorul nativ](../../../atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java) | [Verificarea factuală](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java) confruntă afirmația din README și ghiduri cu numărul și primul contract din sursă. |
-| Linkul APK și ediția activă | [Catalogul ediției](../../../release/index.json) și [verificatorul README](../../../scripts/verify-release-readme.ps1) | Catalogul verifică forma locală, iar poarta post-publicare confruntă README-ul remote și descărcarea. |
+| Modules and dependencies | [Maven reactor](../../../pom.xml) and [Gradle modules](../../../rentz-lab-app/settings.gradle) | Source inventory and binary adoption checks. |
+| Offline command and selection | [Declared collections](../../../config/test-collections.json) and [launcher](../../../scripts/run-rentz-components.ps1) | Documentation checks for registered launchers. |
+| Native hand count and order | [Android runner](../../../atf-tests/tools/run-shared-ui-sanity.ps1) and [native verifier](../../../atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java) | [Factual governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java) compares the documented count and first contract with the source. |
+| APK link and current edition | [Edition catalog](../../../release/index.json) and [README verifier](../../../scripts/verify-release-readme.ps1) | Catalog and published-link checks. |
 
-Folosește o singură afirmație vizibilă cu eticheta **Traseul Android de release** în README-ul principal, README-ul testelor și ghidurile Android, release și strategie. Celelalte explicații trimit la contractul de release. Probele resping o afirmație absentă, duplicată, greșită sau ascunsă într-un exemplu de cod.
+Use one visible **Android release path** claim in the root README, test README and the Android, release and strategy guides. Link supporting explanations to the release contract. Governance rejects missing, duplicate, contradictory and code-fenced claims.

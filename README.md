@@ -35,7 +35,10 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 ## ATF architecture
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Application and test dependencies
+    accDescr: Android and Web share the Rentz engine. Each uses its own renderer. ATF verifies the engine and both adapters.
     APP["Android app"] -->|calls| CORE["Rentz engine"]
     APP -->|integrates| UI["UI library"]
     WEB["Browser adapter"] -->|calls the same session| CORE
@@ -47,7 +50,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — application and test dependencies</strong></summary>
+<summary><strong>Legend — Application and test dependencies</strong></summary>
 
 - **Android app.** Translates user commands and manages the session and profile. The shared UI library supplies visual components.
 - **Browser adapter.** Connects the page to the same Java session, projects public information only, and keeps the profile in the browser's local storage.
@@ -72,7 +75,10 @@ flowchart LR
 ## Verification and delivery
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: From source to delivery
+    accDescr: The release gate reconciles the component runs, native check and signed APK before publication.
     SRC["Pinned source"] -->|runs| COMP["Components"]
     SRC -->|runs| AND["Native Android"]
     COMP -->|attests| RAG["RAG"]
@@ -82,7 +88,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — from source to delivery</strong></summary>
+<summary><strong>Legend — From source to delivery</strong></summary>
 
 - **Components.** Maven and Android JVM verify the engine, presentation, persistence, and ATF contracts in staging.
 - **Native Android.** The device path confirms gameplay, resume, and display, with evidence captured at verified steps.

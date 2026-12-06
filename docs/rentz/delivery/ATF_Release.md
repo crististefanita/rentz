@@ -28,8 +28,9 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 - After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Rentz release qualification and publication
+    accTitle: Sources, evidence and publication
     accDescr: Components and the native test APK supply evidence. The RAG verdict either blocks the product build or permits signing and verified publication.
     SOURCE[Identified snapshot] -->|tests without a device| CHECK[Components and governance]
     CHECK -->|builds| ARTIFACT[Isolated test APK]
@@ -42,7 +43,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — sources, evidence and publication</strong></summary>
+<summary><strong>Legend — Sources, evidence and publication</strong></summary>
 
 - The tag identifies the APK's qualified source.
 - An editorial commit may follow.
@@ -130,17 +131,19 @@ The runner holds the same lease through preparation, execution and restore. Phas
 
 ```mermaid
 stateDiagram-v2
-    state "Recovery" as Recuperare
+    accTitle: Android lease and recovery
+    accDescr: One owner keeps the lease through preparation, testing and restore. Incomplete restoration returns to recovery with the same owner.
+    state "Recovery" as RECOVERY
     [*] --> PREPARE: exclusive lease
     PREPARE --> TEST: backup verified before uninstall
     TEST --> RESTORE: test passes or fails
     RESTORE --> [*]: data and display verified, owned lease released
-    RESTORE --> Recuperare: restoration incomplete
-    Recuperare --> RESTORE: same owner and intact backup
+    RESTORE --> RECOVERY: restoration incomplete
+    RECOVERY --> RESTORE: same owner and intact backup
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Android lease and recovery</strong></summary>
 
 - PREPARE preserves the isolated package, TEST runs acceptance, and RESTORE verifies both the data and the display.
 - Arrow labels give transition preconditions. Recovery retains ownership and the original copy until verified closure.
@@ -161,7 +164,10 @@ The native gate requires fingerprints for transport, oracle and preservation, pl
 Retirement is an explicit post-publication operation. It requires both original qualification and current channel verification.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Retirement of older editions
+    accDescr: Verify the original qualification and current downloads, then recheck authority under the promotion lease before removing older stable editions.
     Q[Original qualification: seven gates] -->|pins| E[Two original Extent reports and downloaded bytes]
     E -->|qualifies| R[Remote README and fresh downloads]
     R -->|precedes| L[Shared promotion lease]
@@ -172,7 +178,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Retirement of older editions</strong></summary>
 
 - Original qualification identifies the published product. Current verification identifies the channel and retirement tools.
 - Each arrow marks a precondition. An edition is reported as retired only after inventory confirmation.

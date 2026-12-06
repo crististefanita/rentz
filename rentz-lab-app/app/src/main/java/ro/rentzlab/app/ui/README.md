@@ -16,7 +16,10 @@ The application projects the public Rentz observation into the `card-table-ui` r
 | [collection](collection/UiLists.java) | Ordered, immutable lists using Java 8 APIs available on the minimum Android version. |
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Shared rendering and local command ownership
+    accDescr: The renderer emits the selected identity. The frame permit validates the current route and revision before Rentz applies a command.
     MODEL[Rentz observation] -->|projects public information| ADAPTER[Rentz adapter]
     ADAPTER -->|feeds| SHARED[Shared renderer]
     SHARED -->|emits selection identity| GUARD[Frame permit]
@@ -24,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — shared rendering and local command ownership</strong></summary>
+<summary><strong>Legend — Shared rendering and local command ownership</strong></summary>
 
 - The renderer sends the selected identity.
 - The adapter checks the selected identity against the current legal moves. The controller checkpoints before calculating on a separate copy, and navigation or suspension invalidates the earlier callback.

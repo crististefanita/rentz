@@ -1,10 +1,10 @@
-# Regulile și testarea Rentz
+# Rentz rules and verification
 
-## Pe scurt
+## At a glance
 
-Rentz combină sub-jocuri cu levate și construirea secvențelor pe culori. Modelul definește explicit profilul de punctaj și interpretările de regulă; fidelitatea față de referință se verifică separat.
+Rentz combines trick-taking contracts with suit sequences. The engine defines each contract and its scoring profile. Fidelity to the reference app has a separate evidence path.
 
-## Ghiduri
+## Guides
 
 | Area | Responsibility |
 |---|---|
@@ -13,11 +13,11 @@ Rentz combină sub-jocuri cu levate și construirea secvențelor pe culori. Mode
 | [Verification and governance](verification/README.md) | Test selection, exact selectors, components, documentation and qualifying evidence. |
 | [Delivery and retention](delivery/README.md) | Release, workspaces, archival commitments and guidance for consumers. |
 
-## Modificarea unei reguli
+## Changing a rule
 
-1. Identificați regula, varianta și sursa în [manifest](../../config/rentz-rules.yaml).
-2. Formulați comportamentul, refuzul relevant și limita domeniului.
-3. Modificați componenta și motorul; confruntați independent observația și scorul.
-4. Actualizați documentul responsabil și păstrați rezultatele extern.
+1. Identify the rule, variant and source in the [rules manifest](../../config/rentz-rules.yaml).
+2. Specify the legal case, its rejected neighbor and the boundary of the rule.
+3. Exercise the engine and compare the observation and score with an independent expectation.
+4. Update the owning guide and retain the evidence outside the checkout.
 
-[Proiect](../../README.md) · [Motor](../../rentz-lab-app/game-core/README.md) · [Feedback](../feedback/ATF_Rentz.md)
+[Project](../../README.md) · [Engine](../../rentz-lab-app/game-core/README.md) · [Feedback](../feedback/ATF_Rentz.md)

@@ -5,7 +5,10 @@
 The Java engine is independent of Android, HTML reporting and the original application's algorithm. ATF uses JDK 21 for testing. The model targets Java 17 and also has a standalone Gradle JVM entry point.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Player and oracle inputs
+    accDescr: The player proposes a move from its observation. The engine validates the move and the independent oracle verifies the outcome.
     CONFIG[Scoring profile] -->|configures| ENGINE[State and rules]
     ENGINE -->|projects| OBS[Player observation]
     OBS -->|feeds| POLICY[Normal or Hard player]
@@ -15,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — player and oracle inputs</strong></summary>
+<summary><strong>Legend — Player and oracle inputs</strong></summary>
 
 - The engine owns the complete deal.
 - The policy receives only the acting player's hand and public facts. The oracle can use additional information independently of that policy.
@@ -90,7 +93,10 @@ Every input rejects duplicate keys, unknown fields and extra YAML documents. A r
 ## Controlled deals
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Controlled first deal and continuation
+    accDescr: The validated fixture replaces only the first deal. A separate seed generates later hands, while the player sees its permitted observation.
     FIXTURE[Explicit deal] -->|validates partition| DEAL[OpeningDeal]
     DEAL -->|replaces first deal only| ENGINE[Rentz engine]
     ENGINE -->|projects player's hand| ACTOR[Permitted observation]
@@ -98,7 +104,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — the constructor and oracle own the fixture</strong></summary>
+<summary><strong>Legend — Controlled first deal and continuation</strong></summary>
 
 - Each seat has eight cards. Their union is exactly the table's deck, with no duplicates or missing cards.
 - The copies are immutable. The acting player receives only its permitted observation and cannot reveal cards through a blind choice.

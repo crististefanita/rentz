@@ -33,23 +33,28 @@ The [isolated build](../../../scripts/build-rentz-android.ps1) runs outside the 
 - The runtime receipt identifies `productFixtures/ui-selectors/assertions.json` for comparisons under simulated observations. [Offline checks](../../../atf-tests/tools/test-ui-selectors.ps1) · [Choosing Android checks](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Observations and native actions
+    accDescr: An independent player uses the allowed observation. The ADB adapter captures the visible frame and the oracle replays the private journal separately.
     VIEW[Player's debug observation] -->|feeds only| PLAYER[Independent player]
     PLAYER -->|proposes a legal label| DRIVER[Native adapter]
-    DRIVER -->|presses visible control| APP[Android app]
+    DRIVER -->|taps| APP[Android app]
     APP -->|saves| LOG[Private log]
     LOG -->|replays separately| ORACLE[Transition oracle]
-    APP -->|captures full screen| PNG[Original PNG]
-    ORACLE -->|supplies expected and actual| RESULT[ATF report]
-    PNG -->|embeds as base64| RESULT
+    DRIVER -->|captures| PNG[Original PNG]
+    ORACLE -->|supplies expectation| RESULT[ATF report]
+    DRIVER -->|supplies observation| RESULT
+    PNG -->|embeds as Base64| RESULT
 ```
 
 <details>
-<summary><strong>Legend — observations and native actions</strong></summary>
+<summary><strong>Legend — Observations and native actions</strong></summary>
 
 - The debug file is read only for synchronization and decision-making.
 - Starting a match, selecting a subgame and playing cards all use native controls. Deals, outcomes and states come from the application.
-- Only the oracle and exposure registry receive the private journal. The decision function sees the player's observation.
+- The replay oracle checks the expected transition against the private journal. The native adapter supplies the observed UI value and original PNG.
+- The decision function receives only the player’s observation.
 
 </details>
 

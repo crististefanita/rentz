@@ -40,7 +40,10 @@ The base model has eight subgames and tables of three to six players. [Provenanc
 - A player with only one available subgame cannot choose blind, even with a hidden hand. The ordinary choice remains available.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Closing a hand once
+    accDescr: Legal moves reach settlement. The next chooser rotates only if choices remain; otherwise the match ends.
     CHOOSE[Choice] -->|commits profile| PLAY[Legal moves]
     PLAY -->|reach terminal condition| SCORE[Close and score]
     SCORE -->|choices remain| NEXT[Next hand]
@@ -49,7 +52,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · Closing a hand once</strong></summary>
+<summary><strong>Legend — Closing a hand once</strong></summary>
 
 - Closing a hand adds one ledger entry and one score adjustment.
 - Dealing again is a separate command. The terminal observation retains the number of the hand just completed.
@@ -105,7 +108,10 @@ The lab profile awards 300 points to the winner. At four- to six-player tables t
 Choosing blind doubles the awards. Sessions with a historical profile retain its scoring after restoration.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Eligible players in the Rentz sequence
+    accDescr: After updating finish order, the card rank determines which player with cards remaining goes next.
     CARD[Legal card] -->|updates| FINISH[Finish order]
     FINISH -->|game continues| EFFECT[Rank effect]
     EFFECT -->|ace with cards remaining| SAME[Same player]
@@ -114,7 +120,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · A player remains eligible while holding cards</strong></summary>
+<summary><strong>Legend — Eligible players in the Rentz sequence</strong></summary>
 
 - A player with no remaining cards gets no extra turn from an ace and cannot be skipped.
 - With two players left, the lowest card can return the turn to its owner. Finishing the last placing takes precedence.

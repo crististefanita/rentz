@@ -17,6 +17,8 @@ Start from the rule, the change or the edition you need to verify. [Rentz guide 
 | Audit a run or edition | [Consumer qualification](rentz/verification/ATF_Qualification.md) · [Release process](rentz/delivery/ATF_Release.md) · [Edition catalog](../release/README.md) |
 | Maintain the project | [Documentation standard](rentz/verification/ATF_Documentation.md) · [Infrastructure](rentz/delivery/ATF_Infrastructure.md) · [Retention](rentz/delivery/ATF_Retention.md) · [Transfer](rentz/delivery/ATF_Transfer.md) |
 
+On a narrow screen, open the **Legend** under a diagram to follow its relationships as text. Use GitHub’s **Open dialog** and zoom controls for the drawing.
+
 ## Indexes by responsibility
 
 - [Governance](governance/README.md)

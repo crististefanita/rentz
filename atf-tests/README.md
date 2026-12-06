@@ -7,7 +7,10 @@ This module connects the ATF to the Rentz rule set. It reads the typed profile, 
 ## Flow
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: The verdict precedes publication
+    accDescr: The component evaluates the behavior, Test Kit records the comparison and Reporting presents the recorded verdict.
     TEST[Rentz component] -->|evaluates with| KIT[Test Kit]
     KIT -->|records| CHECK[Comparisons and verdict]
     CHECK -->|feeds| PUB[Rentz publisher]
@@ -15,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — the verdict precedes publication</strong></summary>
+<summary><strong>Legend — The verdict precedes publication</strong></summary>
 
 - Test Kit records the outcome of the comparison that actually ran.
 - The publisher maps phases and values to the library API. The reporting library owns rendering.

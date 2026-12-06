@@ -1,39 +1,44 @@
-# Integrarea nucleului UI comun
+# Shared UI integration
 
-## Pe scurt
+## At a glance
 
-Whist publică nucleul Android ca AAR și shell-ul Web ca JAR. Ambele folosesc contracte comune de geometrie, cărți și tranziții, iar adaptoarele Rentz furnizează textele, datele, comenzile și regulile jocului. Renderer-ele rămân specifice platformei; profilele și comportamentul observabil se califică separat, prin componente și acceptanță.
+Whist publishes an Android AAR and a Web shell JAR that share geometry, card and transition contracts. Rentz supplies commands, rules, text and data. Component checks qualify shared behavior and platform acceptance observes each renderer.
 
-## Frontiera consumatorului
+<a id="frontiera-consumatorului"></a>
 
-Scorul detaliat are un singur prezentator de produs: `RentzScoreDetails`.
+## Consumer boundary
 
-| Frontieră | Contract |
+`RentzScoreDetails` owns the detailed score presentation.
+
+| Boundary | Contract |
 |---|---|
-| Intrări | Rezultatul confirmat, numele în ordinea locurilor și textele RO/EN. |
-| Proiecție | Rânduri imuabile cu identitatea locului, ordinea de sosire, Δ:/Σ: și contribuțiile exacte. |
-| Adaptoare | Android creează widgeturile derulabile; WEB furnizează `BrowserGame.ScoreDetails`. |
-| Istoric | Antetele Δ și Σ rămân fără două puncte. |
+| Input | Confirmed result, names in seat order and EN/RO text. |
+| Projection | Immutable rows with seat identity, finish order, Δ:/Σ: and exact contributions. |
+| Adapters | Android creates scrollable widgets. Web supplies `BrowserGame.ScoreDetails`. |
+| History | Δ and Σ appear without colons in the column headings. |
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    M[Rezultat confirmat din motor] -->|alimentează| S[RentzScoreContent]
-    S -->|furnizează| P[RentzScoreDetails: conținut comun]
-    P -->|alimentează| A[RentzHandDetails: adaptor Android]
-    P -->|alimentează| W[RentzTable: adaptor WEB]
-    A -->|adaptează| N[Widgeturi native]
-    W -->|adaptează| B[Shell Browser comun]
+    accTitle: One score projection for Android and Web
+    accDescr: Both adapters receive confirmed rows from Rentz. Android widgets and the Web shell present them independently.
+    M[Confirmed score] -->|feeds| S[RentzScoreContent]
+    S -->|supplies| P[RentzScoreDetails]
+    P -->|feeds| A[RentzHandDetails]
+    P -->|feeds| W[RentzTable]
+    A -->|adapts| N[Native widgets]
+    W -->|adapts| B[Web shell]
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — One score projection for Android and Web</strong></summary>
 
-- Motorul deține faptele confirmate; prezentatorul deține conținutul specific Rentz.
-- Adaptoarele primesc aceleași rânduri. Săgețile descriu fluxul datelor, nu o conversie între widgeturi Android și DOM.
+- The engine owns confirmed facts. `RentzScoreContent` and `RentzScoreDetails` adapt them into Rentz display content.
+- Android and Web consume the same rows. The arrows show the data path to each renderer.
 
 </details>
 
-Adaptoarele nu recalculează puncte, premii sau clasamente. Probele de componentă confruntă rândurile cu motorul pentru toate contractele și mesele de 3–6 jucători, inclusiv nume identice, contribuții negative, limbi diferite și ordine de sosire. Contractele bibliotecii acoperă separat geometria pe rezoluții; identitatea conținutului nu demonstrează singură randarea nativă. [Prezentator](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
+The component checks compare adapter rows with the engine for every contract and 3–6 seats. They cover identical names, negative contributions, language and finish order. Geometry and native rendering have separate checks. [Prezentator](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
 
 | Intrare comună | Responsabilitatea Rentz |
 |---|---|

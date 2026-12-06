@@ -66,8 +66,9 @@ Choose a focused check according to the interaction that changed. Native evidenc
 ## Anatomy of an auditable test
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: From assertion to execution evidence
+    accTitle: Who decides and what the report shows
     accDescr: The observed and expected values determine the verdict. The runner record retains it and Extent presents it.
     ACTION["Observed value"] -->|informs| VERDICT["Case verdict"]
     ORACLE["Expected value"] -->|informs| VERDICT
@@ -76,7 +77,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — who decides and what the report shows</strong></summary>
+<summary><strong>Legend — Who decides and what the report shows</strong></summary>
 
 - The fixture and action produce the observation. The independent oracle supplies the expected result.
 - The assertion determines the verdict. Read it in the JVM runner XML or in the Android execution receipt, according to the suite.

@@ -1,25 +1,25 @@
-# Laboratorul aplicației Rentz
+# Rentz application lab
 
-## Pe scurt
+## At a glance
 
-Directorul deține modelul local independent al jocului, jucătorii Normal/Hard și [prezentarea Android minimală](app/README.md). [Motorul](game-core/README.md) rămâne verificabil fără dispozitiv; adaptorul grafic apelează același domeniu și păstrează separat jurnalul privat și observația jucătorului.
+The lab owns the game model, Normal and Hard players and the [Android presentation](app/README.md). The [engine](game-core/README.md) is testable without a device and is shared with the [Web adapter](../atf-ui-browser/README.md). The private replay log and the player observation are separate inputs.
 
-## Intrări
+## Entry points
 
-| Intrare | Scop |
+| Entry | Purpose |
 |---|---|
-| Maven din proiect | Motor, integrare cu Kit și publicarea verificărilor. |
-| `algorithm-build` | Configurare Gradle exclusiv JVM pentru motor. |
-| `settings.gradle` | Motorul și aplicația Android; SDK-ul este necesar pentru această selecție. |
+| Root Maven project | Engine, Test Kit integration and publication of test evidence. |
+| `algorithm-build` | JVM-only Gradle configuration for the engine. |
+| `settings.gradle` | Engine and native Android application. This entry needs the SDK. |
 
-Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul pregătit:
+From the project root, use PowerShell 7, JDK 21, Maven and the prepared cache.
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection quick
 ```
 
-Lansatorul alocă un workspace înregistrat și rezultate externe, apoi verifică identitatea sursei și populația executată. SDK-ul Android nu este necesar acestei selecții; [infrastructura](../docs/rentz/delivery/ATF_Infrastructure.md) definește directoarele, cache-urile și contractul izolării.
+The launcher allocates a registered workspace and external results, then verifies source identity and the executed population. The `quick` collection runs without the Android SDK. [Workspace and cache contract](../docs/rentz/delivery/ATF_Infrastructure.md)
 
-Rezultatul califică modelul și profilul declarat; [sursele regulilor](../docs/rentz/game/ATF_RuleSources.md) dețin limita față de aplicația originală.
+- The result covers the selected model and profile. [Rule provenance](../docs/rentz/game/ATF_RuleSources.md) defines the scope of comparison with the reference app.
 
-[Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. Instalarea nu este o condiție pentru evaluarea offline a jucătorilor.
+- [Android acceptance](../docs/rentz/adapters/ATF_Android.md) covers the isolated build, APK identity and native controls. [Offline evaluation](../docs/rentz/game/ATF_Learning.md) measures the players independently of installation.

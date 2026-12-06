@@ -28,7 +28,7 @@ The [UI library](../../docs/rentz/adapters/ATF_UiIntegration.md) supplies the me
 | [SavedJson](src/main/java/ro/rentzlab/app/SavedJson.java) | Reads exactly one complete document and checks exact values before restoration. |
 | [Session components](src/test/java/ro/rentzlab/app/GameSessionTest.java) | Verify rejection without logging, restoration, history and the boundary on information available to a player. |
 | [Rentz UI components](src/test/java/ro/rentzlab/app/ui/) | Exercise public projections, the player profile, frame permission, scoring and the AAR. They capture comparisons when evaluated. |
-| [Adaptive history](src/main/java/ro/rentzlab/app/ui/score/README.md) | Keeps the header fixed vertically and the first column fixed horizontally. P and T are aligned and derived from confirmed hands. |
+| [Adaptive history](src/main/java/ro/rentzlab/app/ui/score/README.md) | Keeps the hand column fixed during horizontal scrolling. The header stays visible when at least one full row fits. Δ and Σ come from confirmed hands. |
 | [Save components](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) | Exercise invalid inputs, numeric limits, explicit compatibility and valid neighboring cases. |
 | [Lifecycle components](src/test/java/ro/rentzlab/app/lifecycle/) | Exercise deterministic interleavings, replaced owners, ignored cancellation, I/O refusal and delayed delivery on the JVM. |
 
@@ -40,7 +40,10 @@ The [lifecycle contract](../../docs/rentz/game/ATF_Lifecycle.md) explains checkp
 ## Saving and resuming
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Saved state and player input
+    accDescr: The engine confirms commands. The private file supports replay, while the player receives a view built from the permitted state.
     UI[Native control] -->|sends| COMMAND[Command]
     COMMAND -->|validates| CORE[Rentz engine]
     CORE -->|confirms| LOG[Private log]
@@ -50,7 +53,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · Saved state and player input</strong></summary>
+<summary><strong>Legend — Saved state and player input</strong></summary>
 
 - The private file contains the seed and accepted commands required to restore the game.
 - The policy receives only the permitted observation. In a debug build, the acceptance adapter can read the same projection.

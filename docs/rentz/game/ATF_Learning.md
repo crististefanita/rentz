@@ -32,7 +32,10 @@ Hard has explicit hypothetical-deal and transition budgets. The [default policy]
 ## Permitted information
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Hypothetical deals and private cards
+    accDescr: Public evidence constrains the sampled deals. Actual opponents' cards and the deal seed stay with the arena oracle.
     OBS[Player hand and public events] -->|constrain| KNOW[Feasible card assignments]
     KNOW -->|construct| WORLDS[Shared hypothetical deals]
     WORLDS -->|compare choices at the declared horizon| ROLL[Hand or match continuations]
@@ -41,7 +44,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — hypothetical deals and actual private cards</strong></summary>
+<summary><strong>Legend — Hypothetical deals and private cards</strong></summary>
 
 - The policy receives `Observation`. The match object, generator and arena files belong to other roles.
 - The simulator can follow the consequences of a hypothetical deal. It never learns the actual opponents' cards from that construction.
@@ -69,7 +72,10 @@ The victory profile also tries enumeration when at most six cards remain unknown
 On the last hand, when each seat has at most two cards and the actor has two legal moves, Hard can examine remaining deals and every legal response. It changes the margin choice only if that choice fails to guarantee first place and the alternative wins outright in every continuation. The existing engine checks following suit, trick winners and scoring, including closure on target capture.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Proof before switching a card
+    accDescr: Evaluate legal responses in compatible deals. Replace the initial choice only when the alternative is certified within the remaining budget.
     BASE[Hand-margin choice] -->|starts| WORLDS[Compatible deals]
     WORLDS -->|constrain| PLAYS[Legal responses]
     PLAYS -->|determine| RANK[Final score per continuation]
@@ -78,7 +84,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend</strong></summary>
+<summary><strong>Legend — Proof before switching a card</strong></summary>
 
 - The proof uses the budget remaining after search, capped at 4,096 transitions.
 - It applies to trick-taking contracts.
@@ -128,7 +134,10 @@ Every alternative in one decision uses the same hypothetical deals. The formula 
 ## Full-match horizon
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Full-match rollouts
+    accDescr: Restore public totals and the remaining portfolio, then score each candidate to the end using the same hypothetical continuation seed.
     LEDGER[Immutable public results] -->|restore totals and remaining choices| RESTORE[Validated hypothetical state]
     SAMPLE[Player hand and feasible deal] -->|supply current deal| RESTORE
     RESTORE -->|applies choice and public events| FUTURE[Tactical play to completion]
@@ -137,7 +146,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — each choice consumes a future option</strong></summary>
+<summary><strong>Legend — Full-match rollouts</strong></summary>
 
 - `fromPublicProgress` validates rotation, portfolio, pool, seat allocation and cumulative points from the public ledger.
 - `FullMatchRollout.restore` checks totals and replays the current hand.
@@ -161,7 +170,10 @@ flowchart LR
 ## Budget and comparability
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Equal limits and actual work
+    accDescr: Keep only batches completed for every choice. Stop symmetrically and use the explicit fallback if none is complete.
     LIMIT[Declared limits] -->|cap transitions| BATCH[One deal shared by all choices]
     BATCH -->|confirms all continuations| COMMIT[Comparable estimates]
     BATCH -->|rejects incomplete batch| STOP[Symmetric stop]
@@ -170,7 +182,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — equal limits and actual work</strong></summary>
+<summary><strong>Legend — Equal limits and actual work</strong></summary>
 
 - `RolloutBudget` counts the choice, public replay and forward transitions of the continuation.
 - Sampling, object allocation and CPU time have separate costs. Measured duration remains visible.
@@ -189,7 +201,10 @@ flowchart LR
 ## Improvement and evaluation
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Freeze the candidate before evaluation
+    accDescr: Development deals guide focused regressions. Evaluate the pinned candidate on fresh deals tracked by the exposure register.
     DEV[Development deals] -->|locate loss| QUESTION[Decision to investigate]
     QUESTION -->|narrows| CASE[Focused regression]
     CASE -->|qualifies| FREEZE[Frozen source and protocol]
@@ -198,7 +213,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — freeze the candidate before fresh evaluation</strong></summary>
+<summary><strong>Legend — Freeze the candidate before evaluation</strong></summary>
 
 - The registry records exposure before the run, including interrupted attempts.
 - Changing a candidate or directory name cannot reopen exposed deals. They remain available for diagnosis under their original role.
@@ -274,7 +289,10 @@ The gate compares each arm's score and opponent sum with conservative bounds fro
 These bounds eliminate impossible magnitudes. The transition audit establishes the actual result.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Admission from trusted inputs
+    accDescr: Trusted context determines the expected identity. Complete pairs are used to recompute the evaluation and decide admission.
     EXPECTED[Trusted context] -->|checks| ID[Declared identity]
     RESULT[Received result] -->|supplies| ID
     ID -->|admits| PAIRS[Complete set of pairs]
@@ -283,7 +301,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — derive expectations from trusted inputs</strong></summary>
+<summary><strong>Legend — Admission from trusted inputs</strong></summary>
 
 - [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
 - The result cannot define its own acceptance baseline.
@@ -350,7 +368,10 @@ Offline games and injected results keep their own execution identities. The [tra
 ## Refactor mechanisms independently
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Boundaries in paired evaluation
+    accDescr: Restore public progress, simulate common deals, aggregate full batches and compare policies in paired evaluations.
     LEDGER[Public ledger] -->|validates| RESTORE[Restored progress]
     RESTORE -->|feeds| MATCH[Game transitions]
     MATCH -->|simulate| WORLDS[Shared hypothetical deals]
@@ -359,7 +380,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — each stage has a distinct reason to change</strong></summary>
+<summary><strong>Legend — Boundaries in paired evaluation</strong></summary>
 
 - Public progress validates the schedule and profile.
 - Game continuation and search resources have separate responsibilities.

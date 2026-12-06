@@ -45,7 +45,10 @@ The [source policy](../../../config/java-source-layout.json) declares modules, m
 ## Independent oracle and negative control
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Independent expectations
+    accDescr: Run the real engine on a legal state and compare its output with an expectation derived independently from the rule.
     RULE[Formal rule] -->|defines| EXPECTED[Independent expectation]
     FIXTURE[Legal state] -->|exercises| API[Engine API]
     API -->|produces| ACTUAL[Observed result]
@@ -54,7 +57,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — independent expectations</strong></summary>
+<summary><strong>Legend — Independent expectations</strong></summary>
 
 - The cumulative total, card conservation and refusal of a command have independently observable properties.
 - An average score, a bot choice or agreement with the production helper cannot establish the expected result by itself.

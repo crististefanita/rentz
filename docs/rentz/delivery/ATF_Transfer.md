@@ -20,7 +20,10 @@ The Whist engine, the original app's algorithm and its assets remain with their 
 ## Lessons applied
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Shared infrastructure and game-specific rules
+    accDescr: Record the confidence of an observation, prove the rule independently, and then adapt the verified domain model to the product.
     OBS[Observation] -->|given a status| CLAIM[Claim]
     CLAIM -->|defines| CASE[Independent component]
     CASE -->|qualifies| MODEL[Domain model]
@@ -28,7 +31,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · Shared infrastructure and game-specific rules</strong></summary>
+<summary><strong>Legend — Shared infrastructure and game-specific rules</strong></summary>
 
 - Test Kit and Reporting preserve the evaluated comparison.
 - The new domain defines its own rules and oracle. The same HTML can display different scoring and legal moves.
@@ -85,7 +88,10 @@ Use Hold’em rules to define player observations and the settlement oracle. Sta
 - The local arena calls each player's policy with that player's observation, controlled seed and budget.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Responsibility at each boundary
+    accDescr: Confirmed rules define both the engine and the oracle. The arena compares policies on separate deal populations before a promotion decision.
     RULES[Confirmed rules] -->|define| ENGINE[Engine and independent oracle]
     ENGINE -->|project| VIEW[Player observation]
     VIEW -->|feeds| POLICY[Policy and budget]
@@ -94,7 +100,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · Responsibility at each boundary</strong></summary>
+<summary><strong>Legend — Responsibility at each boundary</strong></summary>
 
 - The engine applies the rule. The oracle checks its outcome.
 - The arena can see the deal for replay. The policy sees only the player's observation.

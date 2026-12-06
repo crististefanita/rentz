@@ -5,7 +5,10 @@
 Qualification connects frozen inputs, the selected test population and observed results. A published library identifies a delivery, while a process exit and an HTML report each describe a particular execution. Rentz accepts that delivery by exercising its own contracts.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Identity and behavior
+    accDescr: Verify binary provenance before running the selected component population and reconciling its evidence.
     PAIR[JAR and POM pairs] -->|establish provenance| GATE[Binary gate]
     POLICY[Explicit collection] -->|selects the population| SNAP[Source snapshot]
     GATE -->|supplies the classpath| SNAP
@@ -14,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — identity and behavior</strong></summary>
+<summary><strong>Legend — Identity and behavior</strong></summary>
 
 - A hash identifies the declared bytes. Producer provenance and consumer behavior have their own checks.
 - Behavioral controls execute classes from the actual JAR. Historical documents and results remain bound to their original execution.
@@ -126,14 +129,17 @@ The [syntax verifier](../../../atf-tests/src/main/java/atf/rentz/bindings/TestVe
 An explicit import takes precedence over wildcard imports. When a simple marker is ambiguous across unknown packages, use an explicit import or qualified name. The method binding must resolve its own marker.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Declaration and execution
+    accDescr: A source declaration enters a collection. JUnit provides the observed population and results for that run.
     SOURCE[Java source] -->|identifies| DECL[Eligible declaration]
     DECL -->|belongs to| SELECT[Selected collection]
     SELECT -->|runs through JUnit| RECEIPT[Result and population]
 ```
 
 <details>
-<summary><strong>Legend — declaration and execution</strong></summary>
+<summary><strong>Legend — Declaration and execution</strong></summary>
 
 - The catalog verifies the first relationship.
 - JUnit discovers tests, and the launcher checks the selected population and its outcomes. A declaration still needs evidence of execution, parameter resolution and fidelity to the original product.
@@ -206,7 +212,10 @@ The launcher passes the original root explicitly and checks internal links in th
 The [classpath inventory](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) retains entry order and the hashes of each JAR, class and resource in directory entries. A timestamp change leaves byte identity intact. Additions and deletions change the population.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Qualified runtime bytes
+    accDescr: The manifest compares the classpath before and after the test plan. The descriptor identifies the executed runtime from that attestation.
     BEFORE[Classpath before tests] -->|pins| MANIFEST[Byte inventory]
     TESTS[JUnit plan] -->|verifies at completion| MANIFEST
     MANIFEST -->|seals| PROOF[Attestation and descriptor]
@@ -214,7 +223,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — the descriptor records the qualified bytes</strong></summary>
+<summary><strong>Legend — Qualified runtime bytes</strong></summary>
 
 - The [listener](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observes the beginning and end of the outer JUnit plan.
 - A nested execution recorder cannot replace the plan attestation. Test outcomes and binary stability are separate acceptance conditions.

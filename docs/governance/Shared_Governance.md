@@ -5,7 +5,10 @@
 Rentz consumes the common governance library as a binary. Shared mechanisms inspect evidence; local policies decide what Rentz must prove. The original JUnit tests remain the acceptance authority.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Ownership and evidence
+    accDescr: JUnit applies the project policy through Governance Kit. The diagnostics and evidence remain attributable to the execution.
     Policy["Local policy"] -->|selects| Gate["JUnit gate"]
     Source["Project files"] -->|supplies| Gate
     Gate -->|delegates| Library["Governance JAR"]
@@ -14,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend — ownership and evidence</strong></summary>
+<summary><strong>Legend — Ownership and evidence</strong></summary>
 
 - **Local policy** defines source roots, build variants, layer names and document owners.
 - **Governance JAR** owns canonical admission, syntax parsing, document checks and physical publication verification.

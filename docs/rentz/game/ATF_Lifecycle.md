@@ -17,7 +17,10 @@ Android can suspend or replace an activity while the AI is thinking. An accepted
 ## From command to result
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Saving a worker result
+    accDescr: A worker computes on a copy. Adoption happens only after the current owner and revision have passed validation and the checkpoint has been replaced.
     HUMAN[Human command] -->|validated on a copy| CHECKPOINT[Durable checkpoint]
     CHECKPOINT -->|shows current player| FRAME[Table frame]
     FRAME -->|after turn delay| WORK[One AI turn on a copy]
@@ -27,7 +30,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend · Saving a worker result</strong></summary>
+<summary><strong>Legend — Saving a worker result</strong></summary>
 
 - The session saves the human command before the next frame.
 - The worker rebuilds a copy from `GameSession.Saved`. Once authorized, delivery saves one turn and adopts its result.
