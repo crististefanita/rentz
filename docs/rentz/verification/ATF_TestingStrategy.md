@@ -253,32 +253,42 @@ stateDiagram-v2
 <a id="next-hand-after-resume"></a>
 ### Next hand after resuming
 
-Start from a saved hand with a confirmed score and take only the next-hand action. One journal resumes hand 2 and follows the rotation to seat 2. A second resumes hand 3 and checks that the choice returns to seat 0 on hand 4.
+For each table size from three to six, replay a fixed journal to the settlement just before the last chooser and to the settlement just after that chooser. At each checkpoint, reopen, advance once and reopen the new hand to check the chosen seat and the preserved score.
 
-Android JVM stops at the chooser’s turn. Pages runs the bot choice before returning its view, so check the chooser in the saved command and the carried total in the view. When the human chooses, check the exact available contract keys in the view.
+| Seats | Advance to the last bot | Return to the player |
+|---|---|---|
+| 3 | Hand 3 · seat 2 | Hand 4 · seat 0 |
+| 4 | Hand 4 · seat 3 | Hand 5 · seat 0 |
+| 5 | Hand 5 · seat 4 | Hand 6 · seat 0 |
+| 6 | Hand 6 · seat 5 | Hand 7 · seat 0 |
 
-[Journal for forward rotation](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Journal for return to the first seat](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#next-hand-after-resume)
+Android JVM stops at the chooser’s turn. Pages runs the bot choice before returning its view, so the accepted command identifies the bot and the live table shows each carried total. When the human chooses, the view exposes the exact remaining contract keys.
+
+[Shared next-hand journals](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#next-hand-after-resume)
 
 ```mermaid
 stateDiagram-v2
-    accTitle: Advance after reopening a confirmed hand
-    accDescr: Reopen the settled hand, advance the chooser once and reopen the new hand. Rejected actions keep the current checkpoint.
-    state "Confirmed hand" as SETTLED
+    accTitle: Resume on either side of the final chooser
+    accDescr: Open a confirmed hand and advance once. The last bot chooses after the penultimate settlement, and the player chooses after the final settlement in the rotation. Reopening preserves history, and rejected commands leave the new hand unchanged.
+    state "Saved settlement" as SETTLED
     state "Loaded settlement" as LOADED
-    state "New hand and chooser" as ROTATED
-    state "Restored new hand" as RESTORED
+    state "Last bot chooses" as BOT
+    state "Player chooses" as HUMAN
+    state "New hand reopened" as RESTORED
     SETTLED --> LOADED: resume
-    LOADED --> ROTATED: next hand
-    ROTATED --> ROTATED: duplicate advance or used contract
-    ROTATED --> RESTORED: resume again
+    LOADED --> BOT: advance before the last choice
+    LOADED --> HUMAN: advance after the last choice
+    BOT --> RESTORED: resume again
+    HUMAN --> RESTORED: resume again
+    RESTORED --> RESTORED: duplicate advance or used contract
 ```
 
 <details>
-<summary><strong>Legend — Advance after reopening a confirmed hand</strong></summary>
+<summary><strong>Legend — Resume on either side of the final chooser</strong></summary>
 
-- **Chooser.** Advance in seat order and wrap to the first seat. Android sees the assigned turn and Pages records the bot’s choice.
-- **Contract choices.** The player’s Ten of clubs stays unavailable, and King of hearts remains available after another player used it.
-- **Totals and history.** No new row appears until the next hand is scored. Refused actions leave the latest save intact.
+- **Chooser.** Seat indices start at zero. The same saved input feeds both adapters for each transition in the table.
+- **Contract choices.** Only the contract already chosen by the player is unavailable on return. A contract used by someone else stays available.
+- **Totals and history.** Both adapters carry over Σ in seat order and keep the confirmed rows. Rejected actions leave the latest save intact.
 
 </details>
 

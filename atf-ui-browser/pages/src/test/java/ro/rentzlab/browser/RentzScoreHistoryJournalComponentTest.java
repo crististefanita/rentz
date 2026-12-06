@@ -39,41 +39,55 @@ public final class RentzScoreHistoryJournalComponentTest {
     }
 
     private static void verifyNextHandAfterResume() throws Exception {
-        var fixture = readJournal("score-history-journal.json");
-        RentzPage.initialize(0, 10);
+        var fixtures = readJournal("next-hand-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            var fixture = fixtures.getJSONObject(Integer.toString(seats));
+            expect("Fixture seats", seats, fixture.getJSONArray("players").length());
+            verifyRotationToLastChooser(fixture, seats);
+            verifyWrapToHuman(fixture, seats);
+            System.out.println("Shared next hand at " + seats
+                    + " seats: bot rotation, human wrap, remaining contracts, totals and rejected actions verified.");
+        }
+    }
+
+    private static void verifyRotationToLastChooser(JSONObject fixture, int seats) {
         var prefix = checkpoint(fixture.getJSONObject("prefix"));
-        var before = state(prefix, null);
-        var finished = action(prefix, before.getString("progress"), revision(before), closingAction(fixture));
-        var advanced = nextAfterResume(fixture, finished.getString("checkpoint"), finished.getString("progress"), 2);
+        var advanced = nextAfterResume(fixture, prefix, seats - 1);
         String saved = advanced.getString("checkpoint");
         String progress = advanced.getString("progress");
         var botHand = RentzCheckpoint.restore(saved);
-        expect("The third hand is assigned to seat 2", 2, botHand.view().chooser());
+        expect("The hand is assigned to the last seat", seats - 1, botHand.view().chooser());
         var commands = botHand.save().commands();
-        int nextIndex = RentzCheckpoint.restore(finished.getString("checkpoint")).save().commands().size();
+        int nextIndex = fixture.getJSONObject("prefix").getJSONArray("commands").length();
         expect("Advancing appends a next-hand command", Action.NEXT_HAND, commands.get(nextIndex).action());
         var choice = commands.subList(nextIndex + 1, commands.size()).stream()
                 .filter(command -> command.action() == Action.CHOOSE).findFirst().orElseThrow();
-        expect("The first new contract is chosen by seat 2", 2, choice.seat());
+        expect("The first new contract is chosen by the last seat", seats - 1, choice.seat());
         RentzPage.initialize(0, 10);
-        assertNextHand(fixture, view(state(saved, progress)), 2);
-
-        var wrap = readJournal("next-hand-journal.json");
-        var fourth = nextAfterResume(wrap, checkpoint(wrap.getJSONObject("prefix")), null, 3);
-        assertWrappedHand(wrap, view(fourth));
-        String wrapCheckpoint = fourth.getString("checkpoint");
-        String wrapProgress = fourth.getString("progress");
-        RentzPage.initialize(0, 10);
-        var resumed = state(wrapCheckpoint, wrapProgress);
-        assertWrappedHand(wrap, view(resumed));
-        assertNextActionRefused(resumed, "next");
-        assertNextActionRefused(resumed, "blind:" + wrap.getString("usedContract"));
-        System.out.println("Shared next hand: bot rotation, human wrap, remaining contracts, totals and rejected actions verified.");
+        assertNextHand(fixture, view(state(saved, progress)), seats - 1);
     }
 
-    private static JSONObject nextAfterResume(JSONObject fixture, String checkpoint, String progress, int settledHands) {
+    private static void verifyWrapToHuman(JSONObject fixture, int seats) {
+        var prefix = new JSONObject(fixture.getJSONObject("prefix").toString());
+        var commands = prefix.getJSONArray("commands");
+        var lastChooser = fixture.getJSONArray("lastChooserCommands");
+        for (Object command : lastChooser) {
+            commands.put(command);
+        }
+        var wrapped = nextAfterResume(fixture, checkpoint(prefix), seats);
+        assertWrappedHand(fixture, view(wrapped), seats);
+        String wrapCheckpoint = wrapped.getString("checkpoint");
+        String wrapProgress = wrapped.getString("progress");
         RentzPage.initialize(0, 10);
-        var resumed = state(checkpoint, progress);
+        var resumed = state(wrapCheckpoint, wrapProgress);
+        assertWrappedHand(fixture, view(resumed), seats);
+        assertNextActionRefused(resumed, "next");
+        assertNextActionRefused(resumed, "blind:" + fixture.getString("usedContract"));
+    }
+
+    private static JSONObject nextAfterResume(JSONObject fixture, String checkpoint, int settledHands) {
+        RentzPage.initialize(0, 10);
+        var resumed = state(checkpoint, null);
         assertSettlementAndHistory(fixture, view(resumed), settledHands);
         var advanced = action(checkpoint, resumed.getString("progress"), revision(resumed), "next");
         assertNextHand(fixture, view(advanced), settledHands);
@@ -99,11 +113,14 @@ public final class RentzScoreHistoryJournalComponentTest {
         }
     }
 
-    private static void assertWrappedHand(JSONObject fixture, JSONObject view) {
-        assertNextHand(fixture, view, 3);
-        var seats = view.getJSONArray("seats");
-        for (int seat = 0; seat < seats.length(); seat++) {
-            expect("Only the human is choosing", seat == 0, seats.getJSONObject(seat).getBoolean("active"));
+    private static void assertWrappedHand(JSONObject fixture, JSONObject view, int seats) {
+        assertNextHand(fixture, view, seats);
+        var heading = view.getJSONObject("header").getString("progress");
+        expect("The full schedule still matches the table size", true, heading.endsWith("/" + (seats * Contract.values().length)));
+        var seatViews = view.getJSONArray("seats");
+        expect("The resumed table preserves its seats", seats, seatViews.length());
+        for (int seat = 0; seat < seats; seat++) {
+            expect("Only the human is choosing", seat == 0, seatViews.getJSONObject(seat).getBoolean("active"));
         }
         var choices = new HashSet<String>();
         for (Object option : view.getJSONArray("actions")) {
