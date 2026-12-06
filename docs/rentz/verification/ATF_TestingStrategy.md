@@ -16,7 +16,16 @@ Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei.
 | Componentă Web | Adaptorul Pages în JVM, apoi contractele rendererului și ale motorului compilat pentru distribuția Web. | [Adaptorul Web](../../../atf-ui-browser/README.md) descrie rularea pe JVM, probele Node și acceptanța în browser. |
 | E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](../delivery/ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](../adapters/ATF_Android.md). |
 
-Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv după refuzul unei comenzi. Fluxul nativ de release are propria selecție și rulează pe un APK de test cu identitate verificată.
+Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. Selecția nativă de release rulează pe un build UI de test cu identitate verificată.
+
+### Alege proba minimă pentru o schimbare
+
+| Granița schimbată | Prima verificare utilă | Când extinzi proba |
+| --- | --- | --- |
+| Reguli, pas forțat sau scor | Rulează cazul legal și cazul respins din [harta executabilă](ATF_ExecutableTests.md). Verifică scorul și starea care trebuie păstrată la refuz. | Schimbarea afectează și rezultatul văzut de jucător sau restaurarea lui. |
+| Masă, meniu sau gesturi | Verifică geometria sau tranziția în componentă. Folosește aceeași intrare și același oracol independent pentru Android și Web când au același contract. [Jurnalul comun](#același-jurnal-în-android-și-web) | Cerința depinde de randare, atingere, focus, font sau ritm. Observă profilul afectat în rendererul său. |
+| Salvare, reluare sau realizări | Restaurează rezultatul și repetă acțiunea prin adaptorul de producție. Folosește avansarea prematură sau comanda repetată ca probă negativă. | Cerința depinde de repornirea procesului, stocarea Android sau persistența în browser. |
+| Documentație sau raport | Rulează guvernanța factuală pentru afirmații. La schimbarea raportării, verifică identitatea recepției și rezultatele originale. [Reconciliere editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) | S-au schimbat intrările testate sau artefactul. Califică perimetrul executabil afectat pe candidat. |
 
 ## Când mutăm o verificare
 
@@ -32,6 +41,8 @@ Un caz focalizat se oprește la prima stare care dovedește regula, inclusiv dup
 | Titlul se acordă numai după o partidă confirmată | [GameplayAchievementComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) confruntă cheia salvată pentru o partidă în curs și pentru locul întâi confirmat. [SessionControllerTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifică refuzul și după reluarea unei mâini jucate. | Traseul dovedește creditul manual, progresul asistat și păstrarea progresului după repornire. |
 
 ## Alegerea probelor Android
+
+- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 
 | Scenariu | Regresie fără dispozitiv | Când adaug proba Android |
 |---|---|---|
@@ -50,20 +61,18 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 
 ```mermaid
 flowchart LR
-    SETUP[Date controlate] -->|pregătesc| ACTION[Acțiune unică]
-    ACTION -->|produce| ACTUAL[Rezultat observat]
-    RULE[Oracol independent] -->|calculează| EXPECTED[Rezultat așteptat]
-    ACTUAL -->|intră în| CHECK[Comparație și verdict]
-    EXPECTED -->|intră în| CHECK
-    CHECK -->|se publică în| REPORT[Extent]
+    ACTION["Valoare observată"] -->|intră în| VERDICT["Verdict nativ"]
+    ORACLE["Valoare așteptată"] -->|intră în| VERDICT
+    VERDICT -->|consemnează în| XML["XML runner"]
+    VERDICT -->|prezintă în| REPORT["Extent"]
 ```
 
 <details>
-<summary><strong>Legendă și limite</strong></summary>
+<summary><strong>Legendă — cine decide și ce arată raportul</strong></summary>
 
-- Fixture-ul fixează intrarea și interfața exercitată.
-- Oracolul stabilește rezultatul așteptat înaintea comparației.
-- Extent publică observațiile și diagnosticul capturate în execuție, cu identitatea suitei și a cazului.
+- Datele controlate și acțiunea produc observația. Oracolul independent furnizează rezultatul așteptat.
+- Aserțiunea consemnează rezultatul. XML-ul runnerului identifică testele executate și verdictele.
+- Extent prezintă comparațiile și dovezile. Reconcilierea verifică dacă inventarul și verdictele corespund rulării originale.
 
 </details>
 
@@ -130,6 +139,5 @@ Rapoartele Extent publică în engleză titlurile, descrierile, fazele, numele c
 
 Guvernanța verifică textele deținute de publicatori, iar componentele confruntă raportul efectiv cu valorile Unicode și verdictul capturate. Probe pentru Android, WEB și arena offline rulează fără emulator. Biblioteca Reporting păstrează textele primite; traducerea explicativă aparține adaptorului, iar originalele rămân recitibile pentru RAG.
 
-- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 - Pentru o revizie editorială, rulează guvernanța pe noul commit și verifică identitatea intrărilor testate. [Reconcilierea editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) păstrează rapoartele la sursa care le-a produs.
 - Păstrează constatările deschise în [feedback](../../feedback/README.md) și rapoartele datate în [depozitul de dovezi](../delivery/ATF_Infrastructure.md).

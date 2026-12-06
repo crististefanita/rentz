@@ -2,12 +2,16 @@
 
 ## Pe scurt
 
-Niveluri, selectori exacți, componente, documentație și dovezi de calificare. [Indexul ghidurilor Rentz](../README.md)
+Alege proba după comportamentul afectat. Ghidurile leagă contractul, selecția executabilă minimă și dovada cerută pentru acceptanță. [Indexul Rentz](../README.md)
 
 ## Ghiduri
 
-- [Strategia de testare](ATF_TestingStrategy.md)
-- [Dovezi executabile](ATF_ExecutableTests.md)
-- [Standardul de documentație](ATF_Documentation.md)
-- [Contractele componentelor](ATF_Components.md)
-- [Calificarea offline](ATF_Qualification.md)
+| Ce ai nevoie | Document responsabil |
+| --- | --- |
+| Alegi nivelul minim și decizi dacă este nevoie de dispozitiv | [Strategia de testare](ATF_TestingStrategy.md) |
+| Rulezi cazul identificat și proba sa negativă | [Harta dovezilor executabile](ATF_ExecutableTests.md) |
+| Verifici datele de test, oracolul independent și limitele dovezii | [Contractele componentelor](ATF_Components.md) |
+| Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) |
+| Confirmi că un ghid descrie implementarea curentă | [Standardul documentației](ATF_Documentation.md) |
+
+Folosește [ghidul Android](../adapters/ATF_Android.md) pentru interacțiunea nativă și [procesul de release](../delivery/ATF_Release.md) pentru calificarea ediției.

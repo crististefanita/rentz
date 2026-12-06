@@ -9,8 +9,8 @@ Livrarea Rentz Lab identifică APK-ul Android semnat, sursa construirii, porțil
 | Stare | Criteriu |
 |---|---|
 | DRAFT | Metadate și documente inspectabile; fără binar sau descărcare calificată. |
-| PREPARED | Porțile locale Android au trecut. Dosarul candidatului verifică APK-ul semnat și integritatea lui. |
-| PUBLISHED | Tagul identifică sursele calificate. APK-ul publicat și copia descărcată sunt confruntate în canalul declarat. |
+| PREPARED | Regresia offline și acceptanța nativă au trecut pentru candidatul fixat. Dosarul leagă buildul de test și recepțiile originale de acea sursă și verifică APK-ul semnat pentru distribuție. |
+| PUBLISHED | Tagul identifică sursa calificată. Ediția publicată și APK-ul descărcat integral corespund canalului declarat și artefactului semnat. |
 
 ## Calificarea iOS
 
@@ -107,6 +107,14 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - **Build:** verifică sursa calificată, pachetul, versiunea, SDK-urile, caracterul nedebuggable, certificatul și alinierea. Numele final este `RentzLab-<versiune>.apk`.
 - **Produs:** acceptanța nativă cu trei jocuri consecutive complete este obligatorie pentru fiecare APK candidat, inclusiv pentru refactorizări. Include Rentz și două contracte distincte, are rezervare proprie, registru de expuneri izolat și Extent auditat; registrul comun de învățare rămâne nemodificat. Lipsa ei nu devine PASS.
 - **Date:** primul APK semnat are o identitate de cheie separată de prototipurile Debug. Nu dezinstalați automat un prototip cu date pentru a forța instalarea release-ului; migrarea datelor este o operație distinctă.
+
+### Urmărește dovezile înainte de promovare
+
+| Ce ai | Ce dovedește | Ce verifici după |
+| --- | --- | --- |
+| Recepțiile Maven și Android JVM | Regresia declarată s-a executat pentru sursa fixată. Dacă Maven eșuează și Android JVM rămâne nerulat, rezultatul agregat rămâne blocat. | Confruntă inventarul suitei și XML-ul sau Extent original cu manifestul sursei. [Calificare offline](../verification/ATF_Qualification.md) |
+| Recepția nativă și Extent de la APK-ul UI de test | Mâinile selectate, reluarea și geometria s-au verificat în varianta de test și profilul de afișaj declarate. | Leagă calificarea buildului UI și dovada restaurării de același candidat și aceeași rulare. [Acceptanța Android](../adapters/ATF_Android.md) |
+| APK-ul semnat pentru distribuție | Candidatul calificat a produs octeții declarați. | Urmează tagul și ediția până la descărcarea integrală, apoi confruntă dimensiunea, hash-ul și identitatea semnatarului. |
 
 ## Conservarea sesiunii Android
 
