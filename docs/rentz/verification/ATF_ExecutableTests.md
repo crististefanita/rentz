@@ -8,7 +8,7 @@ Each scenario links executable methods to observable outcomes and gives a focuse
 
 Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal)
+[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal) · [Seven trick-taking contracts](#trick-contract-journals)
 
 <a id="contract-choice"></a>
 ### Contract choice
@@ -114,6 +114,18 @@ For the Web command, set `$browserWork` to an absolute output path outside the s
 ~~~powershell
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishPreservesPlacesAwardsAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishRejectsAdvanceBeforeTheLastAction'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -RentzFinishOnly
+~~~
+
+<a id="trick-contract-journals"></a>
+### Seven trick-taking contracts
+
+- **Positive.** [`RentzScoreHistoryJournalTest#trickContractsPreserveScoreAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · The closing card settles the seven contracts at their own boundaries. Resuming preserves the contract label, hand points, running totals and a single history row in seat order.
+- **Negative.** [`RentzScoreHistoryJournalTest#trickContractsRejectAdvanceBeforeTheLastCard`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Trying to advance while the closing trick is incomplete leaves the score unconfirmed, history empty and the saved journal unchanged.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · The Pages adapter checks the same seven journals, including rejection of early advance and of a stale closing card. An error publishes no replacement checkpoint.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsPreserveScoreAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsRejectAdvanceBeforeTheLastCard'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -TrickContractsOnly
 ~~~
 
 ## Reading the result

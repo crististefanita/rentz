@@ -207,6 +207,41 @@ flowchart LR
 
 </details>
 
+<a id="trick-contract-evidence"></a>
+### From closing trick to restored history
+
+One three-seat journal per contract starts before the legal card that closes its final trick. The expected scores are fixed in the shared fixture and follow the winning seat and its captured cards. Both JVM adapters replay the same commands and compare the result after resuming.
+
+[Shared trick-contract journals](../../../rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#trick-contract-journals)
+
+| Contract | Points awarded to the trick winner | Close boundary in the fixture |
+|---|---|---|
+| Tricks | −10 for each trick | Eight completed tricks |
+| Queens | −25 per queen captured | Last queen, after completing the trick |
+| Diamonds | −20 per diamond captured | Last diamond, after completing the trick |
+| King of hearts | −100 for capturing K♥ | The trick that captures K♥ |
+| Totals | Sum tricks, queens, diamonds and K♥. The blind choice doubles the sum in this fixture. | Eight completed tricks |
+| Whist | +10 for each trick. Uses the same plays as Tricks. | Eight completed tricks |
+| Ten of clubs | +100 for capturing 10♣ | The trick that captures 10♣ |
+
+```mermaid
+flowchart LR
+    accTitle: Closing a trick and restoring its score
+    accDescr: A legal closing card commits the final trick. An early advance leaves the journal unchanged. Resuming checks the same confirmed scores and history.
+    PENDING["Pending trick"] -->|close legally| CONFIRMED["Confirmed hand"]
+    PENDING -->|advance early| UNCHANGED["Unchanged journal"]
+    CONFIRMED -->|resume| RESTORED["Restored history"]
+```
+
+<details>
+<summary><strong>Legend — Closing a trick and restoring its score</strong></summary>
+
+- **Before settlement.** Request the next hand while the trick is pending. Rejection preserves the saved state and there is no confirmed row.
+- **At settlement.** Check the contract, signed points in seat order and the close boundary recorded in the fixture.
+- **After resume.** Check the same single history row and reject replay of the closing action.
+
+</details>
+
 <a id="rulare-și-dovezi"></a>
 ## Execution and evidence
 

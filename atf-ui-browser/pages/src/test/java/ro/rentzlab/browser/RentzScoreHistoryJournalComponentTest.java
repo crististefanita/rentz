@@ -6,26 +6,49 @@ import static ro.rentzlab.browser.RentzPublicJournalComponentTest.expect;
 import static ro.rentzlab.browser.RentzPublicJournalComponentTest.state;
 
 import java.nio.charset.StandardCharsets;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 import org.json.JSONObject;
 import ro.cardtable.browser.RentzPage;
+import ro.rentzlab.core.Contract;
 
 /** Exercises the Pages adapter with the same two-hand journal and expectations as Android. */
 public final class RentzScoreHistoryJournalComponentTest {
     private RentzScoreHistoryJournalComponentTest() { }
 
     public static void main(String[] args) throws Exception {
-        if (args.length == 1 && args[0].equals("rentz-finish")) {
-            verifyRentzFinish();
+        if (args.length == 0) {
+            var fixture = readJournal("score-history-journal.json");
+            rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 1);
+            confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> assertSettlementAndHistory(fixture, view, 2));
+            System.out.println("Shared Rentz score history: early advance rejected, two settlements preserved after resume.");
             return;
         }
-        if (args.length != 0) throw new IllegalArgumentException("Unrecognized journal scenario");
-        var fixture = readJournal("score-history-journal.json");
-        rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 1);
-        confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> assertSettlementAndHistory(fixture, view, 2));
-        System.out.println("Shared Rentz score history: early advance rejected, two settlements preserved after resume.");
+        if (args.length != 1) throw new IllegalArgumentException("Expected one journal scenario");
+        switch (args[0]) {
+            case "rentz-finish" -> verifyRentzFinish();
+            case "trick-contracts" -> verifyTrickContracts();
+            default -> throw new IllegalArgumentException("Unrecognized journal scenario");
+        }
+    }
+
+    private static void verifyTrickContracts() throws Exception {
+        var fixtures = readJournal("trick-contracts-journal.json");
+        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+            var fixture = fixtures.getJSONObject(contract.name());
+            rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 0);
+            confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> {
+                assertSettlementAndHistory(fixture, view, 1);
+                var row = view.getJSONObject("history").getJSONObject("grid").getJSONArray("rows").getJSONObject(0);
+                var labels = fixture.getJSONObject("labels");
+                var label = row.getString("status");
+                expect("History contract label for " + contract, true,
+                        List.of(labels.getString("en"), labels.getString("ro")).contains(label));
+            });
+            System.out.println("Trick journal " + contract + ": early advance refused, score and history preserved after resume.");
+        }
     }
 
     private static void verifyRentzFinish() throws Exception {
