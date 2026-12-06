@@ -79,7 +79,7 @@ The browser compiles the portable vocabulary in `RentzText` independently of And
 - An invalid frame rejects the whole batch and leaves the previously displayed board intact.
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":62,"wrap":true,"messageMargin":23,"mirrorActors":false}}}%%
+%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
 sequenceDiagram
     accTitle: Rentz card playback
     accDescr: The shell confirms the player's card, then replays one public frame per AI card. The final board remains visible before the score.
@@ -87,27 +87,22 @@ sequenceDiagram
     participant W as Web shell
     participant A as Adapter
     participant S as Session
-    J->>W: Select a legal card
-    W->>W: Raise the card
-    W->>A: Send the action and revision
-    A->>S: Apply the move and advance the AI
-    S-->>A: Public frames per card
-    A-->>W: Ordered public frames
-    W->>W: Remove the player's card and update the sequence
-    loop For each AI card
-        W->>W: Highlight seat, wait one frame + 550 ms
-        W->>W: Show the next Rentz slot
-    end
-    opt Rentz hand has ended
-        W->>W: Hold for 1.8 s, then show score
-    end
+    J->>W: Select card
+    W->>J: Raise card
+    W->>A: Action + revision
+    A->>S: Move + AI
+    S-->>A: Public frames
+    A-->>W: Ordered frames
+    W->>J: Update hand and slot
+    Note over J,W: AI frame + 550 ms
+    Note over J,W: Finish holds 1.8 s
 ```
 
 <details>
 <summary><strong>Legend — Rentz card playback</strong></summary>
 
-- Dotted arrows return public observations.
-- The wait paces AI cards. The confirmed score closes the hand.
+- The shell sends a revision-bound move. The dashed arrows return ordered frames with public information and only the human player's cards.
+- The shell highlights the active seat, waits one frame plus 550 ms and shows the next AI card. At the end, the final board remains for 1.8 s before the confirmed score.
 
 </details>
 
