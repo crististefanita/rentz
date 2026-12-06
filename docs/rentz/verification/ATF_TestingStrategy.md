@@ -202,7 +202,9 @@ flowchart LR
 <a id="trick-contract-evidence"></a>
 ### De la ultima levată la istoricul restaurat
 
-Pentru fiecare contract, un jurnal cu trei jucători pornește înaintea cărții care închide ultima levată legală. Valorile așteptate rămân fixe în jurnal și urmează câștigătorul levatei și cărțile capturate. Ambele adaptoare JVM reiau aceleași comenzi și compară rezultatul după reluare.
+Jurnalul acoperă fiecare dintre cele șapte contracte la fiecare mărime de masă, de la trei la șase jucători. Fiecare salvare se oprește cu o carte legală înainte de decontare. Ambele adaptoare JVM reiau aceleași comenzi și compară rezultatele cu valorile așteptate, fixate pentru fiecare loc la masă.
+
+La șase jucători, Totale urmează după o mână de Whist deja confirmată. Cazul verifică ambele rânduri din istoric și situații în care totalul diferă de punctele mâinii curente.
 
 [Jurnale comune pentru contractele cu levate](../../../rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json) · [Selectori focalizați pentru Android și Web](ATF_ExecutableTests.md#trick-contract-journals)
 
@@ -212,25 +214,31 @@ Pentru fiecare contract, un jurnal cu trei jucători pornește înaintea cărți
 | Dame | −25 pentru fiecare damă capturată | Ultima damă, după închiderea levatei |
 | Carouri | −20 pentru fiecare carou capturat | Ultimul carou, după închiderea levatei |
 | Regele de cupă | −100 la capturarea lui K♥ | Levata în care este capturat K♥ |
-| Totale | Suma penalizărilor pentru levate, dame, carouri și K♥. Alegerea pe nevăzute dublează suma în acest jurnal. | Opt levate complete |
+| Totale | Suma penalizărilor pentru levate, dame, carouri și K♥. La trei și cinci jucători, alegerea pe nevăzute dublează această sumă. | Opt levate complete |
 | Whist | +10 pentru fiecare levată. Folosește aceleași mutări ca Levate. | Opt levate complete |
 | Zece de treflă | +100 la capturarea lui 10♣ | Levata în care este capturat 10♣ |
 
 ```mermaid
-flowchart LR
-    accTitle: Închiderea levatei și restaurarea punctajului
-    accDescr: Ultima carte legală confirmă levata finală. Avansarea prematură păstrează jurnalul. Reluarea verifică același punctaj și istoric confirmat.
-    PENDING["Levată în curs"] -->|închide legal| CONFIRMED["Mână confirmată"]
-    PENDING -->|avansează devreme| UNCHANGED["Jurnal neschimbat"]
-    CONFIRMED -->|reia| RESTORED["Istoric restaurat"]
+stateDiagram-v2
+    accTitle: De la ultima carte la istoricul restaurat
+    accDescr: Ambele adaptoare deschid aceeași salvare. Avansarea prematură o păstrează. Ultima carte legală adaugă un rând, iar reluarea păstrează toate rândurile confirmate.
+    state "Jurnal salvat · 3–6 locuri" as PENDING
+    state "Punctaj și total confirmat" as CONFIRMED
+    state "Istoric restaurat" as RESTORED
+    state "Checkpoint neschimbat" as UNCHANGED
+    state "Fără rând suplimentar" as UNCHANGED_HISTORY
+    PENDING --> CONFIRMED: ultima carte legală
+    PENDING --> UNCHANGED: avansare prematură
+    CONFIRMED --> RESTORED: salvare și reluare
+    CONFIRMED --> UNCHANGED_HISTORY: repetarea ultimei cărți
 ```
 
 <details>
-<summary><strong>Legendă — Închiderea levatei și restaurarea punctajului</strong></summary>
+<summary><strong>Legendă — De la ultima carte la istoricul restaurat</strong></summary>
 
-- **Înainte de decontare.** Cere următoarea mână cât încă se joacă levata. Refuzul păstrează salvarea și nicio mână nu apare în istoric.
-- **La decontare.** Verifică tipul contractului, punctele cu semn în ordinea locurilor și momentul de închidere din jurnal.
-- **După reluare.** Verifică același rând din istoric și refuzul repetării mutării finale.
+- **Înainte de decontare.** Cererea pentru mâna următoare este refuzată când mai rămâne o carte în levată. Checkpoint-ul și rândurile anterioare rămân intacte.
+- **La decontare.** Δ este punctajul mâinii, iar Σ este totalul curent al jucătorului. În istoric apare un rând nou.
+- **După reluare.** Istoricul păstrează ordinea mâinilor și a locurilor. Repetarea ultimei cărți nu adaugă alt rând.
 
 </details>
 

@@ -76,31 +76,40 @@ public class RentzScoreHistoryJournalTest {
 
     @Test public void trickContractsPreserveScoreAndHistoryAfterResume() throws Exception {
         var fixtures = readJournal("trick-contracts-journal.json");
-        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
-            try (var journal = new Journal(fixtures.getJSONObject(contract.name()))) {
-                journal.assertUnsettled(1);
-                var closing = journal.closingMove();
-                assertTrue("Closing action for " + contract, journal.controller.apply(closing));
-                journal.assertTrickSettlement(contract);
+        for (int seats = 3; seats <= 6; seats++) {
+            var table = fixtures.getJSONObject(Integer.toString(seats));
+            for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+                var fixture = table.getJSONObject(contract.name());
+                int hand = fixture.getJSONArray("history").length();
+                try (var journal = new Journal(fixture)) {
+                    journal.assertPendingTrick(seats, hand, contract);
+                    var closing = journal.closingMove();
+                    assertTrue("Closing action for " + contract + " at " + seats + " seats", journal.controller.apply(closing));
+                    journal.assertTrickSettlement(contract, hand);
 
-                String saved = journal.storage.read();
-                journal.controller.deactivate();
-                assertTrue(journal.controller.activate());
-                assertFalse("A repeated closing card cannot confirm " + contract + " twice", journal.controller.apply(closing));
-                assertEquals(saved, journal.storage.read());
-                journal.assertTrickSettlement(contract);
+                    String saved = journal.storage.read();
+                    journal.controller.deactivate();
+                    assertTrue(journal.controller.activate());
+                    journal.assertTrickSettlement(contract, hand);
+                    assertFalse("A repeated closing card cannot confirm the hand twice", journal.controller.apply(closing));
+                    assertEquals(saved, journal.storage.read());
+                    journal.assertTrickSettlement(contract, hand);
+                }
             }
         }
     }
 
     @Test public void trickContractsRejectAdvanceBeforeTheLastCard() throws Exception {
         var fixtures = readJournal("trick-contracts-journal.json");
-        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
-            try (var journal = new Journal(fixtures.getJSONObject(contract.name()))) {
-                journal.assertUnsettled(1);
-                assertEquals("Pending trick for " + contract, journal.names.size() - 1,
-                        journal.controller.session().view().trick().size());
-                journal.assertEarlyAdvanceRefused(1);
+        for (int seats = 3; seats <= 6; seats++) {
+            var table = fixtures.getJSONObject(Integer.toString(seats));
+            for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+                var fixture = table.getJSONObject(contract.name());
+                int hand = fixture.getJSONArray("history").length();
+                try (var journal = new Journal(fixture)) {
+                    journal.assertPendingTrick(seats, hand, contract);
+                    journal.assertEarlyAdvanceRefused(hand);
+                }
             }
         }
     }
@@ -148,15 +157,26 @@ public class RentzScoreHistoryJournalTest {
             assertUnsettled(hand);
         }
 
-        void assertTrickSettlement(Contract contract) throws JSONException {
+        void assertPendingTrick(int seats, int hand, Contract contract) throws JSONException {
+            var view = controller.session().view();
+            assertEquals(seats, view.players());
+            assertEquals(contract, view.contract());
+            assertEquals("Pending trick for " + contract + " at " + seats + " seats", seats - 1, view.trick().size());
+            assertUnsettled(hand);
+        }
+
+        void assertTrickSettlement(Contract contract, int hand) throws JSONException {
             var row = score();
             var label = data.getJSONObject("labels").getString("ro");
             assertEquals(contract, row.contract());
+            assertEquals(hand, row.hand());
             assertEquals(contract.name(), label, row.label());
             assertEquals(contract.name(), data.getInt("completedTricks") * names.size(),
                     controller.session().view().seen().size());
-            assertSettlementAndHistory(1);
-            assertEquals(contract.name(), "1 · " + label + "\n" + names.get(0), historyContent().rows().get(0).label());
+            assertSettlementAndHistory(hand);
+            int chooser = controller.session().view().chooser();
+            assertEquals(contract.name(), hand + " · " + label + "\n" + names.get(chooser),
+                    historyContent().rows().get(hand - 1).label());
         }
 
         void assertRentzFinish() throws JSONException {

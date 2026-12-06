@@ -14,7 +14,7 @@ import org.json.JSONObject;
 import ro.cardtable.browser.RentzPage;
 import ro.rentzlab.core.Contract;
 
-/** Exercises the Pages adapter with the same two-hand journal and expectations as Android. */
+/** Exercises the Pages adapter with the same journals and expectations as Android. */
 public final class RentzScoreHistoryJournalComponentTest {
     private RentzScoreHistoryJournalComponentTest() { }
 
@@ -36,18 +36,24 @@ public final class RentzScoreHistoryJournalComponentTest {
 
     private static void verifyTrickContracts() throws Exception {
         var fixtures = readJournal("trick-contracts-journal.json");
-        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
-            var fixture = fixtures.getJSONObject(contract.name());
-            rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, 0);
-            confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> {
-                assertSettlementAndHistory(fixture, view, 1);
-                var row = view.getJSONObject("history").getJSONObject("grid").getJSONArray("rows").getJSONObject(0);
-                var labels = fixture.getJSONObject("labels");
-                var label = row.getString("status");
-                expect("History contract label for " + contract, true,
-                        List.of(labels.getString("en"), labels.getString("ro")).contains(label));
-            });
-            System.out.println("Trick journal " + contract + ": early advance refused, score and history preserved after resume.");
+        for (int seats = 3; seats <= 6; seats++) {
+            var table = fixtures.getJSONObject(Integer.toString(seats));
+            for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+                var fixture = table.getJSONObject(contract.name());
+                int hands = fixture.getJSONArray("history").length();
+                String scenario = contract + " at " + seats + " seats";
+                expect("Fixture seats for " + scenario, seats, fixture.getJSONArray("players").length());
+                var pending = rejectsEarlyAdvanceWithoutChangingConfirmedHistory(fixture, hands - 1);
+                expect("Pending trick for " + scenario, seats - 1, pending.getJSONArray("played").length());
+                confirmsDeltaTotalAndHistoryAfterResume(fixture, view -> {
+                    assertSettlementAndHistory(fixture, view, hands);
+                    var row = view.getJSONObject("history").getJSONObject("grid").getJSONArray("rows").getJSONObject(hands - 1);
+                    var labels = fixture.getJSONObject("labels");
+                    expect("History contract label for " + scenario, true,
+                            List.of(labels.getString("en"), labels.getString("ro")).contains(row.getString("status")));
+                });
+                System.out.println("Trick journal " + scenario + ": early advance refused, score and history preserved after resume.");
+            }
         }
     }
 
@@ -70,7 +76,7 @@ public final class RentzScoreHistoryJournalComponentTest {
         }
     }
 
-    private static void rejectsEarlyAdvanceWithoutChangingConfirmedHistory(JSONObject fixture, int priorHands) {
+    private static JSONObject rejectsEarlyAdvanceWithoutChangingConfirmedHistory(JSONObject fixture, int priorHands) {
         RentzPage.initialize(0, 10);
         var prefix = checkpoint(fixture.getJSONObject("prefix"));
         var before = state(prefix, null);
@@ -86,6 +92,7 @@ public final class RentzScoreHistoryJournalComponentTest {
         var after = state(prefix, before.getString("progress"));
         expect("Rejection keeps the revision", revision, revision(after));
         expect("Rejection keeps the score and confirmed history", true, snapshot.similar(view(after)));
+        return snapshot;
     }
 
     private static void confirmsDeltaTotalAndHistoryAfterResume(JSONObject fixture, Consumer<JSONObject> assertView) {
