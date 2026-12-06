@@ -19,7 +19,16 @@ Verify each requirement at the lowest level that can observe its effect. Offline
 | Web component | The Pages adapter in the JVM, then renderer and compiled-engine contracts for the Web distribution. | The [Web adapter](../../../atf-ui-browser/README.md) describes the JVM run, Node checks and browser acceptance. |
 | Android E2E | A user action and its visible effect in the APK, including native geometry, gestures, score settlement and resumption after restart. | The [release path](../delivery/ATF_Release.md#ordinea-calificării-android-curente) and [focused checks](../adapters/ATF_Android.md). |
 
-A focused check stops at the first state that proves its rule, including the state after a rejected command. Native release acceptance uses its own selection and starts from a qualified APK.
+A focused check stops at the first state that proves its rule or rejection. The native release selection runs on an identified UI sanity build.
+
+### Select the minimum proof for a change
+
+| Boundary that changed | First useful check | Extend the proof when |
+| --- | --- | --- |
+| Rules, forced pass or scoring | Run the exact legal and rejected neighbors in the [executable map](ATF_ExecutableTests.md). Assert the score and any state that must survive a refusal. | The change also affects the summary a player sees or the way the score is restored. |
+| Table, menu or gestures | Assert geometry or the state transition in the component. Reuse the same input and independent expectation for Android and Web when both implement the contract. [Shared journal](#același-jurnal-în-android-și-web) | The requirement depends on actual paint, touch, focus, font scaling or timing. Observe the affected profile in its own renderer. |
+| Save, resume or achievement credit | Restore the saved result and replay the action through the production adapter. Include an early advance or a repeated command as the negative case. | The requirement depends on process restart, Android storage or browser persistence. |
+| Documentation or report | Run factual governance for claims. Check receipt identity and original case outcomes for report changes. [Editorial reconciliation](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) | Tested inputs or the artifact changed. Qualify the affected executable scope on the candidate. |
 
 <a id="când-mutăm-o-verificare"></a>
 ## Moving a check
@@ -37,6 +46,8 @@ A focused check stops at the first state that proves its rule, including the sta
 
 <a id="alegerea-probelor-android"></a>
 ## Choosing Android evidence
+
+- **Android release path.** 3 complete hands, with Rentz first.
 
 | Scenario | Device-free regression | When native evidence matters |
 |---|---|---|
@@ -56,20 +67,18 @@ Choose a focused check according to the interaction that changed. Native evidenc
 
 ```mermaid
 flowchart LR
-    SETUP[Controlled input] -->|prepares| ACTION[Single action]
-    ACTION -->|produces| ACTUAL[Observed result]
-    RULE[Independent oracle] -->|computes| EXPECTED[Expected result]
-    ACTUAL -->|enters| CHECK[Comparison and verdict]
-    EXPECTED -->|enters| CHECK
-    CHECK -->|published in| REPORT[Extent]
+    ACTION["Observed value"] -->|compares| VERDICT["Native verdict"]
+    ORACLE["Expected value"] -->|compares| VERDICT
+    VERDICT -->|records in| XML["Runner XML"]
+    VERDICT -->|presents in| REPORT["Extent"]
 ```
 
 <details>
-<summary><strong>Legend and scope</strong></summary>
+<summary><strong>Legend — who decides and what the report shows</strong></summary>
 
-- The fixture fixes the input and the interface under test.
-- The oracle establishes the expected result before comparison.
-- Extent records the observations and diagnostics from execution under the suite and case identities.
+- The fixture and action produce the observation. The independent oracle supplies the expected result.
+- The assertion records the outcome. Runner XML identifies the executed cases and their verdicts.
+- Extent presents the comparisons and evidence. Reconciliation checks that its inventory and verdicts match the original run.
 
 </details>
 
@@ -140,6 +149,5 @@ Extent reports publish English titles, descriptions, phases, comparison names an
 
 Governance checks publisher-owned text, and components compare the rendered result with the captured Unicode values and verdict. Android, Web and offline arena reporting checks run without an emulator. Each adapter owns its explanations, Reporting preserves the supplied text, and RAG can read the original evidence again.
 
-- **Android release path.** 3 complete hands, with Rentz first.
 - For an editorial revision, run governance on the new commit and verify the identity of the tested inputs. [Editorial reconciliation](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) keeps reports attached to the source that produced them.
 - Keep open findings in [feedback](../../feedback/README.md) and dated reports in the [evidence store](../delivery/ATF_Infrastructure.md).

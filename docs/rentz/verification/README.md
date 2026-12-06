@@ -2,12 +2,16 @@
 
 ## At a glance
 
-Test selection, exact selectors, components, documentation and qualifying evidence. [Rentz guide index](../README.md)
+Choose a check by the behavior that changed. The guides connect the contract, the smallest executable selection, and the evidence required for acceptance. [Rentz guide index](../README.md)
 
 ## Guides
 
-- [Test strategy](ATF_TestingStrategy.md)
-- [Executable evidence](ATF_ExecutableTests.md)
-- [Documentation standard](ATF_Documentation.md)
-- [Component contracts](ATF_Components.md)
-- [Offline qualification](ATF_Qualification.md)
+| What you need | Owner |
+| --- | --- |
+| Choose the lowest test level and decide if a device is needed | [Test strategy](ATF_TestingStrategy.md) |
+| Run a named case and its negative neighbor | [Executable evidence](ATF_ExecutableTests.md) |
+| Inspect the fixture, independent oracle and evidence limits | [Component contracts](ATF_Components.md) |
+| Verify the declared inventory, receipt and source identity | [Offline qualification](ATF_Qualification.md) |
+| Check that a guide describes the live implementation | [Documentation standard](ATF_Documentation.md) |
+
+Use the [Android acceptance guide](../adapters/ATF_Android.md) for claims about native interaction and the [release process](../delivery/ATF_Release.md) to qualify an edition.

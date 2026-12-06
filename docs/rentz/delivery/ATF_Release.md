@@ -9,8 +9,8 @@ A Rentz Lab release identifies the signed Android APK, its build source, the gat
 | State | Criterion |
 |---|---|
 | DRAFT | Metadata and documents can be inspected. Binary and download qualification are pending. |
-| PREPARED | Local Android gates passed. The candidate dossier verifies the signed APK and its integrity. |
-| PUBLISHED | The tag identifies the qualified sources. The published APK and downloaded copy match on the declared channel. |
+| PREPARED | Offline regression and native acceptance passed for the pinned candidate. The dossier binds the test build and original receipts to that source and verifies the signed distribution APK. |
+| PUBLISHED | The tag identifies the qualified sources. The published release entry and the complete downloaded APK match the declared channel and signed artifact. |
 
 <a id="calificarea-ios"></a>
 
@@ -113,6 +113,14 @@ The native verifier derives the execution verdict from the receipt. Extent valid
 - **Build.** Check qualified source, package, version, SDKs, non-debuggable status, certificate and alignment. The final filename follows `RentzLab-<version>.apk`.
 - **Product.** Every APK candidate, including refactors, requires three consecutive complete native hands. The path includes Rentz and two distinct contracts, its own lease, an isolated exposure registry and audited Extent. The shared learning registry is preserved.
 - **Data.** The first signed APK has its own key identity, separate from Debug prototypes. Migrating a prototype's data requires an explicit operation.
+
+### Follow the evidence before promotion
+
+| What you have | What it proves | What to check next |
+| --- | --- | --- |
+| Maven and Android JVM receipts | The declared regression ran against the pinned source. A skipped Android JVM after Maven failed leaves the aggregate blocked. | Compare the suite inventory and the original XML or Extent against the source manifest. [Offline qualification](../verification/ATF_Qualification.md) |
+| The native receipt and Extent from the UI sanity APK | The selected hands, resume and geometry ran in the named test variant and display profile. | Match the UI build qualification and restoration receipt to the same candidate and run. [Android acceptance](../adapters/ATF_Android.md) |
+| The signed distribution APK | The qualified candidate produced the specified bytes. | Follow the tag and release entry to the complete download, then compare size, hash, and signing identity. |
 
 ## Preserve the Android session
 
