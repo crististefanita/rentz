@@ -151,8 +151,6 @@ Rulează verificarea Web din rădăcina proiectului. Setează `$browserWork` la 
 
 Scenariul începe înaintea ultimei cărți din mâna a doua.
 
-Ana câștigă
-
 Ana câștigă 100 în prima mână. În mâna a doua, Alex ia regele de cupă și pierde 100. Ana are atunci 0 puncte pe mână și totalul rămâne 100, astfel încât inversarea coloanelor este detectată.
 
 [Jurnal comun de punctaj și istoric](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Selectori exacți și cazuri negative](ATF_ExecutableTests.md#web-android-score-history)
