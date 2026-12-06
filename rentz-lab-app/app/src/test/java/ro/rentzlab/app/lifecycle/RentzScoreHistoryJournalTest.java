@@ -14,34 +14,34 @@ import ro.rentzlab.app.GameSession;
 import ro.rentzlab.app.testing.AndroidComponentLayer;
 import ro.rentzlab.app.ui.copy.RentzUiText;
 import ro.rentzlab.app.ui.score.RentzScoreContent;
+import ro.rentzlab.app.ui.score.RentzScoreDetails;
 import ro.rentzlab.core.Card;
+import ro.rentzlab.core.Contract;
 
 @AndroidComponentLayer
 public class RentzScoreHistoryJournalTest {
     private static final RentzUiText COPY = new RentzUiText(RentzUiText.Language.RO);
 
     @Test public void confirmsDeltaTotalAndHistoryAfterResume() throws Exception {
-        try (var journal = new Journal()) {
-            var card = journal.data.getJSONObject("closingCard");
-            var closing = new GameSession.Command(GameSession.Action.PLAY, 0,
-                    new Card(Card.Suit.valueOf(card.getString("suit")), card.getInt("rank")), null, false);
+        try (var journal = new Journal(readJournal("score-history-journal.json"))) {
+            var closing = journal.closingMove();
             assertTrue(journal.controller.apply(closing));
             assertEquals(2, journal.score().hand());
-            journal.assertSettlementAndHistory();
+            journal.assertSettlementAndHistory(2);
 
             String saved = journal.storage.read();
             journal.controller.deactivate();
             assertTrue(journal.controller.activate());
-            journal.assertSettlementAndHistory();
+            journal.assertSettlementAndHistory(2);
             assertFalse("A repeated closing card cannot confirm the hand twice", journal.controller.apply(closing));
             assertEquals(saved, journal.storage.read());
-            journal.assertSettlementAndHistory();
+            journal.assertSettlementAndHistory(2);
         }
     }
 
     @Test public void rejectsEarlyAdvanceWithoutChangingConfirmedHistory() throws Exception {
-        try (var journal = new Journal()) {
-            journal.assertUnsettled();
+        try (var journal = new Journal(readJournal("score-history-journal.json"))) {
+            journal.assertUnsettled(2);
             String saved = journal.storage.read();
             var before = journal.controller.session().save();
             var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
@@ -50,7 +50,48 @@ public class RentzScoreHistoryJournalTest {
 
             assertEquals(saved, journal.storage.read());
             assertEquals(before, journal.controller.session().save());
-            journal.assertUnsettled();
+            journal.assertUnsettled(2);
+        }
+    }
+
+    @Test public void rentzFinishPreservesPlacesAwardsAndHistoryAfterResume() throws Exception {
+        var fixtures = readJournal("rentz-finish-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            try (var journal = new Journal(fixtures.getJSONObject(Integer.toString(seats)))) {
+                journal.assertUnsettled(1);
+                var closing = journal.closingMove();
+                assertTrue("Closing action at " + seats + " seats", journal.controller.apply(closing));
+                journal.assertRentzFinish();
+
+                String saved = journal.storage.read();
+                journal.controller.deactivate();
+                assertTrue(journal.controller.activate());
+                assertFalse("A repeated closing card cannot confirm another hand", journal.controller.apply(closing));
+                assertEquals(saved, journal.storage.read());
+                journal.assertRentzFinish();
+            }
+        }
+    }
+
+    @Test public void rentzFinishRejectsAdvanceBeforeTheLastAction() throws Exception {
+        var fixtures = readJournal("rentz-finish-journal.json");
+        for (int seats = 3; seats <= 6; seats++) {
+            try (var journal = new Journal(fixtures.getJSONObject(Integer.toString(seats)))) {
+                journal.assertUnsettled(1);
+                var prior = journal.controller.session().save();
+                var stored = journal.storage.read();
+                var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
+                assertFalse("Premature advance at " + seats + " seats", journal.controller.apply(next));
+                assertEquals(prior, journal.controller.session().save());
+                assertEquals(stored, journal.storage.read());
+                journal.assertUnsettled(1);
+            }
+        }
+    }
+
+    private static JSONObject readJournal(String name) throws Exception {
+        try (var input = RentzScoreHistoryJournalTest.class.getResourceAsStream("/rentz/" + name)) {
+            return new JSONObject(new String(Objects.requireNonNull(input).readAllBytes(), StandardCharsets.UTF_8));
         }
     }
 
@@ -60,10 +101,8 @@ public class RentzScoreHistoryJournalTest {
         private final LifecycleFixture.Memory storage = new LifecycleFixture.Memory();
         private final SessionController controller;
 
-        Journal() throws Exception {
-            try (var input = RentzScoreHistoryJournalTest.class.getResourceAsStream("/rentz/score-history-journal.json")) {
-                data = new JSONObject(new String(Objects.requireNonNull(input).readAllBytes(), StandardCharsets.UTF_8));
-            }
+        Journal(JSONObject data) throws Exception {
+            this.data = data;
             var players = data.getJSONArray("players");
             var expectedNames = new ArrayList<String>();
             for (int seat = 0; seat < players.length(); seat++) {
@@ -76,27 +115,56 @@ public class RentzScoreHistoryJournalTest {
             assertTrue(controller.activate());
         }
 
+        GameSession.Command closingMove() throws JSONException {
+            var card = data.getJSONObject("closingCard");
+            return new GameSession.Command(GameSession.Action.PLAY, 0,
+                    new Card(Card.Suit.valueOf(card.getString("suit")), card.getInt("rank")), null, false);
+        }
+
+        void assertRentzFinish() throws JSONException {
+            var historyRow = score();
+            String atSeats = "Rentz settlement at " + names.size() + " seats";
+            assertEquals(atSeats, Contract.RENTZ, historyRow.contract());
+            assertSettlementAndHistory(1);
+
+            var order = data.getJSONArray("finishOrder");
+            var places = new ArrayList<Integer>();
+            var expectedLines = new ArrayList<String>();
+            for (int place = 0; place < order.length(); place++) {
+                int seat = order.getInt(place);
+                places.add(seat);
+                var points = expectedValues(0, seat);
+                expectedLines.add((place + 1) + ". " + names.get(seat) + " · Δ: " + points.get(0) + " · Σ: " + points.get(1));
+            }
+            assertEquals(atSeats, places, historyRow.scoring().finishOrder());
+            assertEquals(atSeats, 1L, historyRow.values().stream().filter(value -> value.delta() == 0).count());
+            assertEquals(atSeats, 0, historyRow.values().get(places.get(places.size() - 1)).delta());
+            var detailLines = new RentzScoreDetails(COPY).present(historyRow, displayNames()).stream()
+                    .map(player -> player.heading() + " · " + player.points()).toList();
+            assertEquals(atSeats, expectedLines, detailLines);
+        }
+
         RentzScoreContent.Row score() {
             var session = controller.session();
             return RentzScoreContent.currentHand(session.view(), session.history(), COPY).orElseThrow();
         }
 
-        void assertUnsettled() throws JSONException {
+        void assertUnsettled(int hand) throws JSONException {
             var session = controller.session();
-            assertEquals(2, session.view().handNumber());
+            assertEquals(hand, session.view().handNumber());
             assertTrue(RentzScoreContent.currentHand(session.view(), session.history(), COPY).isEmpty());
-            assertHistory(1);
+            assertHistory(hand - 1);
         }
 
-        void assertSettlementAndHistory() throws JSONException {
+        void assertSettlementAndHistory(int handCount) throws JSONException {
             var rows = RentzScoreContent.settlement(score(), displayNames(), COPY);
             assertEquals(List.of("Jucător", "Δ:", "Σ:"), rows.get(0));
             assertEquals(names.size() + 1, rows.size());
             for (int seat = 0; seat < names.size(); seat++) {
-                var values = expectedValues(1, seat);
+                var values = expectedValues(handCount - 1, seat);
                 assertEquals(List.of(names.get(seat), values.get(0), values.get(1)), rows.get(seat + 1));
             }
-            assertHistory(2);
+            assertHistory(handCount);
         }
 
         private void assertHistory(int handCount) throws JSONException {

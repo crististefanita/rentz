@@ -8,7 +8,7 @@ Fiecare scenariu leagă metode executabile de rezultate observabile și oferă o
 
 Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history)
+[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal)
 
 <a id="contract-choice"></a>
 ### Alegerea contractului
@@ -103,6 +103,18 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#ne
 ~~~
 
 Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în afara surselor.
+
+<a id="rentz-finish-journal"></a>
+### Finalul Rentz la 3–6 jucători
+
+- **Pozitiv.** [`RentzScoreHistoryJournalTest#rentzFinishPreservesPlacesAwardsAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Ultima acțiune confirmă ordinea așteptată a sosirii. Numai ultimul jucător primește zero puncte pe mână. După reluare, detaliile păstrează ordinea sosirii, iar singurul rând din istoric rămâne în ordinea locurilor.
+- **Negativ.** [`RentzScoreHistoryJournalTest#rentzFinishRejectsAdvanceBeforeTheLastAction`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Cererea de a începe următoarea mână înaintea ultimei mutări lasă punctajul neconfirmat, istoricul gol și jurnalul salvat neschimbat.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · Adaptorul Pages verifică aceleași patru jurnale, inclusiv refuzul avansării premature și al unei comenzi de închidere cu revizie veche, fără checkpoint nou.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishPreservesPlacesAwardsAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishRejectsAdvanceBeforeTheLastAction'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -RentzFinishOnly
+~~~
 
 ## Citirea rezultatului
 

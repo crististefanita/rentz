@@ -173,6 +173,32 @@ flowchart LR
 
 </details>
 
+<a id="rentz-finish-evidence"></a>
+### Ordinea sosirii în Rentz și istoricul restaurat
+
+Pentru fiecare masă de trei până la șase jucători, reia un jurnal fix de Rentz până la ultima mutare. Fixture-ul consemnează ordinea așteptată a sosirii și premiile profilului curent. Ordinea premiilor este distinctă de ordinea locurilor din tabelul de scor și din istoric.
+
+[Jurnale comune pentru 3–6 jucători](../../../rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json) · [Selectori focalizați pentru Android și Web](ATF_ExecutableTests.md#rentz-finish-journal)
+
+```mermaid
+flowchart LR
+    accTitle: Ordinea sosirii în Rentz și istoricul restaurat
+    accDescr: Ultima mutare legală confirmă un premiu pentru fiecare loc. Ambele adaptoare compară detaliile și istoricul restaurat cu aceleași valori așteptate.
+    FIXTURE["Jurnal salvat"] -->|reia| CLOSE["Ultima carte"]
+    CLOSE -->|ordonează| AWARDS["Premii la sosire"]
+    CLOSE -->|înregistrează| HISTORY["Istoric confirmat"]
+    HISTORY -->|restaurează| RESUME["Reluare"]
+```
+
+<details>
+<summary><strong>Legendă — Ordinea sosirii în Rentz și istoricul restaurat</strong></summary>
+
+- **Înainte de ultima mutare.** Cererea de mână nouă este refuzată. Punctajul și rândul din istoric așteaptă confirmarea.
+- **La decontare.** Detaliile urmează ordinea sosirii. Singurul zero apare la punctele mâinii pentru ultimul clasat.
+- **După reluare.** Istoricul păstrează un rând în ordinea locurilor. Repetarea mutării finale nu creează un rezultat suplimentar.
+
+</details>
+
 ## Rulare și dovezi
 
 | Scop | De unde pornești | Ce dovadă citești |
