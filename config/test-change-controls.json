@@ -204,12 +204,12 @@
     },
     {
       "proof": "LibraryAdoptionTest and the J0 source-input digest verification",
-      "reason": "Bind G6 to the actual J0 producer commit and its independently verified 148 source blobs.",
+      "reason": "Leagă g19 de commitul publicat în J0, de sigiliul surselor și de perechea calificată.",
       "path": "config/library-provenance.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "c3fc7ed4016a04f19789b3bec1aea8d4a3db339978a3532209cc4b59a50f73d8",
+      "sha256": "37e71bdbe6d9b762b7cd98a9bfd1204434707ee99f709a8f40230fc4c09d6866",
       "criterion": "Reject a missing or malformed producer commit, a changed source-input digest or a failed qualification."
     },
     {
@@ -253,14 +253,14 @@
       "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "proof": "LibraryAdoptionTest verifică perechea JAR/POM selectată pentru Governance Kit.",
+      "reason": "Selectează Governance Kit g19 din J0 pentru măsurarea textului vizibil din tabele.",
       "path": "pom.xml",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "560c98937918b23f952c0d15d9310a2997651fa5d8dc20d254e87804d0e93e21",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance."
+      "sha256": "182a0f7131cd72487d4474c7f0e5b8118096154b8d671271ed24c968d21e7bba",
+      "criterion": "Acceptă arhiva verificată și respinge o pereche sau o identitate de producător diferită."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
