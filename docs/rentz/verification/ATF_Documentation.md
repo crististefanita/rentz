@@ -14,7 +14,13 @@ Un README orientează cititorul către contractul care deține comportamentul. P
 | Dovezi ale unei rulări | Commit, selecție, rezultat, raport și amprente | [Depozitul extern](../delivery/ATF_Infrastructure.md) |
 | Snapshot versionat de release | Dovezile unei ediții publicate, legate de payload prin hash | `release/<versiune>/` |
 
-Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate. O diagramă răspunde la o singură întrebare. Legenda explică muchiile, responsabilitățile și limitele. Pentru detalii secundare folosește tabele scurte sau `<details>`.
+Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate. Păstrează detaliile secundare în tabele scurte sau în `<details>`.
+
+### Diagrame și legende
+
+- Formulează o singură întrebare pentru fiecare diagramă. Folosește etichete scurte și câte un verb pe muchiile diagramelor de flux.
+- Păstrează aceleași noduri, relații și ordine de citire în EN și RO. Tradu titlul și descrierea accesibile și numește legenda pliată imediat sub diagramă.
+- Explică în legendă responsabilitățile și limitele dovezii. Pe ecran îngust, verifică deschiderea legendei și accesul la diagramă prin dialogul și zoomul GitHub.
 
 ## Grupuri de documente
 

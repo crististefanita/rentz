@@ -25,7 +25,7 @@ Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu tr
 | [SavedJson](src/main/java/ro/rentzlab/app/SavedJson.java) | Citire strictă a unui singur document și valori exacte înaintea restaurării. |
 | [Componente de sesiune](src/test/java/ro/rentzlab/app/GameSessionTest.java) | Refuz fără jurnalizare, restaurare, istoric și frontiera informației. |
 | [Componente UI proprii](src/test/java/ro/rentzlab/app/ui/) | Contracte Rentz reale, proiecții publice, profil, permis de cadru, scor și AAR; comparații capturate la evaluare. |
-| [Istoric adaptiv](src/main/java/ro/rentzlab/app/ui/score/README.md) | Antet fix vertical și coloană fixă orizontal. P și T sunt aliniate și preluate din mâinile confirmate. |
+| [Istoric adaptiv](src/main/java/ro/rentzlab/app/ui/score/README.md) | Coloana mâinii rămâne fixă la derularea orizontală. Antetul rămâne vizibil dacă încape cel puțin un rând complet. Δ și Σ provin din mâinile confirmate. |
 | [Componente ale salvării](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) | Intrări invalide, limite numerice, compatibilitate explicită și vecini valizi. |
 | [Componente de lifecycle](src/test/java/ro/rentzlab/app/lifecycle/) | Intercalări deterministe, proprietar înlocuit, anulare ignorată, refuz IO și livrări întârziate, fără emulator. |
 
@@ -36,7 +36,10 @@ La prima reluare după pornirea procesului, masa poate prezenta ultima levată c
 ## Salvare și reluare
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Starea salvată și intrarea jucătorului
+    accDescr: Motorul confirmă comenzile. Fișierul privat permite reluarea, iar jucătorul primește o vedere construită din starea permisă.
     UI[Control nativ] -->|trimite| COMMAND[Comandă]
     COMMAND -->|validează| CORE[Motor Rentz]
     CORE -->|confirmă| LOG[Jurnal privat]
@@ -46,7 +49,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: salvarea reproductibilă nu este intrarea jucătorului</strong></summary>
+<summary><strong>Legendă — Starea salvată și intrarea jucătorului</strong></summary>
 
 - Fișierul privat conține seed-ul și comenzile acceptate, necesare restaurării.
 - Politica primește numai observația permisă; în build-ul debug, aceeași proiecție poate fi citită de adaptorul de acceptanță.

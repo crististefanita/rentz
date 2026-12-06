@@ -5,7 +5,10 @@
 Adaptorul livrează aceeași partidă Rentz în browser, folosind motorul Rentz și shell-ul comun Card Table Browser. `GameSession` rămâne sursa regulilor, a comenzilor legale, a AI-ului și a scorului. Adaptorul transformă comenzile locale ale paginii în comenzi pentru sesiunea comună și proiectează numai informația publică; mâinile adversarilor nu sunt trimise către interfață.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Acțiunile Web și observațiile publice
+    accDescr: Adaptorul Web trimite comenzi legate de revizie către sesiunea comună. Rendererul primește observații publice, iar browserul păstrează datele locale.
     U[Interfața WEB] -->|acțiune + revizie| P[Adaptor RentzPage]
     P -->|apelează| S[BrowserSession comun]
     S -->|comandă| G[GameSession Rentz]
@@ -16,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Acțiunile Web și observațiile publice</strong></summary>
 
 - Cartea și actorul ajung la browser prin observația publică.
 - Sesiunea este proprietarul stării partidei.
@@ -76,29 +79,32 @@ Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri c
 - Dacă un cadru este invalid, lotul este refuzat integral: tabla nu ajunge într-o stare WEB parțial actualizată.
 
 ```mermaid
+%%{init: {"sequence":{"actorMargin":18,"width":62,"wrap":true,"messageMargin":23,"mirrorActors":false}}}%%
 sequenceDiagram
+    accTitle: Redarea cărților în Rentz
+    accDescr: Shell-ul confirmă cartea jucătorului și redă câte un cadru public pentru fiecare carte AI. Tabla finală rămâne vizibilă înaintea scorului.
     participant J as Jucător
-    participant W as Shell WEB comun
-    participant A as Adaptor Rentz
-    participant S as Sesiune Rentz
+    participant W as Shell Web
+    participant A as Adaptor
+    participant S as Sesiune
     J->>W: Selectează o carte legală
     W->>W: Ridică cartea
     W->>A: Trimite acțiunea și revizia
     A->>S: Aplică mutarea și avansează AI-ul
-    S-->>A: Snapshot-uri publice înainte/după fiecare carte
-    A-->>W: Playback ordonat, fără mâini adverse
+    S-->>A: Cadre publice per carte
+    A-->>W: Cadre publice în ordine
     W->>W: Elimină cartea proprie și actualizează secvența
     loop Pentru fiecare carte AI
-        W->>W: Marchează locul activ și așteaptă cadrul + 550 ms
+        W->>W: Marchează locul, așteaptă un cadru + 550 ms
         W->>W: Afișează următorul slot Rentz
     end
     opt Mâna Rentz s-a încheiat
-        W->>W: Arată sosirea 1,8 s, apoi scorul confirmat
+        W->>W: Păstrează 1,8 s, apoi arată scorul
     end
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Redarea cărților în Rentz</strong></summary>
 
 - Săgețile punctate întorc observațiile publice.
 - Așteptarea fixează ritmul redării cărților AI, iar scorul confirmat încheie mâna.
@@ -127,7 +133,10 @@ sequenceDiagram
 Pentru toate sub-jocurile cu levate, `RentzTable` proiectează fiecare carte acceptată într-un `PlayStep`, inclusiv cartea proprie. Rendererul comun `playCards` marchează actorul, depune cărțile în ordinea jocului și păstrează masa completă până la colectare. Mutarea manuală este imediată; o mutare automată păstrează ritmul `TurnPacing`.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Afișarea și colectarea levatei
+    accDescr: O levată completă păstrează cărțile cu fața în sus înainte de colectarea la câștigător. Urmează altă levată sau scorul confirmat.
     A[Actor marcat] -->|depune| B[O carte depusă]
     B -->|verifică| C{Levată completă?}
     C -->|Nu| A
@@ -137,7 +146,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Afișarea și colectarea levatei</strong></summary>
 
 - Duratele provin din `TrickCollectionMotion`, aceeași bibliotecă folosită de Android.
 - Secvența Rentz rămâne distinctă: păstrează șirurile pe masă și folosește sosirea finală, fără colectare de levate.
@@ -183,7 +192,7 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $pages
 ```
 
-`Test-RentzBrowserComponents.ps1` rulează testele JVM ale adaptorului și ale sesiunii comune, apoi extrage runtime-ul și testul versionate și verifică toate cele 51 de cazuri din contractul de viewport. Build-ul WEB rulează, în ordine, testele JVM ale endpoint-ului, comparația cu biblioteca APK, compilarea TeaVM, verificările Node asupra motorului generat și verificările DOM. O eroare la oricare strat oprește build-ul.
+`Test-RentzBrowserComponents.ps1` rulează testele JVM ale adaptorului și ale sesiunii comune, apoi extrage runtime-ul și testul versionate și rulează cazurile de viewport din JAR-ul de teste adoptat. Build-ul WEB rulează, în ordine, testele JVM ale endpoint-ului, comparația cu biblioteca APK, compilarea TeaVM, verificările Node asupra motorului generat și verificările DOM. O eroare la oricare strat oprește build-ul.
 
 ### Acceptanța WEB prin browser MCP
 

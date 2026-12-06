@@ -5,7 +5,10 @@
 Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplicației originale. Testarea ATF folosește JDK 21; modelul este compilat pentru Java 17 și are și o intrare Gradle exclusiv JVM.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Intrările jucătorului și ale oracolului
+    accDescr: Jucătorul propune o mutare din observația sa. Motorul o validează, iar oracolul independent verifică rezultatul.
     CONFIG[Profil de scor] -->|configurează| ENGINE[Stare și reguli]
     ENGINE -->|proiectează| OBS[Observația actorului]
     OBS -->|alimentează| POLICY[Jucător Normal sau Hard]
@@ -15,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: actorul și oracolul au intrări distincte</strong></summary>
+<summary><strong>Legendă — Intrările jucătorului și ale oracolului</strong></summary>
 
 - Motorul deține distribuirea completă.
 - Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
@@ -86,7 +89,10 @@ Toate intrările refuză chei duplicate, câmpuri necunoscute și documente YAML
 ## Distribuiri controlate
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Prima distribuire controlată și continuarea
+    accDescr: Fixture-ul validat înlocuiește doar prima distribuire. Un seed separat generează mâinile următoare, iar jucătorul primește observația permisă.
     FIXTURE[Distribuire explicită] -->|validează partiția| DEAL[OpeningDeal]
     DEAL -->|înlocuiește numai prima distribuire| ENGINE[Motor Rentz]
     ENGINE -->|proiectează mâna proprie| ACTOR[Observație permisă]
@@ -94,7 +100,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: fixture-ul aparține constructorului și oracolului</strong></summary>
+<summary><strong>Legendă — Prima distribuire controlată și continuarea</strong></summary>
 
 - Fiecare loc are opt cărți, iar reuniunea lor este exact pachetul mesei, fără duplicate sau cărți lipsă.
 - Copiile sunt imuabile; actorul nu primește obiectul distribuirii și nu vede cărți prin alegerea pe nevăzute.

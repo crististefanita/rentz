@@ -33,23 +33,28 @@ Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de labora
 - Receipt-ul runtime indică `productFixtures/ui-selectors/assertions.json` pentru comparațiile cu observații simulate. [Probele offline](../../../atf-tests/tools/test-ui-selectors.ps1) · [Alegerea probelor Android](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Observații și acțiuni native
+    accDescr: Jucătorul independent folosește observația permisă. Adaptorul ADB captează cadrul vizibil, iar oracolul reia separat jurnalul privat.
     VIEW[Observație proprie debug] -->|alimentează exclusiv| PLAYER[Jucător independent]
     PLAYER -->|propune etichetă legală| DRIVER[Adaptor nativ]
-    DRIVER -->|apasă control vizibil| APP[Aplicație Android]
+    DRIVER -->|apasă| APP[Aplicație Android]
     APP -->|salvează| LOG[Jurnal privat]
     LOG -->|rejoacă separat| ORACLE[Oracol de tranziții]
-    APP -->|capturează afișajul integral| PNG[PNG original]
-    ORACLE -->|produce expected și actual| RESULT[Publicare ATF]
-    PNG -->|atașează inline base64| RESULT
+    DRIVER -->|captează| PNG[PNG original]
+    ORACLE -->|furnizează așteptarea| RESULT[Raport ATF]
+    DRIVER -->|furnizează observația| RESULT
+    PNG -->|atașează Base64| RESULT
 ```
 
 <details>
-<summary><strong>Legendă: observarea nu înlocuiește controlul interfeței</strong></summary>
+<summary><strong>Legendă — Observații și acțiuni native</strong></summary>
 
 - Fișierul debug este numai citit pentru sincronizare și decizie.
 - Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.
-- Jurnalul privat ajunge numai la oracol și registrul expunerii, niciodată la funcția de decizie.
+- Oracolul verifică tranziția așteptată prin reluarea jurnalului privat. Adaptorul nativ furnizează observația UI și PNG-ul original.
+- Funcția de decizie primește numai observația jucătorului.
 
 </details>
 

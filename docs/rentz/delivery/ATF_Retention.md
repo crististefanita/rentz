@@ -5,22 +5,25 @@
 Sursele versionate rămân în checkout-ul Git. Datele de lucru necesare continuării au o singură frontieră: `rentz_back/.imp`, calculată față de checkout-ul principal. Alocarea respinge Windows TEMP și directoarele vecine care pot fi șterse.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    G["Git: surse și reguli"] -->|materializează| W["Workspace în .imp"]
-    W -->|execută| Q["Calificare nouă"]
+    accTitle: Calificare, dovezi și curățare
+    accDescr: Calificarea produce dovezi originale. Instrumentul de retenție verifică planul și recitește dovezile calificate înaintea eliminării datelor din carantină.
+    G["Revizie Git"] -->|materializează| W["Workspace"]
+    W -->|execută| Q["Calificare"]
     Q -->|produce| E["Dovezi originale"]
-    Q -->|produce| D["APK și WEB"]
+    Q -->|produce| D["APK și Web"]
     E -->|alimentează| R["Recitire RAG"]
     D -->|alimentează| R
-    R -->|autorizează| C["Inventar și curățare"]
+    R -->|permite eliminarea| C["Carantină verificată"]
 ```
 
 <details>
-<summary><strong>Legendă — ce protejează fiecare etapă</strong></summary>
+<summary><strong>Legendă — Calificare, dovezi și curățare</strong></summary>
 
-- **Workspace.** Materializează commitul fără a include build-uri în Git.
+- **Workspace.** Pregătește commitul pentru execuție în afara checkout-ului.
 - **Calificare.** Produce dovezi pe sursa fixată și bibliotecile declarate.
-- **Recitire.** Confruntă manifestele, receipt-urile și rapoartele originale înaintea curățării.
+- **Curățare.** Planul verificat mută în carantină datele regenerabile. Le elimină după recitirea dovezilor necesare.
 
 </details>
 

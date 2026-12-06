@@ -43,7 +43,10 @@ O regulă se verifică prin API-ul minim care îi observă efectul. Partida virt
 ## Oracol și control negativ
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Așteptări independente
+    accDescr: Rulează motorul real pe o stare legală și compară rezultatul cu o așteptare derivată independent din regulă.
     RULE[Regulă formală] -->|definește| EXPECTED[Așteptare independentă]
     FIXTURE[Stare legală] -->|exercită| API[API al motorului]
     API -->|produce| ACTUAL[Rezultat observat]
@@ -52,7 +55,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: modelul nu își votează corectitudinea</strong></summary>
+<summary><strong>Legendă — Așteptări independente</strong></summary>
 
 - Suma cumulativă, cardurile conservate și refuzul unei comenzi au proprietăți independente.
 - O medie de joc, o alegere a botului sau simplul acord cu aceeași funcție auxiliară nu justifică singure rezultatul așteptat.

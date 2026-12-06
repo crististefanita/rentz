@@ -36,7 +36,10 @@ Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. 
 - Când alegătorului îi mai rămâne un singur sub-joc, alegerea pe nevăzute este refuzată chiar dacă mâna este încă ascunsă; alegerea obișnuită rămâne disponibilă.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Închiderea unei mâini o singură dată
+    accDescr: Mutările legale duc la punctaj. Alegătorul se schimbă doar cât mai există alegeri; altfel partida se încheie.
     CHOOSE[Alegere] -->|angajează profilul| PLAY[Mutări legale]
     PLAY -->|atinge condiția terminală| SCORE[Închidere și scor]
     SCORE -->|mai sunt alegeri| NEXT[Următoarea mână]
@@ -45,7 +48,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: închiderea nu se repetă</strong></summary>
+<summary><strong>Legendă — Închiderea unei mâini o singură dată</strong></summary>
 
 - Închiderea adaugă o singură înregistrare și un singur delta de scor.
 - Distribuirea următoare este comandă distinctă; observația terminală păstrează numărul mâinii încheiate, fără a inventa o mână suplimentară.
@@ -99,7 +102,10 @@ Profilul de laborator acordă 300 de puncte câștigătorului. La mesele de 4–
 Alegerea pe nevăzute dublează premiile. Sesiunile cu profil istoric își păstrează punctajul la reluare.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Jucătorii eligibili în secvența Rentz
+    accDescr: După actualizarea ordinii de sosire, rangul cărții stabilește următorul jucător dintre cei care mai au cărți.
     CARD[Carte legală] -->|actualizează| FINISH[Locuri de sosire]
     FINISH -->|jocul continuă| EFFECT[Efectul rangului]
     EFFECT -->|as și cărți rămase| SAME[Același actor]
@@ -108,7 +114,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: eligibil înseamnă că mai are cărți</strong></summary>
+<summary><strong>Legendă — Jucătorii eligibili în secvența Rentz</strong></summary>
 
 - Actorul terminat nu primește mutare suplimentară de la as și nu este ținta săriturii.
 - Cu doi actori rămași, cartea minimă poate readuce tura la cel care a pus-o; condiția terminală are prioritate când ultimul loc este determinat.

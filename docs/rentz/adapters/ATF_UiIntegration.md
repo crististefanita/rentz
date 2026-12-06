@@ -16,17 +16,20 @@ Scorul detaliat are un singur prezentator de produs: `RentzScoreDetails`.
 | Istoric | Antetele Δ și Σ rămân fără două puncte. |
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    M[Rezultat confirmat din motor] -->|alimentează| S[RentzScoreContent]
-    S -->|furnizează| P[RentzScoreDetails: conținut comun]
-    P -->|alimentează| A[RentzHandDetails: adaptor Android]
-    P -->|alimentează| W[RentzTable: adaptor WEB]
+    accTitle: O singură proiecție a scorului pentru Android și Web
+    accDescr: Ambele adaptoare primesc rândurile confirmate din Rentz. Widgeturile Android și shell-ul Web le prezintă separat.
+    M[Scor confirmat] -->|alimentează| S[RentzScoreContent]
+    S -->|furnizează| P[RentzScoreDetails]
+    P -->|alimentează| A[RentzHandDetails]
+    P -->|alimentează| W[RentzTable]
     A -->|adaptează| N[Widgeturi native]
-    W -->|adaptează| B[Shell Browser comun]
+    W -->|adaptează| B[Shell Web]
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — O singură proiecție a scorului pentru Android și Web</strong></summary>
 
 - Motorul deține faptele confirmate; prezentatorul deține conținutul specific Rentz.
 - Adaptoarele primesc aceleași rânduri. Săgețile descriu fluxul datelor, nu o conversie între widgeturi Android și DOM.

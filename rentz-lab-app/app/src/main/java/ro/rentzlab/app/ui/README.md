@@ -16,7 +16,10 @@ Aplicația proiectează observația publică Rentz în renderer-ele `card-table-
 | [collection](collection/UiLists.java) | Liste ordonate și imutabile prin API-uri Java 8 disponibile pe Android-ul minim. |
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Randare comună și controlul local al comenzii
+    accDescr: Rendererul emite identitatea selecției. Permisul cadrului validează ruta și revizia curentă înainte de aplicarea comenzii Rentz.
     MODEL[Observație Rentz] -->|proiectează public| ADAPTER[Adaptor Rentz]
     ADAPTER -->|alimentează| SHARED[Renderer comun]
     SHARED -->|emite identitate| GUARD[Permis de cadru]
@@ -24,7 +27,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: desen comun, autoritate locală</strong></summary>
+<summary><strong>Legendă — Randare comună și controlul local al comenzii</strong></summary>
 
 - Rendererul trimite identitatea selectată.
 - Adaptorul verifică identitatea selectată printre mutările legale curente. Controlerul salvează starea înainte de a calcula pe o copie separată, iar navigarea sau suspendarea invalidează apelul anterior.

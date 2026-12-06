@@ -25,8 +25,9 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 - Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Calificarea și publicarea ediției Rentz
+    accTitle: Surse, dovezi și publicare
     accDescr: Componentele și APK-ul nativ de test furnizează dovezi. Verdictul RAG blochează buildul de produs sau permite semnarea și publicarea verificată.
     SOURCE[Snapshot identificat] -->|testează fără dispozitiv| CHECK[Componente și guvernanță]
     CHECK -->|construiește| ARTIFACT[APK izolat de test]
@@ -39,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: surse, dovezi și publicare</strong></summary>
+<summary><strong>Legendă — Surse, dovezi și publicare</strong></summary>
 
 - Tagul identifică sursa calificată a APK-ului.
 - Commitul editorial poate fi ulterior.
@@ -124,16 +125,19 @@ Runnerul păstrează **aceeași rezervare** în pregătire, execuție și restau
 
 ```mermaid
 stateDiagram-v2
+    accTitle: Rezervarea și recuperarea Android
+    accDescr: Același proprietar păstrează rezervarea în pregătire, testare și restaurare. Restaurarea incompletă trece la recuperare cu același proprietar.
+    state "Recuperare" as RECOVERY
     [*] --> PREPARE: rezervare exclusivă
     PREPARE --> TEST: backup verificat înainte de dezinstalare
     TEST --> RESTORE: succes sau eșec al testului
     RESTORE --> [*]: date și afișaj verificate, eliberare proprie
-    RESTORE --> Recuperare: restaurare incompletă
-    Recuperare --> RESTORE: același proprietar și backup intact
+    RESTORE --> RECOVERY: restaurare incompletă
+    RECOVERY --> RESTORE: același proprietar și backup intact
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Rezervarea și recuperarea Android</strong></summary>
 
 - PREPARE conservă pachetul izolat, TEST execută acceptanța, iar RESTORE verifică atât datele, cât și afișajul.
 - Săgețile numesc precondiția tranziției. Recuperarea păstrează proprietarul și copia originală până la închiderea verificată.
@@ -154,7 +158,10 @@ Poarta nativă cere amprentele transportului, oracolului și conservării, precu
 Retragerea este o operație explicită după publicare. Un raport local ori un link funcțional, luat separat, nu autorizează ștergerea.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Retragerea edițiilor vechi
+    accDescr: Verifică probele originale și descărcările curente, apoi reconfirmă dreptul de publicare sub rezervarea canalului înainte de retragerea edițiilor vechi.
     Q[Calificare originală: șapte porți] -->|fixează| E[Două Extent originale și octeții descărcați]
     E -->|condiționează| R[README remote și descărcări noi]
     R -->|precedă| L[Rezervarea comună de promovare]
@@ -165,7 +172,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Retragerea edițiilor vechi</strong></summary>
 
 - Calificarea originală descrie produsul publicat, iar verificarea curentă descrie canalul și uneltele retragerii.
 - Fiecare săgeată exprimă o precondiție. Numai confirmarea inventarului permite raportarea unei ediții drept retrasă.

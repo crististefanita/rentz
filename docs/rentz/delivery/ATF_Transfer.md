@@ -17,7 +17,10 @@ Proiectul nu copiază motorul Whist, algoritmul aplicației originale sau active
 ## Lecții aplicate
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Infrastructură comună și reguli ale jocului
+    accDescr: Consemnează certitudinea observației, dovedește regula independent și apoi adaptează la produs modelul verificat.
     OBS[Observație] -->|primește statut| CLAIM[Afirmație]
     CLAIM -->|definește| CASE[Componentă independentă]
     CASE -->|califică| MODEL[Model de domeniu]
@@ -25,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: infrastructura comună nu confirmă o regulă nouă</strong></summary>
+<summary><strong>Legendă — Infrastructură comună și reguli ale jocului</strong></summary>
 
 - Kitul și biblioteca păstrează comparația evaluată.
 - Regula și oracolul se definesc în noul domeniu; aceeași prezentare HTML nu implică aceeași legalitate sau aceeași semnificație a scorului.
@@ -80,7 +83,10 @@ Folosiți regulile Hold’em pentru a defini observația actorului și oracolul 
 - Arena locală invocă politica actorului din observația lui, cu seed și buget controlate.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Responsabilitatea fiecărei frontiere
+    accDescr: Regulile confirmate definesc motorul și oracolul. Arena compară politicile pe populații de distribuiri separate înaintea promovării.
     RULES[Reguli confirmate] -->|definesc| ENGINE[Motor și oracol independent]
     ENGINE -->|proiectează| VIEW[Observația actorului]
     VIEW -->|alimentează| POLICY[Politică și buget]
@@ -89,7 +95,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: fiecare frontieră are un contract propriu</strong></summary>
+<summary><strong>Legendă — Responsabilitatea fiecărei frontiere</strong></summary>
 
 - Motorul aplică regula; oracolul confruntă rezultatul.
 - Arena poate vedea distribuirea pentru replay, dar politica vede numai observația.

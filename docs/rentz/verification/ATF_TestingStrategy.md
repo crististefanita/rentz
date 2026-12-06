@@ -60,8 +60,9 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 ## Anatomia unui test auditabil
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: De la aserțiune la dovada rulării
+    accTitle: Cine decide și ce arată raportul
     accDescr: Valoarea observată și cea așteptată stabilesc verdictul. Runnerul îl consemnează, iar Extent îl prezintă.
     ACTION["Valoare observată"] -->|fundamentează| VERDICT["Verdictul cazului"]
     ORACLE["Valoare așteptată"] -->|fundamentează| VERDICT
@@ -70,7 +71,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — cine decide și ce arată raportul</strong></summary>
+<summary><strong>Legendă — Cine decide și ce arată raportul</strong></summary>
 
 - Datele controlate și acțiunea produc observația. Oracolul independent furnizează rezultatul așteptat.
 - Aserțiunea stabilește verdictul. Citește-l în XML-ul runnerului JVM sau în receipt-ul execuției Android, după tipul suitei.

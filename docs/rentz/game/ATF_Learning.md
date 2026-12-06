@@ -30,7 +30,10 @@ Hard folosește un buget explicit de lumi și tranziții. [Politica implicită](
 ## Informația permisă
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Distribuiri ipotetice și cărți private
+    accDescr: Dovezile publice restrâng distribuirile simulate. Cărțile adverse reale și seed-ul distribuției rămân la oracolul arenei.
     OBS[Mână proprie și evenimente publice] -->|impune restricții| KNOW[Memorie fezabilă]
     KNOW -->|construiește| WORLDS[Lumi ipotetice comune]
     WORLDS -->|compară alternative la orizontul declarat| ROLL[Continuări ale mâinii sau partidei]
@@ -39,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: lumi ipotetice, nu secrete ale mesei reale</strong></summary>
+<summary><strong>Legendă — Distribuiri ipotetice și cărți private</strong></summary>
 
 - Politica primește `Observation`, nu `RentzMatch`, generatorul sau fișierele arenei.
 - Simulatorul poate urmări consecințele unei distribuiri ipotetice; aceasta nu devine observație a cărților reale adverse.
@@ -67,7 +70,10 @@ Profilul de victorie încearcă și enumerarea la cel mult șase cărți necunos
 În ultima mână a partidei, dacă fiecare loc are cel mult două cărți și actorul are două mutări legale, Hard poate verifica distribuirea rămasă și toate răspunsurile legale. Pornește de la alegerea pe marjă și o schimbă numai când aceea nu garantează primul loc, iar alternativa câștigă fără egalitate în toate continuările. Motorul existent verifică obligația de culoare, câștigătorul levatei și scorul, inclusiv închiderea la captura țintei.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Dovada înaintea schimbării cărții
+    accDescr: Evaluează răspunsurile legale în distribuiri compatibile. Înlocuiește alegerea inițială doar dacă alternativa este demonstrată în bugetul rămas.
     BASE[Alegere pe marja mâinii] -->|declanșează| WORLDS[Distribuiri compatibile]
     WORLDS -->|constrâng| PLAYS[Răspunsuri legale]
     PLAYS -->|determină| RANK[Scor final pentru fiecare continuare]
@@ -76,7 +82,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă</strong></summary>
+<summary><strong>Legendă — Dovada înaintea schimbării cărții</strong></summary>
 
 - Dovada folosește bugetul rămas după căutare, cu un plafon de 4.096 tranziții.
 - Se aplică sub-jocurilor pe levate.
@@ -124,7 +130,10 @@ Aceeași colecție de lumi este folosită pentru toate alternativele dintr-o dec
 ## Orizontul întregii partide
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Continuări până la finalul partidei
+    accDescr: Restaurează totalurile publice și portofoliul rămas, apoi evaluează fiecare alternativă până la final cu același seed ipotetic.
     LEDGER[Rezultate publice imuabile] -->|refac totaluri și alegeri rămase| RESTORE[Stare ipotetică validată]
     SAMPLE[Mână proprie și lume fezabilă] -->|furnizează distribuirea curentă| RESTORE
     RESTORE -->|aplică alternativa și evenimentele publice| FUTURE[Continuare tactică până la terminare]
@@ -133,7 +142,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: alegerea consumă o resursă viitoare, fără acces la viitorul real</strong></summary>
+<summary><strong>Legendă — Continuări până la finalul partidei</strong></summary>
 
 - `fromPublicProgress` validează rotația, portofoliul, fondul, alocarea pe locuri și cumulul din registrul public.
 - `FullMatchRollout.restore` confruntă totalurile și rejucarea mâinii curente.
@@ -157,7 +166,10 @@ flowchart LR
 ## Buget și comparabilitate
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Plafoane egale și lucru efectiv
+    accDescr: Păstrează numai loturile complete pentru toate alternativele. Oprește simetric și folosește tactica explicită dacă niciun lot nu este complet.
     LIMIT[Plafoane declarate] -->|limitează tranzițiile| BATCH[O lume comună tuturor alternativelor]
     BATCH -->|confirmă toate continuările| COMMIT[Estimări comparabile]
     BATCH -->|refuză lotul incomplet| STOP[Oprire simetrică]
@@ -166,7 +178,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: aceeași limită nu înseamnă același lucru consumat</strong></summary>
+<summary><strong>Legendă — Plafoane egale și lucru efectiv</strong></summary>
 
 - `RolloutBudget` numără alegerea, rejucarea publică și tranzițiile înainte din continuare.
 - Sampling-ul, alocarea obiectelor și timpul procesorului nu sunt unități ale acestui plafon; duratele măsurate rămân vizibile separat.
@@ -185,7 +197,10 @@ flowchart LR
 ## Îmbunătățire și evaluare
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Fixarea candidatului înaintea evaluării
+    accDescr: Distribuirile de dezvoltare orientează regresiile mici. Evaluează candidatul fixat pe distribuiri noi, urmărite de registrul de expunere.
     DEV[Distribuiri de dezvoltare] -->|localizează pierderea| QUESTION[Întrebare despre o decizie]
     QUESTION -->|restrânge| CASE[Regresie mică]
     CASE -->|califică| FREEZE[Surse și protocol înghețate]
@@ -194,7 +209,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: evaluarea nouă nu ajustează retrospectiv candidatul</strong></summary>
+<summary><strong>Legendă — Fixarea candidatului înaintea evaluării</strong></summary>
 
 - Registrul înregistrează expunerea înaintea rulării, inclusiv în caz de întrerupere.
 - Modificarea candidatului sau numelui directorului nu redeschide distribuirile deja văzute; ele rămân disponibile pentru diagnostic, cu rolul original păstrat.
@@ -268,7 +283,10 @@ Poarta compară scorul fiecărui braț și suma adversarilor cu limitele conserv
 Limitele elimină scorurile imposibile ca magnitudine; auditul tranzițiilor rămâne dovada rezultatului efectiv.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Admiterea din intrări de încredere
+    accDescr: Contextul de încredere stabilește identitatea așteptată. Perechile complete permit recalcularea evaluării și decizia de admitere.
     EXPECTED[Context de încredere] -->|confruntă| ID[Identitatea declarației]
     RESULT[Rezultat primit] -->|furnizează| ID
     ID -->|admite| PAIRS[Populație completă de perechi]
@@ -277,7 +295,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: identitatea așteptată nu se recapturează din rezultat</strong></summary>
+<summary><strong>Legendă — Admiterea din intrări de încredere</strong></summary>
 
 - [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
 - Rezultatul nu furnizează propriul reper de acceptare.
@@ -344,7 +362,10 @@ O partidă offline sau un rezultat injectat nu se raportează ca joc prin interf
 ## Separarea mecanismelor și refactorizarea sigură
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Frontierele evaluării pereche
+    accDescr: Restaurează progresul public, simulează distribuiri comune, agregă loturile complete și compară politicile în evaluări pereche.
     LEDGER[Registru public] -->|validează| RESTORE[Progres restaurat]
     RESTORE -->|alimentează| MATCH[Tranziții de joc]
     MATCH -->|simulează| WORLDS[Lumi comune]
@@ -353,7 +374,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: fiecare etapă deține un motiv distinct de schimbare</strong></summary>
+<summary><strong>Legendă — Frontierele evaluării pereche</strong></summary>
 
 - Progresul public validează programul și profilul.
 - Continuarea jocului și resursele de căutare au responsabilități separate.

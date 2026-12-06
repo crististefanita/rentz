@@ -35,7 +35,10 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 ## Arhitectura ATF
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Dependențele aplicației și ale testelor
+    accDescr: Android și Web folosesc același motor Rentz. Fiecare are propriul renderer. ATF verifică motorul și ambele adaptoare.
     APP["Aplicație Android"] -->|apelează| CORE["Motor Rentz"]
     APP -->|integrează| UI["Bibliotecă UI"]
     WEB["Adaptor browser"] -->|apelează aceeași sesiune| CORE
@@ -47,7 +50,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — dependențele aplicației și ale testelor</strong></summary>
+<summary><strong>Legendă — Dependențele aplicației și ale testelor</strong></summary>
 
 - **Aplicație Android.** Traduce comenzile utilizatorului și gestionează sesiunea și profilul. Biblioteca UI comună furnizează componentele vizuale.
 - **Adaptor browser.** Conectează pagina locală la aceeași sesiune Java, proiectează numai informația publică și păstrează profilul în stocarea locală a browserului.
@@ -72,7 +75,10 @@ flowchart LR
 ## Verificare și livrare
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: De la sursă la livrare
+    accDescr: Poarta de release confruntă probele de componentă, verificarea nativă și APK-ul semnat înaintea publicării.
     SRC["Sursa fixată"] -->|rulează| COMP["Componente"]
     SRC -->|rulează| AND["Android nativ"]
     COMP -->|atestă| RAG["RAG"]
@@ -82,7 +88,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — de la sursă la livrare</strong></summary>
+<summary><strong>Legendă — De la sursă la livrare</strong></summary>
 
 - **Componente.** Maven și Android JVM verifică motorul, prezentarea, persistența și contractele ATF în staging.
 - **Android nativ.** Traseul dispozitivului confirmă jocul, reluarea și afișarea, cu dovezi capturate la pașii verificați.

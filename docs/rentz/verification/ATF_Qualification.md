@@ -5,7 +5,10 @@
 O bibliotecă publicată, un proces încheiat și un HTML prezent au identități distincte de acceptanța produsului. Calificarea leagă intrările înghețate, populația selectată și rezultatele observate; un rezultat al altui consumator nu este acceptanță locală.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Identitate și comportament
+    accDescr: Verifică proveniența binară înainte de rularea populației de componente selectate și de reconcilierea dovezilor.
     PAIR[Perechi JAR și POM] -->|verifică proveniența| GATE[Poartă binară]
     POLICY[Colecție explicită] -->|selectează populația| SNAP[Snapshot de sursă]
     GATE -->|alimentează classpath-ul| SNAP
@@ -14,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: identitatea și comportamentul sunt verificări complementare</strong></summary>
+<summary><strong>Legendă — Identitate și comportament</strong></summary>
 
 - Hash-ul identifică octeții declarați, nu demonstrează singur corectitudinea sau autenticitatea producătorului.
 - Probele de comportament rulează clasele din JAR-ul efectiv, iar documentele și rezultatele istorice rămân legate de execuția lor originală.
@@ -116,14 +119,17 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 Un import explicit are prioritate față de importurile cu wildcard. Dacă markerul simplu rămâne ambiguu între pachete necunoscute, declarați importul explicit sau numele calificat; existența unui marker în altă clasă nu autorizează metoda legată.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Declarație și execuție
+    accDescr: O declarație din sursă intră într-o colecție. JUnit furnizează populația observată și rezultatele rulării.
     SOURCE[Sursă Java] -->|identifică| DECL[Declarație eligibilă]
     DECL -->|intră în| SELECT[Colecție selectată]
     SELECT -->|execută prin JUnit| RECEIPT[Rezultat și populație]
 ```
 
 <details>
-<summary><strong>Legendă: declarația nu este rezultat de execuție</strong></summary>
+<summary><strong>Legendă — Declarație și execuție</strong></summary>
 
 - Catalogul verifică prima relație.
 - JUnit descoperă testele, iar lansatorul verifică populația și rezultatele selecției. O declarație necesită în continuare dovezi despre execuție, rezolvarea parametrilor și fidelitatea față de produsul original.
@@ -190,7 +196,10 @@ Lansatorul transmite rădăcina originală explicit. Linkurile interne se verifi
 [Inventarul classpath-ului](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) păstrează ordinea intrărilor și hash-ul fiecărui JAR, fiecărei clase și resurse din directoare. Schimbarea datei unui fișier nu schimbă identitatea octeților; adăugarea și ștergerea sunt schimbări de populație.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Octeții runtime-ului calificat
+    accDescr: Manifestul confruntă classpath-ul înainte și după planul de teste. Descriptorul identifică runtime-ul executat prin această atestare.
     BEFORE[Classpath înainte de teste] -->|fixează| MANIFEST[Inventar de octeți]
     TESTS[Plan JUnit] -->|verifică la final| MANIFEST
     MANIFEST -->|sigilează| PROOF[Atestare și descriptor]
@@ -198,7 +207,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: descriptorul păstrează octeții calificați, nu îi redefinește</strong></summary>
+<summary><strong>Legendă — Octeții runtime-ului calificat</strong></summary>
 
 - [Listenerul](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
 - Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.

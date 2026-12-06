@@ -5,7 +5,10 @@
 Rentz consumă biblioteca comună de guvernanță în format binar. Mecanismele comune inspectează dovezile; politicile locale stabilesc ce trebuie să demonstreze Rentz. Testele JUnit originale rămân autoritatea acceptanței.
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Responsabilități și dovezi
+    accDescr: JUnit aplică politica proiectului prin Governance Kit. Diagnosticele și dovezile rămân legate de execuție.
     Policy["Politică locală"] -->|selectează| Gate["Poartă JUnit"]
     Source["Fișiere proiect"] -->|furnizează| Gate
     Gate -->|deleagă| Library["JAR guvernanță"]
@@ -14,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — responsabilități și dovezi</strong></summary>
+<summary><strong>Legendă — Responsabilități și dovezi</strong></summary>
 
 - **Politica locală** definește rădăcinile surselor, variantele de build, numele nivelurilor și proprietarii documentelor.
 - **JAR-ul de guvernanță** deține admiterea canonică, parsarea sintactică, verificările documentelor și ale distribuției fizice.

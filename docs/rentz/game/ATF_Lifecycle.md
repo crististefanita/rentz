@@ -15,7 +15,10 @@ O activitate poate fi suspendată sau înlocuită în timp ce AI-ul calculează.
 ## De la comandă la rezultat
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Salvarea rezultatului din fundal
+    accDescr: Calculul de fundal lucrează pe o copie. Rezultatul se adoptă după validarea proprietarului și reviziei curente și după înlocuirea checkpointului.
     HUMAN[Comandă umană] -->|validează pe copie| CHECKPOINT[Checkpoint durabil]
     CHECKPOINT -->|afișează actorul| FRAME[Cadru de masă]
     FRAME -->|după pauza de tură| WORK[O tură AI pe copie]
@@ -25,7 +28,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: worker-ul nu salvează și nu mută sesiunea activă</strong></summary>
+<summary><strong>Legendă — Salvarea rezultatului din fundal</strong></summary>
 
 - Comanda umană se salvează înaintea următorului cadru.
 - Worker-ul reconstruiește o copie din `GameSession.Saved`, iar livrarea autorizată salvează o singură tură și adoptă rezultatul.

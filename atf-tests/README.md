@@ -7,7 +7,10 @@ Modulul specializează integrarea ATF pentru regulile Rentz. Citește profilul t
 ## Flux
 
 ```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
+    accTitle: Verdictul precede publicarea
+    accDescr: Componenta verifică comportamentul, Test Kit înregistrează comparația, iar Reporting prezintă verdictul consemnat.
     TEST[Componentă Rentz] -->|evaluează prin| KIT[Test Kit]
     KIT -->|păstrează| CHECK[Comparații și verdict]
     CHECK -->|adaptează| PUB[Publicator Rentz]
@@ -15,7 +18,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă: verdictul precede publicarea</strong></summary>
+<summary><strong>Legendă — Verdictul precede publicarea</strong></summary>
 
 - Test Kit păstrează rezultatul comparației efective.
 - Publicatorul mapează fazele și valorile către API-ul bibliotecii, fără să reevalueze regula sau să implementeze un renderer.

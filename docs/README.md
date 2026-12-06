@@ -15,6 +15,8 @@ Pornește de la regula, schimbarea sau ediția pe care o verifici. [Indexul Rent
 | Auditezi o rulare sau o ediție | [Calificare offline](rentz/verification/ATF_Qualification.md) · [Proces de release](rentz/delivery/ATF_Release.md) · [Catalogul edițiilor](../release/README.md) |
 | Întreții proiectul | [Standardul documentației](rentz/verification/ATF_Documentation.md) · [Infrastructură](rentz/delivery/ATF_Infrastructure.md) · [Retenție](rentz/delivery/ATF_Retention.md) · [Transfer](rentz/delivery/ATF_Transfer.md) |
 
+Pe un ecran îngust, deschide **Legenda** de sub diagramă pentru relațiile descrise în text. Pentru desen, folosește **Open dialog** și comenzile de zoom din GitHub.
+
 ## Indici pe responsabilități
 
 - [Guvernanță](governance/README.md)
