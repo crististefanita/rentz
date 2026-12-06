@@ -1,135 +1,144 @@
-# Inventarul infrastructurii și spațiile de lucru
+# Infrastructure inventory and workspaces
 
 ## Contract
 
-[Registrul infrastructurii](../../../config/infrastructure-workspaces.json) declară checkout-urile, directoarele sursei, colecțiile externe și tipurile de workspace. Un nume care pare ATF nu este o înregistrare; o zonă de lucru cere identitate, responsabil și scop verificabile.
+The [infrastructure register](../../../config/infrastructure-workspaces.json) declares checkouts, source roots, external collections and workspace types. Each workspace needs a verifiable identity, owner and purpose.
 
-Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
+Launch the infrastructure tools from PowerShell 7.
 
-| Zonă | Rol și limită |
+| Area | Role and boundary |
 |---|---|
-| Grupul checkout-urilor | Numai proiectele ATF declarate în registru; nu primește staging sau rezultate. |
-| Sursa Rentz | Modulele, configurația, documentația și scripturile declarate. |
-| Depozitul extern | `rentz_back/.imp` lângă grupul checkout-urilor. Git identifică checkout-ul principal, astfel încât toate worktree-urile folosesc aceeași rădăcină permanentă. `RENTZ_DATA_ROOT` poate selecta numai această rădăcină sau un descendent al ei. |
-| `distribution` | Artefacte publicate și dovezi de verificare a descărcării; conținutul se păstrează ca livrare externă și nu este workspace de build. |
-| `infrastructure/workspaces` | Copii de compilare și fixture-uri cu descriptor `.atf-workspace.json`; identitatea directorului trebuie să coincidă cu descriptorul. |
-| `.atf-signing` în checkout-ul principal | Cheia persistentă Rentz și credențiala DPAPI. Directorul are ACL privat, este ignorat de Git și rămâne la locul lui când curățăm datele generate. |
-| `infrastructure/cache` | Dependențe reutilizabile; nu este sursă și nu devine rezultat de testare. |
-| `infrastructure/governance` | Rezultate imuabile ale guvernanței, inclusiv proba negativă înaintea curățării. |
-| `validation` | Probe de preflight, verificări de documentație și fixture-uri de validare păstrate pentru audit; sunt în afara sursei și nu sunt șterse automat. |
+| Checkout group | Holds the ATF projects declared in the register. Staging and results belong outside it. |
+| Rentz source | Declared modules, configuration, documentation and scripts. |
+| External data store | `rentz_back/.imp` next to the checkout group. Git identifies the primary checkout so all worktrees resolve the same root. `RENTZ_DATA_ROOT` selects that root or a descendant. |
+| `distribution` | Published artifacts and download receipts. This directory holds delivered files. |
+| `infrastructure/workspaces` | Build copies and fixtures with an `.atf-workspace.json` descriptor that must match the directory identity. |
+| `.atf-signing` in the primary checkout | Persistent Rentz signing key and DPAPI credential. The directory uses private ACLs, is ignored by Git and is retained during build cleanup. |
+| `infrastructure/cache` | Reusable dependencies, separate from source and test results. |
+| `infrastructure/governance` | Immutable governance results, including the negative proof before cleanup. |
+| `validation` | External preflight evidence, documentation checks and audit fixtures retained for review. |
 
-## Creare și verificare
+<a id="creare-și-verificare"></a>
 
-[Allocatorul](../../../scripts/InfrastructureWorkspaces.psm1) validează categoria și limitele fizice înainte de creare. O rădăcină care traversează un link este refuzată; depozitul nu poate fi în sursă sau în directorul temporar al sistemului.
+## Allocation and checks
 
-[Testul live](../../../scripts/test-infrastructure-governance.ps1) inventariază directoarele declarate, descriptorii și toate scripturile PowerShell descoperite în sursă. Familia istorică de compilare interzisă este verificată separat în directorul temporar al sistemului; testul nu declară că toate directoarele Windows sau ale altor aplicații aparțin ATF.
+The [allocator](../../../scripts/InfrastructureWorkspaces.psm1) validates category and physical boundaries before creation. It rejects linked roots, locations inside source and locations in system TEMP.
 
-| Poartă | Comportament |
+The [live check](../../../scripts/test-infrastructure-governance.ps1) inventories declared directories, descriptors and discovered PowerShell scripts. It separately checks the prohibited legacy build family in system TEMP. Other Windows directories and applications have separate owners.
+
+| Gate | Behavior |
 |---|---|
-| Lucru în curs | Schimbările și verificările se fac într-un worktree dedicat. Checkout-ul `main` primește integrarea după revizuirea rezultatului. |
-| Lansatoare active | Componentele, build-ul Android, arena și sanity-ul nativ refuză execuția dacă inventarul are abateri. |
-| Destinație de produs | Trebuie să fie într-o colecție declarată din depozitul extern, fără ieșire prin linkuri. |
-| Cache de build | Se creează sub `infrastructure/cache`; seeding-ul nu mută și nu rescrie dovezile istorice. |
-| JVM de componente | Directorul temporar al procesului este în workspace-ul înregistrat, separat de sursa live. |
-| Colecții offline | [Selectorul](../../../scripts/TestCollections.psm1) citește registrul, iar lansatorul confruntă populația executată cu cea selectată; [calificarea](../verification/ATF_Qualification.md) separă Maven, Android JVM și controalele PowerShell. |
-| Android JVM | [Lansatorul dedicat](../../../scripts/test-rentz-android-jvm.ps1) copiază sursa calificării în workspace Android; nu produce APK și nu rezervă dispozitiv. |
-| Browser | [Compilarea paginii](../../../atf-ui-browser/Build-RentzPages.ps1) și [componentele adaptorului](../../../atf-ui-browser/Test-RentzBrowserComponents.ps1) au intrări explicite în registru. Snapshot-ul componentelor include `atf-ui-browser`, iar toate rădăcinile Java, inclusiv compilatorul TeaVM și probele CLI, rămân în inventarul de surse și sub limita de opt fișiere pe pachet. |
-| Calibrarea realizărilor | [Lansatorul offline](../../../scripts/run-achievement-calibration.ps1) folosește catalogul și simulatorul compilate într-o rulare Android JVM admisă. Cronologia și statisticile partidelor se scriu în colecția `learning`. |
+| Work in progress | Changes and checks stay in a dedicated checkout or worktree. Integrate into `main` after review. |
+| Active launchers | Components, Android build, arena and native sanity reject an invalid inventory. |
+| Product destination | Must belong to a declared external collection and stay inside its physical boundary. |
+| Build cache | Lives under `infrastructure/cache`. Seeding leaves historical evidence at its recorded location. |
+| Component JVM | The process uses scratch inside the registered workspace and apart from live source. |
+| Offline collections | The [selector](../../../scripts/TestCollections.psm1) reads the registry. The launcher checks the executed population. [Qualification](../verification/ATF_Qualification.md) distinguishes Maven, Android JVM and PowerShell controls. |
+| Android JVM | The [dedicated launcher](../../../scripts/test-rentz-android-jvm.ps1) copies the qualified source into an Android workspace for local tests. |
+| Browser | The [page build](../../../atf-ui-browser/Build-RentzPages.ps1) and [adapter components](../../../atf-ui-browser/Test-RentzBrowserComponents.ps1) have registered entries. The component snapshot includes `atf-ui-browser`, with TeaVM Java roots and CLI checks subject to source inventory and package limits. |
+| Achievement calibration | The [offline launcher](../../../scripts/run-achievement-calibration.ps1) uses the catalog and simulator compiled in an admitted Android JVM run. It writes timelines and match statistics to the `learning` collection. |
 
-## Inventarul documentației
+## Documentation inventory
 
-[Politica documentară](../../../config/documentation-policy.json) declară rădăcinile și indexurile active. [Contractul executabil](../../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) verifică documentele neclasificate, reapariția arhivelor retrase și rutele modulelor către lansatoare și colecții înregistrate.
+The [documentation policy](../../../config/documentation-policy.json) declares active roots and indexes. The [executable contract](../../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) checks classification, reintroduced archives and module routes to registered launchers and collections.
 
-| Frontieră | Responsabilitate |
+| Boundary | Responsibility |
 |---|---|
-| Corpus înghețat | Producătorul componentelor copiază întregul `docs` și README-urile modulelor. |
-| Ghid activ | Stil, legături, scheme și afirmații confruntate cu sursa; rezultatele unei rulări rămân externe. |
-| Istoric Git | Materialele retrase se consultă la revizia care le conține. Dovezile unei ediții rămân indexate în manifestul ei. |
-| Retenție | Dovezile externe nu se mută implicit, iar eliminarea cere revizuire explicită. |
+| Pinned corpus | The component producer copies `docs` and module READMEs. |
+| Active guide | Verify style, links, diagrams and claims against source. Run results belong in the external store. |
+| Git history | Read retired material at the revision that contains it. The edition manifest indexes published evidence. |
+| Retention | External evidence stays at its recorded location until a reviewed operation approves removal or movement. |
 
-## Rolurile scripturilor și citirea TEMP
+<a id="rolurile-scripturilor-și-citirea-temp"></a>
 
-- Descoperirea recursivă nu se limitează la lista producătorilor sau la directorul `scripts`; un script nou, inclusiv unul fără alocări, cere rol explicit în registru.
-- Directoarele generate Maven/Gradle și metadatele checkout-ului au limite separate; un pachet de sursă numit `target` nu este exclus implicit.
-- Inventarul refuză linkurile întâlnite fără a le urma.
+## Script roles and TEMP reads
 
-| Declarație | Verificare |
+- Recursive discovery covers PowerShell entry points beyond the producers list and `scripts` directory. Every new script needs a declared role.
+- Generated Maven and Gradle paths and checkout metadata have distinct boundaries. A source package named `target` remains in scope.
+- The inventory rejects links without traversing them.
+
+| Declaration | Check |
 |---|---|
-| `producerScripts` | Script existent și analizabil; accesul direct la TEMP/TMP, API-urile temporare și numele de mediu neclarificate sunt refuzate. |
-| `reviewedTempReaders` | Cale, rol, funcții și motiv explicite pentru citirea frontierei TEMP. Excepția nu se transmite automat unei funcții noi din același fișier. |
-| Nume de mediu constant | O setare fără legătură cu TEMP rămâne permisă; o buclă peste o listă constantă cere nume netemporare și variabilă nereatribuită. |
-| Script fără rol sau declarație fără fișier | Refuz; lista nu poate ascunde un punct de intrare nou sau o intrare rămasă fără sursă. |
+| `producerScripts` | Declared script must exist and be analyzable. Direct TEMP/TMP access, temporary APIs and ambiguous environment names are rejected. |
+| `reviewedTempReaders` | Name the path, role, allowed functions and reason for reading TEMP. Adding a function needs its own review. |
+| Constant environment name | Non-temporary settings are allowed. A loop over a constant list requires non-temporary names and no reassignment of its variable. |
+| Unregistered or missing script | Reject a new entry point without a role or a declaration without source. |
 
-[Controalele cu fixture-uri](../../../atf-tests/tools/test-workspace-governance.ps1) confruntă omisiunile inventarului, API-ul de mediu, citirile legitime, funcțiile neaprobate și linkurile imbricate. Lansatorul standard al componentelor le rulează înaintea Maven; eșecul oprește rularea și păstrează diagnosticul extern.
+[Fixture controls](../../../atf-tests/tools/test-workspace-governance.ps1) cover omissions, environment APIs, permitted reads, unapproved functions and nested links. The component launcher runs them before Maven. A failure stops execution and retains an external diagnostic.
 
-- **Fixture Git.** Worktree-ul imbricat are o rădăcină compactă în spațiul înregistrat. Crearea metadatelor și materializarea commitului sunt separate pentru limita internă `GIT_DIR` din versiunile mai vechi de Git for Windows. [Git for Windows](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
-- **Cale lungă.** Comenzile necesare primesc `core.longpaths=true` local procesului. Proba verifică octeții unui fișier a cărui cale depășește 260 de caractere, rădăcina comună a datelor și locația semnării cu o rădăcină de artefacte configurată.
+- **Git fixture.** A nested worktree has a short root within the registered workspace. The fixture separates metadata creation from checkout materialization for the older Windows `GIT_DIR` limit. [Git for Windows](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
+- **Long paths.** Relevant commands set `core.longpaths=true` for their own process. The fixture verifies bytes above 260 characters, the common data root and signing location under a configured artifact boundary.
 
-Analiza AST protejează formele declarate și recunoscute, nu reprezintă un sandbox pentru orice cod dinamic. Destinația fizică, proprietarul și verificarea la momentul scrierii rămân contracte obligatorii; motivul unei citiri TEMP nu autorizează alocarea în acel director.
+AST analysis checks declared and recognized forms. Physical destination, ownership and the write-time check also apply. A declared TEMP read does not authorize creating a workspace there.
 
-## Curățare și probe
+<a id="curățare-și-probe"></a>
 
-Sursa păstrează numai intrările întreținute: cod, configurație, documentație și biblioteci declarate. Datele generate, inclusiv un director istoric `.atf-data`, nu se reintroduc în checkout; allocatorul comun direcționează toate worktree-urile către depozitul extern. [Proba de inventar](../../../atf-tests/tools/test-workspace-governance.ps1) verifică refuzul directorului istoric și revenirea aceluiași inventar după eliminare.
+## Cleanup and checks
 
-| Intrare de semnare | Contract |
+Source contains maintained inputs, including code, configuration, documentation and declared libraries. The allocator sends generated data outside the checkout. The [inventory check](../../../atf-tests/tools/test-workspace-governance.ps1) rejects the historical `.atf-data` directory and verifies that the accepted inventory returns after removal.
+
+| Signing input | Contract |
 |---|---|
-| `rentz-release.p12` | Cheia persistentă din `.atf-signing`; nu se regenerează la curățarea build-urilor. |
-| `password.dpapi` | Credențiala necesară folosirii cheii existente. |
-| `identity.json` | Alias, locații și amprenta certificatului; build-ul compară semnătura APK-ului cu identitatea declarată. |
-| Copie de recuperare | Aceiași octeți esențiali; o identitate istorică se arhivează separat de cheia activă. |
-| Export DER și loguri | Ieșiri regenerate în rularea externă, apoi retrase. |
+| `rentz-release.p12` | Persistent key in `.atf-signing`. Keep it during build cleanup. |
+| `password.dpapi` | Credential that opens the existing key. |
+| `identity.json` | Alias, locations and certificate digest used to check the APK signature. |
+| Recovery copy | Same essential bytes. Archive historical identities separately from the active key. |
+| DER export and logs | Regenerable external run outputs, removed under retention policy. |
 
-1. Rulați testul pe starea reală și păstrați rezultatul eșuat înaintea ștergerii.
-2. Identificați proprietarul, conținutul, referințele active și căile absolute; nu ștergeți prin wildcard sau după nume aproximativ.
-3. Eliminați numai țintele autorizate și validate. Un director gol se elimină fără ștergere recursivă; apariția unui fișier nou oprește operația.
-4. Rulați aceleași criterii și controalele negative, apoi păstrați rezultatul trecut.
+1. Run the check on actual state and retain the failing result before cleanup.
+2. Identify owner, contents, live references and absolute paths.
+3. Remove authorized, validated targets. Use non-recursive removal for an empty directory and stop if a new file appears.
+4. Rerun the same positive and negative checks and retain the passing result.
 
-Copiile istorice indicate de receipt-uri nu se rebotează și nu se șterg în masă pentru a obține verde. Datele și procesele altui proprietar se păstrează; restricția unei familii vechi nu este o permisiune de a curăța întregul director temporar.
+Keep the original paths recorded by historical receipts. Other owners' data and processes remain outside the cleanup boundary.
 
-- Regresia și buildul Android compilează în `infrastructure/workspaces`. Un `target` dintr-un astfel de spațiu poate conține clase pe care se bazează classpath-ul atestat al raportului sau al probei Android. Înainte de retragere, verificați receiptele, runtime-ul, worktree-urile Git și semnarea. [Retenția cache-urilor și a fixture-urilor](#retenția-cache-urilor-și-a-fixture-urilor)
+- Regression and Android builds compile in `infrastructure/workspaces`. A `target` may hold classes from an attested report or Android runtime. Check receipts, runtimes, Git worktrees and signing before retirement. [Cache and fixture retention](#retenția-cache-urilor-și-a-fixture-urilor)
+- The RAG launcher uses `java-scratch` under the run directory. It attempts cleanup on exit and writes `scratch-cleanup.json`, with its own status even if evaluation fails. [RAG launcher](../../../scripts/run-release-rag.ps1) · [Runtime controls](../../../atf-tests/tools/test-qualified-runtime.ps1)
 
-- Lansatorul RAG alocă JVM-ului `java-scratch` în directorul rulării. La ieșire încearcă să elimine acest director și scrie `scratch-cleanup.json`, inclusiv dacă evaluatorul eșuează. Rezultatul curățării are propriul statut. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Controalele runtime](../../../atf-tests/tools/test-qualified-runtime.ps1)
+<a id="verificare-după-curățare"></a>
 
-### Verificare după curățare
+### Recheck after cleanup
 
-Reluați RAG din worktree-ul commitului calificat, cu receiptele originale de componente, de build și de acceptanță nativă. Confirmați din nou porțile Extent pentru componente și Android, apoi verificați README-ul remote cu o descărcare autentificată proaspătă. O ediție deja publicată își păstrează manifestul și dovezile inițiale. [Porțile release-ului](ATF_Release.md#ordinea-calificării-android-curente)
+Rerun RAG from the qualified commit with original component, build and native receipts. Reconfirm component and Android Extent gates, then verify the remote README with a fresh authenticated download. A published edition retains its original manifest and evidence. [Release gates](ATF_Release.md#ordinea-calificării-android-curente)
 
-### Inventarul țintelor Maven
+### Maven target inventory
 
-- Furnizați căile exacte `target`, rădăcinile receiptelelor, comenzile proceselor active și căile worktree-urilor Git. Pentru țintele dintr-un workspace înregistrat, furnizați și rădăcina workspace-ului prin `WorkspaceByTarget`.
-- `KEEP` indică o dependență, dovezi aflate în țintă sau un perimetru incomplet. `REVIEW` înseamnă că inventarul a terminat scanarea fără o dependență observată.
-- Operatorul verifică din nou căile, referințele și procesele imediat înainte de ștergere. Salvează inventarul și rezultatul curățării cu rularea. [Inventarul read-only](../../../scripts/BuildRetention.psm1) · [Controalele](../../../atf-tests/tools/test-workspace-governance.ps1)
+- Supply exact `target` paths, evidence roots, active process commands and Git worktrees. For a registered workspace also give its root through `WorkspaceByTarget`.
+- `KEEP` means a dependency, evidence in the target or incomplete scope. `REVIEW` means the inventory finished without finding a dependency.
+- Recheck paths, references and processes before deletion. Retain the inventory and cleanup result with the run. [Read-only inventory](../../../scripts/BuildRetention.psm1) · [Controls](../../../atf-tests/tools/test-workspace-governance.ps1)
 
-### Retenția cache-urilor și a fixture-urilor
+<a id="retenția-cache-urilor-și-a-fixture-urilor"></a>
 
-Controlul runtime păstrează identitatea fixture-ului, ieșirea sintetică și cache-urile create pentru aceeași rulare. Inventarul tratează aceste căi ca un grup. O referință externă către orice cale păstrează grupul întreg.
+### Cache and fixture retention
 
-Fișierele cu extensia APK sunt păstrate. Singurele excepții sunt fișierele de text din probele de descărcare, identificate prin poziția în fixture și prin SHA-256 cunoscut.
+The runtime control groups fixture identity, synthetic output and caches from the same run. An external reference to any path retains the entire group.
 
-| Verdict | Criteriu |
+Files with an APK extension are retained. The download checks use a narrow exception for text fixtures identified by position and a known SHA-256.
+
+| Verdict | Criterion |
 |---|---|
-| `REGENERABLE` | Receipt de control trecut, descriptor valid, fișiere inventariate și absența referințelor în perimetrul declarat. |
-| `KEEP` | Referință din dovezi, proces, worktree, cache reutilizabil, binar semnat, cale legată sau scanare incompletă. |
+| `REGENERABLE` | Accepted control receipt, valid descriptor, inventoried files and no references in declared scope. |
+| `KEEP` | Evidence reference, process, worktree, reusable cache, signed binary, linked path or incomplete scan. |
 
-Furnizați rădăcinile care conțin receiptele, capturile, rapoartele și descriptorii stagiilor active. Păstrați fișierul planului într-un director de audit din afara rădăcinilor scanate.
+Supply roots containing receipts, captures, reports and descriptors of active stages. Keep the plan in a separate audit directory.
 
-```powershell
+~~~powershell
 .\scripts\run-runtime-retention.ps1 -ControlReceipt $controls -EvidenceRoot $evidenceRoots -PlanFile $plan
 .\scripts\run-runtime-retention.ps1 -Apply -PlanFile $plan -RunRoot $audit -VerifyEvidence $readQualifiedRag
-```
+~~~
 
-- Lansatorul recitește procesele, worktree-urile și dependențele. Compară hash-ul receipt-ului și inventarul pe fiecare cale înainte de mutare.
-- Mutarea în carantină păstrează o hartă explicită a căilor. O recitire eșuată readuce directoarele la locațiile inițiale. Jurnalul indică și căile a căror restaurare a fost blocată.
-- `$readQualifiedRag` recitește aceleași dovezi și întoarce `$true` după confirmarea celor două porți Extent. Un verdict `VERIFIED` permite retragerea carantinei. [Recitirea release-ului](#verificare-după-curățare) · [Probe offline](../../../atf-tests/tools/test-runtime-retention.ps1)
+- The launcher rereads processes, worktrees and dependencies. It compares the receipt hash and inventories before moving files.
+- Quarantine records an explicit mapping. A failed verification restores original locations, with each blocked restore recorded separately.
+- `$readQualifiedRag` rereads the same evidence and returns `$true` after both Extent gates pass. `VERIFIED` allows quarantine retirement. [Release recheck](#verificare-după-curățare) · [Offline tests](../../../atf-tests/tools/test-runtime-retention.ps1)
 
-## Dosarul selectat al livrării
+## Selected delivery dossier
 
-Directorul `release` păstrează catalogul, documentele ediției active și manifestele cu digesturi. APK-ul și checksum-ul verificat se descarcă în `distribution/incoming/<versiune>`. Rapoartele, XML-urile, capturile și intrările atestate rămân în locațiile externe ale rulării. [Procesul APK](ATF_Release.md)
+The `release` directory retains the catalog, edition documents and digest manifests. Download the APK and checksum to `distribution/incoming/<version>`. Reports, XML, captures and attested inputs stay in the external run locations. [APK process](ATF_Release.md)
 
-## Bootstrap și calificare executabilă
+## Bootstrap and runtime qualification
 
-| Mecanism | Contract |
+| Mechanism | Contract |
 |---|---|
-| Parser de sursă | Modulul de testare compilează parserul separat în workspace de guvernanță, cu JDK 21 și proces finit. Sursele aplicației sunt doar analizate, fără procesare de adnotări sau execuție; temporarele compilatorului aparțin aceluiași workspace. |
-| [Planul colecției](../../../scripts/TestCollections.psm1) | Se derivă din snapshot-ul copiat. Sursele și octeții compilați identifică bootstrap-ul; o schimbare a cache-ului este refuzată, fără recapturarea așteptării. |
-| [Calificarea runtime-ului](../verification/ATF_Qualification.md#identitatea-runtime-ului-calificat) | Fixează separat inventarul binarelor și resurselor de pe classpath. Controalele folosesc fixture-uri proprii și nu rezervă dispozitive sau date de antrenare. |
+| Source parser | The test module compiles the parser separately with JDK 21 in a registered workspace and bounded process. Application sources are analyzed with annotation processing disabled. |
+| [Collection plan](../../../scripts/TestCollections.psm1) | Derived from the copied snapshot. Source and compiled bytes identify the bootstrap. Cache changes are rejected without rebuilding the expected identity from the observed cache. |
+| [Runtime qualification](../verification/ATF_Qualification.md#identitatea-runtime-ului-calificat) | Pins binaries and resources on the classpath separately. Controls own their fixtures and require neither a device nor training data. |

@@ -1,22 +1,22 @@
-# Observarea aplicației Rentz de referință
+# Observing the Rentz reference app
 
-## Pe scurt
+## At a glance
 
-Acest director deține observații și instrumente pentru pachetul oficial `com.boonwiz.rentz`. APK-ul, instrucțiunile și capturile sunt surse de probă; motorul local rămâne independent de codul și activele aplicației.
+This directory owns observations and tools for the official `com.boonwiz.rentz` package. The APK, instructions and screenshots are evidence. The lab engine is implemented independently of the reference code and assets.
 
-## Contractul instrumentului
+## Tool contract
 
-[RentzAndroid](tools/RentzAndroid.psm1) verifică rezervarea comună înaintea fiecărei comenzi. Observația cere un fișier XML nou și confirmarea producerii lui, apoi păstrează PNG-ul original; eroarea capturii nu autorizează citirea observației anterioare.
+[RentzAndroid](tools/RentzAndroid.psm1) verifies the shared lease before every command. An observation requires a new XML hierarchy and confirmation that it was written, then retains the original PNG. A failed capture stops admission of the observation.
 
-| Nivel | Semnificație |
+| Level | Meaning |
 |---|---|
-| Identitate instalată | Pachet, versiune, installer, split-uri și semnături. |
-| Observație nativă | Stare și captură ale dispozitivului identificat. |
-| Declarație publicată | `PUBLISHER_DECLARED`: descrierea autorului; nu dovedește execuția regulii pe dispozitiv. |
-| Declarație în APK | `PUBLISHER_APK_DECLARED`: resursă legată de hash și cheie; lectura resursei nu este o observație de runtime. |
-| Observație în execuție | Acțiune, stare și captură native cu identitate; califică numai frontiera și configurația observate. |
-| Interpretare de laborator | Decizie explicită de modelare, distinctă de declarație și de observație; cere confirmare unde manifestul o indică. |
+| Installed identity | Package, version, installer, splits and signatures. |
+| Native observation | State and capture from the identified device. |
+| Published declaration | `PUBLISHER_DECLARED` identifies the publisher's description. Runtime behavior requires a device observation. |
+| APK declaration | `PUBLISHER_APK_DECLARED` identifies the resource by hash and key. Reading it establishes its contents. |
+| Runtime observation | Action, state, capture and identity qualify the observed boundary and configuration. |
+| Lab interpretation | Explicit modeling decision. Confirm separately where the manifest requires reference evidence. |
 
-[Manifestul regulilor](../config/rentz-rules.yaml) leagă declarațiile de resurse, cod și componente; [proveniența](../docs/rentz/game/ATF_RuleSources.md) păstrează necunoscutele de preset și punctaj. Legătura către un test nu înseamnă că regula originalului a fost observată în execuție.
+The [rules manifest](../config/rentz-rules.yaml) links declarations to resources, code and components. The [provenance guide](../docs/rentz/game/ATF_RuleSources.md) records unknown preset and scoring details. A linked test describes the lab contract at its test boundary.
 
-Instalarea nu certifică funcționarea sau fidelitatea motorului local. [Criteriile active](../docs/feedback/ATF_Rentz.md) păstrează compatibilitatea, lipsa regulilor confirmate și calificarea instrumentelor; explorarea grafică se activează separat de componente.
+The [active criteria](../docs/feedback/ATF_Rentz.md) own compatibility questions, unconfirmed rules and tool qualification. Reference UI exploration runs separately from component verification.

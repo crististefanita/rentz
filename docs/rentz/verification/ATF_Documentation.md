@@ -51,3 +51,38 @@ Style and relocation checks cover active guides. Published snapshots under `rele
 | APK link and current edition | [Edition catalog](../../../release/index.json) and [README verifier](../../../scripts/verify-release-readme.ps1) | Catalog and published-link checks. |
 
 Use one visible **Android release path** claim in the root README, test README and the Android, release and strategy guides. Link supporting explanations to the release contract. Governance rejects missing, duplicate, contradictory and code-fenced claims.
+
+### Edition parity
+
+Verify the English and Romanian Git commits as a pair. The check compares the guide inventory, heading levels, runnable examples, link targets and Mermaid topology. Review the meaning of the translated text against source before recording the two guide fingerprints.
+
+~~~mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: From editions to paired review
+    accDescr: Compare both Git commits, review the translated text against source and pin the resulting fingerprints.
+    EN["English commit"] -->|supplies| COMPARE["Compare contracts"]
+    RO["Romanian commit"] -->|supplies| COMPARE
+    COMPARE -->|requires| REVIEW["Review text against source"]
+    REVIEW -->|pins| HASH["Two guide fingerprints"]
+    HASH -->|gates| CI["Published check"]
+~~~
+
+<details>
+<summary><strong>Legend — From editions to paired review</strong></summary>
+
+- The comparison uses committed files from both Git objects. Local edits and generated results do not affect it.
+- A change to prose can keep the same structure. Its fingerprint still changes and calls for a new paired review.
+- Release snapshots, feedback and imported library guides keep their own validation and retention rules.
+
+</details>
+
+Run from the project root with Git and Node.js 24.
+
+~~~powershell
+node --test atf-tests/tools/documentation-editions.test.mjs
+git fetch --no-tags origin main main_RO
+node atf-tests/tools/documentation-editions.mjs check origin/main origin/main_RO
+~~~
+
+For candidates, pass the two reviewed commit references to `inspect`. Resolve its differences, review both texts and copy the returned `review` object into [the shared record](../../../config/documentation-editions.json) on both branches. Recheck the committed pair before atomic push. [Comparator](../../../atf-tests/tools/documentation-editions.mjs) · [GitHub workflow](../../../.github/workflows/rentz-documentation-editions.yml)

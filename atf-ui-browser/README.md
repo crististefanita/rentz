@@ -182,7 +182,7 @@ Components check event order, each possible human seat, the winner and timing fo
 The build requires PowerShell 7, JDK 21, Maven and Node.js 24. Generated classes, caches and pages belong in a directory outside the checkout.
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<external Rentz artifacts directory>'
+$env:RENTZ_WORK_ROOT = '<external-rentz-artifacts>'
 $components = Join-Path $env:RENTZ_WORK_ROOT 'browser-components'
 $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Test-RentzBrowserComponents.ps1 -WorkRoot $components
@@ -221,7 +221,7 @@ The [Extent publisher](tests/atf/rentz/browser/reporting/RentzWebAcceptanceRepor
 Use the launcher with an external build directory.
 
 ```powershell
-$env:RENTZ_WORK_ROOT = '<external Rentz artifacts directory>'
+$env:RENTZ_WORK_ROOT = '<external-rentz-artifacts>'
 $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 .\atf-ui-browser\Start-RentzBrowser.ps1 -WorkRoot $local
 ```

@@ -1,0 +1,29 @@
+name: Rentz documentation editions
+
+on:
+  push:
+    branches: [main, main_RO]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rentz-documentation-editions
+  cancel-in-progress: true
+
+jobs:
+  verify-editions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the comparator
+        run: node --test atf-tests/tools/documentation-editions.test.mjs
+      - name: Check both published editions
+        run: node atf-tests/tools/documentation-editions.mjs check origin/main origin/main_RO

@@ -1,22 +1,22 @@
-# Livrarea Rentz Lab
+# Rentz Lab delivery
 
-## Pe scurt
+## At a glance
 
-Catalogul arată ultima ediție calificată și starea reală a descărcării. Rapoartele originale și copiile de audit rămân în depozitul extern de dovezi.
+The catalog identifies the latest qualified edition and download status. Original reports and audit copies are retained in the external evidence store.
 
-## Ultima ediție calificată
+## Latest qualified edition
 
-[Rentz Lab 0.34.0](0.34.0/README.md) este ediția publicată. Versiunea, APK-ul și dovezile de mai jos aparțin sursei atestate de tagul ediției.
+[Rentz Lab 0.34.0](0.34.0/README.md) is the published edition. Its version, APK and evidence are tied to the source attested by the tag.
 
-| Artefact | Ce verifici | Legătură |
+| Artifact | What to verify | Link |
 |---|---|---|
-| APK și checksum | Binarul instalabil și amprenta SHA-256 publicată. | [GitHub Release v0.34.0](https://github.com/crististefanita/rentz/releases/tag/v0.34.0) |
-| Notele ediției | Schimbarea livrată și limitele profilului verificat. | [Notele ediției](0.34.0/release-notes.md) |
-| Manifest | Commitul sursă, semnătura, inventarul, dimensiunile și hash-urile. | [Manifestul ediției](0.34.0/release-validation.json) |
-| Extent și receipt-uri originale | Regresia componentelor, acceptanța nativă, buildul și descărcarea verificată. | [Indexul dovezilor](0.34.0/reports/README.md) |
+| APK and checksum | Installable binary and published SHA-256. | [GitHub Release v0.34.0](https://github.com/crististefanita/rentz/releases/tag/v0.34.0) |
+| Edition notes | Delivered change and limits of the qualified profile. | [Release notes](0.34.0/release-notes.md) |
+| Manifest | Source commit, signature, inventory, sizes and digests. | [Release manifest](0.34.0/release-validation.json) |
+| Original Extent and receipts | Component regression, native acceptance, build and verified download. | [Evidence index](0.34.0/reports/README.md) |
 
-Pentru un raport original, combină rădăcina din `qualification.evidenceRoot` cu valoarea `path` a dovezii din `qualification.evidence`, în manifest. Cheile `componentExtent` și `nativeExtent` indică cele două rapoarte HTML. Compară dimensiunea și SHA-256 înainte să îl folosești într-un audit.
+Use the manifest to resolve an original report. Combine `qualification.evidenceRoot` with the `path` of the item in `qualification.evidence`. The `componentExtent` and `nativeExtent` entries identify the HTML reports.
 
-Catalogul surselor păstrează numai ultima ediție calificată; tagurile istorice și dovezile de audit sunt arhivate separat.
+Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the latest qualified edition. Historical tags and evidence have separate retention.
 
-[Procesul livrării](../docs/rentz/delivery/ATF_Release.md) · [Calificarea componentelor](../docs/rentz/verification/ATF_Qualification.md)
+[Delivery process](../docs/rentz/delivery/ATF_Release.md) · [Component qualification](../docs/rentz/verification/ATF_Qualification.md)

@@ -1,64 +1,64 @@
-# Motorul de reguli Rentz
+# Rentz rules engine
 
-## Pe scurt
+## At a glance
 
-Model Java fără dependențe Android sau ATF în producție. Deține distribuirea, cele opt sub-jocuri, secvențele, rotația, refuzul și scorul unui profil explicit.
+This Java model owns dealing, eight subgames, sequences, rotation, rejection and scoring under an explicit profile. Its production code runs independently of Android and ATF.
 
-## Organizare și dependențe
+## Packages and dependencies
 
-| Pachet | Responsabilitate |
+| Package | Responsibility |
 |---|---|
-| [`ro.rentzlab.core`](src/main/java/ro/rentzlab/core/) | Vocabularul, starea partidei, legalitatea, secvențele și scorul; nu depinde de politicile AI. |
-| [`ro.rentzlab.core.progress`](src/main/java/ro/rentzlab/core/progress/) | Validarea registrului public și reconstrucția portofoliului; fără politică sau informație privată. |
-| [`ro.rentzlab.ai`](src/main/java/ro/rentzlab/ai/) | Portul jucătorului, tactica, inferența și căutarea; consumă observațiile și API-ul motorului. |
-| [`ro.rentzlab.ai.search`](src/main/java/ro/rentzlab/ai/search/) | Evaluarea pe loturi comune și bugetul determinist de tranziții; nu primește starea reală privată a mesei. |
-| [`ro.rentzlab.ai.tactics`](src/main/java/ro/rentzlab/ai/tactics/) | Dovezi publice pentru ținte și reguli locale de cost; distincte de oracolul scorului. |
+| [`ro.rentzlab.core`](src/main/java/ro/rentzlab/core/) | Vocabulary, match state, legal moves, sequences and score. |
+| [`ro.rentzlab.core.progress`](src/main/java/ro/rentzlab/core/progress/) | Public ledger validation and portfolio reconstruction. |
+| [`ro.rentzlab.ai`](src/main/java/ro/rentzlab/ai/) | Player port, tactics, inference and search over the observation and engine API. |
+| [`ro.rentzlab.ai.search`](src/main/java/ro/rentzlab/ai/search/) | Shared deal batches and a deterministic transition budget, under the public observation boundary. |
+| [`ro.rentzlab.ai.tactics`](src/main/java/ro/rentzlab/ai/tactics/) | Public evidence for targets and local cost rules. The score oracle is independent. |
 
-Aliasurile regulilor din YAML se rezolvă prin registrul tipizat al claselor publice, fără a presupune că toate implementările au același pachet. [Guvernanța sursei](../../config/java-source-layout.json) declară rădăcinile și direcțiile permise; mutarea unei clase nu schimbă punctajul sau ponderile.
+YAML rule aliases resolve via the typed public-class registry. [Source governance](../../config/java-source-layout.json) declares roots and dependency directions. A class move preserves points and policy weights.
 
-## Contracte
+## Contracts
 
-| API și mecanism | Responsabilitate |
+| API or mechanism | Responsibility |
 |---|---|
-| `Card.deck` | Pachet distinct cu opt cărți pentru fiecare loc. |
-| `OpeningDeal`, `RentzMatch.fromOpeningDeal` | Primă distribuire controlată, validată și imuabilă; continuarea folosește seed separat. |
-| `RentzMatch.fromPublicProgress` | Reface scorul și alegerile rămase din registrul public validat, cu distribuire și viitor ipotetice. |
-| `TrickRules` | Urmarea culorii și câștigătorul fără atu. |
-| `RentzBoard` | Extinderea contiguă pe culori. |
-| `ScoreProfile` | Punctajul levatelor, grila premiilor pe mărimea mesei, dublarea și intervalul numeric sigur. |
-| `ScoreSettlement`, `ScoreStandings` | Proiecții imutabile comune adaptoarelor Android și WEB pentru rezultatul unei mâini și clasamentul final; nu schimbă registrul de scor al motorului. |
-| `RentzMatch` | Faze, alegeri, acțiuni, evenimente publice și istoric. |
-| `LabPolicy` | Reper simplu care primește numai observația actorului. |
-| `RentzPlayer` | Port stabil cu niveluri Normal și Hard, pe observația actorului. |
-| `TacticalPolicy` | Ținte negative, conservarea puterii și continuări Rentz. |
-| `KnowledgeSampler` | Cărți necunoscute, culori absente, pasuri și distribuiri fezabile. |
-| `SearchPolicy`, `PolicySettings` | Lumi comune, obiectiv declarat, orizont de mână sau partidă și buget/ponderi explicite. |
-| `MatchUtility`, `FullMatchRollout` | Utilități finale separate și continuare ipotetică pe istoricul public; candidat offline, fără schimbarea implicită a produsului. |
-| `DecisionMoments` | Helper intern pentru loturi complete, risc și departajare stabilă; fără generare de lumi, I/O sau expunere în portul jucătorului. |
-| `DecisionEvaluator`, `RolloutBudget` | Numai lumi complet evaluate pentru toate alternativele; oprire simetrică și fallback public explicit. |
-| `TargetTactics` | Captură demonstrabilă a țintei și penalitatea propriei cărți; continuarea adversă păstrează modelul legacy declarat. |
+| `Card.deck` | Distinct deck with eight cards per seat. |
+| `OpeningDeal`, `RentzMatch.fromOpeningDeal` | Controlled, validated and immutable first deal. Continuation uses a separate seed. |
+| `RentzMatch.fromPublicProgress` | Restores score and choices from the validated ledger, with a hypothetical current deal and future. |
+| `TrickRules` | Following suit and choosing the winner without trump. |
+| `RentzBoard` | Contiguous sequences by suit. |
+| `ScoreProfile` | Trick points, finish awards by table size, doubling and safe numeric range. |
+| `ScoreSettlement`, `ScoreStandings` | Immutable projections for Android and Web hand results and final standings. |
+| `RentzMatch` | Phases, choices, actions, public events and history. |
+| `LabPolicy` | Baseline using only the actor's observation. |
+| `RentzPlayer` | Stable Normal and Hard player port over the actor's observation. |
+| `TacticalPolicy` | Negative targets, conservation of card strength and Rentz continuations. |
+| `KnowledgeSampler` | Unknown cards, absent suits, passes and feasible deals. |
+| `SearchPolicy`, `PolicySettings` | Common hypothetical deals, declared objective, hand or match horizon, budget and weights. |
+| `MatchUtility`, `FullMatchRollout` | Final utilities and hypothetical continuation from public history. Evaluated as an offline candidate. |
+| `DecisionMoments` | Complete batches, risk and stable tie-breaking. Deal generation, I/O and the player port are separate. |
+| `DecisionEvaluator`, `RolloutBudget` | Retain only fully evaluated deals for all alternatives, stop symmetrically and use an explicit public fallback. |
+| `TargetTactics` | Publicly provable target capture and penalty of the actor's own card. The opponent continuation uses the declared legacy model. |
 
-`laboratory()` este profil provizoriu, separat de preset-urile originale neconfirmate. [Regulile](../../docs/rentz/game/ATF_Rules.md) dețin semantica și limitele, iar [manifestul](../../config/rentz-rules.yaml) indică statutul fiecărei afirmații.
+`laboratory()` is the provisional lab profile. [Rules](../../docs/rentz/game/ATF_Rules.md) own semantics and limits. The [manifest](../../config/rentz-rules.yaml) records the confidence level of each claim.
 
-## Verificare
+## Verification
 
-Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul pregătit, fără SDK Android:
+Run from the project root using PowerShell 7, JDK 21, Maven and the prepared cache. No Android SDK is needed for this collection.
 
-```powershell
+~~~powershell
 .\scripts\run-rentz-components.ps1 -Collection learning
-```
+~~~
 
-[Infrastructura](../../docs/rentz/delivery/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern. Selecția `learning` confruntă politicile și protocolul arenei; `regression` adaugă restul componentelor și cere SDK Android pentru etapa JVM a aplicației.
+[Infrastructure](../../docs/rentz/delivery/ATF_Infrastructure.md) creates a registered copy and retains results externally. The `learning` collection checks policies and arena protocol. The `regression` collection adds other components and needs the SDK for the app's Android JVM phase.
 
-| Familie | Verificare |
+| Family | Verification |
 |---|---|
-| [Reguli](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Pachet, levate, alegere, blind și partide virtuale. |
-| [Secvențe](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Frontiere ale turei, închidere și memorie publică. |
-| [Scor](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Capturator, contribuții și fonduri recalculate independent, sosiri și resetare. |
-| [Frontiere](src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) | Distribuiri controlate și refuzuri fără mutație. |
-| [Jucători](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Reguli tactice, lumi fezabile și aceeași decizie pentru aceeași observație. |
-| [Rafinarea Hard](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Ținte demonstrate public, incertitudine păstrată, cost local și buget fără prefix parțial de alternative. |
+| [Rules](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Deck, tricks, choice, blind choice and simulated games. |
+| [Sequences](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Turn boundaries, completion and public memory. |
+| [Scoring](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Captor, independently recalculated contributions and pools, finishes and reset. |
+| [Boundaries](src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) | Controlled deals and rejection without mutation. |
+| [Players](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Tactical rules, feasible worlds and stable decisions for the same observation. |
+| [Hard refinement](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Publicly provable targets, uncertainty, local cost and budget across complete alternatives. |
 
-Partida virtuală este integrare de domeniu, fără interfața originală. Componentele mici păstrează așteptări independente și refuzuri fără mutație; [strategia testării](../../docs/rentz/verification/ATF_Components.md) explică interpretarea rezultatului.
+A simulated match is domain integration. Smaller components keep independent expectations and verify rejection without mutation. [Test strategy](../../docs/rentz/verification/ATF_Components.md)
 
-[Învățarea offline](../../docs/rentz/game/ATF_Learning.md) deține evoluția politicii. Nivelul Hard rămâne o politică cu buget finit și continuare tactică; testele nu îl declară optim sau infailibil.
+[Offline learning](../../docs/rentz/game/ATF_Learning.md) owns policy evolution. Hard uses a finite search budget and tactical continuations.

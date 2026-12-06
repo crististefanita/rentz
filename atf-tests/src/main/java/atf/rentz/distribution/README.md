@@ -1,22 +1,22 @@
-# Contractele distribuției Rentz
+# Rentz distribution contracts
 
-## Pe scurt
+## At a glance
 
-Acest pachet verifică identitatea declarată și achiziția APK-ului; nu implementează un renderer, o semnătură Android sau instalarea aplicației.
+This package verifies the declared identity and acquisition of the APK. Android signing, installation and rendering have separate owners.
 
-## Rol
+## Responsibility
 
-| Componentă | Responsabilitate |
+| Component | Responsibility |
 |---|---|
-| ReleaseCatalog | Confruntă Gradle și dosarul ediției de producție. Leagă singura versiune din secțiunea „Jocul” de ediția publicată sau de APK-ul de test verificat. |
-| ApkDownloadTarget | Repository, versiune, bytes integrali și SHA-256 declarate înaintea accesului. |
-| ReleaseDownloadAcceptance | Intrare CLI live explicită, cu șase comparații și Extent; nu se execută implicit în regresie. |
-| GitHubApkDownload | Metadata, redirecturi limitate și transfer complet; credentiala rămâne numai la originea API. |
-| `retrieval.ReleaseCorpusSearch` | Validează corpusul și filtrele, apoi produce indexul, citările și semnalul de abținere. |
-| `qualification.ReleaseQualification` | Confruntă identitatea candidatului și receiptele cu porțile. Folosește abținerea ca motiv de blocare a verdictului. |
-| ReleaseReadinessRag | Compune raportul și verifică din nou sursa și indexul înainte de scriere. |
-| NativeUiEvidence și AndroidSourceEvidence | Califică receipt-ul de joc și leagă APK-ul și manifestul Android de sursa calificată. |
-| NativeExtentEvidence | Confruntă capturile PNG originale, ordinea pașilor și fiecare comparație expected/actual cu raportul nativ. |
-| ApkPayload și ReleasePaths | Hash, CRC pentru toate intrările ZIP și căi canonice, fără promovarea textului de eroare la APK. |
+| ReleaseCatalog | Compares Gradle with the product edition dossier. It binds the single Game-section version to the published edition or the verified test APK. |
+| ApkDownloadTarget | Declares the repository, version, complete payload and SHA-256 before access. |
+| ReleaseDownloadAcceptance | Explicit live CLI with six comparisons and Extent. The offline regression leaves it out. |
+| GitHubApkDownload | Checks metadata, bounds redirects and reads the full payload. Credentials stay with the API origin. |
+| `retrieval.ReleaseCorpusSearch` | Validates the corpus and filters, then produces the index, citations and abstention signal. |
+| `qualification.ReleaseQualification` | Compares the candidate and receipts with the gates. Abstention blocks a verdict. |
+| ReleaseReadinessRag | Assembles the report and rechecks the source and index before writing. |
+| NativeUiEvidence and AndroidSourceEvidence | Qualify the game receipt and bind the APK and Android manifest to the qualified source. |
+| NativeExtentEvidence | Reconciles original PNGs, step order and each expected/actual comparison with the native report. |
+| ApkPayload and ReleasePaths | Check SHA-256, CRC for every ZIP entry and canonical paths. An error response is rejected as an APK. |
 
-Componentele folosesc transport loopback real și martori ZIP mici; acestea nu sunt APK-uri instalabile. Acceptanța live se selectează explicit după publicare, iar [procesul release](../../../../../../../docs/rentz/delivery/ATF_Release.md) separă dovada Android și browserul.
+Components exercise the real loopback transport with small ZIP fixtures. Select live acceptance explicitly after publication. The [release process](../../../../../../../docs/rentz/delivery/ATF_Release.md) distinguishes the two platform proofs.
