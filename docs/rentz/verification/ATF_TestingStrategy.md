@@ -159,8 +159,6 @@ Run the Web check from the project root. Set `$browserWork` to an absolute outpu
 
 The fixture starts just before the last card of the second hand.
 
-The first hand
-
 The first hand awards Ana 100. In the second hand, Alex takes the king of hearts and loses 100. Ana's hand points are then 0 and her running total is still 100, so reversing those columns fails the check.
 
 [Shared score/history fixture](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Exact selectors and negative cases](ATF_ExecutableTests.md#web-android-score-history)
