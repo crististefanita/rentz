@@ -18,10 +18,13 @@ import ro.rentzlab.app.ui.score.RentzScoreContent;
 import ro.rentzlab.app.ui.score.RentzScoreDetails;
 import ro.rentzlab.core.Card;
 import ro.rentzlab.core.Contract;
+import ro.rentzlab.core.RentzMatch.Phase;
 
 @AndroidComponentLayer
 public class RentzScoreHistoryJournalTest {
     private static final RentzUiText COPY = new RentzUiText(RentzUiText.Language.RO);
+    private static final GameSession.Command NEXT_HAND =
+            new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
 
     @Test public void confirmsDeltaTotalAndHistoryAfterResume() throws Exception {
         try (var journal = new Journal(readJournal("score-history-journal.json"))) {
@@ -43,6 +46,42 @@ public class RentzScoreHistoryJournalTest {
     @Test public void rejectsEarlyAdvanceWithoutChangingConfirmedHistory() throws Exception {
         try (var journal = new Journal(readJournal("score-history-journal.json"))) {
             journal.assertEarlyAdvanceRefused(2);
+        }
+    }
+
+    @Test public void nextHandAfterResumeRotatesChooserAndKeepsTotals() throws Exception {
+        try (var journal = new Journal(readJournal("score-history-journal.json"))) {
+            assertTrue(journal.controller.apply(journal.closingMove()));
+            journal.reopen();
+            journal.assertSettlementAndHistory(2);
+            assertTrue(journal.controller.apply(NEXT_HAND));
+            journal.assertNextHand(3, 2);
+            assertTrue(journal.controller.session().hasPendingBotTurn());
+            journal.reopen();
+            journal.assertNextHand(3, 2);
+        }
+
+        try (var journal = new Journal(readJournal("next-hand-journal.json"))) {
+            journal.reopen();
+            journal.assertSettlementAndHistory(3);
+            assertTrue(journal.controller.apply(NEXT_HAND));
+            journal.assertWrappedHand();
+            journal.reopen();
+            journal.assertWrappedHand();
+        }
+    }
+
+    @Test public void nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract() throws Exception {
+        try (var journal = new Journal(readJournal("next-hand-journal.json"))) {
+            journal.reopen();
+            assertTrue(journal.controller.apply(NEXT_HAND));
+            journal.reopen();
+            journal.assertWrappedHand();
+            journal.assertRejectedWithoutCheckpoint(NEXT_HAND);
+            var used = Contract.valueOf(journal.data.getString("usedContract"));
+            journal.assertRejectedWithoutCheckpoint(
+                    new GameSession.Command(GameSession.Action.CHOOSE, 0, null, used, true));
+            journal.assertWrappedHand();
         }
     }
 
@@ -146,15 +185,54 @@ public class RentzScoreHistoryJournalTest {
                     new Card(Card.Suit.valueOf(card.getString("suit")), card.getInt("rank")), null, false);
         }
 
+        void reopen() throws Exception {
+            controller.deactivate();
+            assertTrue(controller.activate());
+        }
+
         void assertEarlyAdvanceRefused(int hand) throws Exception {
             assertUnsettled(hand);
+            assertRejectedWithoutCheckpoint(NEXT_HAND);
+            assertUnsettled(hand);
+        }
+
+        void assertRejectedWithoutCheckpoint(GameSession.Command command) throws Exception {
             var prior = controller.session().save();
             var stored = storage.read();
-            var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
-            assertFalse("Premature advance during " + controller.session().view().contract(), controller.apply(next));
+            int writes = storage.writes;
+            assertFalse("Rejected action " + command, controller.apply(command));
             assertEquals(prior, controller.session().save());
             assertEquals(stored, storage.read());
+            assertEquals(writes, storage.writes);
+        }
+
+        void assertNextHand(int hand, int chooser) throws JSONException {
+            var view = controller.session().view();
+            assertEquals(Phase.CHOOSE, view.phase());
+            assertEquals(chooser, view.chooser());
+            assertEquals(chooser, view.turn());
+            assertNull(view.contract());
+            assertTrue(view.trick().isEmpty());
+            assertEquals(java.util.Collections.nCopies(names.size(), 0), view.dealPoints());
             assertUnsettled(hand);
+            var rows = RentzScoreContent.liveContent(view.totals(), displayNames(), COPY).rows();
+            assertEquals(names.size(), rows.size());
+            for (int seat = 0; seat < names.size(); seat++) {
+                assertEquals(List.of(names.get(seat), expectedValues(hand - 2, seat).get(1)),
+                        rows.get(seat).cells().stream().map(cell -> cell.text()).toList());
+            }
+        }
+
+        void assertWrappedHand() throws JSONException {
+            assertNextHand(4, 0);
+            var view = controller.session().view();
+            var expected = EnumSet.noneOf(Contract.class);
+            var remaining = data.getJSONArray("remainingContracts");
+            for (int index = 0; index < remaining.length(); index++) {
+                expected.add(Contract.valueOf(remaining.getString(index)));
+            }
+            assertTrue(controller.session().blindChoiceAvailable());
+            assertEquals(expected, view.available());
         }
 
         void assertPendingTrick(int seats, int hand, Contract contract) throws JSONException {

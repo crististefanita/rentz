@@ -242,6 +242,38 @@ stateDiagram-v2
 
 </details>
 
+<a id="next-hand-after-resume"></a>
+### Mâna următoare după reluare
+
+Pornește dintr-o mână salvată cu punctaj confirmat și execută doar acțiunea Mâna următoare. Un jurnal reia mâna 2 și urmărește rotația la locul 2. Al doilea reia mâna 3 și verifică revenirea alegerii la locul 0 în mâna 4.
+
+Android JVM se oprește la rândul alegătorului. Pages execută alegerea botului înainte de a răspunde, așa că verifică alegătorul în comanda salvată și totalul reportat în interfață. Când alege jucătorul, verifică identificatorii exacți ai contractelor afișate.
+
+[Jurnalul pentru rotația la locul următor](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Jurnalul pentru revenirea la primul loc](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Selectoarele Android și Web](ATF_ExecutableTests.md#next-hand-after-resume)
+
+```mermaid
+stateDiagram-v2
+    accTitle: Mâna următoare după reluarea de la punctaj
+    accDescr: Reia mâna decontată, avansează o singură dată și redeschide mâna nouă. Acțiunile respinse păstrează checkpoint-ul curent.
+    state "Mână confirmată" as SETTLED
+    state "Punctaj încărcat" as LOADED
+    state "Mână și alegător noi" as ROTATED
+    state "Mâna nouă restaurată" as RESTORED
+    SETTLED --> LOADED: reluare
+    LOADED --> ROTATED: mâna următoare
+    ROTATED --> ROTATED: avansare repetată sau contract consumat
+    ROTATED --> RESTORED: reluare din nou
+```
+
+<details>
+<summary><strong>Legendă — Mâna următoare după reluarea de la punctaj</strong></summary>
+
+- **Alegător.** Rândul trece la locul următor și revine la primul loc. Android vede rândul atribuit, iar Pages înregistrează alegerea botului.
+- **Contracte.** Zece de treflă rămâne indisponibil pentru jucător. Regele de cupă rămâne disponibil după ce l-a folosit altcineva.
+- **Total și istoric.** Rândul nou apare la decontarea mâinii următoare. Acțiunile respinse păstrează ultima salvare.
+
+</details>
+
 ## Rulare și dovezi
 
 | Scop | De unde pornești | Ce dovadă citești |

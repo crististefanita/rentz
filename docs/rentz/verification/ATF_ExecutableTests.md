@@ -8,7 +8,7 @@ Fiecare scenariu leagă metode executabile de rezultate observabile și oferă o
 
 Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal) · [Cele șapte contracte cu levate](#trick-contract-journals)
+[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal) · [Cele șapte contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume)
 
 <a id="contract-choice"></a>
 ### Alegerea contractului
@@ -126,6 +126,18 @@ Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în a
 ~~~powershell
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsPreserveScoreAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsRejectAdvanceBeforeTheLastCard'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -TrickContractsOnly
+~~~
+
+<a id="next-hand-after-resume"></a>
+### Mâna următoare după reluare
+
+- **Pozitiv.** [`RentzScoreHistoryJournalTest#nextHandAfterResumeRotatesChooserAndKeepsTotals`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Reia jocul de la punctajul confirmat și pornește mâna următoare. Alegătorul trece la locul următor și revine la jucător după o rotație. Contractele disponibile sunt ținute per alegător, iar totalurile și istoricul păstrează ordinea locurilor.
+- **Negativ.** [`RentzScoreHistoryJournalTest#nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · O a doua avansare sau refolosirea contractului Zece de treflă de către jucător este respinsă. Mâna curentă, opțiunile, totalurile, istoricul confirmat și checkpoint-ul rămân neschimbate.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · Pages verifică alegerea botului în noul checkpoint, apoi opțiunile jucătorului când îi revine rândul. O comandă cu revizie veche primește HTTP 409. O avansare repetată cu revizia curentă sau o alegere consumată primește HTTP 400 fără checkpoint nou.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandAfterResumeRotatesChooserAndKeepsTotals' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -NextHandOnly
 ~~~
 
 ## Citirea rezultatului

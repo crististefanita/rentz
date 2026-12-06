@@ -5,13 +5,15 @@ param(
     [switch]$ComponentsOnly,
     [switch]$ScoreHistoryOnly,
     [switch]$RentzFinishOnly,
-    [switch]$TrickContractsOnly
+    [switch]$TrickContractsOnly,
+    [switch]$NextHandOnly
 )
 $ErrorActionPreference = 'Stop'
 $journals = @(
     @{ Selected = [bool]$ScoreHistoryOnly; Arguments = @(); Name = 'score/history' }
     @{ Selected = [bool]$RentzFinishOnly; Arguments = @('rentz-finish'); Name = 'Rentz finishing' }
     @{ Selected = [bool]$TrickContractsOnly; Arguments = @('trick-contracts'); Name = 'trick contracts' }
+    @{ Selected = [bool]$NextHandOnly; Arguments = @('next-hand'); Name = 'next hand after resume' }
 )
 $focusedJournals = @($journals | Where-Object { $_.Selected })
 if ($focusedJournals.Count -gt 1) { throw 'Select one focused journal scenario.' }
