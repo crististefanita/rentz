@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
 import org.json.JSONException;
@@ -41,16 +42,7 @@ public class RentzScoreHistoryJournalTest {
 
     @Test public void rejectsEarlyAdvanceWithoutChangingConfirmedHistory() throws Exception {
         try (var journal = new Journal(readJournal("score-history-journal.json"))) {
-            journal.assertUnsettled(2);
-            String saved = journal.storage.read();
-            var before = journal.controller.session().save();
-            var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
-
-            assertFalse(journal.controller.apply(next));
-
-            assertEquals(saved, journal.storage.read());
-            assertEquals(before, journal.controller.session().save());
-            journal.assertUnsettled(2);
+            journal.assertEarlyAdvanceRefused(2);
         }
     }
 
@@ -77,14 +69,38 @@ public class RentzScoreHistoryJournalTest {
         var fixtures = readJournal("rentz-finish-journal.json");
         for (int seats = 3; seats <= 6; seats++) {
             try (var journal = new Journal(fixtures.getJSONObject(Integer.toString(seats)))) {
+                journal.assertEarlyAdvanceRefused(1);
+            }
+        }
+    }
+
+    @Test public void trickContractsPreserveScoreAndHistoryAfterResume() throws Exception {
+        var fixtures = readJournal("trick-contracts-journal.json");
+        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+            try (var journal = new Journal(fixtures.getJSONObject(contract.name()))) {
                 journal.assertUnsettled(1);
-                var prior = journal.controller.session().save();
-                var stored = journal.storage.read();
-                var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
-                assertFalse("Premature advance at " + seats + " seats", journal.controller.apply(next));
-                assertEquals(prior, journal.controller.session().save());
-                assertEquals(stored, journal.storage.read());
+                var closing = journal.closingMove();
+                assertTrue("Closing action for " + contract, journal.controller.apply(closing));
+                journal.assertTrickSettlement(contract);
+
+                String saved = journal.storage.read();
+                journal.controller.deactivate();
+                assertTrue(journal.controller.activate());
+                assertFalse("A repeated closing card cannot confirm " + contract + " twice", journal.controller.apply(closing));
+                assertEquals(saved, journal.storage.read());
+                journal.assertTrickSettlement(contract);
+            }
+        }
+    }
+
+    @Test public void trickContractsRejectAdvanceBeforeTheLastCard() throws Exception {
+        var fixtures = readJournal("trick-contracts-journal.json");
+        for (var contract : EnumSet.complementOf(EnumSet.of(Contract.RENTZ))) {
+            try (var journal = new Journal(fixtures.getJSONObject(contract.name()))) {
                 journal.assertUnsettled(1);
+                assertEquals("Pending trick for " + contract, journal.names.size() - 1,
+                        journal.controller.session().view().trick().size());
+                journal.assertEarlyAdvanceRefused(1);
             }
         }
     }
@@ -119,6 +135,28 @@ public class RentzScoreHistoryJournalTest {
             var card = data.getJSONObject("closingCard");
             return new GameSession.Command(GameSession.Action.PLAY, 0,
                     new Card(Card.Suit.valueOf(card.getString("suit")), card.getInt("rank")), null, false);
+        }
+
+        void assertEarlyAdvanceRefused(int hand) throws Exception {
+            assertUnsettled(hand);
+            var prior = controller.session().save();
+            var stored = storage.read();
+            var next = new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false);
+            assertFalse("Premature advance during " + controller.session().view().contract(), controller.apply(next));
+            assertEquals(prior, controller.session().save());
+            assertEquals(stored, storage.read());
+            assertUnsettled(hand);
+        }
+
+        void assertTrickSettlement(Contract contract) throws JSONException {
+            var row = score();
+            var label = data.getJSONObject("labels").getString("ro");
+            assertEquals(contract, row.contract());
+            assertEquals(contract.name(), label, row.label());
+            assertEquals(contract.name(), data.getInt("completedTricks") * names.size(),
+                    controller.session().view().seen().size());
+            assertSettlementAndHistory(1);
+            assertEquals(contract.name(), "1 · " + label + "\n" + names.get(0), historyContent().rows().get(0).label());
         }
 
         void assertRentzFinish() throws JSONException {
@@ -168,8 +206,7 @@ public class RentzScoreHistoryJournalTest {
         }
 
         private void assertHistory(int handCount) throws JSONException {
-            var history = RentzScoreContent.historyContent(
-                    RentzScoreContent.rows(controller.session().history(), COPY), displayNames(), COPY);
+            var history = historyContent();
             assertEquals(names, history.players().stream().map(HistoryContent.Player::label).toList());
             assertEquals(List.of("Δ", "Σ"), history.columns());
             assertEquals(handCount, history.rows().size());
@@ -182,6 +219,11 @@ public class RentzScoreHistoryJournalTest {
                     assertEquals(expectedValues(hand, seat), List.of(cells.get(0).text(), cells.get(1).text()));
                 }
             }
+        }
+
+        private HistoryContent historyContent() {
+            return RentzScoreContent.historyContent(
+                    RentzScoreContent.rows(controller.session().history(), COPY), displayNames(), COPY);
         }
 
         private List<String> displayNames() {

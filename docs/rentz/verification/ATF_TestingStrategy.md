@@ -199,6 +199,41 @@ flowchart LR
 
 </details>
 
+<a id="trick-contract-evidence"></a>
+### De la ultima levată la istoricul restaurat
+
+Pentru fiecare contract, un jurnal cu trei jucători pornește înaintea cărții care închide ultima levată legală. Valorile așteptate rămân fixe în jurnal și urmează câștigătorul levatei și cărțile capturate. Ambele adaptoare JVM reiau aceleași comenzi și compară rezultatul după reluare.
+
+[Jurnale comune pentru contractele cu levate](../../../rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json) · [Selectori focalizați pentru Android și Web](ATF_ExecutableTests.md#trick-contract-journals)
+
+| Contract | Puncte pentru câștigătorul levatei | Închiderea din jurnal |
+|---|---|---|
+| Levate | −10 pentru fiecare levată | Opt levate complete |
+| Dame | −25 pentru fiecare damă capturată | Ultima damă, după închiderea levatei |
+| Carouri | −20 pentru fiecare carou capturat | Ultimul carou, după închiderea levatei |
+| Regele de cupă | −100 la capturarea lui K♥ | Levata în care este capturat K♥ |
+| Totale | Suma penalizărilor pentru levate, dame, carouri și K♥. Alegerea pe nevăzute dublează suma în acest jurnal. | Opt levate complete |
+| Whist | +10 pentru fiecare levată. Folosește aceleași mutări ca Levate. | Opt levate complete |
+| Zece de treflă | +100 la capturarea lui 10♣ | Levata în care este capturat 10♣ |
+
+```mermaid
+flowchart LR
+    accTitle: Închiderea levatei și restaurarea punctajului
+    accDescr: Ultima carte legală confirmă levata finală. Avansarea prematură păstrează jurnalul. Reluarea verifică același punctaj și istoric confirmat.
+    PENDING["Levată în curs"] -->|închide legal| CONFIRMED["Mână confirmată"]
+    PENDING -->|avansează devreme| UNCHANGED["Jurnal neschimbat"]
+    CONFIRMED -->|reia| RESTORED["Istoric restaurat"]
+```
+
+<details>
+<summary><strong>Legendă — Închiderea levatei și restaurarea punctajului</strong></summary>
+
+- **Înainte de decontare.** Cere următoarea mână cât încă se joacă levata. Refuzul păstrează salvarea și nicio mână nu apare în istoric.
+- **La decontare.** Verifică tipul contractului, punctele cu semn în ordinea locurilor și momentul de închidere din jurnal.
+- **După reluare.** Verifică același rând din istoric și refuzul repetării mutării finale.
+
+</details>
+
 ## Rulare și dovezi
 
 | Scop | De unde pornești | Ce dovadă citești |

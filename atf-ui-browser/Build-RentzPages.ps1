@@ -4,10 +4,17 @@ param(
     [string]$JsonLibrary,
     [switch]$ComponentsOnly,
     [switch]$ScoreHistoryOnly,
-    [switch]$RentzFinishOnly
+    [switch]$RentzFinishOnly,
+    [switch]$TrickContractsOnly
 )
 $ErrorActionPreference = 'Stop'
-if ($ScoreHistoryOnly -and $RentzFinishOnly) { throw 'Select one focused journal scenario.' }
+$journals = @(
+    @{ Selected = [bool]$ScoreHistoryOnly; Arguments = @(); Name = 'score/history' }
+    @{ Selected = [bool]$RentzFinishOnly; Arguments = @('rentz-finish'); Name = 'Rentz finishing' }
+    @{ Selected = [bool]$TrickContractsOnly; Arguments = @('trick-contracts'); Name = 'trick contracts' }
+)
+$focusedJournals = @($journals | Where-Object { $_.Selected })
+if ($focusedJournals.Count -gt 1) { throw 'Select one focused journal scenario.' }
 $root = [IO.Path]::GetFullPath($WorkRoot)
 $checkout = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $sourcePrefix = $checkout.TrimEnd([char[]]@('/', '\')) + [IO.Path]::DirectorySeparatorChar
@@ -63,15 +70,13 @@ $null = New-Item -ItemType Directory -Force $journalClasses
 if ($LASTEXITCODE -ne 0) { throw 'Rentz shared journal test compilation failed.' }
 $journalResources = Join-Path $checkout 'rentz-lab-app/app/src/test/resources'
 $journalClasspath = @($journalClasses, $testClasspath, $journalResources) -join [IO.Path]::PathSeparator
-if (!$RentzFinishOnly) {
-    & java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $journalClasspath 'ro.rentzlab.browser.RentzScoreHistoryJournalComponentTest'
-    if ($LASTEXITCODE -ne 0) { throw 'Rentz score/history journal component failed.' }
+$journalSelection = if ($focusedJournals.Count) { $focusedJournals } else { $journals }
+foreach ($journal in $journalSelection) {
+    $javaArguments = $journal.Arguments
+    & java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $journalClasspath 'ro.rentzlab.browser.RentzScoreHistoryJournalComponentTest' @javaArguments
+    if ($LASTEXITCODE -ne 0) { throw "Rentz $($journal.Name) journal component failed." }
 }
-if (!$ScoreHistoryOnly) {
-    & java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $journalClasspath 'ro.rentzlab.browser.RentzScoreHistoryJournalComponentTest' 'rentz-finish'
-    if ($LASTEXITCODE -ne 0) { throw 'Rentz finishing journal component failed.' }
-}
-if ($ScoreHistoryOnly -or $RentzFinishOnly) { return }
+if ($focusedJournals.Count) { return }
 
 $componentTests = @(
     (Join-Path $pages 'src/test/java/ro/cardtable/browser/RentzPageComponentTest.java'),

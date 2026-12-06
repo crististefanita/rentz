@@ -8,7 +8,7 @@ Fiecare scenariu leagă metode executabile de rezultate observabile și oferă o
 
 Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal)
+[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal) · [Cele șapte contracte cu levate](#trick-contract-journals)
 
 <a id="contract-choice"></a>
 ### Alegerea contractului
@@ -114,6 +114,18 @@ Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în a
 ~~~powershell
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishPreservesPlacesAwardsAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rentzFinishRejectsAdvanceBeforeTheLastAction'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -RentzFinishOnly
+~~~
+
+<a id="trick-contract-journals"></a>
+### Cele șapte contracte cu levate
+
+- **Pozitiv.** [`RentzScoreHistoryJournalTest#trickContractsPreserveScoreAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Ultima carte decontează fiecare dintre cele șapte contracte la momentul prevăzut de regulă. Reluarea păstrează eticheta contractului, punctele mâinii, totalurile și un singur rând în istoric, în ordinea locurilor.
+- **Negativ.** [`RentzScoreHistoryJournalTest#trickContractsRejectAdvanceBeforeTheLastCard`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Cererea de a avansa în timpul levatei finale lasă punctajul neconfirmat, istoricul gol și jurnalul salvat neschimbat.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · Adaptorul Pages verifică aceleași șapte jurnale, inclusiv refuzul avansării premature și al unei mutări finale cu revizie veche. Refuzul păstrează checkpoint-ul existent.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsPreserveScoreAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsRejectAdvanceBeforeTheLastCard'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -TrickContractsOnly
 ~~~
 
 ## Citirea rezultatului
