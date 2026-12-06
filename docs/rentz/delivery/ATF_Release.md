@@ -29,6 +29,8 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 
 ```mermaid
 flowchart LR
+    accTitle: Rentz release qualification and publication
+    accDescr: Components and the native test APK supply evidence. The RAG verdict either blocks the product build or permits signing and verified publication.
     SOURCE[Identified snapshot] -->|tests without a device| CHECK[Components and governance]
     CHECK -->|builds| ARTIFACT[Isolated test APK]
     ARTIFACT -->|runs| UIE2E[Three hands and native Extent]

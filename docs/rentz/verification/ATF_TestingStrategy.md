@@ -67,24 +67,26 @@ Choose a focused check according to the interaction that changed. Native evidenc
 
 ```mermaid
 flowchart LR
-    ACTION["Observed value"] -->|compares| VERDICT["Native verdict"]
-    ORACLE["Expected value"] -->|compares| VERDICT
-    VERDICT -->|records in| XML["Runner XML"]
-    VERDICT -->|presents in| REPORT["Extent"]
+    accTitle: From assertion to execution evidence
+    accDescr: The observed and expected values determine the verdict. The runner record retains it and Extent presents it.
+    ACTION["Observed value"] -->|informs| VERDICT["Case verdict"]
+    ORACLE["Expected value"] -->|informs| VERDICT
+    VERDICT -->|recorded in| EVIDENCE["Runner record"]
+    VERDICT -->|shown in| REPORT["Extent report"]
 ```
 
 <details>
 <summary><strong>Legend — who decides and what the report shows</strong></summary>
 
 - The fixture and action produce the observation. The independent oracle supplies the expected result.
-- The assertion records the outcome. Runner XML identifies the executed cases and their verdicts.
+- The assertion determines the verdict. Read it in the JVM runner XML or in the Android execution receipt, according to the suite.
 - Extent presents the comparisons and evidence. Reconciliation checks that its inventory and verdicts match the original run.
 
 </details>
 
 - Use the same assertion contract when the case runs individually and when a suite discovers it.
 - Mock process, storage or UI boundaries. Exercise actual game rules through the engine and keep their oracle independent.
-- Record the relevant input, expected result and observed value. Reconciliation against XML verifies the inventory and verdict of each case.
+- Record the relevant input, expected result and observed value. Reconcile the report with the XML or Android execution receipt for that run.
 
 <a id="scenarii-ca-documentație-executabilă"></a>
 ## Scenarios as executable documentation
