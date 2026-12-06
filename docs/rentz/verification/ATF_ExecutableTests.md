@@ -2,13 +2,13 @@
 
 ## At a glance
 
-Each scenario links two executable methods to observable outcomes and gives one command to run the pair. The negative case exercises a refusal, withheld outcome or ineligible action and states what should remain unchanged.
+Each scenario links executable methods to observable outcomes and gives a focused command for each runner involved. The negative case exercises a refusal, withheld outcome or ineligible action and states what should remain unchanged.
 
 ## Scenarios
 
 Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand)
+[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history)
 
 <a id="contract-choice"></a>
 ### Contract choice
@@ -90,9 +90,23 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#fo
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test
 ~~~
 
+<a id="web-android-score-history"></a>
+### Web–Android score and history
+
+- **Positive.** [`RentzScoreHistoryJournalTest#confirmsDeltaTotalAndHistoryAfterResume`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Closing the second hand shows separate hand points and running totals in seat order. Resuming preserves both history rows and replaying the closing card adds no row.
+- **Negative.** [`RentzScoreHistoryJournalTest#rejectsEarlyAdvanceWithoutChangingConfirmedHistory`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Trying to advance early keeps the saved state and the first history row. The second hand still has no confirmed score.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · The Pages adapter checks the same values and row order. It also checks HTTP 400 for early advance and 409 for a stale closing action, with no new checkpoint in either response.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.confirmsDeltaTotalAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.rejectsEarlyAdvanceWithoutChangingConfirmedHistory'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ScoreHistoryOnly
+~~~
+
+For the Web command, set `$browserWork` to an absolute output path outside the source tree.
+
 ## Reading the result
 
-- Confirm in the runner XML that both methods ran with no failures or skips.
+- Confirm in JVM test XML that both selected Maven or Gradle methods ran without failures or skips. For the Web adapter, read the focused PowerShell output and exit code.
 - Maven writes to `rentz-lab-app/game-core/target/surefire-reports/`. Gradle writes to `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
 - Contract choice runs once per table size from three to six. Together with the refusal, that command produces five test invocations.
 

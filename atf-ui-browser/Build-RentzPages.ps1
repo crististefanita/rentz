@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string]$WorkRoot,
     [string]$JsonLibrary,
-    [switch]$ComponentsOnly
+    [switch]$ComponentsOnly,
+    [switch]$ScoreHistoryOnly
 )
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath($WorkRoot)
@@ -50,10 +51,23 @@ $sources = Get-ChildItem -LiteralPath (Join-Path $pages 'src/main/java') -Filter
     ForEach-Object FullName
 & javac --release 17 -encoding UTF-8 -cp $classpath -d $classes @sources
 if ($LASTEXITCODE -ne 0) { throw 'Rentz Pages adapter compilation failed.' }
+$testClasspath = @($classes, $classpath) -join [IO.Path]::PathSeparator
+$journalSources = @(
+    (Join-Path $pages 'src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java'),
+    (Join-Path $pages 'src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java'))
+$journalClasses = Join-Path $run 'rentz-journal-test-classes'
+$null = New-Item -ItemType Directory -Force $journalClasses
+& javac --release 17 -encoding UTF-8 -cp $testClasspath -d $journalClasses @journalSources
+if ($LASTEXITCODE -ne 0) { throw 'Rentz shared journal test compilation failed.' }
+$journalResources = Join-Path $checkout 'rentz-lab-app/app/src/test/resources'
+$journalClasspath = @($journalClasses, $testClasspath, $journalResources) -join [IO.Path]::PathSeparator
+& java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $journalClasspath 'ro.rentzlab.browser.RentzScoreHistoryJournalComponentTest'
+if ($LASTEXITCODE -ne 0) { throw 'Rentz score/history journal component failed.' }
+if ($ScoreHistoryOnly) { return }
+
 $componentTests = @(
     (Join-Path $pages 'src/test/java/ro/cardtable/browser/RentzPageComponentTest.java'),
     (Join-Path $pages 'src/test/java/ro/cardtable/names/PlayerNamesParityTest.java'))
-$testClasspath = @($classes, $classpath) -join [IO.Path]::PathSeparator
 & javac --release 17 -encoding UTF-8 -cp $testClasspath -d $classes @componentTests
 if ($LASTEXITCODE -ne 0) { throw 'Rentz Pages component test compilation failed.' }
 & java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $testClasspath 'ro.cardtable.browser.RentzPageComponentTest'
@@ -63,13 +77,6 @@ $nativeClasses = $classpath.Split([IO.Path]::PathSeparator)[0]
 & java '-Xmx256m' '-XX:ActiveProcessorCount=2' "-Drentz.names.nativeJar=$nativeNames" "-Drentz.native.appClasses=$nativeClasses" -cp $testClasspath 'ro.cardtable.names.PlayerNamesParityTest'
 if ($LASTEXITCODE -ne 0) { throw 'WEB PlayerNames shim differs from the APK names contract.' }
 
-$journalSource = Join-Path $pages 'src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java'
-$journalClasses = Join-Path $run 'rentz-journal-test-classes'
-$null = New-Item -ItemType Directory -Force $journalClasses
-& javac --release 17 -encoding UTF-8 -cp $testClasspath -d $journalClasses $journalSource
-if ($LASTEXITCODE -ne 0) { throw 'Rentz shared journal test compilation failed.' }
-$journalResources = Join-Path $checkout 'rentz-lab-app/app/src/test/resources'
-$journalClasspath = @($journalClasses, $testClasspath, $journalResources) -join [IO.Path]::PathSeparator
 & java '-Xmx256m' '-XX:ActiveProcessorCount=2' -cp $journalClasspath 'ro.rentzlab.browser.RentzPublicJournalComponentTest'
 if ($LASTEXITCODE -ne 0) { throw 'Rentz shared journal component failed.' }
 if ($ComponentsOnly) { return }

@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
 class DocumentationExecutableTestsTest {
+    private static final String SCORE_HISTORY = "Punctaj și istoric Web–Android";
+    private static final String WEB_JOURNAL = "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java";
     private static final String RESUME = "Reluarea cu progresul realizărilor";
     private static final String ANDROID_NEGATIVE = "@Test public void rejectsDelegation() {}";
 
@@ -44,8 +46,8 @@ class DocumentationExecutableTestsTest {
 
     @Test void aMissingCaseAndAHelperMasqueradingAsATestAreRefused() throws Exception {
         writeMap(map());
+        writeFixtures();
         writeCore("");
-        writeAndroid(ANDROID_NEGATIVE);
         assertFinding("ExampleTest.java#refusesPass", "Jupiter", () -> DocumentationExecutableTests.verify(project));
 
         writeMap(map().replace("refusesPass", "missing"));
@@ -78,7 +80,7 @@ class DocumentationExecutableTestsTest {
 
     @Test void jupiterNonPublicAndIgnoredAndroidMethodsAreRefused() throws Exception {
         writeMap(map());
-        writeCore("@Test ");
+        writeFixtures();
         writeAndroid("@org.junit.jupiter.api.Test public void rejectsDelegation() {}");
         assertFinding("AndroidExample.java#rejectsDelegation", "JUnit 4 @Test", () -> DocumentationExecutableTests.verify(project));
 
@@ -98,6 +100,15 @@ class DocumentationExecutableTestsTest {
         assertFinding("Alegerea contractului", "followed by a negative case", () -> DocumentationExecutableTests.verify(project));
     }
 
+    @Test void scoreHistoryRequiresTheFocusedWebCompanion() throws Exception {
+        writeFixtures();
+        writeMap(map().replace("-ScoreHistoryOnly", "-ComponentsOnly"));
+        assertFinding(SCORE_HISTORY, "exact command sequence", () -> DocumentationExecutableTests.verify(project));
+
+        writeMap(map().replaceFirst("RentzScoreHistoryJournalComponentTest.java", "OtherComponentTest.java"));
+        assertFinding(SCORE_HISTORY, "Web journal component", () -> DocumentationExecutableTests.verify(project));
+    }
+
     private static void assertFinding(String location, String reason, Executable action) {
         String message = assertThrows(IllegalArgumentException.class, action).getMessage();
         assertAll(() -> assertTrue(message.contains(location), message),
@@ -111,6 +122,7 @@ class DocumentationExecutableTestsTest {
     private void writeFixtures() throws Exception {
         writeCore("@Test ");
         writeAndroid(ANDROID_NEGATIVE);
+        write(WEB_JOURNAL, "class RentzScoreHistoryJournalComponentTest {}");
     }
 
     private void writeCore(String passMarker) throws Exception {
@@ -143,6 +155,8 @@ class DocumentationExecutableTestsTest {
                     @Test public void restoresProgress() {}
                     @Test public void startsAutomation() {}
                     @Test public void cancelsAutomation() {}
+                    @Test public void projectsHistory() {}
+                    @Test public void rejectsEarlyAdvance() {}
                 """ + "    " + negative + "\n}\n");
     }
 
@@ -161,7 +175,7 @@ class DocumentationExecutableTestsTest {
                 .replace("Reluarea cu progresul realizărilor", "Resuming achievement progress")
                 .replace("Mutarea ilegală", "Illegal move")
                 .replace("Jocul Automat", "Automatic play")
-                .replace("Mâna următoare", "Next hand");
+                .replace("Mâna următoare", "Next hand").replace(SCORE_HISTORY, "Web–Android score and history");
     }
 
     private static String map() {
@@ -175,7 +189,14 @@ class DocumentationExecutableTestsTest {
                 + androidRow(RESUME, "restoresProgress", "rejectsDelegation")
                 + coreRow("Mutarea ilegală", "acceptsMove", "rejectsMove")
                 + androidRow("Jocul Automat", "startsAutomation", "cancelsAutomation")
-                + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext");
+                + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext") + scoreHistory();
+    }
+
+    private static String scoreHistory() {
+        return androidRow(SCORE_HISTORY, "projectsHistory", "rejectsEarlyAdvance")
+                .replace("\n\n~~~powershell\n", "\n- **Web.** [RentzScoreHistoryJournalComponentTest](../../../"
+                        + WEB_JOURNAL + ") · Aceeași stare.\n\n~~~powershell\n")
+                .replace("\n~~~\n", "\n.\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork -ScoreHistoryOnly\n~~~\n");
     }
 
     private static String androidRow(String title, String positive, String negative) {

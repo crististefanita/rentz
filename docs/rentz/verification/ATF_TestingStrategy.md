@@ -154,6 +154,35 @@ Run the Web check from the project root. Set `$browserWork` to an absolute outpu
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ComponentsOnly
 ~~~
 
+<a id="shared-score-history"></a>
+### One journal for score and history
+
+The fixture starts just before the last card of the second hand.
+
+The first hand
+
+The first hand awards Ana 100. In the second hand, Alex takes the king of hearts and loses 100. Ana's hand points are then 0 and her running total is still 100, so reversing those columns fails the check.
+
+[Shared score/history fixture](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Exact selectors and negative cases](ATF_ExecutableTests.md#web-android-score-history)
+
+```mermaid
+flowchart LR
+    accTitle: One journal for score and history
+    accDescr: Both adapters replay one saved prefix and check their published projections against the same fixed expected values.
+    FIXTURE["Saved journal"] -->|replay| ANDROID["Android JVM"]
+    FIXTURE -->|replay| WEB["Pages JVM"]
+    ANDROID -->|compare| EXPECTED["Expected rows"]
+    WEB -->|compare| EXPECTED
+```
+
+<details>
+<summary><strong>Legend — One journal for score and history</strong></summary>
+
+- **Before settlement.** Early advance preserves the first row and keeps the current hand score hidden.
+- **After settlement and resume.** Both adapters keep the same two rows, player order, signed hand points and running totals. A repeated action creates no additional row.
+
+</details>
+
 <a id="rulare-și-dovezi"></a>
 ## Execution and evidence
 
