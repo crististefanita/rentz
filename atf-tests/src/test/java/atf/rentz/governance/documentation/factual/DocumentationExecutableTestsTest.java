@@ -14,6 +14,7 @@ class DocumentationExecutableTestsTest {
     private static final String SCORE_HISTORY = "Punctaj și istoric Web–Android";
     private static final String RENTZ_FINISH = "Finalul Rentz la 3–6 jucători";
     private static final String TRICK_CONTRACTS = "Cele șapte contracte cu levate";
+    private static final String NEXT_HAND_AFTER_RESUME = "Mâna următoare după reluare";
     private static final String WEB_JOURNAL = "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java";
     private static final String RESUME = "Reluarea cu progresul realizărilor";
     private static final String ANDROID_NEGATIVE = "@Test public void rejectsDelegation() {}";
@@ -113,6 +114,9 @@ class DocumentationExecutableTestsTest {
         writeMap(map().replace("-TrickContractsOnly", "-RentzFinishOnly"));
         assertFinding(TRICK_CONTRACTS, "exact command sequence", () -> DocumentationExecutableTests.verify(project));
 
+        writeMap(map().replace("-NextHandOnly", "-ScoreHistoryOnly"));
+        assertFinding(NEXT_HAND_AFTER_RESUME, "exact command sequence", () -> DocumentationExecutableTests.verify(project));
+
         writeMap(map().replaceFirst("RentzScoreHistoryJournalComponentTest.java", "OtherComponentTest.java"));
         assertFinding(SCORE_HISTORY, "Web journal component", () -> DocumentationExecutableTests.verify(project));
     }
@@ -169,6 +173,8 @@ class DocumentationExecutableTestsTest {
                     @Test public void refusesEarlyFinish() {}
                     @Test public void confirmsTrickContracts() {}
                     @Test public void refusesEarlyTrickAdvance() {}
+                    @Test public void rotatesChooserAfterResume() {}
+                    @Test public void refusesDuplicateAdvance() {}
                 """ + "    " + negative + "\n}\n");
     }
 
@@ -187,9 +193,10 @@ class DocumentationExecutableTestsTest {
                 .replace("Reluarea cu progresul realizărilor", "Resuming achievement progress")
                 .replace("Mutarea ilegală", "Illegal move")
                 .replace("Jocul Automat", "Automatic play")
-                .replace("Mâna următoare", "Next hand").replace(SCORE_HISTORY, "Web–Android score and history")
+                .replace("### Mâna următoare\n", "### Next hand\n").replace(SCORE_HISTORY, "Web–Android score and history")
                 .replace(RENTZ_FINISH, "Rentz finish at 3–6 seats")
-                .replace(TRICK_CONTRACTS, "Seven trick-taking contracts");
+                .replace(TRICK_CONTRACTS, "Seven trick-taking contracts")
+                .replace(NEXT_HAND_AFTER_RESUME, "Next hand after resuming");
     }
 
     private static String map() {
@@ -206,7 +213,8 @@ class DocumentationExecutableTestsTest {
                 + coreRow("Mâna următoare", "startsNext", "refusesEarlyNext")
                 + webScenario(SCORE_HISTORY, "projectsHistory", "rejectsEarlyAdvance", "-ScoreHistoryOnly")
                 + webScenario(RENTZ_FINISH, "confirmsFinish", "refusesEarlyFinish", "-RentzFinishOnly")
-                + webScenario(TRICK_CONTRACTS, "confirmsTrickContracts", "refusesEarlyTrickAdvance", "-TrickContractsOnly");
+                + webScenario(TRICK_CONTRACTS, "confirmsTrickContracts", "refusesEarlyTrickAdvance", "-TrickContractsOnly")
+                + webScenario(NEXT_HAND_AFTER_RESUME, "rotatesChooserAfterResume", "refusesDuplicateAdvance", "-NextHandOnly");
     }
 
     private static String webScenario(String title, String positive, String negative, String selector) {

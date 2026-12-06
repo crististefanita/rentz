@@ -250,6 +250,38 @@ stateDiagram-v2
 
 </details>
 
+<a id="next-hand-after-resume"></a>
+### Next hand after resuming
+
+Start from a saved hand with a confirmed score and take only the next-hand action. One journal resumes hand 2 and follows the rotation to seat 2. A second resumes hand 3 and checks that the choice returns to seat 0 on hand 4.
+
+Android JVM stops at the chooser’s turn. Pages runs the bot choice before returning its view, so check the chooser in the saved command and the carried total in the view. When the human chooses, check the exact available contract keys in the view.
+
+[Journal for forward rotation](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Journal for return to the first seat](../../../rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#next-hand-after-resume)
+
+```mermaid
+stateDiagram-v2
+    accTitle: Advance after reopening a confirmed hand
+    accDescr: Reopen the settled hand, advance the chooser once and reopen the new hand. Rejected actions keep the current checkpoint.
+    state "Confirmed hand" as SETTLED
+    state "Loaded settlement" as LOADED
+    state "New hand and chooser" as ROTATED
+    state "Restored new hand" as RESTORED
+    SETTLED --> LOADED: resume
+    LOADED --> ROTATED: next hand
+    ROTATED --> ROTATED: duplicate advance or used contract
+    ROTATED --> RESTORED: resume again
+```
+
+<details>
+<summary><strong>Legend — Advance after reopening a confirmed hand</strong></summary>
+
+- **Chooser.** Advance in seat order and wrap to the first seat. Android sees the assigned turn and Pages records the bot’s choice.
+- **Contract choices.** The player’s Ten of clubs stays unavailable, and King of hearts remains available after another player used it.
+- **Totals and history.** No new row appears until the next hand is scored. Refused actions leave the latest save intact.
+
+</details>
+
 <a id="rulare-și-dovezi"></a>
 ## Execution and evidence
 

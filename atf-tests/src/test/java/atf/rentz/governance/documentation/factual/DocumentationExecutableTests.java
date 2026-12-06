@@ -18,10 +18,15 @@ final class DocumentationExecutableTests {
     private static final String SCORE_HISTORY = "Punctaj și istoric Web–Android";
     private static final String RENTZ_FINISH = "Finalul Rentz la 3–6 jucători";
     private static final String TRICK_CONTRACTS = "Cele șapte contracte cu levate";
+    private static final String NEXT_HAND_AFTER_RESUME = "Mâna următoare după reluare";
     private static final String WEB_JOURNAL = "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java";
     private static final String WEB_LINK = "- **Web.** [RentzScoreHistoryJournalComponentTest](../../../" + WEB_JOURNAL + ") · ";
     private static final String WEB_COMMAND = ".\\atf-ui-browser\\Build-RentzPages.ps1 -WorkRoot $browserWork ";
-    private static final Map<String, String> WEB_SELECTORS = Map.of(SCORE_HISTORY, "-ScoreHistoryOnly", RENTZ_FINISH, "-RentzFinishOnly", TRICK_CONTRACTS, "-TrickContractsOnly");
+    private static final Map<String, String> WEB_SELECTORS = Map.of(
+            SCORE_HISTORY, "-ScoreHistoryOnly",
+            RENTZ_FINISH, "-RentzFinishOnly",
+            TRICK_CONTRACTS, "-TrickContractsOnly",
+            NEXT_HAND_AFTER_RESUME, "-NextHandOnly");
     private static final Map<String, Framework> REQUIRED = Map.ofEntries(
             Map.entry("Alegerea contractului", Framework.JUPITER),
             Map.entry("Pasul forțat", Framework.JUPITER),
@@ -33,7 +38,8 @@ final class DocumentationExecutableTests {
             Map.entry("Mâna următoare", Framework.JUPITER),
             Map.entry(SCORE_HISTORY, Framework.JUNIT4),
             Map.entry(RENTZ_FINISH, Framework.JUNIT4),
-            Map.entry(TRICK_CONTRACTS, Framework.JUNIT4));
+            Map.entry(TRICK_CONTRACTS, Framework.JUNIT4),
+            Map.entry(NEXT_HAND_AFTER_RESUME, Framework.JUNIT4));
     private static final String ENGLISH_TITLE = "# Rentz executable test map";
     private static final Map<String, String> ENGLISH_LABELS = Map.ofEntries(
             Map.entry("Alegerea contractului", "Contract choice"),
@@ -45,7 +51,8 @@ final class DocumentationExecutableTests {
             Map.entry("Jocul Automat", "Automatic play"),
             Map.entry("Mâna următoare", "Next hand"), Map.entry(SCORE_HISTORY, "Web–Android score and history"),
             Map.entry(RENTZ_FINISH, "Rentz finish at 3–6 seats"),
-            Map.entry(TRICK_CONTRACTS, "Seven trick-taking contracts"));
+            Map.entry(TRICK_CONTRACTS, "Seven trick-taking contracts"),
+            Map.entry(NEXT_HAND_AFTER_RESUME, "Next hand after resuming"));
     private static final String IDENTIFIER = "[A-Za-z_$][A-Za-z0-9_$]*";
     private static final String OWNER_ROUTE = Path.of(MAP).getParent().relativize(Path.of("rentz-lab-app"))
             .toString().replace('\\', '/');

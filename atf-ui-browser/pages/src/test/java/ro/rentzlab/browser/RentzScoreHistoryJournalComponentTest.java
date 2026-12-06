@@ -7,11 +7,14 @@ import static ro.rentzlab.browser.RentzPublicJournalComponentTest.state;
 
 import java.nio.charset.StandardCharsets;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Consumer;
 import org.json.JSONObject;
 import ro.cardtable.browser.RentzPage;
+import ro.rentzlab.app.GameSession.Action;
 import ro.rentzlab.core.Contract;
 
 /** Exercises the Pages adapter with the same journals and expectations as Android. */
@@ -30,8 +33,101 @@ public final class RentzScoreHistoryJournalComponentTest {
         switch (args[0]) {
             case "rentz-finish" -> verifyRentzFinish();
             case "trick-contracts" -> verifyTrickContracts();
+            case "next-hand" -> verifyNextHandAfterResume();
             default -> throw new IllegalArgumentException("Unrecognized journal scenario");
         }
+    }
+
+    private static void verifyNextHandAfterResume() throws Exception {
+        var fixture = readJournal("score-history-journal.json");
+        RentzPage.initialize(0, 10);
+        var prefix = checkpoint(fixture.getJSONObject("prefix"));
+        var before = state(prefix, null);
+        var finished = action(prefix, before.getString("progress"), revision(before), closingAction(fixture));
+        var advanced = nextAfterResume(fixture, finished.getString("checkpoint"), finished.getString("progress"), 2);
+        String saved = advanced.getString("checkpoint");
+        String progress = advanced.getString("progress");
+        var botHand = RentzCheckpoint.restore(saved);
+        expect("The third hand is assigned to seat 2", 2, botHand.view().chooser());
+        var commands = botHand.save().commands();
+        int nextIndex = RentzCheckpoint.restore(finished.getString("checkpoint")).save().commands().size();
+        expect("Advancing appends a next-hand command", Action.NEXT_HAND, commands.get(nextIndex).action());
+        var choice = commands.subList(nextIndex + 1, commands.size()).stream()
+                .filter(command -> command.action() == Action.CHOOSE).findFirst().orElseThrow();
+        expect("The first new contract is chosen by seat 2", 2, choice.seat());
+        RentzPage.initialize(0, 10);
+        assertNextHand(fixture, view(state(saved, progress)), 2);
+
+        var wrap = readJournal("next-hand-journal.json");
+        var fourth = nextAfterResume(wrap, checkpoint(wrap.getJSONObject("prefix")), null, 3);
+        assertWrappedHand(wrap, view(fourth));
+        String wrapCheckpoint = fourth.getString("checkpoint");
+        String wrapProgress = fourth.getString("progress");
+        RentzPage.initialize(0, 10);
+        var resumed = state(wrapCheckpoint, wrapProgress);
+        assertWrappedHand(wrap, view(resumed));
+        assertNextActionRefused(resumed, "next");
+        assertNextActionRefused(resumed, "blind:" + wrap.getString("usedContract"));
+        System.out.println("Shared next hand: bot rotation, human wrap, remaining contracts, totals and rejected actions verified.");
+    }
+
+    private static JSONObject nextAfterResume(JSONObject fixture, String checkpoint, String progress, int settledHands) {
+        RentzPage.initialize(0, 10);
+        var resumed = state(checkpoint, progress);
+        assertSettlementAndHistory(fixture, view(resumed), settledHands);
+        var advanced = action(checkpoint, resumed.getString("progress"), revision(resumed), "next");
+        assertNextHand(fixture, view(advanced), settledHands);
+        expect("Advancing preserves the complete history projection", true,
+                view(resumed).getJSONObject("history").similar(view(advanced).getJSONObject("history")));
+        var duplicate = action(advanced.getString("checkpoint"), advanced.getString("progress"), revision(resumed), "next");
+        expect("A stale next-hand request is rejected", 409, duplicate.getInt("status"));
+        expect("A stale request creates no new checkpoint", false, duplicate.has("checkpoint"));
+        return advanced;
+    }
+
+    private static void assertNextHand(JSONObject fixture, JSONObject view, int settledHands) {
+        int hand = settledHands + 1;
+        expect("Next hand number", true, Set.of("Hand " + hand, "Mâna " + hand).contains(view.getString("heading")));
+        expect("The new hand has no confirmed score", true, view.isNull("score"));
+        assertHistory(fixture, view, settledHands);
+        var names = fixture.getJSONArray("players");
+        var totals = view.getJSONObject("scoreDetails").getJSONObject("liveTable").getJSONArray("rows");
+        expect("Live totals have one row per seat", names.length(), totals.length());
+        for (int seat = 0; seat < names.length(); seat++) {
+            expect("Carried total for seat " + seat, List.of(names.getString(seat), expectedValues(fixture, settledHands - 1, seat).get(1)),
+                    totals.getJSONArray(seat).toList());
+        }
+    }
+
+    private static void assertWrappedHand(JSONObject fixture, JSONObject view) {
+        assertNextHand(fixture, view, 3);
+        var seats = view.getJSONArray("seats");
+        for (int seat = 0; seat < seats.length(); seat++) {
+            expect("Only the human is choosing", seat == 0, seats.getJSONObject(seat).getBoolean("active"));
+        }
+        var choices = new HashSet<String>();
+        for (Object option : view.getJSONArray("actions")) {
+            String key = ((JSONObject) option).getString("key");
+            if (key.startsWith("blind:")) choices.add(key.substring("blind:".length()));
+        }
+        expect("Only the human's remaining contracts are offered", Set.copyOf(fixture.getJSONArray("remainingContracts").toList()), choices);
+    }
+
+    private static void assertNextActionRefused(JSONObject before, String command) {
+        String checkpoint = before.getString("checkpoint");
+        String progress = before.getString("progress");
+        long revision = revision(before);
+        var rejected = action(checkpoint, progress, revision, command);
+        expect("An illegal action in the new hand is rejected", 400, rejected.getInt("status"));
+        expect("A rejected action creates no checkpoint", false, rejected.has("checkpoint"));
+        var after = state(checkpoint, progress);
+        expect("Rejection keeps the revision", revision, revision(after));
+        expect("Rejection keeps the same choices, history and totals", true, view(before).similar(view(after)));
+    }
+
+    private static String closingAction(JSONObject fixture) {
+        var card = fixture.getJSONObject("closingCard");
+        return "card:" + card.getString("suit") + ":" + card.getInt("rank");
     }
 
     private static void verifyTrickContracts() throws Exception {
@@ -99,8 +195,7 @@ public final class RentzScoreHistoryJournalComponentTest {
         RentzPage.initialize(0, 10);
         var prefix = checkpoint(fixture.getJSONObject("prefix"));
         var before = state(prefix, null);
-        var card = fixture.getJSONObject("closingCard");
-        String play = "card:" + card.getString("suit") + ":" + card.getInt("rank");
+        String play = closingAction(fixture);
         var finished = action(prefix, before.getString("progress"), revision(before), play);
         assertView.accept(view(finished));
 

@@ -1,0 +1,32 @@
+{
+  "prefix": {
+    "schema": 1, "players": 3, "seed": 0, "difficulty": "NORMAL", "profile": "LABORATORY_V2",
+    "policy": "RENTZ_PUBLIC_LOOKAHEAD_V1", "rules": "RENTZ_RULES_V4", "sequenceOpening": "ACTIVE_MIDDLE",
+    "opponents": ["Alex","Teo"],
+    "commands": [
+      {"action":"REVEAL","seat":0,"card":null,"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"CHOOSE","seat":0,"card":null,"contract":"TEN_CLUBS","blind":false,"origin":"MANUAL"},
+      {"action":"PLAY","seat":0,"card":{"suit":"CLUBS","rank":13},"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"PLAY","seat":1,"card":{"suit":"CLUBS","rank":10},"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":2,"card":{"suit":"CLUBS","rank":12},"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"NEXT_HAND","seat":0,"card":null,"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"REVEAL","seat":1,"card":null,"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"CHOOSE","seat":1,"card":null,"contract":"KING_HEARTS","blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":1,"card":{"suit":"HEARTS","rank":13},"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":2,"card":{"suit":"HEARTS","rank":14},"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":0,"card":{"suit":"HEARTS","rank":12},"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"NEXT_HAND","seat":0,"card":null,"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"REVEAL","seat":2,"card":null,"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"CHOOSE","seat":2,"card":null,"contract":"TEN_CLUBS","blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":2,"card":{"suit":"CLUBS","rank":9},"contract":null,"blind":false,"origin":"AUTOMATIC"},
+      {"action":"PLAY","seat":0,"card":{"suit":"CLUBS","rank":13},"contract":null,"blind":false,"origin":"MANUAL"},
+      {"action":"PLAY","seat":1,"card":{"suit":"CLUBS","rank":10},"contract":null,"blind":false,"origin":"AUTOMATIC"}
+    ]
+  },
+  "players": ["Ana","Alex","Teo"],
+  "history": [[[100,100],[0,0],[0,0]],
+    [[0,100],[0,0],[-100,-100]],
+    [[100,200],[0,0],[0,-100]]],
+  "usedContract": "TEN_CLUBS",
+  "remainingContracts": ["TRICKS","QUEENS","DIAMONDS","KING_HEARTS","TOTALS","WHIST","RENTZ"]
+}

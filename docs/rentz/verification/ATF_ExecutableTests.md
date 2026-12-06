@@ -8,7 +8,7 @@ Each scenario links executable methods to observable outcomes and gives a focuse
 
 Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal) · [Seven trick-taking contracts](#trick-contract-journals)
+[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal) · [Seven trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume)
 
 <a id="contract-choice"></a>
 ### Contract choice
@@ -126,6 +126,18 @@ For the Web command, set `$browserWork` to an absolute output path outside the s
 ~~~powershell
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsPreserveScoreAndHistoryAfterResume' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.trickContractsRejectAdvanceBeforeTheLastCard'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -TrickContractsOnly
+~~~
+
+<a id="next-hand-after-resume"></a>
+### Next hand after resuming
+
+- **Positive.** [`RentzScoreHistoryJournalTest#nextHandAfterResumeRotatesChooserAndKeepsTotals`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · Resume on the confirmed score and start the next hand. The chooser moves to the next seat and returns to the player after one rotation. Available contracts are tracked per chooser, and the live total and history remain in seat order.
+- **Negative.** [`RentzScoreHistoryJournalTest#nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java) · A second advance or reuse of the player’s Ten of clubs is refused. The current hand, available choices, totals, confirmed history and checkpoint stay unchanged.
+- **Web.** [RentzScoreHistoryJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java) · Pages checks the bot’s choice in the new checkpoint and the player’s choices when the turn returns. A stale advance returns HTTP 409. A fresh duplicate advance or a used choice returns HTTP 400 without a replacement checkpoint.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandAfterResumeRotatesChooserAndKeepsTotals' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract'
+.\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -NextHandOnly
 ~~~
 
 ## Reading the result
