@@ -21,6 +21,32 @@ Verify each requirement at the lowest level that can observe its effect. Offline
 
 A focused check stops at the first state that proves its rule or rejection. The native release selection runs on an identified UI sanity build.
 
+<a id="change-to-evidence"></a>
+### From change to evidence
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":18,"padding":8}}}%%
+flowchart LR
+    accTitle: From change to evidence
+    accDescr: A change selects an owner and a focused proof. A platform-specific change adds a runtime check.
+    CHANGE["Changed contract"] -->|identify| OWNER["Owning module"]
+    OWNER -->|select| FOCUSED["Focused check"]
+    OWNER -->|platform behavior| PLATFORM["Platform check"]
+    FOCUSED -->|record| RESULT["Original result"]
+    PLATFORM -->|record| RESULT
+```
+
+<details>
+<summary><strong>Legend — From change to evidence</strong></summary>
+
+- **Owning module.** Start with the engine for rules, the controller for session transitions or the adapter for presentation.
+- **Focused check.** Select the positive case and its negative neighbor in the executable map. For rejection, compare the state before and after the action.
+- **Platform check.** Add a device or browser probe when actual rendering, touch, restart or browser storage is part of the requirement. Keep its original receipt with the JVM results if both were needed.
+
+</details>
+
+[Contract choice](ATF_ExecutableTests.md#contract-choice) · [Forced pass](ATF_ExecutableTests.md#forced-pass) · [Scoring](ATF_ExecutableTests.md#confirmed-scoring) · [Resume and achievement credit](ATF_ExecutableTests.md#resuming-achievements)
+
 ### Select the minimum proof for a change
 
 | Boundary that changed | First useful check | Extend the proof when |
@@ -48,6 +74,8 @@ A focused check stops at the first state that proves its rule or rejection. The 
 ## Choosing Android evidence
 
 - **Android release path.** 3 complete hands, with Rentz first.
+
+The runner rejects a repeated contract in this sequence.
 
 | Scenario | Device-free regression | When native evidence matters |
 |---|---|---|
@@ -114,13 +142,13 @@ On Android, a delegated play of the same card retains the tactical fact. The man
 | Android | [RentzPublicJournalTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | The controller, checkpoint and models used by scoring and Achievements, with an in-memory repository. |
 | Web | [RentzPublicJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Local Pages commands, the Web checkpoint and the data passed to the page’s history and catalogue. |
 
-Run the Android check from the app directory.
+Run the Android check from `rentz-lab-app/`, where the Gradle wrapper is located.
 
 ~~~powershell
 .\gradlew.bat :app:testDebugUnitTest --tests '*RentzPublicJournalTest'
 ~~~
 
-Run the Web check from the project root. Set the working directory outside the source tree.
+Run the Web check from the project root. Set `$browserWork` to an absolute output path outside the source tree.
 
 ~~~powershell
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ComponentsOnly

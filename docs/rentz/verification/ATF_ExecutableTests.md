@@ -2,25 +2,102 @@
 
 ## At a glance
 
-Each row links a game rule to an accepted move, a rejected move and the command that runs those two checks. Both checks run in the JVM against the game engine or Android controller and stop at the transition under review.
+Each scenario links two executable methods to observable outcomes and gives one command to run the pair. The negative case exercises a refusal, withheld outcome or ineligible action and states what should remain unchanged.
 
 ## Scenarios
 
-Run the PowerShell commands from the project root with local dependencies. The resume and automatic-play checks also require the Android SDK and Gradle dependencies.
+Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-| Scenario | Positive method | Negative case | Minimal command |
-|---|---|---|---|
-| Contract choice | [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · The chooser leads each base contract at tables of three to six players. | [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · After the cards are revealed, the game rejects a blind choice and preserves the observed state. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test` |
-| Forced pass | [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · After an ace leaves no playable card, passing advances the turn and preserves the board and score. | [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · When a card is playable, the game rejects a pass and preserves the observed state. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test` |
-| Closing the trick | [`RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · After the fourth card, the board clears and the journal retains the players and their cards. | [`RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · After three cards, the trick stays on the board and the score is still zero. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick,ro.rentzlab.core.RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing' test` |
-| Confirmed scoring | [`ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · The rows follow finishing order and retain the hand score, total and contributions for every seat. | [`ScoreSettlementTest#eachSeatRequiresBothConfirmedValues`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Scoring is rejected when a seat lacks a confirmed value. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test` |
-| Resuming achievement progress | [`RentzPublicJournalTest#manualCaptureReachesScoreAndOneSavedVisibleTactic`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · A manual capture shows 1/1. Resuming the game and repeating the command preserve a single credit. | [`RentzPublicJournalTest#delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · A delegated capture preserves the tactic and leaves the manual target at 0/1. | `.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.manualCaptureReachesScoreAndOneSavedVisibleTactic' --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal'` |
-| Illegal move | [`RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A card of the required suit joins the trick and advances the turn to the next seat. | [`RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A card of the wrong suit, another player’s card or a card outside the deck is rejected. The observed state and history stay intact. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick,ro.rentzlab.core.RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation' test` |
-| Automatic play | [`AutoPlayComponentTest#optInMakesOneLegalChoiceAtTheSelectedDifficulty`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Enabling automatic play saves one legal choice at the selected difficulty. | [`AutoPlayComponentTest#switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Disabling it before delivery rejects the scheduled choice and returns the same turn to the player. | `.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.optInMakesOneLegalChoiceAtTheSelectedDifficulty' --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer'` |
-| Next hand | [`RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · After settlement, the next chooser starts the second hand. The total and history carry over. | [`RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A next-hand request during a trick is rejected. The observed state and history stay intact. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test` |
+[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand)
+
+<a id="contract-choice"></a>
+### Contract choice
+
+- **Positive.** [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · The chooser leads each base contract at tables of three to six players.
+- **Negative.** [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · After the cards are revealed, the game rejects a blind choice and preserves the observed state.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test
+~~~
+
+<a id="forced-pass"></a>
+### Forced pass
+
+- **Positive.** [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · After an ace leaves no playable card, passing advances the turn and preserves the board and score.
+- **Negative.** [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · When a card is playable, the game rejects a pass and preserves the observed state.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test
+~~~
+
+<a id="closing-trick"></a>
+### Closing the trick
+
+- **Positive.** [`RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · After the fourth card, the board clears and the journal retains the players and their cards.
+- **Negative.** [`RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · After three cards, the trick stays on the board and the score is still zero.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick,ro.rentzlab.core.RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing' test
+~~~
+
+<a id="confirmed-scoring"></a>
+### Confirmed scoring
+
+- **Positive.** [`ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · The rows follow finishing order and retain the hand score, total and contributions for every seat.
+- **Negative.** [`ScoreSettlementTest#eachSeatRequiresBothConfirmedValues`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Scoring is rejected when a seat lacks a confirmed value.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
+~~~
+
+<a id="resuming-achievements"></a>
+### Resuming achievement progress
+
+- **Positive.** [`RentzPublicJournalTest#manualCaptureReachesScoreAndOneSavedVisibleTactic`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · A manual capture shows 1/1. Resuming the game and repeating the command preserve a single credit.
+- **Negative.** [`RentzPublicJournalTest#delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · A delegated capture preserves the tactic and leaves the manual target at 0/1.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.manualCaptureReachesScoreAndOneSavedVisibleTactic' --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal'
+~~~
+
+<a id="illegal-move"></a>
+### Illegal move
+
+- **Positive.** [`RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A card of the required suit joins the trick and advances the turn to the next seat.
+- **Negative.** [`RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A card of the wrong suit, another player’s card or a card outside the deck is rejected. The observed state and history stay intact.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick,ro.rentzlab.core.RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation' test
+~~~
+
+<a id="automatic-play"></a>
+### Automatic play
+
+- **Positive.** [`AutoPlayComponentTest#optInMakesOneLegalChoiceAtTheSelectedDifficulty`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Enabling automatic play saves one legal choice at the selected difficulty.
+- **Negative.** [`AutoPlayComponentTest#switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Disabling it before delivery rejects the scheduled choice and returns the same turn to the player.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.optInMakesOneLegalChoiceAtTheSelectedDifficulty' --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer'
+~~~
+
+<a id="next-hand"></a>
+### Next hand
+
+- **Positive.** [`RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · After settlement, the next chooser starts the second hand. The total and history carry over.
+- **Negative.** [`RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · A next-hand request during a trick is rejected. The observed state and history stay intact.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test
+~~~
+
+## Reading the result
+
+- Confirm in the runner XML that both methods ran with no failures or skips.
+- Maven writes to `rentz-lab-app/game-core/target/surefire-reports/`. Gradle writes to `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
+- Contract choice runs once per table size from three to six. Together with the refusal, that command produces five test invocations.
 
 ## Maintenance
 
-- Keep the observable outcome beside each method, including the state preserved after a refusal.
+- Keep both observable outcomes beside the linked methods and use one exact, copyable selector per scenario.
 - [Map governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java) checks the source and JUnit declaration of both methods and verifies that the Maven or Gradle selector runs exactly those methods.
 - [The testing strategy](ATF_TestingStrategy.md) explains when a transition also needs an adapter or platform check.
