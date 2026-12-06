@@ -21,63 +21,63 @@ class DocumentationExecutableTestsTest {
     }
 
     @Test void exactSelectorsAndIndependentCasesAreAccepted() throws Exception {
-        writeMap(table());
+        writeMap(map());
         writeFixtures();
         assertDoesNotThrow(() -> DocumentationExecutableTests.verify(project));
 
-        writeMap(englishTable());
+        writeMap(englishMap());
         assertDoesNotThrow(() -> DocumentationExecutableTests.verify(project));
-        writeMap(englishTable().replace("Forced pass", "Pasul forțat"));
+        writeMap(englishMap().replace("Forced pass", "Pasul forțat"));
         assertFinding("Forced pass", "missing", () -> DocumentationExecutableTests.verify(project));
-        writeMap(table() + englishTable());
-        assertFinding("DOC-EXECUTABLE-MAP", "one executable scenario table", () -> DocumentationExecutableTests.verify(project));
+        writeMap(map() + englishMap());
+        assertFinding("DOC-EXECUTABLE-MAP", "one executable map title", () -> DocumentationExecutableTests.verify(project));
     }
 
     @Test void widerSelectorAndReusedNegativeCaseAreRefused() throws Exception {
         writeFixtures();
-        writeMap(table().replace("ExampleTest#refusesChoice' test", "ExampleTest#*' test"));
+        writeMap(map().replace("ExampleTest#refusesChoice' test", "ExampleTest#*' test"));
         assertFinding("Alegerea contractului", "exact", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("ExampleTest#refusesPass", "ExampleTest#passes"));
+        writeMap(map().replace("ExampleTest#refusesPass", "ExampleTest#passes"));
         assertFinding("Pasul forțat", "distinct", () -> DocumentationExecutableTests.verify(project));
     }
 
     @Test void aMissingCaseAndAHelperMasqueradingAsATestAreRefused() throws Exception {
-        writeMap(table());
+        writeMap(map());
         writeCore("");
         writeAndroid(ANDROID_NEGATIVE);
         assertFinding("ExampleTest.java#refusesPass", "Jupiter", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("refusesPass", "missing"));
+        writeMap(map().replace("refusesPass", "missing"));
         assertFinding("ExampleTest.java#missing", "method is missing", () -> DocumentationExecutableTests.verify(project));
     }
 
     @Test void missingScenarioAndAnOutOfScopeLinkAreRefused() throws Exception {
         writeFixtures();
-        writeMap(table().replace(coreRow("Mâna următoare", "startsNext", "refusesEarlyNext"), ""));
+        writeMap(map().replace(coreRow("Mâna următoare", "startsNext", "refusesEarlyNext"), ""));
         assertFinding("Mâna următoare", "missing", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("../../../rentz-lab-app/", "../../rentz-lab-app/"));
+        writeMap(map().replace("../../../rentz-lab-app/", "../../rentz-lab-app/"));
         assertFinding("Alegerea contractului", "linked to its source", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("/game-core/src/test/", "/app/src/androidTest/"));
+        writeMap(map().replace("/game-core/src/test/", "/app/src/androidTest/"));
         assertFinding("Alegerea contractului", "game-core", () -> DocumentationExecutableTests.verify(project));
     }
 
     @Test void androidScenariosMustKeepExactLocalJvmSelectors() throws Exception {
         writeFixtures();
-        writeMap(table().replace(":app:testDebugUnitTest", ":app:connectedDebugAndroidTest"));
+        writeMap(map().replace(":app:testDebugUnitTest", ":app:connectedDebugAndroidTest"));
         assertFinding(RESUME, "exact", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("--tests 'demo.AndroidExample.startsAutomation'", "--tests 'demo.AndroidExample.*'"));
+        writeMap(map().replace("--tests 'demo.AndroidExample.startsAutomation'", "--tests 'demo.AndroidExample.*'"));
         assertFinding("Jocul Automat", "exact", () -> DocumentationExecutableTests.verify(project));
 
-        writeMap(table().replace("/app/src/test/java/demo/AndroidExample", "/game-core/src/test/java/demo/AndroidExample"));
+        writeMap(map().replace("/app/src/test/java/demo/AndroidExample", "/game-core/src/test/java/demo/AndroidExample"));
         assertFinding(RESUME, "documented JVM layer", () -> DocumentationExecutableTests.verify(project));
     }
 
     @Test void jupiterNonPublicAndIgnoredAndroidMethodsAreRefused() throws Exception {
-        writeMap(table());
+        writeMap(map());
         writeCore("@Test ");
         writeAndroid("@org.junit.jupiter.api.Test public void rejectsDelegation() {}");
         assertFinding("AndroidExample.java#rejectsDelegation", "JUnit 4 @Test", () -> DocumentationExecutableTests.verify(project));
@@ -87,6 +87,15 @@ class DocumentationExecutableTestsTest {
 
         writeAndroid("@org.junit.Ignore @Test public void rejectsDelegation() {}");
         assertFinding("AndroidExample.java#rejectsDelegation", "ignored", () -> DocumentationExecutableTests.verify(project));
+    }
+
+    @Test void eachScenarioNeedsItsOwnCopyableCommandAndNegativeCase() throws Exception {
+        writeFixtures();
+        writeMap(map().replaceFirst("~~~powershell", "~~~text"));
+        assertFinding("Alegerea contractului", "one PowerShell block", () -> DocumentationExecutableTests.verify(project));
+
+        writeMap(map().replaceFirst("Negativ", "Pozitiv"));
+        assertFinding("Alegerea contractului", "followed by a negative case", () -> DocumentationExecutableTests.verify(project));
     }
 
     private static void assertFinding(String location, String reason, Executable action) {
@@ -143,9 +152,9 @@ class DocumentationExecutableTestsTest {
         Files.writeString(file, text);
     }
 
-    private static String englishTable() {
-        return table().replace("| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |",
-                        "| Scenario | Positive method | Negative case | Minimal command |")
+    private static String englishMap() {
+        return map().replace("# Harta testelor executabile Rentz", "# Rentz executable test map")
+                .replace("**Pozitiv.**", "**Positive.**").replace("**Negativ.**", "**Negative.**")
                 .replace("Alegerea contractului", "Contract choice").replace("Pasul forțat", "Forced pass")
                 .replace("Închiderea levatei", "Closing the trick")
                 .replace("Punctajul confirmat", "Confirmed scoring")
@@ -155,12 +164,10 @@ class DocumentationExecutableTestsTest {
                 .replace("Mâna următoare", "Next hand");
     }
 
-    private static String table() {
+    private static String map() {
         return """
                 # Harta testelor executabile Rentz
 
-                | Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |
-                |---|---|---|---|
                 """ + coreRow("Alegerea contractului", "chooses", "refusesChoice")
                 + coreRow("Pasul forțat", "passes", "refusesPass")
                 + coreRow("Închiderea levatei", "finishesTrick", "holdsTrick")
@@ -172,21 +179,22 @@ class DocumentationExecutableTestsTest {
     }
 
     private static String androidRow(String title, String positive, String negative) {
-        return row(title, "app", "AndroidExample", positive, negative,
+        return scenario(title, "app", "AndroidExample", positive, negative,
                 ".\\rentz-lab-app\\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest"
                         + " --tests 'demo.AndroidExample." + positive + "' --tests 'demo.AndroidExample." + negative + "'");
     }
 
     private static String coreRow(String title, String positive, String negative) {
-        return row(title, "game-core", "ExampleTest", positive, negative,
+        return scenario(title, "game-core", "ExampleTest", positive, negative,
                 "mvn -o -pl rentz-lab-app/game-core '-Dtest=demo.ExampleTest#" + positive
                         + ",demo.ExampleTest#" + negative + "' test");
     }
 
-    private static String row(String title, String module, String owner, String positive, String negative, String command) {
+    private static String scenario(String title, String module, String owner, String positive, String negative, String command) {
         String source = "../../../rentz-lab-app/" + module + "/src/test/java/demo/" + owner + ".java";
-        return "| " + title + " | [`" + owner + "#" + positive + "`](" + source + ") · Stare acceptată."
-                + " | [`" + owner + "#" + negative + "`](" + source + ") · Stare refuzată."
-                + " | `" + command + "` |\n";
+        return "### " + title + "\n\n"
+                + "- **Pozitiv.** [`" + owner + "#" + positive + "`](" + source + ") · Stare acceptată.\n"
+                + "- **Negativ.** [`" + owner + "#" + negative + "`](" + source + ") · Stare refuzată.\n\n"
+                + "~~~powershell\n" + command + "\n~~~\n\n";
     }
 }

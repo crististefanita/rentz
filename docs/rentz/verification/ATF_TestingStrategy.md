@@ -18,6 +18,32 @@ Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei.
 
 Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. Selecția nativă de release rulează pe un build UI de test cu identitate verificată.
 
+<a id="change-to-evidence"></a>
+### De la schimbare la dovadă
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":18,"padding":8}}}%%
+flowchart LR
+    accTitle: De la schimbare la dovadă
+    accDescr: Schimbarea determină modulul responsabil și proba focalizată. Un comportament nativ modificat cere și o probă de platformă.
+    CHANGE["Contract schimbat"] -->|identifică| OWNER["Modul responsabil"]
+    OWNER -->|alege| FOCUSED["Probă focalizată"]
+    OWNER -->|depinde de platformă| PLATFORM["Probă pe platformă"]
+    FOCUSED -->|înregistrează| RESULT["Rezultat original"]
+    PLATFORM -->|înregistrează| RESULT
+```
+
+<details>
+<summary><strong>Legendă — De la schimbare la dovadă</strong></summary>
+
+- **Modul responsabil.** Pornește de la motor pentru reguli, de la controler pentru tranzițiile sesiunii și de la adaptor pentru prezentare.
+- **Probă focalizată.** Selectează cazul pozitiv și cazul negativ din harta executabilă. La un refuz, compară starea înainte și după acțiune.
+- **Probă pe platformă.** Adaugă o verificare pe dispozitiv sau în browser când cerința depinde de randare, atingere, repornire ori stocarea din browser. Păstrează dovada originală alături de rezultatele JVM când ai nevoie de ambele.
+
+</details>
+
+[Alegerea contractului](ATF_ExecutableTests.md#contract-choice) · [Pasul forțat](ATF_ExecutableTests.md#forced-pass) · [Punctaj](ATF_ExecutableTests.md#confirmed-scoring) · [Reluare și progres la realizări](ATF_ExecutableTests.md#resuming-achievements)
+
 ### Alege proba minimă pentru o schimbare
 
 | Granița schimbată | Prima verificare utilă | Când extinzi proba |
@@ -43,6 +69,8 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 ## Alegerea probelor Android
 
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+
+Runnerul respinge repetarea unui contract în această secvență.
 
 | Scenariu | Regresie fără dispozitiv | Când adaug proba Android |
 |---|---|---|
@@ -106,13 +134,13 @@ Un scenariu explică precondiția, acțiunea și rezultatul pe care utilizatorul
 | Android | [RentzPublicJournalTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | Controllerul, checkpointul și modelele folosite la scor și Realizări, cu un depozit în memorie. |
 | Web | [RentzPublicJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Comenzile locale Pages, checkpointul Web și datele efectiv trimise către istoricul și catalogul paginii. |
 
-Rulare Android din folderul aplicației.
+Rulează verificarea Android din `rentz-lab-app/`, unde se află wrapperul Gradle.
 
 ~~~powershell
 .\gradlew.bat :app:testDebugUnitTest --tests '*RentzPublicJournalTest'
 ~~~
 
-Rulare Web din rădăcina proiectului. Directorul de lucru trebuie să fie în afara surselor.
+Rulează verificarea Web din rădăcina proiectului. Setează `$browserWork` la o cale absolută de ieșire în afara surselor.
 
 ~~~powershell
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -ComponentsOnly

@@ -2,25 +2,102 @@
 
 ## Pe scurt
 
-Fiecare rând leagă o regulă de rezultatul acceptat, de cazul refuzat și de comanda care execută exact cele două metode. Probele rulează în JVM la nivelul motorului sau al controllerului Android și se opresc la tranziția verificată.
+Fiecare scenariu leagă două metode executabile de rezultate observabile și oferă o comandă pentru pereche. Cazul negativ verifică un refuz, un rezultat care trebuie amânat sau o acțiune neeligibilă și precizează ce stare se păstrează.
 
 ## Scenarii
 
-Rulează comenzile în PowerShell, din rădăcina proiectului, cu dependențele disponibile local. Pentru reluare și jocul Automat sunt necesare SDK-ul Android și dependențele Gradle.
+Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-| Scenariu | Metoda pozitivă | Cazul negativ | Comanda minimă |
-|---|---|---|---|
-| Alegerea contractului | [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Jucătorul care alege deschide jocul pentru fiecare contract, la mese de 3–6 locuri. | [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · După ce cărțile au fost arătate, alegerea pe nevăzute este refuzată și observația rămâne identică. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test` |
-| Pasul forțat | [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · După as, dacă lista de cărți jucabile este goală, pasul schimbă jucătorul și păstrează masa și punctajul. | [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · Dacă există o carte jucabilă, pasul este refuzat și observația rămâne identică. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test` |
-| Închiderea levatei | [`RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · După a patra carte, levata se eliberează, iar jurnalul păstrează actorii și cărțile. | [`RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · După trei cărți, levata rămâne pe masă și punctajul este încă zero. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick,ro.rentzlab.core.RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing' test` |
-| Punctajul confirmat | [`ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Rândurile urmează ordinea sosirii și păstrează punctele mâinii, totalul și contribuțiile fiecărui loc. | [`ScoreSettlementTest#eachSeatRequiresBothConfirmedValues`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Punctajul este refuzat când lipsește o valoare confirmată pentru un loc. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test` |
-| Reluarea cu progresul realizărilor | [`RentzPublicJournalTest#manualCaptureReachesScoreAndOneSavedVisibleTactic`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · Captura manuală afișează 1/1. Reluarea și repetarea comenzii păstrează un singur credit. | [`RentzPublicJournalTest#delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · Captura delegată păstrează tactica și lasă obiectivul manual la 0/1. | `.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.manualCaptureReachesScoreAndOneSavedVisibleTactic' --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal'` |
-| Mutarea ilegală | [`RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cartea de culoarea cerută intră în levată și mută tura la următorul loc. | [`RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cartea de altă culoare, a altui jucător sau din afara pachetului este refuzată fără schimbarea observației ori a istoricului. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick,ro.rentzlab.core.RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation' test` |
-| Jocul Automat | [`AutoPlayComponentTest#optInMakesOneLegalChoiceAtTheSelectedDifficulty`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Activarea salvează o singură alegere legală la dificultatea selectată. | [`AutoPlayComponentTest#switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Oprirea înainte de livrare refuză alegerea programată și redă aceeași tură jucătorului. | `.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.optInMakesOneLegalChoiceAtTheSelectedDifficulty' --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer'` |
-| Mâna următoare | [`RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · După decontare, mâna a doua începe cu următorul jucător la alegere și păstrează totalul și istoricul. | [`RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cererea făcută în timpul levatei este refuzată. Observațiile și istoricul rămân identice. | `mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test` |
+[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand)
+
+<a id="contract-choice"></a>
+### Alegerea contractului
+
+- **Pozitiv.** [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Jucătorul care alege deschide jocul pentru fiecare contract, la mese de 3–6 locuri.
+- **Negativ.** [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · După ce cărțile au fost arătate, alegerea pe nevăzute este refuzată și observația rămâne identică.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test
+~~~
+
+<a id="forced-pass"></a>
+### Pasul forțat
+
+- **Pozitiv.** [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · După as, dacă lista de cărți jucabile este goală, pasul schimbă jucătorul și păstrează masa și punctajul.
+- **Negativ.** [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · Dacă există o carte jucabilă, pasul este refuzat și observația rămâne identică.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test
+~~~
+
+<a id="closing-trick"></a>
+### Închiderea levatei
+
+- **Pozitiv.** [`RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · După a patra carte, levata se eliberează, iar jurnalul păstrează actorii și cărțile.
+- **Negativ.** [`RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · După trei cărți, levata rămâne pe masă și punctajul este încă zero.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick,ro.rentzlab.core.RentzSequenceTest#incompleteWhistTrickKeepsItsCardsAndAwardsNothing' test
+~~~
+
+<a id="confirmed-scoring"></a>
+### Punctajul confirmat
+
+- **Pozitiv.** [`ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Rândurile urmează ordinea sosirii și păstrează punctele mâinii, totalul și contribuțiile fiecărui loc.
+- **Negativ.** [`ScoreSettlementTest#eachSeatRequiresBothConfirmedValues`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) · Punctajul este refuzat când lipsește o valoare confirmată pentru un loc.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
+~~~
+
+<a id="resuming-achievements"></a>
+### Reluarea cu progresul realizărilor
+
+- **Pozitiv.** [`RentzPublicJournalTest#manualCaptureReachesScoreAndOneSavedVisibleTactic`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · Captura manuală afișează 1/1. Reluarea și repetarea comenzii păstrează un singur credit.
+- **Negativ.** [`RentzPublicJournalTest#delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) · Captura delegată păstrează tactica și lasă obiectivul manual la 0/1.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.manualCaptureReachesScoreAndOneSavedVisibleTactic' --tests 'ro.rentzlab.app.lifecycle.RentzPublicJournalTest.delegatedCaptureRetainsTheTacticButDoesNotUnlockTheManualGoal'
+~~~
+
+<a id="illegal-move"></a>
+### Mutarea ilegală
+
+- **Pozitiv.** [`RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cartea de culoarea cerută intră în levată și mută tura la următorul loc.
+- **Negativ.** [`RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cartea de altă culoare, a altui jucător sau din afara pachetului este refuzată fără schimbarea observației ori a istoricului.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#followingLeadSuitAdvancesWithoutClosingTrick,ro.rentzlab.core.RentzBoundaryTest#offSuitOwnedForeignAndOutOfDeckCardsAreRefusedBeforeMutation' test
+~~~
+
+<a id="automatic-play"></a>
+### Jocul Automat
+
+- **Pozitiv.** [`AutoPlayComponentTest#optInMakesOneLegalChoiceAtTheSelectedDifficulty`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Activarea salvează o singură alegere legală la dificultatea selectată.
+- **Negativ.** [`AutoPlayComponentTest#switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · Oprirea înainte de livrare refuză alegerea programată și redă aceeași tură jucătorului.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.optInMakesOneLegalChoiceAtTheSelectedDifficulty' --tests 'ro.rentzlab.app.lifecycle.AutoPlayComponentTest.switchingOffRejectsAQueuedChoiceAndReturnsTheSameTurnToThePlayer'
+~~~
+
+<a id="next-hand"></a>
+### Mâna următoare
+
+- **Pozitiv.** [`RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · După decontare, mâna a doua începe cu următorul jucător la alegere și păstrează totalul și istoricul.
+- **Negativ.** [`RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Cererea făcută în timpul levatei este refuzată. Observațiile și istoricul rămân identice.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#nextHandAfterOneSettledTrickPreservesScoreAndHistory,ro.rentzlab.core.RentzBoundaryTest#nextHandBeforeSettlementPreservesTheCurrentTrick' test
+~~~
+
+## Citirea rezultatului
+
+- Confirmă în XML-ul runnerului că ambele metode au rulat fără eșecuri sau cazuri omise.
+- Maven scrie în `rentz-lab-app/game-core/target/surefire-reports/`. Gradle scrie în `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
+- Alegerea contractului rulează pentru fiecare masă de trei până la șase jucători. Împreună cu refuzul, comanda produce cinci invocări.
 
 ## Întreținere
 
-- Păstrează așteptările observabile în celulele de lângă metode, inclusiv ce stare se păstrează după un refuz.
+- Păstrează rezultatele observabile lângă metodele legate și folosește un singur selector exact și copiabil pentru fiecare scenariu.
 - [Guvernanța hărții](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java) verifică sursa și declarația JUnit a ambelor metode. Verifică și că selecția Maven sau Gradle conține exact metodele afișate.
 - [Strategia de testare](ATF_TestingStrategy.md) arată când merită adăugată o probă la nivel de adaptor sau de platformă.
