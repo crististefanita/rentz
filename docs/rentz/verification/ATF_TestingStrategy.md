@@ -6,7 +6,7 @@
 
 Verify each requirement at the lowest level that can observe its effect. Offline regression covers rules, projections, saved state and evidence integrity. Android acceptance exercises interactions that require a device and an identified APK.
 
-[Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
+[Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
 
 <a id="alegerea-nivelului"></a>
 ## Choosing a test level
