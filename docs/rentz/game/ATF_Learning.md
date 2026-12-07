@@ -236,6 +236,41 @@ The registry uses a closed schema. Duplicate keys, extra documents, coerced type
 | Retention | The summary keeps every comparison. Full journals are retained for representative losses and one contrasting win. |
 | Diagnosis | A loss alone cannot label a move incorrect. A regression requires a rule, invariant or independent comparison. |
 
+<a id="paired-evaluation-evidence"></a>
+
+### Read a paired evaluation
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: From one Hard comparison to one seed cluster
+    accDescr: The candidate and legacy Hard share a deal and seat. The arena records a delta for that pair and groups all seat rotations of the deal into one cluster per opponent family.
+    START["Same deal and seat"] -->|uses| CANDIDATE["Hard candidate"]
+    START -->|uses| CONTROL["Legacy Hard"]
+    CANDIDATE -->|compares| PAIR["Paired delta"]
+    CONTROL -->|compares| PAIR
+    PAIR -->|groups rotations| CLUSTER["One seed cluster"]
+```
+
+<details>
+<summary><strong>Legend — Pair and cluster</strong></summary>
+
+- **Pair.** Keep the scoring profile and opponent policies fixed within the family. Compare the candidate and legacy Hard from the same seat.
+- **Cluster.** At a four-player table, the four seat rotations of a deal contribute one statistical unit per opponent family. Bootstrap resamples these units. [Cluster tests](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+
+</details>
+
+| Read in order | What it answers |
+|---|---|
+| `protocol.json` | Which candidate, opponent families, seeds and limits did the run declare? |
+| `summary.json` | What changed for each pair? Read the lower bound for the declared metric and check win credit for each family. |
+| `admission.json` | Does the evidence match trusted inputs, and does it qualify the policy for promotion? [Admission tests](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) |
+| `arena-extent.html` | What criteria and metrics were reported for each family? The CLI writes Extent after the consistency check passes. |
+
+Use the retained candidate journal to locate a public state that reproduces a decision. A focused regression checks that state against its rule and a neighboring case.
+
+The arena qualifies policy evidence. [Delivery qualification and the proposed LangGraph review](../verification/ATF_Qualification.md#recovering-qualification) cover the release receipts.
+
 <a id="identitatea-distribuirii-și-expunerea"></a>
 
 ### Deal identity and exposure

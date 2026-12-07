@@ -10,4 +10,4 @@ Rules, scoring, state, session and offline policies. [Rentz guide index](../READ
 - [Rule sources](ATF_RuleSources.md)
 - [Engine architecture](ATF_Architecture.md)
 - [Session lifecycle](ATF_Lifecycle.md)
-- [Offline policies and learning](ATF_Learning.md)
+- [Offline policies and learning](ATF_Learning.md) · [Read a paired evaluation](ATF_Learning.md#paired-evaluation-evidence)
