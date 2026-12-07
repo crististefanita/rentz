@@ -29,7 +29,7 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 
 ## Jocul
 
-- [Descarcă Rentz APK 0.34.0](https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk)
+- [Descarcă Rentz APK 0.35.0](https://github.com/crististefanita/rentz/releases/download/v0.35.0/RentzLab-0.35.0.apk)
 - [Joacă Rentz online](https://crististefanita.github.io/rentz/)
 
 ## Arhitectura ATF
@@ -110,7 +110,7 @@ Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerSh
 
 - [Harta documentației Rentz](docs/README.md)
 - [Evaluarea offline a jucătorilor AI](docs/rentz/game/ATF_Learning.md)
-- [Documentația ediției Rentz Lab 0.34.0](release/0.34.0/README.md)
+- [Documentația ediției Rentz Lab 0.35.0](release/0.35.0/README.md)
 - [Catalogul edițiilor](release/README.md)
 - [Feedback activ](docs/feedback/README.md)
 

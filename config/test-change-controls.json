@@ -53,24 +53,24 @@
       "criterion": "The workspace review uses the same policy with a resolving source path."
     },
     {
-      "proof": "ReleaseGovernanceTest and release 0.33.0 signed-build receipt",
-      "reason": "Advance the next Android product candidate only after 0.33.0 was built, signed, published and independently downloaded.",
+      "proof": "ReleaseGovernanceTest and the same-source Android build and RAG qualification.",
+      "reason": "Identify the current 0.35.0 candidate at version code 39.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz release version",
-      "sha256": "07cee9482ad7e200a2d44f1b434f18ee4493c77656c3970bbbf133341fc14dd2",
-      "criterion": "The next candidate is versionName 0.34.0/versionCode 38; the already published 0.33.0 APK remains identified by its immutable tag and SHA-256. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
+      "owner": "Rentz Android release",
+      "sha256": "475b18d22752cb6b313fbaccabe288360e80fcfebe21113a02965d7d58b5157f",
+      "criterion": "The product keeps the public application ID and unsuffixed version name. The separately isolated UI test build remains distinct."
     },
     {
-      "proof": "ReleaseCatalogTest, ReleaseGovernanceTest and the published 0.34.0 qualification manifest",
-      "reason": "Promote verified 0.34.0 to the sole published catalog entry after the signed build, RAG publication and authenticated plus anonymous download verification.",
+      "proof": "ReleaseGovernanceTest, release-validation.json, and the same-source public distribution receipts.",
+      "reason": "Promote the verified published edition to current and retire the staged catalog row.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "809bcd1e21d222a113645ebf34bf92bbec28ed3d7c47215581fa6c117cd57694",
-      "criterion": "Current version and the only published edition are 0.34.0; the manifest binds versionCode 38, the verified source commit, APK hash, release tag, and both download channels."
+      "sha256": "1c634a6328ef869c240607856b91a8ccc1cdc6c7d3ed4d5d4e10043e3b6d459b",
+      "criterion": "The active catalog contains 0.35.0 alone and resolves the signed, verified public APK from the root guide."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
@@ -123,14 +123,14 @@
       "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths."
     },
     {
-      "proof": "Rentz Pages component Extent and browser menu photo verification.",
-      "reason": "Build the self-contained Rentz WEB package with byte-identical J4 assets, Rentz-only adapters and the compact Next hand score action. Verify seat continuity through the pinned Whist test-fixture oracle.",
+      "proof": "Build-RentzPages.ps1 -ComponentsOnly and its four journal selectors.",
+      "reason": "Run focused journal checks without compiling the browser bundle.",
       "path": "atf-ui-browser/Build-RentzPages.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Card Table Browser adapter qualification",
-      "sha256": "02d59f82bb2f1a327c59691f51d63d9f80ce802f4db7a4649113b9730d5dbb20",
-      "criterion": "The browser package verifies byte-identical J4 menu-footer.png, injects Rentz-only adapters, preserves shared fitters and passes score-action layout checks plus the full Pages component audit. The build runs the native layout policy and the Web layout endpoint on the same seat matrix, and refuses a missing or altered test fixture. Run the shared public journal through the Pages JVM contract before packaging. The component-only invocation stops before TeaVM, browser or device work."
+      "owner": "Rentz Web JVM qualification",
+      "sha256": "3ca9db55712d3c81f2861dacf13e6f7e07fc4bc94d5de9321f0fada4432409f0",
+      "criterion": "Each focused selector runs its own contract and returns after the JVM proof. Multiple selectors are refused. The broad job still executes the other Pages component checks."
     },
     {
       "proof": "Rentz score action component Extent and inline browser screenshots.",
@@ -204,7 +204,7 @@
     },
     {
       "proof": "LibraryAdoptionTest and the J0 source-input digest verification",
-      "reason": "Leagă g19 de commitul publicat în J0, de sigiliul surselor și de perechea calificată.",
+      "reason": "Bind g19 to the published J0 commit, the source-input seal and the qualified pair.",
       "path": "config/library-provenance.json",
       "expires": "2026-12-29",
       "allowDelete": false,
@@ -253,14 +253,14 @@
       "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
     },
     {
-      "proof": "LibraryAdoptionTest verifică perechea JAR/POM selectată pentru Governance Kit.",
-      "reason": "Selectează Governance Kit g19 din J0 pentru măsurarea textului vizibil din tabele.",
+      "proof": "LibraryAdoptionTest checks the selected Governance Kit JAR and POM.",
+      "reason": "Select the qualified J0 Governance Kit that measures visible table labels.",
       "path": "pom.xml",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
       "sha256": "182a0f7131cd72487d4474c7f0e5b8118096154b8d671271ed24c968d21e7bba",
-      "criterion": "Acceptă arhiva verificată și respinge o pereche sau o identitate de producător diferită."
+      "criterion": "Accept the bound governance archive and reject changes to the selected pair or producer identity."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
@@ -751,14 +751,14 @@
       "criterion": "Use real actor changes and forced passes plus direct frame cases for manual input, auto play, collection, settlement and the reviewed table."
     },
     {
-      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
-      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
+      "proof": "RentzPublicJournalComponentTest and RentzScoreHistoryJournalComponentTest in the Web component runner.",
+      "reason": "Reuse public journal helpers while retaining explicit opponent names.",
       "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz Android and Web adapters",
-      "sha256": "1d79211fef042db9e787eded3958b8800403d58156fdfeb221af73d8df893d3c",
-      "criterion": "Use the fixture journal to prove a premature Next hand preserves the page, then verify exact score and history, displayed achievement credit and stable progress after a stale repeat and reload."
+      "owner": "Rentz Web adapter",
+      "sha256": "29168a0ceb0d0b0b0b658575146bc79d17b9aa13c7bd962ca43fe13bbce6e3f0",
+      "criterion": "Legacy journals without names use the existing fallback. Named journals keep seat identities and valid score or progress. Rejected actions do not replace the checkpoint."
     },
     {
       "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
@@ -781,24 +781,24 @@
       "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
     },
     {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Resolve the executable testing guides at their verification owner.",
+      "proof": "DocumentationExecutableTestsTest; Maven Surefire and component Extent.",
+      "reason": "Bind the bilingual executable map and four focused Web journal selectors.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTests.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "36e7ad69faab3ee4d122c4af302f4d83eb4767f86ee7eb718dc9db2b6c49ad9c",
-      "criterion": "Keep the same method identities and assertions and reject false selectors."
+      "sha256": "c7f563a393015c4614943b289714dd01de85f630a8b1a06a1f21be6c07a9900f",
+      "criterion": "Require distinct passing and refusing methods, the exact JVM or Gradle invocations, and the matching focused Web command."
     },
     {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Update fixture and live references to their new verification paths.",
+      "proof": "DocumentationExecutableTestsTest; Maven Surefire and component Extent.",
+      "reason": "Cover the current executable map format and its refusal paths.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "e99e98c3ff58815b506c054c5d8f712ac7a727163bc53412b0895fc6b5217c71",
-      "criterion": "The same executable rows and negative controls are exercised against the relocated guides."
+      "sha256": "6dbbdb3b05b38b073dfcfd2f0910c61a7cfb04467f6952fdc647d417264641e7",
+      "criterion": "The live inventory resolves, and wrong methods, runners or Web selectors are rejected."
     },
     {
       "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
@@ -859,6 +859,96 @@
       "owner": "Rentz documentation governance",
       "sha256": "87a9ea8a8ed429615c3f5313653d34270abf45afa01669dab87038c4d2f2542f",
       "criterion": "The corpus retains the original owners and gates and produces genuine live citations."
+    },
+    {
+      "proof": "Runtime controls JSON; clean plan, missing Android test and unclassified cases.",
+      "reason": "Populate the fixture for each declared build group.",
+      "path": "atf-tests/tools/test-runtime-controls.ps1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz runtime test inventory",
+      "sha256": "35250ebb1682aaf36730d04cd4de61ebfc39c8f8b43d8eceafa8755d618557fd",
+      "criterion": "The valid plan has an ordinary source in each group and the platform test still runs. Negative probes retain their exact missing-source and wrong-layer diagnoses."
+    },
+    {
+      "proof": "Build-RentzPages.ps1 -ComponentsOnly; four shared-journal comparisons.",
+      "reason": "Verify Web score, history and next-hand restoration against shared journals.",
+      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Web adapter",
+      "sha256": "4cf8ebf8683fb67fa6727e3ff567b2ea4eaded3ba7be59408e5dcd6e0d4d314a",
+      "criterion": "Restored rows and totals equal the fixed oracle. Premature commands return 400, stale commands return 409, and each refusal leaves no replacement checkpoint."
+    },
+    {
+      "proof": "RentzScoreHistoryJournalTest; Gradle JVM XML and component Extent.",
+      "reason": "Verify score and history after a checkpoint round trip in Android JVM.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android adapter",
+      "sha256": "2cb3ce0e497693c70a3e7fc028b85ae7fecdfa6a573fa2d0a254f0d337586525",
+      "criterion": "Check closing moves and next-hand rotation at all supported seat counts. Refuse early action, duplicate advance and a previously used contract without a write."
+    },
+    {
+      "proof": "RentzScoreHistoryJournalTest and RentzScoreHistoryJournalComponentTest.",
+      "reason": "Give both score adapters a fixed two-hand history.",
+      "path": "rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz shared journals",
+      "sha256": "b48305a17484c594d5b55b8f29d0f570a189bdcb6e815f7518eda7b99867b5ba",
+      "criterion": "Hand points and running totals differ by design and retain seat order. An early advance leaves the unsettled hand out of history."
+    },
+    {
+      "proof": "Android and Web journal tests for Rentz finishing.",
+      "reason": "Declare the expected terminal Rentz order at three to six seats.",
+      "path": "rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz shared journals",
+      "sha256": "f4cedc45837a9b7db7015f467aaec3a868f1130fc751dbc4f2f9a70a37ac6f07",
+      "criterion": "The last mover closes the hand, exactly one player receives zero, and advance is refused while the hand is still open."
+    },
+    {
+      "proof": "Android and Web journal tests for trick-contract settlement.",
+      "reason": "Give seven trick contracts independent expected settlements at four table sizes.",
+      "path": "rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz shared journals",
+      "sha256": "078876042d1e6a135033b68fdc68f8781243f3b45192a74b4e9f9af3d2db19dc",
+      "criterion": "A legal last card confirms the expected score and history in each journal. Early advance and stale replays preserve the prior checkpoint."
+    },
+    {
+      "proof": "Android and Web journal tests for the next hand after resume.",
+      "reason": "Give both adapters a settled journal immediately before selector rotation.",
+      "path": "rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz shared journals",
+      "sha256": "833124fa0ab6e5bbf30578e10164843931a1682c1b7229e09cbde5d9d279549e",
+      "criterion": "Restore the next and wrapped chooser, remaining contracts and prior totals. Reject duplicate advance and an already-used contract."
+    },
+    {
+      "proof": "Gradle XML for ro.rentzlab.app.lifecycle.diagnostics.TurnTraceTest; SourceLayoutTest.",
+      "reason": "Move the isolated trace probe into the diagnostics package.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/TurnTraceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": true,
+      "owner": "Rentz Android JVM",
+      "sha256": "d567ec1c00545281e9596306def1c8a641fb42a8236442333307c590a7565e92",
+      "criterion": "The replacement exposes the same two JUnit methods and component annotation. The original source path can be retired only for this reviewed move."
+    },
+    {
+      "proof": "Gradle XML for ro.rentzlab.app.lifecycle.diagnostics.TurnTraceTest; SourceLayoutTest.",
+      "reason": "Keep diagnostics separate from session and storage fixtures.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/diagnostics/TurnTraceTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android JVM",
+      "sha256": "d567ec1c00545281e9596306def1c8a641fb42a8236442333307c590a7565e92",
+      "criterion": "The same no-op and installed-sink/reset assertions remain in the component layer. The lifecycle package returns to eight declared files."
     }
   ]
 }
