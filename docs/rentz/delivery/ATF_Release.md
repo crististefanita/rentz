@@ -24,28 +24,26 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 - Runner-ele folosesc workspace-uri externe înregistrate `components-<id>`, cu descriptor pentru proprietar, tip, ID și `sourceRoot`; RAG acceptă stagingul Android JVM numai când toate valorile corespund politicii și candidatului fixat.
 - Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
+- Revizuiți octeții exacți din `rentz-lab-app/app/build.gradle` și `release/index.json` în [registrul schimbărilor de test](../../../config/test-change-controls.json). Actualizați intrările afectate la pregătirea candidatului și la promovarea catalogului publicat. [Procedura de revizie](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explică păstrarea bazei de comparație și înregistrarea dovezii.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Surse, dovezi și publicare
-    accDescr: Componentele și APK-ul nativ de test furnizează dovezi. Verdictul RAG blochează buildul de produs sau permite semnarea și publicarea verificată.
-    SOURCE[Snapshot identificat] -->|testează fără dispozitiv| CHECK[Componente și guvernanță]
-    CHECK -->|construiește| ARTIFACT[APK izolat de test]
-    ARTIFACT -->|rulează| UIE2E[3 mâini și Extent nativ]
-    UIE2E -->|furnizează dovezi| RAG[Verdict RAG]
-    RAG -->|permite semnarea| READY[Dosar calificat]
-    RAG -->|oprește buildul| BLOCKED[Diagnostic în staging]
-    READY -->|publică draftul confruntat| RELEASE[GitHub Release]
-    RELEASE -->|descarcă și confruntă octeții| FILE[Copie completă]
+    accTitle: De la sursa fixată la APK-ul semnat
+    accDescr: Regresia offline califică o sursă fixată. Un APK Android de test separat furnizează dovada nativă. RAG verifică ambele înainte de buildul de produs.
+    SOURCE["Sursă fixată"] -->|rulează| OFFLINE["Regresie offline"]
+    OFFLINE -->|califică APK-ul de test| NATIVE["Dovadă Android"]
+    NATIVE -->|adaugă proba nativă| GATES{"Porți RAG"}
+    GATES -->|admite semnarea| SIGNED["APK semnat"]
+    GATES -->|păstrează diagnosticul| BLOCKED["Dosar blocat"]
 ```
 
 <details>
-<summary><strong>Legendă — Surse, dovezi și publicare</strong></summary>
+<summary><strong>Legendă — De la sursa fixată la APK-ul semnat</strong></summary>
 
-- Tagul identifică sursa calificată a APK-ului.
-- Commitul editorial poate fi ulterior.
-- O corecție de prezentare păstrează tagul, binarul și dovada originale.
-- Validarea navigării în browser cere o probă separată.
+- Aceeași sursă identifică regresia, APK-ul de test și receipt-ul nativ.
+- Căutarea furnizează citate. Porțile decid pe baza rapoartelor și receipt-urilor originale.
+- O poartă blocată păstrează diagnosticul. APK-ul semnat trece apoi prin publicare și verificarea descărcării.
 
 </details>
 
@@ -208,6 +206,8 @@ flowchart LR
 
 ## Dosar și raportare
 
+Pornește de la manifestul ediției. El identifică rapoartele Extent originale de componente și Android prin cale, dimensiune și hash. Citește receipt-ul de componente pentru totalurile testelor, pe cel nativ pentru profil și restaurare, iar pe cel de publicare pentru octeții descărcați.
+
 | Fișier | Rol |
 |---|---|
 | release/index.json | Versiunea curentă și repository-ul; sursa păstrează numai dosarul ediției active. |
@@ -225,6 +225,25 @@ flowchart LR
 [Politica de reproducere a sursei](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace.
 
 ## Publicare și descărcare
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: De la APK-ul semnat la linkul din README
+    accDescr: GitHub publică APK-ul semnat și checksum-ul. Verificarea confruntă descărcările pe ambele căi înainte să actualizeze catalogul și README-ul.
+    TAG["Tag calificat"] -->|fixează draftul| RELEASE["Release verificat"]
+    RELEASE -->|oferă ambele fișiere| DOWNLOAD["Octeți descărcați"]
+    DOWNLOAD -->|confirmă ediția| CATALOG["Catalog curent și README"]
+```
+
+<details>
+<summary><strong>Legendă — De la APK-ul semnat la linkul din README</strong></summary>
+
+- Tagul indică sursa exactă calificată. Draftul identifică APK-ul și checksum-ul.
+- Descărcările autentificată și anonimă au receipt-uri separate. Ambele trebuie să corespundă binarului semnat.
+- Catalogul și README-ul indică ediția verificată. Dovezile originale rămân în depozitul extern.
+
+</details>
 
 | Contract | Aplicare |
 |---|---|
