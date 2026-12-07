@@ -107,7 +107,14 @@ function PlanFixture([string]$Name){
     $folder=Join-Path $fixture $Name;New-Item -ItemType Directory -Path "$folder/config"|Out-Null
     Copy-Item -LiteralPath "$project/config/test-collections.json","$project/config/java-source-layout.json" -Destination "$folder/config"
     $layout=Get-Content -Raw "$folder/config/java-source-layout.json"|ConvertFrom-Json
-    foreach($entry in $layout.roots|Where-Object{$_.role-in@('main','test')}){New-Item -ItemType Directory -Path (Join-Path $folder $entry.path) -Force|Out-Null}
+    $sources=@($layout.roots|Where-Object{$_.role-in@('main','test')})
+    foreach($entry in $sources){New-Item -ItemType Directory -Path (Join-Path $folder $entry.path) -Force|Out-Null}
+    # The inventory scans each declared build independently. Keep the extra builds
+    # populated with ordinary Java sources so this fixture isolates Maven selection.
+    foreach($build in $sources|Where-Object{$_.build-and$_.build-cne'native'}|Group-Object -Property build){
+        $source=Join-Path $folder $build.Group[0].path
+        'package future; final class InventoryFixture {}'|Set-Content -LiteralPath (Join-Path $source 'InventoryFixture.java')
+    }
     $test=Join-Path $folder 'atf-tests/src/test/java/FutureTest.java';'package future; class FutureTest { @org.junit.jupiter.api.Test void futureCase() {} }'|Set-Content -LiteralPath $test
     return $folder
 }
