@@ -176,6 +176,46 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 
 [Components](ATF_Components.md) · [Application lifecycle](../game/ATF_Lifecycle.md) · [Learning](../game/ATF_Learning.md)
 
+<a id="recovering-qualification"></a>
+
+### Recover after an interruption
+
+Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) reads a completed regression receipt with status `PASS` or `FAIL`.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Resume qualification from the evidence on disk
+    accDescr: A missing regression receipt requires a new run. RAG checks completed receipts. The dashed route shows a proposed advisory comparison.
+    RECEIPT{"Regression receipt?"} -->|missing| RERUN["New run"]
+    RECEIPT -->|complete| REVIEW["Review in RAG"]
+    REVIEW -->|evidence passes| GATE["Regression admitted"]
+    REVIEW -->|failure or mismatch| HOLD["Retain diagnosis"]
+    RECEIPT -.->|proposed| PILOT["LangGraph review"]
+```
+
+<details>
+<summary><strong>Legend — when the regression can continue</strong></summary>
+
+- **New run.** Preserve the partial logs and XML. Run the same collection from the pinned source in a fresh directory.
+- **Review in RAG.** Read the original receipt, source manifest and Extent from the same run.
+- **Regression admitted.** Read the remaining Android and signing gates in the release guide.
+- **Dashed arrow.** Proposed review of the evidence for the same run.
+
+</details>
+
+| What the attempt left | What to do next |
+|---|---|
+| Logs or XML and no final receipt | Keep them for diagnosis. Restart regression in a fresh directory. |
+| A final `FAIL` receipt | Use the original evidence for the RAG diagnosis. Fix the cause and qualify the resulting source. |
+| A final `PASS` receipt | Verify the commit, test population and Extent hash before using it as release evidence. |
+
+PowerShell runs the collection, and RAG evaluates the original evidence.
+
+A future LangGraph pilot could compare the ordered test selection with original receipts. Its checkpoint would bind the review to the commit, run ID and file hashes. The pilot would flag missing, changed or foreign receipts for review.
+
+[Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
+
 <a id="guvernanța-permanentă"></a>
 
 ## Ongoing governance

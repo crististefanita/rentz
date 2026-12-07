@@ -227,7 +227,7 @@ Start with the edition manifest. It identifies the original component and native
 - Android sanity publishes through the same library. RAG reconciles each checkpoint in execution order with every expected/observed pair. It compares inline PNG bytes with original captures. Identical captures may share one embedded image. The native hierarchy stays in the evidence directory.
 - The receipt records the JAR version and hash, source, inputs, outcome and HTML digest. The APK and report remain external artifacts.
 
-The [source reproduction policy](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing.
+The [source reproduction policy](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing. If regression was interrupted, use the [recovery scheme](../verification/ATF_Qualification.md#recovering-qualification) to decide what RAG can read and when to start a new run.
 
 ## Publication and download
 
