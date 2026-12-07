@@ -25,27 +25,29 @@ A focused check stops at the first state that proves its rule or rejection. The 
 ### From change to evidence
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":18,"padding":8}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: From change to evidence
-    accDescr: A change selects an owner and a focused proof. A platform-specific change adds a runtime check.
-    CHANGE["Changed contract"] -->|identify| OWNER["Owning module"]
-    OWNER -->|select| FOCUSED["Focused check"]
-    OWNER -->|platform behavior| PLATFORM["Platform check"]
-    FOCUSED -->|record| RESULT["Original result"]
-    PLATFORM -->|record| RESULT
+    accDescr: Select the first level that can observe the effect. Compare independent expectations for every selected check and keep its original result.
+    CHANGE["Changed behavior"] -->|identify the effect| SELECT{"What can observe it?"}
+    SELECT -->|isolated rule| UNIT["Unit"]
+    SELECT -->|adapter or state| COMPONENT["Component"]
+    SELECT -->|runtime or rendering| PLATFORM["Platform"]
+    UNIT -->|keep result| EVIDENCE["Original evidence"]
+    COMPONENT -->|records| EVIDENCE
+    PLATFORM -->|records| EVIDENCE
 ```
 
 <details>
 <summary><strong>Legend — From change to evidence</strong></summary>
 
-- **Owning module.** Start with the engine for rules, the controller for session transitions or the adapter for presentation.
-- **Focused check.** Select the positive case and its negative neighbor in the executable map. For rejection, compare the state before and after the action.
-- **Platform check.** Add a device or browser probe when actual rendering, touch, restart or browser storage is part of the requirement. Keep its original receipt with the JVM results if both were needed.
+- **Unit.** A rule or calculation is enough when its input and result are observable. Start with the local engine selector.
+- **Component.** For a saved state or projection, replay one focused case. Use the same input and independent expectations when Android and Web share the behavior.
+- **Platform.** Add a focused run for the actual gesture, rendering, storage or restart. Keep its original artifacts with any component results.
 
 </details>
 
-[Contract choice](ATF_ExecutableTests.md#contract-choice) · [Forced pass](ATF_ExecutableTests.md#forced-pass) · [Scoring](ATF_ExecutableTests.md#confirmed-scoring) · [Resume and achievement credit](ATF_ExecutableTests.md#resuming-achievements)
+[Confirmed scoring](ATF_ExecutableTests.md#confirmed-scoring) · [Next hand after resuming](ATF_ExecutableTests.md#next-hand-after-resume) · [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite)
 
 ### Select the minimum proof for a change
 
@@ -94,22 +96,22 @@ Choose a focused check according to the interaction that changed. Native evidenc
 ## Anatomy of an auditable test
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Who decides and what the report shows
-    accDescr: The observed and expected values determine the verdict. The runner record retains it and Extent presents it.
-    ACTION["Observed value"] -->|informs| VERDICT["Case verdict"]
-    ORACLE["Expected value"] -->|informs| VERDICT
-    VERDICT -->|recorded in| EVIDENCE["Runner record"]
-    VERDICT -->|shown in| REPORT["Extent report"]
+    accTitle: From observed values to the original result
+    accDescr: The assertion compares observed and expected values. The runner records the result, and Extent may present it as part of qualification.
+    OBSERVED["Observed value"] -->|actual| ASSERTION["Assertion"]
+    ORACLE["Expected value"] -->|expected| ASSERTION
+    ASSERTION -->|records verdict| SOURCE["Original result"]
+    SOURCE -.->|if published| EXTENT["Extent"]
 ```
 
 <details>
-<summary><strong>Legend — Who decides and what the report shows</strong></summary>
+<summary><strong>Legend — From observed values to the original result</strong></summary>
 
-- The fixture and action produce the observation. The independent oracle supplies the expected result.
-- The assertion determines the verdict. Read it in the JVM runner XML or in the Android execution receipt, according to the suite.
-- Extent presents the comparisons and evidence. Reconciliation checks that its inventory and verdicts match the original run.
+- **Assertion.** The fixture and action produce the observation. The independent oracle supplies the expectation.
+- **Original result.** Read Maven or Gradle XML, the focused Pages output or the Android execution receipt, according to the runner.
+- **Extent.** When published, reconciliation checks its cases and verdicts against the original run.
 
 </details>
 
@@ -297,7 +299,8 @@ stateDiagram-v2
 
 | Scope | Where to start | Evidence to read |
 |---|---|---|
-| One rule or transition | The [executable map](ATF_ExecutableTests.md) identifies the method, its negative case and the minimal selector. | Read the runner XML. Extent can publish the exact selection with its original outcomes. |
+| One rule or Android JVM transition | The [executable map](ATF_ExecutableTests.md) links the cases and exact selector. | Read the runner XML to confirm the selected methods ran and passed. |
+| Web adapter parity | Use the focused Pages selector, for example [next hand after resuming](ATF_ExecutableTests.md#next-hand-after-resume). | Check the exit code and the cases printed by the runner, including seat counts when the journal has several table sizes. |
 | Offline regression | [ATF collections](ATF_Qualification.md#colecții-și-populații) select Maven and Android JVM checks. | The [suite Extent report and execution receipt](ATF_Components.md#execuție) link the source manifest, XML inventory and verdict. |
 | Visible device behavior | [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. | Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
 | Published edition | The [release catalog](../../../release/README.md) links to the edition manifest. | Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |

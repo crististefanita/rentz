@@ -8,7 +8,11 @@ Each scenario links executable methods to observable outcomes and gives a focuse
 
 Run each PowerShell command from the project root with cached dependencies. Maven selects methods in `game-core`. Gradle selects methods in `:app:testDebugUnitTest` and needs the Android SDK, but runs on the host JVM.
 
-[Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-trick) · [Confirmed scoring](#confirmed-scoring) · [Resuming achievement progress](#resuming-achievements) · [Illegal move](#illegal-move) · [Automatic play](#automatic-play) · [Next hand](#next-hand) · [Web–Android score and history](#web-android-score-history) · [Rentz finish at 3–6 seats](#rentz-finish-journal) · [Seven trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume)
+| Scope | Start here |
+|---|---|
+| Engine and rules | [Contract choice](#contract-choice) · [Forced pass](#forced-pass) · [Closing the trick](#closing-the-trick) · [Confirmed scoring](#confirmed-scoring) · [Illegal move](#illegal-move) |
+| Session | [Resuming achievement progress](#resuming-achievements) · [Automatic play](#automatic-play) · [Next hand](#next-hand) |
+| Shared Web–Android journals | [Score and history](#web-android-score-history) · [Rentz finish](#rentz-finish-journal) · [Trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume) |
 
 <a id="contract-choice"></a>
 ### Contract choice
@@ -142,9 +146,13 @@ For the Web command, set `$browserWork` to an absolute output path outside the s
 
 ## Reading the result
 
-- Confirm in JVM test XML that both selected Maven or Gradle methods ran without failures or skips. For the Web adapter, read the focused PowerShell output and exit code.
-- Maven writes to `rentz-lab-app/game-core/target/surefire-reports/`. Gradle writes to `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
-- Contract choice runs once per table size from three to six. Together with the refusal, that command produces five test invocations.
+| Runner | Original result | What to verify |
+|---|---|---|
+| Maven | `rentz-lab-app/game-core/target/surefire-reports/` | The named methods ran with no failures or skips. Contract choice produces five invocations, including the refusal. |
+| Gradle Android JVM | `rentz-lab-app/app/build/test-results/testDebugUnitTest/` | Both selected methods ran with no failures or skips. A method can loop over several fixture cases. |
+| Pages on JVM | Focused PowerShell output and exit code | The selector ran the intended journal and printed all cases it covers. For next-hand resumption, check the 3, 4, 5 and 6 seat cases. |
+
+Use the [strategy’s evidence guide](ATF_TestingStrategy.md#rulare-și-dovezi) to decide when the change also needs platform or release evidence.
 
 ## Maintenance
 
