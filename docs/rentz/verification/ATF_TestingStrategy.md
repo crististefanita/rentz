@@ -4,7 +4,7 @@
 
 Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei. Regresia offline acoperă regulile, proiecțiile, starea salvată și integritatea dovezilor. Acceptanța Android verifică traseele care cer un dispozitiv și un APK identificat.
 
-[Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
+[Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
 
 ## Alegerea nivelului
 
