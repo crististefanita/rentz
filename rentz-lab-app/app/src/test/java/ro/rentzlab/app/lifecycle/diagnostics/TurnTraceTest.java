@@ -1,6 +1,7 @@
-package ro.rentzlab.app.lifecycle;
+package ro.rentzlab.app.lifecycle.diagnostics;
 
 import org.junit.Test;
+import ro.rentzlab.app.lifecycle.TurnTrace;
 import ro.rentzlab.app.testing.AndroidComponentLayer;
 import java.util.ArrayList;
 import java.util.List;
