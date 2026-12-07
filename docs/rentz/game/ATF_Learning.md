@@ -232,6 +232,41 @@ Documentul registrului are schemă închisă: cheile duplicate, documentele supl
 | Retenție | Rezumatul păstrează toate comparațiile; numai pierderi reprezentative și un câștig de contrast păstrează jurnalul complet. |
 | Diagnostic | O pierdere nu etichetează automat mutarea drept greșită; regresia cere o regulă, o invariantă sau o comparație independentă. |
 
+<a id="paired-evaluation-evidence"></a>
+
+### Cum citești o evaluare pereche
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: De la o comparație Hard la un grup statistic
+    accDescr: Candidatul și Hard anterior folosesc aceeași distribuire și același loc. Arena calculează diferența perechii și grupează toate rotațiile distribuirii într-un singur grup pentru fiecare familie de adversari.
+    START["Aceeași distribuire și loc"] -->|cu| CANDIDATE["Candidat Hard"]
+    START -->|cu| CONTROL["Hard anterior"]
+    CANDIDATE -->|compară| PAIR["Diferență în pereche"]
+    CONTROL -->|compară| PAIR
+    PAIR -->|grupează rotațiile| CLUSTER["Un grup statistic"]
+```
+
+<details>
+<summary><strong>Legendă — Pereche și grup statistic</strong></summary>
+
+- **Pereche.** Profilul de punctaj și politicile adversarilor rămân fixe în cadrul familiei. Candidatul și Hard anterior sunt comparați de pe același loc.
+- **Grup statistic.** La o masă cu patru jucători, cele patru rotații ale unei distribuiri formează o singură unitate statistică pe familie. Bootstrap-ul reeșantionează aceste unități. [Testele de agregare](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+
+</details>
+
+| Citește în ordine | La ce răspunde |
+|---|---|
+| `protocol.json` | Ce candidat, familii de adversari, seed-uri și plafoane a declarat rularea? |
+| `summary.json` | Ce s-a schimbat în fiecare pereche? Verifică limita inferioară a metricii declarate și creditul de victorie pentru fiecare familie. |
+| `admission.json` | Corespund dovezile intrărilor de referință și susțin promovarea politicii? [Testele de admitere](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) |
+| `arena-extent.html` | Ce criterii și valori au fost raportate pentru fiecare familie? Lansatorul scrie Extent după trecerea verificării de consistență. |
+
+Folosește jurnalul păstrat al candidatului ca să găsești o stare publică în care decizia poate fi reprodusă. Un test de regresie verifică regula în starea respectivă și într-un caz apropiat.
+
+Arena verifică dovezile de evaluare a politicii. [Calificarea livrării și revizia LangGraph propusă](../verification/ATF_Qualification.md#recovering-qualification) privesc dovezile de release.
+
 ### Identitatea distribuirii și expunerea
 
 [DealSeed](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/deal/DealSeed.java) definește identitatea pentru generatorul `jvm-shuffle-eight-cards-v1`. Cei 48 de biți inferiori ai seed-ului identifică starea efectivă la inițializarea generatorului. Aceeași stare și același număr de jucători repetă fluxul distribuirilor.
