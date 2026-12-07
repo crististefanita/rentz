@@ -29,7 +29,7 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 
 ## The game
 
-- [Download Rentz APK 0.34.0](https://github.com/crististefanita/rentz/releases/download/v0.34.0/RentzLab-0.34.0.apk)
+- [Download Rentz APK 0.35.0](https://github.com/crististefanita/rentz/releases/download/v0.35.0/RentzLab-0.35.0.apk)
 - [Play Rentz online](https://crististefanita.github.io/rentz/)
 
 ## ATF architecture
@@ -110,7 +110,7 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 
 - [Rentz documentation map](docs/README.md)
 - [Offline evaluation of AI players](docs/rentz/game/ATF_Learning.md)
-- [Rentz Lab 0.34.0 edition documentation](release/0.34.0/README.md)
+- [Rentz Lab 0.35.0 edition documentation](release/0.35.0/README.md)
 - [Edition catalog](release/README.md)
 - [Active feedback](docs/feedback/README.md)
 

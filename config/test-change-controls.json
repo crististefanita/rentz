@@ -63,14 +63,14 @@
       "criterion": "The product keeps the public application ID and unsuffixed version name. The separately isolated UI test build remains distinct."
     },
     {
-      "proof": "ReleaseGovernanceTest, ReleaseCatalogCandidateVersionTest and the existing 0.34.0 manifest.",
-      "reason": "Stage the next candidate separately from the already published edition.",
+      "proof": "ReleaseGovernanceTest, release-validation.json, and the same-source public distribution receipts.",
+      "reason": "Promote the verified published edition to current and retire the staged catalog row.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "272823414aa1010f989cfb1c15147781a4a782718b44b8ed2bb5abcc242e6191",
-      "criterion": "The catalog retains 0.34.0 as current, and admits candidate 0.35.0 using version code 39."
+      "sha256": "1c634a6328ef869c240607856b91a8ccc1cdc6c7d3ed4d5d4e10043e3b6d459b",
+      "criterion": "The active catalog contains 0.35.0 alone and resolves the signed, verified public APK from the root guide."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
