@@ -202,7 +202,15 @@ flowchart LR
 
 PowerShell rulează colecția, iar RAG evaluează dovezile originale.
 
-Un viitor pilot LangGraph ar putea compara ordinea testelor cu rezultatele originale. Checkpointul ar lega revizia de commit, identificatorul rulării și hash-urile fișierelor. Pilotul ar semnala rezultate lipsă, modificate sau din altă rulare.
+Pilotul LangGraph propus ar ghida revizia dovezilor după o rulare eșuată sau întreruptă. Salvează în checkpoint commitul, identificatorul rulării și hash-urile rapoartelor și receipt-urilor originale. La reluare compară acești identificatori înainte de a alege pasul următor.
+
+| Observație | Pas de revizie propus |
+|---|---|
+| Un receipt aparține altui commit sau altei rulări | Arată diferența și cere operatorului să localizeze rularea originală. |
+| O suită declarată nu are receipt final | Consultă jurnalul și pornește o rulare nouă într-un director nou dacă este nevoie. |
+| Receipt-urile corespund hash-urilor originale | Rulează RAG pe dovezile originale și consultă verdictul porții. |
+
+Pilotul ar consemna fiecare sugestie, dovezile citate și răspunsul operatorului. Runnerul PowerShell și RAG gestionează deja execuția și calificarea.
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 

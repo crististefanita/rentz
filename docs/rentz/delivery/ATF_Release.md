@@ -103,7 +103,7 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - **Izolare:** staging-ul este workspace-ul temporar înregistrat de uneltele de release Rentz, în afara sursei și a TEMP-ului Windows. APK-ul, rapoartele și dovada originală rămân în depozitul extern. În `release/<versiune>` se publică documentele și manifestul ediției curente. Catalogul păstrează o singură ediție publicată, iar candidatul are un câmp separat în index. Poarta `local-catalog` refuză orice APK sau checksum găsit sub `release` și verifică binarul în `distribution/incoming/<versiune>` din rădăcina de date. Actualizați indexul și linkurile din README numai după descărcarea verificată.
 - **Istoric:** Păstrați la căile originale dovezile citite de RAG și tagurile de sursă. Retragerea unei intrări GitHub Release urmează verificarea ediției noi. [Verificarea după curățare](ATF_Infrastructure.md#verificare-după-curățare)
 - **Commit fixat:** pregătiți candidatul DRAFT într-un worktree Rentz dintr-un workspace alocat de uneltele de release. Regresia refuză un worktree modificat și verifică din nou commit-ul, populația și hash-urile la final.
-- **Intrări Android:** build-ul Release preia automat sursa din receipt-ul regresiei. Confruntă întregul inventar Android JVM, inclusiv configurația Gradle, resursele și biblioteca UI. Opțiunea `-UiSanity` produce separat varianta izolată și comparațiile pentru Extent din același snapshot.
+- **Intrări Android:** build-ul Release preia automat sursa din receipt-ul regresiei. Confruntă întregul inventar Android JVM, inclusiv configurația Gradle, resursele și biblioteca UI. `-UiSanityOnly` construiește pachetul de test izolat din același snapshot. Runnerul nativ produce propriul raport Extent.
 - **Teste:** se păstrează populațiile Maven și Android JVM, fără FAIL, erori sau skip-uri; o selecție scurtă nu se redenumește regresie. Testele de guvernanță și controalele negative ale descărcării se execută offline înainte de publicare.
 - **Build:** verifică sursa calificată, pachetul, versiunea, SDK-urile, caracterul nedebuggable, certificatul și alinierea. Numele final este `RentzLab-<versiune>.apk`.
 - **Produs:** acceptanța nativă cu trei jocuri consecutive complete este obligatorie pentru fiecare APK candidat, inclusiv pentru refactorizări. Include Rentz și două contracte distincte, are rezervare proprie, registru de expuneri izolat și Extent auditat; registrul comun de învățare rămâne nemodificat. Lipsa ei nu devine PASS.
@@ -370,6 +370,8 @@ Distribuiți candidatul numai după calificarea RAG locală și verificarea semn
 ### APK de test
 
 Varianta `ui-sanity` are pachet și artefact separat pentru acceptanța Android. Secțiunea **Jocul** păstrează linkul ediției de produs calificate până la publicarea succesorului. Poarta `release-build` confruntă `versionName` din APK-ul semnat cu versiunea numerică din catalog și cere numele exact `RentzLab-<versiune>.apk`.
+
+APK-ul de produs și APK-ul de test au același commit, cu pachete, semnături și hash-uri distincte. Rularea nativă califică varianta și profilul înregistrate. Acceptanța descărcării compară produsul de pe GitHub cu APK-ul semnat local.
 
 ### Proba Android a APK-ului livrat
 

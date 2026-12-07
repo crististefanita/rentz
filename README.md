@@ -78,21 +78,19 @@ flowchart LR
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
     accTitle: De la sursă la livrare
-    accDescr: Poarta de release confruntă probele de componentă, verificarea nativă și APK-ul semnat înaintea publicării.
-    SRC["Sursa fixată"] -->|rulează| COMP["Componente"]
-    SRC -->|rulează| AND["Android nativ"]
-    COMP -->|atestă| RAG["RAG"]
-    AND -->|atestă| RAG
-    BIN["APK semnat"] -->|atestă| RAG
-    RAG -->|califică| REL["Publicare"]
+    accDescr: Regresia offline califică sursa. Android rulează APK-ul de test înainte de semnarea produsului. Publicarea verifică descărcarea.
+    SRC["Sursă fixată"] -->|alimentează| COMP["Regresie offline"]
+    COMP -->|admite| AND["Nativ · APK de test"]
+    AND -->|RAG înainte de build| BIN["APK semnat"]
+    BIN -->|RAG pentru promovare| REL["Publicare și verificare"]
 ```
 
 <details>
 <summary><strong>Legendă — De la sursă la livrare</strong></summary>
 
-- **Componente.** Maven și Android JVM verifică motorul, prezentarea, persistența și contractele ATF în staging.
-- **Android nativ.** Traseul dispozitivului confirmă jocul, reluarea și afișarea, cu dovezi capturate la pașii verificați.
-- **RAG.** Recitește manifestele, receipt-urile și rapoartele Extent pentru sursa candidatului. Publicarea verifică și identitatea APK-ului semnat.
+- **Regresie offline.** Maven și Android JVM verifică regulile, prezentarea și persistența. Rularea leagă receipt-urile și raportul Extent de sursa fixată.
+- **Nativ · APK de test.** Android verifică jocul, reluarea și afișarea în varianta izolată. Buildul și probele native au aceeași sursă și o amprentă binară distinctă.
+- **APK semnat.** RAG verifică probele native înaintea semnării și APK-ul semnat înaintea promovării. Publicarea verifică dacă descărcarea completă corespunde artefactului calificat.
 
 </details>
 
