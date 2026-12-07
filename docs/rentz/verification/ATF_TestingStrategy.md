@@ -22,27 +22,29 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 ### De la schimbare la dovadă
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":20,"rankSpacing":18,"padding":8}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: De la schimbare la dovadă
-    accDescr: Schimbarea determină modulul responsabil și proba focalizată. Un comportament nativ modificat cere și o probă de platformă.
-    CHANGE["Contract schimbat"] -->|identifică| OWNER["Modul responsabil"]
-    OWNER -->|alege| FOCUSED["Probă focalizată"]
-    OWNER -->|depinde de platformă| PLATFORM["Probă pe platformă"]
-    FOCUSED -->|înregistrează| RESULT["Rezultat original"]
-    PLATFORM -->|înregistrează| RESULT
+    accDescr: Alege primul nivel care poate observa efectul. Compară fiecare probă cu o așteptare independentă și păstrează rezultatul original.
+    CHANGE["Comportament schimbat"] -->|identifică efectul| SELECT{"Unde observi efectul?"}
+    SELECT -->|regulă izolată| UNIT["Unitar"]
+    SELECT -->|adaptor sau stare| COMPONENT["Componentă"]
+    SELECT -->|execuție sau randare| PLATFORM["Platformă"]
+    UNIT -->|păstrează rezultatul| EVIDENCE["Dovadă originală"]
+    COMPONENT -->|consemnează| EVIDENCE
+    PLATFORM -->|consemnează| EVIDENCE
 ```
 
 <details>
 <summary><strong>Legendă — De la schimbare la dovadă</strong></summary>
 
-- **Modul responsabil.** Pornește de la motor pentru reguli, de la controler pentru tranzițiile sesiunii și de la adaptor pentru prezentare.
-- **Probă focalizată.** Selectează cazul pozitiv și cazul negativ din harta executabilă. La un refuz, compară starea înainte și după acțiune.
-- **Probă pe platformă.** Adaugă o verificare pe dispozitiv sau în browser când cerința depinde de randare, atingere, repornire ori stocarea din browser. Păstrează dovada originală alături de rezultatele JVM când ai nevoie de ambele.
+- **Unitar.** O regulă sau un calcul se pot verifica direct când intrarea și rezultatul sunt observabile. Pornește de la selectorul motorului.
+- **Componentă.** Pentru starea salvată sau proiecție, reia un caz focalizat. Folosește aceeași intrare și aceleași așteptări independente când Android și Web au același comportament.
+- **Platformă.** Adaugă o rulare focalizată pentru gestul, randarea, stocarea sau repornirea efectivă. Păstrează dovezile originale alături de rezultatele componentelor.
 
 </details>
 
-[Alegerea contractului](ATF_ExecutableTests.md#contract-choice) · [Pasul forțat](ATF_ExecutableTests.md#forced-pass) · [Punctaj](ATF_ExecutableTests.md#confirmed-scoring) · [Reluare și progres la realizări](ATF_ExecutableTests.md#resuming-achievements)
+[Punctajul confirmat](ATF_ExecutableTests.md#confirmed-scoring) · [Mâna următoare după reluare](ATF_ExecutableTests.md#next-hand-after-resume) · [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite)
 
 ### Alege proba minimă pentru o schimbare
 
@@ -88,22 +90,22 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 ## Anatomia unui test auditabil
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Cine decide și ce arată raportul
-    accDescr: Valoarea observată și cea așteptată stabilesc verdictul. Runnerul îl consemnează, iar Extent îl prezintă.
-    ACTION["Valoare observată"] -->|fundamentează| VERDICT["Verdictul cazului"]
-    ORACLE["Valoare așteptată"] -->|fundamentează| VERDICT
-    VERDICT -->|se consemnează în| EVIDENCE["Dovada rulării"]
-    VERDICT -->|apare în| REPORT["Raport Extent"]
+    accTitle: De la valorile observate la rezultatul original
+    accDescr: Aserțiunea compară valorile observate cu cele așteptate. Runnerul consemnează rezultatul, iar Extent îl poate prezenta în calificare.
+    OBSERVED["Valoare observată"] -->|observat| ASSERTION["Aserțiune"]
+    ORACLE["Valoare așteptată"] -->|așteptat| ASSERTION
+    ASSERTION -->|consemnează verdictul| SOURCE["Rezultat original"]
+    SOURCE -.->|dacă se publică| EXTENT["Extent"]
 ```
 
 <details>
-<summary><strong>Legendă — Cine decide și ce arată raportul</strong></summary>
+<summary><strong>Legendă — De la valorile observate la rezultatul original</strong></summary>
 
-- Datele controlate și acțiunea produc observația. Oracolul independent furnizează rezultatul așteptat.
-- Aserțiunea stabilește verdictul. Citește-l în XML-ul runnerului JVM sau în receipt-ul execuției Android, după tipul suitei.
-- Extent prezintă comparațiile și dovezile. Reconcilierea verifică dacă inventarul și verdictele corespund rulării originale.
+- **Aserțiune.** Datele de test și acțiunea produc observația. Oracolul independent furnizează așteptarea.
+- **Rezultat original.** Citește XML-ul Maven sau Gradle, ieșirea probei Pages ori receipt-ul Android, în funcție de runner.
+- **Extent.** Când publici raportul, reconcilierea confruntă cazurile și verdictele cu rularea originală.
 
 </details>
 
@@ -288,7 +290,8 @@ stateDiagram-v2
 
 | Scop | De unde pornești | Ce dovadă citești |
 |---|---|---|
-| O regulă sau o tranziție | [Harta executabilă](ATF_ExecutableTests.md) indică metoda, refuzul vecin și selectorul minim. | XML-ul runnerului. Extent poate publica selecția exactă împreună cu rezultatele originale. |
+| O regulă sau o tranziție pe Android JVM | [Harta executabilă](ATF_ExecutableTests.md) indică probele și selectorul exact. | Citește XML-ul runnerului și confirmă că metodele selectate au rulat și au trecut. |
+| Paritatea adaptorului Web | Folosește selectorul Pages focalizat, de exemplu [mâna următoare după reluare](ATF_ExecutableTests.md#next-hand-after-resume). | Verifică rezultatul comenzii și cazurile afișate de runner, inclusiv numărul de locuri când jurnalul acoperă mai multe mărimi de masă. |
 | Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. | [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
 | Efect vizibil pe dispozitiv | [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. | Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
 | Ediție deja publicată | [Catalogul de release](../../../release/README.md) duce la manifestul ediției. | APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |

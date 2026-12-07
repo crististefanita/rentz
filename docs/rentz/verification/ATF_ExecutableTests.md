@@ -8,7 +8,11 @@ Fiecare scenariu leagă metode executabile de rezultate observabile și oferă o
 
 Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențele disponibile local. Maven selectează metode din `game-core`. Gradle selectează metode din `:app:testDebugUnitTest` și folosește SDK-ul Android pentru compilare, iar testele rulează pe JVM locală.
 
-[Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-trick) · [Punctajul confirmat](#confirmed-scoring) · [Reluarea cu progresul realizărilor](#resuming-achievements) · [Mutarea ilegală](#illegal-move) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Punctaj și istoric Web–Android](#web-android-score-history) · [Finalul Rentz la 3–6 jucători](#rentz-finish-journal) · [Cele șapte contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume)
+| Zonă | De unde pornești |
+|---|---|
+| Motor și reguli | [Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-the-trick) · [Punctajul confirmat](#confirmed-scoring) · [Mutarea ilegală](#illegal-move) |
+| Sesiune | [Reluarea progresului la realizări](#resuming-achievements) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) |
+| Jurnale comune Web–Android | [Punctaj și istoric](#web-android-score-history) · [Finalul Rentz](#rentz-finish-journal) · [Contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume) |
 
 <a id="contract-choice"></a>
 ### Alegerea contractului
@@ -31,6 +35,7 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#ac
 ~~~
 
 <a id="closing-trick"></a>
+<a id="closing-the-trick"></a>
 ### Închiderea levatei
 
 - **Pozitiv.** [`RentzSequenceTest#publicEventsKeepActorAndBoardContextAfterACompletedTrick`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · După a patra carte, levata se eliberează, iar jurnalul păstrează actorii și cărțile.
@@ -142,9 +147,13 @@ Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în a
 
 ## Citirea rezultatului
 
-- Confirmă în XML-ul JVM că ambele metode selectate în Maven sau Gradle au rulat fără eșecuri ori omisiuni. Pentru adaptorul Web, verifică mesajul și codul de ieșire din PowerShell.
-- Maven scrie în `rentz-lab-app/game-core/target/surefire-reports/`. Gradle scrie în `rentz-lab-app/app/build/test-results/testDebugUnitTest/`.
-- Alegerea contractului rulează pentru fiecare masă de trei până la șase jucători. Împreună cu refuzul, comanda produce cinci invocări.
+| Runner | Rezultatul original | Ce verifici |
+|---|---|---|
+| Maven | `rentz-lab-app/game-core/target/surefire-reports/` | Metodele indicate au rulat fără eșecuri ori omisiuni. Alegerea contractului produce cinci invocări, inclusiv refuzul. |
+| Gradle Android JVM | `rentz-lab-app/app/build/test-results/testDebugUnitTest/` | Ambele metode selectate au rulat fără eșecuri ori omisiuni. O metodă poate parcurge mai multe cazuri din jurnal. |
+| Pages pe JVM | Ieșirea comenzii PowerShell focalizate și codul de ieșire | Selectorul a rulat jurnalul dorit și a afișat toate cazurile acoperite. Pentru mâna următoare după reluare, verifică mesele cu 3, 4, 5 și 6 locuri. |
+
+Consultă [dovezile din strategie](ATF_TestingStrategy.md#rulare-și-dovezi) când schimbarea cere și o probă de platformă sau de release.
 
 ## Întreținere
 
