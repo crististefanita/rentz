@@ -78,21 +78,19 @@ flowchart LR
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
     accTitle: From source to delivery
-    accDescr: The release gate reconciles the component runs, native check and signed APK before publication.
-    SRC["Pinned source"] -->|runs| COMP["Components"]
-    SRC -->|runs| AND["Native Android"]
-    COMP -->|attests| RAG["RAG"]
-    AND -->|attests| RAG
-    BIN["Signed APK"] -->|attests| RAG
-    RAG -->|qualifies| REL["Publication"]
+    accDescr: Offline regression qualifies the source. Native Android runs the test APK before product signing. Publication verifies the download.
+    SRC["Pinned source"] -->|feeds| COMP["Offline regression"]
+    COMP -->|admits| AND["Native · test APK"]
+    AND -->|RAG prebuild| BIN["Signed APK"]
+    BIN -->|RAG promotion| REL["Publish and verify"]
 ```
 
 <details>
 <summary><strong>Legend — From source to delivery</strong></summary>
 
-- **Components.** Maven and Android JVM verify the engine, presentation, persistence, and ATF contracts in staging.
-- **Native Android.** The device path confirms gameplay, resume, and display, with evidence captured at verified steps.
-- **RAG.** Re-reads manifests, receipts, and Extent reports for the candidate source. Publication also verifies the signed APK identity.
+- **Offline regression.** Maven and Android JVM verify rules, presentation and persistence. The run ties the receipts and Extent report to the pinned source.
+- **Native · test APK.** Android verifies gameplay, resume and display using the isolated variant. Its build and native evidence carry the same source identity and a separate binary hash.
+- **Signed APK.** RAG checks native evidence before signing and the signed APK before promotion. Publication verifies that the complete download matches the qualified artifact.
 
 </details>
 

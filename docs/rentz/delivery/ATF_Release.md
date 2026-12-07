@@ -108,7 +108,7 @@ The native verifier derives the execution verdict from the receipt. Extent valid
 - **Isolation.** Release tools register staging outside source and Windows TEMP. Keep APK, reports and original proof in the external store. Publish the active edition's documents and manifest under `release/<version>`. The catalog retains one published edition with the candidate in its own index field. `local-catalog` rejects APKs or checksums under `release` and verifies the binary under external `distribution/incoming/<version>`. Update the index and README links after verifying the download.
 - **History.** Retain original evidence paths and source tags. Verify the new edition before retiring an older GitHub Release. [Post-cleanup check](ATF_Infrastructure.md#verificare-după-curățare)
 - **Pinned commit.** Prepare DRAFT in a Rentz worktree allocated by the release tools. Regression rejects a dirty worktree and rechecks commit, population and hashes at completion.
-- **Android inputs.** The Release build obtains its source from the regression receipt. It reconciles the complete Android JVM inventory, including Gradle configuration, resources and UI library. `-UiSanity` produces the isolated variant and Extent comparisons from the same snapshot.
+- **Android inputs.** The Release build obtains its source from the regression receipt. It reconciles the complete Android JVM inventory, including Gradle configuration, resources and UI library. `-UiSanityOnly` builds the isolated test package from that snapshot. The native runner produces its own Extent report.
 - **Tests.** Retain full Maven and Android JVM populations with zero failures, errors or skips. Governance tests and negative download controls run offline before publication.
 - **Build.** Check qualified source, package, version, SDKs, non-debuggable status, certificate and alignment. The final filename follows `RentzLab-<version>.apk`.
 - **Product.** Every APK candidate, including refactors, requires three consecutive complete native hands. The path includes Rentz and two distinct contracts, its own lease, an isolated exposure registry and audited Extent. The shared learning registry is preserved.
@@ -381,6 +381,8 @@ Distribute a candidate after local RAG qualification and signature verification.
 ### Test APK
 
 The `ui-sanity` variant has a separate package and artifact for Android acceptance. The game section keeps the qualified product edition link until its successor is published. The `release-build` gate checks `versionName` in the signed APK against the numeric catalog version and requires the exact `RentzLab-<version>.apk` filename.
+
+The production APK and the test APK bind to the same commit, with different packages, signatures and hashes. The native run qualifies its recorded variant and profile. Download acceptance compares the remote product bytes with the signed local APK.
 
 ### Android check of the shipped APK
 

@@ -212,7 +212,15 @@ flowchart LR
 
 PowerShell runs the collection, and RAG evaluates the original evidence.
 
-A future LangGraph pilot could compare the ordered test selection with original receipts. Its checkpoint would bind the review to the commit, run ID and file hashes. The pilot would flag missing, changed or foreign receipts for review.
+The proposed LangGraph pilot would guide an evidence review after a failed or interrupted run. Store the commit, run ID and original receipt and report hashes in its checkpoint. On resume, compare those identifiers before selecting the next review step.
+
+| Observation | Suggested review step |
+|---|---|
+| A receipt belongs to a different commit or run | Show the mismatch and ask the operator to locate the original run. |
+| A declared suite has no final receipt | Inspect the run log and start a fresh run in a new directory when needed. |
+| Receipts match their original hashes | Run RAG against the originals and open its gate verdict. |
+
+The pilot would record each suggestion, the evidence it cited and the operator's response. The PowerShell runner and RAG already own execution and qualification.
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 
