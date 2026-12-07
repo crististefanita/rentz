@@ -11,7 +11,7 @@ Alege proba după comportamentul afectat. Ghidurile leagă contractul, selecția
 | Alegi nivelul minim și decizi dacă este nevoie de dispozitiv | [Strategia de testare](ATF_TestingStrategy.md) |
 | Rulezi cazul identificat și proba sa negativă | [Harta dovezilor executabile](ATF_ExecutableTests.md) |
 | Verifici datele de test, oracolul independent și limitele dovezii | [Contractele componentelor](ATF_Components.md) |
-| Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) |
+| Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) · [Reluarea după o întrerupere](ATF_Qualification.md#recovering-qualification) |
 | Confirmi că un ghid descrie implementarea curentă | [Standardul documentației](ATF_Documentation.md) |
 
 Folosește [ghidul Android](../adapters/ATF_Android.md) pentru interacțiunea nativă și [procesul de release](../delivery/ATF_Release.md) pentru calificarea ediției.

@@ -222,7 +222,7 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 - Sanity-ul Android produce Extent prin aceeași bibliotecă. RAG confruntă fiecare checkpoint în ordinea execuției, cu toate perechile așteptat și observat, și verifică octeții PNG inline față de captura originală. Capturile identice pot referi aceeași imagine încorporată. Ierarhia nativă rămâne în dosarul de dovezi.
 - Receipt-ul păstrează versiunea și hash-ul JAR-ului, sursa, intrările, rezultatul și digestul HTML. APK-ul și raportul rămân artefacte externe.
 
-[Politica de reproducere a sursei](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace.
+[Politica de reproducere a sursei](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace. Dacă regresia a fost întreruptă, [schema de reluare](../verification/ATF_Qualification.md#recovering-qualification) arată ce poate citi RAG și când este nevoie de o rulare nouă.
 
 ## Publicare și descărcare
 

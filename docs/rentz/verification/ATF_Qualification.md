@@ -166,6 +166,46 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 
 [Componente](ATF_Components.md) · [Lifecycle aplicație](../game/ATF_Lifecycle.md) · [Învățare](../game/ATF_Learning.md)
 
+<a id="recovering-qualification"></a>
+
+### Reluarea după o întrerupere
+
+Pornește de la `result.json` din directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) citește dovada unei regresii încheiate cu verdictul `PASS` sau `FAIL`.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Reluarea calificării pe baza dovezilor păstrate
+    accDescr: Dacă lipsește rezultatul final, colecția se rulează din nou. RAG verifică rezultatele complete. Linia punctată arată comparația consultativă propusă.
+    RECEIPT{"Rezultat final?"} -->|lipsește| RERUN["Rulare nouă"]
+    RECEIPT -->|complet| REVIEW["Verificare RAG"]
+    REVIEW -->|dovezi admise| GATE["Regresie acceptată"]
+    REVIEW -->|eșec sau diferență| HOLD["Diagnostic păstrat"]
+    RECEIPT -.->|propus| PILOT["Revizie LangGraph"]
+```
+
+<details>
+<summary><strong>Legendă — când poate continua calificarea</strong></summary>
+
+- **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Rulează aceeași colecție din sursa fixată, într-un director nou.
+- **Verificare RAG.** Citește rezultatul original, manifestul sursei și raportul Extent din aceeași rulare.
+- **Regresie acceptată.** Consultă în ghidul de livrare porțile Android și de semnare rămase.
+- **Linia punctată.** Revizia propusă a dovezilor din aceeași rulare.
+
+</details>
+
+| Ce a rămas din încercare | Cum continui |
+|---|---|
+| Jurnale sau XML-uri ale unei execuții întrerupte | Păstrează-le pentru diagnostic. Reia regresia într-un director nou. |
+| Rezultat final `FAIL` | Folosește dovada originală pentru diagnosticul RAG. Remediază cauza și califică sursa rezultată. |
+| Rezultat final `PASS` | Verifică commitul, populația testelor și amprenta raportului Extent înainte de a folosi dovada la livrare. |
+
+PowerShell rulează colecția, iar RAG evaluează dovezile originale.
+
+Un viitor pilot LangGraph ar putea compara ordinea testelor cu rezultatele originale. Checkpointul ar lega revizia de commit, identificatorul rulării și hash-urile fișierelor. Pilotul ar semnala rezultate lipsă, modificate sau din altă rulare.
+
+[Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
+
 ## Guvernanța permanentă
 
 Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [politica de retenție](../../../config/documentation-policy.json) declară ghidurile active și cere păstrarea materialelor retrase în Git.
