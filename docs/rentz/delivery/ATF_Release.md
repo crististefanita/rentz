@@ -26,29 +26,26 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 - Runners use registered external `components-<id>` workspaces with descriptors for owner, type, ID and `sourceRoot`. RAG accepts Android JVM staging only when every value matches the policy and pinned candidate.
 - Promotion to `main` preserves the commit, manifest, reports, APK and checksum. Changed bytes require new qualification.
 - After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
+- Review the exact bytes of `rentz-lab-app/app/build.gradle` and `release/index.json` in the [test-change register](../../../config/test-change-controls.json). Refresh the affected entries when staging the candidate and when promoting the published catalog. The [review procedure](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explains how to preserve the baseline and record the proof.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Sources, evidence and publication
-    accDescr: Components and the native test APK supply evidence. The RAG verdict either blocks the product build or permits signing and verified publication.
-    SOURCE[Identified snapshot] -->|tests without a device| CHECK[Components and governance]
-    CHECK -->|builds| ARTIFACT[Isolated test APK]
-    ARTIFACT -->|runs| UIE2E[Three hands and native Extent]
-    UIE2E -->|supplies evidence| RAG[RAG verdict]
-    RAG -->|permits signing| READY[Qualified dossier]
-    RAG -->|stops the build| BLOCKED[Staging diagnostic]
-    READY -->|publishes verified draft| RELEASE[GitHub Release]
-    RELEASE -->|downloads and reconciles bytes| FILE[Complete copy]
+    accTitle: From fixed source to a signed APK
+    accDescr: The offline suite qualifies a pinned source. A separate Android test build supplies native evidence. RAG checks both before allowing the product build.
+    SOURCE["Pinned source"] -->|runs| OFFLINE["Offline regression"]
+    OFFLINE -->|qualifies the test APK| NATIVE["Android evidence"]
+    NATIVE -->|adds native proof| GATES{"RAG gates"}
+    GATES -->|admits signing| SIGNED["Signed APK"]
+    GATES -->|keeps diagnosis| BLOCKED["Blocked dossier"]
 ```
 
 <details>
-<summary><strong>Legend — Sources, evidence and publication</strong></summary>
+<summary><strong>Legend — From fixed source to a signed APK</strong></summary>
 
-- The tag identifies the APK's qualified source.
-- An editorial commit may follow.
-- A presentation correction retains the original tag, binary and execution evidence.
-- Browser navigation requires its own check.
+- The same source identifies the regression, the test APK and the native receipt.
+- Search supplies citations. Gate decisions read the original receipts and reports.
+- A blocked gate preserves its diagnosis. A signed APK still needs publication and verified download.
 
 </details>
 
@@ -214,6 +211,8 @@ flowchart LR
 
 ## Dossier and reporting
 
+Start with the edition manifest. It identifies the original component and native Extent reports by path, size and digest. Use the component receipt for test counts, the native receipt for the Android profile and restoration, and the publication receipt for downloaded bytes.
+
 | File | Role |
 |---|---|
 | `release/index.json` | Current version and repository. The source retains only the active edition's dossier. |
@@ -231,6 +230,25 @@ flowchart LR
 The [source reproduction policy](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing.
 
 ## Publication and download
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: From the signed APK to the README link
+    accDescr: GitHub publishes the signed APK and checksum. The download checks compare both access paths before the catalog and README are updated.
+    TAG["Qualified tag"] -->|pins the draft| RELEASE["Verified release"]
+    RELEASE -->|provides both assets| DOWNLOAD["Downloaded bytes"]
+    DOWNLOAD -->|confirm the edition| CATALOG["Current catalog and README"]
+```
+
+<details>
+<summary><strong>Legend — From the signed APK to the README link</strong></summary>
+
+- The tag points to the exact qualified source. The draft identifies the APK and checksum.
+- Authenticated and anonymous downloads have separate receipts. Both must match the signed binary.
+- The catalog and README advertise the verified edition. Original evidence remains in the external store.
+
+</details>
 
 | Contract | Application |
 |---|---|
