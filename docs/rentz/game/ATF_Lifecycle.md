@@ -18,110 +18,166 @@ O activitate poate fi suspendată sau înlocuită în timp ce AI-ul calculează.
 
 ## De la comandă la rezultat
 
-Comanda acceptată și continuarea AI au checkpointuri separate. Masa poate relua ultima mutare salvată chiar dacă o tură calculată în fundal își pierde dreptul de a fi aplicată.
+Comanda jucătorului și continuarea automatizată se salvează separat. Dacă tura din fundal se întrerupe, masa se poate relua de la ultima mutare salvată.
 
 ```mermaid
-sequenceDiagram
-    accTitle: Checkpointul precede cadrul și calculul următoarei ture
-    accDescr: Controllerul validează comanda pe o copie și o salvează înaintea cadrului. Calculul unei ture primește identitatea sesiunii și o copie din checkpoint.
-    participant UI as Masă
-    participant CTRL as Controller
-    participant STORE as Repository
-    participant WORK as Worker
-    UI->>CTRL: Trimite comanda
-    CTRL->>STORE: Salvează copia validată
-    alt Scriere reușită
-        STORE-->>CTRL: Confirmă checkpointul
-        CTRL-->>UI: Masa poate afișa actorul următor
-        UI->>CTRL: Cere tura după pauză
-        CTRL->>WORK: Trimite starea salvată și tichetul
-        WORK-->>CTRL: Livrează o candidată sau o eroare
-    else Scriere eșuată
-        STORE-->>CTRL: Raportează eroarea
-        CTRL-->>UI: Păstrează sesiunea anterioară
-    end
+flowchart LR
+    accTitle: Salvarea înainte ca masa să avanseze
+    accDescr: Controller-ul verifică proprietatea și pregătește o copie. Masa avansează după ce o comandă legală a fost salvată.
+    INPUT["Comanda jucătorului"] -->|pregătește copia| LEGAL{"Proprietar activ și comandă acceptată?"}
+    LEGAL -->|nu| HOLD["Păstrează sesiunea curentă"]
+    LEGAL -->|da| SAVE{"Checkpoint scris?"}
+    SAVE -->|nu| HOLD
+    SAVE -->|da| FRAME["Adoptă și afișează următorul actor"]
+    FRAME -->|programează la nevoie| TURN["O tură automată"]
 ```
 
 <details>
-<summary><strong>Legendă — Cine poate modifica starea</strong></summary>
+<summary><strong>Legendă — Când devine durabilă o comandă</strong></summary>
 
-- **Masă** — `MainActivity` evidențiază actorul și programează mutarea după pauza vizuală. Colectarea levatei precede cadrul următor, iar panoul central păstrează spațiu de măsurare și fără controale.
-- **Controller** — `apply` restaurează o copie și aplică regula, iar o comandă ilegală se oprește înainte de repository. Controllerul adoptă copia după confirmarea scrierii.
-- **Worker** — restaurează `GameSession.Saved` și calculează o singură tură, cu observația actorului pentru Normal și Hard. Scrierea și callbackurile aparțin proprietarului activ.
+- **Admitere** — proprietarul curent poate trimite o comandă când nu există altă cerere în așteptare. Motorul o validează pe o sesiune refăcută din `GameSession.Saved`.
+- **Salvare** — `Owner.commit` verifică proprietatea și scrie sub lock-ul repository-ului înainte de adoptare. Un refuz al regulii sau o eroare de scriere păstrează checkpoint-ul anterior.
+- **Afișare** — masa evidențiază actorul curent înaintea pauzei de 550 ms. Colectarea levatei precedă cadrul următorului actor, iar panoul central păstrează spațiu pentru măsurarea mesei și când nu are controale.
 
 </details>
 
 ### Ce se întâmplă cu o tură deja calculată?
 
+Worker-ul primește o stare salvată imuabilă și reface o copie separată. Nivelurile Normal și Hard aleg din observația actorului. O tură poate include dezvăluirea mâinii urmată de alegerea contractului.
+
 ```mermaid
 flowchart LR
     accTitle: Admiterea rezultatului din fundal
-    accDescr: Un rezultat expirat se abandonează. O schimbare curentă se adoptă după salvare, iar un rezultat neschimbat confirmă finalizarea fără o scriere nouă.
-    RESULT["Rezultat"] -->|trece prin| CURRENT{"Încă actual?"}
-    CURRENT -->|nu| DROP["Abandon"]
+    accDescr: Un rezultat depășit este abandonat. O modificare curentă se salvează înaintea adoptării. Un rezultat fără modificări se poate încheia fără scriere.
+    RESULT["Candidat sau eroare"] -->|verifică intrarea capturată| CURRENT{"Proprietarul și intrarea sunt actuale?"}
+    CURRENT -->|nu| DROP["Abandonează rezultatul"]
     CURRENT -->|da| OK{"Calcul reușit?"}
-    OK -->|nu| FAIL["Anunță eroarea"]
-    OK -->|da| CHANGE{"Stare schimbată?"}
-    CHANGE -->|da| WRITE["Salvează"]
-    CHANGE -->|nu| READY["Anunță finalizarea"]
-    WRITE -->|reușește| READY
-    WRITE -->|eșuează| FAIL
+    OK -->|nu| FAIL["Anunță proprietarul curent"]
+    OK -->|da| CHANGE{"Stare modificată?"}
+    CHANGE -->|da| WRITE{"Scriere reușită?"}
+    CHANGE -->|nu| READY["Semnalează terminarea"]
+    WRITE -->|da și adoptă| READY
+    WRITE -->|nu| FAIL
 ```
 
 <details>
 <summary><strong>Legendă — Ce invalidează o livrare</strong></summary>
 
-- **Încă actual** — la livrare, controllerul verifică generația, sarcina în așteptare, identitatea sesiunii și egalitatea cu `GameSession.Saved`. Repository-ul verifică din nou proprietarul pentru scriere sau callback, inclusiv după programare.
-- **Abandon** — pauza invalidează generația, iar un proprietar nou revocă handle-ul vechi. Chiar și o sarcină care ignoră anularea lasă checkpointul intact.
-- **Salvează** — doar un rezultat schimbat ajunge la `Owner.commit`. Dacă scrierea eșuează, copia rămâne neadoptată.
+- **Intrare capturată** — livrarea verifică generația, cererea în așteptare, obiectul sesiunii și egalitatea valorii sale `Saved` cu cea capturată. Repository-ul verifică din nou proprietarul pentru scrieri, publicări și callback-uri.
+- **Abandon** — pauza invalidează generația, iar o revendicare nouă revocă handle-ul vechi. Un calcul care ignoră întreruperea poate termina pe copia sa și pierde dreptul de a salva.
+- **Terminare** — o tură fără modificări poate semnala direct că s-a încheiat, iar un candidat modificat cere o salvare reușită. Respingerea de către executorul de calcul sau de livrare eliberează starea de așteptare.
 
 </details>
 
-Închiderea vechiului handle păstrează proprietarul nou. Notificările de realizări și detaliile de scor păstrează copii independente ale listelor primite.
-
-[Testele controllerului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) fixează ordinea cu executori controlați. [Testele repository-ului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java) verifică revocarea după o nouă revendicare.
+[Testele controller-ului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) · [Testele repository-ului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java)
 
 ## Joc automat pentru locul tău
 
-Bifa **Joc automat** deleagă deciziile pentru mâna curentă și pornește debifată.
+Bifa **Joc automat** deleagă deciziile pentru locul tău în mâna curentă. Pornește debifată.
 
-- Politica folosește dificultatea partidei și observația locului tău.
-- La alegerea contractului, AI-ul dezvăluie mâna și alege un contract disponibil.
-- La joc, AI-ul aplică o mutare legală după pauza vizuală obișnuită. Pasul obligatoriu în Rentz se aplică și în modul manual.
+```mermaid
+flowchart LR
+    accTitle: Alegerea deciziei automatizate
+    accDescr: Automatizarea se aplică la alegere sau la joc. Tura adversarului și pasul obligatoriu au traseul lor. Decizia pentru locul uman cere acord activ.
+    FRAME["Cadrul curent"] -->|verifică faza| ACTIVE{"Alegere sau joc?"}
+    ACTIVE -->|nu| SCORE["Așteaptă la scor"]
+    ACTIVE -->|da| TURN{"Adversar sau pas obligatoriu?"}
+    TURN -->|da| ADVANCE["Urmează traseul obișnuit"]
+    TURN -->|nu| CONSENT{"Joc automat bifat?"}
+    CONSENT -->|da| DELEGATE["Deleagă o decizie"]
+    CONSENT -->|nu| MANUAL["Așteaptă jucătorul"]
+```
 
-| Eveniment | Efect |
-|---|---|
-| Debifezi jocul automat | O decizie proprie aflată în așteptare își pierde dreptul de a fi salvată. Tura adversarului poate continua. |
-| Ieși din masă sau aplicația intră în pauză | Acordul se încheie. La revenire pornești de la ultima mutare salvată, cu bifa oprită. |
-| Mâna se punctează | AI-ul se oprește la scor. Jucătorul pornește mâna următoare. |
+<details>
+<summary><strong>Legendă — Când expiră delegarea</strong></summary>
 
-Comenzile delegate folosesc același jurnal ca mutările manuale. Setarea rămâne în activitate, astfel că formatul salvării este același. [Componentele Joc automat](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) verifică o alegere legală, revocarea unei decizii aflate în livrare și mâini complete de Rentz și Whist până la scor.
+- **Alegere sau joc** — folosește dificultatea curentă și observația actorului pentru dezvăluire și alegerea contractului disponibil ori pentru o carte legală. Pasul obligatoriu din Rentz se aplică și în modul manual.
+- **Debifare** — dezactivarea bifei invalidează decizia delegată în așteptare, chiar dacă e deja pusă în coada de livrare. Tura adversarului poate continua.
+- **Limita mâinii** — ieșirea din masă, pauza sau afișarea scorului încheie delegarea, iar jucătorul pornește mâna următoare. Comenzile delegate acceptate folosesc același jurnal ca acțiunile manuale și consemnează originea.
+
+</details>
+
+[Componentele pentru Joc automat](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java)
 
 ## Suspendare, înlocuire și reluare
 
-| Eveniment | Comportament |
-|---|---|
-| Activare | Revendică proprietatea și citește checkpoint-ul curent. Activează sesiunea după încărcare. Dacă citirea eșuează, eliberează proprietatea și permite reîncercarea pe același controller. |
-| Pauză sau oprire | Invalidează cadrul și generația, anulează temporizatorul și cererea, apoi retrage dreptul de scriere. La reluare, masa pornește de la ultima mutare salvată. |
-| Distrugere | Închide controller-ul și executorul; un controller închis nu se reactivează. |
-| Activitate nouă | Revocă proprietarul anterior prin repository-ul comun; închiderea vechiului handle nu îl poate revoca pe cel nou. |
-| Rejecție de executor | Eliberează starea ocupată; candidatul nesalvat nu devine sesiune curentă. |
+Activitățile din proces folosesc același repository. Fiecare activitate primește propriul handle revocabil.
 
-Întreruperea este o cerere de anulare, nu oprirea forțată a unui thread. Un calcul care o ignoră poate termina, însă generația și proprietarul îi refuză rezultatul. Limitele de acțiuni și bugetul căutării rămân responsabilități distincte ale motorului și politicilor.
+```mermaid
+flowchart LR
+    accTitle: Proprietatea la activare, pauză și înlocuire
+    accDescr: Activarea revendică proprietatea înainte de citire. O citire eșuată eliberează handle-ul. Pauza sau înlocuirea retrage dreptul proprietarului curent.
+    START["Reia sau redeschide masa"] -->|revendică proprietatea| READ{"Citire reușită?"}
+    READ -->|nu| RETRY["Eliberează și permite reîncercarea"]
+    READ -->|da| ACTIVE["Activează sesiunea"]
+    ACTIVE -->|pune pauză sau părăsește masa| REVOKE["Invalidează și eliberează"]
+    ACTIVE -->|o activitate nouă revendică| REPLACE["Revocă handle-ul vechi"]
+```
+
+<details>
+<summary><strong>Legendă — Ce supraviețuiește unei schimbări de activitate</strong></summary>
+
+- **Citire reușită** — restaurează sesiunea salvată sau deschide meniul când lipsește checkpoint-ul. O eroare de citire lasă fișierul disponibil pentru diagnostic și permite reîncercarea pe același controller.
+- **Pauză sau ieșire** — anulează callback-urile afișajului și cererea în lucru, invalidează generațiile și revocă handle-ul. Masa se reia de pe disc după revendicarea proprietății.
+- **Înlocuire sau distrugere** — o revendicare nouă revocă handle-ul vechi, a cărui închidere ulterioară îl lasă valid pe cel nou. Distrugerea închide definitiv controller-ul și executorul.
+
+</details>
+
+Bundle-ul Android păstrează starea de afișare, de exemplu ruta și configurația mesei. Mutările acceptate se citesc din fișierul checkpoint-ului.
 
 ## Fișiere și erori
 
-- `session.json` este checkpoint-ul privat. `actor-view.json` publică starea mâinii și scorurile locului observator în varianta debug, fără seed, mâini adverse sau lista mâinilor încheiate. Auditul reface lista din jurnal și o confruntă separat cu istoricul din interfață.
-- Staging-ul fiecărei scrieri este unic și se află în cache-ul aplicației, separat de datele canonice; nu se reutilizează un nume comun `.tmp`.
-- După eroare se elimină numai staging-ul propriei scrieri; fișierul original și alte fișiere din cache rămân intacte.
-- O scriere neatomică nu este fallback implicit; eroarea păstrează checkpoint-ul anterior și ajunge la proprietar.
-- Publicarea debug eșuată este diagnosticată separat și nu rescrie sau resetează checkpoint-ul privat.
+`RentzApplication` furnizează directorul de fișiere al aplicației și `cache/session-writes` aceluiași adaptor. Fiecare fișier se înlocuiește independent.
+
+```mermaid
+flowchart LR
+    accTitle: Înlocuirea atomică a unui fișier de sesiune
+    accDescr: Adaptorul scrie într-un fișier intermediar unic și îi sincronizează octeții înainte de înlocuire. Un eșec păstrează fișierul canonic anterior.
+    DATA["Document UTF-8"] -->|scrie și sincronizează| STAGE["Fișier intermediar unic"]
+    STAGE -->|încearcă| MOVE{"Înlocuire atomică reușită?"}
+    MOVE -->|da| COMMIT["Fișier canonic nou"]
+    STAGE -->|scriere sau sincronizare eșuată| FAIL["Raportează eroarea și curăță copia"]
+    MOVE -->|nu| FAIL
+```
+
+<details>
+<summary><strong>Legendă — Două fișiere cu autoritate diferită</strong></summary>
+
+- **Checkpoint** — `session.json` păstrează seed-ul privat, comenzile acceptate și progresul opțional al realizărilor. Sesiunea și progresul actualizat se înlocuiesc împreună.
+- **Proiecție debug** — `actor-view.json` conține cărțile locului uman, istoricul public și scorurile. Auditul reface mâinile încheiate din jurnalul privat și le confruntă cu istoricul din interfață.
+- **Eșec** — scrierea implicită cere `ATOMIC_MOVE` și curăță doar propriul fișier intermediar. Erorile de publicare debug au diagnostic separat de scrierea checkpoint-ului.
+
+</details>
+
+[Aplicația și persistența](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/RentzApplication.java) · [Testele adaptorului de fișiere](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/FileSessionStorageTest.java)
 
 ### Citirea checkpoint-ului
 
-- Decodorul validează identitatea partidei, tipurile din jurnal și proveniența progresului înainte de replay. Reluarea verifică legalitatea deciziilor cu motorul jocului.
-- Opțiunile absente din jurnalele istorice își păstrează valorile implicite. Continuarea unei mâini aparține locului uman, iar progresul separat păstrează aceleași chei, praguri și zile locale.
-- O eroare de structură sau replay revocă încărcarea și păstrează checkpoint-ul anterior. [Contractul documentului salvat](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+Reluarea reconstruiește masa din jurnalul comenzilor acceptate, prin aplicarea deciziilor consemnate.
+
+```mermaid
+flowchart LR
+    accTitle: Citirea și validarea unui checkpoint privat
+    accDescr: Documentul strict trebuie să aibă identitate acceptată și comenzi legale. Marcajele realizărilor se validează înainte de returnarea checkpoint-ului.
+    DOC["JSON privat"] -->|parsează| VALID{"Formă și identitate valide?"}
+    VALID -->|nu| STOP["Refuză și păstrează fișierul"]
+    VALID -->|da| REPLAY{"Comenzi legale la replay?"}
+    REPLAY -->|nu| STOP
+    REPLAY -->|da| MARKS{"Progres absent sau valid?"}
+    MARKS -->|nu| STOP
+    MARKS -->|da| LOAD["Încarcă checkpoint-ul"]
+```
+
+<details>
+<summary><strong>Legendă — Compatibilitate și progres local</strong></summary>
+
+- **Document** — `SavedJson` citește un obiect JSON strict, cu câmpuri cunoscute și unice și cu seed întreg exact. Codec-ul cere schema acceptată, profilul regulilor consemnate și `RENTZ_PUBLIC_LOOKAHEAD_V1`.
+- **Salvări vechi** — fără `rules` se alege `RENTZ_RULES_V1`, fără `sequenceOpening` se alege `ACTIVE_MIDDLE`, iar originea omisă devine `UNKNOWN`. Fiecare comandă se reaplică opțiunilor salvate sau implicite.
+- **Progres** — codec-ul validează UUID-ul profilului, fusul și marcajele, inclusiv cheile, pragurile și zilele locale. Repository-ul local reutilizează progresul pentru același profil și fus, iar în celelalte cazuri pornește gol.
+
+</details>
+
+[Contractul documentului salvat](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat) · [Componentele JSON](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java)
 
 ## Verificare și reutilizare
 

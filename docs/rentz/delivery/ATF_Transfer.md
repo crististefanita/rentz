@@ -16,69 +16,143 @@ Ghidul explică ce a preluat Rentz și ce poate reutiliza un joc nou. Echipa joc
 
 Proiectul nu copiază motorul Whist, algoritmul aplicației originale sau activele ei. Cartela de punctaj, atuul, licitația și seriile sunt concepte ale altui domeniu și nu intră implicit în modelul Rentz.
 
-## Lecții aplicate
+<a id="data-transfer-boundaries"></a>
+
+## Ce date trec între procese?
+
+Traseul datelor depinde de procesul care le citește. Rentz declară `android:allowBackup="false"`. Încărcarea sesiunii este locală, iar testele Android controlate au propriul traseu de captură și replay.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Infrastructură comună și reguli ale jocului
-    accDescr: Consemnează certitudinea observației, dovedește regula independent și apoi adaptează la produs modelul verificat.
-    OBS[Observație] -->|primește statut| CLAIM[Afirmație]
-    CLAIM -->|definește| CASE[Componentă independentă]
-    CASE -->|califică| MODEL[Model de domeniu]
-    MODEL -->|permite| ADAPTER[Adaptor de produs]
+    accTitle: Datele potrivite pentru reluare, diagnostic și calificare
+    accDescr: Reluarea citește checkpoint-ul privat. Diagnosticul citește proiecția actorului. Calificarea păstrează capturile originale cu recipisele lor.
+    NEED{"Ce trebuie să facă cititorul?"}
+    NEED -->|reia partida| PRIVATE["Checkpoint privat și replay"]
+    NEED -->|observă tura| DEBUG["Proiecție debug"]
+    NEED -->|califică rularea| EVIDENCE["Originale și recipisă"]
+    EVIDENCE -->|citează identitatea capturii| REVIEW["Recitire independentă"]
 ```
 
 <details>
-<summary><strong>Legendă — Infrastructură comună și reguli ale jocului</strong></summary>
+<summary><strong>Legendă — Ce poate deduce fiecare cititor</strong></summary>
 
-- Kitul și biblioteca păstrează comparația evaluată.
-- Regula și oracolul se definesc în noul domeniu; aceeași prezentare HTML nu implică aceeași legalitate sau aceeași semnificație a scorului.
+- **Checkpoint privat** — restaurarea cere schema acceptată, identitate validă și replay legal. Seed-ul, comenzile acceptate și progresul profilului aparțin acestei frontiere.
+- **Proiecție debug** — starea publică și vederea locului uman sincronizează testul. Acționează controalele prin interfață și citește separat jurnalul privat pentru oracolul de replay.
+- **Captură originală** — păstrează sursa, identitatea încercării, calea originală și SHA-256 împreună cu recipisa. Observația din aplicația de referință rămâne dovadă pentru rularea și formatul ei.
 
 </details>
 
-- Declarația autorului, observația și ipoteza au stări separate înaintea implementării.
-- Profilul YAML executabil, manifestul regulilor și catalogul observațiilor parțiale au consumatori și limite distincte; necunoscutul nu devine implicit zero sau valoare de preset.
-- Politica primește observație, nu obiectul sesiunii cu mâinile adverse.
-- Istoricul public păstrează actorul și contextul acțiunii, astfel încât inferența să nu piardă informația după închiderea levatei.
-- O comandă refuzată păstrează starea; închiderea și următoarea distribuire sunt operații distincte.
-- O distribuire controlată validează întregul pachet și înlocuiește numai distribuirea declarată; datele oracolului nu intră în observația politicii.
-- Rezolvarea unei referințe din manifest nu echivalează cu execuția testului sau confirmarea semantică a regulii; fiecare are calificare proprie.
-- Testele JVM și API-urile Android se califică separat; versiunea limbajului nu stabilește disponibilitatea metodei pe dispozitiv.
-- Captura folosește cale nouă și confirmarea producerii ei; codul de ieșire zero nu autorizează reutilizarea unui XML anterior.
-- Identitatea dependenței și accesul concurent sunt contracte distincte: un cache comun nu se rescrie cât timp un proces folosește JAR-urile sale, iar classpath-ul exclude intrările goale implicite.
-- O sesiune reproductibilă poate folosi seed și comenzi acceptate, fără ca aceste informații private să intre în decizia actorului. Restaurarea cere aceeași identitate de schemă, profil și politică; compatibilitatea nu se presupune după o schimbare de reguli.
-- Observarea stării debug poate sincroniza un test, dar nu înlocuiește interacțiunea: butoanele și cărțile sunt acționate prin interfață, iar oracolul citește separat jurnalul privat.
-- Protocolul dintre procese păstrează caracterele Unicode independent de consola gazdei. Etichetele transportate în JSON folosesc escape-uri Unicode și sunt confruntate după decodare înainte de controlul interfeței.
-- Progresul monitorizat folosește checkpointuri numerotate și imuabile. Cititorii nu concurează cu rescrierea unui singur fișier, iar datele de monitorizare nu înlocuiesc receipt-ul final al testului.
+[Manifest Android](../../../rentz-lab-app/app/src/main/AndroidManifest.xml) · [Contractul checkpoint-ului](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) · [Retenția dovezilor](ATF_Retention.md) · [Propunerea LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
+
+### Încărcarea unui fixture de istoric izolat
+
+Testul de istoric încarcă un jurnal calificat în pachetul izolat `ro.rentzlab.app.uisanity`. Recitește fișierul instalat înainte de verificările din interfață.
+
+```mermaid
+flowchart LR
+    accTitle: Încărcarea unui fixture de istoric izolat
+    accDescr: Testul de istoric înregistrează expunerea înainte de copiere. Octeții instalați trebuie să corespundă hash-ului calificat înaintea verificărilor de replay în interfață.
+    FIXTURE["Jurnal de istoric calificat"] -->|înregistrează expunerea| EXPOSE["Intrare confirmată în registru"]
+    EXPOSE -->|pregătește în pachetul izolat| COPY["Checkpoint instalat"]
+    COPY -->|recitește| SAME{"SHA-256 coincide?"}
+    SAME -->|nu| STOP["Oprește rularea cu eroare"]
+    SAME -->|da| UI["Reia și verifică istoricul vizibil"]
+```
+
+<details>
+<summary><strong>Legendă — Ce dovedește fiecare recipisă</strong></summary>
+
+- **Expunere** — lansatorul înregistrează jurnalul ca dovadă de dezvoltare înainte de încărcare. Identitatea fixture-ului vine din componentele calificate.
+- **Recitire** — testul oprește pachetul izolat înainte de copiere și confruntă jurnalul instalat cu SHA-256 al fixture-ului. Coincidența confirmă octeții ajunși în pachet.
+- **Replay** — aplicația folosește în continuare decoderul obișnuit. Verificările de interfață confirmă istoricul vizibil separat de hash-ul fișierului recitit.
+
+</details>
+
+Driverul prototipului verifică separat cazul unei aplicații deja instalate. Confirmă că arhiva directorului `files` poate fi reprodusă și verifică arhiva restaurată prin SHA-256. Dacă directorul conține deja fișiere, actualizarea cere calificarea separată a migrării. [Lansatorul de istoric izolat](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Lansatorul sanity al prototipului](../../../atf-tests/tools/run-android-sanity.ps1)
+
+### Când se înregistrează o captură ca expunere?
+
+O copie a jurnalului permite reproducerea unei mâini observate. O distribuire deja expusă nu mai poate intra într-un lot rezervat sub alt nume sau alias de seed.
+
+```mermaid
+flowchart LR
+    accTitle: Transferul jurnalului nativ în registrul expunerii
+    accDescr: Lansatorul rezervă expunerea înaintea jocului sau replay-ului controlat. Marcajul rămâne activ când captura este incertă. Captura verificată se înregistrează înainte de eliberare.
+    NATIVE["Rulare nativă sau replay controlat"] -->|rezervă înaintea expunerii| PENDING["Token în așteptare"]
+    PENDING -->|verifică octeții originali| CAPTURE{"SHA-256 asociat și verificat?"}
+    CAPTURE -->|nu| HOLD["Păstrează marcajul și blochează lotul rezervat"]
+    CAPTURE -->|da| ENTRY["Înregistrează identitatea distribuirii"]
+    ENTRY -->|scrie înainte de deblocare| DONE["Eliberează tokenul"]
+```
+
+<details>
+<summary><strong>Legendă — Ce rămâne după transfer</strong></summary>
+
+- **În așteptare** — calificarea unei partide native sau a reluării controlate a unui istoric folosește registrul comun. Arena refuză rularea pe lot rezervat cât timp există o expunere nativă nerezolvată.
+- **Captură asociată** — `bind-exposure` asociază SHA-256 cu tokenul, iar `complete-exposure` verifică octeții și înregistrează seed-ul, numărul de jucători și hash-ul. Același token și aceeași captură pot fi retrimise după scrierea atomică.
+- **Identitate** — Rentz compară starea efectivă de 48 de biți a generatorului pentru aceeași dimensiune a mesei. Păstrează registrul revizuit la calea canonică, cu expunerile anterioare, înaintea evaluării rezervate.
+
+</details>
+
+[Protocolul expunerii](../game/ATF_Learning.md#identitatea-distribuirii-și-expunerea) · [Controalele registrului](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
+
+## Lecții aplicate
+
+Transferă afirmația împreună cu sursa care o susține și cu un test capabil să o respingă.
+
+```mermaid
+flowchart LR
+    accTitle: De la observație la verificarea executabilă
+    accDescr: O afirmație cere o bază explicită și un control negativ independent. Dacă probele confirmă regula, noul domeniu o poate adopta.
+    OBS["Observație sau declarație"] -->|clasifică| CLAIM{"Bază pentru o regulă executabilă?"}
+    CLAIM -->|nu| PENDING["Păstrează afirmația deschisă"]
+    CLAIM -->|da| CASE{"Probe pozitive și negative independente?"}
+    CASE -->|nu| PENDING
+    CASE -->|da| ADAPT["Califică regula și adaptorul local"]
+```
+
+<details>
+<summary><strong>Legendă — Ce însoțește afirmația</strong></summary>
+
+- **Bază** — păstrează diferența dintre declarația autorului, observație și ipoteză. Profilul YAML, manifestul regulilor și catalogul observațiilor parțiale au fiecare propriul consumator.
+- **Probe** — rezolvarea unei referințe din manifest, execuția testului și confirmarea sensului regulii sunt verificări distincte. Test Kit păstrează comparația evaluată, iar jocul nou furnizează oracolul.
+- **Adaptor** — verifică păstrarea stării după o comandă refuzată, folosește o cale nouă pentru fiecare captură și confruntă originalele. Califică separat JVM și API-urile dispozitivului.
+
+</details>
+
+| Frontieră | Contract de preluat |
+|---|---|
+| Replay și observație | Istoricul public reține actorul și contextul acțiunii după închiderea levatei. Păstrează seed-ul și comenzile acceptate în replay-ul privat. La o distribuire controlată, validează întregul pachet și înlocuiește doar distribuirea declarată. |
+| Procese și fișiere | Păstrează etichetele Unicode independent de consolă și compară valorile decodate înainte de a acționa interfața. Checkpoint-urile numerotate și imuabile arată progresul, iar recipisa finală dă verdictul. |
+| Runtime și cache | Fixează identitatea dependențelor și refuză intrările implicite goale din classpath. Protejează separat cache-ul cât timp un proces îi folosește JAR-urile. |
 
 ## Ce cere un consumator nou
 
-Decide ce întrebare trebuie să susțină consumatorul nou. Același fixture poate verifica o regulă și reproduce o decizie, dar evaluarea unei politici are nevoie și de distribuiri rezervate.
+Alege dovezile potrivite pentru întrebarea noului consumator. Un caz controlat califică o regulă sau o decizie. Progresul strategic cere și comparație pe un lot rezervat.
 
 ```mermaid
 flowchart LR
-    accTitle: Trei probe distincte pentru mecanismele transferate
-    accDescr: Contractul jocului fixează observația și oracolul. O probă controlată verifică decizia, iar arena măsoară efectul politicii pe date rezervate înaintea revizuirii.
-    RULES["Reguli ale jocului"] -->|definesc| ORACLE["Oracol independent"]
-    RULES -->|limitează| OBS["Observație permisă"]
-    ORACLE -->|verifică rezultatul| CASE["Caz controlat"]
-    OBS -->|alimentează| POLICY["Politică și buget"]
-    CASE -->|califică mecanismul| ARENA["Evaluare pereche"]
-    POLICY -->|este măsurată în| ARENA
+    accTitle: Decizia de promovare pe baza experimentului
+    accDescr: Întâi se verifică independent mecanismul, apoi identitatea distribuirilor din lotul rezervat. Un rezultat care trece criteriul strategic admite candidatul. O probă întreruptă sau neconcludentă păstrează reperul.
+    RULE["Reguli și oracol local"] -->|testează cazul controlat| VALID{"Mecanism verificat?"}
+    VALID -->|nu| RETAIN["Păstrează reperul și dovezile"]
+    VALID -->|da| FRESH{"Lot rezervat admis?"}
+    FRESH -->|nu| RETAIN
+    FRESH -->|da| PAIR{"Comparația pereche trece criteriul?"}
+    PAIR -->|nu sau neconcludent| RETAIN
+    PAIR -->|da| ADMIT["Admite candidatul la revizie"]
 ```
 
 <details>
-<summary><strong>Legendă — Ce păstrează fiecare probă</strong></summary>
+<summary><strong>Legendă — Ce verifică fiecare poartă</strong></summary>
 
-- **Reguli și oracol** — definește pachetul, rolurile, acțiunile, terminarea și unitățile scorului. Pentru aceeași decizie, oracolul pornește din datele fixture-ului, iar politica primește proiecția actorului.
-- **Caz controlat** — reface progresul din registrul public și verifică separat calitatea continuării. O dovadă publică poate închide decizia înainte de sampling, cât timp premisa se poate demonstra.
-- **Politică și buget** — compară alternativele pe aceleași lumi fezabile și contabilizează doar lumile finalizate pentru toate alternativele. Separă resursele consumate de plafon și declară modelul propriu, adversarii și orizontul.
-- **Evaluare pereche** — schimbă politica numai la locul evaluat și grupează rotațiile după distribuire. Păstrează reperul, datele rezervate și verdictul negativ când criteriul strategic rămâne neîndeplinit.
+- **Mecanism** — definește pachetul, rolurile, acțiunile, terminarea și unitățile scorului, apoi verifică separat reluarea și continuarea. Oracolul citește fixture-ul controlat, iar politica primește observația permisă.
+- **Lot rezervat** — îngheață generatorul, profilul de punctaj, politicile, rolurile adversarilor, bugetul, orizontul și obiectivul. Verifică expunerea după identitatea efectivă a distribuirii înainte de joc.
+- **Comparație pereche** — schimbă politica doar la locul evaluat, grupează rotațiile după distribuire și compară alternativele pe aceleași lumi fezabile, numărând doar comparațiile terminate. Păstrează reperul și rezultatul negativ când pragul rămâne neatins.
 
 </details>
 
-Configurația testării primește rădăcina și inventarul consumatorului. [Exemplul Rentz pentru perechi și grupuri](../game/ATF_Learning.md#paired-evaluation-evidence) arată ce se păstrează în protocol, rezumat și verdict.
+Măsoară separat lucrul consumat și plafonul. Raportează obiectivul declarat înaintea expunerii și păstrează rezultatul împreună cu protocolul și incertitudinea. Folosește rădăcina și inventarul de testare ale consumatorului. [Evaluarea pereche Rentz](../game/ATF_Learning.md#paired-evaluation-evidence)
 
 | Regim | Identitate și limită |
 |---|---|
@@ -87,7 +161,7 @@ Configurația testării primește rădăcina și inventarul consumatorului. [Exe
 | Evaluare rezervată | O partidă văzută nu devine rezervată prin schimbarea numelui directorului. |
 | Progres strategic | O stare controlată permite comparație reproductibilă; calificarea cere și evaluare pe date noi. |
 
-Înainte să transferi un mecanism, identifică noul responsabil și folosește datele de test, oracolul de reguli și probele de acceptanță ale consumatorului. Folosește [matricea de testare](../../../atf-tests/test-matrix.md) ca model pentru localizarea cazurilor executabile și a dovezilor originale.
+Înainte de transferul unui mecanism, numește responsabilul și folosește fixture-urile, oracolul de reguli și verificările de acceptanță ale consumatorului. Folosește [matricea de teste](../../../atf-tests/test-matrix.md) pentru a lega cazurile executabile de dovezile originale.
 
 ## Aplicare la Hold’em
 
@@ -97,23 +171,22 @@ Folosiți regulile Hold’em pentru a defini observația actorului și oracolul 
 - Arena locală invocă politica actorului din observația lui, cu seed și buget controlate.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Responsabilitatea fiecărei frontiere
-    accDescr: Regulile confirmate definesc motorul și oracolul. Arena compară politicile pe populații de distribuiri separate înaintea promovării.
-    RULES[Reguli confirmate] -->|definesc| ENGINE[Motor și oracol independent]
-    ENGINE -->|proiectează| VIEW[Observația actorului]
-    VIEW -->|alimentează| POLICY[Politică și buget]
-    POLICY -->|se compară în| ARENA[Arena cu loturi separate]
-    ARENA -->|decide| GATE[Promovare sau păstrarea reperului]
+    accTitle: Adaptarea observației și oracolului la Hold’em
+    accDescr: Adaptorul propus verifică decontarea și frontiera observației înaintea comparației între politici pe lotul rezervat.
+    RULES["Contractul regulilor Hold’em"] -->|definește poturile și rezultatele| ORACLE{"Oracolul confirmă decontarea?"}
+    ORACLE -->|nu| FIX["Clarifică regula locală"]
+    ORACLE -->|da| VIEW{"Intrările ascunse păstrează decizia?"}
+    VIEW -->|nu| FIX
+    VIEW -->|da| ARENA["Compară politicile înghețate"]
 ```
 
 <details>
-<summary><strong>Legendă — Responsabilitatea fiecărei frontiere</strong></summary>
+<summary><strong>Legendă — Ce aparține adaptorului local</strong></summary>
 
-- Motorul aplică regula; oracolul confruntă rezultatul.
-- Arena poate vedea distribuirea pentru replay, dar politica vede numai observația.
-- Lotul de reglaj permite reluare și ajustări; lotul de evaluare califică un candidat înghețat.
+- **Decontare** — evaluează aceeași acțiune cu regulile consumatorului pentru pot și eligibilitate. Verifică printr-un oracol separat conservarea jetoanelor și egalitățile.
+- **Observație** — schimbă intrările ascunse păstrând vederea actorului, acțiunile legale și seed-ul politicii. Arena poate păstra intrările private pentru replay, iar politica folosește vederea permisă.
+- **Comparație** — pornește de la cazurile locale de mai jos. Păstrează separarea loturilor de reglaj și de evaluare rezervată când treci la partide pereche.
 
 </details>
 
