@@ -49,13 +49,13 @@ Compare the delivery with the published pair and producer evidence, then qualify
 
 The [PowerShell selector](../../../scripts/TestCollections.psm1) reads the [collection registry](../../../config/test-collections.json). The standard entry is `regression`. An unknown option, unmatched selector or unexpected XML population stops qualification.
 
-| Collection | Purpose | Stages |
-|---|---|---|
-| `quick` | Rules, boundaries and fast integration checks. | Declared Maven selection, including binary adoption, common Android–web UI source parity and source governance. Also runs infrastructure and runtime controls. |
-| `regression` | Standard offline qualification. | Every Maven test class, Android JVM components, infrastructure and runtime controls. |
-| `learning` | Policy and evaluation-mechanism regressions. | Maven AI and arena selection. Training and admitting fresh data require a separate protocol. |
-| `infrastructure` | Adoption, sources, documentation and publishing adapter. | Selected Maven gates and PowerShell controls. |
-| `android-jvm` | Coordination, codec and persistence without a device. | Binary bootstrap and application Gradle tests. APK assembly has a separate gate. |
+| Collection | Scope and stages |
+| --- | --- |
+| `quick` | Rules, boundaries and fast integration checks. <br> Declared Maven selection, including binary adoption, common Android–web UI source parity and source governance. Also runs infrastructure and runtime controls. |
+| `regression` | Standard offline qualification. <br> Every Maven test class, Android JVM components, infrastructure and runtime controls. |
+| `learning` | Policy and evaluation-mechanism regressions. <br> Maven AI and arena selection. Training and admitting fresh data require a separate protocol. |
+| `infrastructure` | Adoption, sources, documentation and publishing adapter. <br> Selected Maven gates and PowerShell controls. |
+| `android-jvm` | Coordination, codec and persistence without a device. <br> Binary bootstrap and application Gradle tests. APK assembly has a separate gate. |
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression
@@ -102,7 +102,7 @@ Run the second command from the editorial worktree. Use the same artifact store 
 | Check | Evidence |
 |---|---|
 | Clean commits in the same repository | The tested commit must be an ancestor of the editorial revision. |
-| Documentation governance | The `infrastructure` collection includes a passing `DocumentationNativeFlowTest`. It checks three complete hands with Rentz first. A missing or failing test blocks reconciliation. |
+| Native flow | The `infrastructure` collection includes a passing `DocumentationNativeFlowTest`. It checks three complete hands with Rentz first. A missing or failing test blocks reconciliation. |
 | Git difference | Changed, added and removed paths are regular Markdown files in `docs/rentz` or `docs/feedback`, or the files `docs/README.md` and `README.md`. |
 | Frozen inputs | Differences between the two manifest path sets and their bytes must match the Git difference. An aggregate SHA-256 identifies all common inputs in path order. |
 | Retained evidence | The composition records paths and hashes for receipts, per-suite execution, manifests and original Extent reports. Changed documents retain before and after hashes. |

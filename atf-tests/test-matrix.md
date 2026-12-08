@@ -10,14 +10,14 @@ Use the matrix to choose a runner for the boundary you changed and find the evid
 
 ## Detailed matrix by module and test level
 
-| Module | Unit | Comp | Int | E2E |
+| Module | U | C | I | E2E |
 | --- | :---: | :---: | :---: | :---: |
 | [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
 | [atf-tests](README.md) | M | M | M | — |
 | [Android](../rentz-lab-app/app/README.md) | — | G | — | A |
 | [Web](../atf-ui-browser/README.md) | — | W | W | B |
 
-Comp means component, Int means integration and E2E means end to end. An em dash marks a level with no separate route. See [runners and evidence](#runners-and-evidence) for the codes.
+U means unit, C component, I integration and E2E end to end. An em dash marks a level with no separate route. See [runners and evidence](#runners-and-evidence) for the codes.
 
 <details>
 <summary><strong>What each module verifies</strong></summary>
@@ -75,8 +75,7 @@ The proposed advisory flow starts after a failed or interrupted run. PowerShell 
 flowchart LR
     accTitle: From a run to a recommendation
     accDescr: The proposed review connects a run with the evidence it can verify and records a recommendation for the operator.
-    RUN["Run"] -->|links| EVIDENCE["Evidence"]
-    EVIDENCE -->|supports| ACTION["Next step"]
+    RUN["Run evidence"] -->|guides| ACTION["Next step"]
 ```
 
 <details>
