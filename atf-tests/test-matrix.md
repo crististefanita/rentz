@@ -10,14 +10,25 @@ Use the matrix to choose a runner for the boundary you changed and find the evid
 
 ## Detailed matrix by module and test level
 
-| Module or test surface | Unit | Component | Integration | E2E | Boundary verified |
-| --- | :---: | :---: | :---: | :---: | --- |
-| [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — | Rules, legal moves and confirmed scoring through the engine API. Maven and Gradle discover the same component sources. |
-| [atf-tests](README.md) | M | M | M | — | Isolated checks, rule and adapter contracts, offline arena, evidence reconciliation and governance. |
-| [Android app](../rentz-lab-app/app/README.md) | — | G | — | A | Session, journal and UI projections on the host. Gestures, geometry, scoring and restart on the installed APK. |
-| [Web adapter and Pages](../atf-ui-browser/README.md) | — | W | W | B | Adapter and shared journal on the JVM, compiled engine and adapter through Node, then a journey in a real browser. |
+| Module | Unit | Comp | Int | E2E |
+| --- | :---: | :---: | :---: | :---: |
+| [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
+| [atf-tests](README.md) | M | M | M | — |
+| [Android](../rentz-lab-app/app/README.md) | — | G | — | A |
+| [Web](../atf-ui-browser/README.md) | — | W | W | B |
 
-A runner code marks a verification route. `—` means this row has no separate route at that level. Module cells describe executable checks, independent of the cases selected by a particular collection.
+Comp means component, Int means integration and E2E means end to end. An em dash marks a level with no separate route. See [runners and evidence](#runners-and-evidence) for the codes.
+
+<details>
+<summary><strong>What each module verifies</strong></summary>
+
+- **game-core.** Engine rules, legal moves and confirmed scores. Maven and Gradle discover the same component sources.
+- **atf-tests.** Isolated checks, rule and adapter contracts, the offline arena, evidence reconciliation and governance.
+- **Android.** Session, journal and UI projections on the host. Gestures, geometry, scoring and restart on the installed APK.
+- **Web.** Adapter and shared journal on the JVM, compiled engine and adapter through Node, then a journey in a real browser.
+
+</details>
+
 
 Both `game-core` and the Android app declare build-specific component layers. Host JVM checks are classified by what they exercise, including when a Gradle task is named `testDebugUnitTest`. Web `W` uses the real compiled engine for integration and a controlled environment for component checks. [Testing strategy](../docs/rentz/verification/ATF_TestingStrategy.md) · [Source inventory](../config/java-source-layout.json)
 
@@ -25,13 +36,13 @@ Both `game-core` and the Android app declare build-specific component layers. Ho
 
 ## Runners and evidence
 
-| Code | Entry point | Original evidence to inspect |
-| :---: | --- | --- |
-| M | [Maven reactor](../pom.xml) | Surefire XML. For a registered collection, also read the receipt and Extent report. |
-| G | [Gradle modules](../rentz-lab-app/settings.gradle) | Gradle XML from `:game-core:test` or `:app:testDebugUnitTest`. The app task needs the Android SDK and runs without a device. |
-| W | [Web build and components](../atf-ui-browser/README.md#compilare-și-verificări-locale) | Output and exit code from the JVM or Node selection. Check the scenarios reported by the selected runner. |
-| A | [Android acceptance](../docs/rentz/adapters/ATF_Android.md) | APK identity, device execution receipt, original captures and comparisons. |
-| B | [Browser acceptance](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Build or page identity, observations and original captures from the browser journey. |
+| Runner | Evidence |
+| --- | --- |
+| **M** · [Maven](../pom.xml) | Surefire XML. For a registered collection, read the receipt and Extent report as well. |
+| **G** · [Gradle](../rentz-lab-app/settings.gradle) | Gradle XML from `:game-core:test` or `:app:testDebugUnitTest`. The app task needs the Android SDK and runs without a device. |
+| **W** · [Web build](../atf-ui-browser/README.md#compilare-și-verificări-locale) | JVM or Node exit code and the cases printed by the selected runner. |
+| **A** · [Android](../docs/rentz/adapters/ATF_Android.md) | APK identity, device execution receipt, original captures and comparisons. |
+| **B** · [Browser](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Build or page identity, observations and original captures from the browser journey. |
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
@@ -57,23 +68,23 @@ Find exact method selectors in the [executable test map](../docs/rentz/verificat
 
 ## Proposed LangGraph evidence review
 
-The proposed advisory flow starts after a failed or interrupted run. PowerShell owns execution and RAG owns the qualification decision. [Recovery contract](../docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
+The proposed advisory flow starts after a failed or interrupted run. PowerShell owns execution and RAG owns the qualification decision. [Recovery contract](../docs/rentz/verification/ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Proposed review of a saved run
-    accDescr: Compare the saved identity with evidence on disk, then suggest the operator step supported by that evidence.
-    CHECK{"Evidence matches?"}
-    CHECK -->|matches| RAG["Consult RAG"]
-    CHECK -->|needs review| REVIEW["Inspect run"]
+    accTitle: From a run to a recommendation
+    accDescr: The proposed review connects a run with the evidence it can verify and records a recommendation for the operator.
+    RUN["Run"] -->|links| EVIDENCE["Evidence"]
+    EVIDENCE -->|supports| ACTION["Next step"]
 ```
 
 <details>
-<summary><strong>Legend — Proposed review of a saved run</strong></summary>
+<summary><strong>Legend — From a run to a recommendation</strong></summary>
 
-- **Incomplete or mismatched evidence.** Inspect the logs if the final receipt is missing. If the identity differs, locate the originals before proceeding.
-- **Matched evidence.** The checkpoint would retain the commit, run ID and the digests of the receipt and reports. The operator consults RAG with those originals.
+- **Run.** Start from the commit, collection and run ID.
+- **Evidence.** Record the original files that are present and their digests.
+- **Next step.** The operator can inspect logs, locate originals or consult RAG with matching evidence.
 
 </details>
 
