@@ -10,14 +10,14 @@ Folosește matricea pentru a alege runnerul potrivit graniței modificate și pe
 
 ## Matrice detaliată modul × nivel de testare
 
-| Modul | Unitar | Comp | Int | E2E |
+| Modul | U | C | I | E2E |
 | --- | :---: | :---: | :---: | :---: |
 | [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
 | [atf-tests](README.md) | M | M | M | — |
 | [Android](../rentz-lab-app/app/README.md) | — | G | — | A |
 | [Web](../atf-ui-browser/README.md) | — | W | W | B |
 
-Comp înseamnă componentă, Int înseamnă integrare, iar E2E desemnează parcursul complet. Linia lungă marchează un nivel fără traseu separat. Codurile sunt explicate la [runnere și dovezi](#runners-and-evidence).
+U înseamnă unitar, C componentă, I integrare, iar E2E desemnează parcursul complet. Linia lungă marchează un nivel fără traseu separat. Codurile sunt explicate la [runnere și dovezi](#runners-and-evidence).
 
 <details>
 <summary><strong>Ce verifică fiecare modul</strong></summary>
@@ -75,8 +75,7 @@ Fluxul consultativ propus începe după o rulare eșuată sau întreruptă. Powe
 flowchart LR
     accTitle: De la rulare la recomandare
     accDescr: Revizuirea propusă leagă rularea de dovezile verificabile și consemnează o recomandare pentru operator.
-    RUN["Rulare"] -->|leagă| EVIDENCE["Probe"]
-    EVIDENCE -->|susține| ACTION["Pas următor"]
+    RUN["Probe"] -->|indică| ACTION["Pas următor"]
 ```
 
 <details>

@@ -45,13 +45,13 @@ Livrarea se compară cu perechea publicată și dovada producătorului, apoi pri
 
 [Registrul colecțiilor](../../../config/test-collections.json) este interpretat de [selectorul PowerShell](../../../scripts/TestCollections.psm1). Intrarea standard este `regression`; o opțiune necunoscută, un selector fără țintă sau o populație XML diferită opresc calificarea.
 
-| Colecție | Scop | Etape |
-|---|---|---|
-| `quick` | Reguli, frontiere și integrare rapidă. | Selecția Maven declarată, inclusiv adopția binară, paritatea surselor UI comune Android–WEB și guvernanța sursei; controale de infrastructură și runtime. |
-| `regression` | Calificarea offline standard. | Toate clasele Maven de test, componente Android JVM, infrastructură și runtime. |
-| `learning` | Regresii ale politicilor și mecanismului de evaluare. | Selecție Maven pentru AI și arenă; nu antrenează și nu admite automat date noi. |
-| `infrastructure` | Adopție, surse, documentație și adaptorul de publicare. | Selecția Maven a porților și controalele PowerShell. |
-| `android-jvm` | Coordonare, codec și persistență fără dispozitiv. | Bootstrap binar și teste Gradle ale aplicației; fără asamblare APK. |
+| Colecție | Scop și etape |
+| --- | --- |
+| `quick` | Reguli, frontiere și integrare rapidă. <br> Selecția Maven declarată, inclusiv adopția binară, paritatea surselor UI comune Android–WEB și guvernanța sursei; controale de infrastructură și runtime. |
+| `regression` | Calificarea offline standard. <br> Toate clasele Maven de test, componente Android JVM, infrastructură și runtime. |
+| `learning` | Regresii ale politicilor și mecanismului de evaluare. <br> Selecție Maven pentru AI și arenă; nu antrenează și nu admite automat date noi. |
+| `infrastructure` | Adopție, surse, documentație și adaptorul de publicare. <br> Selecția Maven a porților și controalele PowerShell. |
+| `android-jvm` | Coordonare, codec și persistență fără dispozitiv. <br> Bootstrap binar și teste Gradle ale aplicației; fără asamblare APK. |
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression
@@ -94,7 +94,7 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 | Verificare | Ce apare în dovadă |
 |---|---|
 | Commituri curate din același repository | Commitul testat trebuie să fie strămoșul reviziei editoriale. |
-| Guvernanță documentară | Colecția `infrastructure` include `DocumentationNativeFlowTest` cu rezultat PASS. Proba verifică trei mâini complete, cu Rentz prima. Dacă lipsește sau eșuează, reconcilierea este blocată. |
+| Flux nativ | Colecția `infrastructure` include `DocumentationNativeFlowTest` cu rezultat PASS. Proba verifică trei mâini complete, cu Rentz prima. Dacă lipsește sau eșuează, reconcilierea este blocată. |
 | Diferența Git | Căile modificate, adăugate sau eliminate sunt fișiere Markdown obișnuite din `docs/rentz`, `docs/feedback`, `docs/README.md` sau `README.md`. |
 | Intrări înghețate | Setul căilor diferite din cele două manifeste coincide cu diferența Git. SHA-256 agregat identifică toate intrările comune, în ordinea căilor. |
 | Dovezi păstrate | Compoziția înregistrează căile și hash-urile receipt-urilor, inclusiv ale execuției pe suite, ale manifestelor și ale rapoartelor Extent originale. Documentele diferite au hash înainte și după. |
