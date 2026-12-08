@@ -22,12 +22,8 @@ Whist publishes an Android AAR and a Web shell JAR that share geometry, card and
 flowchart LR
     accTitle: One score projection for Android and Web
     accDescr: Both adapters receive confirmed rows from Rentz. Android widgets and the Web shell present them independently.
-    M[Confirmed score] -->|feeds| S[RentzScoreContent]
-    S -->|supplies| P[RentzScoreDetails]
-    P -->|feeds| A[RentzHandDetails]
-    P -->|feeds| W[RentzTable]
-    A -->|adapts| N[Native widgets]
-    W -->|adapts| B[Web shell]
+    SCORE["Score rows"] -->|feeds| ANDROID["Android UI"]
+    SCORE -->|feeds| WEB["Web shell"]
 ```
 
 <details>
@@ -35,6 +31,8 @@ flowchart LR
 
 - The engine owns confirmed facts. `RentzScoreContent` and `RentzScoreDetails` adapt them into Rentz display content.
 - Android and Web consume the same rows. The arrows show the data path to each renderer.
+
+- `RentzScoreContent` supplies the confirmed values. `RentzHandDetails` and `RentzTable` adapt the `RentzScoreDetails` projection for their renderers.
 
 </details>
 
@@ -100,6 +98,16 @@ Result actions use `ActionTypography.COMMAND` and explanations use `ActionTypogr
 Rentz owns its scoring and labels. Library updates preserve `Δ` and `Σ` in history and `Δ:` and `Σ:` on the hand result.
 
 <a id="componente-și-acceptanță"></a>
+
+## Choose the evidence for a UI change
+
+| Boundary | First check | Add platform proof when |
+| --- | --- | --- |
+| Score roles or menu entries | Compare both adapters against the same game fixture. | The change affects what a user sees or activates. |
+| Layout geometry or motion | Measure the shared layout or transition. | The requirement depends on real touch, font scale or timing. |
+| Confirmed state or history | Replay the saved journal and check the restored projection. | The requirement includes Android restart or Web persistence. |
+
+[Journal selectors](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Test matrix](../../../atf-tests/test-matrix.md)
 
 ## Components and acceptance
 

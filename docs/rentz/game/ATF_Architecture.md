@@ -1,5 +1,9 @@
 # Rentz domain architecture
 
+## At a glance
+
+The engine applies legal commands and owns the resulting state. Policies decide from permitted observations. Use the [session lifecycle](ATF_Lifecycle.md) for ownership, saving and resuming in Android.
+
 ## Boundaries
 
 The Java engine is independent of Android, HTML reporting and the original application's algorithm. ATF uses JDK 21 for testing. The model targets Java 17 and also has a standalone Gradle JVM entry point.
@@ -9,12 +13,8 @@ The Java engine is independent of Android, HTML reporting and the original appli
 flowchart LR
     accTitle: Player and oracle inputs
     accDescr: The player proposes a move from its observation. The engine validates the move and the independent oracle verifies the outcome.
-    CONFIG[Scoring profile] -->|configures| ENGINE[State and rules]
-    ENGINE -->|projects| OBS[Player observation]
-    OBS -->|feeds| POLICY[Normal or Hard player]
-    POLICY -->|proposes| ACTION[Action]
-    ACTION -->|validates and applies| ENGINE
-    ORACLE[Independent oracle] -->|checks| ENGINE
+    OBS["Own view"] -->|feeds| POLICY["Player"]
+    ENGINE["Game state"] -->|supplies| ORACLE["Oracle"]
 ```
 
 <details>
@@ -22,6 +22,8 @@ flowchart LR
 
 - The engine owns the complete deal.
 - The policy receives only the acting player's hand and public facts. The oracle can use additional information independently of that policy.
+
+- The score profile configures the engine. A policy proposes a command from its own view and the engine validates it before applying it.
 
 </details>
 

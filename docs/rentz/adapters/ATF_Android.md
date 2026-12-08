@@ -1,5 +1,9 @@
 # Local Android application acceptance
 
+## At a glance
+
+Start with an identified APK and device lease. Choose the shortest journey that captures the expected touch, rendered frame or restart. The [testing strategy](../verification/ATF_TestingStrategy.md) identifies checks that can run on the host.
+
 ## Scope
 
 The native adapter uses the offline engine and players with the declared lab profile. The local and reference applications have separate packages, data and qualifications. Local acceptance covers the lab application, while reference presets and interface fidelity require their own evidence.
@@ -37,15 +41,8 @@ The [isolated build](../../../scripts/build-rentz-android.ps1) runs outside the 
 flowchart LR
     accTitle: Observations and native actions
     accDescr: An independent player uses the allowed observation. The ADB adapter captures the visible frame and the oracle replays the private journal separately.
-    VIEW[Player's debug observation] -->|feeds only| PLAYER[Independent player]
-    PLAYER -->|proposes a legal label| DRIVER[Native adapter]
-    DRIVER -->|taps| APP[Android app]
-    APP -->|saves| LOG[Private log]
-    LOG -->|replays separately| ORACLE[Transition oracle]
-    DRIVER -->|captures| PNG[Original PNG]
-    ORACLE -->|supplies expectation| RESULT[ATF report]
-    DRIVER -->|supplies observation| RESULT
-    PNG -->|embeds as Base64| RESULT
+    ORACLE["Replay"] -->|expects| AUDIT["Audit"]
+    DEVICE["Device"] -->|observes| AUDIT
 ```
 
 <details>
@@ -55,6 +52,8 @@ flowchart LR
 - Starting a match, selecting a subgame and playing cards all use native controls. Deals, outcomes and states come from the application.
 - The replay oracle checks the expected transition against the private journal. The native adapter supplies the observed UI value and original PNG.
 - The decision function receives only the player’s observation.
+
+- The independent player proposes a legal action from the permitted debug view. ADB uses the native controls and captures the original PNG.
 
 </details>
 

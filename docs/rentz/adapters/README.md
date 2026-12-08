@@ -6,5 +6,8 @@ Android evidence and the shared card-table boundary. [Rentz guide index](../READ
 
 ## Guides
 
-- [Android acceptance](ATF_Android.md)
-- [Shared UI integration](ATF_UiIntegration.md)
+| Need | Guide |
+| --- | --- |
+| Verify a gesture, rendered frame or restart | [Android acceptance](ATF_Android.md) |
+| Check shared geometry or score projections | [Shared UI integration](ATF_UiIntegration.md) |
+| Observe Web rendering or persistence | [Browser acceptance](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) |

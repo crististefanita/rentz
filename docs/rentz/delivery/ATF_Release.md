@@ -14,6 +14,14 @@ A Rentz Lab release identifies the signed Android APK, its build source, the gat
 
 <a id="calificarea-ios"></a>
 
+Review a candidate in this order.
+
+1. Identify the source and APK that entered qualification.
+2. Match the original receipts to that candidate.
+3. Compare the anonymous download with the published APK.
+
+Use [qualification recovery](../verification/ATF_Qualification.md#recovering-qualification) when a run ends without a usable receipt.
+
 ## iOS qualification
 
 The current catalog and RAG gates qualify the Android APK. An iOS delivery would require a native target, its own signed artifact and explicit qualification and distribution gates. [Extension criteria](../../feedback/ATF_Rentz.md#platforma-ios)
@@ -33,11 +41,8 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 flowchart LR
     accTitle: From fixed source to a signed APK
     accDescr: The offline suite qualifies a pinned source. A separate Android test build supplies native evidence. RAG checks both before allowing the product build.
-    SOURCE["Pinned source"] -->|runs| OFFLINE["Offline regression"]
-    OFFLINE -->|qualifies the test APK| NATIVE["Android evidence"]
-    NATIVE -->|adds native proof| GATES{"RAG gates"}
-    GATES -->|admits signing| SIGNED["Signed APK"]
-    GATES -->|keeps diagnosis| BLOCKED["Blocked dossier"]
+    GATES{"RAG verdict"} -->|admits| SIGNED["Sign APK"]
+    GATES -->|blocks| BLOCKED["Keep diagnosis"]
 ```
 
 <details>
@@ -46,6 +51,8 @@ flowchart LR
 - The same source identifies the regression, the test APK and the native receipt.
 - Search supplies citations. Gate decisions read the original receipts and reports.
 - A blocked gate preserves its diagnosis. A signed APK still needs publication and verified download.
+
+- Run offline regression from the pinned source, then qualify the separate UI sanity APK by native execution. RAG checks both results before admitting the product build.
 
 </details>
 

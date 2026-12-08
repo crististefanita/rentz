@@ -1,6 +1,10 @@
 <a id="contractele-de-joc-rentz"></a>
 # Rentz game contracts
 
+## At a glance
+
+Use the Rentz profile to derive legal moves, the hand result and cumulative score. The [executable map](../verification/ATF_ExecutableTests.md) pairs each documented outcome with a rejection case.
+
 <a id="domeniu-și-statut"></a>
 ## Scope and status
 

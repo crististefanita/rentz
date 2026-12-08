@@ -12,7 +12,7 @@ Start from the rule, the change or the edition you need to verify. [Rentz guide 
 | --- | --- |
 | Understand the game | [Rules and scoring](rentz/game/ATF_Rules.md) · [Rule provenance](rentz/game/ATF_RuleSources.md) |
 | Change the engine, AI or saved game | [Architecture](rentz/game/ATF_Architecture.md) · [Offline learning](rentz/game/ATF_Learning.md) · [Lifecycle](rentz/game/ATF_Lifecycle.md) |
-| Select and run the smallest test | [Strategy](rentz/verification/ATF_TestingStrategy.md) · [Executable cases](rentz/verification/ATF_ExecutableTests.md) · [Component contracts](rentz/verification/ATF_Components.md) |
+| Select and run the smallest test | [Strategy](rentz/verification/ATF_TestingStrategy.md) · [Module × level matrix](../atf-tests/test-matrix.md) · [Executable cases](rentz/verification/ATF_ExecutableTests.md) · [Component contracts](rentz/verification/ATF_Components.md) |
 | Observe Android or Web behavior | [UI integration](rentz/adapters/ATF_UiIntegration.md) · [Native Android cases](rentz/adapters/ATF_Android.md) |
 | Audit a run or edition | [Consumer qualification](rentz/verification/ATF_Qualification.md) · [Release process](rentz/delivery/ATF_Release.md) · [Edition catalog](../release/README.md) |
 | Maintain the project | [Documentation standard](rentz/verification/ATF_Documentation.md) · [Infrastructure](rentz/delivery/ATF_Infrastructure.md) · [Retention](rentz/delivery/ATF_Retention.md) · [Transfer](rentz/delivery/ATF_Transfer.md) |

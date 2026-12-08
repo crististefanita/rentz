@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Choose the guide that owns the policy or verification you need.
+Use the test-change register to review an exact protected difference. Use the shared-governance guide to trace a diagnostic to its validator and original test.
 
 Test changes for Rentz rules, application adapters and release qualification stay with this project. J0 maintains the [shared libraries](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) and [their test controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
 

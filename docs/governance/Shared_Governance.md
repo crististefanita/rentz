@@ -9,11 +9,8 @@ Rentz consumes the common governance library as a binary. Shared mechanisms insp
 flowchart LR
     accTitle: Ownership and evidence
     accDescr: JUnit applies the project policy through Governance Kit. The diagnostics and evidence remain attributable to the execution.
-    Policy["Local policy"] -->|selects| Gate["JUnit gate"]
-    Source["Project files"] -->|supplies| Gate
-    Gate -->|delegates| Library["Governance JAR"]
-    Library -->|returns| Findings["Actionable findings"]
-    Gate -->|records| Evidence["XML and Extent"]
+    POLICY["Local policy"] -->|selects| GATE["JUnit gate"]
+    KIT["Governance Kit"] -->|validates| GATE
 ```
 
 <details>
@@ -23,6 +20,8 @@ flowchart LR
 - **Governance JAR** owns canonical admission, syntax parsing, document checks and physical publication verification.
 - **JUnit gate** retains its test identity and original adversarial controls. A producer pass does not replace consumer acceptance.
 - **Evidence** records the executed cases. An HTML presentation does not turn an unexecuted case into a pass.
+
+- The gate passes the selected project files to the Kit and records the original verdict. The Kit returns the findings for rejected inputs.
 
 </details>
 
@@ -48,6 +47,8 @@ The inheritance graph remains a documented compatibility boundary. It models int
 | `DocumentationControlsTest` | A removed link anchor or unexplained diagram legend | Repair the referenced owner and retain an explanatory legend |
 
 Failures retain stable rule IDs and file/line hints where available. Never repair a failure by deleting its oracle, accepting an empty inventory or regenerating provenance around altered bytes.
+
+Read the diagnostic code and the rejected input together. Use the neighboring valid input to confirm the contract still accepts a valid case. Record both original outcomes with the [local qualification evidence](../rentz/verification/ATF_Qualification.md).
 
 ## Reports and execution
 

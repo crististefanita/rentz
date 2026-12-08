@@ -1,6 +1,10 @@
 <a id="proprietarul-sesiunii-și-calculul-de-fundal"></a>
 # Session ownership and background computation
 
+## At a glance
+
+Follow a command from the current session owner to its durable checkpoint. After a pause or replacement, the owner and revision determine whether a background result can be applied. Use [Android acceptance](../adapters/ATF_Android.md) for a real process restart.
+
 ## Contract
 
 Android can suspend or replace an activity while the AI is thinking. An accepted human command must remain recoverable. A result from the old activity must have no authority over the current session, file or UI.

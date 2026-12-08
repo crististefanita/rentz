@@ -1,5 +1,9 @@
 # Rule provenance and confidence
 
+## At a glance
+
+Record each rule with its source and confidence status. Read the [rule contracts](ATF_Rules.md) for the behavior implemented by the model.
+
 ## Sources of truth
 
 The [official Rentz listing](https://play.google.com/store/apps/details?id=com.boonwiz.rentz) identifies the package and publisher claims. Published text establishes a declared rule. Observing the installed app and testing the mechanism provide distinct evidence.

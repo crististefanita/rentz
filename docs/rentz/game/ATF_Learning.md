@@ -1,5 +1,9 @@
 # Building and evaluating Rentz players
 
+## At a glance
+
+Use a component check for a decision on controlled input and paired evaluation for a policy comparison across deals. Keep candidate, budget and reserved population identifiable in the [evaluation evidence](#paired-evaluation-evidence).
+
 ## Scope and limits
 
 Players optimize points under the configured profile using their own hand and public information. Rules and strategy have separate models. Equivalence with the original application's presets is an [open criterion](ATF_RuleSources.md).

@@ -1,5 +1,9 @@
 # Infrastructure inventory and workspaces
 
+## At a glance
+
+Start from the registered checkout and its allocated run directory. The inventory connects the workspace, its purpose and the evidence it produces. Use [retention](ATF_Retention.md) after execution or retirement.
+
 ## Contract
 
 The [infrastructure register](../../../config/infrastructure-workspaces.json) declares checkouts, source roots, external collections and workspace types. Each workspace needs a verifiable identity, owner and purpose.

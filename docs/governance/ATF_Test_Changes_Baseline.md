@@ -12,4 +12,6 @@ The [Rentz executable register](../../config/test-change-controls.json) binds th
 - Bind the diff to an immutable Git base and to native test evidence from TMP.
 - Keep the oracle and negative proof with the local policy owner.
 
+Compare the recorded digest with the protected file and the proof with the exact selected case. The [qualification guide](../rentz/verification/ATF_Qualification.md) explains how to retain evidence for this review.
+
 [Governance](README.md) · [Local checks](../../atf-tests/README.md).

@@ -6,7 +6,9 @@ Release, workspaces, archival commitments and guidance for consumers. [Rentz gui
 
 ## Guides
 
-- [Release and distribution](ATF_Release.md)
-- [Workspace infrastructure](ATF_Infrastructure.md)
-- [Evidence retention](ATF_Retention.md)
-- [Transfer to other consumers](ATF_Transfer.md)
+| Need | Guide |
+| --- | --- |
+| Qualify a candidate and check the download | [Release and distribution](ATF_Release.md) |
+| Locate the registered workspace | [Workspace infrastructure](ATF_Infrastructure.md) |
+| Retain evidence or review a cleanup boundary | [Evidence retention](ATF_Retention.md) |
+| Reuse test mechanisms in another project | [Transfer to other consumers](ATF_Transfer.md) |

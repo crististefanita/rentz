@@ -1,6 +1,8 @@
 <a id="transferul-mecanismelor-de-testare-și-învățare"></a>
 # Reusing test and learning mechanisms
 
+## At a glance
+
 This guide explains what Rentz adopted and what another game can reuse. Each game team owns its rules, oracles and policy promotion. Shared libraries supply verification and reporting.
 
 <a id="ce-reutilizăm"></a>
@@ -80,6 +82,8 @@ Define the deck, rules, roles, observations, actions, termination and score unit
 | Strategic progress | Controlled states provide reproducibility. Qualification also needs fresh evaluation data. |
 
 <a id="aplicare-la-holdem"></a>
+Before transferring a mechanism, name the new owner and use the consumer's own fixtures, rule oracle and acceptance checks. Use the [test matrix](../../../atf-tests/test-matrix.md) as a model for locating executable cases and original evidence.
+
 ## Applying the approach to Hold’em
 
 Use Hold’em rules to define player observations and the settlement oracle. Start with small cases before playing paired matches.

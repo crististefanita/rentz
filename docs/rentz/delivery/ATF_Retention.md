@@ -1,5 +1,9 @@
 # Working-data retention
 
+## At a glance
+
+Keep the files needed to diagnose, qualify or resume a run with their source identity. The [infrastructure inventory](ATF_Infrastructure.md) identifies the registered location.
+
 ## Durable boundary
 
 Versioned sources stay in the Git checkout. Retained working data lives under `rentz_back/.imp`, resolved from the primary checkout. Workspace allocation rejects Windows TEMP and sibling folders.
