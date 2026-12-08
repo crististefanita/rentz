@@ -102,7 +102,7 @@ Run the second command from the editorial worktree. Use the same artifact store 
 | Check | Evidence |
 |---|---|
 | Clean commits in the same repository | The tested commit must be an ancestor of the editorial revision. |
-| Native flow | The `infrastructure` collection includes a passing `DocumentationNativeFlowTest`. It checks three complete hands with Rentz first. A missing or failing test blocks reconciliation. |
+| Native flow | The `infrastructure` collection includes a passing [native flow test](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java). It checks three complete hands with Rentz first. A missing or failing test blocks reconciliation. |
 | Git difference | Changed, added and removed paths are regular Markdown files in `docs/rentz` or `docs/feedback`, or the files `docs/README.md` and `README.md`. |
 | Frozen inputs | Differences between the two manifest path sets and their bytes must match the Git difference. An aggregate SHA-256 identifies all common inputs in path order. |
 | Retained evidence | The composition records paths and hashes for receipts, per-suite execution, manifests and original Extent reports. Changed documents retain before and after hashes. |
@@ -188,7 +188,7 @@ Start with `result.json` in the component run directory. The [RAG launcher](../.
 flowchart LR
     accTitle: Resume qualification from the evidence on disk
     accDescr: Start a fresh run when there is no final receipt. RAG checks completed receipts and admits evidence or retains the diagnosis.
-    RECEIPT{"Final receipt?"} -->|is missing| RERUN["New run"]
+    RECEIPT{"Receipt?"} -->|is missing| RERUN["New run"]
     RECEIPT -->|can review| REVIEW["RAG review"]
 ```
 

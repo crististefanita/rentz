@@ -28,8 +28,8 @@ A focused check stops at the first state that proves its rule or rejection. The 
 flowchart LR
     accTitle: When does a change need platform evidence?
     accDescr: Both paths start from a visible outcome. Add a platform check when the outcome depends on the device or browser.
-    OWNER{"Platform needed?"} -->|can isolate| HOST["Host checks"]
-    OWNER -->|needs runtime| PLATFORM["Platform check"]
+    OWNER{"Platform?"} -->|can isolate| HOST["Host"]
+    OWNER -->|needs runtime| PLATFORM["Platform"]
 ```
 
 <details>
@@ -96,7 +96,7 @@ Choose a focused check according to the interaction that changed. Native evidenc
 flowchart LR
     accTitle: From observed values to the original result
     accDescr: The assertion compares observed and expected values. The runner records the result, and Extent may present it as part of qualification.
-    INPUT["Comparison"] -->|records| SOURCE["Original result"]
+    INPUT["Comparison"] -->|records| SOURCE["Result"]
 ```
 
 <details>
@@ -162,8 +162,8 @@ The first hand awards Ana 100. In the second hand, Alex takes the king of hearts
 flowchart LR
     accTitle: One journal for score and history
     accDescr: Both adapters replay one saved prefix and check their published projections against the same fixed expected values.
-    FIXTURE["Saved journal"] -->|feeds| ANDROID["Android JVM"]
-    FIXTURE -->|feeds| WEB["Pages JVM"]
+    FIXTURE["Journal"] -->|feeds| ANDROID["Android"]
+    FIXTURE -->|feeds| WEB["Web"]
 ```
 
 <details>
@@ -187,7 +187,7 @@ For each table size from three to six, replay a fixed Rentz journal up to the la
 flowchart LR
     accTitle: Rentz finishing order and restored history
     accDescr: The final legal action confirms one award per seat. Both adapters compare the restored score details and history with the same expectations.
-    CLOSE["Closing card"] -->|ranks| AWARDS["Awards"]
+    CLOSE["Close"] -->|ranks| AWARDS["Awards"]
     CLOSE -->|records| HISTORY["History"]
 ```
 
@@ -223,15 +223,15 @@ At six seats, Totals follows a confirmed Whist hand. That case checks both histo
 stateDiagram-v2
     accTitle: From the closing card to restored history
     accDescr: Both adapters open the same saved prefix. Early advance leaves it unchanged. The final legal card adds one row, and resuming preserves all confirmed rows.
-    state "Saved prefix · 3–6 seats" as PENDING
-    state "Confirmed points and total" as CONFIRMED
-    state "Restored history" as RESTORED
-    state "Unchanged checkpoint" as UNCHANGED
-    state "No extra row" as UNCHANGED_HISTORY
-    PENDING --> CONFIRMED: last legal card
-    PENDING --> UNCHANGED: advance early
-    CONFIRMED --> RESTORED: save and resume
-    CONFIRMED --> UNCHANGED_HISTORY: replay closing card
+    state "Saved" as PENDING
+    state "Scored" as CONFIRMED
+    state "Restored" as RESTORED
+    state "Unchanged" as UNCHANGED
+    state "No duplicate" as UNCHANGED_HISTORY
+    PENDING --> CONFIRMED: legal card
+    PENDING --> UNCHANGED: early advance
+    CONFIRMED --> RESTORED: resume
+    CONFIRMED --> UNCHANGED_HISTORY: repeat card
 ```
 
 <details>
@@ -263,17 +263,17 @@ Android JVM stops at the chooser’s turn. Pages runs the bot choice before retu
 stateDiagram-v2
     accTitle: Resume on either side of the final chooser
     accDescr: Open a confirmed hand and advance once. The last bot chooses after the penultimate settlement, and the player chooses after the final settlement in the rotation. Reopening preserves history, and rejected commands leave the new hand unchanged.
-    state "Saved settlement" as SETTLED
-    state "Loaded settlement" as LOADED
-    state "Last bot chooses" as BOT
-    state "Player chooses" as HUMAN
-    state "New hand reopened" as RESTORED
+    state "Saved score" as SETTLED
+    state "Loaded" as LOADED
+    state "Last bot" as BOT
+    state "Player" as HUMAN
+    state "New hand" as RESTORED
     SETTLED --> LOADED: resume
-    LOADED --> BOT: advance before the last choice
-    LOADED --> HUMAN: advance after the last choice
-    BOT --> RESTORED: resume again
-    HUMAN --> RESTORED: resume again
-    RESTORED --> RESTORED: duplicate advance or used contract
+    LOADED --> BOT: before final
+    LOADED --> HUMAN: after final
+    BOT --> RESTORED: resume
+    HUMAN --> RESTORED: resume
+    RESTORED --> RESTORED: repeat refused
 ```
 
 <details>
