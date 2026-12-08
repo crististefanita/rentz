@@ -6,5 +6,8 @@ Dovezile Android și integrarea bibliotecii comune pentru masă. [Indexul ghidur
 
 ## Ghiduri
 
-- [Acceptanța Android](ATF_Android.md)
-- [Integrarea UI comună](ATF_UiIntegration.md)
+| Ce verifici | Ghid |
+| --- | --- |
+| Un gest, un cadru randat sau repornirea | [Acceptanța Android](ATF_Android.md) |
+| Geometria comună sau proiecțiile scorului | [Integrarea UI comună](ATF_UiIntegration.md) |
+| Randarea sau persistența în Web | [Acceptanța în browser](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) |

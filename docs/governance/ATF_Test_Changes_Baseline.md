@@ -12,4 +12,6 @@ Schimbările testelor pentru regulile Rentz, aplicația, adaptoarele și calific
 - Leagă diff-ul de o bază Git imuabilă și de testul local executat în TMP.
 - Păstrează oracolul și proba negativă la ownerul regulii.
 
+Compară amprenta înregistrată cu fișierul protejat și dovada cu cazul selectat exact. [Ghidul de calificare](../rentz/verification/ATF_Qualification.md) explică ce dovezi se păstrează pentru această revizuire.
+
 [Guvernanță](README.md) · [Verificări locale](../../atf-tests/README.md).

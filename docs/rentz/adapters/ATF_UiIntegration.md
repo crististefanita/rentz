@@ -20,12 +20,8 @@ Scorul detaliat are un singur prezentator de produs: `RentzScoreDetails`.
 flowchart LR
     accTitle: O singură proiecție a scorului pentru Android și Web
     accDescr: Ambele adaptoare primesc rândurile confirmate din Rentz. Widgeturile Android și shell-ul Web le prezintă separat.
-    M[Scor confirmat] -->|alimentează| S[RentzScoreContent]
-    S -->|furnizează| P[RentzScoreDetails]
-    P -->|alimentează| A[RentzHandDetails]
-    P -->|alimentează| W[RentzTable]
-    A -->|adaptează| N[Widgeturi native]
-    W -->|adaptează| B[Shell Web]
+    SCORE["Rânduri scor"] -->|alimentează| ANDROID["UI Android"]
+    SCORE -->|alimentează| WEB["Shell Web"]
 ```
 
 <details>
@@ -33,6 +29,8 @@ flowchart LR
 
 - Motorul deține faptele confirmate; prezentatorul deține conținutul specific Rentz.
 - Adaptoarele primesc aceleași rânduri. Săgețile descriu fluxul datelor, nu o conversie între widgeturi Android și DOM.
+
+- `RentzScoreContent` furnizează valorile confirmate. `RentzHandDetails` și `RentzTable` adaptează proiecția `RentzScoreDetails` pentru rendererul propriu.
 
 </details>
 
@@ -92,6 +90,16 @@ Acțiunile principale și secundare ale rezultatului urmează `ActionTypography.
 | Adaptor WEB | [Proba compilată](../../../atf-ui-browser/pages/verify-shared-ui.mjs) confruntă enumerarea citită din AAR cu paleta motorului TeaVM și consumul tokenurilor în CSS-ul livrat. Un fallback CSS nu dovedește injectarea tokenului. |
 
 Etichetele și calculele Rentz rămân ale jocului. Actualizarea bibliotecii nu înlocuiește `Δ`/`Σ` din istoric sau `Δ:`/`Σ:` din rezultatul mâinii.
+
+## Alege dovada pentru o schimbare UI
+
+| Graniță | Prima probă | Adaugă probă pe platformă când |
+| --- | --- | --- |
+| Roluri în scor sau opțiuni de meniu | Compară adaptoarele pe aceeași stare de test a jocului. | Schimbarea afectează ce vede sau activează utilizatorul. |
+| Geometrie sau animație | Măsoară aranjarea ori tranziția comună. | Cerința depinde de atingere, scară de font sau temporizare reală. |
+| Stare confirmată sau istoric | Redă jurnalul salvat și verifică proiecția restaurată. | Cerința include repornirea Android sau persistența în Web. |
+
+[Selecții pentru jurnal](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Matricea de testare](../../../atf-tests/test-matrix.md)
 
 ## Componente și acceptanță
 

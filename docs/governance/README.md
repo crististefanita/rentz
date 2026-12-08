@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Alege ghidul care deține regula sau verificarea căutată.
+Folosește registrul schimbărilor de teste pentru a revizui un diff protejat. Consultă ghidul de guvernanță comună ca să urmărești un diagnostic până la validator și la testul original.
 
 Schimbările testelor pentru regulile Rentz, aplicația, adaptoarele și calificarea release-ului rămân la ownerul acestui proiect. J0 întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md).
 

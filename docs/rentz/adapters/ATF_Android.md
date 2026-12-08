@@ -1,5 +1,9 @@
 # Acceptanța aplicației Android locale
 
+## Pe scurt
+
+Pornește de la un APK identificat și un dispozitiv rezervat. Alege cel mai scurt parcurs care surprinde atingerea, cadrul randat sau repornirea așteptată. [Strategia de testare](../verification/ATF_TestingStrategy.md) indică probele care pot rula pe gazdă.
+
 ## Domeniu
 
 Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de laborator declarat. Aplicația locală și aplicația originală au pachete, date și calificări distincte; un succes local nu confirmă preset-urile sau interfața referinței.
@@ -37,15 +41,8 @@ Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de labora
 flowchart LR
     accTitle: Observații și acțiuni native
     accDescr: Jucătorul independent folosește observația permisă. Adaptorul ADB captează cadrul vizibil, iar oracolul reia separat jurnalul privat.
-    VIEW[Observație proprie debug] -->|alimentează exclusiv| PLAYER[Jucător independent]
-    PLAYER -->|propune etichetă legală| DRIVER[Adaptor nativ]
-    DRIVER -->|apasă| APP[Aplicație Android]
-    APP -->|salvează| LOG[Jurnal privat]
-    LOG -->|rejoacă separat| ORACLE[Oracol de tranziții]
-    DRIVER -->|captează| PNG[PNG original]
-    ORACLE -->|furnizează așteptarea| RESULT[Raport ATF]
-    DRIVER -->|furnizează observația| RESULT
-    PNG -->|atașează Base64| RESULT
+    ORACLE["Reluare"] -->|așteaptă| AUDIT["Audit"]
+    DEVICE["Dispozitiv"] -->|observă| AUDIT
 ```
 
 <details>
@@ -55,6 +52,8 @@ flowchart LR
 - Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.
 - Oracolul verifică tranziția așteptată prin reluarea jurnalului privat. Adaptorul nativ furnizează observația UI și PNG-ul original.
 - Funcția de decizie primește numai observația jucătorului.
+
+- Jucătorul independent propune o acțiune legală din observația debug permisă. ADB folosește controalele native și captează PNG-ul original.
 
 </details>
 

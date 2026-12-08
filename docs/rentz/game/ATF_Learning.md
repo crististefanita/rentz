@@ -1,5 +1,9 @@
 # Construirea și evaluarea jucătorilor Rentz
 
+## Pe scurt
+
+Folosește o componentă pentru o decizie pe intrări controlate și evaluarea pereche pentru a compara politici pe distribuiri. Păstrează candidatul, bugetul și populația rezervată identificabile în [dovezile evaluării](#paired-evaluation-evidence).
+
 ## Domeniu și limite
 
 Jucătorii urmăresc punctele profilului configurat, cu mâna proprie și informația publică. Modelul de reguli rămâne separat de strategie; paritatea cu preset-urile aplicației originale este [criteriu deschis](ATF_RuleSources.md).

@@ -1,5 +1,9 @@
 # Inventarul infrastructurii și spațiile de lucru
 
+## Pe scurt
+
+Pornește de la checkout-ul înscris în registru și directorul alocat rulării. Inventarul leagă spațiul de lucru de scopul său și de dovezile produse. Consultă [retenția](ATF_Retention.md) după execuție sau retragere.
+
 ## Contract
 
 [Registrul infrastructurii](../../../config/infrastructure-workspaces.json) declară checkout-urile, directoarele sursei, colecțiile externe și tipurile de workspace. Un nume care pare ATF nu este o înregistrare; o zonă de lucru cere identitate, responsabil și scop verificabile.

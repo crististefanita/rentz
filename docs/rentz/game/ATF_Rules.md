@@ -1,5 +1,9 @@
 # Contractele de joc Rentz
 
+## Pe scurt
+
+Folosește profilul Rentz pentru a deduce mutările legale, rezultatul mâinii și punctajul cumulat. [Harta executabilă](../verification/ATF_ExecutableTests.md) asociază fiecărui rezultat documentat un caz de refuz.
+
 ## Domeniu și statut
 
 Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. [Proveniența](ATF_RuleSources.md) distinge declarația autorului de interpretarea laboratorului; profilul provizoriu nu reprezintă un preset original calificat.

@@ -1,5 +1,9 @@
 # Retenția datelor de lucru
 
+## Pe scurt
+
+Păstrează fișierele necesare pentru diagnostic, calificare sau reluare împreună cu identitatea sursei. [Inventarul infrastructurii](ATF_Infrastructure.md) indică locația înregistrată.
+
 ## Frontiera permanentă
 
 Sursele versionate rămân în checkout-ul Git. Datele de lucru necesare continuării au o singură frontieră: `rentz_back/.imp`, calculată față de checkout-ul principal. Alocarea respinge Windows TEMP și directoarele vecine care pot fi șterse.

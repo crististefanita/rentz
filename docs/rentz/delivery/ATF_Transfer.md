@@ -1,5 +1,7 @@
 # Transferul mecanismelor de testare și învățare
 
+## Pe scurt
+
 Ghidul explică ce a preluat Rentz și ce poate reutiliza un joc nou. Echipa jocului deține regulile, oracolele și promovarea politicilor; bibliotecile comune oferă infrastructura de verificare și publicare.
 
 ## Ce reutilizăm
@@ -74,6 +76,8 @@ Definiți pachetul, regulile, rolurile, observația, acțiunile, terminarea și 
 | Primă distribuire explicită | Identitatea fixture-ului și seed-ul continuării se păstrează separat; comparația politicilor nu editează rezultatele. |
 | Evaluare rezervată | O partidă văzută nu devine rezervată prin schimbarea numelui directorului. |
 | Progres strategic | O stare controlată permite comparație reproductibilă; calificarea cere și evaluare pe date noi. |
+
+Înainte să transferi un mecanism, identifică noul responsabil și folosește datele de test, oracolul de reguli și probele de acceptanță ale consumatorului. Folosește [matricea de testare](../../../atf-tests/test-matrix.md) ca model pentru localizarea cazurilor executabile și a dovezilor originale.
 
 ## Aplicare la Hold’em
 

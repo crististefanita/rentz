@@ -12,6 +12,14 @@ Livrarea Rentz Lab identifică APK-ul Android semnat, sursa construirii, porțil
 | PREPARED | Regresia offline și acceptanța nativă au trecut pentru candidatul fixat. Dosarul leagă buildul de test și recepțiile originale de acea sursă și verifică APK-ul semnat pentru distribuție. |
 | PUBLISHED | Tagul identifică sursa calificată. Ediția publicată și APK-ul descărcat integral corespund canalului declarat și artefactului semnat. |
 
+Revizuiește candidatul în această ordine.
+
+1. Identifică sursa și APK-ul intrate în calificare.
+2. Asociază recipisele originale cu acel candidat.
+3. Compară descărcarea anonimă cu APK-ul publicat.
+
+Folosește [reluarea calificării](../verification/ATF_Qualification.md#recovering-qualification) când rularea se încheie fără o recipisă utilizabilă.
+
 ## Calificarea iOS
 
 Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventuală livrare iOS cere o țintă nativă, propriul artefact semnat și porți explicite de calificare și distribuție. [Criteriile de extindere](../../feedback/ATF_Rentz.md#platforma-ios)
@@ -31,11 +39,8 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 flowchart LR
     accTitle: De la sursa fixată la APK-ul semnat
     accDescr: Regresia offline califică o sursă fixată. Un APK Android de test separat furnizează dovada nativă. RAG verifică ambele înainte de buildul de produs.
-    SOURCE["Sursă fixată"] -->|rulează| OFFLINE["Regresie offline"]
-    OFFLINE -->|califică APK-ul de test| NATIVE["Dovadă Android"]
-    NATIVE -->|adaugă proba nativă| GATES{"Porți RAG"}
-    GATES -->|admite semnarea| SIGNED["APK semnat"]
-    GATES -->|păstrează diagnosticul| BLOCKED["Dosar blocat"]
+    GATES{"Verdict RAG"} -->|admite| SIGNED["Semnează APK"]
+    GATES -->|blochează| BLOCKED["Păstrează diagnosticul"]
 ```
 
 <details>
@@ -44,6 +49,8 @@ flowchart LR
 - Aceeași sursă identifică regresia, APK-ul de test și receipt-ul nativ.
 - Căutarea furnizează citate. Porțile decid pe baza rapoartelor și receipt-urilor originale.
 - O poartă blocată păstrează diagnosticul. APK-ul semnat trece apoi prin publicare și verificarea descărcării.
+
+- Rulează regresia offline pe sursa fixată, apoi califică APK-ul separat de test UI prin rulare nativă. RAG confruntă ambele rezultate înainte să admită buildul de produs.
 
 </details>
 

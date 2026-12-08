@@ -1,5 +1,9 @@
 # Arhitectura domeniului Rentz
 
+## Pe scurt
+
+Motorul aplică comenzile legale și deține starea rezultată. Politicile decid pe baza observațiilor permise. Consultă [ciclul de viață al sesiunii](ATF_Lifecycle.md) pentru proprietate, salvare și reluare în Android.
+
 ## Limite
 
 Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplicației originale. Testarea ATF folosește JDK 21; modelul este compilat pentru Java 17 și are și o intrare Gradle exclusiv JVM.
@@ -9,12 +13,8 @@ Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplica�
 flowchart LR
     accTitle: Intrările jucătorului și ale oracolului
     accDescr: Jucătorul propune o mutare din observația sa. Motorul o validează, iar oracolul independent verifică rezultatul.
-    CONFIG[Profil de scor] -->|configurează| ENGINE[Stare și reguli]
-    ENGINE -->|proiectează| OBS[Observația actorului]
-    OBS -->|alimentează| POLICY[Jucător Normal sau Hard]
-    POLICY -->|propune| ACTION[Acțiune]
-    ACTION -->|validează și aplică| ENGINE
-    ORACLE[Oracol independent] -->|confruntă| ENGINE
+    OBS["Vedere proprie"] -->|alimentează| POLICY["Jucător"]
+    ENGINE["Stare de joc"] -->|furnizează| ORACLE["Oracol"]
 ```
 
 <details>
@@ -22,6 +22,8 @@ flowchart LR
 
 - Motorul deține distribuirea completă.
 - Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
+
+- Profilul de punctaj configurează motorul. Politica propune o comandă din vederea proprie, iar motorul o validează înainte să o aplice.
 
 </details>
 

@@ -1,5 +1,9 @@
 # Proveniența și certitudinea regulilor
 
+## Pe scurt
+
+Înregistrează fiecare regulă împreună cu sursa și statutul de certitudine. Consultă [contractele de joc](ATF_Rules.md) pentru comportamentul implementat de model.
+
 ## Surse de adevăr
 
 [Pagina oficială Rentz](https://play.google.com/store/apps/details?id=com.boonwiz.rentz) identifică pachetul și declarațiile autorului. Textul publicat este probă declarativă; observația în aplicația instalată și verificarea mecanică au niveluri separate.

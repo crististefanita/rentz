@@ -9,11 +9,8 @@ Rentz consumă biblioteca comună de guvernanță în format binar. Mecanismele 
 flowchart LR
     accTitle: Responsabilități și dovezi
     accDescr: JUnit aplică politica proiectului prin Governance Kit. Diagnosticele și dovezile rămân legate de execuție.
-    Policy["Politică locală"] -->|selectează| Gate["Poartă JUnit"]
-    Source["Fișiere proiect"] -->|furnizează| Gate
-    Gate -->|deleagă| Library["JAR guvernanță"]
-    Library -->|returnează| Findings["Constatări utile"]
-    Gate -->|înregistrează| Evidence["XML și Extent"]
+    POLICY["Politică locală"] -->|selectează| GATE["Poartă JUnit"]
+    KIT["Governance Kit"] -->|verifică| GATE
 ```
 
 <details>
@@ -23,6 +20,8 @@ flowchart LR
 - **JAR-ul de guvernanță** deține admiterea canonică, parsarea sintactică, verificările documentelor și ale distribuției fizice.
 - **Poarta JUnit** își păstrează identitatea testului și controalele adverse originale. Trecerea producătorului nu înlocuiește acceptanța consumatorului.
 - **Dovezile** înregistrează cazurile executate. Prezentarea HTML nu transformă un caz neexecutat în succes.
+
+- Poarta trimite fișierele selectate către Kit și consemnează verdictul original. Kitul returnează constatările pentru intrările respinse.
 
 </details>
 
@@ -48,6 +47,8 @@ Graful moștenirii rămâne o limită documentată de compatibilitate. Modeleaz�
 | `DocumentationControlsTest` | Ancoră eliminată sau legendă fără explicații | Reparați proprietarul referit și păstrați o legendă explicativă |
 
 Eșecurile păstrează ID-uri stabile de regulă și indicații de fișier/linie unde sunt disponibile. Nu reparați un eșec eliminând oracolul, acceptând un inventar gol ori regenerând proveniența în jurul unor octeți modificați.
+
+Citește împreună codul de diagnostic și intrarea respinsă. Folosește cazul vecin valid pentru a confirma că regula acceptă în continuare o intrare corectă. Păstrează ambele rezultate originale în [dovezile calificării locale](../rentz/verification/ATF_Qualification.md).
 
 ## Rapoarte și execuție
 

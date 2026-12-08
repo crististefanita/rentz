@@ -1,5 +1,9 @@
 # Proprietarul sesiunii și calculul de fundal
 
+## Pe scurt
+
+Urmărește comanda de la proprietarul curent al sesiunii până la checkpointul persistent. După suspendare sau înlocuire, proprietarul și revizia stabilesc dacă rezultatul din fundal poate fi aplicat. Folosește [acceptanța Android](../adapters/ATF_Android.md) pentru repornirea reală a procesului.
+
 ## Contract
 
 O activitate poate fi suspendată sau înlocuită în timp ce AI-ul calculează. Comanda umană acceptată trebuie să rămână reluabilă, iar rezultatul vechi nu poate modifica sesiunea curentă, fișierul sau interfața noului proprietar.
