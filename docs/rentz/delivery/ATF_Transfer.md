@@ -54,21 +54,31 @@ flowchart LR
 
 ## Ce cere un consumator nou
 
-| Lecție strategică reutilizabilă | Aplicare în alt joc |
-|---|---|
-| Obiectiv înainte de ponderi | Separați punctele medii, probabilitatea modelată de victorie și resursele rămase; numiți explicit orizontul. |
-| Viitor ipotetic comun | Comparați alternativele pe aceleași scenarii fezabile, fără acces la viitorul real al simulatorului. |
-| Memorie publică suficientă | Reconstruiți progresul și resursele consumate dintr-un registru imuabil; nu transmiteți jurnalul privat politicii. |
-| Orizont lung cu model finit | Testați separat reconstrucția și calitatea continuării; o simulare mai lungă poate agrava eroarea modelului. |
-| Unitate experimentală | Agregați pozițiile corelate înaintea intervalului de incertitudine; o rotație nu este o distribuire nouă. |
-| Dreptul de a refuza promovarea | Păstrați reperul, lotul rezervat și rezultatele negative; o implementare corectă nu implică progres strategic. |
-| Control la aceeași poziție | Înlocuiți numai actorul evaluat; o masă uniform mai slabă nu este termenul de comparație pentru progresul versiunii noi. |
-| Model propriu și advers | Rafinarea continuării proprii nu rescrie implicit comportamentul adversarilor; declarați și testați ambele roluri. |
-| Limită și consum | Numărați lucrul reproductibil și măsurați timpul separat; același plafon nu dovedește același cost consumat. |
-| Dovadă înainte de sampling | O frontieră demonstrabilă public poate închide o decizie; păstrați incertitudinea unde premisa nu este confirmată. |
-| Oprire fără favorizare | Confirmați un scenariu numai după toate alternativele; o evaluare incompletă nu justifică preferința pentru prima opțiune. |
+Decide ce întrebare trebuie să susțină consumatorul nou. Același fixture poate verifica o regulă și reproduce o decizie, dar evaluarea unei politici are nevoie și de distribuiri rezervate.
 
-Definiți pachetul, regulile, rolurile, observația, acțiunile, terminarea și unitățile scorului înaintea reutilizării interfeței. Configurația testării primește rădăcină și inventar explicite; căile sau modulele proiectului-sursă nu devin precondiții ascunse.
+```mermaid
+flowchart LR
+    accTitle: Trei probe distincte pentru mecanismele transferate
+    accDescr: Contractul jocului fixează observația și oracolul. O probă controlată verifică decizia, iar arena măsoară efectul politicii pe date rezervate înaintea revizuirii.
+    RULES["Reguli ale jocului"] -->|definesc| ORACLE["Oracol independent"]
+    RULES -->|limitează| OBS["Observație permisă"]
+    ORACLE -->|verifică rezultatul| CASE["Caz controlat"]
+    OBS -->|alimentează| POLICY["Politică și buget"]
+    CASE -->|califică mecanismul| ARENA["Evaluare pereche"]
+    POLICY -->|este măsurată în| ARENA
+```
+
+<details>
+<summary><strong>Legendă — Ce păstrează fiecare probă</strong></summary>
+
+- **Reguli și oracol** — definește pachetul, rolurile, acțiunile, terminarea și unitățile scorului. Pentru aceeași decizie, oracolul pornește din datele fixture-ului, iar politica primește proiecția actorului.
+- **Caz controlat** — reface progresul din registrul public și verifică separat calitatea continuării. O dovadă publică poate închide decizia înainte de sampling, cât timp premisa se poate demonstra.
+- **Politică și buget** — compară alternativele pe aceleași lumi fezabile și contabilizează doar lumile finalizate pentru toate alternativele. Separă resursele consumate de plafon și declară modelul propriu, adversarii și orizontul.
+- **Evaluare pereche** — schimbă politica numai la locul evaluat și grupează rotațiile după distribuire. Păstrează reperul, datele rezervate și verdictul negativ când criteriul strategic rămâne neîndeplinit.
+
+</details>
+
+Configurația testării primește rădăcina și inventarul consumatorului. [Exemplul Rentz pentru perechi și grupuri](../game/ATF_Learning.md#paired-evaluation-evidence) arată ce se păstrează în protocol, rezumat și verdict.
 
 | Regim | Identitate și limită |
 |---|---|

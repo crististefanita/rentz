@@ -229,47 +229,55 @@ Documentul registrului are schemă închisă: cheile duplicate, documentele supl
 
 | Mecanism | Verificare |
 |---|---|
-| Comparare pereche | Pentru Hard, controlul înlocuiește numai actorul evaluat cu Hard legacy la aceeași poziție; aceiași adversari și aceeași distribuire. Familia Normal desemnează adversarii, nu un control complet Normal. |
 | Corectitudinea jocului | `OfflineGameAudit` recalculează legalitatea publică, capturatorul, punctele și terminarea, separat de politica evaluată. |
 | Identitatea datelor | Namespace-ul jocului, versiunea generatorului, numărul de jucători și starea efectivă a generatorului. Protocolul păstrează seed-ul original pentru reproducere, iar sursa candidatului are identitate separată. |
-| Promovare | Protocol `FRESH_EVALUATION`, familiile Normal și Hard păstrat, limită inferioară pozitivă pe obiectivul primar și credit de victorie fără regresie în fiecare familie. Bugetele inegale, familia lipsă sau datele insuficiente refuză promovarea. |
-| Retenție | Rezumatul păstrează toate comparațiile; numai pierderi reprezentative și un câștig de contrast păstrează jurnalul complet. |
+| Retenție | Rezumatul păstrează toate comparațiile. Dacă retenția este activă, se păstrează jurnalele candidatului pentru diferențele de marjă cele mai mici și, dacă nu e deja inclusă, cea mai mare. |
 | Diagnostic | O pierdere nu etichetează automat mutarea drept greșită; regresia cere o regulă, o invariantă sau o comparație independentă. |
 
 <a id="paired-evaluation-evidence"></a>
 
 ### Cum citești o evaluare pereche
 
+La fiecare poziție, arena compară două partide. În jurul locului evaluat rămân aceiași adversari, cu același seed și profil de scor. Toate rotațiile aceleiași distribuiri intră într-un singur grup statistic pe familie.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: De la o comparație Hard la un grup statistic
-    accDescr: Candidatul și Hard anterior folosesc aceeași distribuire și același loc. Arena calculează diferența perechii și grupează toate rotațiile distribuirii într-un singur grup pentru fiecare familie de adversari.
-    START["Aceeași distribuire și loc"] -->|cu| CANDIDATE["Candidat Hard"]
-    START -->|cu| CONTROL["Hard anterior"]
-    CANDIDATE -->|compară| PAIR["Diferență în pereche"]
-    CONTROL -->|compară| PAIR
-    PAIR -->|grupează rotațiile| CLUSTER["Un grup statistic"]
+    accTitle: De la partide pereche la grupuri statistice
+    accDescr: Două partide la același loc produc o diferență. Arena agregă toate locurile unei distribuiri înainte de bootstrap, separat pentru fiecare familie.
+    INPUT["Seed, loc, familie"] -->|joacă| CANDIDATE["Partida candidatului"]
+    INPUT -->|rejoacă| CONTROL["Partida de control"]
+    CANDIDATE -->|furnizează scorul| PAIR["Diferență la loc"]
+    CONTROL -->|furnizează reperul| PAIR
+    PAIR -->|grupează rotațiile| DEAL["O medie pe distribuire"]
+    DEAL -->|reeșantionează| ESTIMATE["Limită pe familie"]
 ```
 
 <details>
-<summary><strong>Legendă — Pereche și grup statistic</strong></summary>
+<summary><strong>Legendă — Ce rămâne fix și ce se măsoară</strong></summary>
 
-- **Pereche.** Profilul de punctaj și politicile adversarilor rămân fixe în cadrul familiei. Candidatul și Hard anterior sunt comparați de pe același loc.
-- **Grup statistic.** La o masă cu patru jucători, cele patru rotații ale unei distribuiri formează o singură unitate statistică pe familie. Bootstrap-ul reeșantionează aceste unități. [Testele de agregare](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+- **Control cu căutare** — `HARD_REFERENCE` înlocuiește doar jucătorul evaluat, cu tactica și ponderile legacy. Numărul de lumi, riscul și plafonul de tranziții se aliniază cu candidatul, iar familia stabilește adversarii ambelor brațe.
+- **Control fără căutare** — politica familiei ocupă întreaga masă în control. Arena poate reutiliza acea partidă pe toate locurile când politica de control și cea a adversarilor coincid.
+- **Diferență la loc** — marja scade media adversarilor din scorul actorului. Creditul este `0` la înfrângere și `1/k` când `k` jucători împart primul loc.
+- **Limită pe familie** — patru rotații la o masă de patru dau un singur grup statistic. Bootstrap-ul determinist reeșantionează distribuiri, cu prag de opt grupuri și nivel unilateral `1 − 0,05 / numărul familiilor`.
 
 </details>
 
-| Citește în ordine | La ce răspunde |
+De exemplu, la locul cu indicele `1`, scorurile de control `[15, 20, 25]` dau o marjă `0` și credit `0`. Scorurile candidatului `[20, 40, 40]` dau o marjă `10` și credit `0,5`. Diferența de marjă `+10` intră cu celelalte rotații în media distribuirii.
+
+Obiectivul declarat alege metrica familiei. `HAND_MARGIN` folosește diferența de marjă finală, `MATCH_POINTS` diferența de puncte, iar variantele `MATCH_WIN_*` diferența de credit de victorie.
+
+| Dovadă | Ce răspunde |
 |---|---|
-| `protocol.json` | Ce candidat, familii de adversari, seed-uri și plafoane a declarat rularea? |
-| `summary.json` | Ce s-a schimbat în fiecare pereche? Verifică limita inferioară a metricii declarate și creditul de victorie pentru fiecare familie. |
-| `admission.json` | Corespund dovezile intrărilor de referință și susțin promovarea politicii? [Testele de admitere](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) |
-| `arena-extent.html` | Ce criterii și valori au fost raportate pentru fiecare familie? Lansatorul scrie Extent după trecerea verificării de consistență. |
+| `protocol.json` | Ce candidat, familii, distribuiri și plafoane au fost fixate? |
+| `summary.json` | Ce s-a măsurat la fiecare loc și ce limită rezultă pentru metrica aleasă înaintea expunerii? |
+| `admission.json` | Corespunde rezumatul referințelor de încredere și sunt îndeplinite criteriile strategice? |
+| `arena-extent.html` | Cum arată criteriile și valorile fiecărei familii? CLI-ul publică raportul după verificarea coerenței, inclusiv pentru dovezi coerente fără promovare. |
 
-Folosește jurnalul păstrat al candidatului ca să găsești o stare publică în care decizia poate fi reprodusă. Un test de regresie verifică regula în starea respectivă și într-un caz apropiat.
+Folosește jurnalul reținut pentru a extrage starea publică a unei decizii. Regresia focalizată confruntă starea cu regula și cu un caz vecin.
 
-Arena verifică dovezile de evaluare a politicii. [Calificarea livrării și revizia LangGraph propusă](../verification/ATF_Qualification.md#recovering-qualification) privesc dovezile de release.
+[Arena](../../../atf-tests/src/main/java/atf/rentz/OfflineArena.java) · [Testele agregării](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+
+[Calificarea livrării și revizia LangGraph propusă](../verification/ATF_Qualification.md#recovering-qualification) tratează dovezile de release.
 
 ### Identitatea distribuirii și expunerea
 
@@ -279,7 +287,7 @@ Arena verifică dovezile de evaluare a politicii. [Calificarea livrării și rev
 |---|---|
 | Protocol și lot | Două valori cu aceeași stare efectivă refuză lotul înainte de simulare. Aceeași verificare protejează intrarea directă în registru. |
 | Istoric | Registrul citește istoricul v1 și păstrează ordinea intrărilor la trecerea în v2. Un refuz păstrează octeții vechi, inclusiv când istoricul conține mai multe etichete ale aceleiași stări. |
-| Dezvoltare | Reluarea intenționată este permisă pentru același seed original când toate expunerile care corespund stării sunt de dezvoltare și au aceeași etichetă. |
+| Dezvoltare | Același seed original poate fi reluat în dezvoltare dacă toate expunerile care îi corespund sunt de dezvoltare și folosesc exact acea valoare. Eticheta lotului poate fi diferită. |
 | Evaluare rezervată | Arena cere registrul v2 revizuit și asociat căii comune. O stare expusă anterior pentru aceeași masă refuză evaluarea nouă. O stare rezervată refuză reutilizarea ulterioară în dezvoltare. |
 | Agregare | `ClusteredEvaluation` refuză aliasurile înainte de bootstrap și grupează toate rotațiile aceleiași stări. Pragul este de opt clustere, cu o corecție pentru numărul familiilor declarate. |
 
@@ -292,65 +300,70 @@ La schimbarea generatorului, definiți întâi echivalența distribuirilor și t
 
 #### Expunerea în calificarea nativă
 
-| Etapă | Contract |
-|---|---|
-| Înaintea distribuirii | Lansatorul obține un marcaj în registrul comun, sub același lock. O evaluare rezervată refuză pornirea cât timp există o expunere nativă nerezolvată. |
-| Jurnal disponibil | La captură, lansatorul asociază SHA-256 cu tokenul prin `bind-exposure`. `complete-exposure` verifică octeții jurnalului și înregistrează seed-ul, numărul de jucători și hash-ul. Marcajul se eliberează după scrierea atomică. Jurnalul de istoric este înregistrat înainte de încărcare. |
-| Publicare | Receipt-ul păstrează numele, SHA-256 și tokenul jurnalului. Raportorul verifică dovezile și păstrează accesul la receipt-urile istorice. |
-
-Pentru un traseu care pornește o partidă sau încarcă un jurnal, folosiți un rezultat de componente care califică adaptorul nativ. Indicați directorul prin ComponentRun dacă build-ul nu îl declară. Traseul de ajutor rămâne fără expunere de distribuiri.
-
-- **Reluare.** Reexecutați `complete-exposure <jurnal> <registru> <token>` prin classpath-ul calificat. O înregistrare cu același token și SHA-256 este recunoscută inclusiv după eliberarea marcajului. Reluarea păstrează rezervările altor rulări.
-- **Întrerupere înainte de asociere.** Verificați jurnalul original în dovezile rulării, apoi folosiți `bind-exposure <registru> <token> <sha256>`. Păstrați marcajul când captura lipsește sau identitatea ei rămâne incertă.
-- **Recuperarea unui marcaj vechi.** Un marcaj cu token simplu urmează aceeași verificare a capturii. Dacă registrul conține deja o expunere pentru token, asocierea verificată trebuie să confirme și seed-ul și numărul de jucători înregistrate.
-
-[Componentele registrului](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) verifică jurnalul străin, octeții modificați, blocarea aliasului distribuirii și reluarea după scriere.
-
-| Interpretare | Regulă |
-|---|---|
-| Obiectiv primar | Diferența de marjă, puncte finale sau credit de victorie, aleasă înaintea expunerii; celelalte metrici rămân secundare. |
-| Incertitudine | Bootstrap finit, determinist, cu limită unilaterală; nu este garanție universală sau corecție pentru încercări adaptive nedeclarate. |
-| Insuficiență | Limita inferioară este `null`; rotațiile nu măresc artificial numărul de distribuiri independente. |
-| Reper păstrat | Tactica și ponderile reperului rămân fixe; `matchedReferenceSettings` aliniază numărul de lumi, riscul și plafonul de tranziții cu candidatul. Profilul de comparație nu este un nivel nou în meniu. |
-| Ne-promovare | Un raport poate refuza progresul strategic chiar dacă toate tranzițiile sunt legale și componentele trec. Reperul produsului rămâne neschimbat. |
-| Identitate | Rezumatul păstrează politica, setările efective, sursa înghețată și classpath-ul; o evaluare JVM nu inventează identitatea unui APK nou. |
-
-## Admiterea rezultatelor reluate
-
-Poarta compară scorul fiecărui braț și suma adversarilor cu limitele conservatoare ale profilului de încredere. Programul include toate cele opt contracte pentru fiecare alegător, penalitățile repetate în Totale și posibilitatea dublării. Suma adversarilor folosește contribuțiile comune ale cărților și premiile posibile de sosire. [Regresii de frontieră](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
-
-Limitele elimină scorurile imposibile ca magnitudine; auditul tranzițiilor rămâne dovada rezultatului efectiv.
+O distribuire văzută pe dispozitiv devine expunere de dezvoltare. Marcajul din registrul comun ține evaluarea rezervată în așteptare până la asocierea și înregistrarea jurnalului original.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Admiterea din intrări de încredere
-    accDescr: Contextul de încredere stabilește identitatea așteptată. Perechile complete permit recalcularea evaluării și decizia de admitere.
-    EXPECTED[Context de încredere] -->|confruntă| ID[Identitatea declarației]
-    RESULT[Rezultat primit] -->|furnizează| ID
-    ID -->|admite| PAIRS[Populație completă de perechi]
-    PAIRS -->|recalculează| AGG[Clustere, costuri și evaluare]
-    AGG -->|separă| VERDICT[Coerență și promovare]
+sequenceDiagram
+    accTitle: De la rezervarea nativă la expunerea înregistrată
+    accDescr: Lansatorul rezervă tokenul înaintea distribuirii și leagă amprenta jurnalului. Registrul scrie expunerea înainte să elibereze marcajul.
+    participant RUN as Lansator nativ
+    participant REG as Registru comun
+    participant LOG as Jurnal original
+    RUN->>REG: Rezervă tokenul înaintea distribuirii
+    RUN->>LOG: Păstrează captura
+    RUN->>REG: Asociază SHA-256 cu tokenul
+    RUN->>REG: Cere finalizarea din jurnal
+    REG->>LOG: Recitește seed, jucători și amprentă
+    alt Captură confirmată
+        REG-->>RUN: Scrie expunerea și eliberează marcajul
+    else Captură neconfirmată
+        REG-->>RUN: Refuză și păstrează marcajul
+    end
 ```
 
 <details>
-<summary><strong>Legendă — Admiterea din intrări de încredere</strong></summary>
+<summary><strong>Legendă — De unde reiei după o întrerupere</strong></summary>
 
-- [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) primește protocolul, identitatea SHA-256 a sursei și politica citită din intrările de încredere.
-- Rezultatul nu furnizează propriul reper de acceptare.
-- Producătorul CLI verifică această frontieră înaintea publicării și păstrează verdictul în admission.json.
+- **Token fără amprentă** — identifică jurnalul original și folosește `bind-exposure <registru> <token> <sha256>`. Păstrează marcajul cât timp captura lipsește sau identitatea ei rămâne incertă.
+- **Captură asociată** — folosește `complete-exposure <jurnal> <registru> <token>` prin classpath-ul calificat. Registrul refuză un jurnal cu alți octeți și păstrează rezervările altor rulări.
+- **Expunere scrisă** — o reluare cu același token și aceeași captură recunoaște înregistrarea, inclusiv după eliberarea marcajului. Recuperarea unui marcaj vechi reconfirmă seed-ul și masa dacă există deja o expunere pentru acel token.
 
 </details>
 
+Jurnalul de istoric se înregistrează înainte de încărcare. Traseele care joacă sau încarcă un jurnal folosesc dovada de componente a adaptorului nativ, indicată prin `ComponentRun` când build-ul nu o declară. Traseul dedicat Ajutorului nu expune distribuiri.
+
+Recipisa păstrează numele, SHA-256 și tokenul jurnalului. [Testele registrului](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) verifică jurnalul străin, octeții modificați, refuzul aliasului și reluarea după scriere.
+
+## Admiterea rezultatelor reluate
+
+Admiterea verifică dacă rezultatul poate fi refăcut din perechile declarate și din intrări de încredere. O evaluare coerentă poate păstra reperul dacă progresul strategic rămâne nedovedit.
+
+```mermaid
+flowchart LR
+    accTitle: Coerența dovezii și eligibilitatea pentru promovare
+    accDescr: Contextul independent și rezumatul permit verificarea perechilor și recalcularea. Numai datele coerente intră în evaluarea criteriilor strategice.
+    TRUST["Context independent"] -->|fixează| CHECK{"Coerență confirmată?"}
+    SUMMARY["Rezumat primit"] -->|oferă perechile| CHECK
+    CHECK -->|nu| INVALID["Refuz cu diagnostic"]
+    CHECK -->|da| STRATEGY{"Criterii îndeplinite?"}
+    STRATEGY -->|nu| KEEP["Păstrează reperul"]
+    STRATEGY -->|da| REVIEW["Eligibil pentru promovare"]
+```
+
+<details>
+<summary><strong>Legendă — Ce poate schimba verdictul</strong></summary>
+
+- **Context independent** — `Expected` fixează identitatea sursei, politica și profilul de scor din snapshot. Protocolul fixează candidatul, familiile, seed-urile, locurile, lumile și retenția.
+- **Coerență** — se cere exact o pereche pe familie, seed și loc, cu scoruri, credite și costuri posibile. Evaluatorul reface agregatele, limitele și selecția jurnalelor din acele perechi.
+- **Eligibilitate** — `FRESH_EVALUATION` cere familiile `NORMAL` și `HARD_REFERENCE`. Fiecare familie declarată trebuie să aibă suficiente distribuiri, limita inferioară strict pozitivă pentru obiectivul fixat și creditul de victorie cel puțin la nivelul controlului.
+- **Reper** — o medie favorabilă cu limită `null`, zero sau negativă lasă rezultatul neeligibil. Bootstrap-ul descrie lotul și protocolul fixat, iar repetarea adaptivă a încercărilor cere propriul control experimental.
+
+</details>
+
+[Evaluatorul de admitere](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) verifică limitele de scor pentru toate contractele, inclusiv penalitățile repetate din Totale și dublarea. Auditul tranzițiilor stabilește scorul efectiv.
+
 <details>
 <summary><strong>Implementare și verificări</strong></summary>
-
-```text
-Profil solicitat + protocol → setări cu bugetul experimentului
-                             ├→ obiectiv → metrică pe distribuiri
-                             └→ politici efective → actori → jocuri pereche
-Intrări de încredere → aceeași rezolvare → confruntare cu rezumatul și costul
-```
 
 | Actor | Configurație folosită la joc |
 |---|---|
@@ -376,12 +389,6 @@ Pentru un candidat cu căutare, controlul folosește HARD_REFERENCE la locul eva
 | Deficitul adversarilor | Pentru un lider cu credit pozitiv, fiecare loc aflat sub primul loc contribuie cu minimum un pas de scor la deficitul total. Admiterea calculează deficitul din suma întreagă verificată. |
 | Recalculare | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) reface agregările, costurile, clusterele și bootstrap-ul din perechi. Comparația include întregul rezultat, nu doar flag-ul promotes primit. |
 | Retenție | Numele jurnalelor trebuie să corespundă selecției declarate de protocol. Validarea numelor nu verifică octeții fișierelor externe. |
-
-| Verdict | Interpretare |
-|---|---|
-| Incoerent | Refuz înaintea interpretării progresului; diagnosticul identifică frontiera încălcată. |
-| Coerent, fără promovare | Date complete, dar etapă de dezvoltare, insuficiență ori criteriu strategic neîndeplinit. Pierderea nu este o eroare de infrastructură. |
-| Coerent, eligibil | Numai evaluarea nouă care trece criteriile strategice existente în toate familiile; pragurile și profilul produsului nu se schimbă prin admitere. |
 
 [Componentele de admitere](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) păstrează vecinul complet și coruperi independente ale identității, populației, bugetului și agregărilor. API-ul public de promovare cere context explicit; forma fără Expected nu mai este disponibilă.
 
