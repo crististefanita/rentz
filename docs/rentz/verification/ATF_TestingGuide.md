@@ -4,6 +4,8 @@ Use the [testing strategy](ATF_TestingStrategy.md) to choose the level. Use the 
 
 ## Test matrix
 
+See the [detailed matrix by module and test level](../../../atf-tests/test-matrix.md) for executable routes, evidence and documentation governance.
+
 | Area | Start with | Evidence |
 | --- | --- | --- |
 | Game rules and scoring | Maven in `rentz-lab-app/game-core`. Select the rule and its negative case in the [executable test map](ATF_ExecutableTests.md). | Surefire XML for the selected methods. |
