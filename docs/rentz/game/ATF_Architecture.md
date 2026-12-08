@@ -66,7 +66,31 @@ flowchart LR
 
 ### Admit scores from the ledger
 
-[PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) checks the schedule, pool, ranges, cumulative scores and seat allocation before constructing a continuation. A blind choice multiplies both scoring units and awards.
+The engine validates the ledger before using totals or remaining contracts in a hypothetical continuation. Validation follows each hand in schedule order.
+
+```mermaid
+flowchart LR
+    accTitle: Admitting the public ledger before simulation
+    accDescr: Every hand must follow the schedule and have scores that fit the profile. The next chooser must match the rotation before progress can be restored.
+    LEDGER["Confirmed hands"] -->|checks order| SCHEDULE{"Valid schedule?"}
+    SCHEDULE -->|no| FAIL["Reject ledger"]
+    SCHEDULE -->|yes| SCORE{"Compatible scores?"}
+    SCORE -->|no| FAIL
+    SCORE -->|yes| NEXT{"Chooser matches?"}
+    NEXT -->|no| FAIL
+    NEXT -->|yes| RESTORE["Restore progress"]
+```
+
+<details>
+<summary><strong>Legend — What can invalidate the ledger</strong></summary>
+
+- **Schedule** — hand numbers are consecutive, choosers rotate and each seat consumes a contract once. A blind choice for a seat's last contract is rejected.
+- **Scores** — points must sum to the contract's pool, each total must follow from the previous total, and the seat allocation must be possible. Blind choices multiply both scoring units and awards.
+- **Progress** — `PublicProgress` reconstructs immutable remaining contracts, totals and completed hands. A complete ledger of `8 × player count` hands has no continuation.
+
+</details>
+
+[Ledger validator](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) · [Public progress tests](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressTest.java)
 
 | Contract | Additional allocation requirement |
 |---|---|
@@ -121,7 +145,31 @@ Composition, geometry and auditing have separate native boundaries. Contract cho
 
 Android compatibility requires the actual API and runtime. JVM tests cover separate contracts from on-device Java method availability, WebView and native rendering. The [learning protocol](ATF_Learning.md) distinguishes policies, arena evaluation and E2E admission.
 
-| Session boundary | Contract |
-|---|---|
-| Restore | Replay the accepted commands with the same profile and policy identity. |
-| Debug projection | Excludes the seed and opposing hands. The [Android protocol](../adapters/ATF_Android.md) separates player and oracle inputs. |
+### Two ways to reconstruct state
+
+Session resumption and hypothetical simulation reconstruct different states. The inputs and outputs show what a policy can observe and what the oracle can verify.
+
+```mermaid
+flowchart LR
+    accTitle: Session resumption and hypothetical continuation
+    accDescr: The private journal allows valid commands to be replayed. The public ledger and a hypothetical deal allow a continuation to be built for search.
+    PRIVATE["Private journal"] -->|validates identity| REPLAY{"Valid commands?"}
+    REPLAY -->|yes| SESSION["Resumed session"]
+    REPLAY -->|no| REFUSE["Reject restoration"]
+    PUBLIC["Public ledger"] -->|admits scores| MODEL["Hypothetical continuation"]
+    DEAL["Feasible deal"] -->|fixes hand| MODEL
+```
+
+<details>
+<summary><strong>Legend — What each path reconstructs</strong></summary>
+
+- **Private journal** — `SessionJson` checks schema, rules, scoring profile and policy. `GameSession.restore` starts from the saved seed and applies the recorded commands in order.
+- **Historical fields** — with no `rules`, the reader uses `RENTZ_RULES_V1`. With no `sequenceOpening`, it uses `ACTIVE_MIDDLE`, and an explicitly saved `JACK` is preserved.
+- **Refusal** — incompatible identity or an invalid command prevents adoption. The repository preserves the file it read, and the controller can retry a read failure.
+- **Continuation** — `fromPublicProgress` reconstructs totals, remaining contracts and chooser, then opens the current hand with a feasible deal and a hypothetical seed for later hands. The policy receives the player's observation, without the private journal.
+
+</details>
+
+[Session reader](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/SessionJson.java) · [Ownership and checkpoint](ATF_Lifecycle.md)
+
+The debug projection excludes the seed and opposing hands. The [Android protocol](../adapters/ATF_Android.md) shows how this interface connects to private journal auditing.

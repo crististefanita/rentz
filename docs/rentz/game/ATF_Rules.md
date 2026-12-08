@@ -30,7 +30,7 @@ The base model has eight subgames and tables of three to six players. [Provenanc
 
 - Each player receives eight distinct cards. The active deck has no remaining cards or turned-up trump.
 - A new Rentz game opens each suit with the higher of the active deck's two middle ranks.
-- Logs that declare a policy keep their original opening rank. Older logs without the field use the historical median.
+- Logs with an explicit `sequenceOpening` keep that policy. When the field is absent, `ACTIVE_MIDDLE` selects the upper middle rank for the table.
 - The choice of first player and direction of rotation are independent of the opening rank.
 
 <a id="alegerea-și-programul"></a>

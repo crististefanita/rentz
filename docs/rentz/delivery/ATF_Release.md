@@ -36,25 +36,34 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 - After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
 - Review the exact bytes of `rentz-lab-app/app/build.gradle` and `release/index.json` in the [test-change register](../../../config/test-change-controls.json). Refresh the affected entries when staging the candidate and when promoting the published catalog. The [review procedure](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explains how to preserve the baseline and record the proof.
 
+The product build starts only after offline checks and the separate test APK qualify the same source. The prebuild verdict and promotion review use different evidence.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: From fixed source to a signed APK
-    accDescr: The offline suite qualifies a pinned source. A separate Android test build supplies native evidence. RAG checks both before allowing the product build.
-    GATES{"RAG verdict"} -->|admits| SIGNED["Sign APK"]
-    GATES -->|blocks| BLOCKED["Keep diagnosis"]
+    accTitle: Decisions before and after the product build
+    accDescr: Regression on the pinned source supplies the separate test APK and native evidence. RAG checks the gates before signing and adds the build receipt before operator review.
+    SOURCE["Pinned snapshot"] -->|runs| OFFLINE["Offline regression"]
+    OFFLINE -->|qualifies source| NATIVE["Test APK and native run"]
+    NATIVE -->|supplies evidence| PRE{"Prebuild admitted?"}
+    PRE -->|no| HOLD["Retain diagnosis"]
+    PRE -->|yes| BUILD["Signed product build"]
+    BUILD -->|binds receipt| REVIEW{"Eligible for review?"}
+    REVIEW -->|no| HOLD
+    REVIEW -->|yes| HUMAN["Operator review"]
 ```
 
 <details>
-<summary><strong>Legend — From fixed source to a signed APK</strong></summary>
+<summary><strong>Legend — What opens each stage</strong></summary>
 
-- The same source identifies the regression, the test APK and the native receipt.
-- Search supplies citations. Gate decisions read the original receipts and reports.
-- A blocked gate preserves its diagnosis. A signed APK still needs publication and verified download.
-
-- Run offline regression from the pinned source, then qualify the separate UI sanity APK by native execution. RAG checks both results before admitting the product build.
+- **Prebuild** — RAG requires `PASS` for regression, component Extent, Android JVM, the local catalog and both native gates. A changed checkout, unavailable Git identity or corpus abstention prevents `readyForProductBuild`.
+- **Signing** — the builder recomputes the gate and checks that commit before copying Android source. The product APK has its own hash, separate from the UI-sanity variant's hash.
+- **Review** — `release-build` adds the identity and receipt of the signed APK to the admitted gates. `READY_FOR_MAIN_PROMOTION_REVIEW` enables an operator decision, and GitHub operations have their own evidence.
 
 </details>
+
+[Qualification evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Android builder](../../../scripts/build-rentz-android.ps1)
+
+The [proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review) covers operator decisions after interruption.
 
 <a id="ordinea-calificării-android-curente"></a>
 
@@ -90,7 +99,7 @@ RAG reads the original evidence, applies the qualification checks and records it
 
 The native verifier derives the execution verdict from the receipt. Extent validation independently reconciles the original captures and comparisons. A modified report blocks qualification and preserves the actual execution verdict. [Distribution contracts](../../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
 
-- **Reproducible deal.** Only the consecutive path starts the test variant with the fixed deal declared in Gradle. Select Rentz from the normal menu. The real opponents subsequently choose Tricks and Whist. The runner compares the journal seed with configuration and requires three distinct contracts. The product uses the clock for new games. [Android configuration](../../../rentz-lab-app/app/build.gradle) · [Component check](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
+- **Reproducible deal.** The consecutive release path uses the fixed deal declared in Gradle. The focused `-TableEndings` run also enables the test seed. Select Rentz from the normal menu. The real opponents subsequently choose Tricks and Whist. The runner compares the journal seed with configuration and requires three distinct contracts. The product uses the clock for new games. [Android configuration](../../../rentz-lab-app/app/build.gradle) · [Component check](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
 - **Games and display.** The `ro.rentzlab.app.uisanity` variant plays distinct contracts in one match to `DEAL_END`. The compact profile uses 720 × 1280 pixels, density 360 and text at 150%. The report checks seats, scores, history after resume and independent replay with inline Base64 native captures. [RAG gate](../../../atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java) · [Release checks](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
 - **Product identity.** RAG reconciles source commit and manifest, product APK, UI-sanity APK, Extent report and runner. The test variant has its own package and digest.
 - **Acceptance profile.** The runner reads logical dimensions, density and font scale from Android. RAG requires the actual compact profile and logical dimensions at each checkpoint. UI Automator root loss has bounded retries. Each tap requires a fresh hierarchy. Searching an owned `ScrollView` has finite gesture and observation budgets. A delayed hierarchy is reread before another gesture, with at most one return toward the start. An ambiguous, disabled, foreign or late target receives no tap.
@@ -168,31 +177,29 @@ The native gate requires fingerprints for transport, oracle and preservation, pl
 Retirement is an explicit post-publication operation. It requires both original qualification and current channel verification.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Retirement of older editions
-    accDescr: Verify the original qualification and current downloads, then recheck authority under the promotion lease before removing older stable editions.
-    Q[Original qualification: seven gates] -->|pins| E[Two original Extent reports and downloaded bytes]
-    E -->|qualifies| R[Remote README and fresh downloads]
-    R -->|precedes| L[Shared promotion lease]
-    L -->|protects| A[Recheck authority and archive metadata]
-    A -->|authorizes| D[DELETE older stable editions only]
-    D -->|requires| C[Confirm in remote inventory]
-    C -->|supports| P[Separate receipt and Extent]
+    accTitle: Conditional retirement of an older release
+    accDescr: After evidence admission, retirement checks authority under the lease and archives metadata. Only absence from inventory confirms release deletion.
+    EVIDENCE["Original evidence and README"] -->|revalidates under lease| AUTH{"Authority confirmed?"}
+    AUTH -->|no| STOP["Stop retirement"]
+    AUTH -->|yes| ARCHIVE["Archive older release"]
+    ARCHIVE -->|after rereading| DELETE["Delete release record"]
+    DELETE -->|rereads inventory| ABSENT{"Release absent?"}
+    ABSENT -->|yes| DONE["Confirm retirement"]
+    ABSENT -->|no or unknown| KEEP["Stop and retain lease"]
 ```
 
 <details>
-<summary><strong>Legend — Retirement of older editions</strong></summary>
+<summary><strong>Legend — What proves retirement</strong></summary>
 
-- Original qualification identifies the published product. Current verification identifies the channel and retirement tools.
-- Each arrow marks a precondition. An edition is reported as retired only after inventory confirmation.
+- **Authority** — README commit, source tag, `latest`, write permission and the APK link must match. Recheck under the lease before and after archiving each eligible release.
+- **Current evidence** — download the APK and checksum again with and without authentication. Compare SHA-256 and CRCs before retirement.
+- **Archive** — retain release metadata, asset inventory and all source tags. Only stable release records with an older numeric version are eligible.
+- **Confirmation** — if the DELETE response is lost, a reread can confirm absence without repeating the request. While the result remains uncertain, the adapter retains the lease for recovery.
 
 </details>
 
 - **Two evidence sources.** Current regression qualifies the retirement tools. Original qualification pins product version, commit, APK and both original reports. Each retains its original source.
-- **Current authority.** Verify write access, `main`, exact tag, `latest` and the single APK link in the README. Download the APK and checksum again with and without authentication. Verify SHA-256 and CRC. Recheck authority under the promotion lease before each DELETE.
-- **Bounded scope.** Compare stable versions numerically. Retain the current edition, drafts, prereleases, non-version labels and every source tag. Archive release and asset metadata before deletion. The retirement adapter has read-only operations for tags.
-- **Uncertain response.** After a DELETE, reread the inventory. Keep the lease for recovery if the result cannot be confirmed. A new attempt has its own audit dossier and rereads the remote state.
 
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'retire public editions' `
@@ -238,41 +245,33 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 
 ## Publication and download
 
+Publication, confirmed access and retirement eligibility have separate results. The operator updates the catalog and README link after both downloads match the signed binary.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: From the signed APK to the README link
-    accDescr: GitHub publishes the signed APK and checksum. The download checks compare both access paths before the catalog and README are updated.
-    TAG["Qualified tag"] -->|pins the draft| RELEASE["Verified release"]
-    RELEASE -->|provides both assets| DOWNLOAD["Downloaded bytes"]
-    DOWNLOAD -->|confirm the edition| CATALOG["Current catalog and README"]
+    accTitle: From published release to retirement eligibility
+    accDescr: A published release is verified both with and without authentication. After catalog updates, the remote README and original reports determine whether retirement can start.
+    RELEASE["Published release"] -->|checks access| PROOF{"Both downloads pass?"}
+    PROOF -->|no| HOLD["Retain diagnosis"]
+    PROOF -->|yes| README["Update catalog and README"]
+    README -->|checks after push| GATE{"Retirement admitted?"}
+    GATE -->|no| KEEP["Retain editions"]
+    GATE -->|yes| RETIRE["Retirement may start"]
 ```
 
 <details>
-<summary><strong>Legend — From the signed APK to the README link</strong></summary>
+<summary><strong>Legend — What binds the binary to the public link</strong></summary>
 
-- The tag points to the exact qualified source. The draft identifies the APK and checksum.
-- Authenticated and anonymous downloads have separate receipts. Both must match the signed binary.
-- The catalog and README advertise the verified edition. Original evidence remains in the external store.
+- **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
+- **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
+- **README** — `verify-release-readme.ps1` rereads the README at the remote commit and checks the link and catalog against download evidence. A passing `readme-publication` receipt can still have `retirement.allowed=false`.
+- **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
 </details>
 
-| Contract | Application |
-|---|---|
-| Channel | Public GitHub Releases in the Rentz repository. |
-| Identity | The URL pins the repository, numeric tag and `RentzLab-<version>.apk`. |
-| Download | Separate authenticated and anonymous receipts, reconciled with the signed APK. |
-| Private channel | Restricted flows are infrastructure checks for an explicitly selected channel. Their evidence is separate from current public distribution. |
+`-ResumePublicPublication` publishes in the public source repository. Use `-Restricted` verification for evidence from an explicitly declared private channel. [RAG launcher](../../../scripts/run-release-rag.ps1) · [README verification](../../../scripts/verify-release-readme.ps1)
 
-1. Promote the qualified commit to `main`, tag the qualified source and publish the signed APK and checksum in the Rentz repository. For an explicitly private channel, start [publication recovery](#reluarea-publicării-github) with the signed artifact and checksum.
-2. Read the publication receipt before preparing the catalog. After interruption retain the same journal and reread the remote state.
-3. Follow README → current release → asset. Verify actual bytes, SHA-256 and all CRCs. A saved 404 response with an APK extension fails.
-4. Distinguish authenticated access, anonymous access and browser blocking. Keep the API token away from CDN origins. An Android check can use the temporary asset redirect while keeping it out of reports.
-5. Run the explicit distribution acceptance entry with the qualified classpath and token in the environment. This check is separate from offline regression.
-6. Update the catalog and the README's game section under the [navigation contract](#linkurile-din-readme).
-7. After push, run `scripts/verify-release-readme.ps1` with the qualified RAG report and distribution evidence directory. Add `-Restricted` only for an explicitly private channel. The verifier reads the remote commit's README, reconciles links and downloaded bytes and saves `readme-publication` in the external store.
-8. Retire earlier editions when `readme-publication.retirement.allowed` is `true`. In addition to verifying `latest` and the authenticated download, the verifier rereads component and native Extent. Direct calls use `-ComponentExtent` and `-NativeExtent` with the original file paths.
-9. Retain Git tags and audit evidence. After retirement, recheck inventory and download of the current edition.
+For direct eligibility verification, supply the original files with `-ComponentExtent` and `-NativeExtent`. Access checks run separately from offline regression.
 
 [Component qualification](../verification/ATF_Qualification.md) · [Android protocol](../adapters/ATF_Android.md) · [Delivery catalog](../../../release/README.md)
 
@@ -288,40 +287,65 @@ From the qualified checkout, use Git credentials for the tag and the [GitHub Rel
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
 
-| Observed state | Effect |
-|---|---|
-| Qualified source on `main`, public writable source repository | Reread all seven gates and reconcile one tag in the same repository. |
-| Unique draft for the tag | Confirm the release ID, save the identity before upload and verify the full draft inventory. |
-| GitHub confirms creation but the draft is absent from inventory | Record the ID and read the inventory up to three times. A different ID, duplicate, different source or newer stable edition stops publication. |
-| APK or checksum has identical name, state, size and SHA-256 | Reuse that file and upload only missing assets. |
-| Distribution repository has a newer stable edition | Refuse promotion with `PUBLICATION-NEWER-STABLE` and zero `PATCH` requests. |
-| Publication inventory incomplete or stable tag format unknown | Stop promotion. Check API access and channel tags before resuming. |
-| Draft has both exact artifacts and the version is admitted | Publish the verified draft and reread its state. |
-| Requested edition already published and verified | Reuse ID and artifacts through reads, including after another edition has been published. |
-| Tag, draft or asset differs, or the write response is lost | Stop and reread remote state and the journal on the next attempt before deciding on a write. |
+The journal pins the attempt identity, and remote inventory determines the current state. After an interruption, reread the remote state before another write.
 
-- If the draft remains invisible, record `PUBLICATION-DRAFT-NOT-VISIBLE` and keep the ID for resume. Upload begins after identity confirmation.
-- **Inventory.** Read all channel pages. Compare stable `vMAJOR.MINOR.PATCH` tags numerically. Exclude drafts and prereleases.
-- **Timing.** Verify order before GitHub writes and immediately before promotion.
-- **Gate reread.** Integer values must match exactly between the report and the current evaluation. Replacing a count with text or changing its value blocks publication.
-- **Journal and report.** The journal pins repositories, tag, commit, hashes and observed ID. Extent records confirmed steps and the latest attempt diagnostic. [Implementation and mocks](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
+```mermaid
+flowchart LR
+    accTitle: Reconciling the journal with the release and assets
+    accDescr: Identity and inventory are checked before creation or upload. A verified draft reuses exact assets, and an existing release is reread without another promotion.
+    INPUT["Journal and remote inventory"] -->|compares| ID{"Matching identity?"}
+    ID -->|no| STOP["Stop with diagnosis"]
+    ID -->|yes| STATE{"Already published?"}
+    STATE -->|yes| REUSE["Reread release"]
+    STATE -->|no| DRAFT["Reconcile draft"]
+    DRAFT -->|reuses exact bytes| ASSETS["Upload only missing assets"]
+    ASSETS -->|confirms two files| PROMOTE["Verify promotion"]
+```
 
-- **Independent download.** Download APK and checksum with and without authentication. Verify exact tag, `latest`, inventory, SHA-256 and every archive CRC.
-- **Evidence and navigation.** Retain receipts and Extent in `publication-resume/distribution`. Verify the remote README separately after updating its link.
-- **Resume.** A failed download preserves the journal. The next attempt reconciles the existing release through reads before any additional upload or promotion.
+<details>
+<summary><strong>Legend — What repeats and what is retained</strong></summary>
+
+- **Identity** — the command revalidates the seven gates and checks that the qualified commit is on `main`. The journal pins repository, tag, commit and hashes, and a different ID or asset stops the attempt.
+- **Receipt values** — the current evaluation must match the saved gate receipts. A changed count or a numeric value replaced by text blocks publication.
+- **Draft** — on creation, save the ID before up to three reads to confirm visibility. If it stays invisible, retain the ID and `PUBLICATION-DRAFT-NOT-VISIBLE` for diagnosis.
+- **Known ID** — a later attempt requires the same ID in inventory. Its absence stops resumption before another draft is created.
+- **Assets** — name, state, length and SHA-256 must match. Reuse an existing exact file and stop on a conflict.
+- **Published release** — reconciliation can reuse an older release through reads. Distribution evidence separately requires the verified release to be `latest`.
+
+</details>
+
+Inventory includes every page, and the order check compares stable `vMAJOR.MINOR.PATCH` tags numerically. An unknown stable tag format stops the attempt, and `PUBLICATION-NEWER-STABLE` blocks writes to an outranked draft. [Implementation and mocks](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
+
+The public run records separate download receipts and Extent under `publication-resume/distribution`. An interrupted download can be retried from the same publication journal.
 
 ### Reserve the promotion channel
 
-Each channel has a shared Git reference, `refs/tags/atf-rentz-promotion-lock`. The process creates it only when available and records the owner's SHA in Extent. This requires permission to create and delete the reference.
+The Git lease coordinates operators using the same channel, even with separate journals. After gaining the lease, the operator rereads the authority for the decision before PATCH.
 
-| State | Effect |
-|---|---|
-| Free channel | Take the lease with a unique SHA. Reread the draft, assets and stable editions after acquisition. |
-| Occupied channel | Return `PUBLICATION-CHANNEL-IN-USE`. The blocked attempt sends zero `PATCH` requests. |
-| Confirmed promotion or stop before PATCH | Release the reference only when the owner SHA matches. |
-| PATCH sent with uncertain result | Retain the lease. The administrator reconciles the reported identity with the actual GitHub state. |
+```mermaid
+flowchart LR
+    accTitle: Promotion under a lease and an uncertain response
+    accDescr: A busy channel refuses promotion. With a lease, a final check precedes PATCH; confirmation through inventory releases the token, and an uncertain result retains it.
+    START["Verified draft"] -->|requests| LEASE{"Channel free?"}
+    LEASE -->|no| STOP["Refuse PATCH"]
+    LEASE -->|yes| CHECK{"Still needs promotion?"}
+    CHECK -->|no| RELEASE["Release lease"]
+    CHECK -->|yes| PATCH["Send PATCH"]
+    PATCH -->|rereads state| CONFIRM{"Publication confirmed?"}
+    CONFIRM -->|yes| RELEASE
+    CONFIRM -->|no| KEEP["Retain lease"]
+```
 
-The lease coordinates publishers that use RAG. Before taking over, confirm the owner has stopped and determine the outcome of its PATCH request.
+<details>
+<summary><strong>Legend — What determines the outcome of the lease</strong></summary>
+
+- **Channel** — a unique SHA identifies the owner of `refs/tags/atf-rentz-promotion-lock`. A busy channel reports `PUBLICATION-CHANNEL-IN-USE` without a PATCH request.
+- **Reread** — under the lease, recheck source, inventory, assets and version order. A draft that is already public or a stop before PATCH releases the owner's lease.
+- **Uncertainty** — the PATCH response can be lost or inventory may remain unconfirmed. Keep the lease until remote state and the owner's SHA have been reconciled.
+
+</details>
+
+Before conditional recovery, confirm the prior owner has stopped and reconcile the PATCH result against GitHub.
 
 1. Read the current SHA and compare it with the original operation evidence.
 2. Delete the reference conditionally against that confirmed SHA.
