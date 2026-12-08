@@ -233,47 +233,55 @@ The registry uses a closed schema. Duplicate keys, extra documents, coerced type
 
 | Mechanism | Check |
 |---|---|
-| Paired comparison | For Hard, replace only the evaluated player with legacy Hard at the same seat. Keep opponents and deal identical. The Normal family describes the opponents. |
 | Game correctness | `OfflineGameAudit` independently recomputes public legality, winning player, points and termination. |
 | Data identity | Game namespace, generator version, player count and effective generator state. Retain the original seed for reproduction and identify candidate source separately. |
-| Promotion | Require `FRESH_EVALUATION`, both Normal and retained Hard families, a positive lower bound on the primary objective and no win-credit regression in either family. Unequal budgets, absent families or insufficient data reject promotion. |
-| Retention | The summary keeps every comparison. Full journals are retained for representative losses and one contrasting win. |
+| Retention | The summary keeps every comparison. When retention is enabled, it saves candidate journals for the lowest margin differences and for the highest if it is not already included. |
 | Diagnosis | A loss alone cannot label a move incorrect. A regression requires a rule, invariant or independent comparison. |
 
 <a id="paired-evaluation-evidence"></a>
 
 ### Read a paired evaluation
 
+At each seat, the arena compares two matches. The same opponents surround the evaluated seat, with the same seed and scoring profile. All seat rotations of a deal contribute to one statistical cluster per family.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: From one Hard comparison to one seed cluster
-    accDescr: The candidate and legacy Hard share a deal and seat. The arena records a delta for that pair and groups all seat rotations of the deal into one cluster per opponent family.
-    START["Same deal and seat"] -->|uses| CANDIDATE["Hard candidate"]
-    START -->|uses| CONTROL["Legacy Hard"]
-    CANDIDATE -->|compares| PAIR["Paired delta"]
-    CONTROL -->|compares| PAIR
-    PAIR -->|groups rotations| CLUSTER["One seed cluster"]
+    accTitle: From paired matches to statistical clusters
+    accDescr: Two matches at the same seat produce a difference. The arena aggregates all seats for a deal before bootstrapping each family separately.
+    INPUT["Seed, seat, family"] -->|plays| CANDIDATE["Candidate match"]
+    INPUT -->|replays| CONTROL["Control match"]
+    CANDIDATE -->|provides score| PAIR["Difference at seat"]
+    CONTROL -->|provides reference| PAIR
+    PAIR -->|groups rotations| DEAL["One mean per deal"]
+    DEAL -->|resamples| ESTIMATE["Bound per family"]
 ```
 
 <details>
-<summary><strong>Legend — Pair and cluster</strong></summary>
+<summary><strong>Legend — What stays fixed and what is measured</strong></summary>
 
-- **Pair.** Keep the scoring profile and opponent policies fixed within the family. Compare the candidate and legacy Hard from the same seat.
-- **Cluster.** At a four-player table, the four seat rotations of a deal contribute one statistical unit per opponent family. Bootstrap resamples these units. [Cluster tests](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+- **Control with search** — `HARD_REFERENCE` replaces only the evaluated player, with legacy tactics and weights. Match worlds, risk and transition cap to the candidate, while the family supplies opponents for both arms.
+- **Control without search** — the family policy occupies every control seat. The arena can reuse that match across all seats when the control and opponent policies coincide.
+- **Difference at seat** — margin subtracts the opponents' average from the player's score. Win credit is `0` for a loss and `1/k` when `k` players share first place.
+- **Bound per family** — four rotations at a four-player table yield one statistical cluster. The deterministic bootstrap resamples deals, with a threshold of eight clusters and one-sided confidence of `1 − 0.05 / family count`.
 
 </details>
 
-| Read in order | What it answers |
+For example, at seat index `1`, control scores `[15, 20, 25]` give margin `0` and credit `0`. Candidate scores `[20, 40, 40]` give margin `10` and credit `0.5`. The margin difference of `+10` joins the other rotations in the deal mean.
+
+The declared objective selects the family metric. `HAND_MARGIN` uses the final margin difference, `MATCH_POINTS` the points difference, and `MATCH_WIN_*` the win-credit difference.
+
+| Evidence | What it answers |
 |---|---|
-| `protocol.json` | Which candidate, opponent families, seeds and limits did the run declare? |
-| `summary.json` | What changed for each pair? Read the lower bound for the declared metric and check win credit for each family. |
-| `admission.json` | Does the evidence match trusted inputs, and does it qualify the policy for promotion? [Admission tests](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) |
-| `arena-extent.html` | What criteria and metrics were reported for each family? The CLI writes Extent after the consistency check passes. |
+| `protocol.json` | Which candidate, families, deals and limits were fixed? |
+| `summary.json` | What was measured at each seat, and what bound did the metric chosen before exposure produce? |
+| `admission.json` | Does the summary match trusted inputs, and are the strategic criteria satisfied? |
+| `arena-extent.html` | What are the criteria and values for each family? The CLI publishes after checking consistency, including for coherent evidence without promotion. |
 
-Use the retained candidate journal to locate a public state that reproduces a decision. A focused regression checks that state against its rule and a neighboring case.
+Use the retained journal to recover the decision's public state. A focused regression checks that state against its rule and a neighboring case.
 
-The arena qualifies policy evidence. [Delivery qualification and the proposed LangGraph review](../verification/ATF_Qualification.md#recovering-qualification) cover the release receipts.
+[Arena](../../../atf-tests/src/main/java/atf/rentz/OfflineArena.java) · [Aggregation tests](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
+
+[Delivery qualification and the proposed LangGraph review](../verification/ATF_Qualification.md#recovering-qualification) cover release evidence.
 
 <a id="identitatea-distribuirii-și-expunerea"></a>
 
@@ -285,7 +293,7 @@ The arena qualifies policy evidence. [Delivery qualification and the proposed La
 |---|---|
 | Protocol and batch | Two values with the same effective state reject the batch before simulation. Direct registry admission performs the same check. |
 | History | The registry reads v1 history and preserves entry order during v2 migration. Rejection retains old bytes, including histories with multiple labels for one state. |
-| Development | Intentional replay of the same original seed is permitted when all matching exposures were for development and have the same label. |
+| Development | The same original seed can be replayed in development if all matching exposures were for development and used that exact value. The batch label can differ. |
 | Reserved evaluation | The arena requires a reviewed v2 registry bound to the shared path. Prior exposure for the same table rejects fresh evaluation. A reserved state cannot later be reused for development. |
 | Aggregation | `ClusteredEvaluation` rejects aliases before bootstrapping and groups all rotations of the same state. The minimum is eight clusters, with a correction for the declared family count. |
 
@@ -298,65 +306,70 @@ Define deal equivalence and history handling before changing the generator.
 
 #### Exposure during native qualification
 
-| Stage | Contract |
-|---|---|
-| Before dealing | Under the same lock, the launcher creates a marker in the shared registry. Outstanding native exposures block reserved evaluation. |
-| Journal available | At capture, `bind-exposure` binds the journal's SHA-256 to its token. `complete-exposure` verifies the bytes and registers the seed, player count and hash. Release the marker after the atomic write. Register a history journal before loading it. |
-| Publication | The receipt retains journal name, SHA-256 and token. The reporter verifies the evidence and preserves access to historical receipts. |
-
-For a path that starts a match or loads a journal, use a component result that qualifies the native adapter. Set `ComponentRun` when the build does not declare the directory. Help-only paths expose no deals.
-
-- **Resume.** Rerun `complete-exposure <journal> <registry> <token>` through the qualified classpath. An existing row with the same token and SHA-256 is recognized after marker release. Other runs retain their leases.
-- **Interrupted before binding.** Verify the original journal in the run evidence, then call `bind-exposure <registry> <token> <sha256>`. Retain the marker if the capture is missing or uncertain.
-- **Recover an old marker.** A plain-token marker requires the same capture check. If the registry already has an exposure under that token, the verified binding must also confirm its recorded seed and player count.
-
-[Registry components](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) check a foreign journal, changed bytes, rejection of a deal alias and recovery after writing.
-
-| Interpretation | Rule |
-|---|---|
-| Primary objective | Choose margin difference, final points or win credit before exposure. Other metrics remain secondary. |
-| Uncertainty | A finite, deterministic bootstrap supplies a one-sided bound. Its scope excludes undeclared adaptive trials. |
-| Insufficient data | The lower bound is `null`. Seat rotations cannot increase the number of independent deals. |
-| Retained baseline | Fix baseline tactics and weights. `matchedReferenceSettings` aligns deal count, risk and transition cap with the candidate. The comparison profile stays outside the menu. |
-| No promotion | A report can reject strategic progress even when all transitions are legal and all components pass. The product baseline is retained. |
-| Identity | The summary records policy, effective settings, frozen source and classpath. An APK requires its own identity, separate from JVM evaluation. |
-
-## Admit replayed results
-
-The gate compares each arm's score and opponent sum with conservative bounds from the trusted profile. The schedule includes all eight contracts for each chooser, repeated penalties in Totals and possible doubling. The opponent sum accounts for shared card contributions and possible finish awards. [Boundary regressions](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java)
-
-These bounds eliminate impossible magnitudes. The transition audit establishes the actual result.
+A deal seen on a device becomes a development exposure. The marker in the shared register holds fresh evaluation until the original journal has been bound and recorded.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Admission from trusted inputs
-    accDescr: Trusted context determines the expected identity. Complete pairs are used to recompute the evaluation and decide admission.
-    EXPECTED[Trusted context] -->|checks| ID[Declared identity]
-    RESULT[Received result] -->|supplies| ID
-    ID -->|admits| PAIRS[Complete set of pairs]
-    PAIRS -->|recomputes| AGG[Clusters, costs and evaluation]
-    AGG -->|separates| VERDICT[Consistency and promotion]
+sequenceDiagram
+    accTitle: From native reservation to recorded exposure
+    accDescr: The launcher reserves a token before dealing and binds the journal digest. The registry records exposure before releasing the marker.
+    participant RUN as Native launcher
+    participant REG as Shared registry
+    participant LOG as Original journal
+    RUN->>REG: Reserve token before dealing
+    RUN->>LOG: Preserve capture
+    RUN->>REG: Bind SHA-256 to token
+    RUN->>REG: Request completion from journal
+    REG->>LOG: Reread seed, players and digest
+    alt Capture confirmed
+        REG-->>RUN: Record exposure and release marker
+    else Capture unconfirmed
+        REG-->>RUN: Refuse and retain marker
+    end
 ```
 
 <details>
-<summary><strong>Legend — Admission from trusted inputs</strong></summary>
+<summary><strong>Legend — Where to resume after an interruption</strong></summary>
 
-- [PromotionAdmission](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) receives the protocol, source SHA-256 and policy read from trusted inputs.
-- The result cannot define its own acceptance baseline.
-- The CLI producer verifies this boundary before publication and records its verdict in `admission.json`.
+- **Token without a digest** — identify the original journal and use `bind-exposure <registry> <token> <sha256>`. Keep the marker while the capture is missing or its identity is uncertain.
+- **Bound capture** — use `complete-exposure <journal> <registry> <token>` with the qualified classpath. The registry rejects different journal bytes and preserves other runs' reservations.
+- **Recorded exposure** — a retry with the same token and capture recognizes the entry even after marker release. Recovery from an older marker confirms the seed and player count again if an exposure already exists for that token.
 
 </details>
 
+Register a history journal before loading it. Routes that play a match or load a journal use the native adapter's component evidence, supplied through `ComponentRun` when the build does not declare it. The Help-only route exposes no deals.
+
+The receipt keeps the journal name, SHA-256 and token. The [registry tests](../../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java) check foreign journals, modified bytes, alias refusal and resumption after a write.
+
+## Admit replayed results
+
+Admission checks whether the result can be reproduced from the declared pairs and trusted inputs. Coherent evidence can retain the reference when strategic improvement remains unproven.
+
+```mermaid
+flowchart LR
+    accTitle: Evidence consistency and eligibility for promotion
+    accDescr: Independent context and the summary allow pair validation and recalculation. Only consistent evidence proceeds to the strategic criteria.
+    TRUST["Independent context"] -->|defines| CHECK{"Consistent evidence?"}
+    SUMMARY["Received summary"] -->|provides pairs| CHECK
+    CHECK -->|no| INVALID["Refuse with diagnosis"]
+    CHECK -->|yes| STRATEGY{"Criteria met?"}
+    STRATEGY -->|no| KEEP["Retain reference"]
+    STRATEGY -->|yes| REVIEW["Eligible for promotion"]
+```
+
+<details>
+<summary><strong>Legend — What can change the verdict</strong></summary>
+
+- **Independent context** — `Expected` fixes source identity, policy and scoring profile from the snapshot. The protocol fixes candidate, families, seeds, seats, worlds and retention.
+- **Consistency** — require exactly one pair per family, seed and seat, with feasible scores, credits and work. The evaluator rebuilds aggregates, bounds and journal selection from those pairs.
+- **Eligibility** — `FRESH_EVALUATION` requires the `NORMAL` and `HARD_REFERENCE` families. Every declared family needs enough deals, a strictly positive lower bound for the fixed objective and win credit at least as high as the control's.
+- **Reference** — a favorable mean with a `null`, zero or negative bound remains ineligible. Bootstrap describes the batch and fixed protocol, and adaptive retries require their own experimental controls.
+
+</details>
+
+The [admission evaluator](../../../atf-tests/src/main/java/atf/rentz/arena/PromotionAdmission.java) checks score bounds for the full schedule, including repeated Totals penalties and doubling. The transition audit establishes the actual score.
+
 <details>
 <summary><strong>Implementation and checks</strong></summary>
-
-```text
-Requested profile + protocol → settings with experiment budget
-                              ├→ objective → metric across deals
-                              └→ effective policies → actors → paired games
-Trusted inputs → same resolution → compare with summary and cost
-```
 
 | Actor | Configuration used in play |
 |---|---|
@@ -382,12 +395,6 @@ For a search candidate, the control uses HARD_REFERENCE at the evaluated seat. F
 | Opponent deficit | For a leader with positive credit, each lower-ranked seat contributes at least one scoring step to the total deficit. Admission computes the deficit from the verified integer sum. |
 | Recalculation | [FamilyAnalysis](../../../atf-tests/src/main/java/atf/rentz/arena/FamilyAnalysis.java) rebuilds aggregates, costs, clusters and bootstrap from pairs. It compares the complete result, including the received `promotes` flag. |
 | Retention | Journal names must match the protocol's declared selection. External file bytes have a separate integrity check. |
-
-| Verdict | Interpretation |
-|---|---|
-| Inconsistent | Reject before interpreting progress. The diagnostic identifies the violated boundary. |
-| Consistent, no promotion | Data is complete but the phase is development, evidence is insufficient or a strategic criterion failed. A strategic loss is a valid experiment outcome. |
-| Consistent, eligible | Only fresh evaluation passing the existing strategic criteria in every family is eligible. Admission neither changes thresholds nor selects the product profile. |
 
 [Admission components](../../../atf-tests/src/test/java/atf/rentz/ArenaAdmissionTest.java) retain a complete valid neighbor and independent corruptions of identity, population, budget and aggregates. The public promotion API requires explicit context. Calls without `Expected` are unsupported.
 

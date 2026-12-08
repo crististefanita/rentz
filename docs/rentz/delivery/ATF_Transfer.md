@@ -58,21 +58,31 @@ flowchart LR
 <a id="ce-cere-un-consumator-nou"></a>
 ## Requirements for another game
 
-| Reusable strategy principle | Applying it in another game |
-|---|---|
-| Objective before weights | Distinguish average points, modeled win probability and remaining resources. Name the horizon. |
-| Common hypothetical future | Compare choices on the same feasible scenarios while keeping the simulator's actual future hidden. |
-| Sufficient public memory | Rebuild progress and consumed resources from an immutable ledger. Keep the private log away from the policy. |
-| Long horizon, finite model | Test state reconstruction separately from continuation quality. A longer simulation can amplify model error. |
-| Experimental unit | Aggregate correlated positions before estimating uncertainty. A rotation reuses the same deal. |
-| Declining promotion | Preserve the reference, reserved evaluation set and negative results. Correct implementation still requires evidence of strategic improvement. |
-| Control in the same seat | Replace only the player under evaluation. An entire table of weaker opponents changes the comparison. |
-| Own and opponent models | Define and test both roles. Refining the evaluated player's continuation leaves the opponent model under its own policy. |
-| Limit and consumption | Count reproducible work and measure duration separately. Identical limits can produce different actual costs. |
-| Proof before sampling | A bound established from public evidence can settle a choice. Preserve uncertainty when its premise is unconfirmed. |
-| Unbiased stopping | Commit a scenario only after evaluating all alternatives. An incomplete evaluation gives the first choice no priority. |
+Choose the question the new consumer must answer. A fixture can verify a rule and reproduce a decision, while policy evaluation also needs held-out deals.
 
-Define the deck, rules, roles, observations, actions, termination and score units before reusing the interface. Supply an explicit root and inventory to test configuration. Consumers can then work independently of the source project's paths and modules.
+```mermaid
+flowchart LR
+    accTitle: Three distinct checks for transferred mechanisms
+    accDescr: The game contract fixes observation and oracle. A controlled case verifies the decision, and the arena measures the policy on held-out data before review.
+    RULES["Game rules"] -->|define| ORACLE["Independent oracle"]
+    RULES -->|limit| OBS["Permitted observation"]
+    ORACLE -->|checks outcome| CASE["Controlled case"]
+    OBS -->|feeds| POLICY["Policy and budget"]
+    CASE -->|qualifies mechanism| ARENA["Paired evaluation"]
+    POLICY -->|is measured in| ARENA
+```
+
+<details>
+<summary><strong>Legend — What each check preserves</strong></summary>
+
+- **Rules and oracle** — define the deck, roles, actions, termination and score units. For the same decision, the oracle starts from the fixture and the policy receives the player's projection.
+- **Controlled case** — reconstruct progress from the public ledger and verify continuation quality separately. A public proof can resolve a decision before sampling when its premise can be established.
+- **Policy and budget** — compare alternatives on the same feasible worlds and count only worlds completed for every alternative. Separate work consumed from the cap and declare the own-player model, opponents and horizon.
+- **Paired evaluation** — change policy only at the evaluated seat and group rotations by deal. Keep the reference, held-out data and negative verdict when the strategic criterion remains unmet.
+
+</details>
+
+Test configuration takes the new consumer's own root and inventory. The [Rentz example for pairs and clusters](../game/ATF_Learning.md#paired-evaluation-evidence) shows what the protocol, summary and verdict retain.
 
 | Regime | Identity and scope |
 |---|---|
