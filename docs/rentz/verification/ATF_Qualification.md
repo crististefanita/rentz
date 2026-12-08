@@ -13,11 +13,8 @@ Qualification connects frozen inputs, the selected test population and observed 
 flowchart LR
     accTitle: Identity and behavior
     accDescr: Verify binary provenance before running the selected component population and reconciling its evidence.
-    PAIR[JAR and POM pairs] -->|establish provenance| GATE[Binary gate]
-    POLICY[Explicit collection] -->|selects the population| SNAP[Source snapshot]
-    GATE -->|supplies the classpath| SNAP
-    SNAP -->|runs offline| CHECK[Components and controls]
-    CHECK -->|reconcile expected and observed| RESULT[Receipt and report]
+    LIB["Libraries"] -->|bind| RUN["Qualified run"]
+    SELECTION["Selection"] -->|defines| RUN
 ```
 
 <details>
@@ -25,6 +22,8 @@ flowchart LR
 
 - A hash identifies the declared bytes. Producer provenance and consumer behavior have their own checks.
 - Behavioral controls execute classes from the actual JAR. Historical documents and results remain bound to their original execution.
+
+- Bind the approved JAR and POM pairs to the source snapshot and selected collection. Run the tests offline and reconcile the receipt and report against that run.
 
 </details>
 
@@ -137,9 +136,7 @@ An explicit import takes precedence over wildcard imports. When a simple marker 
 flowchart LR
     accTitle: Declaration and execution
     accDescr: A source declaration enters a collection. JUnit provides the observed population and results for that run.
-    SOURCE[Java source] -->|identifies| DECL[Eligible declaration]
-    DECL -->|belongs to| SELECT[Selected collection]
-    SELECT -->|runs through JUnit| RECEIPT[Result and population]
+    DECL["Declaration"] -->|selects| PLAN["JUnit plan"]
 ```
 
 <details>
@@ -191,10 +188,8 @@ Start with `result.json` in the component run directory. The [RAG launcher](../.
 flowchart LR
     accTitle: Resume qualification from the evidence on disk
     accDescr: Start a fresh run when there is no final receipt. RAG checks completed receipts and admits evidence or retains the diagnosis.
-    RECEIPT{"Regression receipt?"} -->|missing| RERUN["New run"]
-    RECEIPT -->|complete| REVIEW["Review in RAG"]
-    REVIEW -->|evidence passes| GATE["Regression admitted"]
-    REVIEW -->|failure or mismatch| HOLD["Retain diagnosis"]
+    RECEIPT{"Final receipt?"} -->|is missing| RERUN["New run"]
+    RECEIPT -->|can review| REVIEW["RAG review"]
 ```
 
 <details>
@@ -203,6 +198,8 @@ flowchart LR
 - **New run.** Preserve the partial logs and XML. Run the same collection from the pinned source in a fresh directory.
 - **Review in RAG.** Read the original receipt, source manifest and Extent from the same run.
 - **Regression admitted.** Read the remaining Android and signing gates in the release guide.
+
+- **RAG decision.** A passing review admits the regression evidence. A failed or mismatched review retains the diagnosis.
 
 </details>
 
@@ -225,11 +222,8 @@ The pilot would suggest the next review action for a failed or interrupted run. 
 flowchart LR
     accTitle: How would LangGraph route an evidence review?
     accDescr: First check for a final receipt, then compare the evidence identity before directing the operator to RAG.
-    RECEIPT{"Final receipt?"}
-    RECEIPT -->|is missing| LOGS["Inspect logs"]
-    RECEIPT -->|can verify| ID{"Evidence matches?"}
-    ID -->|differs| ORIGINAL["Locate originals"]
-    ID -->|matches| RAG["Consult RAG"]
+    ID{"Evidence matches?"} -->|matches| RAG["Consult RAG"]
+    ID -->|needs review| CHECK["Inspect run"]
 ```
 
 <details>
@@ -285,10 +279,8 @@ The [classpath inventory](../../../atf-tests/src/main/java/atf/rentz/runtime/Cla
 flowchart LR
     accTitle: Qualified runtime bytes
     accDescr: The manifest compares the classpath before and after the test plan. The descriptor identifies the executed runtime from that attestation.
-    BEFORE[Classpath before tests] -->|pins| MANIFEST[Byte inventory]
-    TESTS[JUnit plan] -->|verifies at completion| MANIFEST
-    MANIFEST -->|seals| PROOF[Attestation and descriptor]
-    PROOF -->|checks before and after| EXEC[Executed runtime]
+    BEFORE["Before tests"] -->|records| PROOF["Attestation"]
+    AFTER["After tests"] -->|verifies| PROOF
 ```
 
 <details>
@@ -296,6 +288,8 @@ flowchart LR
 
 - The [listener](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observes the beginning and end of the outer JUnit plan.
 - A nested execution recorder cannot replace the plan attestation. Test outcomes and binary stability are separate acceptance conditions.
+
+- The manifest binds the observed classpath and the descriptor identifies the executed runtime.
 
 </details>
 

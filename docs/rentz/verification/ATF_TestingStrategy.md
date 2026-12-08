@@ -28,8 +28,7 @@ A focused check stops at the first state that proves its rule or rejection. The 
 flowchart LR
     accTitle: When does a change need platform evidence?
     accDescr: Both paths start from a visible outcome. Add a platform check when the outcome depends on the device or browser.
-    CHANGE["Observable outcome"] -->|locates| OWNER{"Depends on platform?"}
-    OWNER -->|can isolate| HOST["Host checks"]
+    OWNER{"Platform needed?"} -->|can isolate| HOST["Host checks"]
     OWNER -->|needs runtime| PLATFORM["Platform check"]
 ```
 
@@ -97,10 +96,7 @@ Choose a focused check according to the interaction that changed. Native evidenc
 flowchart LR
     accTitle: From observed values to the original result
     accDescr: The assertion compares observed and expected values. The runner records the result, and Extent may present it as part of qualification.
-    OBSERVED["Observed value"] -->|actual| ASSERTION["Assertion"]
-    ORACLE["Expected value"] -->|expected| ASSERTION
-    ASSERTION -->|records verdict| SOURCE["Original result"]
-    SOURCE -.->|if published| EXTENT["Extent"]
+    INPUT["Comparison"] -->|records| SOURCE["Original result"]
 ```
 
 <details>
@@ -166,10 +162,8 @@ The first hand awards Ana 100. In the second hand, Alex takes the king of hearts
 flowchart LR
     accTitle: One journal for score and history
     accDescr: Both adapters replay one saved prefix and check their published projections against the same fixed expected values.
-    FIXTURE["Saved journal"] -->|replay| ANDROID["Android JVM"]
-    FIXTURE -->|replay| WEB["Pages JVM"]
-    ANDROID -->|compare| EXPECTED["Expected rows"]
-    WEB -->|compare| EXPECTED
+    FIXTURE["Saved journal"] -->|feeds| ANDROID["Android JVM"]
+    FIXTURE -->|feeds| WEB["Pages JVM"]
 ```
 
 <details>
@@ -177,6 +171,8 @@ flowchart LR
 
 - **Before settlement.** Early advance preserves the first row and keeps the current hand score hidden.
 - **After settlement and resume.** Both adapters keep the same two rows, player order, signed hand points and running totals. A repeated action creates no additional row.
+
+- Both adapters compare their output with the same independently specified rows.
 
 </details>
 
@@ -191,10 +187,8 @@ For each table size from three to six, replay a fixed Rentz journal up to the la
 flowchart LR
     accTitle: Rentz finishing order and restored history
     accDescr: The final legal action confirms one award per seat. Both adapters compare the restored score details and history with the same expectations.
-    FIXTURE["Saved journal"] -->|replay| CLOSE["Closing card"]
-    CLOSE -->|rank| AWARDS["Arrival awards"]
-    CLOSE -->|record| HISTORY["Confirmed history"]
-    HISTORY -->|restore| RESUME["Resume"]
+    CLOSE["Closing card"] -->|ranks| AWARDS["Awards"]
+    CLOSE -->|records| HISTORY["History"]
 ```
 
 <details>

@@ -53,11 +53,8 @@ The [source policy](../../../config/java-source-layout.json) declares modules, m
 flowchart LR
     accTitle: Independent expectations
     accDescr: Run the real engine on a legal state and compare its output with an expectation derived independently from the rule.
-    RULE[Formal rule] -->|defines| EXPECTED[Independent expectation]
-    FIXTURE[Legal state] -->|exercises| API[Engine API]
-    API -->|produces| ACTUAL[Observed result]
-    EXPECTED -->|checks| CHECK[Comparison]
-    ACTUAL -->|feeds| CHECK
+    EXPECTED["Expected"] -->|checks| CHECK["Verdict"]
+    ACTUAL["Observed"] -->|feeds| CHECK
 ```
 
 <details>
@@ -65,6 +62,8 @@ flowchart LR
 
 - The cumulative total, card conservation and refusal of a command have independently observable properties.
 - An average score, a bot choice or agreement with the production helper cannot establish the expected result by itself.
+
+- The rule supplies the expectation independently. A legal fixture exercises the engine API and supplies the observation.
 
 </details>
 

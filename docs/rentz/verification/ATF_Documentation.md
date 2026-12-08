@@ -72,11 +72,8 @@ Verify the English and Romanian Git commits as a pair. The check compares the gu
 flowchart LR
     accTitle: From editions to paired review
     accDescr: Compare both Git commits, review the translated text against source and pin the resulting fingerprints.
-    EN["English commit"] -->|supplies| COMPARE["Compare contracts"]
-    RO["Romanian commit"] -->|supplies| COMPARE
-    COMPARE -->|requires| REVIEW["Review text against source"]
-    REVIEW -->|pins| HASH["Two guide fingerprints"]
-    HASH -->|gates| CI["Published check"]
+    EN["EN commit"] -->|supplies| REVIEW["Paired review"]
+    RO["RO commit"] -->|supplies| REVIEW
 ~~~
 
 <details>
@@ -85,6 +82,8 @@ flowchart LR
 - The comparison uses committed files from both Git objects. Local edits and generated results do not affect it.
 - A change to prose can keep the same structure. Its fingerprint still changes and calls for a new paired review.
 - Release snapshots, feedback and imported library guides keep their own validation and retention rules.
+
+- Compare the technical structure and review the translated meaning before recording both fingerprints. The published check recomputes them.
 
 </details>
 
