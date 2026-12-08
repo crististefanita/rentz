@@ -2,44 +2,83 @@
 
 ## Pe scurt
 
-Adaptorul livrează aceeași partidă Rentz în browser, folosind motorul Rentz și shell-ul comun Card Table Browser. `GameSession` rămâne sursa regulilor, a comenzilor legale, a AI-ului și a scorului. Adaptorul transformă comenzile locale ale paginii în comenzi pentru sesiunea comună și proiectează numai informația publică; mâinile adversarilor nu sunt trimise către interfață.
+GitHub Pages rulează Rentz într-un worker local. Shell-ul comun trimite acțiuni legate de revizie, iar adaptorul întoarce o proiecție publică și o înregistrare locală separată pentru persistență.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Acțiunile Web și observațiile publice
-    accDescr: Adaptorul Web trimite comenzi legate de revizie către sesiunea comună. Rendererul primește observații publice, iar browserul păstrează datele locale.
-    U[Interfața WEB] -->|acțiune + revizie| P[Adaptor RentzPage]
-    P -->|apelează| S[BrowserSession comun]
-    S -->|comandă| G[GameSession Rentz]
-    G -->|folosește| C[game-core Rentz]
-    G -->|observație publică| P
-    P -->|JSON local| U
-    U -->|salvează| L[(localStorage: profil, progres, reluare)]
+    accTitle: Procesarea locală a comenzii cu revizie
+    accDescr: Shell-ul transmite cererea worker-ului. Sesiunea comună refuză reviziile depășite, iar comenzile admise trec prin motorul Rentz folosit și de Android.
+    UI["Acțiune și revizie din shell"] -->|trimite cu ID-ul cererii| WORK["Worker și RentzPage"]
+    WORK -->|apelează BrowserSession| CURRENT{"Revizie actuală?"}
+    CURRENT -->|nu| STALE["409 și recitirea stării"]
+    CURRENT -->|da| ENGINE["GameSession"]
+    ENGINE -->|proiectează rezultatul| RESULT["Cadru public și checkpoint local"]
 ```
 
 <details>
-<summary><strong>Legendă — Acțiunile Web și observațiile publice</strong></summary>
+<summary><strong>Legendă — Cine deține comanda</strong></summary>
 
-- Cartea și actorul ajung la browser prin observația publică.
-- Sesiunea este proprietarul stării partidei.
+- **Transport** — `localTransport` asociază răspunsul worker-ului cu ID-ul cererii. Când Web Locks este disponibil, îl folosește pentru cheia profilului local.
+- **Comandă** — `BrowserSession` verifică revizia pentru modificări. Shell-ul recitește starea la `409` sau `500` și raportează o intrare invalidă la `400`.
+- **Proiecție** — shell-ul primește mâna jucătorului și observațiile publice. Jurnalul privat este un câmp separat al răspunsului worker-ului, folosit pentru persistența locală.
 
 </details>
 
-Shell-ul comun gestionează masa, dialogurile, comenzile cu revizie, animațiile și aspectul adaptiv. Rentz păstrează conținutul specific jocului: cele opt sub-jocuri, succesiunea cărților, punctajul, profilul, realizările și istoria.
+[Transportul local](pages/web/local-transport.mjs) · [Punctul de intrare TeaVM](pages/src/main/java/ro/cardtable/browser/RentzPage.java)
+
+<a id="browser-resumption"></a>
+
+### Stocarea locală și reluarea
+
+`localStorage` păstrează numele, progresul realizărilor, checkpoint-ul și clasamentele locale sub cheia `rentzlab:pages:profile:v1`. Playback-ul și sosirea sunt tranzitorii, astfel că reluarea unei mâini încheiate folosește direct scorul confirmat.
+
+```mermaid
+flowchart LR
+    accTitle: Reluarea unei partide salvate în browser
+    accDescr: Lipsa checkpoint-ului deschide meniul. Un checkpoint salvat trebuie să permită reluarea legală. Dacă stocarea nu este disponibilă, transportul poate continua cu copia din memorie.
+    LOAD["Citește profilul local"] -->|furnizează checkpoint-ul| EXISTS{"Partidă salvată?"}
+    EXISTS -->|nu| MENU["Deschide fără partidă"]
+    EXISTS -->|da| VALID{"Codec și replay reușite?"}
+    VALID -->|nu| ERROR["Afișează eroarea de salvare"]
+    VALID -->|da| RESUME["Afișează starea refăcută"]
+```
+
+<details>
+<summary><strong>Legendă — Ce poate recupera reluarea</strong></summary>
+
+- **Format** — `rentz-browser-v1` păstrează seed-ul, regulile, adversarii și comenzile acceptate, cu o limită de un milion de caractere și 5.000 de comenzi la citire. Android folosește propriul codec JSON.
+- **Refuz** — o partidă incompatibilă se elimină din starea worker-ului și este raportată ca `savedGameError`. Un răspuns valid al transportului poate salva checkpoint-ul golit.
+- **Stocare** — dacă accesul la stocare eșuează, pagina folosește profilul din memorie și raportează `storageError`. Reluarea după reîncărcare depinde de o scriere reușită în stocarea locală.
+
+</details>
+
+[Codec-ul checkpoint-ului](src/main/java/ro/rentzlab/browser/RentzCheckpoint.java) · [Controalele transportului](pages/verify-rentz-transport.mjs)
 
 ### Resursele publicate
 
-O revizie de conținut identifică întregul pachet încărcat de browser.
+Build-ul Pages împachetează motorul compilat, shell-ul comun și adaptoarele locale într-un singur graf de resurse.
 
-| Responsabilitate | Contract |
-|---|---|
-| Actualizare | HTML-ul, importurile statice și dinamice, workerul, stilurile și fontul cer aceeași revizie în URL. |
-| Coerență | Browserul care a deschis o ediție anterioară încarcă împreună shell-ul și adaptorul noi. |
-| Integritate | Build-ul recitește manifestul și fiecare amprentă; refuză dependențele lipsă și împachetarea repetată. |
-| Persistență | Profilul și sesiunea păstrează cheia locală existentă. |
+```mermaid
+flowchart LR
+    accTitle: Împachetarea unei ediții WEB coerente
+    accDescr: Un graf nou cu toate dependențele primește o singură revizie de conținut. Manifestul leagă resursele rescrise de amprentele octeților.
+    INPUT["Fișiere proaspăt compilate"] -->|verifică referințele| GRAPH{"Graf complet și neîmpachetat?"}
+    GRAPH -->|nu| STOP["Oprește build-ul"]
+    GRAPH -->|da| REV["Atribuie o singură revizie"]
+    REV -->|rescrie și calculează hash-uri| OUT["Resurse versionate și manifest"]
+    OUT -->|recitește octeții| CHECK["Verifică pachetul"]
+```
 
-Consumatorul fixează Card Table Browser 0.6. [Receipt-ul curent](lib/browser-build.json) și [receipt-ul versionat](lib/browser-build-0.6.json) leagă runtime-ul și JAR-ul de teste de commitul Whist și de amprentele SHA-256. Fontul comun `CardTableSuits` redă simbolurile de culoare în secvența Rentz; build-ul verifică prezența fontului și a licenței sale în pachetul static.
+<details>
+<summary><strong>Legendă — De ce un cache populat încarcă o singură ediție</strong></summary>
+
+- **Producător** — recipisele Browser 0.6 curentă și versionată fixează runtime-ul și testele la intrările producătorului. Build-ul refuză dependențele lipsă sau punctele de integrare schimbate.
+- **Revizie** — importurile locale, worker-ul, stilurile și fontul primesc același parametru `build`. Revizia se derivează din numele sortate și amprentele lor înaintea rescrierii URL-urilor.
+- **Integritate** — `asset-revision.json` consemnează SHA-256 pentru octeții rescriși. Înainte de publicare se verifică toate fișierele, inclusiv fontul comun de culori și licența sa.
+
+</details>
+
+[Recipisa Browser versionată](lib/browser-build-0.6.json) · [Împachetare](pages/package-assets.mjs) · [Controalele pachetului](pages/verify-pages-assets.mjs)
 
 ### Reutilizarea prezentării native
 
@@ -59,52 +98,34 @@ Fețele depuse păstrează dimensiunea comună pe toate cele șapte sub-jocuri c
 
 `RentzText` conține vocabularul portabil al jocului. `RentzUiText` îl adaptează la dialogurile native; browserul compilează modelul portabil fără clase Android. Istoricul păstrează aceeași paletă și același separator, iar măsurătorile simulate verifică ferestre compacte, înalte și font mărit; rasterizarea și gesturile se califică separat pe platformă.
 
+<a id="rentz-playback"></a>
+
 ### Secvența vizibilă a unei mâini Rentz
 
-- La o mutare umană, feedback-ul comun ridică mai întâi cartea selectată.
-- Adaptorul proiectează apoi același snapshot în două locuri: cartea pleacă din mâna proprie, iar slotul public din secvența Rentz devine jucat.
-- Pentru fiecare carte AI, locul activ rămâne vizibil după primul cadru și înaintea intervalului de 550 ms; tabla avansează cu o singură carte la fiecare pas.
-- Bifa „Joc automat” rămâne în antet pe toate cadrele de redare: adaptorul păstrează numai acțiunea-marker `auto-step` din starea anterioară, fără să expună butoanele de carte în timpul animației.
-- Cărțile Rentz legale păstrează evidențierea din APK și când jocul automat este activ: conturul și umplerea folosesc tokenurile `CardHighlight.IN_PLACE` ale shell-ului comun. Modul automat dezactivează atingerea, nu și semnalizarea; regula WEB se aplică numai când secvența Rentz este pe masă.
-- Snapshot-urile conțin doar mâna proprie și secvența publică, niciodată mâinile adversarilor.
-
-- La secvență păstrăm ancorele comune ale locurilor și măsurăm banda disponibilă între casetele efective, fără o distanță fixă dedusă dintr-un singur ecran.
-- `RentzPageLayout` reutilizează `TableGeometry.fullWidthCardBand` pentru secvența cu 3–6 locuri. Rectangulele jucătorilor și geometria mâinii rămân exact cele comune; levatele păstrează centrul rezervat de `BoardSpec`.
-- Rândurile citesc `clientWidth` și `clientHeight`, înainte de transformarea comună a scenei. Scalarea paginii se aplică o singură dată, inclusiv fonturilor indicilor.
-- Inset-urile specifice se aplică exclusiv secvenței Rentz; celelalte sub-jocuri consumă sloturile și dimensiunile comune.
-
-- Înainte de prima randare, adaptorul validează întregul lot de snapshot-uri.
-- Fiecare pas trebuie să schimbe exact un slot liber în carte jucată; la mutarea umană, aceeași carte trebuie să dispară din mâna proprie, iar mutarea adversarului nu poate modifica mâna umană.
-- Locul activ trebuie să corespundă actorului, iar payload-ul nu poate conține colecții de mâini adverse.
-- Dacă un cadru este invalid, lotul este refuzat integral: tabla nu ajunge într-o stare WEB parțial actualizată.
+Adaptorul admite întregul lot de playback Rentz înainte de primul cadru. Controlul privește prezentarea după ce motorul a acceptat mutarea și transportul a prelucrat checkpoint-ul.
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
-sequenceDiagram
-    accTitle: Redarea cărților în Rentz
-    accDescr: Shell-ul confirmă cartea jucătorului și redă câte un cadru public pentru fiecare carte AI. Tabla finală rămâne vizibilă înaintea scorului.
-    participant J as Jucător
-    participant W as Shell Web
-    participant A as Adaptor
-    participant S as Sesiune
-    J->>W: Alege cartea
-    W->>J: Ridică cartea
-    W->>A: Acțiune + revizie
-    A->>S: Mutare + AI
-    S-->>A: Cadre publice
-    A-->>W: Cadre în ordine
-    W->>J: Actualizează mâna și slotul
-    Note over J,W: Cadru AI + 550 ms
-    Note over J,W: Sosirea rămâne 1,8 s
+flowchart LR
+    accTitle: Admiterea și redarea cadrelor secvenței Rentz
+    accDescr: Verifică fiecare cadru public înainte de randare. Apoi arată o carte confirmată la fiecare pas și păstrează secvența finală înaintea scorului confirmat.
+    BATCH["Cadre publice înainte și după"] -->|validează fiecare cadru| CHECK{"Lot valid?"}
+    CHECK -->|nu| REJECT["Refuză înainte de redare"]
+    CHECK -->|da| DRAW["Afișează câte o carte"]
+    DRAW -->|verifică finalul| FINISH{"Există cadru de sosire?"}
+    FINISH -->|nu| NEXT["Afișează partida curentă"]
+    FINISH -->|da| SCORE["Așteaptă 1,8 s și afișează scorul"]
 ```
 
 <details>
-<summary><strong>Legendă — Redarea cărților în Rentz</strong></summary>
+<summary><strong>Legendă — Ce poate schimba un cadru</strong></summary>
 
-- Shell-ul trimite mutarea legată de revizie. Săgețile întrerupte întorc cadre în ordine, cu informația publică și mâna proprie.
-- Shell-ul marchează locul activ, așteaptă un cadru plus 550 ms și afișează următoarea carte AI. La final, tabla rămâne 1,8 s înaintea scorului confirmat.
+- **Validare** — cere locul activ corect și exact o carte publică nouă. Mutarea umană scoate aceeași carte din mâna vizibilă, mutarea adversă păstrează mâna, iar colecțiile de mâini private sunt refuzate.
+- **Redare** — feedback-ul comun ridică întâi cartea aleasă. La ture automate, afișează actorul înainte să aștepți 550 ms și să aplici cadrul următor.
+- **Sosire** — păstrează secvența finală și totalurile precedente în timp ce afișezi câștigătorul și numărul cărților neplasate. Marcajul AutoPlay rămâne vizibil și dezactivat până la scor.
 
 </details>
+
+Marcajele cărților legale vin din motor și rămân vizibile în AutoPlay, când atingerea este dezactivată. Secvența ocupă banda liberă dintre ancorele fixe la 3–6 locuri și măsoară `clientWidth/clientHeight` înaintea scalării scenei. [Adaptorul DOM](pages/web/rentz-ui.mjs) · [Controalele redării](pages/verify-rentz-ui.mjs) · [Integrarea nativă](../docs/rentz/adapters/ATF_UiIntegration.md#decontarea-unei-secvențe-rentz)
 
 ## Contractul de compatibilitate cu APK-ul
 
@@ -125,55 +146,35 @@ sequenceDiagram
 
 ### Levatele folosesc animația comună
 
-Pentru toate sub-jocurile cu levate, `RentzTable` proiectează fiecare carte acceptată într-un `PlayStep`, inclusiv cartea proprie. Rendererul comun `playCards` marchează actorul, depune cărțile în ordinea jocului și păstrează masa completă până la colectare. Mutarea manuală este imediată; o mutare automată păstrează ritmul `TurnPacing`.
+`RentzTable` proiectează un `PlayStep` pentru fiecare carte acceptată în levată, inclusiv cartea proprie. Toate cele șapte contracte cu levate folosesc același renderer.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Afișarea și colectarea levatei
-    accDescr: O levată completă păstrează cărțile cu fața în sus înainte de colectarea la câștigător. Urmează altă levată sau scorul confirmat.
-    A[Actor marcat] -->|depune| B[O carte depusă]
-    B -->|verifică| C{Levată completă?}
-    C -->|Nu| A
-    C -->|Da| D[Toate fețele vizibile: 1.000 ms]
-    D -->|colectează| E[Colectare la câștigător: 500 ms]
-    E -->|continuă| F[Levată nouă sau punctaj]
+    accTitle: Încheierea levatei înainte de avansarea mesei
+    accDescr: Levata completă rămâne vizibilă 1.000 ms și apoi se deplasează în 500 ms la câștigător. Levada următoare sau scorul apar după colectare.
+    CARD["Actor și carte acceptată"] -->|depune| TRICK{"Levată completă?"}
+    TRICK -->|nu| CARD
+    TRICK -->|da| HOLD["Păstrează fețele vizibile 1.000 ms"]
+    HOLD -->|colectează în 500 ms| COLLECT["Deplasează spre câștigător"]
+    COLLECT -->|încheie| NEXT["Levată nouă sau scor confirmat"]
 ```
 
 <details>
-<summary><strong>Legendă — Afișarea și colectarea levatei</strong></summary>
+<summary><strong>Legendă — Ce așteaptă rendererul</strong></summary>
 
-- Duratele provin din `TrickCollectionMotion`, aceeași bibliotecă folosită de Android.
-- Secvența Rentz rămâne distinctă: păstrează șirurile pe masă și folosește sosirea finală, fără colectare de levate.
+- **Ritm** — o carte jucată manual apare imediat. Turele automatizate folosesc întârzierea `TurnPacing`, iar fereastra de colectare vine din `TrickCollectionMotion`.
+- **Colectare** — rendererul comun pornește din dreptunghiul fiecărei cărți și țintește locul câștigătorului. Mișcarea redusă încheie tot etapa de colectare înaintea scorului.
+- **Probe** — componentele cu ceas controlat acoperă ordinea, câștigătorul și tranzițiile exacte la 3–6 locuri. Rularea în browser verifică acele cărți și scorul vizibil în pagina construită.
 
 </details>
 
-Componentele verifică ordinea evenimentelor, toate pozițiile jucătorului propriu, câștigătorul și temporizarea la 3–6 locuri. Testul cu ceas și DOM simulat execută funcția comună extrasă din pachet, inclusiv cu mișcare redusă; numai finalizarea colectării permite golirea mesei. Proba MCP confirmă fețele și tabelul realmente randate.
-
-| Strat | Verifică fără emulator | Ce protejează |
+| Strat | Ce verificăm | Dovezi |
 |---|---|---|
-| Componente JVM | Validarea configurării comune; 3–6 jucători și Normal/Greu; reguli, acțiuni legale, treceri automate, rezultate și istoric; profil, realizări și checkpoint; contractele de nume și punctaj; ordinea snapshot-urilor Rentz și cele 550 ms după primul cadru al locului activ, comparate cu biblioteca UI Android fixată | Motorul, regulile și ritmul de decizie rămân aliniate cu APK-ul, iar proiecția WEB nu schimbă rezultatul sesiunii |
-| Paritate cu biblioteca APK | NFC, limita de zece puncte Unicode, intrări valide/invalide și lista deterministă de adversari, comparate cu JAR-ul `card-table-names`; profilul TeaVM verifică și zece litere Unicode din afara planului de bază, apoi respinge a unsprezecea; normalizarea se compară cu sursa Android `DisplayName` | Shim-urile necesare TeaVM nu schimbă contractul de profil Android |
-| Componente pentru API-ul TeaVM și adaptorul DOM | Pornire pentru 3–6 locuri și Normal/Greu; cărți ascunse până la dezvăluire; alegerea Rentz; ancora de deschidere pentru fiecare dimensiune de masă; mutări legale; o mână Rentz completă; cadrele reale ale motorului trec prin adaptorul DOM cu randare mock; placa finală coincide cu starea confirmată; sosirea Rentz înaintea scorului; punctaj, progres, reluare și următoarea mână | Motorul compilat și secvența WEB reală respectă contractele APK fără DOM sau emulator |
-| Componente DOM și transport local | Validarea atomică a tuturor snapshot-urilor; identitatea cărții mutate din mână pe secvență; mâna neschimbată la mutările adverse; locul activ înaintea întârzierii; acțiunile legale din mână identice cu sloturile legale din secvență înainte și după `auto-step`; evidențierea legală în mod manual și automat; bifa „Joc automat” prezentă la fiecare cadru; geometria centrului la 3–6 locuri; selectorul și antetul contractului selectat; sosirea Rentz de 1,8 secunde și revenirea la scor | Un payload inconsistent nu poate produce randare parțială; cardurile legale rămân marcate când automatizarea oprește atingerea, iar checkbox-ul nu clipește în redare; spațiul la patru locuri crește fără să schimbe ancorele comune; shell-ul nu afișează panoul Whist „Atu” |
-| Verificare în browser MCP | Patru locuri, Greu, Rentz complet și încă un sub-joc complet; Δ:/Σ: în rezultat și istoricul ambelor mâini; cumul pe fiecare loc, reluare prin reîncărcare și cărți depuse pe ecran compact și înalt | Integrarea dintre controalele reale, browser, worker, persistență și artefactele construite |
-
-- Build-ul verifică hash-urile JAR-urilor comune fixate.
-- Testul `hand-presentation.mjs` din pachetul de teste comun este rulat cu setup-ul Rentz: verifică hint-ul pentru o atingere greșită, ridicarea cărții legale, anularea și aplicarea unică a mutării, fără browser sau emulator.
-- Build-ul execută și contractele comune de meniu și tipografie, comparația AAR–TeaVM a mesei și testele modulului comun AutoPlay. Mock-urile înlocuiesc numai măsurarea DOM și așteptarea; geometria și programatorul rămân cele livrate de bibliotecă.
-
-- Aceste verificări înlocuiesc verificările de logică, stare, alegeri AI, scor, istoric, profil și realizări care altfel ar fi repetate prin emulator.
-- Se folosesc aceleași surse de motor, aceleași comenzi `GameSession` și același JAR nativ de nume ca bază de comparație; testele nu simulează sau injectează rezultatele partidei.
-
-- La o acțiune Rentz, adaptorul trimite snapshot-uri publice pentru cartea umană și fiecare carte AI din acel răspuns.
-- Shell-ul redă fiecare pas în ordinea jocului, iar antetul folosește cele două rânduri Android — progresul mâinii și contractul ales — fără titlu duplicat sau panou de atu.
-- Bifa de joc automat rămâne vizibilă și în cadrele intermediare, inclusiv când următorul actor este un adversar; în scurta pauză de sosire rămâne vizibilă, dar este dezactivată.
-- La sosirea terminală automatizarea se oprește pentru a păstra vizibil scorul. La încheiere, adaptorul păstrează ultimul snapshot cu secvența completă pe masă, prezintă sosirea timp de 1,8 secunde, apoi afișează scorul confirmat.
-- Playback-ul este tranzitoriu și nu intră în checkpoint sau profil; reluarea unei partide terminate afișează direct scorul.
-
-- Rămân dependente de un dispozitiv Android numai proprietățile platformei native: instalarea APK-ului, lifecycle-ul și restaurarea prin sistemul Android, inset-urile și fonturile furnizorului, gesturile tactile reale și performanța pe hardware.
-- Ele nu sunt criterii pentru validarea logicii jocului în browser.
-- Pagina WEB se califică separat prin testele de browser și prin publicarea reală.
+| Adaptor JVM | Rulează endpoint-ul Java compilat și sesiunea comună la 3–6 locuri. Verifică revizia, acțiunile legale, realizările și reluarea. | Comparațiile componentelor și contractul comun de viewport. |
+| Reper nativ | Compară normalizarea numelor, măsurătorile mesei, mișcarea și tipografia cu artefactele Android fixate. | Paritatea numelor în Java și fixture-urile de geometrie și prezentare extrase din AAR. |
+| Pages compilat | Rulează motorul TeaVM generat și rendererul livrat. Verifică marcajele legale, refuzul cadrelor, persistența și împachetarea. | Mock-uri Node pentru DOM și ceas, plus componente Chromium pentru meniu, istoric și acțiunile scorului. |
+| Acceptanță WEB | Folosește controalele paginii, încheie ambele tipuri de contract și reîncarcă pagina. | Capturile și checkpoint-urile originale din pagina construită și browserul folosit. |
+| Acceptanță Android | Verifică separat instalarea, repornirea, fonturile și marginile native, gesturile și mișcarea pe hardware. | Recipisa dispozitivului pentru APK și configurația observată. |
 
 ## Compilare și verificări locale
 
@@ -190,6 +191,29 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 `Test-RentzBrowserComponents.ps1` rulează testele JVM ale adaptorului și ale sesiunii comune, apoi extrage runtime-ul și testul versionate și rulează cazurile de viewport din JAR-ul de teste adoptat. Build-ul WEB rulează, în ordine, testele JVM ale endpoint-ului, comparația cu biblioteca APK, compilarea TeaVM, verificările Node asupra motorului generat și verificările DOM. O eroare la oricare strat oprește build-ul.
 
 ### Acceptanța WEB prin browser MCP
+
+Folosește pagina construită și controalele publice pentru acceptanța completă. Consemnează ediția sau preview-ul care a produs dovezile.
+
+```mermaid
+flowchart LR
+    accTitle: Calificarea unui traseu WEB cu contracte diferite
+    accDescr: Confirmă o mână Rentz și continuă până la confirmarea unui alt contract. Recitește istoricul după reîncărcarea aceleiași origini în browser.
+    RENTZ["Încheie Rentz și verifică scorul"] -->|pornește mâna următoare| HAND{"Contract diferit confirmat?"}
+    HAND -->|nu| NEXT["Continuă prin controale"]
+    NEXT -->|verifică următorul scor| HAND
+    HAND -->|da| RESTORE{"Istoric identic după reîncărcare?"}
+    RESTORE -->|nu| FAIL["Păstrează dovada eșecului"]
+    RESTORE -->|da| PASS["Consemnează domeniul calificat"]
+```
+
+<details>
+<summary><strong>Legendă — Ce acoperă dovada din browser</strong></summary>
+
+- **Rulare** — folosește patru locuri și dificultatea Greu. AI-ul poate alege din nou Rentz, iar o repetare legală lasă deschisă condiția de contracte diferite.
+- **Reluare** — confruntă identitatea mâinii, `Δ:` și `Σ:` din rezultat și toate rândurile confirmate înainte și după reîncărcare. Măsoară cărțile depuse în masa vizibilă, fără DOM-ul pregătit în fundal.
+- **Dovezi** — păstrează octeții originali ai checkpoint-urilor și imaginilor și publică verificările evaluate. Rulările locale, publice și mobile au fiecare identitatea lor.
+
+</details>
 
 [Fluxul reutilizabil](tests/rentz-web-flow.mjs) primește TAB-ul MCP și un callback care salvează captura JPEG originală și checkpoint-ul în directorul extern al rulării. Comenzile trec numai prin controalele publice. Scriptul nu injectează distribuiri, scoruri sau rezultate.
 
@@ -224,9 +248,9 @@ $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 
 ## Publicare
 
-Workflow-ul `.github/workflows/rentz-pages.yml` publică pachetul static din `main` numai după ce trec testele JVM native și verificările adaptorului și ale motorului compilat. Profilul și reluarea rămân în `localStorage`, pe dispozitivul browserului; pagina nu trimite datele într-un serviciu extern.
+[Workflow-ul Pages](../.github/workflows/rentz-pages.yml) rulează pentru modificările urmărite pe `main`. Califică JVM și pachetul browser compilat înainte să încarce artefactul static și să îl publice.
 
-README-ul principal oferă legătura către pagina publicată. Calificarea publică cere verificarea anonimă a acelei adrese. Un build local sau un URL de preview nu este adresă publică de joc.
+[README-ul principal](../README.md) trimite la jocul public. Păstrează verificarea anonimă a URL-ului public și dovezile din build-ul local sau preview la edițiile lor.
 
 ## Surse
 

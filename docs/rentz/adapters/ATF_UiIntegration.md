@@ -6,35 +6,29 @@ Whist publică nucleul Android ca AAR și shell-ul Web ca JAR. Ambele folosesc c
 
 ## Frontiera consumatorului
 
-Scorul detaliat are un singur prezentator de produs: `RentzScoreDetails`.
-
-| Frontieră | Contract |
-|---|---|
-| Intrări | Rezultatul confirmat, numele în ordinea locurilor și textele RO/EN. |
-| Proiecție | Rânduri imuabile cu identitatea locului, ordinea de sosire, Δ:/Σ: și contribuțiile exacte. |
-| Adaptoare | Android creează widgeturile derulabile; WEB furnizează `BrowserGame.ScoreDetails`. |
-| Istoric | Antetele Δ și Σ rămân fără două puncte. |
+Ambele platforme citesc rezultatele confirmate de motor. Rentz alege proiecția și etichetele, iar fiecare platformă furnizează controalele proprii.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: O singură proiecție a scorului pentru Android și Web
-    accDescr: Ambele adaptoare primesc rândurile confirmate din Rentz. Widgeturile Android și shell-ul Web le prezintă separat.
-    SCORE["Rânduri scor"] -->|alimentează| ANDROID["UI Android"]
-    SCORE -->|alimentează| WEB["Shell Web"]
+    accTitle: Alegerea proiecției scorului
+    accDescr: Jucătorul poate deschide istoricul înaintea primei mâini punctate. Detaliile cer un rezultat confirmat și folosesc aceeași proiecție pe ambele platforme.
+    DATA["Rezultate confirmate"] -->|selectează vederea cerută| KIND{"Ce afișare de scor?"}
+    KIND -->|istoric| HISTORY["Rânduri confirmate sau istoric gol"]
+    KIND -->|detaliul mâinii| DETAILS["RentzScoreDetails"]
+    HISTORY -->|adaptează| RENDER["Widgeturi Android sau shell WEB"]
+    DETAILS -->|adaptează| RENDER
 ```
 
 <details>
-<summary><strong>Legendă — O singură proiecție a scorului pentru Android și Web</strong></summary>
+<summary><strong>Legendă — De la rezultatul motorului la ecran</strong></summary>
 
-- Motorul deține faptele confirmate; prezentatorul deține conținutul specific Rentz.
-- Adaptoarele primesc aceleași rânduri. Săgețile descriu fluxul datelor, nu o conversie între widgeturi Android și DOM.
-
-- `RentzScoreContent` furnizează valorile confirmate. `RentzHandDetails` și `RentzTable` adaptează proiecția `RentzScoreDetails` pentru rendererul propriu.
+- **Fapte** — motorul deține deltele, totalurile și contribuțiile. Identitatea locului se păstrează chiar dacă numele afișate sunt identice.
+- **Istoric** — modelul portabil conține rândurile confirmate și folosește antetele compacte `Δ` și `Σ`. Mâna aflată în joc rămâne în afara istoricului.
+- **Detalii** — folosesc mâna decontată, numele locurilor și textele localizate. Proiecția comună furnizează rânduri imuabile, ordinea de sosire și contribuțiile cu `Δ:` și `Σ:` în ambele adaptoare.
 
 </details>
 
-Adaptoarele nu recalculează puncte, premii sau clasamente. Probele de componentă confruntă rândurile cu motorul pentru toate contractele și mesele de 3–6 jucători, inclusiv nume identice, contribuții negative, limbi diferite și ordine de sosire. Contractele bibliotecii acoperă separat geometria pe rezoluții; identitatea conținutului nu demonstrează singură randarea nativă. [Prezentator](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
+Oracolul de componentă acoperă toate contractele la 3–6 locuri, cu valori semnate, nume identice și ambele limbi. [Prezentatorul](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Componentele scorului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
 
 | Intrare comună | Responsabilitatea Rentz |
 |---|---|
@@ -52,11 +46,29 @@ Manifestul Rentz adoptă `CardTableTheme`; J4 păstrează aliasul echivalent `Ap
 
 ## Admiterea bibliotecilor de produs
 
-1. Citiți coordonatele și amprentele din [proveniența bibliotecilor UI](../../../rentz-lab-app/ui-library/provenance.json) și confruntați-le cu [declarațiile Gradle](../../../rentz-lab-app/app/build.gradle).
-2. Confruntați AAR, JAR, POM, metadata, surse și SHA-256. Păstrați dependențele declarate și compatibilitatea bibliotecii `minSdk 24` cu aplicația `minSdk 26`.
-3. Folosiți o copie în [workspace-ul înregistrat](../delivery/ATF_Infrastructure.md), fără build sau probe în sursa activă ori TEMP-ul Windows.
-4. În copia tehnică, declarați repository-ul și dependența de mai jos; rulați componentele JVM și construiți APK-ul pentru verificarea D8/manifest.
-5. Păstrați separat dovada admiterii de acceptanța meniului și mesei reale; un tip disponibil în classpath nu demonstrează randarea widgetului.
+Admiterea binarului și verificarea comportamentului au probe distincte. Pornește de la coordonatele folosite de build-ul Android și de la proveniența producătorului.
+
+```mermaid
+flowchart LR
+    accTitle: Admiterea dependențelor UI de produs
+    accDescr: Mai întâi se verifică proveniența și compatibilitatea. Testele JVM și build-ul APK califică integrarea, iar acceptanța Android sau WEB acoperă comportamentul afectat.
+    INPUT["AAR, JAR și metadate fixate"] -->|confruntă| MATCH{"Identitate și SDK compatibile?"}
+    MATCH -->|nu| STOP["Refuză adopția"]
+    MATCH -->|da| BUILD{"Trec porțile JVM și APK?"}
+    BUILD -->|nu| STOP
+    BUILD -->|da| PROOF["Califică pe platformă"]
+```
+
+<details>
+<summary><strong>Legendă — Ce stabilește fiecare poartă</strong></summary>
+
+- **Identitate** — confruntă coordonatele declarate, arhivele de surse, metadatele Maven și SHA-256. Biblioteca Android cu `minSdk 24` este compatibilă cu aplicația care cere `minSdk 26`.
+- **Build** — folosește o copie fixată în workspace-ul înregistrat și păstrează probele în exterior. Componentele JVM exercită adaptoarele, iar compilarea APK verifică intrările reale pentru D8 și manifest.
+- **Acceptanță** — confirmă interacțiunea pe platforma vizată, cu dovezile ei. Versiunea și amprenta bibliotecii rămân asociate build-ului.
+
+</details>
+
+[Proveniența bibliotecilor UI](../../../rentz-lab-app/ui-library/provenance.json) · [Declarațiile Gradle active](../../../rentz-lab-app/app/build.gradle) · [Workspace-ul înregistrat](../delivery/ATF_Infrastructure.md)
 
 Fragmentul activ pentru `dependencyResolutionManagement.repositories` izolează dependența de produs:
 
@@ -158,13 +170,27 @@ Proba `-RentzCardMarksOnly` verifică pe emulator acțiunile accesibile și culo
 
 ### Schimbarea contractului la masă
 
-- Indicatorul de tură rezervă înaintea poziționării înălțimea maximă măsurată a etichetelor Alege, Joacă și Pasează, în limba și la scara textului curente. Schimbarea numărului de rânduri nu mută chenarele.
-- Meniul comun păstrează accesul direct la istoricul scorului, apoi acțiunile specifice fazei; oprirea AutoPlay rămâne disponibilă numai când automatizarea este activă. Construirea meniului nu execută nicio comandă.
-- Alegerea sub-jocului și jocul păstrează aceleași dreptunghiuri ale locurilor pentru același ecran. Masa măsoară locurile o singură dată pe cadru, apoi adaptează comenzile de alegere, secvența sau levata la banda rămasă. Indicatorul Alege, Joacă sau Pasează arată actorul curent deasupra chenarului.
-- Rendererul WEB păstrează elementul chenarului pentru fiecare identitate de loc la trecerea AI → jucător. Pregătește noul conținut separat, apoi aplică geometria măsurată, faptele și actorul într-un singur commit; redimensionarea rămâne permisă, iar o masă incompatibilă primește elemente noi.
-- Pe un ecran scund, levata reduce mai întâi distanța dintre rânduri și păstrează ordinea cărților. Bugetul se verifică în pixeli, cu aceeași rotunjire separată a poziției și a înălțimii ultimului rând ca la randarea Android.
-- Masa și ecranul de punctaj afișează progresul `Mâna x/y` pe primul rând și contractul pe rândul următor. Marcajul `×2` rămâne lângă contract.
-- Adaptorul browser folosește aceleași două rânduri după selectarea sub-jocului; ascunde titlul duplicat și panoul de atu din shell-ul comun Whist. Selectorul WEB păstrează numele de contract RO/EN din motor.
+Rezervă spațiul etichetei locului activ înaintea poziționării mesei. La același viewport și aceeași scară de font, alegerea și jocul folosesc aceleași dreptunghiuri ale locurilor.
+
+```mermaid
+flowchart LR
+    accTitle: Așezarea contractului în masa măsurată
+    accDescr: Ancorele se măsoară o dată pentru cadru. Selectorul, secvența și levata folosesc banda centrală disponibilă.
+    SIZE["Viewport și înălțimea etichetelor"] -->|măsoară o dată| SEATS["Ancore fixe pentru cadru"]
+    SEATS -->|alocă banda rămasă| MODE{"Ce afișăm?"}
+    MODE -->|alegere| CHOICE["Selectorul contractului"]
+    MODE -->|Rentz| ROWS["Patru șiruri de secvență"]
+    MODE -->|levate| TRICK["Sloturi comune"]
+```
+
+<details>
+<summary><strong>Legendă — Ce se schimbă între cadre</strong></summary>
+
+- **Măsurare** — rezervă înălțimea maximă pentru Alege, Joacă și Pasează în limba și la scara curentă. Pe un ecran scund redu întâi spațiul dintre rândurile levatei și rotunjește separat poziția și înălțimea ultimului rând.
+- **Afișare WEB** — pregătește masa nouă și geometria înainte să le expui. Păstrează elementele locurilor după identitate între cadre compatibile și recalculează geometria la redimensionare.
+- **Antet și meniu** — pune progresul mâinii deasupra contractului și păstrează `×2` lângă el. Browserul ascunde titlul duplicat și panoul de atu, iar meniul cu istoricul primul afișează rutele și oprirea condiționată a AutoPlay fără să le execute.
+
+</details>
 
 Componentele verifică geometria pe dimensiuni controlate și premiile pe locuri. Mock-urile refuză suprapunerea chenarelor, un marcaj atribuit altui actor și un clasament cu locuri duplicate sau străine. [Geometrie](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Punctaj](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) · [Mock-uri](../../../atf-tests/tools/test-ui-selectors.ps1)
 
@@ -172,12 +198,12 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 
 ### Decontarea unei secvențe Rentz
 
-- Actorul automat primește un cadru propriu înaintea întârzierii de 550 ms. Logul APK-ului izolat leagă cadrul, pornirea și revizia comenzii confirmate. [Ciclul de viață](../game/ATF_Lifecycle.md)
-- În WEB, aceeași acțiune produce snapshot-uri publice înainte și după fiecare carte. Înainte de randare, adaptorul validează întregul lot: actorul corespunde locului activ, fiecare pas adaugă exact o carte unică, cartea umană pleacă din mâna proprie în aceeași tranziție, iar mutările adverse păstrează mâna umană. Payload-ul nu poate conține mâini adverse; orice abatere respinge lotul înainte de prima randare, fără stare parțială. Pentru AI, indicatorul locului precedă intervalul de 550 ms, iar bifa „Joc automat” rămâne vizibilă prin păstrarea acțiunii-marker din starea anterioară; în pauza de sosire rămâne vizibilă, dar dezactivată. La patru jucători, secvența folosește banda liberă calculată din planul comun; ancorele locurilor nu se modifică. La ultima carte, snapshot-ul final rămâne vizibil pe durata sosirii de 1,8 secunde, apoi apare scorul. Componentele verifică ordinea, sloturile, checkbox-ul, geometria compactă, durata și lipsa mâinilor adverse înainte de orice verificare în browser.
-- La terminare, cadrul sosirii prezintă câștigătorul și totalul public al cărților neplasate. Fereastra de 1,8 secunde începe la prima randare. Chenarele păstrează totalurile anterioare până la scor.
-- Tabla terminală păstrează cărțile jucate și sloturile libere. În zona suprapusă, indicele lizibil se termină la marginea următoarei cărți jucate.
-- Continuarea „Next hand” rămâne ușor de atins, dar nu mai domină banda Rentz: ținta păstrează 48 dp, umplerea vizuală este retrasă fin pe verticală și orizontală, iar lățimea este plafonată la 220 dp. Componenta verifică profilurile uzuale și mesele de 3–6 locuri; proba nativă confirmă dimensiunile efective pe ecran compact.
-- Ecranul de punctaj afișează mâna confirmată. Revenirea la tablă păstrează revizia și continuarea. [Proba Android](ATF_Android.md#livrabile-și-limite)
+Android afișează fiecare actor automat înaintea întârzierii de 550 ms. Logul APK-ului izolat leagă cadrul, pornirea turei și revizia salvată.
+
+- Cadrul sosirii păstrează totalurile anterioare și arată timp de 1,8 s de la prima randare câștigătorul și numărul cărților neplasate. Tabla terminală păstrează cărțile depuse și sloturile libere, iar indicele lizibil se oprește la următoarea carte suprapusă.
+- Scorul folosește mâna confirmată. Mâna următoare păstrează ținta de 48 dp și lățimea maximă de 220 dp, iar revenirea la masă păstrează revizia și continuarea.
+
+[Ciclul de viață](../game/ATF_Lifecycle.md) · [Proba Android](ATF_Android.md#livrabile-și-limite) · [Admiterea redării WEB](../../../atf-ui-browser/README.md#rentz-playback)
 
 ## Decizia cadrului mesei Android
 
@@ -281,13 +307,27 @@ Grila măsoară lățimile, aliniază subcoloanele și păstrează fixă coloana
 | Adaptoare | Android păstrează ID-urile și callback-ul mâinii; WEB traduce aceleași modele în protocolul rendererului comun. |
 | Calificare | Componentele Android verifică octeții încărcați din AAR; componentele ATF compară separat amprentele modelelor portabile din receipt-urile Android și WEB. |
 
-| Situație | Comportament |
-|---|---|
-| Lățime disponibilă | Textul se măsoară cu fontul Android activ. Coloana mâinii ocupă cel mult 40% din grilă, iar numele și descrierea mâinii se pot împărți pe rânduri. |
-| Mai mulți jucători decât încap | Antetul și scorurile derulează la aceeași poziție orizontală. Coloana mâinii rămâne vizibilă. |
-| Istoric înalt | Un singur viewport vertical mută simultan descrierile mâinilor și scorurile. Antetul și legenda păstrează poziția. |
-| Înălțime foarte mică | Când antetul și legenda nu lasă loc pentru primul rând complet, conținutul dialogului derulează vertical în întregime. |
-| Istoric gol sau mână în curs | Se afișează numai rezultatele confirmate. Istoricul gol are un mesaj explicit. |
+Măsoară istoricul confirmat în fereastra și cu fontul curent. Înălțimea decide ce derulează vertical, iar lățimea stabilește derularea orizontală sincronizată.
+
+```mermaid
+flowchart LR
+    accTitle: Alegerea derulării în istoric
+    accDescr: Istoricul gol afișează un mesaj. Când încape primul rând întreg, antetul și legenda rămân în afara derulării rândurilor. Altfel derulează întregul dialog.
+    INPUT["Istoric confirmat și fereastră măsurată"] -->|numără rândurile| ROWS{"Există rânduri confirmate?"}
+    ROWS -->|nu| EMPTY["Afișează istoricul gol"]
+    ROWS -->|da| FIT{"Încape primul rând întreg?"}
+    FIT -->|da| PIN["Fixează antetul și legenda"]
+    FIT -->|nu| SCROLL["Derulează întregul dialog"]
+```
+
+<details>
+<summary><strong>Legendă — Ce rămâne vizibil în timpul derulării</strong></summary>
+
+- **Lățime** — măsoară textul cu fontul activ și permite trecerea descrierii mâinii pe mai multe rânduri. Coloana fixă a mâinii ocupă cel mult 40% în grila Android, iar antetul scorurilor se deplasează orizontal împreună cu scorurile.
+- **Înălțime** — folosește un singur viewport vertical pentru scoruri și descrierile mâinilor când primul rând încape sub antet și legendă. O fereastră scundă derulează dialogul întreg, astfel încât ultimul rând să rămână accesibil.
+- **Probe** — componentele reiau până la 48 de mâini și verifică valorile pe locuri. Matricea nativă exercită ambele axe, ultimul rând și redimensionarea dialogului deschis.
+
+</details>
 
 - Testele de componentă confruntă lățimile și înălțimile și reconstruiesc toate cele 48 de mâini ale unei mese de șase din jurnalul canonic. Punctele provin din motor, iar oracolul adună separat deltele pe fiecare loc. [Componentele istoricului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/)
 - Extracția comună pentru istoric rămâne limitată la geometrie și stil neutru. Categoriile Rentz, modelul punctajului, legenda și descrierile accesibile rămân în adaptorul jocului; orice cod comun ulterior trebuie să accepte proiecții de date fără reguli de scor.
