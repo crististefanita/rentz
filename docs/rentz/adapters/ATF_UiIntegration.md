@@ -181,10 +181,30 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 
 ## Decizia cadrului mesei Android
 
-[Planul cadrului](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentation.java) citește faza confirmată, actorul, animația activă și disponibilitatea comenzilor. Randarea aplică planul și păstrează programarea după primul cadru vizibil.
+Scorul confirmat și cadrul vizibil au termene distincte. Prezentarea temporară are prioritate față de ecranul punctajului și față de programarea unei acțiuni automate.
 
-- Sosirea sau colectarea păstrează masa până la decontare. Reluarea mesei închise păstrează aceeași mână pentru inspecție.
-- Acțiunile din meniul mesei verifică din nou cadrul când sunt livrate. O selecție întârziată nu schimbă ruta unui cadru nou.
+```mermaid
+flowchart LR
+    accTitle: Decizia cadrului după o mutare confirmată
+    accDescr: Sosirea sau colectarea păstrează masa până la termen. După aceea, un rezultat confirmat deschide punctajul dacă jucătorul nu inspectează masa terminală.
+    STATE["Stare confirmată"] -->|proiectează| HOLD{"Prezentare activă?"}
+    HOLD -->|da| TABLE["Păstrează masa"]
+    TABLE -->|la termen| STATE
+    HOLD -->|nu| SCORE{"Arată punctajul?"}
+    SCORE -->|da| VIEW["Punctaj confirmat"]
+    SCORE -->|nu| PLAY["Masă sau revizuire"]
+```
+
+<details>
+<summary><strong>Legendă — Când se schimbă cadrul</strong></summary>
+
+- **Prezentare** — fereastra începe la primul cadru vizibil, durează 1.800 ms pentru sosirea Rentz și 1.500 ms pentru colectarea levatei. Redesenarea folosește timpul rămas, iar prezentarea nu adaugă comenzi de joc.
+- **Punctaj** — citește rezultatul confirmat folosit de istoric. Vizualizarea mesei terminale păstrează aceeași revizie, iar continuarea este disponibilă în `DEAL_END`.
+- **Acțiune** — pentru o tură automată, cadrul vizibil precedă întârzierea, iar livrarea verifică din nou cadrul și starea ocupată. Comenzile de la masă folosesc un permis asociat generației și reviziei.
+
+</details>
+
+[Activitatea Android](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/MainActivity.java) · [Probele prezentării](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/TrickPreviewTest.java)
 
 ## Traseul minim de calificare
 
@@ -316,9 +336,40 @@ Ajutorul afișează grila pentru 3–6 jucători din profilul efectiv, verificat
 
 ### De la ultima levată la următorul sub-joc
 
+În traseul cu sub-jocuri consecutive, oracolul pornește de la mâna confirmată și cere dovada că a început exact mâna următoare.
+
+```mermaid
+flowchart LR
+    accTitle: Confirmarea mâinii următoare după o singură atingere
+    accDescr: După o singură atingere se acceptă doar ruta jocului cu revizie mai mare și mâna imediat următoare. Alegătorul se rezolvă înainte de admiterea fazei PLAY.
+    END["DEAL_END"] -->|atinge o dată| READ["Citește actorul"]
+    READ -->|confruntă| FRESH{"Revizie și mână corecte?"}
+    FRESH -->|nu| FAIL["Refuz cu diagnostic"]
+    FRESH -->|da| PHASE{"Faza PLAY?"}
+    PHASE -->|da| ACCEPT["Confirmă mâna"]
+    PHASE -->|nu| CHOOSE{"CHOOSE în buget?"}
+    CHOOSE -->|da, rezolvă alegerea| READ
+    CHOOSE -->|nu| FAIL
+```
+
+<details>
+<summary><strong>Legendă — Ce acceptă oracolul de continuare</strong></summary>
+
+- **Intrare** — `Start-RentzNextDeal` cere `DEAL_END`. Reia citirea după o singură atingere pe continuare și așteaptă `GAME`, fără stare ocupată, cu revizie strict mai mare și număr de mână incrementat cu unu.
+- **Alegere** — pentru actorul uman, runnerul folosește selectorul, iar pentru un actor automat citește din nou proiecția. Fiecare iterație trebuie să avanseze revizia, iar limita de alegeri oprește scenariul blocat.
+- **Dovadă** — Android verifică schimbarea prin controalele vizibile. Replay-ul independent confruntă jurnalul și scorul, iar testele offline injectează actori blocați, revizii vechi și numere de mână greșite.
+
+</details>
+
+<details>
+<summary><strong>Detalii de colectare și restaurare</strong></summary>
+
 - Bugetul începe la primul desen al mesei: 1.000 ms pentru cărțile nemișcate și 500 ms pentru deplasare și estompare la câștigător. La o pornire rece, checkpoint-ul aflat exact la final de levată permite o singură reluare vizuală. O levată nouă începută păstrează cărțile ei; jurnalul nu primește comenzi pentru animație.
 - Un checkpoint deja punctat se deschide direct, fără o sarcină AI care să redeseneze masa. Termenul absolut este verificat și înainte de desen. Cărțile expirate dispar din masa curentă înainte de construirea paginii de punctaj.
 - Pe ferestre accelerate hardware cu scara implicită, Rentz programează mișcarea, micșorarea și estomparea pe rendererul Android, în aceeași fereastră de 1.500 ms. Cărțile ajung la câștigător înainte de estompare. Traseul software folosește animatorul comun.
+
+</details>
+
 - După colectarea ultimei levate, ecranul „Punctajul mâinii” preia contractul, multiplicatorul, **Δ:** și **Σ:** din același rezultat confirmat ca istoricul. Tabelul principal are un rând per jucător, trei coloane și text normal; contribuțiile și clasamentul final sunt disponibile în „Detalii de punctaj”. Jocul așteaptă acțiunea „Mâna următoare”; masa și istoricul rămân accesibile.
 - În alegerea normală, după dezvăluirea cărților, jucătorul poate cere o sugestie AI calculată pe opțiunile legale, cu profilul și dificultatea partidei. Alegerea oarbă nu afișează sugestii. O recomandare nu selectează și nu confirmă automat sub-jocul.
 - Separăm termenul exact verificat în componente de intervalul observabil în înregistrarea emulatorului. Extent păstrează și măsurătorile care ies din toleranță.

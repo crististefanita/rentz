@@ -10,19 +10,63 @@ Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de labora
 
 ## Admitere
 
-| Poartă | Contract |
-|---|---|
-| Surse | Copie temporară, identitate SHA-256 și verificarea modificărilor concurente. |
-| Componente | Motorul și sesiunea Android trec fără teste dezactivate. |
-| APK | SHA-256, certificat, pachet și versiune identificabile înainte de instalare. |
-| Resursă | Rezervare exclusivă atomică; fiecare comandă ADB verifică proprietarul. |
-| Date | Fișierele interne de sesiune sunt arhivate și confruntate înaintea testului și după restaurare; APK-ul preexistent trebuie identificat exact. |
-| Actualizare | Numai predecesor calificat, același certificat și date de sesiune goale. Alt binar sau o sesiune care cere migrare opresc actualizarea. |
-| Afișaj | Configurația inițială este citită și confruntată la închidere, fără redimensionare implicită. |
+Runnerul izolat pune rezervarea înaintea ADB și verifică starea inițială înaintea instalării. Închiderea compară starea restaurată chiar și după eșecul scenariului.
+
+```mermaid
+flowchart LR
+    accTitle: Admiterea și închiderea probei pe dispozitiv
+    accDescr: Un APK calificat intră în probă după rezervare și salvarea stării inițiale. Rezervarea se eliberează după restaurare și verificarea curățării.
+    BUILD["APK calificat"] -->|cere| LEASE{"Rezervare proprie?"}
+    LEASE -->|nu| STOP["Oprește proba"]
+    LEASE -->|da| BEFORE{"Stare inițială verificată?"}
+    BEFORE -->|da| RUN["Instalează și testează"]
+    BEFORE -->|nu| RESTORE["Închidere și verificare"]
+    RUN -->|la succes sau eșec| RESTORE
+    RESTORE -->|confirmă starea| RELEASE["Eliberează tokenul"]
+    RESTORE -->|găsește abatere| KEEP["Păstrează rezervarea"]
+```
+
+<details>
+<summary><strong>Legendă — Ce cere fiecare poartă</strong></summary>
+
+- **APK calificat** — snapshotul păstrează identitatea sursei și verifică modificările concurente. Dovada leagă testele de componente, pachetul, versiunea, certificatul și SHA-256 al binarului.
+- **Rezervare** — fiecare comandă ADB verifică proprietarul. Înainte de instalare se salvează sesiunea variantei de test, se identifică APK-ul preexistent și se citesc dimensiunea, densitatea și fontul.
+- **Închidere** — profilurile focalizate pot modifica explicit afișajul. Runnerul restaurează configurația și sandboxul, confruntă căile pachetelor protejate și eliberează numai tokenul propriu, dacă verificările de curățare trec.
+
+</details>
+
+Poarta de actualizare a produsului are propriul contract, cu predecesor calificat, același certificat și sesiune goală. [Fluxul de livrare](../delivery/ATF_Release.md)
 
 [Build-ul izolat](../../../scripts/build-rentz-android.ps1) se execută în afara surselor, cu SDK-ul și dependențele pregătite. Intrarea Gradle completă include `:game-core:test`, `:app:testDebugUnitTest` și `:app:assembleDebug`; intrarea `algorithm-build` rămâne disponibilă fără SDK.
 
 ## Acțiune și verificare
+
+O captură poate fi corectă tehnic și totuși să arate un ecran anterior. Modulul oracol admite cadrul înainte ca runnerul să evalueze comparațiile scenariului.
+
+```mermaid
+flowchart LR
+    accTitle: De la captura nativă la checkpointul scenariului
+    accDescr: Cadrul proaspăt care satisface condiția ecranului ajunge la verificator. Cadrele întârziate sau întrerupte se reîncearcă, iar expirarea oprește verificarea.
+    CAPTURE["Ierarhie și PNG"] -->|citește| VALID{"Cadru admis?"}
+    VALID -->|da| ASSERT["Evaluează comparațiile"]
+    VALID -->|nu| TIME{"Mai este timp?"}
+    TIME -->|da| CAPTURE
+    TIME -->|nu| FAIL["Eșec fără checkpoint"]
+    ASSERT -->|înregistrează| POINT["Dovadă și verdict"]
+```
+
+<details>
+<summary><strong>Legendă — Ce se păstrează la fiecare rezultat</strong></summary>
+
+- **Cadru admis** — ierarhia trebuie să fie proaspătă și, când scenariul cere o etichetă, să o conțină. O etichetă diferită declanșează recapturarea în bugetul aceluiași checkpoint.
+- **Recuperare** — dialogul System UI se tratează cu cel mult două acțiuni **Wait** identificate fără ambiguitate, urmate de o captură proaspătă. Epuizarea recuperării oprește scenariul cu `ANDROID_SYSTEM_UI_ANR` și păstrează dovezile încercărilor.
+- **Eroare de captură** — ierarhia nepregătită permite o nouă încercare. Celelalte erori de captură se propagă imediat.
+- **Comparații** — o aserțiune evaluată și eșuată păstrează checkpointul, valorile și verdictul. Dacă niciun cadru nu este admis, verificatorul scenariului rămâne neapelat și există numai dovezile disponibile ale încercărilor.
+- **Frontiere** — controalele native execută comenzile, iar `actor-view.json` sincronizează ruta și revizia. Decizia externă primește observația actorului, în timp ce auditul reia separat jurnalul privat.
+
+</details>
+
+Receipt-ul leagă runnerul, transportul și oracolul prin SHA-256. Testele offline verifică și istoricul indexat, inclusiv dublarea contractelor, paginile suprapuse și numărarea mâinilor confirmate. [Probe offline](../../../atf-tests/tools/test-ui-selectors.ps1) · [Alegerea probelor](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
 
 | Componentă | Responsabilitate |
 |---|---|
@@ -30,32 +74,7 @@ Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de labora
 | [Oracolul UI](../../../rentz-reference/tools/RentzUiOracle.psm1) | Așteaptă eticheta sau revizia cerută, alege controalele și respinge observația întârziată. Primește observații prin porturi care pot fi simulate offline. |
 | [Runnerul nativ](../../../atf-tests/tools/run-shared-ui-sanity.ps1) | Leagă acțiunile de porturile concrete și publică în Extent doar cadrul admis de oracol, cu comparațiile scenariului. |
 
-- O captură validă cu altă etichetă declanșează o nouă încercare. La expirarea bugetului, verificatorul scenariului rămâne neapelat, iar checkpoint-ul lipsește.
-- Receipt-ul nativ identifică prin SHA-256 runnerul, transportul și oracolul. Un modul schimbat blochează calificarea. [Porțile RAG](../delivery/ATF_Release.md)
-- Regresia offline verifică ierarhia întârziată, selecția controalelor, trecerea la mâna următoare și punctajul terminal. Aceeași funcție cere o singură apăsare, observații cu revizie crescătoare și mâna imediat următoare. Un actor blocat, o revizie veche sau un scor prematur opresc scenariul.
-- Comparația rândurilor indexate din istoric folosește aceeași funcție în probele offline și în traseul Android. Ea recunoaște contractele dublate, deduplică paginile suprapuse și numără doar contractele confirmate.
-- Receipt-ul runtime indică `productFixtures/ui-selectors/assertions.json` pentru comparațiile cu observații simulate. [Probele offline](../../../atf-tests/tools/test-ui-selectors.ps1) · [Alegerea probelor Android](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
-
-```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Observații și acțiuni native
-    accDescr: Jucătorul independent folosește observația permisă. Adaptorul ADB captează cadrul vizibil, iar oracolul reia separat jurnalul privat.
-    ORACLE["Reluare"] -->|așteaptă| AUDIT["Audit"]
-    DEVICE["Dispozitiv"] -->|observă| AUDIT
-```
-
-<details>
-<summary><strong>Legendă — Observații și acțiuni native</strong></summary>
-
-- Fișierul debug este numai citit pentru sincronizare și decizie.
-- Adaptorul nu injectează cărți, rezultate sau stări: noua partidă, alegerea sub-jocului și cărțile se comandă prin controale native.
-- Oracolul verifică tranziția așteptată prin reluarea jurnalului privat. Adaptorul nativ furnizează observația UI și PNG-ul original.
-- Funcția de decizie primește numai observația jucătorului.
-
-- Jucătorul independent propune o acțiune legală din observația debug permisă. ADB folosește controalele native și captează PNG-ul original.
-
-</details>
+`productFixtures/ui-selectors/assertions.json` păstrează comparațiile din observațiile simulate. [Porțile RAG](../delivery/ATF_Release.md) confruntă identitatea modulelor cu recipisa de execuție.
 
 ## Livrabile și limite
 

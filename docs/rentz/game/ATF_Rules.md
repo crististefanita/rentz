@@ -32,34 +32,62 @@ Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. 
 
 ## Alegerea și programul
 
-- Alegătorul selectează un sub-joc disponibil pentru el; selecția se consumă o singură dată.
-- Fiecare jucător alege fiecare sub-joc de bază o dată: partida modelată are `8 × jucători` mâini.
-- Alegătorul inițial este parametru; alegerea trece apoi circular la următorul loc, independent de câștigătorul levatelor.
-- Autorul declară că alegătorul deschide mâna. Eventualele excepții de deschidere Rentz, precum o carte impusă dintr-o anumită culoare, cer confirmare separată.
-- Alegerea pe nevăzute se angajează înaintea dezvăluirii; ulterior este refuzată fără consumarea sub-jocului.
-- Când alegătorului îi mai rămâne un singur sub-joc, alegerea pe nevăzute este refuzată chiar dacă mâna este încă ascunsă; alegerea obișnuită rămâne disponibilă.
+Alegătorul consumă un contract disponibil. Alegerea pe nevăzute adaugă două condiții înainte de înregistrarea comenzii.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Închiderea unei mâini o singură dată
-    accDescr: Mutările legale duc la punctaj. Alegătorul se schimbă doar cât mai există alegeri; altfel partida se încheie.
-    CHOOSE[Alegere] -->|angajează profilul| PLAY[Mutări legale]
-    PLAY -->|atinge condiția terminală| SCORE[Închidere și scor]
-    SCORE -->|mai sunt alegeri| NEXT[Următoarea mână]
-    NEXT -->|rotește alegătorul| CHOOSE
-    SCORE -->|alegeri epuizate| END[Partidă încheiată]
+    accTitle: Admiterea alegerii unui sub-joc
+    accDescr: Motorul verifică faza, alegătorul și disponibilitatea. Alegerea pe nevăzute mai cere o mână ascunsă și cel puțin două contracte rămase.
+    REQUEST["Comandă de alegere"] -->|verifică| OWNER{"Alegere disponibilă?"}
+    OWNER -->|nu| REFUSE["Refuz"]
+    OWNER -->|da| BLIND{"Pe nevăzute?"}
+    BLIND -->|nu| PLAY["Consumă și pornește"]
+    BLIND -->|da| HIDDEN{"Ascunsă, cu alternative?"}
+    HIDDEN -->|da| PLAY
+    HIDDEN -->|nu| REFUSE
 ```
 
 <details>
-<summary><strong>Legendă — Închiderea unei mâini o singură dată</strong></summary>
+<summary><strong>Legendă — Ce poate schimba alegerea</strong></summary>
 
-- Închiderea adaugă o singură înregistrare și un singur delta de scor.
-- Distribuirea următoare este comandă distinctă; observația terminală păstrează numărul mâinii încheiate, fără a inventa o mână suplimentară.
+- **Disponibilă** — faza trebuie să fie `CHOOSE`, comanda să vină de la alegător și contractul să mai fie disponibil acelui loc. Refuzul păstrează lista de contracte și evenimentele.
+- **Pe nevăzute** — dezvăluirea sau ultimul contract rămas refuză dublarea. În interfața Android, dezvăluirea deschide alegerea obișnuită.
+- **Pornește** — modelul începe mâna cu alegătorul. O eventuală excepție a aplicației originale privind cartea de deschidere cere confirmare proprie.
 
 </details>
 
+Partida are `8 × numărul de jucători` mâini, iar fiecare închidere adaugă o singură înregistrare cu delta și totalurile. `DEAL_END` păstrează mâna confirmată până la comanda „Mâna următoare”, care rotește alegătorul. `MATCH_END` închide programul.
+
+[Motorul partidei](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Testele frontierelor](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java)
+
 ## Sub-jocurile cu levate
+
+```mermaid
+flowchart LR
+    accTitle: De la carte legală la punctarea levatei
+    accDescr: Cartea urmează culoarea cerută când este posibil. Abia levata completă stabilește capturatorul, punctele și eventuala închidere a mâinii.
+    PLAY["Carte la tură"] -->|verifică| LEGAL{"Carte legală?"}
+    LEGAL -->|nu| REFUSE["Refuz"]
+    LEGAL -->|da| FULL{"Levată completă?"}
+    FULL -->|nu| NEXT["Următorul loc"]
+    FULL -->|da| SCORE["Capturator și puncte"]
+    SCORE -->|verifică| FINISH{"Condiție terminală?"}
+    FINISH -->|da| CLOSE["Închide mâna"]
+    FINISH -->|nu| LEAD["Capturatorul deschide"]
+```
+
+<details>
+<summary><strong>Legendă — Ce decide ultima carte</strong></summary>
+
+- **Legalitate** — dacă actorul are culoarea cerută, trebuie să o urmeze. Altfel poate arunca orice carte din mână, iar numai culoarea cerută participă la calculul câștigătorului.
+- **Capturator** — rangul maxim din culoarea cerută ia toate cărțile levatei. În Totale, Q♦ contribuie ca damă și caro, iar K♥ contribuie separat, pe lângă penalizarea levatei.
+- **Închidere** — verifică ținta după punctarea levatei complete. Cărțile rămase sunt păstrate în mâini, iar reluarea unui jurnal mai vechi menține politica sa pentru Dame și Carouri.
+
+</details>
+
+[Legalitate și capturator](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/TrickRules.java)
+
+Modelul aplică regulile instrucțiunilor pentru culoarea cerută și capturator. Nu include atu, licitație de levate sau tăiere obligatorie din Whistul românesc.
 
 | Sub-joc | Obiectiv și punctare | Închiderea modelată |
 |---|---|---|
@@ -71,28 +99,38 @@ flowchart LR
 | Whist | Câștigă levate; fiecare aduce recompensa configurată. | După cele opt levate. |
 | Zece de treflă | Capturează 10♣ pentru recompensa configurată. | După levata cu 10♣, conform instrucțiunii din APK. |
 
-- Într-o partidă nouă, punctarea levatei decisive închide contractul cu țintă fixă. Cărțile rămase în mâini nu generează levate.
-- Jurnalele mai vechi păstrează regula anterioară pentru Dame și Carouri, astfel încât comenzile și scorurile lor să poată fi reluate.
-
-Instrucțiunile declară urmarea obligatorie a culorii cerute și câștigul rangului maxim din acea culoare. În lipsa culorii se poate arunca orice altă carte; **nu există atu, licitație de levate sau tăiere obligatorie preluată din Whistul românesc**.
-
-O carte de altă culoare poate contribui la penalizare, dar nu câștigă levata. În Totale, Q♦ contribuie ca damă și ca diamant; K♥ contribuie separat, împreună cu penalizarea levatei.
-
 ## Rentz: secvențe fără levate
 
-Fiecare culoare are un șir propriu, deschis la rangul mesei din tabel în jocurile noi. Apoi se poate pune numai vecinul imediat inferior sau superior al intervalului deja deschis. Sesiunile salvate cu regula J păstrează valetul la reluare.
+Fiecare culoare pornește la rangul de deschidere al mesei și se extinde cu un singur rang la unul dintre capete. După o carte acceptată, sosirea și condiția de final au prioritate față de efectul rangului.
 
-| Situație | Efect în model |
-|---|---|
-| Culoare nedeschisă | Numai rangul de deschidere este permis. |
-| Șir existent | Se extinde cu un rang la un singur capăt. |
-| Carte deja pusă sau sub rangul minim | Refuz, fără schimbarea tablei. |
-| Există carte legală | Pasul voluntar este refuzat. |
-| Nu există carte legală | Pas; tura trece la următorul eligibil. |
-| As și cărți rămase | Același actor primește tura; poate ajunge la pas dacă nu are continuare. |
-| Carte minimă | Următorul actor eligibil este sărit exact o dată. |
-| Mână golită | Se atribuie locul de sosire; actorul iese din rotație. |
-| Toți în afară de unul au terminat | Se punctează în ordinea sosirii. Ultimul loc primește singurul zero. |
+```mermaid
+flowchart LR
+    accTitle: Pas, sosire și efectul rangului în secvența Rentz
+    accDescr: Pasul este obligatoriu când nu există carte legală. O carte acceptată înregistrează sosirea și poate închide mâna înainte de orice efect de rang.
+    TURN{"Există carte legală?"} -->|nu| PASS["Pas obligatoriu"]
+    TURN -->|da| PLAY["Extinde secvența"]
+    PASS -->|avansează| NEXT["Următorul eligibil"]
+    PLAY -->|actualizează sosirea| END{"Un singur loc rămas?"}
+    END -->|da| SCORE["Închide și punctează"]
+    END -->|nu| ACE{"As și cărți rămase?"}
+    ACE -->|da| SAME["Păstrează tura"]
+    ACE -->|nu| MIN{"Rang minim?"}
+    MIN -->|da| SKIP["Sare un eligibil"]
+    MIN -->|nu| NEXT
+```
+
+<details>
+<summary><strong>Legendă — Cine mai intră în rotație</strong></summary>
+
+- **Extindere** — o culoare nedeschisă acceptă doar rangul de deschidere, iar un șir deschis acceptă doar un vecin imediat. O carte ilegală sau un pas în prezența unei mutări legale păstrează starea.
+- **Sosire** — o mână golită scoate actorul din rotație. Când rămâne un singur loc cu cărți, acesta completează clasamentul, iar premiile se acordă imediat.
+- **Rang** — asul păstrează tura doar cât timp actorul mai are cărți, iar regula pasului rămâne activă. Rangul minim sare un singur eligibil și, cu doi eligibili, poate întoarce tura la actorul care a jucat.
+
+</details>
+
+[Testele secvențelor](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java)
+
+Sesiunile salvate cu regula J deschid în continuare culoarea cu valetul.
 
 Profilul de laborator acordă 300 de puncte câștigătorului. La mesele de 4–6 jucători, bugetul rămâne 600 de puncte. Doar ultimul loc primește zero.
 
@@ -104,26 +142,6 @@ Profilul de laborator acordă 300 de puncte câștigătorului. La mesele de 4–
 | 6 | 300 · 150 · 75 · 50 · 25 · 0 |
 
 Alegerea pe nevăzute dublează premiile. Sesiunile cu profil istoric își păstrează punctajul la reluare.
-
-```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Jucătorii eligibili în secvența Rentz
-    accDescr: După actualizarea ordinii de sosire, rangul cărții stabilește următorul jucător dintre cei care mai au cărți.
-    CARD[Carte legală] -->|actualizează| FINISH[Locuri de sosire]
-    FINISH -->|jocul continuă| EFFECT[Efectul rangului]
-    EFFECT -->|as și cărți rămase| SAME[Același actor]
-    EFFECT -->|carte minimă| SKIP[Sare un eligibil]
-    EFFECT -->|alt rang| NEXT[Următorul eligibil]
-```
-
-<details>
-<summary><strong>Legendă — Jucătorii eligibili în secvența Rentz</strong></summary>
-
-- Actorul terminat nu primește mutare suplimentară de la as și nu este ținta săriturii.
-- Cu doi actori rămași, cartea minimă poate readuce tura la cel care a pus-o; condiția terminală are prioritate când ultimul loc este determinat.
-
-</details>
 
 Efectele asului, cărții minime și pasul fără continuare sunt declarate de autor. Eliminarea actorilor terminați și prioritățile frontierelor rămân interpretări explicite ale modelului; declarația nu califică automat execuția originală.
 
