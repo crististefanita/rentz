@@ -75,8 +75,8 @@ flowchart LR
 flowchart LR
     accTitle: What evidence precedes publication?
     accDescr: The pinned source goes through offline regression, native Android acceptance and publication checks.
-    HOST["Offline"] -->|precedes| NATIVE["Native"]
-    NATIVE -->|feeds| RELEASE["Delivery"]
+    HOST["Offline"] -->|feeds| RELEASE["Delivery"]
+    NATIVE["Native"] -->|attests| RELEASE
 ```
 
 <details>
