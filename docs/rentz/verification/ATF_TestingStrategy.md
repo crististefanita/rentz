@@ -62,11 +62,11 @@ Record the selected case, the expected observation and why this boundary can pro
 3. Keep the representative interaction on the device, along with checks that depend on rendering, navigation or Android lifecycle.
 4. Update the RAG fixture, selection and [test-change control](ATF_Qualification.md#revizuirea-unei-schimbări-de-test) together. Verify both boundaries before qualifying an edition.
 
-| Invariant | Component check | Evidence retained on Android |
+| Invariant | Component | On Android |
 |---|---|---|
-| The Hard catalog contains the correct goals in order | [AchievementFullCatalogComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) compares population, order, RO/EN labels and row identities with the catalog. | Open Training, apply dialog filters, check an empty result, open an entry and reset. |
-| Help displays Rentz awards for the actual seat count | [RentzScoreContentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the award matrix for three to six players and the RO/EN descriptions. | Open Help, observe representative awards and their accessibility, then return to the menu. |
-| Only a confirmed match awards the title | [GameplayAchievementComponentTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) checks the saved key during a match and after confirmed first place. [SessionControllerTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifies refusal after resuming a played hand. | Observe manual credit, assisted progress and preservation of progress across restart. |
+| The Hard catalog contains the correct goals in order | [Catalog test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementFullCatalogComponentTest.java) compares population, order, RO/EN labels and row identities with the catalog. | Open Training, apply dialog filters, check an empty result, open an entry and reset. |
+| Help displays Rentz awards for the actual seat count | [Awards test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the award matrix for three to six players and the RO/EN descriptions. | Open Help, observe representative awards and their accessibility, then return to the menu. |
+| Only a confirmed match awards the title | [Credit test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) checks the saved key during a match and after confirmed first place. [Resume test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifies refusal after resuming a played hand. | Observe manual credit, assisted progress and preservation of progress across restart. |
 
 <a id="alegerea-probelor-android"></a>
 ## Choosing Android evidence
@@ -132,10 +132,10 @@ The [shared move log](../../../rentz-lab-app/app/src/test/resources/rentz/ten-cl
 
 On Android, a delegated play of the same card retains the tactical fact. The manual achievement stays locked.
 
-| Platform | Executable check | What it exercises |
+| Platform | Test | Input |
 |---|---|---|
-| Android | [RentzPublicJournalTest](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | The controller, checkpoint and models used by scoring and Achievements, with an in-memory repository. |
-| Web | [RentzPublicJournalComponentTest](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Local Pages commands, the Web checkpoint and the data passed to the page’s history and catalogue. |
+| Android | [Android journal test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java) | The controller, checkpoint and models used by scoring and Achievements, with an in-memory repository. |
+| Web | [Web journal test](../../../atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java) | Local Pages commands, the Web checkpoint and the data passed to the page’s history and catalogue. |
 
 Run the Android check from `rentz-lab-app/`, where the Gradle wrapper is located.
 

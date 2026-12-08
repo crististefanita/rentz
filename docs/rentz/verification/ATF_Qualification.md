@@ -197,8 +197,6 @@ flowchart LR
 
 - **New run.** Preserve the partial logs and XML. Run the same collection from the pinned source in a fresh directory.
 - **Review in RAG.** Read the original receipt, source manifest and Extent from the same run.
-- **Regression admitted.** Read the remaining Android and signing gates in the release guide.
-
 - **RAG decision.** A passing review admits the regression evidence. A failed or mismatched review retains the diagnosis.
 
 </details>
@@ -215,27 +213,35 @@ PowerShell runs the collection, and RAG evaluates the original evidence.
 
 #### Proposed LangGraph evidence review
 
-The pilot would suggest the next review action for a failed or interrupted run. Its checkpoint would record the commit, run ID and the digests of the available original receipt and reports. Resume by rereading the evidence and comparing it with that checkpoint.
+The advisory design starts from a failed or interrupted run. A checkpoint binds the review thread to the commit, collection, run ID and available artifact digests.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: How would LangGraph route an evidence review?
-    accDescr: First check for a final receipt, then compare the evidence identity before directing the operator to RAG.
-    ID{"Evidence matches?"} -->|matches| RAG["Consult RAG"]
-    ID -->|needs review| CHECK["Inspect run"]
+    accTitle: Who reviews the evidence?
+    accDescr: For matching originals, propose a RAG review. Ask the operator to resolve absent or mismatched evidence before proceeding.
+    STATE{"Evidence?"} -->|matches| RAG["RAG"]
+    STATE -->|needs input| HUMAN["Operator"]
 ```
 
 <details>
-<summary><strong>Legend — How would LangGraph route an evidence review?</strong></summary>
+<summary><strong>Legend — Who reviews the evidence?</strong></summary>
 
-- **Missing receipt.** Keep partial logs and XML for diagnosis. If the run must be repeated, the operator starts the same collection from pinned source in a fresh directory.
-- **Mismatched identity.** Show the differing commit, run ID or digest and let the operator locate the originals before proceeding.
-- **Matching identity.** Present the evidence to the operator for review through RAG. RAG evaluates the verdict and selected population from the identified evidence.
+- **RAG.** The operator supplies the matching originals to the qualification evaluator.
+- **Operator.** Keep partial logs if a receipt is missing. For an identity mismatch, identify the differing field and locate the original.
 
 </details>
 
-A review record would capture the suggested step, the evidence cited and the operator's response. PowerShell owns execution and RAG owns the qualification decision.
+| Observation | Proposed action |
+| --- | --- |
+| Missing receipt | Cite the surviving logs and XML. The operator can rerun the same collection from the pinned source in a fresh directory. |
+| Identity differs | Name the differing commit, run ID or digest and request the matching original. |
+| Identity matches | Cite the original receipt and Extent report. The operator can request the RAG decision. |
+
+A proposed `interrupt()` would wait for the operator. Resume with the same `thread_id`, reread the originals and compare the digests before suggesting an action. Record the recommendation, references and the operator’s decision.
+
+PowerShell runs the tests. RAG determines qualification. [LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
+
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 
@@ -245,14 +251,14 @@ A review record would capture the suggested step, the evidence cited and the ope
 
 The infrastructure collection runs these gates on the frozen copy. The [source inventory](../../../config/java-source-layout.json) owns exact roots and exclusions. The [document retention policy](../../../config/documentation-policy.json) declares the active guides and records Git as the home for retired material.
 
-| Gate | Verified criterion | Boundary |
-|---|---|---|
-| Executable layer | [Annotation resolution](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) requires one allowed layer per build. It follows qualified forms, composition, ambiguities, cycles and nested Jupiter classes. | The source graph resolves known ancestors, substituted signatures and composed metadata. An unknown external base requires explicit refusal. Jupiter supplies an independent discovery result. |
-| Maven ATF | Unit, Component, Integration and E2E markers come from Test Kit. Helpers without executable tests need no marker. | A same-name marker in a different namespace rejects the source. |
-| Gradle JVM | The engine uses the `RentzComponentLayer` test marker with a Jupiter tag. The application uses `AndroidComponentLayer` as JUnit 4 metadata. | Markers belong in test sources. Production code has no ATF or test-classification imports. |
-| Active documents | [Rentz tests](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) apply shared rules for structure, prose, diagrams and links. | The project selects its active documents and preserves snapshot retention rules. |
-| Rule ownership | The [validator manifest](../../../config/documentation-validators.json) maps each local test to its declared rules. | The [J0 governance library](../../governance/Shared_Governance.md) executes the shared checks. Rentz retains the negative cases and verifies each repair. |
-| Gate changes | The [Git control](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) compares actual differences with an explicit base and [exact controls](../../../config/test-change-controls.json). | A change-control decision qualifies the change itself. Product behavior requires separate acceptance. |
+| Gate | Check and boundary |
+| --- | --- |
+| Executable layer | [Annotation resolution](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) requires one allowed layer per build. It follows qualified forms, composition, ambiguities, cycles and nested Jupiter classes. <br> **Boundary.** The source graph resolves known ancestors, substituted signatures and composed metadata. An unknown external base requires explicit refusal. Jupiter supplies an independent discovery result. |
+| Maven ATF | Unit, Component, Integration and E2E markers come from Test Kit. Helpers without executable tests need no marker. <br> **Boundary.** A same-name marker in a different namespace rejects the source. |
+| Gradle JVM | The engine uses the `RentzComponentLayer` test marker with a Jupiter tag. The application uses `AndroidComponentLayer` as JUnit 4 metadata. <br> **Boundary.** Markers belong in test sources. Production code has no ATF or test-classification imports. |
+| Active documents | [Rentz tests](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) apply shared rules for structure, prose, diagrams and links. <br> **Boundary.** The project selects its active documents and preserves snapshot retention rules. |
+| Rule ownership | The [validator manifest](../../../config/documentation-validators.json) maps each local test to its declared rules. <br> **Boundary.** The [J0 governance library](../../governance/Shared_Governance.md) executes the shared checks. Rentz retains the negative cases and verifies each repair. |
+| Gate changes | The [Git control](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) compares actual differences with an explicit base and [exact controls](../../../config/test-change-controls.json). <br> **Boundary.** A change-control decision qualifies the change itself. Product behavior requires separate acceptance. |
 
 The [Governance Kit](../../../lib/README.Governance.md) admits Maven roots and the declared Android and web roots after the launcher verifies the physical JAR/POM pairs. One syntax-analysis batch per build supplies hierarchy, annotations and collection rows. Separate controls exercise overlapping roots, invalid source and successful recovery after repair.
 

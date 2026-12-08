@@ -31,7 +31,9 @@ Shorten labels and split unrelated branches before changing orientation. Keep th
 
 The current Rentz validator requires `LR` for guide flowcharts. If a hierarchy becomes too wide, split the question into two diagrams or use a decision table. [Rentz Mermaid governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
 
-In the GitHub preview, check that labels and arrows can be read at the normal scale. At a narrow width, check for clipping, open the legend, and open the diagram dialog to verify zoom. The legend explains who owns each step, the meaning of branches or dashed arrows, and what the evidence establishes.
+In GitHub Preview, check the diagram and open its legend at the default zoom and at a narrow width. Measure the article and table widths, since GitHub’s gutters reduce usable space. Keep the comparison axes in the table and move long descriptions below it.
+
+On a narrow screen, check for clipped labels, readable edge verbs and zoom in the diagram dialog. The legend explains who owns each step, the meaning of branches or dashed edges, and what the evidence establishes.
 
 ## Documentation groups
 
