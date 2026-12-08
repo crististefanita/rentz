@@ -24,9 +24,32 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 
 ## Creare și verificare
 
-[Allocatorul](../../../scripts/InfrastructureWorkspaces.psm1) validează categoria și limitele fizice înainte de creare. O rădăcină care traversează un link este refuzată; depozitul nu poate fi în sursă sau în directorul temporar al sistemului.
+Git fixează rădăcina comună înainte de alocare. După validarea căii fizice, tipul destinației stabilește ce registru și ce descriptor se aplică.
 
-[Testul live](../../../scripts/test-infrastructure-governance.ps1) inventariază directoarele declarate, descriptorii și toate scripturile PowerShell descoperite în sursă. Familia istorică de compilare interzisă este verificată separat în directorul temporar al sistemului; testul nu declară că toate directoarele Windows sau ale altor aplicații aparțin ATF.
+```mermaid
+flowchart LR
+    accTitle: Admiterea destinației pentru un workspace sau un artefact
+    accDescr: Checkout-ul principal fixează rădăcina de date. Calea fizică este verificată înainte de alegerea unei categorii de workspace ori de produs.
+    GIT["Director Git comun"] -->|fixează| ROOT{"Rădăcină admisă?"}
+    ROOT -->|nu| STOP["Refuză destinația"]
+    ROOT -->|da| ROLE{"Ce se alocă?"}
+    ROLE -->|workspace| WORK["Tip și descriptor"]
+    ROLE -->|artefact| ART["Colecție înregistrată"]
+```
+
+<details>
+<summary><strong>Legendă — Cum se verifică fiecare destinație</strong></summary>
+
+- **Rădăcină** — în checkout-urile Git, `Get-AtfDataRoot` rezolvă `rentz_back/.imp` din checkout-ul principal. `RENTZ_DATA_ROOT` poate indica aceeași rădăcină sau un descendent, în afara sursei și a Windows TEMP.
+- **Cale fizică** — allocatorul verifică părinții existenți ai căii și refuză un junction sau alt reparse point. Un nume care pare înregistrat nu justifică traversarea unui link.
+- **Workspace** — tipul declarat produce un director `<tip>-<id>` și descriptorul `.atf-workspace.json`. Inventarul confruntă numele, proprietarul, tipul și rădăcina sursei cu descriptorul.
+- **Artefact** — `Assert-AtfArtifactPath` cere o colecție declarată sub rădăcina externă. Directorul `infrastructure` are propriul allocator pentru cache, workspace și guvernanță.
+
+</details>
+
+[Allocatorul](../../../scripts/InfrastructureWorkspaces.psm1) · [Inventarul infrastructurii](../../../scripts/test-infrastructure-governance.ps1)
+
+Inventarul live verifică separat familia istorică de compilare interzisă în TEMP. Celelalte directoare ale sistemului au alți responsabili.
 
 | Poartă | Comportament |
 |---|---|
@@ -43,24 +66,30 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 <a id="host-evidence-handoff"></a>
 ## Dovezi din verificarea fără emulator pentru RAG
 
-Rularea directă a Maven, Gradle, PowerShell sau a browserului produce dovezi de sprijin. Consemnați commitul și arborele sursă, selecția și codul de ieșire, precum și fișierele originale cu amprentele lor SHA-256. [README](../../../README.md#host-only-verification) consemnează rezultatul observat și calea manifestului extern.
+Pentru revizuire, leagă fiecare rezultat de comanda, selecția și identitatea sursei testate. O reluare adaugă propria observație, cu propriile fișiere originale.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: De la commitul sursă la dovezi
-    accDescr: Sursa identifică intrarea testată, fiecare încercare păstrează rezultatul original, iar manifestul leagă rezultatele de artefacte.
-    SOURCE["Sursă"] -->|identifică| ATTEMPT["Încercare"] -->|produce| PROOF["Dovezi"]
+    accTitle: Admiterea unei dovezi în revizuirea RAG
+    accDescr: Revizuirea identifică încercarea și confruntă artefactele originale. O dovadă cu identitate incertă rămâne diagnostic, iar una verificată susține numai afirmația din domeniul ei.
+    SOURCE["Commit și arbore"] -->|identifică| ATTEMPT["Încercare și selecție"]
+    ATTEMPT -->|trimite la originale| CHECK{"Identitate confirmată?"}
+    CHECK -->|nu| HOLD["Păstrează diagnosticul"]
+    CHECK -->|da| CLAIM["Susține afirmația verificată"]
 ```
 
 <details>
-<summary><strong>Legendă — De la commitul sursă la dovezi</strong></summary>
+<summary><strong>Legendă — Ce poate susține o încercare</strong></summary>
 
-- **Sursă.** Folosiți commitul și arborele testate. Commiturile editoriale EN și RO identifică versiunile ghidurilor.
-- **Încercare.** Citiți verdictul original și domeniul verificat. Urmăriți lanțul reluărilor când procesul s-a întrerupt sau un caz a rulat din nou.
-- **Dovezi.** Rezolvați fiecare cale relativ la rădăcina dosarului și verificați dimensiunea în octeți și amprenta SHA-256 înainte de a cita rezultatul.
+- **Încercare** — păstrează logul, codul procesului, populația și rezultatele, inclusiv eșecurile și întreruperile. Pentru o reluare parțială, corelează cazul cu suita și clasa din XML înainte de a interpreta diferența.
+- **Identitate** — rezolvă calea față de dosarul declarat și confruntă dimensiunea și SHA-256. Un fișier absent, schimbat sau legat de altă sursă cere originalul ori o nouă rulare.
+- **Afirmație** — verificarea directă pe gazdă susține numai selecția executată. Porțile de release citesc separat recipisele fluxului înregistrat și rapoartele Extent originale.
 
 </details>
+
+[Calificare și recuperarea dovezilor](../verification/ATF_Qualification.md#recovering-qualification) · [Propunerea LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
+
+[README-ul](../../../README.md#host-only-verification) consemnează rezultatul observat și calea manifestului extern.
 
 | Întrebarea de verificare | De unde începem | Cu ce confirmăm |
 | --- | --- | --- |
@@ -86,23 +115,38 @@ APK-ul publicat, folosit ca fixture, poate confirma identitatea și integritatea
 
 ## Rolurile scripturilor și citirea TEMP
 
-- Descoperirea recursivă nu se limitează la lista producătorilor sau la directorul `scripts`; un script nou, inclusiv unul fără alocări, cere rol explicit în registru.
-- Directoarele generate Maven/Gradle și metadatele checkout-ului au limite separate; un pachet de sursă numit `target` nu este exclus implicit.
-- Inventarul refuză linkurile întâlnite fără a le urma.
+Inventarul descoperă recursiv fișierele PowerShell din sursă și confruntă rolul și sintaxa înainte de a analiza accesul la TEMP.
 
-| Declarație | Verificare |
-|---|---|
-| `producerScripts` | Script existent și analizabil; accesul direct la TEMP/TMP, API-urile temporare și numele de mediu neclarificate sunt refuzate. |
-| `reviewedTempReaders` | Cale, rol, funcții și motiv explicite pentru citirea frontierei TEMP. Excepția nu se transmite automat unei funcții noi din același fișier. |
-| Nume de mediu constant | O setare fără legătură cu TEMP rămâne permisă; o buclă peste o listă constantă cere nume netemporare și variabilă nereatribuită. |
-| Script fără rol sau declarație fără fișier | Refuz; lista nu poate ascunde un punct de intrare nou sau o intrare rămasă fără sursă. |
+```mermaid
+flowchart LR
+    accTitle: Admiterea unui script și a unei citiri TEMP
+    accDescr: Un script descoperit are nevoie de rol și sintaxă validă. Citirile TEMP recunoscute sunt admise numai pentru funcțiile revizuite explicit.
+    SCRIPT["Script descoperit"] -->|verifică| ROLE{"Rol și sintaxă valide?"}
+    ROLE -->|nu| STOP["Raportează abaterea"]
+    ROLE -->|da| TEMP{"Citește TEMP?"}
+    TEMP -->|nu| OK["Trece acest control"]
+    TEMP -->|da sau ambiguu| REVIEW{"Funcție revizuită?"}
+    REVIEW -->|da| OK
+    REVIEW -->|nu| STOP
+```
+
+<details>
+<summary><strong>Legendă — Ce examinează analiza AST</strong></summary>
+
+- **Rol** — producătorii și cititorii revizuiți au intrări distincte. Un fișier descoperit fără rol, o declarație către un fișier lipsă ori o eroare de sintaxă produce diagnostic.
+- **Citire** — analiza identifică `TEMP` și `TMP`, API-urile temporare și numele de mediu dinamice pe care nu le poate stabili. O buclă peste nume constante netemporare este acceptată dacă variabila rămâne nereatribuită.
+- **Revizie** — `reviewedTempReaders` fixează calea, rolul, motivul și funcțiile permise. O funcție nouă are nevoie de propria intrare de scop, iar dreptul de citire nu permite alocarea în TEMP.
+
+</details>
+
+Excluderile de descoperire vizează rădăcini generate precise. Un pachet de sursă numit `target` rămâne verificat, iar legăturile întâlnite sunt raportate fără a fi urmate.
 
 [Controalele cu fixture-uri](../../../atf-tests/tools/test-workspace-governance.ps1) confruntă omisiunile inventarului, API-ul de mediu, citirile legitime, funcțiile neaprobate și linkurile imbricate. Lansatorul standard al componentelor le rulează înaintea Maven; eșecul oprește rularea și păstrează diagnosticul extern.
 
 - **Fixture Git.** Worktree-ul imbricat are o rădăcină compactă în spațiul înregistrat. Crearea metadatelor și materializarea commitului sunt separate pentru limita internă `GIT_DIR` din versiunile mai vechi de Git for Windows. [Git for Windows](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
 - **Cale lungă.** Comenzile necesare primesc `core.longpaths=true` local procesului. Proba verifică octeții unui fișier a cărui cale depășește 260 de caractere, rădăcina comună a datelor și locația semnării cu o rădăcină de artefacte configurată.
 
-Analiza AST protejează formele declarate și recunoscute, nu reprezintă un sandbox pentru orice cod dinamic. Destinația fizică, proprietarul și verificarea la momentul scrierii rămân contracte obligatorii; motivul unei citiri TEMP nu autorizează alocarea în acel director.
+Controlul AST acoperă formele declarate și recunoscute. Se aplică și verificările de destinație fizică, proprietar și drept de scriere la momentul operației.
 
 ## Curățare și probe
 
@@ -133,31 +177,60 @@ Reluați RAG din worktree-ul commitului calificat, cu receiptele originale de co
 
 ### Inventarul țintelor Maven
 
-- Furnizați căile exacte `target`, rădăcinile receiptelelor, comenzile proceselor active și căile worktree-urilor Git. Pentru țintele dintr-un workspace înregistrat, furnizați și rădăcina workspace-ului prin `WorkspaceByTarget`.
-- `KEEP` indică o dependență, dovezi aflate în țintă sau un perimetru incomplet. `REVIEW` înseamnă că inventarul a terminat scanarea fără o dependență observată.
-- Operatorul verifică din nou căile, referințele și procesele imediat înainte de ștergere. Salvează inventarul și rezultatul curățării cu rularea. [Inventarul read-only](../../../scripts/BuildRetention.psm1) · [Controalele](../../../atf-tests/tools/test-workspace-governance.ps1)
+`Get-RentzBuildRetention` lucrează numai prin citire. `REVIEW` trimite ținta la revizia operatorului în perimetrul scanat.
+
+```mermaid
+flowchart LR
+    accTitle: Inventarierea unei ținte Maven înainte de revizie
+    accDescr: O țintă exactă și rădăcinile dovezilor sunt scanate. Orice ieșire protejată, referință activă sau scanare incompletă păstrează ținta.
+    TARGET["Țintă și perimetru"] -->|inventariază| COMPLETE{"Scanare completă?"}
+    COMPLETE -->|nu| KEEP["KEEP"]
+    COMPLETE -->|da| DEP{"Dependență sau dovadă?"}
+    DEP -->|da| KEEP
+    DEP -->|nu| REVIEW["REVIEW"]
+```
+
+<details>
+<summary><strong>Legendă — De ce un director poate rămâne necesar</strong></summary>
+
+- **Intrări** — furnizează calea exactă `target`, rădăcinile dovezilor, comenzile proceselor și worktree-urile Git. `WorkspaceByTarget` identifică workspace-ul superior când ținta se află într-un modul din staging.
+- **KEEP** — poate indica XML, Extent, recipise sau binare chiar în țintă, o referință către ea în dovezi, un proces activ ori un worktree. Un fișier relevant necitibil sau legat face recensământul incomplet.
+- **REVIEW** — nu s-a găsit o dependență în intrările furnizate. Operatorul recitește căile, procesele și referințele înainte de o decizie separată de curățare.
+
+</details>
+
+[Inventarul read-only](../../../scripts/BuildRetention.psm1) · [Probele cu referințe independente](../../../atf-tests/tools/test-workspace-governance.ps1)
+
+Păstrează inventarul și rezultatul oricărei curățări ulterioare împreună cu dovezile rulării.
 
 ### Retenția cache-urilor și a fixture-urilor
 
-Controlul runtime păstrează identitatea fixture-ului, ieșirea sintetică și cache-urile create pentru aceeași rulare. Inventarul tratează aceste căi ca un grup. O referință externă către orice cale păstrează grupul întreg.
+Cache-ul folosit de build și cache-ul sintetic al unui fixture au contracte diferite. Alegerea unui cache Maven validează amplasarea, apoi rularea obține acces exclusiv înaintea utilizării.
 
-Fișierele cu extensia APK sunt păstrate. Singurele excepții sunt fișierele de text din probele de descărcare, identificate prin poziția în fixture și prin SHA-256 cunoscut.
-
-| Verdict | Criteriu |
-|---|---|
-| `REGENERABLE` | Receipt de control trecut, descriptor valid, fișiere inventariate și absența referințelor în perimetrul declarat. |
-| `KEEP` | Referință din dovezi, proces, worktree, cache reutilizabil, binar semnat, cale legată sau scanare incompletă. |
-
-Furnizați rădăcinile care conțin receiptele, capturile, rapoartele și descriptorii stagiilor active. Păstrați fișierul planului într-un director de audit din afara rădăcinilor scanate.
-
-```powershell
-.\scripts\run-runtime-retention.ps1 -ControlReceipt $controls -EvidenceRoot $evidenceRoots -PlanFile $plan
-.\scripts\run-runtime-retention.ps1 -Apply -PlanFile $plan -RunRoot $audit -VerifyEvidence $readQualifiedRag
+```mermaid
+flowchart LR
+    accTitle: Selectarea și rezervarea cache-ului Maven
+    accDescr: Un cache explicit este verificat la calea înregistrată. Cache-ul implicit trebuie să aibă marcajul de finalizare sau să fie inițializat, iar rularea refuză un lock deținut deja.
+    INPUT{"Cache explicit?"} -->|da| PATH["Validează directorul"]
+    INPUT -->|nu| MANAGED["Verifică markerul cache-ului"]
+    PATH -->|furnizează calea| READY{"Cache pregătit?"}
+    MANAGED -->|verifică starea| READY
+    READY -->|nu| STOP["Refuză accesul"]
+    READY -->|da| LEASE{"Poate obține lock-ul?"}
+    LEASE -->|da| USE["Folosește cache-ul"]
+    LEASE -->|nu| STOP
 ```
 
-- Lansatorul recitește procesele, worktree-urile și dependențele. Compară hash-ul receipt-ului și inventarul pe fiecare cale înainte de mutare.
-- Mutarea în carantină păstrează o hartă explicită a căilor. O recitire eșuată readuce directoarele la locațiile inițiale. Jurnalul indică și căile a căror restaurare a fost blocată.
-- `$readQualifiedRag` recitește aceleași dovezi și întoarce `$true` după confirmarea celor două porți Extent. Un verdict `VERIFIED` permite retragerea carantinei. [Recitirea release-ului](#verificare-după-curățare) · [Probe offline](../../../atf-tests/tools/test-runtime-retention.ps1)
+<details>
+<summary><strong>Legendă — Ce persistă după rulare</strong></summary>
+
+- **Explicit** — `-MavenRepository` cere un director fizic existent sub `infrastructure/cache`. Cache-ul obișnuit păstrează dependențele pentru alte rulări.
+- **Implicit** — dacă directorul lipsește, pornește din depozitul Maven al utilizatorului și scrie `.atf-j5-cache-ready` după copiere. Un director existent fără marker este oprit pentru inspecție.
+- **Rezervare** — `.atf-j5-runtime.lock` rămâne un fișier, dar proprietatea este dată de deschiderea exclusivă. Eliberarea handle-ului permite următoarea rulare, iar cache-ul sintetic eligibil urmează planul de retenție separat.
+
+</details>
+
+[Gestionarea cache-ului](../../../scripts/AtfMavenCache.psm1) · [Planul pentru fixture și cache](ATF_Retention.md#planul-pentru-grupul-runtime)
 
 ## Dosarul selectat al livrării
 

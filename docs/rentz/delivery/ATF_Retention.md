@@ -6,30 +6,29 @@ Păstrează fișierele necesare pentru diagnostic, calificare sau reluare împre
 
 ## Frontiera permanentă
 
-Sursele versionate rămân în checkout-ul Git. Datele de lucru necesare continuării au o singură frontieră: `rentz_back/.imp`, calculată față de checkout-ul principal. Alocarea respinge Windows TEMP și directoarele vecine care pot fi șterse.
+Sursele versionate rămân în Git, iar dovezile rulării în depozitul extern `rentz_back/.imp`. Pentru o recitire, păstrează și runtime-ul indicat de recipise, nu doar copia raportului.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Calificare, dovezi și curățare
-    accDescr: Calificarea produce dovezi originale. Instrumentul de retenție verifică planul și recitește dovezile calificate înaintea eliminării datelor din carantină.
-    G["Revizie Git"] -->|materializează| W["Workspace"]
-    W -->|execută| Q["Calificare"]
-    Q -->|produce| E["Dovezi originale"]
-    Q -->|produce| D["APK și Web"]
-    E -->|alimentează| R["Recitire RAG"]
-    D -->|alimentează| R
-    R -->|permite eliminarea| C["Carantină verificată"]
+    accTitle: Ce păstrează o dovadă reluabilă
+    accDescr: Recitirea răspunde de identitatea sursei, fișierelor originale și runtime-ului referit. Când o intrare lipsește, originalele rămân dovezi istorice și concluzia se oprește la diagnosticul verificabil.
+    SRC["Identitatea sursei"] -->|fixează| RECEIPT["Recipisa rulării"]
+    RECEIPT -->|trimite la| ORIGINAL["Dovezi și runtime originale"]
+    ORIGINAL -->|confruntă pe disc| MATCH{"Identitate confirmată?"}
+    MATCH -->|da| RAG["Recitire calificată"]
+    MATCH -->|nu| KEEP["Diagnostic și căutarea originalului"]
 ```
 
 <details>
-<summary><strong>Legendă — Calificare, dovezi și curățare</strong></summary>
+<summary><strong>Legendă — Când rămâne valabilă o dovadă</strong></summary>
 
-- **Workspace.** Pregătește commitul pentru execuție în afara checkout-ului.
-- **Calificare.** Produce dovezi pe sursa fixată și bibliotecile declarate.
-- **Curățare.** Planul verificat mută în carantină datele regenerabile. Le elimină după recitirea dovezilor necesare.
+- **Identitate** — commitul, arborele și manifestul descriu intrările executate. Recipisa, XML-urile, Extent și capturile provin din aceeași încercare sau din reluări legate explicit.
+- **Referință** — o cale către un director `target` sau către un JAR de pe classpath poate fi necesară la recitire chiar dacă buildul se poate repeta. Copia de conservare se confruntă prin hash, iar recipisa păstrează calea și identitatea istorice.
+- **Dovadă reluabilă** — confirmă originalele la frontiera cerută de evaluator. Un build nou la altă cale primește propria calificare și propriile recipise.
 
 </details>
+
+[Recitirea dovezilor după curățare](ATF_Infrastructure.md#verificare-după-curățare)
 
 ## Ce păstrăm
 
@@ -44,10 +43,82 @@ flowchart LR
 
 ## Mutare și curățare
 
-1. Inventariați fișierele, worktree-urile și modificările necomise. Nu confundați datele nerecuperabile cu un build repetabil.
-2. Copiați datele selectate și verificați SHA-256 la ambele capete. Pentru lucrul paralel păstrați patch-ul binar, fișierele și commitul de bază.
-3. Păstrați receipt-urile istorice nemodificate. Căile lor originale descriu execuția trecută; mutarea nu le face automat reluabile.
-4. Calificați o rulare nouă direct în `.imp`. Recitiți dovezile cu RAG și verificați descărcarea ediției curente.
-5. Ștergeți doar rădăcini fizice verificate, fără reparse points și fără rezervări active. Păstrați cheia, datele unice și dependențele încă referite.
+Inventariază modificările necomise, worktree-urile și dependențele runtime înainte de mutarea datelor de lucru. Pentru lucrul paralel, păstrează commitul de bază, patch-ul binar și fișierele modificate. Verifică prin SHA-256 copiile păstrate și lasă recipisele istorice cu identitățile și căile consemnate inițial.
+
+Califică o rulare nouă în depozitul extern dacă originalul nu mai poate fi recitit. Verifică descărcarea ediției curente cu controalele de calificare.
+
+<a id="planul-pentru-grupul-runtime"></a>
+
+### Planul pentru grupul runtime
+
+Planul privește grupul sintetic al unei rulări de controale runtime. `REGENERABLE` descrie numai setul de căi inventariat și perimetrul declarat.
+
+```mermaid
+flowchart LR
+    accTitle: Decizia planului pentru grupul de controale runtime
+    accDescr: Planul cere o recipisă de control admisă și un grup fizic verificabil. Orice dependență ori scanare incompletă păstrează toate căile din grup.
+    INPUT["Recipisă și descriptor"] -->|verifică| OWNER{"Grup propriu și inventariat?"}
+    OWNER -->|nu| KEEP["KEEP"]
+    OWNER -->|da| REF{"Referință sau scanare incompletă?"}
+    REF -->|da| KEEP
+    REF -->|nu| PLAN["REGENERABLE"]
+```
+
+<details>
+<summary><strong>Legendă — Ce intră în grup și ce îl blochează</strong></summary>
+
+- **Identitate** — o recipisă `PASS` a controalelor sintetice leagă fixture-ul, ieșirea de probă și cache-urile consumabile. Descriptorul și locațiile declarate trebuie să corespundă exact.
+- **Protecție** — semnarea, metadatele Git, APK/AAB, legăturile fizice și cache-urile reutilizabile blochează planul. Excepția APK privește doar textele-martor din fixture la calea așteptată, cu SHA-256 cunoscut.
+- **Dependențe** — o referință din dovezi, un proces sau un worktree care atinge una dintre căi păstrează întregul grup. O rădăcină lipsă, legată ori imposibil de recitit se tratează ca inventar incomplet.
+
+</details>
+
+Un cache sintetic eligibil este gol sau conține doar `.atf-j5-runtime.lock` de zero octeți, fără rezervare activă. Controalele vechi pot indica aceste căi în recipisele fiecărui caz. Declară rădăcinile recipiselor și ale dovezilor active, apoi salvează planul în afara lor. [Planul runtime](../../../scripts/BuildRetention.psm1)
+
+Construiește planul din recipisa de control și rădăcinile dovezilor.
+
+~~~powershell
+.\scripts\run-runtime-retention.ps1 -ControlReceipt $controls -EvidenceRoot $evidenceRoots -PlanFile $plan
+~~~
+
+<a id="aplicarea-planului"></a>
+
+### Aplicarea planului
+
+Aplicarea recontrolează planul înainte de prima mutare. `VERIFIED` înseamnă carantină verificată, cu căile mutate încă prezente acolo.
+
+```mermaid
+flowchart LR
+    accTitle: Aplicare reversibilă și recitirea dovezilor
+    accDescr: Un plan cu modificări este refuzat înainte de mutare. Confirmarea dovezilor păstrează carantina verificată. La eroare se încearcă restaurarea în ordine inversă.
+    PLAN["Plan revizuit"] -->|recalculează| FRESH{"Planul încă coincide?"}
+    FRESH -->|nu| STOP["Refuz înainte de mutare"]
+    FRESH -->|da| MOVE["Mută în carantină"]
+    MOVE -->|verifică octeții mutați| CHECK{"Recitire confirmată?"}
+    MOVE -->|mutare sau inventar eșuat| ROLLBACK{"Restaurare completă?"}
+    CHECK -->|da| VERIFIED["VERIFIED"]
+    CHECK -->|nu sau eroare| ROLLBACK
+    ROLLBACK -->|da| BACK["ROLLED_BACK"]
+    ROLLBACK -->|nu| PARTIAL["ROLLBACK_FAILED"]
+```
+
+<details>
+<summary><strong>Legendă — Ce se poate schimba între plan și aplicare</strong></summary>
+
+- **Revalidare** — `-Apply` recitește procesele, worktree-urile și dependențele, apoi compară SHA-256 al recipisei și inventarul căilor. Verificarea înainte și după mutare confruntă inventarul fiecărei căi.
+- **Confirmare** — aplicarea cere valoarea booleană `$true` de la blocul `-VerifyEvidence` furnizat de operator. `plan.json` și `result.json` păstrează harta căilor și inventarele.
+- **Restaurare** — la eroare, directoarele deja mutate se readuc în ordine inversă. Dacă o cale originală a reapărut, se păstrează atât calea reapărută cât și copia din carantină, iar `rollbackFailures` indică restaurarea blocată.
+
+</details>
+
+[Lansatorul de retenție](../../../scripts/run-runtime-retention.ps1) · [Probele offline](../../../atf-tests/tools/test-runtime-retention.ps1)
+
+Folosește un director nou de audit sub `validation`. Operatorul furnizează `$readQualifiedRag` ca bloc PowerShell care recitește dovezile originale și întoarce valoarea booleană `$true` după confirmarea porților Extent pentru componente și Android.
+
+~~~powershell
+.\scripts\run-runtime-retention.ps1 -Apply -PlanFile $plan -RunRoot $audit -VerifyEvidence $readQualifiedRag
+~~~
+
+Consultă `result.json` înainte de următoarea decizie. Carantina verificată rămâne disponibilă pentru o decizie separată și autorizată de eliminare.
 
 [Infrastructură](ATF_Infrastructure.md#curățare-și-probe) · [Procesul de release](ATF_Release.md)
