@@ -39,17 +39,19 @@ Both `game-core` and the Android app declare build-specific component layers. Ho
 | Runner | Evidence |
 | --- | --- |
 | **M** · [Maven](../pom.xml) | Surefire XML. For a registered collection, read the receipt and Extent report as well. |
-| **G** · [Gradle](../rentz-lab-app/settings.gradle) | Gradle XML from `:game-core:test` or `:app:testDebugUnitTest`. The app task needs the Android SDK and runs without a device. |
+| **G** · [Gradle](../rentz-lab-app/settings.gradle) | JVM XML from the engine or application. The app task uses the Android SDK on the host. |
 | **W** · [Web build](../atf-ui-browser/README.md#compilare-și-verificări-locale) | JVM or Node exit code and the cases printed by the selected runner. |
 | **A** · [Android](../docs/rentz/adapters/ATF_Android.md) | APK identity, device execution receipt, original captures and comparisons. |
 | **B** · [Browser](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Build or page identity, observations and original captures from the browser journey. |
+
+Gradle tasks are `:game-core:test` for the engine and `:app:testDebugUnitTest` for the app.
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Choose evidence for the changed boundary
     accDescr: A changed behavior leads to a focused runner. Add a platform run when the risk depends on the real device or browser.
-    NEED{"Platform needed?"}
+    NEED{"Platform?"}
     NEED -->|can isolate| HOST["M / G / W"]
     NEED -->|needs runtime| PLATFORM["A / B"]
 ```
