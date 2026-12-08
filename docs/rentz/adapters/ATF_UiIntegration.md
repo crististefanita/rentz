@@ -8,35 +8,29 @@ Whist publishes an Android AAR and a Web shell JAR that share geometry, card and
 
 ## Consumer boundary
 
-`RentzScoreDetails` owns the detailed score presentation.
-
-| Boundary | Contract |
-|---|---|
-| Input | Confirmed result, names in seat order and EN/RO text. |
-| Projection | Immutable rows with seat identity, finish order, Δ:/Σ: and exact contributions. |
-| Adapters | Android creates scrollable widgets. Web supplies `BrowserGame.ScoreDetails`. |
-| History | Δ and Σ appear without colons in the column headings. |
+Both platforms read confirmed outcomes from the engine. Rentz chooses the projection and labels, and each platform supplies its own controls.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: One score projection for Android and Web
-    accDescr: Both adapters receive confirmed rows from Rentz. Android widgets and the Web shell present them independently.
-    SCORE["Score rows"] -->|feeds| ANDROID["Android UI"]
-    SCORE -->|feeds| WEB["Web shell"]
+    accTitle: Selecting a score projection
+    accDescr: The player can read confirmed history before any hand is scored. Hand details require a settled result and use the same presentation on both platforms.
+    DATA["Confirmed results"] -->|selects requested view| KIND{"Which score view?"}
+    KIND -->|history| HISTORY["Confirmed rows or empty history"]
+    KIND -->|hand details| DETAILS["RentzScoreDetails"]
+    HISTORY -->|adapts| RENDER["Android widgets or browser shell"]
+    DETAILS -->|adapts| RENDER
 ```
 
 <details>
-<summary><strong>Legend — One score projection for Android and Web</strong></summary>
+<summary><strong>Legend — From engine result to screen</strong></summary>
 
-- The engine owns confirmed facts. `RentzScoreContent` and `RentzScoreDetails` adapt them into Rentz display content.
-- Android and Web consume the same rows. The arrows show the data path to each renderer.
-
-- `RentzScoreContent` supplies the confirmed values. `RentzHandDetails` and `RentzTable` adapt the `RentzScoreDetails` projection for their renderers.
+- **Facts** — the engine owns deltas, totals and contributions. Seat identity is preserved even when displayed names are identical.
+- **History** — the portable model contains confirmed rows and uses compact `Δ` and `Σ` headings. An in-progress hand is excluded.
+- **Details** — use the settled hand, seat names and localized game text. The common projection supplies immutable rows, finish order and contributions with `Δ:` and `Σ:` on both adapters.
 
 </details>
 
-The component checks compare adapter rows with the engine for every contract and 3–6 seats. They cover identical names, negative contributions, language and finish order. Geometry and native rendering have separate checks. [Prezentator](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Probe comune](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
+The component oracle covers every contract at 3–6 seats, including signed values, identical names and both languages. [Presenter](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/RentzScoreDetails.java) · [Score components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java)
 
 | Shared entry point | Rentz responsibility |
 |---|---|
@@ -56,11 +50,29 @@ The manifest uses `CardTableTheme`. Whist supplies its equivalent `AppTheme` ali
 
 ## Admitting product libraries
 
-1. Read coordinates and digests from [UI library provenance](../../../rentz-lab-app/ui-library/provenance.json) and compare them with [Gradle declarations](../../../rentz-lab-app/app/build.gradle).
-2. Verify AAR, JAR, POM, metadata, source and SHA-256. The library's `minSdk 24` is compatible with the app's `minSdk 26`.
-3. Use a copy in a [registered workspace](../delivery/ATF_Infrastructure.md). Build output and evidence stay outside live source and Windows TEMP.
-4. Declare the repository and dependencies below. Run JVM components, then build the APK to check D8 and the manifest.
-5. Keep binary adoption and table or menu acceptance as separate proofs.
+Admit the binary and the behavior with separate checks. Start with the coordinates in the actual Android build and the provenance of the producer.
+
+```mermaid
+flowchart LR
+    accTitle: Admitting product UI dependencies
+    accDescr: Provenance and compatibility must match first. JVM and APK checks qualify the consumer build, then native or web acceptance verifies the affected behavior.
+    INPUT["Pinned AAR, JAR and metadata"] -->|compares| MATCH{"Identity and SDK compatible?"}
+    MATCH -->|no| STOP["Reject adoption"]
+    MATCH -->|yes| BUILD{"JVM and APK gates pass?"}
+    BUILD -->|no| STOP
+    BUILD -->|yes| PROOF["Qualify platform behavior"]
+```
+
+<details>
+<summary><strong>Legend — What each gate establishes</strong></summary>
+
+- **Identity** — compare the declared coordinates, source archives, Maven metadata and SHA-256. The Android library's `minSdk 24` is compatible with the consumer's `minSdk 26`.
+- **Build** — stage the pinned source in a registered workspace and keep checks external. JVM components exercise the adapters, and APK compilation checks the actual D8 and manifest inputs.
+- **Acceptance** — confirm the user interaction on the target platform with its own evidence. The library version and binary digest stay bound to the build.
+
+</details>
+
+[UI library provenance](../../../rentz-lab-app/ui-library/provenance.json) · [Active Gradle declarations](../../../rentz-lab-app/app/build.gradle) · [Registered workspace](../delivery/ATF_Infrastructure.md)
 
 The active `dependencyResolutionManagement.repositories` declaration isolates the product dependency.
 
@@ -176,13 +188,27 @@ An illegal manual tap briefly colors the selected card and shows the legal alter
 
 ### Changing contracts at the table
 
-- Reserve the measured maximum height of the localized Choose, Play and Pass labels before placing seats. A different line count leaves their rectangles fixed.
-- The shared menu keeps direct history access, followed by phase-specific actions. Stop AutoPlay appears while automation is active. Constructing the menu runs no commands.
-- Selection and play share the same seat rectangles at the same viewport. Measure seats once per frame, then fit the selector, sequence or trick in the remaining band.
-- Web retains the element for each seat during an AI-to-human transition. It prepares content, then commits geometry, facts and actor together. Resize recomputes geometry and incompatible tables create new elements.
-- On a short screen, reduce trick row spacing first. Use the Android rounding rule for the last row's top and height.
-- Table and score show hand progress on the first row and the selected subgame on the second. Keep `×2` beside the contract.
-- The browser follows the same two rows, hides the duplicate title and trump panel, and uses the engine's EN/RO subgame names.
+Reserve the place for the active-seat label before fitting the table. At the same viewport and font scale, choosing a contract and playing it use the same seat rectangles.
+
+```mermaid
+flowchart LR
+    accTitle: Fitting a contract into the measured table
+    accDescr: Measure seat anchors once for the frame. Choice, sequence and trick receive the available center band.
+    SIZE["Viewport and label height"] -->|measures once| SEATS["Fixed anchors for this frame"]
+    SEATS -->|allocates remaining band| MODE{"Which presentation?"}
+    MODE -->|choose| CHOICE["Contract selector"]
+    MODE -->|Rentz| ROWS["Four sequence rows"]
+    MODE -->|tricks| TRICK["Shared slots"]
+```
+
+<details>
+<summary><strong>Legend — What changes between frames</strong></summary>
+
+- **Measurement** — reserve the greatest height of Choose, Play and Pass at the current language and scale. On short screens reduce trick-row gaps first and keep the last row's top and height rounding separate.
+- **Browser commit** — prepare the next table and its layout before exposing it. Keep seat elements by identity across compatible frames and recompute geometry on resize.
+- **Header and menu** — put hand progress above the contract and keep `×2` beside it. The browser hides the shell's duplicate title and trump panel, while the history-first menu exposes the routes and conditional AutoPlay stop without executing them.
+
+</details>
 
 Components check geometry at controlled sizes and awards in seat order. Mocks reject overlap, a marker on the wrong actor and duplicate or foreign seats. [Geometry](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java) · [Scoring](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) · [Mocks](../../../atf-tests/tools/test-ui-selectors.ps1)
 
@@ -192,13 +218,12 @@ Release acceptance compares the four-seat rectangles across contract changes, mo
 
 ### Settling a Rentz sequence
 
-- Each automatic actor has its own frame before the 550 ms delay. The isolated APK log binds frame, start and confirmed command revision. [Lifecycle](../game/ATF_Lifecycle.md)
-- Web validates the full batch before drawing. Each frame has the correct active seat and one distinct new card. A human move removes that card from their hand, an opponent move preserves it, and opponent hands are absent.
-- The prior marker keeps AutoPlay visible across automatic frames. During the finish pause it stays visible and disabled. At four seats the sequence uses the free band with stable anchors.
-- The finish frame holds for 1.8 s from first paint, shows the winner and number of unplaced cards, and keeps the previous totals until settlement. Components check duration, order, slots, privacy, checkbox and compact geometry.
-- The terminal board retains played cards and empty slots. The legible index of an overlapping card ends at the edge of the next played card.
-- Next hand keeps a 48 dp target and at most 220 dp width. Components cover 3–6 seats, and native sanity measures the compact viewport.
-- The score screen uses the confirmed hand. Returning to the table preserves revision and continuation. [Android proof](ATF_Android.md#livrabile-și-limite)
+Android shows each automatic actor before the 550 ms delay. The isolated APK log binds the frame, turn start and committed revision.
+
+- The arrival frame retains the prior totals and shows the winner and count of unplayed cards for 1.8 s from the first render. The terminal board retains played cards and empty slots, with the legible index ending at the next overlapping card.
+- The score opens from the confirmed hand. Next hand keeps a 48 dp target and at most 220 dp width. Returning to the table preserves revision and continuation.
+
+[Lifecycle](../game/ATF_Lifecycle.md) · [Android proof](ATF_Android.md#livrabile-și-limite) · [Web playback admission](../../../atf-ui-browser/README.md#rentz-playback)
 
 <a id="decizia-cadrului-mesei-android"></a>
 
@@ -310,13 +335,27 @@ The grid measures widths, aligns subcolumns and keeps a fixed hand column with h
 | Adapters | Android retains IDs and the hand callback. Web adapts the portable models to the shared renderer. |
 | Qualification | Android checks the loaded AAR. ATF compares portable-source hashes from Android and Web receipts. |
 
-| Case | Behavior |
-|---|---|
-| Available width | Measure with the live font. The hand column uses at most 40% of the grid and supports wrapping. |
-| Extra players outside the viewport | Headers and scores scroll together horizontally. The hand column stays visible. |
-| Tall history | One vertical viewport moves hand descriptions and scores together. Header and legend stay in place. |
-| Very short history | If the first row cannot fit under header and legend, the complete dialog scrolls vertically. |
-| Empty or unfinished hand | Show confirmed results only and use an explicit empty-history message. |
+Measure the confirmed history against the current window and font. The height decision selects the vertical scroll container; the width decision governs synchronized horizontal scroll.
+
+```mermaid
+flowchart LR
+    accTitle: Selecting the history scroll layout
+    accDescr: An empty history shows a message. If the first row fits, keep the heading and legend outside the row scroll. Otherwise place them inside the dialog scroll.
+    INPUT["Confirmed history and measured window"] -->|counts rows| ROWS{"Any confirmed rows?"}
+    ROWS -->|no| EMPTY["Show empty history"]
+    ROWS -->|yes| FIT{"First full row fits?"}
+    FIT -->|yes| PIN["Pin heading and legend"]
+    FIT -->|no| SCROLL["Scroll the whole dialog"]
+```
+
+<details>
+<summary><strong>Legend — What stays visible while scrolling</strong></summary>
+
+- **Width** — measure text with the active font and allow the hand label to wrap. The fixed hand column uses at most 40% of the Android grid, and the score header moves horizontally with the scores.
+- **Height** — use one vertical viewport for scores and hand descriptions when the first row fits below the header and legend. A short window scrolls the whole dialog so that the last row remains reachable.
+- **Evidence** — component checks replay up to 48 hands and audit values by seat. The native history matrix exercises both scroll axes, the last row and resizing the open dialog.
+
+</details>
 
 - Components measure both dimensions and replay 48 confirmed hands for six seats. The engine supplies points and an independent oracle sums deltas. [History components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/)
 - Shared geometry and style stay neutral. Rentz owns the score model, categories, legend and accessible descriptions.

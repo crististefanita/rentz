@@ -2,44 +2,83 @@
 
 ## At a glance
 
-The browser shares the Rentz engine with Android and uses the Card Table Browser shell to display the game. Its adapter passes page actions to `GameSession`, which owns rules, legal commands, AI and scoring. Players see their own hand and public observations while opponents' hands stay inside the engine.
+GitHub Pages runs Rentz in a local worker. The shared shell sends revision-bound actions; the adapter returns a public projection and a separate local persistence record.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Web actions and public observations
-    accDescr: The Web adapter submits revision-bound commands to the shared session. The renderer receives public observations and stores local data in the browser.
-    U[Browser UI] -->|action and revision| P[RentzPage adapter]
-    P -->|calls| S[Shared BrowserSession]
-    S -->|sends command| G[Rentz GameSession]
-    G -->|uses| C[Rentz game-core]
-    G -->|public observation| P
-    P -->|local JSON| U
-    U -->|saves| L[(localStorage: profile, progress, replay)]
+    accTitle: Processing a revision-bound page command locally
+    accDescr: The shell sends an action to the worker. The shared session rejects stale revisions, and accepted commands run through the same Rentz engine used by Android.
+    UI["Shell action and revision"] -->|posts with request ID| WORK["Worker and RentzPage"]
+    WORK -->|calls BrowserSession| CURRENT{"Revision current?"}
+    CURRENT -->|no| STALE["409 and state refresh"]
+    CURRENT -->|yes| ENGINE["GameSession"]
+    ENGINE -->|projects outcome| RESULT["Public frame and local checkpoint"]
 ```
 
 <details>
-<summary><strong>Legend — Web actions and public observations</strong></summary>
+<summary><strong>Legend — Which part owns the command</strong></summary>
 
-- The played card and actor reach the browser through a public observation.
-- The session owns the game state.
+- **Transport** — `localTransport` correlates worker replies by request ID. It uses Web Locks for the local profile key when available.
+- **Command** — `BrowserSession` checks the revision for mutations. The shell asks for fresh state on `409` or `500`, and reports invalid input on `400`.
+- **Projection** — the shell receives the human hand and public observations. The private command journal is a separate worker field used for local persistence.
 
 </details>
 
-The shell owns the table, dialogs, revision-bound commands, animations and responsive layout. Rentz owns the eight subgames, card sequence, scoring, profile content, achievements and history.
+[Local transport](pages/web/local-transport.mjs) · [TeaVM entry point](pages/src/main/java/ro/cardtable/browser/RentzPage.java)
+
+<a id="browser-resumption"></a>
+
+### Local storage and resumption
+
+`localStorage` keeps the name, achievement progress, checkpoint and local rankings under `rentzlab:pages:profile:v1`. Playback and arrival are transient, so resuming a finished hand uses its confirmed score directly.
+
+```mermaid
+flowchart LR
+    accTitle: Resuming a game stored in the browser
+    accDescr: An absent checkpoint opens the menu. A stored checkpoint must replay successfully. If storage is unavailable, the transport can continue with its in-memory copy.
+    LOAD["Read local profile"] -->|supplies checkpoint| EXISTS{"Saved game present?"}
+    EXISTS -->|no| MENU["Open without a match"]
+    EXISTS -->|yes| VALID{"Codec and replay pass?"}
+    VALID -->|no| ERROR["Show saved-game error"]
+    VALID -->|yes| RESUME["Show reconstructed state"]
+```
+
+<details>
+<summary><strong>Legend — What resumption can recover</strong></summary>
+
+- **Format** — `rentz-browser-v1` stores the seed, rules, opponents and accepted commands, with a bound of one million characters and 5,000 commands on read. Android uses its own JSON codec.
+- **Refusal** — an incompatible saved match is cleared from the worker state and reported as `savedGameError`. A successful transport reply can persist that cleared checkpoint.
+- **Storage** — after storage access fails, the page uses its in-memory profile and reports `storageError`. Automatic reload recovery depends on a successful write to local storage.
+
+</details>
+
+[Checkpoint codec](src/main/java/ro/rentzlab/browser/RentzCheckpoint.java) · [Transport controls](pages/verify-rentz-transport.mjs)
 
 ### Published resources
 
-One content revision identifies the complete browser bundle.
+The Pages build packages the compiled engine, shared shell and local adapters as a single asset graph.
 
-| Responsibility | Contract |
-|---|---|
-| Update | HTML, static and dynamic imports, worker, styles and font request the same revision in their URLs. |
-| Consistency | A browser on an older edition loads the new shell and adapter together. |
-| Integrity | The build rereads the manifest and each fingerprint. It rejects missing dependencies and repeated packaging. |
-| Persistence | The profile and session retain the existing local storage key. |
+```mermaid
+flowchart LR
+    accTitle: Packaging a coherent browser edition
+    accDescr: A fresh graph with all dependencies receives one content revision. The manifest binds the rewritten assets to their byte digests.
+    INPUT["Fresh compiled files"] -->|checks references| GRAPH{"Graph complete and fresh?"}
+    GRAPH -->|no| STOP["Fail the build"]
+    GRAPH -->|yes| REV["Assign one content revision"]
+    REV -->|rewrites and hashes| OUT["Versioned assets and manifest"]
+    OUT -->|rereads bytes| CHECK["Verify packaged graph"]
+```
 
-The consumer pins Card Table Browser 0.6 through the [current receipt](lib/browser-build.json) and [versioned receipt](lib/browser-build-0.6.json), which bind runtime and test JARs to the Whist commit and SHA-256 digests. The shared `CardTableSuits` font draws suit symbols in Rentz order. The build checks that the static bundle contains both the font and its license.
+<details>
+<summary><strong>Legend — Why a warm cache still loads one edition</strong></summary>
+
+- **Producer** — the current and versioned Browser 0.6 receipts pin the runtime and tests to producer inputs. The build rejects missing dependencies or changed integration anchors.
+- **Revision** — stamp local module imports, the worker, styles and font with the same `build` query. The revision is derived from the sorted names and hashes before URL rewriting.
+- **Integrity** — `asset-revision.json` records SHA-256 of the rewritten bytes. Verify all files plus the shared suit font and license before deployment.
+
+</details>
+
+[Versioned browser receipt](lib/browser-build-0.6.json) · [Packaging](pages/package-assets.mjs) · [Bundle controls](pages/verify-pages-assets.mjs)
 
 ### Reuse native presentation
 
@@ -59,52 +98,34 @@ All seven trick-taking subgames use the same face size at a given viewport and f
 
 The browser compiles the portable vocabulary in `RentzText` independently of Android classes, while `RentzUiText` adapts it to native dialogs. History shares the palette and separator. Simulated measurements cover compact and tall windows and increased font size, and platform qualification covers rasterization and gestures.
 
+<a id="rentz-playback"></a>
+
 ### Visible sequence of a Rentz hand
 
-- For a human move, the shared feedback first raises the selected card.
-- The adapter projects one snapshot into two places. The card leaves the player's hand and its public Rentz slot becomes occupied.
-- For each AI card, the active seat remains visible after the first frame and before the 550 ms delay. Each step advances the board by one card.
-- The AutoPlay checkbox stays in the header throughout playback. The adapter retains the previous state's `auto-step` marker and suppresses card buttons during animation.
-- Legal Rentz cards retain the APK highlight in automatic mode. Outline and fill use the shell's `CardHighlight.IN_PLACE` tokens. Automatic play disables tapping. This browser rule applies while the Rentz sequence is on the table.
-- Each snapshot contains only the player's own hand and the public sequence.
-
-- Shared seat anchors stay fixed. The adapter measures the available band between the actual seat boxes.
-- `RentzPageLayout` uses `TableGeometry.fullWidthCardBand` for 3–6 seats. Player rectangles and hand geometry come from the shared layout. Trick-taking games retain the center reserved by `BoardSpec`.
-- Rows read `clientWidth` and `clientHeight` before the shared scene transform. Page scaling applies once to geometry and index fonts.
-- Rentz-specific insets apply only to the sequence. Other subgames use the shared slots and dimensions.
-
-- The adapter validates the entire snapshot batch before the first render.
-- Each step must change exactly one free slot into a played card. A human move must remove the same card from the player's hand. An opponent move must leave that hand intact.
-- The active seat must match the actor. The payload must exclude opponents' hand collections.
-- An invalid frame rejects the whole batch and leaves the previously displayed board intact.
+The adapter admits the full Rentz playback batch before rendering its first frame. That check applies to presentation after the engine has accepted the move and the transport has processed the checkpoint.
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
-sequenceDiagram
-    accTitle: Rentz card playback
-    accDescr: The shell confirms the player's card, then replays one public frame per AI card. The final board remains visible before the score.
-    participant J as Player
-    participant W as Web shell
-    participant A as Adapter
-    participant S as Session
-    J->>W: Select card
-    W->>J: Raise card
-    W->>A: Action + revision
-    A->>S: Move + AI
-    S-->>A: Public frames
-    A-->>W: Ordered frames
-    W->>J: Update hand and slot
-    Note over J,W: AI frame + 550 ms
-    Note over J,W: Finish holds 1.8 s
+flowchart LR
+    accTitle: Admission and playback of Rentz sequence frames
+    accDescr: Validate every public frame before rendering. Then show one committed card at a time and hold the final sequence before the confirmed score.
+    BATCH["Public before-and-after frames"] -->|validates every frame| CHECK{"Batch valid?"}
+    CHECK -->|no| REJECT["Reject before playback"]
+    CHECK -->|yes| DRAW["Render one card at a time"]
+    DRAW -->|checks finish| FINISH{"Arrival present?"}
+    FINISH -->|no| NEXT["Show current match"]
+    FINISH -->|yes| SCORE["Hold 1.8 s, then show score"]
 ```
 
 <details>
-<summary><strong>Legend — Rentz card playback</strong></summary>
+<summary><strong>Legend — What one frame may change</strong></summary>
 
-- The shell sends a revision-bound move. The dashed arrows return ordered frames with public information and only the human player's cards.
-- The shell highlights the active seat, waits one frame plus 550 ms and shows the next AI card. At the end, the final board remains for 1.8 s before the confirmed score.
+- **Validation** — require the correct active seat and one distinct new public card. The human move removes the same card from the visible hand, an opponent move preserves it, and private hand collections are rejected.
+- **Playback** — the shared feedback raises the chosen card first. For automatic turns, show the actor before waiting 550 ms and applying the next frame.
+- **Arrival** — retain the final sequence and previous totals while showing the winner and unplayed-card count. The AutoPlay marker remains visible and disabled until the score.
 
 </details>
+
+Legal-card highlights come from the engine and stay visible during AutoPlay, when taps are disabled. The sequence uses the free band between fixed anchors at 3–6 seats. It measures `clientWidth/clientHeight` before scene scaling. [DOM adapter](pages/web/rentz-ui.mjs) · [Playback controls](pages/verify-rentz-ui.mjs) · [Native integration](../docs/rentz/adapters/ATF_UiIntegration.md#decontarea-unei-secvențe-rentz)
 
 ## APK compatibility contract
 
@@ -125,55 +146,35 @@ sequenceDiagram
 
 ### Shared trick animation
 
-For every trick-taking subgame, `RentzTable` projects each accepted card, including the player's own, into a `PlayStep`. The shared `playCards` renderer highlights the actor, plays cards in order and keeps the full trick visible until collection. Manual moves are immediate and automatic moves follow `TurnPacing`.
+`RentzTable` projects one `PlayStep` per accepted trick card, including the player's own. All seven trick-taking contracts use the same renderer.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Trick display and collection
-    accDescr: A completed trick holds all cards face up before moving them to the winner. The next trick or confirmed score follows collection.
-    A[Highlighted player] -->|plays| B[Card on table]
-    B -->|checks| C{Trick complete?}
-    C -->|No| A
-    C -->|Yes| D[All cards face up for 1,000 ms]
-    D -->|collects| E[Cards move to winner over 500 ms]
-    E -->|continues| F[Next trick or score]
+    accTitle: Completing a trick before advancing the table
+    accDescr: A full trick remains visible for 1,000 ms and then moves to the winner for 500 ms. Only after collection can the next trick or confirmed score appear.
+    CARD["Actor and accepted card"] -->|plays| TRICK{"Trick complete?"}
+    TRICK -->|no| CARD
+    TRICK -->|yes| HOLD["Keep faces visible for 1,000 ms"]
+    HOLD -->|collects for 500 ms| COLLECT["Move toward winner"]
+    COLLECT -->|finishes| NEXT["Next trick or confirmed score"]
 ```
 
 <details>
-<summary><strong>Legend — Trick display and collection</strong></summary>
+<summary><strong>Legend — What the renderer waits for</strong></summary>
 
-- `TrickCollectionMotion` supplies the durations on Android and the web.
-- The Rentz sequence keeps its rows on the table and plays the final arrival animation. Trick collection applies to the other seven subgames.
+- **Cadence** — a manual play is immediate. Automated moves use the delay from `TurnPacing`, and the collection window comes from `TrickCollectionMotion`.
+- **Collection** — the shared renderer starts from each card rectangle and targets the winner's seat. Reduced motion still completes the collection stage before the score.
+- **Evidence** — controlled clocks cover the projected card order, winner and exact transitions at 3–6 seats. A browser run checks the visible cards and the score in the built page.
 
 </details>
 
-Components check event order, each possible human seat, the winner and timing for 3–6 seats. A controlled clock and simulated DOM exercise the packaged shared function, including reduced motion and keeping the table visible until collection completes. The MCP browser check observes the rendered faces and table.
-
-| Layer | Checks without an emulator | Contract protected |
+| Layer | What to check | Evidence |
 |---|---|---|
-| JVM components | Shared configuration, 3–6 players, Normal and Hard, rules, legal actions, automatic transitions, results, history, profile, achievements and checkpoints. Names, scoring, ordered Rentz snapshots and the 550 ms delay are compared with the pinned Android UI library. | Rules and decision timing match the APK. The browser projection preserves the session result. |
-| APK library parity | Compare NFC, the ten-code-point limit, valid and invalid names and deterministic opponents with `card-table-names`. TeaVM admits ten supplementary-plane letters and rejects the eleventh. Normalization is compared with Android `DisplayName`. | The TeaVM substitutions preserve the Android profile contract. |
-| TeaVM API and DOM adapter | Start at 3–6 seats on Normal or Hard. Verify hidden cards before reveal, Rentz selection and opening anchors, legal moves, a full Rentz hand, arrival before scoring, progress, restore and the next hand. Real engine frames pass through the adapter with mock rendering. The final board must equal the confirmed state. | The compiled engine and adapter preserve the APK contracts independently of a physical device or live browser DOM. |
-| DOM and local transport | Validate the entire batch, played-card identity, unchanged human hand on opponent turns, active-seat pacing and matching legal hand/sequence slots before and after `auto-step`. Check highlights, checkbox, 3–6 seat geometry, selector and header, 1.8 s arrival and return to score. | Invalid payloads cannot cause partial rendering. Legal cards and AutoPlay remain visible through playback. Four-seat space expands with fixed anchors. The Whist trump panel stays absent. |
-| MCP browser check | Four seats on Hard, a full Rentz hand and another distinct subgame, result Δ:/Σ:, two-hand history, cumulative scores per seat, reload and played cards in compact and tall viewports. | Real controls, browser, worker, persistence and built artifacts work together. |
-
-- The build verifies the pinned shared JAR digests.
-- The shared `hand-presentation.mjs` test runs with Rentz setup. It checks feedback for an invalid tap, raising a legal card, cancellation and applying a move exactly once. It needs no browser or emulator.
-- The build also runs shared menu and typography contracts, compares AAR and TeaVM table behavior and executes shared AutoPlay tests. Mocks supply only DOM measurement and waiting. Geometry and scheduling come from the shipped library.
-
-- Component checks cover logic, state, AI choices, scoring, history, profile and achievements.
-- They use the actual engine sources, `GameSession` commands and native name JAR. The engine produces the game outcomes.
-
-- For each Rentz action, the adapter sends public snapshots for the human card and every AI card in that response.
-- The shell replays moves in game order. The header uses the two Android rows for hand progress and selected contract. It omits a duplicate title and trump panel.
-- AutoPlay stays visible during intermediate frames, including opponent turns. The brief arrival pause keeps the checkbox visible and disabled.
-- At terminal arrival, automatic play stops so that the score remains visible. The adapter holds the final complete sequence for 1.8 s and then shows the confirmed score.
-- Playback is transient. Checkpoints and profiles omit it. Restoring a completed game shows the score directly.
-
-- Native device qualification covers APK installation, Android lifecycle and system-driven restoration, vendor insets and fonts, real touch gestures and hardware performance.
-- Browser game logic has its own acceptance criteria.
-- Browser checks and actual publication qualify the web page separately.
+| JVM adapter | Run the compiled Java endpoint and shared session at 3–6 seats. Check revision, legal actions, achievements and restore. | Component comparisons and the common viewport contract. |
+| Native reference | Compare normalized names and the measured table, motion and typography with the pinned Android artifacts. | Java name parity and the AAR-derived metrics and presentation fixtures. |
+| Compiled Pages | Run the generated TeaVM engine and the shipped renderer. Verify legal highlights, frame rejection, persistence and packaging. | Node DOM and clock mocks plus Chromium component checks for menu, history and score controls. |
+| Browser acceptance | Use real page controls, finish both contract types and reload. | Original captures and checkpoints from the exact built page and browser. |
+| Android acceptance | Verify installation, restart, native fonts and insets, gestures and hardware motion separately. | Device receipt for the APK and observed configuration. |
 
 <a id="compilare-și-verificări-locale"></a>
 
@@ -194,6 +195,29 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 <a id="acceptanța-web-prin-browser-mcp"></a>
 
 ### Web acceptance through the MCP browser
+
+Use the built web page and public controls for end-to-end acceptance. Record which edition or preview produced the evidence.
+
+```mermaid
+flowchart LR
+    accTitle: Qualifying a mixed-contract browser run
+    accDescr: Confirm a Rentz hand and continue until another contract is confirmed. Reread the history after reloading the same browser origin.
+    RENTZ["Finish Rentz and check score"] -->|starts next hand| HAND{"Distinct contract confirmed?"}
+    HAND -->|no| NEXT["Continue using the controls"]
+    NEXT -->|checks next score| HAND
+    HAND -->|yes| RESTORE{"History matches after reload?"}
+    RESTORE -->|no| FAIL["Keep failing evidence"]
+    RESTORE -->|yes| PASS["Record qualified browser scope"]
+```
+
+<details>
+<summary><strong>Legend — What the browser proof covers</strong></summary>
+
+- **Run** — use a four-seat Hard game. The AI can choose Rentz again and a legitimate repeat does not complete the mixed-contract condition.
+- **Restore** — compare hand identity, `Δ:` and `Σ:` in the result and all confirmed history rows across reload. Measure deposited cards in the visible table and exclude preparation DOM.
+- **Evidence** — preserve original checkpoint and image bytes and publish their evaluated comparisons. Record local, public and mobile runs with their own identities.
+
+</details>
 
 The [reusable flow](tests/rentz-web-flow.mjs) receives the MCP tab and a callback that writes the original JPEG and checkpoint to the external run directory. It drives public controls. The session supplies the deals, scores and outcomes.
 
@@ -228,9 +252,9 @@ $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 
 ## Publication
 
-The `.github/workflows/rentz-pages.yml` workflow publishes the static bundle from `main` after the native JVM tests and checks of the adapter and compiled engine pass. The browser stores profile and replay data on the device in `localStorage`.
+The [Pages workflow](../.github/workflows/rentz-pages.yml) runs for matching changes on `main`. It qualifies the JVM and the compiled browser package before uploading the static artifact and deploying it.
 
-The main README links to the published game. Public acceptance requires an anonymous check of that URL. Local builds and preview URLs have separate identities.
+The [main README](../README.md) links to the public game. Keep anonymous checks of the public URL and evidence from a local build or preview tied to their own editions.
 
 ## Sources
 
