@@ -164,6 +164,32 @@ The infrastructure collection owns the [binding regressions](../../../atf-tests/
 
 ## Publish and interpret results
 
+A regression run yields three separate verdicts. A valid Extent report can document a failed execution, and a passing Maven result can precede the Android JVM receipt.
+
+```mermaid
+flowchart LR
+    accTitle: Source identity and the three offline verdicts
+    accDescr: Invalid identity blocks all three gates. For admitted evidence, RAG reads the report, Maven verdict and Android JVM receipt separately.
+    RUN["Original evidence"] -->|checks| ID{"Valid identity?"}
+    ID -->|no| BLOCK["Blocked gates"]
+    ID -->|yes| REPORT["Extent evidence"]
+    REPORT -->|reconciles| MAVEN["Maven verdict"]
+    REPORT -->|binds receipt| GRADLE["Android JVM verdict"]
+```
+
+<details>
+<summary><strong>Legend — How to read each verdict</strong></summary>
+
+- **Identity** — `ReleaseQualification` checks `result.json`, the collection, the commit and the source manifest, then rereads the suite input, original XML and `component-suite-extent.html`. An invalid bundle can block all three gates.
+- **Maven** — a nonzero exit code, a skip or a zero-test suite means `FAIL`. `PASS` requires a present population, no runtime or selection drift, and zero failures, errors and skips.
+- **Maven without a complete population** — the outcome can be `NOT_RUN` when no error explains its absence.
+- **Android JVM.** A missing stage receipt yields `NOT_RUN`. An admitted receipt supports `PASS` or `FAIL` according to execution, while an inconsistent receipt or one bound to a different source yields `BLOCKED`.
+- **Extent.** The report confirms that the population and results match the originals. If Maven and Android JVM pass but the producer's declared verdict contradicts them, the Extent gate remains blocked.
+
+</details>
+
+[Qualification evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Qualification tests](../../../atf-tests/src/test/java/atf/rentz/distribution/qualification/ReleaseQualificationTest.java)
+
 The [Reporting adapter](../../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) passes evaluated comparisons and the Test Kit verdict to the publisher. Each phase retains its diagnostic and execution duration. The renderer measures publication independently.
 
 | Case | Required record |
@@ -181,67 +207,53 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 
 ### Recover after an interruption
 
-Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) reads a completed regression receipt with status `PASS` or `FAIL`.
+Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) evaluates completed regression receipts. For a partial execution, preserve the originals before retrying.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Resume qualification from the evidence on disk
-    accDescr: Start a fresh run when there is no final receipt. RAG checks completed receipts and admits evidence or retains the diagnosis.
-    RECEIPT{"Receipt?"} -->|is missing| RERUN["New run"]
-    RECEIPT -->|can review| REVIEW["RAG review"]
+    accTitle: Recovering evidence after an interruption
+    accDescr: Without a final receipt, rerun the collection in a fresh directory. With a final receipt, decisions use the originals checked by RAG.
+    RECEIPT{"Final receipt?"} -->|missing| NEW["New run"]
+    RECEIPT -->|present| VERIFY{"Matching evidence?"}
+    VERIFY -->|no| ORIGINAL["Find originals"]
+    VERIFY -->|yes| RAG["Gate verdicts"]
 ```
 
 <details>
-<summary><strong>Legend — when the regression can continue</strong></summary>
+<summary><strong>Legend — What to do with the existing attempt</strong></summary>
 
-- **New run.** Preserve the partial logs and XML. Run the same collection from the pinned source in a fresh directory.
-- **Review in RAG.** Read the original receipt, source manifest and Extent from the same run.
-- **RAG decision.** A passing review admits the regression evidence. A failed or mismatched review retains the diagnosis.
+- **New run.** Preserve logs and partial XML. Rerun the same collection from pinned source in a fresh directory so the first results remain attributable to their attempt.
+- **Find originals.** Bind the receipt, source manifest and Extent to the same run. Record which field differs before requesting the evaluator's result.
+- **Gate verdicts** — use a `FAIL` receipt for diagnosis and confirm identity and population before using a `PASS`. Qualify any repair as new source.
 
 </details>
-
-| What the attempt left | What to do next |
-|---|---|
-| Logs or XML and no final receipt | Keep them for diagnosis. Restart regression in a fresh directory. |
-| A final `FAIL` receipt | Use the original evidence for the RAG diagnosis. Fix the cause and qualify the resulting source. |
-| A final `PASS` receipt | Verify the commit, test population and Extent hash before using it as release evidence. |
-
-PowerShell runs the collection, and RAG evaluates the original evidence.
 
 <a id="langgraph-evidence-review"></a>
 
 #### Proposed LangGraph evidence review
 
-The advisory design starts from a failed or interrupted run. A checkpoint binds the review thread to the commit, collection, run ID and available artifact digests.
+The LangGraph proposal describes assisted evidence review after an interruption. The review checkpoint binds `thread_id`, commit, collection, run ID and the digests of the available originals.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Who reviews the evidence?
-    accDescr: For matching originals, propose a RAG review. Ask the operator to resolve absent or mismatched evidence before proceeding.
-    STATE{"Evidence?"} -->|matches| RAG["RAG"]
-    STATE -->|needs input| HUMAN["Operator"]
+    accTitle: Assisted review with resumption after operator input
+    accDescr: The review compares original artifacts at entry and after resumption. When the evidence matches, the operator can request the RAG evaluation and record its verdict.
+    READ["Reread originals"] -->|compares| MATCH{"Identity confirmed?"}
+    MATCH -->|missing or different| PAUSE["Wait for operator"]
+    PAUSE -->|resume same thread| READ
+    MATCH -->|yes| REVIEW["Propose RAG evaluation"]
 ```
 
 <details>
-<summary><strong>Legend — Who reviews the evidence?</strong></summary>
+<summary><strong>Legend — What the review checkpoint preserves</strong></summary>
 
-- **RAG.** The operator supplies the matching originals to the qualification evaluator.
-- **Operator.** Keep partial logs if a receipt is missing. For an identity mismatch, identify the differing field and locate the original.
+- **Reread.** Compare commit, collection, run ID and hashes with the checkpoint. Distinguish a missing receipt from a present artifact with a different hash.
+- **Wait** — an `interrupt()` would ask for the original or a retry decision, then the same `thread_id` resumes the comparison. A new run keeps its own ID and digests.
+- **Propose.** Record the original references, recommendation and operator decision. PowerShell runs the collection, and the existing evaluator determines the qualification verdict.
 
 </details>
 
-| Observation | Proposed action |
-| --- | --- |
-| Missing receipt | Cite the surviving logs and XML. The operator can rerun the same collection from the pinned source in a fresh directory. |
-| Identity differs | Name the differing commit, run ID or digest and request the matching original. |
-| Identity matches | Cite the original receipt and Extent report. The operator can request the RAG decision. |
-
-A proposed `interrupt()` would wait for the operator. Resume with the same `thread_id`, reread the originals and compare the digests before suggesting an action. Record the recommendation, references and the operator’s decision.
-
-PowerShell runs the tests. RAG determines qualification. [LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
-
+[LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 

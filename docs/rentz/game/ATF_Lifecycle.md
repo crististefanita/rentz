@@ -20,41 +20,68 @@ Android can suspend or replace an activity while the AI is thinking. An accepted
 <a id="de-la-comandă-la-rezultat"></a>
 ## From command to result
 
+An accepted command and its AI continuation have separate checkpoints. The table can resume from the last saved move even when a turn computed in the background loses authority to apply its result.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Saving a worker result
-    accDescr: A worker computes on a copy. Adoption happens only after the current owner and revision have passed validation and the checkpoint has been replaced.
-    HUMAN[Human command] -->|validated on a copy| CHECKPOINT[Durable checkpoint]
-    CHECKPOINT -->|shows current player| FRAME[Table frame]
-    FRAME -->|after turn delay| WORK[One AI turn on a copy]
-    WORK -->|submits candidate| GUARD[Owner and revision]
-    GUARD -->|accept only if current| STORE[Atomic replacement]
-    STORE -->|precedes| ADOPT[Adopt and display]
+sequenceDiagram
+    accTitle: Checkpoint before the frame and the next turn calculation
+    accDescr: The controller validates the command on a copy and saves it before the frame. Turn computation receives the session identity and a copy from the checkpoint.
+    participant UI as Table
+    participant CTRL as Controller
+    participant STORE as Repository
+    participant WORK as Worker
+    UI->>CTRL: Submit command
+    CTRL->>STORE: Save validated copy
+    alt Write succeeds
+        STORE-->>CTRL: Confirm checkpoint
+        CTRL-->>UI: Table can show the next player
+        UI->>CTRL: Request turn after delay
+        CTRL->>WORK: Send saved state and ticket
+        WORK-->>CTRL: Deliver candidate or error
+    else Write fails
+        STORE-->>CTRL: Report error
+        CTRL-->>UI: Retain the previous session
+    end
 ```
 
 <details>
-<summary><strong>Legend — Saving a worker result</strong></summary>
+<summary><strong>Legend — Who can change the state</strong></summary>
 
-- The session saves the human command before the next frame.
-- The worker rebuilds a copy from `GameSession.Saved`. Once authorized, delivery saves one turn and adopts its result.
-- Normal and Hard policies receive only the acting player's observation.
+- **Table** — `MainActivity` highlights the player and schedules the move after the display delay. Trick collection precedes the next frame, and the center panel retains space for layout even without controls.
+- **Controller** — `apply` restores a copy and applies the rule, and an illegal command stops before reaching the repository. The controller adopts the copy after the write succeeds.
+- **Worker** — it restores `GameSession.Saved` and computes one turn, using the acting player's observation for Normal and Hard. The active owner controls writes and callbacks.
 
 </details>
 
-| Moment | Invariant |
-|---|---|
-| Accepting a command | A rejected rule or write leaves the previous session intact. The accepted checkpoint precedes the opponents' calculations. |
-| Presenting a turn | The frame highlights the current player and waits 550 ms before an AI move. Collection of a trick finishes before the next player's frame. |
-| Choosing an opponent | The center panel retains a minimum height when it has no controls. The table can finish measurement before scheduling the AI turn. |
-| Computing | The worker changes only its copy. It does not write files or access Android controls. |
-| Delivering | The generation, captured session and its log must still match. |
-| Saving the continuation | The identity check and I/O are serialized together. A failed write leaves the candidate unadopted. |
-| Running a callback | Only the active owner can run it. A callback can lose authority after it enters the queue. |
+### What happens to a turn that has already been computed?
 
-- The repository serializes ownership claims, owner checks and writes under a private monitor.
-- The active handle identifies the current owner. Closing a revoked handle preserves the current owner.
-- Achievement notifications and score details each keep an independent copy of the list they receive.
+```mermaid
+flowchart LR
+    accTitle: Admission of a background result
+    accDescr: An obsolete result is discarded. A current change is adopted after a write, and an unchanged result completes without a new write.
+    RESULT["Result"] -->|goes through| CURRENT{"Still current?"}
+    CURRENT -->|no| DROP["Discard"]
+    CURRENT -->|yes| OK{"Computation succeeded?"}
+    OK -->|no| FAIL["Report error"]
+    OK -->|yes| CHANGE{"State changed?"}
+    CHANGE -->|yes| WRITE["Save"]
+    CHANGE -->|no| READY["Report completion"]
+    WRITE -->|succeeds| READY
+    WRITE -->|fails| FAIL
+```
+
+<details>
+<summary><strong>Legend — What invalidates a delivery</strong></summary>
+
+- **Still current** — at delivery, the controller checks the generation, pending task, session identity and equality with `GameSession.Saved`. The repository rechecks ownership for writes or callbacks, including after scheduling.
+- **Discard** — pausing invalidates the generation, and a new owner revokes the old handle. Even a task that ignores cancellation leaves the checkpoint intact.
+- **Save** — only a changed result reaches `Owner.commit`. If the write fails, the copy remains unadopted.
+
+</details>
+
+Closing an old handle preserves the new owner. Achievement notifications and score details keep independent copies of the lists they receive.
+
+The [controller tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) fix the order with controlled executors. The [repository tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java) verify revocation after a new claim.
 
 <a id="joc-automat-pentru-locul-tău"></a>
 ## Auto play for your seat

@@ -57,10 +57,31 @@ Record the selected case, the expected observation and why this boundary can pro
 <a id="când-mutăm-o-verificare"></a>
 ## Moving a check
 
-1. Identify the invariant, input, exercised path and oracle for each native assertion.
-2. Move deterministic checks to the component that owns the behavior. Verify both a case that would fail if the rule disappeared and a valid neighboring case.
-3. Keep the representative interaction on the device, along with checks that depend on rendering, navigation or Android lifecycle.
-4. Update the RAG fixture, selection and [test-change control](ATF_Qualification.md#revizuirea-unei-schimbări-de-test) together. Verify both boundaries before qualifying an edition.
+Start with the assertion. Separate the computation of the result from the gesture, rendering or resumption through which the user observes it.
+
+```mermaid
+flowchart LR
+    accTitle: Choosing evidence for an assertion
+    accDescr: An assertion that depends on Android stays on the device. On the host, choose between an isolated rule, a component contract and real collaboration.
+    CLAIM["Assertion"] -->|needs| DEVICE{"Native effect?"}
+    DEVICE -->|yes| NATIVE["Device check"]
+    DEVICE -->|no| RULE{"Isolated rule?"}
+    RULE -->|yes| UNIT["Unit"]
+    RULE -->|no| JOINT{"Cross-module collaboration?"}
+    JOINT -->|isolated contract| COMPONENT["Component"]
+    JOINT -->|collaboration| INTEGRATION["Integration"]
+```
+
+<details>
+<summary><strong>Legend — Which checks move and which stay</strong></summary>
+
+- **Assertion.** Record the invariant, input, exercised path and oracle. For a check that moves, keep a case that would fail if the rule disappeared and a neighboring valid case.
+- **Boundary exercised.** Check a pure result in memory, a file or projection contract in a component, and agreement between real participants in integration. For example, a value comparison is a local check, while reconciling the suite with XML and Extent exercises the chain of evidence.
+- **Device check.** Keep the representative route for touch, display, navigation and resumption after restart. For a mixed requirement, verify values and edge cases offline, then exercise the native effect on the candidate APK.
+
+</details>
+
+Update the selection, RAG fixture and [test-change control](ATF_Qualification.md#revizuirea-unei-schimbări-de-test) together. Compare what each check proves before qualifying an edition.
 
 | Invariant | Component and Android |
 | --- | --- |
