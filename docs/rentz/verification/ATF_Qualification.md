@@ -154,6 +154,32 @@ flowchart LR
 
 ## Publicare și interpretare
 
+O rulare de regresie produce trei verdicte distincte. Un raport Extent valid poate documenta o execuție eșuată, iar un rezultat Maven favorabil poate exista înaintea producerii recipisei pentru Android JVM.
+
+```mermaid
+flowchart LR
+    accTitle: Identitatea sursei și cele trei verdicte offline
+    accDescr: O identitate invalidă blochează toate cele trei porți. Pentru o dovadă admisă, RAG citește separat raportul, verdictul Maven și recipisa Android JVM.
+    RUN["Dovezi originale"] -->|verifică| ID{"Identitate validă?"}
+    ID -->|nu| BLOCK["Porți blocate"]
+    ID -->|da| REPORT["Dovada Extent"]
+    REPORT -->|reconciliază| MAVEN["Verdict Maven"]
+    REPORT -->|leagă recipisa| GRADLE["Verdict Android JVM"]
+```
+
+<details>
+<summary><strong>Legendă — Cum se citește fiecare verdict</strong></summary>
+
+- **Identitate** — `ReleaseQualification` verifică `result.json`, colecția, commitul și manifestul sursei, apoi recitește inputul suitei, XML-urile originale și raportul `component-suite-extent.html`. Un pachet invalid poate bloca toate cele trei porți.
+- **Maven** — codul de ieșire nenul, un skip ori o suită fără teste înseamnă `FAIL`. `PASS` cere o populație prezentă, fără abateri de runtime sau selecție și cu zero eșecuri, erori și skipuri.
+- **Maven fără populație completă** — rezultatul poate fi `NOT_RUN` dacă nicio eroare nu explică absența ei.
+- **Android JVM.** Lipsa recipisei etapei dă `NOT_RUN`. O recipisă admisă susține `PASS` sau `FAIL` în funcție de execuție, iar o recipisă inconsistentă sau legată de altă sursă dă `BLOCKED`.
+- **Extent.** Raportul confirmă că populația și rezultatele corespund originalelor. Dacă Maven și Android JVM trec, dar verdictul declarat de producător le contrazice, poarta Extent rămâne blocată.
+
+</details>
+
+[Evaluatorul de calificare](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Testele de calificare](../../../atf-tests/src/test/java/atf/rentz/distribution/qualification/ReleaseQualificationTest.java)
+
 [Adaptorul Reporting](../../../atf-tests/src/test/java/atf/rentz/RentzRulePublication.java) transmite comparațiile deja evaluate și verdictul Kitului. Faza păstrează diagnosticul și durata execuției; rendererul măsoară publicarea separat.
 
 | Probă | Ce trebuie păstrat |
@@ -171,67 +197,53 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 
 ### Reluarea după o întrerupere
 
-Pornește de la `result.json` din directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) citește dovada unei regresii încheiate cu verdictul `PASS` sau `FAIL`.
+Pornește de la `result.json` în directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) evaluează recipisele de regresie încheiate. La o execuție parțială, păstrează originalele înainte de reluare.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Reluarea calificării pe baza dovezilor păstrate
-    accDescr: Pornește o rulare nouă când lipsește recipisa finală. RAG verifică recipisele complete și admite dovada sau păstrează diagnosticul.
-    RECEIPT{"Recipisă?"} -->|lipsește| RERUN["Rulare nouă"]
-    RECEIPT -->|se verifică| REVIEW["Verificare RAG"]
+    accTitle: Recuperarea dovezilor după o întrerupere
+    accDescr: Fără recipisa finală se reia colecția într-un director nou. Cu recipisă finală, deciziile se bazează pe originalele confruntate de RAG.
+    RECEIPT{"Recipisă finală?"} -->|lipsește| NEW["Rulare nouă"]
+    RECEIPT -->|există| VERIFY{"Dovezi coerente?"}
+    VERIFY -->|nu| ORIGINAL["Caută originalele"]
+    VERIFY -->|da| RAG["Verdicte pe porți"]
 ```
 
 <details>
-<summary><strong>Legendă — când poate continua calificarea</strong></summary>
+<summary><strong>Legendă — Ce faci cu încercarea existentă</strong></summary>
 
-- **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Rulează aceeași colecție din sursa fixată, într-un director nou.
-- **Verificare RAG.** Citește rezultatul original, manifestul sursei și raportul Extent din aceeași rulare.
-- **Decizia RAG.** O verificare reușită admite dovada de regresie. Un eșec sau o nepotrivire păstrează diagnosticul.
+- **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Reia aceeași colecție din sursa fixată, într-un director nou, astfel încât primele rezultate să rămână atribuibile încercării lor.
+- **Caută originalele.** Leagă recipisa, manifestul sursei și Extent de aceeași rulare. Înregistrează câmpul care diferă înainte de a cere rezultatul evaluatorului.
+- **Verdicte pe porți** — folosește o recipisă `FAIL` pentru diagnostic și verifică identitatea și populația înainte de a folosi un `PASS`. Califică orice remediere ca sursă nouă.
 
 </details>
-
-| Ce a rămas din încercare | Cum continui |
-|---|---|
-| Jurnale sau XML-uri ale unei execuții întrerupte | Păstrează-le pentru diagnostic. Reia regresia într-un director nou. |
-| Rezultat final `FAIL` | Folosește dovada originală pentru diagnosticul RAG. Remediază cauza și califică sursa rezultată. |
-| Rezultat final `PASS` | Verifică commitul, populația testelor și amprenta raportului Extent înainte de a folosi dovada la livrare. |
-
-PowerShell rulează colecția, iar RAG evaluează dovezile originale.
 
 <a id="langgraph-evidence-review"></a>
 
 #### Propunere LangGraph pentru revizuirea dovezilor
 
-Proiectul consultativ pornește de la o rulare eșuată sau întreruptă. Checkpointul leagă firul de revizuire de commit, colecție, ID-ul rulării și amprentele artefactelor disponibile.
+Propunerea LangGraph descrie revizuirea asistată a dovezilor după o întrerupere. Checkpointul revizuirii leagă `thread_id`, commitul, colecția, ID-ul rulării și amprentele originalelor disponibile.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Cine verifică dovezile?
-    accDescr: Pentru originale confirmate, propune o verificare RAG. Operatorul clarifică probele lipsă sau cu identitate diferită.
-    STATE{"Probe?"} -->|coincid| RAG["RAG"]
-    STATE -->|cere date| HUMAN["Operator"]
+    accTitle: Revizuire asistată cu reluare după intervenția operatorului
+    accDescr: Revizuirea compară originalele la intrare și după reluare. Când probele coincid, operatorul poate solicita evaluarea RAG și consemna verdictul.
+    READ["Recitește originalele"] -->|compară| MATCH{"Identitate confirmată?"}
+    MATCH -->|lipsă sau diferită| PAUSE["Așteaptă operatorul"]
+    PAUSE -->|reia același fir| READ
+    MATCH -->|da| REVIEW["Propune evaluare RAG"]
 ```
 
 <details>
-<summary><strong>Legendă — Cine verifică dovezile?</strong></summary>
+<summary><strong>Legendă — Ce păstrează checkpointul de revizuire</strong></summary>
 
-- **RAG.** Operatorul transmite evaluatorului de calificare originalele confirmate.
-- **Operator.** Păstrează logurile parțiale dacă lipsește recipisa. Pentru identitate diferită, identifică valoarea care diferă și localizează originalul.
+- **Recitește.** Compară commitul, colecția, ID-ul și hash-urile cu checkpointul. Separă recipisa lipsă de artefactul prezent cu hash diferit.
+- **Așteaptă** — un `interrupt()` ar cere originalul sau o decizie de reluare, apoi același `thread_id` reia comparația. O rulare nouă păstrează propriul ID și propriile amprente.
+- **Propune.** Consemnează referințele originale, recomandarea și decizia operatorului. PowerShell execută colecția, iar evaluatorul existent stabilește verdictul de calificare.
 
 </details>
 
-| Observație | Acțiune propusă |
-| --- | --- |
-| Recipisă lipsă | Citează logurile și XML-urile rămase. Operatorul poate relua aceeași colecție din sursa fixată, într-un director nou. |
-| Identitate diferită | Indică diferența de commit, ID de rulare sau amprentă și cere originalul corespunzător. |
-| Identitate confirmată | Citează recipisa originală și raportul Extent. Operatorul poate solicita verdictul RAG. |
-
-Un `interrupt()` ar aștepta răspunsul operatorului. Reluarea folosește același `thread_id`, recitește originalele și compară amprentele înainte de a sugera o acțiune. Consemnează recomandarea, referințele și decizia operatorului.
-
-PowerShell execută testele. RAG decide calificarea. [Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
-
+[Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 

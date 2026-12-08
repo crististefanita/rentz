@@ -53,10 +53,31 @@ Notează cazul selectat, observația așteptată și motivul pentru care graniț
 
 ## Când mutăm o verificare
 
-1. Identifică invariantul, intrările, calea exercitată și oracolul pentru fiecare aserțiune nativă.
-2. Mută verificarea deterministă la componenta care deține comportamentul. Verifică un caz care ar eșua dacă regula dispare și un caz valid vecin.
-3. Păstrează pe dispozitiv interacțiunea reprezentativă și verificările care depind de randare, navigare sau lifecycle Android.
-4. Actualizează fixture-ul RAG și [controlul schimbării testelor](ATF_Qualification.md#revizuirea-unei-schimbări-de-test) împreună cu selecția. Confirmă ambele granițe înaintea calificării unei ediții.
+Pornește de la aserțiune. Separă calculul rezultatului de gestul, randarea sau reluarea prin care îl observă utilizatorul.
+
+```mermaid
+flowchart LR
+    accTitle: Alegerea probei pentru o aserțiune
+    accDescr: O aserțiune care depinde de Android rămâne pe dispozitiv. Pe gazdă alegem între regulă izolată, contract de componentă și colaborare reală.
+    CLAIM["Aserțiune"] -->|cere| DEVICE{"Efect nativ?"}
+    DEVICE -->|da| NATIVE["Probă pe dispozitiv"]
+    DEVICE -->|nu| RULE{"Regulă izolată?"}
+    RULE -->|da| UNIT["Unitar"]
+    RULE -->|nu| JOINT{"Colaborare între module?"}
+    JOINT -->|contract izolat| COMPONENT["Componentă"]
+    JOINT -->|colaborare| INTEGRATION["Integrare"]
+```
+
+<details>
+<summary><strong>Legendă — Ce mutăm și ce păstrăm</strong></summary>
+
+- **Aserțiune.** Notează invariantul, intrarea, calea exercitată și oracolul. Pentru proba mutată, păstrează un caz care ar eșua dacă regula dispare și un caz valid vecin.
+- **Frontieră exercitată.** Verifică rezultatul pur în memorie, contractul cu fișier sau proiecție într-o componentă și acordul dintre participanți reali într-o integrare. De exemplu, comparația unei valori este o probă locală, iar reconcilierea suitei cu XML și Extent exercită lanțul de dovezi.
+- **Probă pe dispozitiv.** Păstrează traseul reprezentativ pentru atingere, afișare, navigare și reluare după repornire. Pentru o cerință mixtă, verifică valorile și cazurile de margine offline, apoi efectul nativ pe APK-ul candidat.
+
+</details>
+
+Actualizează împreună selecția, fixture-ul RAG și [controlul schimbării testelor](ATF_Qualification.md#revizuirea-unei-schimbări-de-test). Compară apoi ce dovedește fiecare probă înaintea calificării.
 
 | Invariant | Componentă și Android |
 | --- | --- |

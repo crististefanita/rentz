@@ -18,41 +18,68 @@ O activitate poate fi suspendată sau înlocuită în timp ce AI-ul calculează.
 
 ## De la comandă la rezultat
 
+Comanda acceptată și continuarea AI au checkpointuri separate. Masa poate relua ultima mutare salvată chiar dacă o tură calculată în fundal își pierde dreptul de a fi aplicată.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Salvarea rezultatului din fundal
-    accDescr: Calculul de fundal lucrează pe o copie. Rezultatul se adoptă după validarea proprietarului și reviziei curente și după înlocuirea checkpointului.
-    HUMAN[Comandă umană] -->|validează pe copie| CHECKPOINT[Checkpoint durabil]
-    CHECKPOINT -->|afișează actorul| FRAME[Cadru de masă]
-    FRAME -->|după pauza de tură| WORK[O tură AI pe copie]
-    WORK -->|livrează candidat| GUARD[Proprietar și revizie]
-    GUARD -->|acceptă numai dacă actual| STORE[Înlocuire atomică]
-    STORE -->|precede| ADOPT[Adoptare și afișare]
+sequenceDiagram
+    accTitle: Checkpointul precede cadrul și calculul următoarei ture
+    accDescr: Controllerul validează comanda pe o copie și o salvează înaintea cadrului. Calculul unei ture primește identitatea sesiunii și o copie din checkpoint.
+    participant UI as Masă
+    participant CTRL as Controller
+    participant STORE as Repository
+    participant WORK as Worker
+    UI->>CTRL: Trimite comanda
+    CTRL->>STORE: Salvează copia validată
+    alt Scriere reușită
+        STORE-->>CTRL: Confirmă checkpointul
+        CTRL-->>UI: Masa poate afișa actorul următor
+        UI->>CTRL: Cere tura după pauză
+        CTRL->>WORK: Trimite starea salvată și tichetul
+        WORK-->>CTRL: Livrează o candidată sau o eroare
+    else Scriere eșuată
+        STORE-->>CTRL: Raportează eroarea
+        CTRL-->>UI: Păstrează sesiunea anterioară
+    end
 ```
 
 <details>
-<summary><strong>Legendă — Salvarea rezultatului din fundal</strong></summary>
+<summary><strong>Legendă — Cine poate modifica starea</strong></summary>
 
-- Comanda umană se salvează înaintea următorului cadru.
-- Worker-ul reconstruiește o copie din `GameSession.Saved`, iar livrarea autorizată salvează o singură tură și adoptă rezultatul.
-- Politicile Normal/Hard primesc numai observația actorului.
+- **Masă** — `MainActivity` evidențiază actorul și programează mutarea după pauza vizuală. Colectarea levatei precede cadrul următor, iar panoul central păstrează spațiu de măsurare și fără controale.
+- **Controller** — `apply` restaurează o copie și aplică regula, iar o comandă ilegală se oprește înainte de repository. Controllerul adoptă copia după confirmarea scrierii.
+- **Worker** — restaurează `GameSession.Saved` și calculează o singură tură, cu observația actorului pentru Normal și Hard. Scrierea și callbackurile aparțin proprietarului activ.
 
 </details>
 
-| Moment | Invariantă |
-|---|---|
-| Acceptarea comenzii | Refuzul regulii sau al scrierii păstrează sesiunea anterioară; un checkpoint acceptat precede calculul adversarilor. |
-| Prezentarea turei | Cadrul marchează actorul curent, apoi așteaptă 550 ms înainte de o mutare AI. Colectarea levatei se încheie înaintea cadrului următorului actor. |
-| Alegerea adversarului | Panoul central păstrează o înălțime minimă și când nu are controale. Geometria poate astfel încheia măsurarea mesei înainte de programarea turei AI. |
-| Calcul | Nu există scrieri sau acces la controalele Android; modificările aparțin numai copiei. |
-| Livrare | Generația, sesiunea capturată și jurnalul ei trebuie să fie încă actuale. |
-| Salvarea continuării | Verificarea proprietarului și IO sunt în aceeași secțiune serializată; un eșec nu adoptă candidatul. |
-| Callback | Este executat numai pentru proprietarul activ; un callback deja pus în coadă poate deveni invalid. |
+### Ce se întâmplă cu o tură deja calculată?
 
-- Repository-ul serializează revendicarea, verificarea proprietarului și scrierea sub un monitor privat.
-- Identitatea handle-ului activ stabilește proprietarul. Închiderea unui handle revocat păstrează proprietarul curent.
-- Notificările de realizări și detaliile de scor păstrează copii independente ale listelor primite.
+```mermaid
+flowchart LR
+    accTitle: Admiterea rezultatului din fundal
+    accDescr: Un rezultat expirat se abandonează. O schimbare curentă se adoptă după salvare, iar un rezultat neschimbat confirmă finalizarea fără o scriere nouă.
+    RESULT["Rezultat"] -->|trece prin| CURRENT{"Încă actual?"}
+    CURRENT -->|nu| DROP["Abandon"]
+    CURRENT -->|da| OK{"Calcul reușit?"}
+    OK -->|nu| FAIL["Anunță eroarea"]
+    OK -->|da| CHANGE{"Stare schimbată?"}
+    CHANGE -->|da| WRITE["Salvează"]
+    CHANGE -->|nu| READY["Anunță finalizarea"]
+    WRITE -->|reușește| READY
+    WRITE -->|eșuează| FAIL
+```
+
+<details>
+<summary><strong>Legendă — Ce invalidează o livrare</strong></summary>
+
+- **Încă actual** — la livrare, controllerul verifică generația, sarcina în așteptare, identitatea sesiunii și egalitatea cu `GameSession.Saved`. Repository-ul verifică din nou proprietarul pentru scriere sau callback, inclusiv după programare.
+- **Abandon** — pauza invalidează generația, iar un proprietar nou revocă handle-ul vechi. Chiar și o sarcină care ignoră anularea lasă checkpointul intact.
+- **Salvează** — doar un rezultat schimbat ajunge la `Owner.commit`. Dacă scrierea eșuează, copia rămâne neadoptată.
+
+</details>
+
+Închiderea vechiului handle păstrează proprietarul nou. Notificările de realizări și detaliile de scor păstrează copii independente ale listelor primite.
+
+[Testele controllerului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) fixează ordinea cu executori controlați. [Testele repository-ului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java) verifică revocarea după o nouă revendicare.
 
 ## Joc automat pentru locul tău
 
