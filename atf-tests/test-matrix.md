@@ -38,11 +38,9 @@ Both `game-core` and the Android app declare build-specific component layers. Ho
 flowchart LR
     accTitle: Choose evidence for the changed boundary
     accDescr: A changed behavior leads to a focused runner. Add a platform run when the risk depends on the real device or browser.
-    CHANGE["Changed behavior"] -->|locate| LEVEL{"Where is it observable?"}
-    LEVEL -->|host contract| HOST["M / G / W"]
-    LEVEL -->|platform behavior| PLATFORM["A / B"]
-    HOST -->|records| PROOF["Original result"]
-    PLATFORM -->|records| PROOF
+    NEED{"Platform needed?"}
+    NEED -->|can isolate| HOST["M / G / W"]
+    NEED -->|needs runtime| PLATFORM["A / B"]
 ```
 
 <details>
@@ -66,17 +64,16 @@ The proposed advisory flow starts after a failed or interrupted run. PowerShell 
 flowchart LR
     accTitle: Proposed review of a saved run
     accDescr: Compare the saved identity with evidence on disk, then suggest the operator step supported by that evidence.
-    START["Saved run"] -->|verify| ID{"Evidence identity?"}
-    ID -->|mismatch| FIND["Locate the original"]
-    ID -->|no final receipt| RETRY["Inspect logs"]
-    ID -->|hashes match| RAG["Review through RAG"]
+    CHECK{"Evidence matches?"}
+    CHECK -->|matches| RAG["Consult RAG"]
+    CHECK -->|needs review| REVIEW["Inspect run"]
 ```
 
 <details>
 <summary><strong>Legend — Proposed review of a saved run</strong></summary>
 
-- The checkpoint would keep the commit, run ID and the hashes of the original receipt and reports. The operator would resolve mismatches or inspect partial results before starting a fresh run.
-- The proposal would record the suggested action, the evidence cited and the operator's response.
+- **Incomplete or mismatched evidence.** Inspect the logs if the final receipt is missing. If the identity differs, locate the originals before proceeding.
+- **Matched evidence.** The checkpoint would retain the commit, run ID and the digests of the receipt and reports. The operator consults RAG with those originals.
 
 </details>
 
