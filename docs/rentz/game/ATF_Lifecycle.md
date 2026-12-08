@@ -20,114 +20,171 @@ Android can suspend or replace an activity while the AI is thinking. An accepted
 <a id="de-la-comandă-la-rezultat"></a>
 ## From command to result
 
-An accepted command and its AI continuation have separate checkpoints. The table can resume from the last saved move even when a turn computed in the background loses authority to apply its result.
+A human command and its automated continuation are saved separately. The table can resume from the last committed move if the background turn is interrupted.
 
 ```mermaid
-sequenceDiagram
-    accTitle: Checkpoint before the frame and the next turn calculation
-    accDescr: The controller validates the command on a copy and saves it before the frame. Turn computation receives the session identity and a copy from the checkpoint.
-    participant UI as Table
-    participant CTRL as Controller
-    participant STORE as Repository
-    participant WORK as Worker
-    UI->>CTRL: Submit command
-    CTRL->>STORE: Save validated copy
-    alt Write succeeds
-        STORE-->>CTRL: Confirm checkpoint
-        CTRL-->>UI: Table can show the next player
-        UI->>CTRL: Request turn after delay
-        CTRL->>WORK: Send saved state and ticket
-        WORK-->>CTRL: Deliver candidate or error
-    else Write fails
-        STORE-->>CTRL: Report error
-        CTRL-->>UI: Retain the previous session
-    end
+flowchart LR
+    accTitle: Checkpoint before advancing the table
+    accDescr: The controller checks ownership and prepares a copy. Only a legal command that is saved can advance the table.
+    INPUT["Human command"] -->|prepares copy| LEGAL{"Owner active and command accepted?"}
+    LEGAL -->|no| HOLD["Keep current session"]
+    LEGAL -->|yes| SAVE{"Checkpoint written?"}
+    SAVE -->|no| HOLD
+    SAVE -->|yes| FRAME["Adopt and show next player"]
+    FRAME -->|schedules if needed| TURN["One automatic turn"]
 ```
 
 <details>
-<summary><strong>Legend — Who can change the state</strong></summary>
+<summary><strong>Legend — When a command becomes durable</strong></summary>
 
-- **Table** — `MainActivity` highlights the player and schedules the move after the display delay. Trick collection precedes the next frame, and the center panel retains space for layout even without controls.
-- **Controller** — `apply` restores a copy and applies the rule, and an illegal command stops before reaching the repository. The controller adopts the copy after the write succeeds.
-- **Worker** — it restores `GameSession.Saved` and computes one turn, using the acting player's observation for Normal and Hard. The active owner controls writes and callbacks.
+- **Admission** — the current owner can submit a command when no task is pending. The engine validates it on a session reconstructed from `GameSession.Saved`.
+- **Commit** — `Owner.commit` checks ownership and writes under the repository lock before adoption. A rule or write failure preserves the previous checkpoint.
+- **Display** — the table highlights the current player before the 550 ms turn pause. Trick collection precedes the next player's frame, and the center panel retains space for layout even without controls.
 
 </details>
 
 ### What happens to a turn that has already been computed?
 
+The worker receives an immutable saved state and restores a detached copy. Normal and Hard choose from the acting player's observation. One turn can contain a reveal followed by contract selection.
+
 ```mermaid
 flowchart LR
     accTitle: Admission of a background result
-    accDescr: An obsolete result is discarded. A current change is adopted after a write, and an unchanged result completes without a new write.
-    RESULT["Result"] -->|goes through| CURRENT{"Still current?"}
+    accDescr: A stale result is discarded. A current change must be saved before adoption. An unchanged result can complete without a write.
+    RESULT["Candidate or error"] -->|checks captured input| CURRENT{"Owner and input still current?"}
     CURRENT -->|no| DROP["Discard"]
     CURRENT -->|yes| OK{"Computation succeeded?"}
-    OK -->|no| FAIL["Report error"]
+    OK -->|no| FAIL["Notify current owner"]
     OK -->|yes| CHANGE{"State changed?"}
-    CHANGE -->|yes| WRITE["Save"]
+    CHANGE -->|yes| WRITE{"Write succeeds?"}
     CHANGE -->|no| READY["Report completion"]
-    WRITE -->|succeeds| READY
-    WRITE -->|fails| FAIL
+    WRITE -->|yes and adopts| READY
+    WRITE -->|no| FAIL
 ```
 
 <details>
 <summary><strong>Legend — What invalidates a delivery</strong></summary>
 
-- **Still current** — at delivery, the controller checks the generation, pending task, session identity and equality with `GameSession.Saved`. The repository rechecks ownership for writes or callbacks, including after scheduling.
-- **Discard** — pausing invalidates the generation, and a new owner revokes the old handle. Even a task that ignores cancellation leaves the checkpoint intact.
-- **Save** — only a changed result reaches `Owner.commit`. If the write fails, the copy remains unadopted.
+- **Captured input** — delivery checks the generation, pending task, session object and equality of its current `Saved` value with the captured one. The repository checks the owner again before writes, publications and callbacks.
+- **Discard** — pause invalidates the ticket, and a new claim revokes the old handle. A task that ignores interruption can finish privately and still loses permission to commit.
+- **Completion** — an unchanged turn can signal readiness directly, while a changed candidate needs a successful commit. A rejected worker or delivery executor releases the pending state.
 
 </details>
 
-Closing an old handle preserves the new owner. Achievement notifications and score details keep independent copies of the lists they receive.
-
-The [controller tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) fix the order with controlled executors. The [repository tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java) verify revocation after a new claim.
+[Controller tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) · [Repository tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java)
 
 <a id="joc-automat-pentru-locul-tău"></a>
 ## Auto play for your seat
 
-The **Auto play** (`Joc automat`) checkbox delegates decisions for the current hand. It starts unchecked.
+**Auto play** (`Joc automat`) delegates choices for your seat during the current hand. It starts unchecked.
 
-- The policy uses the match difficulty and your seat's observation.
-- When choosing a contract, the AI reveals the hand and selects an available contract.
-- During play, the AI makes a legal move after the usual visual delay. The compulsory Rentz pass also applies in manual play.
+```mermaid
+flowchart LR
+    accTitle: Choosing whose decision is automated
+    accDescr: Automated decisions apply during choice or play. Opponent turns and the compulsory pass have their own route. Choices for the human seat require current consent.
+    FRAME["Current frame"] -->|checks phase| ACTIVE{"Choice or play?"}
+    ACTIVE -->|no| SCORE["Wait at score"]
+    ACTIVE -->|yes| TURN{"Opponent or forced pass?"}
+    TURN -->|yes| ADVANCE["Use normal turn path"]
+    TURN -->|no| CONSENT{"Auto play enabled?"}
+    CONSENT -->|yes| DELEGATE["Delegate one decision"]
+    CONSENT -->|no| MANUAL["Wait for player"]
+```
 
-| Event | Effect |
-|---|---|
-| You turn off auto play | A pending decision for your seat loses permission to save. An opponent's turn can continue. |
-| You leave the table or pause the app | Delegation ends. When you return, the table resumes at the last saved move with the checkbox off. |
-| The hand is scored | The AI stops at the score. The player starts the next hand. |
+<details>
+<summary><strong>Legend — How delegation expires</strong></summary>
 
-Delegated and manual moves share the same command log. The activity holds the checkbox state, so the save format stays the same. [Auto play components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) cover a legal choice, revocation during delivery and complete Rentz and Whist hands through scoring.
+- **Choice or play** — use the current difficulty and player's observation to reveal and select an available contract, or to play a legal card. The required Rentz pass also runs in manual play.
+- **Disabling** — turning the checkbox off invalidates a pending delegated decision, including one already queued for delivery. An opponent's turn can continue.
+- **Hand boundary** — leaving the table, pausing or reaching the score ends delegation, and the player starts the next hand. Accepted delegated commands share the journal with manual actions and record their origin.
+
+</details>
+
+[Auto play components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java)
 
 <a id="suspendare-înlocuire-și-reluare"></a>
 ## Suspension, replacement and resumption
 
-| Event | Behavior |
-|---|---|
-| Activation | Claim ownership and read the current checkpoint. Activate the session after loading. A failed read releases ownership so the same controller can retry. |
-| Pause or stop | Invalidate the frame and generation, cancel the timer and request, then revoke write permission. Resumption starts at the last saved move. |
-| Destruction | Close the controller and executor. A closed controller cannot reactivate. |
-| New activity | The shared repository revokes the previous owner. Closing the old handle cannot revoke the new one. |
-| Executor rejects work | Release the busy state. The unsaved candidate cannot become the current session. |
+The repository is shared for the app process. Each activity gets its own revocable owner handle.
 
-Interruption requests cancellation. A calculation that ignores the request may finish, but its generation and owner can no longer deliver the result. The engine limits actions, and the policies account for search budgets.
+```mermaid
+flowchart LR
+    accTitle: Ownership across activation, pause and replacement
+    accDescr: Activation claims ownership before reading. A failed read releases the claim, and a successful read allows interaction. Pause or replacement ends the current owner's authority.
+    START["Resume or reopen table"] -->|claims ownership| READ{"Checkpoint read succeeds?"}
+    READ -->|no| RETRY["Release handle and allow retry"]
+    READ -->|yes| ACTIVE["Activate session"]
+    ACTIVE -->|pauses or leaves| REVOKE["Invalidate and release"]
+    ACTIVE -->|new activity claims| REPLACE["Revoke old handle"]
+```
+
+<details>
+<summary><strong>Legend — What survives an activity change</strong></summary>
+
+- **Successful read** — restore the saved session, or show the menu if there is no checkpoint. A read failure leaves the file available for diagnosis and allows the same controller to retry.
+- **Pause or leave** — cancel the display callbacks and pending work, invalidate their generations and revoke the handle. Resume from disk when ownership is reclaimed.
+- **Replacement or destruction** — a new claim revokes the old handle, whose subsequent closure cannot revoke the new one. Destruction closes the controller and executor permanently.
+
+</details>
+
+The Android instance bundle stores presentation state such as the route and table setup. The accepted moves come from the file checkpoint.
 
 <a id="fișiere-și-erori"></a>
 ## Files and errors
 
-- `session.json` is the private checkpoint. In debug builds, `actor-view.json` publishes hand state and scores for the observing seat. It omits the seed, opposing hands and completed-hand list. The audit reconstructs that list from the log and checks it against the UI history.
-- Each write creates a unique staging file in the application cache, separate from canonical data. Concurrent writes never share a `.tmp` name.
-- On error, the writer removes only its own staging file. The original and other cached files remain intact.
-- If atomic replacement fails, the previous checkpoint survives and the owner receives the error.
-- A failed debug publication is diagnosed separately. It cannot reset or rewrite the private checkpoint.
+`RentzApplication` supplies the app's files directory and `cache/session-writes` to the same file adapter. Each file has an independent replacement.
+
+```mermaid
+flowchart LR
+    accTitle: Atomic replacement of a session file
+    accDescr: The adapter writes unique staging and synchronizes its bytes before attempting an atomic replacement. Failure leaves the previous canonical file in place.
+    DATA["UTF-8 document"] -->|writes and syncs| STAGE["Unique staging file"]
+    STAGE -->|attempts| MOVE{"Atomic replacement succeeds?"}
+    MOVE -->|yes| COMMIT["New canonical file"]
+    STAGE -->|write or sync fails| FAIL["Report error and clean staging"]
+    MOVE -->|no| FAIL
+```
+
+<details>
+<summary><strong>Legend — Two files with different authority</strong></summary>
+
+- **Checkpoint** — `session.json` holds the private seed, accepted commands and optional achievement progress. The session and updated progress share one replacement.
+- **Debug projection** — `actor-view.json` has the human seat's cards, public history and scores. The audit reconstructs completed hands from the private log and compares them with UI history.
+- **Failure** — the default writer requires `ATOMIC_MOVE` and cleans only its own staging file. Debug publication errors are diagnosed separately from checkpoint writes.
+
+</details>
+
+[Application and storage](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/RentzApplication.java) · [File adapter tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/FileSessionStorageTest.java)
 
 <a id="citirea-checkpoint-ului"></a>
+
 ### Reading a checkpoint
 
-- Before replay, the decoder validates the game identity, the types of log entries and the origin of recorded progress. During replay, the game engine checks that each decision was legal.
-- Older logs retain the defaults for options they omit. The human seat controls whether a hand continues. Progress stored separately preserves the same keys, thresholds and local calendar days.
-- A malformed checkpoint or failed replay cancels loading and preserves the previous checkpoint. [Saved document contract](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat)
+Resumption rebuilds the table by applying the decisions recorded in the accepted command log.
+
+```mermaid
+flowchart LR
+    accTitle: Reading and validating a private checkpoint
+    accDescr: A strict document must have a supported identity and replay legally. Achievement marks are validated before the checkpoint is returned.
+    DOC["Private JSON"] -->|parses| VALID{"Shape and identity valid?"}
+    VALID -->|no| STOP["Reject and preserve file"]
+    VALID -->|yes| REPLAY{"Commands replay legally?"}
+    REPLAY -->|no| STOP
+    REPLAY -->|yes| MARKS{"Progress absent or valid?"}
+    MARKS -->|no| STOP
+    MARKS -->|yes| LOAD["Load checkpoint"]
+```
+
+<details>
+<summary><strong>Legend — Compatibility and local progress</strong></summary>
+
+- **Document** — `SavedJson` reads a strict JSON object with known, unique fields and an exact integer seed. The codec requires a supported schema, the profile for the recorded rules and `RENTZ_PUBLIC_LOOKAHEAD_V1`.
+- **Older saves** — omitted `rules` selects `RENTZ_RULES_V1`, omitted `sequenceOpening` selects `ACTIVE_MIDDLE`, and missing command origin is `UNKNOWN`. Every command is replayed under the recorded or default options.
+- **Progress** — the decoder checks profile UUID, zone and marks, including keys, thresholds and local days. The local repository reuses progress for the same profile and zone and starts empty otherwise.
+
+</details>
+
+[Saved document contract](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat) · [JSON component tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java)
 
 <a id="verificare-și-reutilizare"></a>
 ## Verification and reuse
