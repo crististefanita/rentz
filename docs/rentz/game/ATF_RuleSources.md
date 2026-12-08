@@ -35,16 +35,29 @@ Instrucțiunile împachetate se citesc fără pornirea produsului, din resursele
 
 ## Observație numerică și identificarea preset-ului
 
-[Catalogul numeric](../../../config/rentz-reference-observations.yaml) consemnează câmp cu câmp ce este lizibil în capturile de alegere și scor ale autorului. El păstrează URL-ul imaginii, masa observată și necunoscutele explicite; nu este profil executabil.
+Datele citite din capturi și valorile executate de motor au încărcătoare separate. O magnitudine vizibilă păstrează sursa și dimensiunea mesei. Un câmp neconfirmat păstrează valoarea `null`.
 
-| Nivel | Ce permite | Ce nu dovedește |
-|---|---|---|
-| Etichetă numerică vizibilă | Magnitudine și unitate pentru contribuția etichetată. | Identitatea „Classic” sau „Traditional”, dacă nu apare. |
-| Premii vizibile în istoric | Mulțimea premiilor acordate pe acea masă. | Ordinea tuturor locurilor, fără corelația cu sosirile. |
-| Declarație despre dublare | Contractul descris al alegerii pe nevăzute. | Calificarea implementării pentru fiecare sub-joc. |
-| Profil configurat și evaluat | Comportamentul motorului la acele valori. | Echivalența cu preset-ul original ori cu altă platformă. |
+```mermaid
+flowchart LR
+    accTitle: Admiterea observațiilor și a punctajului executabil
+    accDescr: Catalogul verifică proveniența și păstrează necunoscutele. Încărcătorul de scor acceptă profilul de laborator și îl transmite motorului.
+    INPUT["Fișier YAML"] -->|declară| KIND{"Ce rol are?"}
+    KIND -->|observații| CATALOG["RuleCatalog"]
+    CATALOG -->|păstrează contextul| PARTIAL["Catalog parțial"]
+    KIND -->|punctaj| LOADER["RuleProfiles"]
+    LOADER -->|validează grila| ENGINE["Profil de laborator"]
+```
 
-Un rezultat din simulator nu promovează statutul unei surse. O captură nu confirmă controalele pe care nu le arată, iar o asemănare numerică între platforme nu stabilește identitatea regulilor.
+<details>
+<summary><strong>Legendă — Cât de departe poate merge concluzia</strong></summary>
+
+- **Catalog parțial** — [observațiile](../../../config/rentz-reference-observations.yaml) identifică sursa și masa de patru. `RuleCatalog` refuză un preset numit, rolul executabil, o masă diferită și înlocuirea lui `null` cu `0`.
+- **Premii observate** — eticheta `400` susține premiul primei sosiri la masa capturată. Mulțimea `0, 100, 200, 400` nu etichetează celelalte sosiri, iar recompensa Whist pe levată rămâne neconfirmată.
+- **Profil de laborator** — `RuleProfiles` cere `LABORATORY_ONLY`, valoarea `UNCONFIRMED` pentru paritatea cu presetul și magnitudini întregi. Profilul permite testarea efectelor la valorile sale, iar confirmarea unui preset original cere o dovadă separată.
+
+</details>
+
+[Încărcătorul de scor](../../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) · [Testele surselor și ale mutațiilor catalogului](../../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java)
 
 ## Clarificări necesare
 
