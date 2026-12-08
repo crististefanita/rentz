@@ -39,19 +39,21 @@ Atât `game-core`, cât și aplicația Android declară niveluri de componentă 
 | Runner | Dovezi |
 | --- | --- |
 | **M** · [Maven](../pom.xml) | XML Surefire. Pentru o colecție declarată, citește și recipisa și raportul Extent. |
-| **G** · [Gradle](../rentz-lab-app/settings.gradle) | XML Gradle din `:game-core:test` sau `:app:testDebugUnitTest`. Taskul aplicației necesită SDK-ul Android și rulează fără dispozitiv. |
+| **G** · [Gradle](../rentz-lab-app/settings.gradle) | XML JVM al motorului sau al aplicației. Taskul aplicației folosește SDK-ul Android pe gazdă. |
 | **W** · [Build Web](../atf-ui-browser/README.md#compilare-și-verificări-locale) | Codul de ieșire JVM sau Node și cazurile afișate de runnerul ales. |
 | **A** · [Android](../docs/rentz/adapters/ATF_Android.md) | Identitatea APK-ului, recipisa rulării pe dispozitiv, capturile originale și comparațiile. |
 | **B** · [Browser](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Identitatea buildului sau a paginii, observațiile și capturile originale din parcursul în browser. |
+
+Taskurile Gradle sunt `:game-core:test` pentru motor și `:app:testDebugUnitTest` pentru aplicație.
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Alege dovada pentru granița modificată
     accDescr: O schimbare conduce la o rulare țintită. Adaugă o probă pe platformă dacă riscul depinde de dispozitiv sau de browser.
-    NEED{"Cere platforma?"}
-    NEED -->|se poate izola| HOST["M / G / W"]
-    NEED -->|cere rulare reală| PLATFORM["A / B"]
+    NEED{"Platformă?"}
+    NEED -->|se izolează| HOST["M / G / W"]
+    NEED -->|cere probă| PLATFORM["A / B"]
 ```
 
 <details>
