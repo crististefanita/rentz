@@ -40,6 +40,39 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 | Browser | [Compilarea paginii](../../../atf-ui-browser/Build-RentzPages.ps1) și [componentele adaptorului](../../../atf-ui-browser/Test-RentzBrowserComponents.ps1) au intrări explicite în registru. Snapshot-ul componentelor include `atf-ui-browser`, iar toate rădăcinile Java, inclusiv compilatorul TeaVM și probele CLI, rămân în inventarul de surse și sub limita de opt fișiere pe pachet. |
 | Calibrarea realizărilor | [Lansatorul offline](../../../scripts/run-achievement-calibration.ps1) folosește catalogul și simulatorul compilate într-o rulare Android JVM admisă. Cronologia și statisticile partidelor se scriu în colecția `learning`. |
 
+<a id="host-evidence-handoff"></a>
+## Dovezi din verificarea fără emulator pentru RAG
+
+Rularea directă a Maven, Gradle, PowerShell sau a browserului produce dovezi de sprijin. Consemnați commitul și arborele sursă, selecția și codul de ieșire, precum și fișierele originale cu amprentele lor SHA-256. [README](../../../README.md#host-only-verification) consemnează rezultatul observat și calea manifestului extern.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: De la commitul sursă la dovezi
+    accDescr: Sursa identifică intrarea testată, fiecare încercare păstrează rezultatul original, iar manifestul leagă rezultatele de artefacte.
+    SOURCE["Sursă"] -->|identifică| ATTEMPT["Încercare"] -->|produce| PROOF["Dovezi"]
+```
+
+<details>
+<summary><strong>Legendă — De la commitul sursă la dovezi</strong></summary>
+
+- **Sursă.** Folosiți commitul și arborele testate. Commiturile editoriale EN și RO identifică versiunile ghidurilor.
+- **Încercare.** Citiți verdictul original și domeniul verificat. Urmăriți lanțul reluărilor când procesul s-a întrerupt sau un caz a rulat din nou.
+- **Dovezi.** Rezolvați fiecare cale relativ la rădăcina dosarului și verificați dimensiunea în octeți și amprenta SHA-256 înainte de a cita rezultatul.
+
+</details>
+
+| Întrebarea de verificare | De unde începem | Cu ce confirmăm |
+| --- | --- | --- |
+| Ce a rulat și pe ce sursă? | `source-identity.json` și `rag-intake.json` | `host-result.json` și logul comenzii pentru acea încercare. |
+| Ce cazuri Maven și-au schimbat rezultatul la reluare? | `maven-case-summary.json` | XML-urile Surefire din încercarea inițială și din reluări, corelate după suită, clasă și caz. |
+| Ce a observat browserul sau un control? | Încercarea selectată în `rag-intake.json` | JSON-ul de comparație din browser, capturile sau `controls.json` din PowerShell. |
+| Ce dovezi pot califica o livrare? | [Ghidul de calificare](../verification/ATF_Qualification.md#recovering-qualification) | Receipt-urile originale din fluxul înregistrat și rapoartele Extent cerute de porțile acestuia. |
+
+Păstrați eșecurile și întreruperile alături de rezultatele trecute ulterior. Verdictul unei reluări acoperă cazurile pe care le-a rulat.
+
+APK-ul publicat, folosit ca fixture, poate confirma identitatea și integritatea catalogului. Comportamentul nativ cere propriul receipt de execuție.
+
 ## Inventarul documentației
 
 [Politica documentară](../../../config/documentation-policy.json) declară rădăcinile și indexurile active. [Contractul executabil](../../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) verifică documentele neclasificate, reapariția arhivelor retrase și rutele modulelor către lansatoare și colecții înregistrate.
