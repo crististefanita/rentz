@@ -104,6 +104,22 @@ Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerSh
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 - **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/delivery/ATF_Release.md)
 
+### Verificare fără emulator
+
+Rularea din 8 decembrie 2026 a folosit commitul `e36f6c3`. Logurile originale, XML-urile și amprentele SHA-256 sunt indexate în `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` din depozitul extern de dovezi.
+
+| Selecție | Rezultat observat |
+| --- | --- |
+| Maven | 640/640 cazuri consemnate au trecut. 69/69 suite au trecut toate cazurile raportate în rularea inițială și în reluări. |
+| Gradle (Android JVM + game-core) | PASS · 338 teste trecute |
+| Componente Web | PASS · 10173 verificări de componente · 51 verificări ale contractului de viewport |
+| Build Web static | PASS · 927 verificări de componente Pages · 875 verificări ale motorului compilat |
+| Controale PowerShell | 6/6 alte selecții au trecut. Descoperirea testelor a raportat 33/34 verificări trecute. Reluarea țintită a atins din nou limita de timp a parserului. |
+| Catalogul APK publicat | PASS · 4 teste trecute într-un snapshot izolat, cu APK-ul și fișierul de checksum din ediția publicată, verificate prin amprentă. |
+| Paritatea documentației | PASS · 40 de ghiduri și patru teste ale comparatorului |
+
+Dovezile pot fi folosite la o revizuire RAG ulterioară. Acceptanța nativă și calificarea livrării sunt în afara acestei rulări. Lansatorul de livrare cere un checkout ATF înregistrat. [Ghidul de calificare](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
+
 ## Documentație
 
 [Guvernanța comună](docs/governance/Shared_Governance.md) explică mecanismele binare, politica locală și acceptanța nativă originală.
