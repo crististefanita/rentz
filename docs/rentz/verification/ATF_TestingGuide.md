@@ -4,6 +4,8 @@ Alege nivelul în [strategia de testare](ATF_TestingStrategy.md). Matricea arat�
 
 ## Matricea de testare
 
+Consultă [matricea detaliată modul × nivel de testare](../../../atf-tests/test-matrix.md) pentru căile de rulare, dovezi și guvernanța documentației.
+
 | Zonă | Cu ce începi | Dovadă |
 | --- | --- | --- |
 | Reguli de joc și punctaj | Maven în `rentz-lab-app/game-core`. Alege regula și cazul negativ din [harta testelor executabile](ATF_ExecutableTests.md). | XML Surefire pentru metodele selectate. |
