@@ -14,6 +14,28 @@ Run each PowerShell command from the project root with cached dependencies. Mave
 | Session | [Resuming achievement progress](#resuming-achievements) · [Automatic play](#automatic-play) · [Next hand](#next-hand) |
 | Shared Web–Android journals | [Score and history](#web-android-score-history) · [Rentz finish](#rentz-finish-journal) · [Trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume) |
 
+```mermaid
+%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: How to verify a selected case
+    accDescr: A runner selects the named case, exercises the public boundary and preserves the comparison in its result.
+    participant R as Runner
+    participant C as Test case
+    participant P as Public API
+    R->>C: Select named case
+    C->>P: Apply command
+    P-->>C: Return observation
+    C-->>R: Record verdict
+```
+
+<details>
+<summary><strong>Legend — How to verify a selected case</strong></summary>
+
+- **Test case.** Record the expected state before exercising the API. Compare the confirmed transition or the refusal and the state observed after it.
+- **Runner.** Check the method names and verdicts in the original result. A journal method can cover multiple table sizes, with a different case count from its method count.
+
+</details>
+
 <a id="contract-choice"></a>
 ### Contract choice
 

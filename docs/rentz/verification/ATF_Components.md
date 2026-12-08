@@ -1,5 +1,9 @@
 # Rentz components and qualification gates
 
+## At a glance
+
+Component tests exercise a public API with controlled inputs and independent expected results. The execution receipt and original runner results identify the cases that contribute to qualification.
+
 ## Choose a test level
 
 Exercise a rule through the smallest API that exposes its effect. A virtual match checks engine integration and termination. The [testing strategy](ATF_TestingStrategy.md) defines when to move a check between levels.
@@ -73,6 +77,17 @@ flowchart LR
 - A separate component check confines special sequence effects to that subgame.
 
 <a id="execuție"></a>
+
+### Make the negative case sensitive
+
+Start with two legal states on either side of the rule. Change a single precondition so that the success case shows the intended effect and its neighbor exercises the refusal.
+
+| Case | Expected observation |
+| --- | --- |
+| Follow the required suit | The card enters the trick. The next seat becomes active. |
+| Hold the required suit and try a different suit | The command is refused. Compare the public state and history with the observation made before the command. |
+
+Use the [illegal move selectors](ATF_ExecutableTests.md#illegal-move) to locate the exact methods. A check of the exception alone would miss a mutation that occurred before the refusal.
 
 ## Execution
 

@@ -4,20 +4,19 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-Verify each requirement at the lowest level that can observe its effect. Offline regression covers rules, projections, saved state and evidence integrity. Android acceptance exercises interactions that require a device and an identified APK.
+Choose the smallest test boundary that exposes the changed behavior. Extend the proof when the requirement depends on a real runtime, renderer or installed artifact. Every result should name the case, the observation and the run that produced it.
 
-[Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
+[Module × level matrix](../../../atf-tests/test-matrix.md) · [Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
 
 <a id="alegerea-nivelului"></a>
 ## Choosing a test level
 
-| Level | What it verifies in Rentz | Where it runs |
-|---|---|---|
-| Unit | An isolated rule, calculation or check on controlled input. | The [engine](../../../rentz-lab-app/game-core/README.md) and JVM suites of the owning module. |
-| Component | The contract of the engine, UI projection, codec or reporting adapter, with controlled data and an observable result. | Maven and Android JVM through the [regression collection](ATF_Qualification.md#colecții-și-populații). |
-| Integration | A simulated game with the real engine and policies, state reconstruction from the log, or reconciliation of reports against original evidence. | The [offline arena](../game/ATF_Learning.md) and [qualification](ATF_Qualification.md). |
-| Web component | The Pages adapter in the JVM, then renderer and compiled-engine contracts for the Web distribution. | The [Web adapter](../../../atf-ui-browser/README.md) describes the JVM run, Node checks and browser acceptance. |
-| Android E2E | A user action and its visible effect in the APK, including native geometry, gestures, score settlement and resumption after restart. | The [release path](../delivery/ATF_Release.md#ordinea-calificării-android-curente) and [focused checks](../adapters/ATF_Android.md). |
+| Level | What it verifies | Where to start |
+| --- | --- | --- |
+| Unit | An isolated calculation or decision on controlled input. | Use the JVM suite of the owner. The [game engine](../../../rentz-lab-app/game-core/README.md) declares its public rule tests as components. |
+| Component | A public boundary, such as a legal command, state projection, codec or renderer adapter, with controlled inputs and a visible result. | Use the [regression collection](ATF_Qualification.md#colecții-și-populații) for Maven and Android JVM, or the JVM component selection for the [Web adapter](../../../atf-ui-browser/README.md). |
+| Integration | Real collaborators or a packaging boundary, such as replay through the engine, reconciliation of reports or the compiled Web bundle. | Use the [offline arena](../game/ATF_Learning.md), [qualification](ATF_Qualification.md) or the [Web build checks](../../../atf-ui-browser/README.md#compilare-și-verificări-locale). |
+| E2E | A user action and its visible outcome on an identified APK or built page. | For Android, use the [release path](../delivery/ATF_Release.md#ordinea-calificării-android-curente) or a [focused device check](../adapters/ATF_Android.md). For Web, use the [real browser journey](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp). |
 
 A focused check stops at the first state that proves its rule or rejection. The native release selection runs on an identified UI sanity build.
 
@@ -25,25 +24,21 @@ A focused check stops at the first state that proves its rule or rejection. The 
 ### From change to evidence
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: From change to evidence
-    accDescr: Select the first level that can observe the effect. Compare independent expectations for every selected check and keep its original result.
-    CHANGE["Changed behavior"] -->|identify the effect| SELECT{"What can observe it?"}
-    SELECT -->|isolated rule| UNIT["Unit"]
-    SELECT -->|adapter or state| COMPONENT["Component"]
-    SELECT -->|runtime or rendering| PLATFORM["Platform"]
-    UNIT -->|keep result| EVIDENCE["Original evidence"]
-    COMPONENT -->|records| EVIDENCE
-    PLATFORM -->|records| EVIDENCE
+    accTitle: When does a change need platform evidence?
+    accDescr: Both paths start from a visible outcome. Add a platform check when the outcome depends on the device or browser.
+    CHANGE["Observable outcome"] -->|locates| OWNER{"Depends on platform?"}
+    OWNER -->|can isolate| HOST["Host checks"]
+    OWNER -->|needs runtime| PLATFORM["Platform check"]
 ```
 
 <details>
-<summary><strong>Legend — From change to evidence</strong></summary>
+<summary><strong>Legend — When does a change need platform evidence?</strong></summary>
 
-- **Unit.** A rule or calculation is enough when its input and result are observable. Start with the local engine selector.
-- **Component.** For a saved state or projection, replay one focused case. Use the same input and independent expectations when Android and Web share the behavior.
-- **Platform.** Add a focused run for the actual gesture, rendering, storage or restart. Keep its original artifacts with any component results.
+- **Host checks.** Start with a unit check for an isolated calculation, a component for an API contract, or integration for real collaborators or packaged inputs.
+- **Platform check.** Add a focused run for touch, rasterization, process restart or browser persistence. Retain the artifact identity and original observation.
+- **Both paths.** Record the expected result and the first observation that establishes it. Pair a legal case with a rejection case when the contract can refuse the action.
 
 </details>
 
@@ -57,6 +52,8 @@ flowchart LR
 | Table, menu or gestures | Assert geometry or the state transition in the component. Reuse the same input and independent expectation for Android and Web when both implement the contract. [Shared journal](#același-jurnal-în-android-și-web) | The requirement depends on actual paint, touch, focus, font scaling or timing. Observe the affected profile in its own renderer. |
 | Save, resume or achievement credit | Restore the saved result and replay the action through the production adapter. Include an early advance or a repeated command as the negative case. | The requirement depends on process restart, Android storage or browser persistence. |
 | Documentation or report | Run factual governance for claims. Check receipt identity and original case outcomes for report changes. [Editorial reconciliation](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) | Tested inputs or the artifact changed. Qualify the affected executable scope on the candidate. |
+
+Record the selected case, the expected observation and why this boundary can produce it. For shared Android and Web behavior, compare both adapters with the same independent expectations. Add the renderer's own observation when the change affects how the outcome is presented.
 
 <a id="când-mutăm-o-verificare"></a>
 ## Moving a check

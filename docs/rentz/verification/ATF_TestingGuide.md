@@ -1,6 +1,8 @@
 # Rentz testing guide
 
-Use the [testing strategy](ATF_TestingStrategy.md) to choose the level. Use the matrix below to find the executor and the evidence it produces.
+## At a glance
+
+Choose the level in the [testing strategy](ATF_TestingStrategy.md). Use this guide to run the smallest selection that answers your question and identify its original result.
 
 ## Test matrix
 
@@ -12,14 +14,19 @@ See the [detailed matrix by module and test level](../../../atf-tests/test-matri
 | Session, history and shared Web–Android journal | Use Android JVM methods in `:app:testDebugUnitTest` with the Android SDK and the Pages selection `-ScoreHistoryOnly`. [Journal scenarios](ATF_ExecutableTests.md#web-android-score-history) | Gradle XML and the Pages adapter result for the same journal operations. |
 | Components, library consumption and governance | The `regression` collection checks domain and release contracts. The `infrastructure` collection targets qualification and governance. [Collection registry](../../../config/test-collections.json) | Manifest, execution receipt, original XML and Extent from the selected run. |
 | Android UI on the installed build | Choose a focused journey from [Android acceptance](../adapters/ATF_Android.md). Use its runner and device lease. | Native receipt, observed comparisons and the frame accepted by the oracle. |
+| Web UI in a real browser | Choose the built page and run the [browser acceptance journey](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp). | Build or page identity, observations and original captures from that journey. |
 
 ## Run a focused check
 
-From the project root, this offline Maven selection exercises confirmed scoring. Prepare the Maven cache first. The PowerShell launcher runs the wider registered collection.
+The Maven example pairs two scoring cases. One checks finish order, each seat's hand score, total and contributions. The other rejects settlement with a missing confirmed value.
+
+Run from the project root after preparing the Maven cache. Use the separate PowerShell command when the change requires the full regression collection.
 
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
 .\scripts\run-rentz-components.ps1 -Collection regression
 ~~~
+
+In the focused Surefire XML, confirm both named methods ran and passed. A successful command exit alone does not identify which scenarios ran.
 
 After the collection, open `component-suite-extent.html` and compare the selected cases with `component-suite-input.json` and `result.json` in the same run. The focused Maven command produces its own Surefire results. [Component evidence](ATF_Components.md) · [Qualification](ATF_Qualification.md)

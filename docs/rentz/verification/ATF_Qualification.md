@@ -1,5 +1,9 @@
 # Consumer qualification and offline collections
 
+## At a glance
+
+A qualifying run binds the commit and selected cases to the original results. Use the recovery procedure when the run stops before completion or when the result cannot be traced to its source.
+
 ## Contract
 
 Qualification connects frozen inputs, the selected test population and observed results. A published library identifies a delivery, while a process exit and an HTML report each describe a particular execution. Rentz accepts that delivery by exercising its own contracts.
@@ -186,12 +190,11 @@ Start with `result.json` in the component run directory. The [RAG launcher](../.
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Resume qualification from the evidence on disk
-    accDescr: A missing regression receipt requires a new run. RAG checks completed receipts. The dashed route shows a proposed advisory comparison.
+    accDescr: Start a fresh run when there is no final receipt. RAG checks completed receipts and admits evidence or retains the diagnosis.
     RECEIPT{"Regression receipt?"} -->|missing| RERUN["New run"]
     RECEIPT -->|complete| REVIEW["Review in RAG"]
     REVIEW -->|evidence passes| GATE["Regression admitted"]
     REVIEW -->|failure or mismatch| HOLD["Retain diagnosis"]
-    RECEIPT -.->|proposed| PILOT["LangGraph review"]
 ```
 
 <details>
@@ -200,7 +203,6 @@ flowchart LR
 - **New run.** Preserve the partial logs and XML. Run the same collection from the pinned source in a fresh directory.
 - **Review in RAG.** Read the original receipt, source manifest and Extent from the same run.
 - **Regression admitted.** Read the remaining Android and signing gates in the release guide.
-- **Dashed arrow.** Proposed review of the evidence for the same run.
 
 </details>
 
@@ -212,15 +214,34 @@ flowchart LR
 
 PowerShell runs the collection, and RAG evaluates the original evidence.
 
-The proposed LangGraph pilot would guide an evidence review after a failed or interrupted run. Store the commit, run ID and original receipt and report hashes in its checkpoint. On resume, compare those identifiers before selecting the next review step.
+<a id="langgraph-evidence-review"></a>
 
-| Observation | Suggested review step |
-|---|---|
-| A receipt belongs to a different commit or run | Show the mismatch and ask the operator to locate the original run. |
-| A declared suite has no final receipt | Inspect the run log and start a fresh run in a new directory when needed. |
-| Receipts match their original hashes | Run RAG against the originals and open its gate verdict. |
+#### Proposed LangGraph evidence review
 
-The pilot would record each suggestion, the evidence it cited and the operator's response. The PowerShell runner and RAG already own execution and qualification.
+The pilot would suggest the next review action for a failed or interrupted run. Its checkpoint would record the commit, run ID and the digests of the available original receipt and reports. Resume by rereading the evidence and comparing it with that checkpoint.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: How would LangGraph route an evidence review?
+    accDescr: First check for a final receipt, then compare the evidence identity before directing the operator to RAG.
+    RECEIPT{"Final receipt?"}
+    RECEIPT -->|is missing| LOGS["Inspect logs"]
+    RECEIPT -->|can verify| ID{"Evidence matches?"}
+    ID -->|differs| ORIGINAL["Locate originals"]
+    ID -->|matches| RAG["Consult RAG"]
+```
+
+<details>
+<summary><strong>Legend — How would LangGraph route an evidence review?</strong></summary>
+
+- **Missing receipt.** Keep partial logs and XML for diagnosis. If the run must be repeated, the operator starts the same collection from pinned source in a fresh directory.
+- **Mismatched identity.** Show the differing commit, run ID or digest and let the operator locate the originals before proceeding.
+- **Matching identity.** Present the evidence to the operator for review through RAG. RAG evaluates the verdict and selected population from the identified evidence.
+
+</details>
+
+A review record would capture the suggested step, the evidence cited and the operator's response. PowerShell owns execution and RAG owns the qualification decision.
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 

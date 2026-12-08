@@ -18,9 +18,20 @@ Use one main title, ordered headings and typed code blocks. Use short tables or 
 
 ### Diagrams and legends
 
-- Give each diagram one question to answer. Use compact labels and put a short verb on each flowchart edge.
-- Keep the same nodes, relations and reading order in EN and RO. Translate the accessible title and description and give the immediate, collapsed legend a specific name.
-- State responsibilities and proof limits in the legend. At narrow widths, verify that it opens and that GitHub’s diagram dialog and zoom expose the drawing.
+Start with one question and choose the smallest diagram that answers it. Use a short verb on each flowchart edge. Give the diagram an accessible title and description and place one collapsed legend directly below it.
+
+| Question | Form | What to keep visible |
+| --- | --- | --- |
+| How do inputs become a result? | `flowchart LR` | Read input, transformation and output from left to right. Keep branches near the decision that owns them. |
+| How are checks grouped by boundary? | `flowchart TB` where the profile allows it | Use a vertical hierarchy when it gives the reader shorter labels, fewer crossings or less width. Compare both layouts before choosing. |
+| In which order do the participants act? | `sequenceDiagram` | Keep the participants that own steps and show the order of requests and observations. |
+| What changes after a command or refusal? | `stateDiagram-v2` | Show the relevant states and the conditions for their transitions. |
+
+Shorten labels and split unrelated branches before changing orientation. Keep the approved layout of an existing diagram when its question and readability still hold. Preserve node IDs, topology, reading order and orientation in both editions. Translate labels and the accessible description. [ATF documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
+
+The current Rentz validator requires `LR` for guide flowcharts. If a hierarchy becomes too wide, split the question into two diagrams or use a decision table. [Rentz Mermaid governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
+
+In the GitHub preview, check that labels and arrows can be read at the normal scale. At a narrow width, check for clipping, open the legend, and open the diagram dialog to verify zoom. The legend explains who owns each step, the meaning of branches or dashed arrows, and what the evidence establishes.
 
 ## Documentation groups
 

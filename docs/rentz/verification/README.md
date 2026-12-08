@@ -9,7 +9,7 @@ Choose a check by the behavior that changed. The guides connect the contract, th
 | What you need | Owner |
 | --- | --- |
 | Choose the lowest test level and decide if a device is needed | [Test strategy](ATF_TestingStrategy.md) |
-| Select the runner and interpret its output | [Testing guide](ATF_TestingGuide.md) |
+| Find the executable route for a module and read its result | [Module × level matrix](../../../atf-tests/test-matrix.md) · [Testing guide](ATF_TestingGuide.md) |
 | Run a named case and its negative neighbor | [Executable evidence](ATF_ExecutableTests.md) |
 | Inspect the fixture, independent oracle and evidence limits | [Component contracts](ATF_Components.md) |
 | Verify the declared inventory, receipt and source identity | [Offline qualification](ATF_Qualification.md) · [Recover after an interruption](ATF_Qualification.md#recovering-qualification) |
