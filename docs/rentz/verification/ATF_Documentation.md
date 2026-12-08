@@ -18,9 +18,20 @@ Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate.
 
 ### Diagrame și legende
 
-- Formulează o singură întrebare pentru fiecare diagramă. Folosește etichete scurte și câte un verb pe muchiile diagramelor de flux.
-- Păstrează aceleași noduri, relații și ordine de citire în EN și RO. Tradu titlul și descrierea accesibile și numește legenda pliată imediat sub diagramă.
-- Explică în legendă responsabilitățile și limitele dovezii. Pe ecran îngust, verifică deschiderea legendei și accesul la diagramă prin dialogul și zoomul GitHub.
+Pornește de la o singură întrebare și alege cea mai mică diagramă care răspunde la ea. Folosește un verb scurt pe fiecare muchie a fluxului. Dă diagramei un titlu și o descriere accesibile și pune imediat dedesubt o singură legendă pliabilă.
+
+| Întrebare | Formă | Ce rămâne vizibil |
+| --- | --- | --- |
+| Cum devin intrările un rezultat? | `flowchart LR` | Citește de la stânga la dreapta intrarea, transformarea și ieșirea. Păstrează ramurile lângă decizia de care aparțin. |
+| Cum sunt grupate verificările pe granițe? | `flowchart TB` unde profilul îl acceptă | Folosește o ierarhie verticală dacă obții etichete mai scurte, mai puține încrucișări sau o lățime mai mică. Compară ambele orientări înainte de alegere. |
+| În ce ordine acționează participanții? | `sequenceDiagram` | Păstrează participanții responsabili de pași și arată ordinea cererilor și a observațiilor. |
+| Ce se schimbă după o comandă sau un refuz? | `stateDiagram-v2` | Arată stările relevante și condițiile tranzițiilor dintre ele. |
+
+Scurtează etichetele și separă ramurile fără legătură înainte să schimbi orientarea. Păstrează aranjarea aprobată a unei diagrame când întrebarea și lizibilitatea ei rămân valabile. Menține aceleași ID-uri, topologie, ordine de citire și orientare în ambele ediții. Tradu etichetele și descrierea accesibilă. [Bune practici ATF pentru documentație](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
+
+Pentru diagramele de flux din ghidurile Rentz, validatorul curent cere `LR`. Dacă o ramificație ierarhică devine prea lată, împarte întrebarea în două diagrame sau folosește un tabel pentru decizii. [Verificarea Mermaid din Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
+
+În previzualizarea GitHub, verifică dacă etichetele și săgețile se citesc la scara normală. La lățime mică, verifică decuparea, deschide legenda și verifică mărirea în dialogul diagramei. Legenda explică cine răspunde de fiecare pas, ce înseamnă ramurile sau săgețile punctate și ce stabilește dovada.
 
 ## Grupuri de documente
 

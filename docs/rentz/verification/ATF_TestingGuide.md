@@ -1,6 +1,8 @@
 # Ghid de testare Rentz
 
-Alege nivelul în [strategia de testare](ATF_TestingStrategy.md). Matricea arată unde rulezi proba și ce dovadă obții.
+## Pe scurt
+
+Alege nivelul în [strategia de testare](ATF_TestingStrategy.md). Folosește ghidul ca să rulezi selecția minimă care răspunde la întrebare și să identifici rezultatul original.
 
 ## Matricea de testare
 
@@ -12,14 +14,19 @@ Consultă [matricea detaliată modul × nivel de testare](../../../atf-tests/tes
 | Sesiune, istoric și jurnal comun Web–Android | Folosește metodele JVM din `:app:testDebugUnitTest` cu SDK-ul Android și selecția Pages `-ScoreHistoryOnly`. [Scenarii de jurnal](ATF_ExecutableTests.md#web-android-score-history) | XML Gradle și rezultatul adaptorului Pages pentru aceleași operații de jurnal. |
 | Componente, biblioteci și guvernanță | Colecția `regression` verifică domeniul și contractele de livrare. Colecția `infrastructure` acoperă calificarea și guvernanța. [Registrul colecțiilor](../../../config/test-collections.json) | Manifest, recepție de execuție, XML original și Extent din rularea selectată. |
 | Interfața Android instalată | Alege un flux scurt din [acceptanța Android](../adapters/ATF_Android.md). Folosește runnerul și rezervarea dispozitivului. | Recepția nativă, comparațiile observate și cadrul acceptat de oracol. |
+| Interfața Web într-un browser real | Alege pagina construită și rulează [parcursul de acceptanță în browser](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp). | Identitatea buildului sau a paginii, observațiile și capturile originale din parcurs. |
 
 ## Rulează o probă țintită
 
-Selecția Maven de mai jos verifică punctajul confirmat. Ruleaz-o din rădăcina proiectului după pregătirea cache-ului Maven. Lansatorul PowerShell execută colecția declarată.
+Exemplul Maven leagă două cazuri de punctaj. Primul verifică ordinea sosirii, punctajul mâinii, totalul și contribuțiile fiecărui loc. Al doilea respinge decontarea când lipsește o valoare confirmată.
+
+Rulează din rădăcina proiectului după pregătirea cache-ului Maven. Folosește comanda PowerShell separată când schimbarea cere colecția completă de regresie.
 
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
 .\scripts\run-rentz-components.ps1 -Collection regression
 ~~~
+
+În XML-ul Surefire al selecției țintite, confirmă că ambele metode indicate au rulat și au trecut. Codul de terminare nu identifică singur scenariile executate.
 
 După colecție, deschide `component-suite-extent.html` și verifică selecția față de `component-suite-input.json` și `result.json` din aceeași rulare. Selecția Maven țintită produce propriile rezultate Surefire. [Dovezile componentelor](ATF_Components.md) · [Calificare](ATF_Qualification.md)

@@ -14,6 +14,28 @@ Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențel
 | Sesiune | [Reluarea progresului la realizări](#resuming-achievements) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) |
 | Jurnale comune Web–Android | [Punctaj și istoric](#web-android-score-history) · [Finalul Rentz](#rentz-finish-journal) · [Contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume) |
 
+```mermaid
+%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
+sequenceDiagram
+    accTitle: Cum verifici un caz selectat
+    accDescr: Runnerul selectează cazul indicat, exercită granița publică și păstrează comparația în rezultat.
+    participant R as Runner
+    participant C as Caz de test
+    participant P as API public
+    R->>C: Selectează cazul
+    C->>P: Aplică o comandă
+    P-->>C: Întoarce observația
+    C-->>R: Înregistrează verdictul
+```
+
+<details>
+<summary><strong>Legendă — Cum verifici un caz selectat</strong></summary>
+
+- **Caz de test.** Stabilește starea așteptată înainte de a exercita API-ul. Compară tranziția confirmată sau refuzul și starea observată după acesta.
+- **Runner.** Verifică numele metodelor și verdictele în rezultatul original. O metodă cu jurnal poate acoperi mai multe mărimi de masă, deci numărul cazurilor poate diferi de numărul metodelor.
+
+</details>
+
 <a id="contract-choice"></a>
 ### Alegerea contractului
 

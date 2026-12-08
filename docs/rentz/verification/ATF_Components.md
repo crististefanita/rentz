@@ -1,5 +1,9 @@
 # Componentele și porțile de calificare Rentz
 
+## Pe scurt
+
+Testele de componentă exercită un API public cu intrări controlate și rezultate așteptate stabilite independent. Recipisa execuției și rezultatele originale ale runnerelor identifică situațiile care contribuie la calificare.
+
 ## Alegerea nivelului
 
 O regulă se verifică prin API-ul minim care îi observă efectul. Partida virtuală verifică integrarea motorului și terminarea. [Strategia de testare](ATF_TestingStrategy.md) descrie criteriile pentru mutarea verificărilor dintre niveluri.
@@ -69,6 +73,17 @@ flowchart LR
 - Distribuirile controlate verifică toate observațiile și istoricul după refuz; nu se limitează la mâna actorului care a emis comanda.
 - Pentru terminare, limita de acțiuni detectează buclele, iar istoricul verifică alegerea fiecărui sub-joc o singură dată.
 - Efectele speciale ale secvențelor nu se aplică în celelalte sub-jocuri; această frontieră are componentă separată.
+
+### Fă controlul negativ sensibil la regulă
+
+Pornește de la două stări legale, de o parte și de alta a graniței. Schimbă o singură precondiție, astfel încât primul caz să arate efectul dorit, iar vecinul să exercite refuzul.
+
+| Caz | Observație așteptată |
+| --- | --- |
+| Respectă culoarea cerută | Cartea intră în levată. Următorul loc devine activ. |
+| Deține culoarea cerută și încearcă altă culoare | Comanda este refuzată. Compară starea publică și istoricul cu observația de dinaintea comenzii. |
+
+Folosește [selecțiile pentru mutarea ilegală](ATF_ExecutableTests.md#illegal-move) ca să găsești metodele exacte. O verificare limitată la excepție ar rata o mutație produsă înainte de refuz.
 
 ## Execuție
 

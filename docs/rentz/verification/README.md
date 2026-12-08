@@ -9,7 +9,7 @@ Alege proba după comportamentul afectat. Ghidurile leagă contractul, selecția
 | Ce ai nevoie | Document responsabil |
 | --- | --- |
 | Alegi nivelul minim și decizi dacă este nevoie de dispozitiv | [Strategia de testare](ATF_TestingStrategy.md) |
-| Alegi runnerul și citești rezultatul | [Ghidul de testare](ATF_TestingGuide.md) |
+| Găsești calea executabilă a unui modul și citești rezultatul | [Matricea modul × nivel](../../../atf-tests/test-matrix.md) · [Ghidul de testare](ATF_TestingGuide.md) |
 | Rulezi cazul identificat și proba sa negativă | [Harta dovezilor executabile](ATF_ExecutableTests.md) |
 | Verifici datele de test, oracolul independent și limitele dovezii | [Contractele componentelor](ATF_Components.md) |
 | Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) · [Reluarea după o întrerupere](ATF_Qualification.md#recovering-qualification) |

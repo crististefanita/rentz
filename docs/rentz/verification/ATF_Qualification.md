@@ -1,5 +1,9 @@
 # Calificarea consumatorului și colecțiile offline
 
+## Pe scurt
+
+O rulare de calificare leagă commitul și cazurile selectate de rezultatele originale. Folosește procedura de reluare când rularea se oprește sau când rezultatul nu poate fi urmărit până la sursă.
+
 ## Contract
 
 O bibliotecă publicată, un proces încheiat și un HTML prezent au identități distincte de acceptanța produsului. Calificarea leagă intrările înghețate, populația selectată și rezultatele observate; un rezultat al altui consumator nu este acceptanță locală.
@@ -176,12 +180,11 @@ Pornește de la `result.json` din directorul rulării de componente. [Lansatorul
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Reluarea calificării pe baza dovezilor păstrate
-    accDescr: Dacă lipsește rezultatul final, colecția se rulează din nou. RAG verifică rezultatele complete. Linia punctată arată comparația consultativă propusă.
+    accDescr: Pornește o rulare nouă când lipsește recipisa finală. RAG verifică recipisele complete și admite dovada sau păstrează diagnosticul.
     RECEIPT{"Rezultat final?"} -->|lipsește| RERUN["Rulare nouă"]
     RECEIPT -->|complet| REVIEW["Verificare RAG"]
     REVIEW -->|dovezi admise| GATE["Regresie acceptată"]
     REVIEW -->|eșec sau diferență| HOLD["Diagnostic păstrat"]
-    RECEIPT -.->|propus| PILOT["Revizie LangGraph"]
 ```
 
 <details>
@@ -190,7 +193,6 @@ flowchart LR
 - **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Rulează aceeași colecție din sursa fixată, într-un director nou.
 - **Verificare RAG.** Citește rezultatul original, manifestul sursei și raportul Extent din aceeași rulare.
 - **Regresie acceptată.** Consultă în ghidul de livrare porțile Android și de semnare rămase.
-- **Linia punctată.** Revizia propusă a dovezilor din aceeași rulare.
 
 </details>
 
@@ -202,15 +204,34 @@ flowchart LR
 
 PowerShell rulează colecția, iar RAG evaluează dovezile originale.
 
-Pilotul LangGraph propus ar ghida revizia dovezilor după o rulare eșuată sau întreruptă. Salvează în checkpoint commitul, identificatorul rulării și hash-urile rapoartelor și receipt-urilor originale. La reluare compară acești identificatori înainte de a alege pasul următor.
+<a id="langgraph-evidence-review"></a>
 
-| Observație | Pas de revizie propus |
-|---|---|
-| Un receipt aparține altui commit sau altei rulări | Arată diferența și cere operatorului să localizeze rularea originală. |
-| O suită declarată nu are receipt final | Consultă jurnalul și pornește o rulare nouă într-un director nou dacă este nevoie. |
-| Receipt-urile corespund hash-urilor originale | Rulează RAG pe dovezile originale și consultă verdictul porții. |
+#### Propunere LangGraph pentru revizuirea dovezilor
 
-Pilotul ar consemna fiecare sugestie, dovezile citate și răspunsul operatorului. Runnerul PowerShell și RAG gestionează deja execuția și calificarea.
+Pilotul ar sugera pasul următor pentru o rulare eșuată sau întreruptă. Checkpointul ar păstra commitul, ID-ul rulării și amprentele recipisei și rapoartelor originale disponibile. La reluare, recitește dovezile și compară-le cu acel checkpoint.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: Cum ar direcționa LangGraph revizuirea dovezilor?
+    accDescr: Verifică întâi dacă există o recipisă finală, apoi compară identitatea dovezilor înainte de a îndruma operatorul către RAG.
+    RECEIPT{"Recipisă finală?"}
+    RECEIPT -->|lipsește| LOGS["Consultă jurnalele"]
+    RECEIPT -->|se verifică| ID{"Dovezile coincid?"}
+    ID -->|diferă| ORIGINAL["Caută originalele"]
+    ID -->|coincide| RAG["Consultă RAG"]
+```
+
+<details>
+<summary><strong>Legendă — Cum ar direcționa LangGraph revizuirea dovezilor?</strong></summary>
+
+- **Recipisă lipsă.** Păstrează jurnalele și XML-urile parțiale pentru diagnostic. Dacă rularea trebuie repetată, operatorul pornește aceeași colecție din sursa fixată, într-un director nou.
+- **Identitate diferită.** Arată commitul, ID-ul rulării sau amprenta care diferă și lasă operatorul să localizeze originalele înainte de a continua.
+- **Identitate confirmată.** Prezintă dovezile operatorului pentru verificare prin RAG. RAG evaluează verdictul și populația selectată pe baza dovezilor identificate.
+
+</details>
+
+Fișa de revizuire ar consemna pasul sugerat, dovezile citate și răspunsul operatorului. PowerShell execută testele, iar RAG decide calificarea.
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 

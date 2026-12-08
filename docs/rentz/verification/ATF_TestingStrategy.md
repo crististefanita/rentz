@@ -2,19 +2,18 @@
 
 ## Pe scurt
 
-Verificăm fiecare cerință la cel mai mic nivel care poate observa efectul ei. Regresia offline acoperă regulile, proiecțiile, starea salvată și integritatea dovezilor. Acceptanța Android verifică traseele care cer un dispozitiv și un APK identificat.
+Alege cea mai restrânsă graniță de test care face vizibil comportamentul modificat. Extinde proba când cerința depinde de mediul real de execuție, de randare sau de artefactul instalat. Fiecare rezultat trebuie să identifice cazul, observația și rularea din care provine.
 
-[Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
+[Matricea modul × nivel](../../../atf-tests/test-matrix.md) · [Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
 
 ## Alegerea nivelului
 
-| Nivel | Ce verifică în Rentz | Unde rulează |
-|---|---|---|
-| Unitar | Regula izolată, calculul sau validarea unei intrări controlate. | [Motorul](../../../rentz-lab-app/game-core/README.md) și suitele JVM ale modulului responsabil. |
-| Componentă | Contractul motorului, al proiecției UI, al codec-ului sau al adaptorului de raportare, cu date controlate și rezultat observabil. | Maven și Android JVM prin [colecția de regresie](ATF_Qualification.md#colecții-și-populații). |
-| Integrare | Jocul simulat cu motorul și politicile reale, refacerea stării din jurnal sau reconcilierea rapoartelor cu dovezile originale. | [Arena offline](../game/ATF_Learning.md) și [calificarea](ATF_Qualification.md). |
-| Componentă Web | Adaptorul Pages în JVM, apoi contractele rendererului și ale motorului compilat pentru distribuția Web. | [Adaptorul Web](../../../atf-ui-browser/README.md) descrie rularea pe JVM, probele Node și acceptanța în browser. |
-| E2E Android | Acțiunea utilizatorului și efectul vizibil în APK, inclusiv geometria nativă, gesturile, decontarea și reluarea după repornire. | [Traseul de release](../delivery/ATF_Release.md#ordinea-calificării-android-curente) și [probele focalizate](../adapters/ATF_Android.md). |
+| Nivel | Ce verifică | De unde pornești |
+| --- | --- | --- |
+| Unitar | Un calcul izolat sau o decizie pe intrări controlate. | Folosește suita JVM a modulului responsabil. [Motorul de joc](../../../rentz-lab-app/game-core/README.md) declară verificările regulilor publice ca teste de componentă. |
+| Componentă | O graniță publică, cum ar fi o comandă legală, o proiecție a stării, un codec sau un adaptor de randare, cu intrări controlate și rezultat observabil. | Folosește [colecția de regresie](ATF_Qualification.md#colecții-și-populații) pentru Maven și Android JVM sau selecția de componente JVM a [adaptorului Web](../../../atf-ui-browser/README.md). |
+| Integrare | Colaboratori reali sau o graniță de împachetare, cum ar fi redarea prin motor, reconcilierea rapoartelor sau pachetul Web compilat. | Folosește [arena offline](../game/ATF_Learning.md), [calificarea](ATF_Qualification.md) sau [verificările buildului Web](../../../atf-ui-browser/README.md#compilare-și-verificări-locale). |
+| E2E | O acțiune a utilizatorului și efectul ei vizibil pe un APK identificat sau pe pagina construită. | Pentru Android, folosește [parcursul de livrare](../delivery/ATF_Release.md#ordinea-calificării-android-curente) sau o [probă țintită pe dispozitiv](../adapters/ATF_Android.md). Pentru Web, folosește [parcursul într-un browser real](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp). |
 
 Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. Selecția nativă de release rulează pe un build UI de test cu identitate verificată.
 
@@ -22,25 +21,21 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 ### De la schimbare la dovadă
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: De la schimbare la dovadă
-    accDescr: Alege primul nivel care poate observa efectul. Compară fiecare probă cu o așteptare independentă și păstrează rezultatul original.
-    CHANGE["Comportament schimbat"] -->|identifică efectul| SELECT{"Unde observi efectul?"}
-    SELECT -->|regulă izolată| UNIT["Unitar"]
-    SELECT -->|adaptor sau stare| COMPONENT["Componentă"]
-    SELECT -->|execuție sau randare| PLATFORM["Platformă"]
-    UNIT -->|păstrează rezultatul| EVIDENCE["Dovadă originală"]
-    COMPONENT -->|consemnează| EVIDENCE
-    PLATFORM -->|consemnează| EVIDENCE
+    accTitle: Când cere o schimbare dovezi de pe platformă?
+    accDescr: Ambele căi pornesc de la un rezultat observabil. Adaugă o probă pe platformă când rezultatul depinde de dispozitiv sau de browser.
+    CHANGE["Rezultat observabil"] -->|localizează| OWNER{"Depinde de platformă?"}
+    OWNER -->|se poate izola| HOST["Probe pe gazdă"]
+    OWNER -->|cere platforma| PLATFORM["Probă pe platformă"]
 ```
 
 <details>
-<summary><strong>Legendă — De la schimbare la dovadă</strong></summary>
+<summary><strong>Legendă — Când cere o schimbare dovezi de pe platformă?</strong></summary>
 
-- **Unitar.** O regulă sau un calcul se pot verifica direct când intrarea și rezultatul sunt observabile. Pornește de la selectorul motorului.
-- **Componentă.** Pentru starea salvată sau proiecție, reia un caz focalizat. Folosește aceeași intrare și aceleași așteptări independente când Android și Web au același comportament.
-- **Platformă.** Adaugă o rulare focalizată pentru gestul, randarea, stocarea sau repornirea efectivă. Păstrează dovezile originale alături de rezultatele componentelor.
+- **Probe pe gazdă.** Pornește de la un test unitar pentru un calcul izolat, de la o componentă pentru un contract API sau de la integrare pentru colaboratori reali ori intrări împachetate.
+- **Probă pe platformă.** Adaugă o rulare țintită pentru atingere, rasterizare, repornirea procesului sau persistența în browser. Păstrează identitatea artefactului și observația originală.
+- **Ambele căi.** Notează rezultatul așteptat și prima observație care îl dovedește. Asociază un caz legal cu un caz de refuz când contractul poate respinge acțiunea.
 
 </details>
 
@@ -54,6 +49,8 @@ flowchart LR
 | Masă, meniu sau gesturi | Verifică geometria sau tranziția în componentă. Folosește aceeași intrare și același oracol independent pentru Android și Web când au același contract. [Jurnalul comun](#același-jurnal-în-android-și-web) | Cerința depinde de randare, atingere, focus, font sau ritm. Observă profilul afectat în rendererul său. |
 | Salvare, reluare sau realizări | Restaurează rezultatul și repetă acțiunea prin adaptorul de producție. Folosește avansarea prematură sau comanda repetată ca probă negativă. | Cerința depinde de repornirea procesului, stocarea Android sau persistența în browser. |
 | Documentație sau raport | Rulează guvernanța factuală pentru afirmații. La schimbarea raportării, verifică identitatea recepției și rezultatele originale. [Reconciliere editorială](ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) | S-au schimbat intrările testate sau artefactul. Califică perimetrul executabil afectat pe candidat. |
+
+Notează cazul selectat, observația așteptată și motivul pentru care granița aleasă o poate produce. Pentru comportamentul comun Android și Web, compară ambele adaptoare cu aceleași așteptări independente. Adaugă o observație din renderer când schimbarea afectează modul în care se vede rezultatul.
 
 ## Când mutăm o verificare
 
