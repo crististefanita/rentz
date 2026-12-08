@@ -204,10 +204,30 @@ Release acceptance compares the four-seat rectangles across contract changes, mo
 
 ## Android table frame decision
 
-The [frame plan](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentation.java) reads confirmed phase, actor, active animation and command availability. The renderer applies that plan and schedules work after the first visible frame.
+The confirmed score and the visible table have separate deadlines. Temporary presentation takes precedence over the score screen and scheduling automatic action.
 
-- Arrival or collection keeps the table visible through settlement. Reopening the terminal table preserves that hand for inspection.
-- Table menu callbacks recheck the frame on delivery. A delayed selection cannot change a new frame's route.
+```mermaid
+flowchart LR
+    accTitle: Table frame decision after a confirmed move
+    accDescr: Arrival or collection retains the table until its deadline. A confirmed result then opens the score unless the player is reviewing the terminal table.
+    STATE["Confirmed state"] -->|projects| HOLD{"Presentation active?"}
+    HOLD -->|yes| TABLE["Keep table visible"]
+    TABLE -->|at deadline| STATE
+    HOLD -->|no| SCORE{"Show score?"}
+    SCORE -->|yes| VIEW["Confirmed score"]
+    SCORE -->|no| PLAY["Play or review table"]
+```
+
+<details>
+<summary><strong>Legend — When the frame changes</strong></summary>
+
+- **Presentation** — the window starts at the first visible frame and lasts 1,800 ms for Rentz arrival and 1,500 ms for trick collection. Redrawing reuses the remaining time, and presentation adds no game commands.
+- **Score** — read the confirmed result used by history. Viewing the terminal table preserves its revision, and continuation is available in `DEAL_END`.
+- **Action** — for an automatic turn, the visible frame precedes the delay, and delivery rechecks the frame and busy state. Table commands use a permit tied to generation and revision.
+
+</details>
+
+[Android activity](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/MainActivity.java) · [Presentation tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/TrickPreviewTest.java)
 
 <a id="traseul-minim-de-calificare"></a>
 
@@ -353,9 +373,40 @@ Help uses the active profile's awards for 3–6 players, including alternate pro
 
 ### From the last trick to the next subgame
 
+In the consecutive-subgame route, the oracle starts at the confirmed hand and requires evidence that the immediately following hand has started.
+
+```mermaid
+flowchart LR
+    accTitle: Confirming the next hand after a single tap
+    accDescr: After a single tap, only the game route with a higher revision and the immediately following hand is accepted. Resolve the chooser before admitting PLAY.
+    END["DEAL_END"] -->|tap once| READ["Read actor state"]
+    READ -->|checks| FRESH{"Correct revision and hand?"}
+    FRESH -->|no| FAIL["Refuse with diagnosis"]
+    FRESH -->|yes| PHASE{"PLAY phase?"}
+    PHASE -->|yes| ACCEPT["Confirm hand"]
+    PHASE -->|no| CHOOSE{"CHOOSE within budget?"}
+    CHOOSE -->|yes, resolve choice| READ
+    CHOOSE -->|no| FAIL
+```
+
+<details>
+<summary><strong>Legend — What the continuation oracle accepts</strong></summary>
+
+- **Input** — `Start-RentzNextDeal` requires `DEAL_END`. After a single continuation tap it waits for `GAME`, a non-busy actor, a strictly higher revision and a hand number increment of one.
+- **Choice** — the runner uses the selector for a human actor and rereads the projection for an automatic actor. Each iteration must advance the revision, and the choice limit stops a stalled scenario.
+- **Evidence** — Android verifies the change through visible controls. Independent replay checks the journal and score, while offline tests inject stalled actors, stale revisions and wrong hand numbers.
+
+</details>
+
+<details>
+<summary><strong>Collection and restoration details</strong></summary>
+
 - The first table frame starts 1,000 ms of visible cards and 500 ms of collection and fade. A cold restore at the exact trick boundary permits one visual replay. Animation adds no journal commands.
 - A settled checkpoint opens directly. The renderer checks the absolute deadline and removes expired cards before building the score page.
 - With hardware acceleration and default animation scale, Android schedules movement, shrink and fade in the same 1,500 ms window. Cards arrive before fading. The software path uses the shared animator.
+
+</details>
+
 - After collection, hand score shows contract, multiplier, **Δ:** and **Σ:** from the same result as history. It uses three regular-weight columns. Score details includes contributions and final standings, and Next hand waits for a deliberate action.
 - During normal selection after reveal, the AI suggestion uses legal options, profile and difficulty. Blind selection omits the suggestion. Advice leaves confirmation to the player.
 - Distinguish the exact component deadline from observed emulator timing. Extent retains measurements outside tolerance.

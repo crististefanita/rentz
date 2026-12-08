@@ -10,19 +10,63 @@ The native adapter uses the offline engine and players with the declared lab pro
 
 ## Admission
 
-| Gate | Contract |
-|---|---|
-| Source | Create an isolated copy, record its SHA-256 identity and check for concurrent changes. |
-| Components | The engine and Android session pass with all selected tests enabled. |
-| APK | Identify the SHA-256, certificate, package and version before installation. |
-| Resource | Acquire an atomic exclusive lease. Each ADB command verifies the owner. |
-| Data | Archive and compare internal session files before testing and after restoration. Identify any previously installed APK exactly. |
-| Update | Require a qualified predecessor, the same certificate and empty session data. A different binary or a session requiring migration blocks the update. |
-| Display | Read the initial configuration and check it again on close. Resizing requires an explicit selection. |
+The isolated runner acquires its lease before using ADB and checks the initial state before installing. Cleanup checks the restored state even after a scenario fails.
+
+```mermaid
+flowchart LR
+    accTitle: Admission and cleanup for device checks
+    accDescr: A qualified APK enters the check after lease acquisition and preservation of the initial state. Release the lease after verifying restoration and cleanup.
+    BUILD["Qualified APK"] -->|requests| LEASE{"Own lease?"}
+    LEASE -->|no| STOP["Stop check"]
+    LEASE -->|yes| BEFORE{"Initial state verified?"}
+    BEFORE -->|yes| RUN["Install and test"]
+    BEFORE -->|no| RESTORE["Clean up and verify"]
+    RUN -->|on success or failure| RESTORE
+    RESTORE -->|confirms state| RELEASE["Release token"]
+    RESTORE -->|finds discrepancy| KEEP["Retain lease"]
+```
+
+<details>
+<summary><strong>Legend — What each gate requires</strong></summary>
+
+- **Qualified APK** — the snapshot retains source identity and checks for concurrent changes. The evidence binds component tests, package, version, certificate and binary SHA-256.
+- **Lease** — each ADB command checks the owner. Before installation, preserve test-variant session data, identify any existing APK and read size, density and font scale.
+- **Cleanup** — focused profiles can explicitly change display settings. The runner restores the settings and sandbox, checks protected package paths and releases only its own token when cleanup checks pass.
+
+</details>
+
+The product update gate has a separate contract with a qualified predecessor, the same certificate and empty session data. [Delivery flow](../delivery/ATF_Release.md)
 
 The [isolated build](../../../scripts/build-rentz-android.ps1) runs outside the source tree with the SDK and dependencies prepared. The full Gradle entry includes `:game-core:test`, `:app:testDebugUnitTest` and `:app:assembleDebug`. The `algorithm-build` entry runs without an SDK.
 
 ## Action and verification
+
+A capture can be technically valid and still show an earlier screen. The oracle admits the frame before the runner evaluates the scenario comparisons.
+
+```mermaid
+flowchart LR
+    accTitle: From native capture to scenario checkpoint
+    accDescr: A fresh frame satisfying the screen condition reaches the verifier. Delayed or interrupted frames can retry, and expiration stops verification.
+    CAPTURE["Hierarchy and PNG"] -->|reads| VALID{"Frame admitted?"}
+    VALID -->|yes| ASSERT["Evaluate comparisons"]
+    VALID -->|no| TIME{"Time remaining?"}
+    TIME -->|yes| CAPTURE
+    TIME -->|no| FAIL["Fail without checkpoint"]
+    ASSERT -->|records| POINT["Evidence and verdict"]
+```
+
+<details>
+<summary><strong>Legend — What each result retains</strong></summary>
+
+- **Admitted frame** — the hierarchy must be fresh and contain the label if the scenario requires one. A different label triggers another capture within the same checkpoint budget.
+- **Recovery** — the runner can take at most two unambiguous System UI **Wait** actions and must capture a fresh frame afterward. Exhausting recovery stops the scenario with `ANDROID_SYSTEM_UI_ANR` and preserves evidence from the attempts.
+- **Capture error** — an unconfirmed hierarchy permits another attempt. Other capture errors propagate immediately.
+- **Comparisons** — an evaluated assertion that fails retains its checkpoint, values and verdict. If no frame is admitted, the scenario verifier stays uncalled and only available attempt evidence remains.
+- **Boundaries** — native controls execute commands, and `actor-view.json` synchronizes route and revision. External decision-making receives the player's observation, while the audit replays the private journal separately.
+
+</details>
+
+The receipt binds runner, transport and oracle by SHA-256. Offline tests also check indexed history, including doubled contracts, overlapping pages and counting confirmed hands. [Offline checks](../../../atf-tests/tools/test-ui-selectors.ps1) · [Choosing checks](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
 
 | Component | Responsibility |
 |---|---|
@@ -30,32 +74,7 @@ The [isolated build](../../../scripts/build-rentz-android.ps1) runs outside the 
 | [UI oracle](../../../rentz-reference/tools/RentzUiOracle.psm1) | Waits for the requested label or revision, chooses controls and rejects stale observations. Its observation interfaces support offline fixtures. |
 | [Native runner](../../../atf-tests/tools/run-shared-ui-sanity.ps1) | Binds actions to concrete interfaces. Publishes the frame admitted by the oracle and its scenario comparisons to Extent. |
 
-- A valid capture with an unexpected label starts another attempt. If the time budget expires, the scenario verifier remains uncalled and no checkpoint is recorded.
-- The native receipt identifies the runner, transport and oracle by SHA-256. A changed module blocks qualification. [RAG gates](../delivery/ATF_Release.md)
-- Offline regressions cover a delayed hierarchy, control selection, advancement to the next hand and the terminal score. The same function requires a single tap, increasing observation revisions and the immediately following hand. A stuck actor, stale revision or premature score stops the scenario.
-- Offline and Android checks share the function that compares indexed history rows. It recognizes doubled contracts, deduplicates overlapping pages and counts confirmed contracts.
-- The runtime receipt identifies `productFixtures/ui-selectors/assertions.json` for comparisons under simulated observations. [Offline checks](../../../atf-tests/tools/test-ui-selectors.ps1) · [Choosing Android checks](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
-
-```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Observations and native actions
-    accDescr: An independent player uses the allowed observation. The ADB adapter captures the visible frame and the oracle replays the private journal separately.
-    ORACLE["Replay"] -->|expects| AUDIT["Audit"]
-    DEVICE["Device"] -->|observes| AUDIT
-```
-
-<details>
-<summary><strong>Legend — Observations and native actions</strong></summary>
-
-- The debug file is read only for synchronization and decision-making.
-- Starting a match, selecting a subgame and playing cards all use native controls. Deals, outcomes and states come from the application.
-- The replay oracle checks the expected transition against the private journal. The native adapter supplies the observed UI value and original PNG.
-- The decision function receives only the player’s observation.
-
-- The independent player proposes a legal action from the permitted debug view. ADB uses the native controls and captures the original PNG.
-
-</details>
+`productFixtures/ui-selectors/assertions.json` retains comparisons from simulated observations. The [RAG gates](../delivery/ATF_Release.md) compare module identity with the execution receipt.
 
 <a id="livrabile-și-limite"></a>
 

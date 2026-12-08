@@ -36,35 +36,63 @@ The base model has eight subgames and tables of three to six players. [Provenanc
 <a id="alegerea-și-programul"></a>
 ## Selection and schedule
 
-- The chooser selects one of their available subgames. The choice is consumed once.
-- Every player chooses each base subgame once, giving the modeled match `8 × players` hands.
-- The initial chooser is a parameter. Selection then rotates to the next seat independently of the trick winner.
-- The author states that the chooser leads the hand. Rentz-specific exceptions, such as a compulsory card of a particular suit, require separate confirmation.
-- A blind choice commits before the hand is revealed. A later blind attempt is rejected without consuming a subgame.
-- A player with only one available subgame cannot choose blind, even with a hidden hand. The ordinary choice remains available.
+The chooser consumes an available contract. A blind choice adds two conditions before the command can be recorded.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Closing a hand once
-    accDescr: Legal moves reach settlement. The next chooser rotates only if choices remain; otherwise the match ends.
-    CHOOSE[Choice] -->|commits profile| PLAY[Legal moves]
-    PLAY -->|reach terminal condition| SCORE[Close and score]
-    SCORE -->|choices remain| NEXT[Next hand]
-    NEXT -->|rotates chooser| CHOOSE
-    SCORE -->|choices exhausted| END[Match complete]
+    accTitle: Admitting a subgame choice
+    accDescr: The engine checks phase, chooser and availability. A blind choice also requires a hidden hand and at least two remaining contracts.
+    REQUEST["Choose command"] -->|checks| OWNER{"Choice available?"}
+    OWNER -->|no| REFUSE["Reject"]
+    OWNER -->|yes| BLIND{"Blind choice?"}
+    BLIND -->|no| PLAY["Consume and start"]
+    BLIND -->|yes| HIDDEN{"Hidden, with alternatives?"}
+    HIDDEN -->|yes| PLAY
+    HIDDEN -->|no| REFUSE
 ```
 
 <details>
-<summary><strong>Legend — Closing a hand once</strong></summary>
+<summary><strong>Legend — What can change the choice</strong></summary>
 
-- Closing a hand adds one ledger entry and one score adjustment.
-- Dealing again is a separate command. The terminal observation retains the number of the hand just completed.
+- **Available** — the phase must be `CHOOSE`, the command must come from the chooser and the contract must remain available to that seat. Rejection preserves the contract list and events.
+- **Blind** — revealing the hand or reaching the last contract disallows doubling. In the Android UI, revealing the hand opens ordinary selection.
+- **Start** — the model starts the hand with the chooser. Any original-app exception concerning the opening card requires its own confirmation.
 
 </details>
 
+A match has `8 × player count` hands, and each settlement adds one record with the delta and totals. `DEAL_END` retains the confirmed hand until the Next hand action rotates the chooser. `MATCH_END` closes the schedule.
+
+[Match engine](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Boundary tests](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java)
+
 <a id="sub-jocurile-cu-levate"></a>
 ## Trick-taking subgames
+
+```mermaid
+flowchart LR
+    accTitle: From a legal card to trick scoring
+    accDescr: A card follows the led suit when possible. The completed trick determines the winner, points and whether the hand closes.
+    PLAY["Card on turn"] -->|checks| LEGAL{"Legal card?"}
+    LEGAL -->|no| REFUSE["Reject"]
+    LEGAL -->|yes| FULL{"Trick complete?"}
+    FULL -->|no| NEXT["Next seat"]
+    FULL -->|yes| SCORE["Winner and points"]
+    SCORE -->|checks| FINISH{"End condition?"}
+    FINISH -->|yes| CLOSE["Close the hand"]
+    FINISH -->|no| LEAD["Winner leads"]
+```
+
+<details>
+<summary><strong>Legend — What the last card determines</strong></summary>
+
+- **Legality** — a player holding the led suit must follow it. Otherwise they can discard any card in hand, while only the led suit competes to win.
+- **Winner** — the highest rank in the led suit takes every card in the trick. In Totals, Q♦ counts as both a queen and a diamond, and K♥ contributes separately alongside the trick penalty.
+- **Closure** — check the target after scoring the complete trick. Remaining cards stay in hand, and replaying an older journal preserves its Queens and Diamonds rule.
+
+</details>
+
+[Card legality and trick winner](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/TrickRules.java)
+
+The model follows the instructions for the led suit and trick winner. It has no Romanian Whist trump, trick bidding or mandatory ruff.
 
 | Subgame | Objective and scoring | Modeled ending |
 |---|---|---|
@@ -76,29 +104,39 @@ flowchart LR
 | Whist | Take tricks. Each earns the configured reward. | After eight tricks. |
 | Ten of Clubs | Capture 10♣ for the configured reward. | After the trick containing 10♣, as instructed in the APK. |
 
-- In a new match, scoring the decisive trick closes a fixed-target contract. Cards left in players' hands create no further tricks.
-- Older logs retain the previous Queens and Diamonds endings so that their commands and scores can be replayed.
-
-Players must follow suit, and the highest card of the led suit wins. A player void in that suit may discard any other card. The model has no trump, trick bidding or mandatory ruff from Romanian Whist.
-
-An off-suit card can contribute a penalty without winning the trick. In Totals, Q♦ counts both as a queen and a diamond. K♥ adds its own penalty alongside the trick penalty.
-
 <a id="rentz-secvențe-fără-levate"></a>
 ## Rentz sequence play
 
-Each suit has its own row, which new games open at the rank in the table above. A player can then extend either end by exactly one rank. Saved games with the jack-opening rule still open with the jack after restoration.
+Each suit starts at the table's opening rank and extends by one rank at either end. After a legal play, finishing order and the end condition take precedence over rank effects.
 
-| Situation | Effect in the model |
-|---|---|
-| Unopened suit | Only its opening rank is legal. |
-| Existing row | Extend one end by one rank. |
-| Card already played or below the minimum rank | Reject the move without changing the table. |
-| Legal card available | Reject a voluntary pass. |
-| No legal card | Pass play to the next eligible player. |
-| Ace with cards remaining | The same player takes another turn and may have to pass. |
-| Lowest card | Skip the next eligible player exactly once. |
-| Player empties their hand | Assign their place in the finish order and remove them from rotation. |
-| All but one player have finished | Award points by finish order. Last place receives the only zero. |
+```mermaid
+flowchart LR
+    accTitle: Passing, finishing and rank effects in Rentz sequence play
+    accDescr: Pass is mandatory when there is no legal card. An accepted card records a finish and can close the hand before any rank effect applies.
+    TURN{"Legal card available?"} -->|no| PASS["Forced pass"]
+    TURN -->|yes| PLAY["Extend sequence"]
+    PASS -->|advances| NEXT["Next active seat"]
+    PLAY -->|updates finishing order| END{"One seat left?"}
+    END -->|yes| SCORE["Close and score"]
+    END -->|no| ACE{"Ace and cards left?"}
+    ACE -->|yes| SAME["Keep the turn"]
+    ACE -->|no| MIN{"Lowest rank?"}
+    MIN -->|yes| SKIP["Skip one active seat"]
+    MIN -->|no| NEXT
+```
+
+<details>
+<summary><strong>Legend — Who stays in the rotation</strong></summary>
+
+- **Extension** — an unopened suit accepts only the opening rank, and an open sequence accepts only an immediate neighbor. An illegal card or a pass when a legal move exists preserves state.
+- **Finish** — an empty hand removes that seat from rotation. When one seat with cards remains, it completes the finishing order and awards are applied immediately.
+- **Rank** — an ace keeps the turn only while the player has cards, and the pass rule still applies. The lowest rank skips one active seat and, with two active seats, may return play to the same player.
+
+</details>
+
+[Sequence tests](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java)
+
+Saved sessions using the jack rule still open the suit with the jack.
 
 The lab profile awards 300 points to the winner. At four- to six-player tables the awards still total 600. Only last place receives zero.
 
@@ -110,26 +148,6 @@ The lab profile awards 300 points to the winner. At four- to six-player tables t
 | 6 | 300 · 150 · 75 · 50 · 25 · 0 |
 
 Choosing blind doubles the awards. Sessions with a historical profile retain its scoring after restoration.
-
-```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
-flowchart LR
-    accTitle: Eligible players in the Rentz sequence
-    accDescr: After updating finish order, the card rank determines which player with cards remaining goes next.
-    CARD[Legal card] -->|updates| FINISH[Finish order]
-    FINISH -->|game continues| EFFECT[Rank effect]
-    EFFECT -->|ace with cards remaining| SAME[Same player]
-    EFFECT -->|lowest card| SKIP[Skip one eligible player]
-    EFFECT -->|other rank| NEXT[Next eligible player]
-```
-
-<details>
-<summary><strong>Legend — Eligible players in the Rentz sequence</strong></summary>
-
-- A player with no remaining cards gets no extra turn from an ace and cannot be skipped.
-- With two players left, the lowest card can return the turn to its owner. Finishing the last placing takes precedence.
-
-</details>
 
 The author describes the ace, lowest-card and compulsory-pass effects. Removal of finished players and precedence of competing boundaries are explicit model interpretations. An author's statement alone does not establish how the original executable behaved.
 
