@@ -31,7 +31,9 @@ Scurtează etichetele și separă ramurile fără legătură înainte să schimb
 
 Pentru diagramele de flux din ghidurile Rentz, validatorul curent cere `LR`. Dacă o ramificație ierarhică devine prea lată, împarte întrebarea în două diagrame sau folosește un tabel pentru decizii. [Verificarea Mermaid din Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
 
-În previzualizarea GitHub, verifică dacă etichetele și săgețile se citesc la scara normală. La lățime mică, verifică decuparea, deschide legenda și verifică mărirea în dialogul diagramei. Legenda explică cine răspunde de fiecare pas, ce înseamnă ramurile sau săgețile punctate și ce stabilește dovada.
+În previzualizarea GitHub, verifică diagrama și deschide legenda la zoom implicit și la lățime mică. Măsoară lățimea articolului și a tabelului, deoarece marginile GitHub reduc spațiul util. Păstrează axele comparației în tabel și mută descrierile lungi sub el.
+
+La lățime mică, verifică decuparea etichetelor, lizibilitatea verbelor de pe săgeți și mărirea în dialogul diagramei. Legenda explică responsabilitatea fiecărui pas, sensul ramurilor sau al săgeților punctate și ce stabilește dovada.
 
 ## Grupuri de documente
 

@@ -187,8 +187,6 @@ flowchart LR
 
 - **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Rulează aceeași colecție din sursa fixată, într-un director nou.
 - **Verificare RAG.** Citește rezultatul original, manifestul sursei și raportul Extent din aceeași rulare.
-- **Regresie acceptată.** Consultă în ghidul de livrare porțile Android și de semnare rămase.
-
 - **Decizia RAG.** O verificare reușită admite dovada de regresie. Un eșec sau o nepotrivire păstrează diagnosticul.
 
 </details>
@@ -205,27 +203,35 @@ PowerShell rulează colecția, iar RAG evaluează dovezile originale.
 
 #### Propunere LangGraph pentru revizuirea dovezilor
 
-Pilotul ar sugera pasul următor pentru o rulare eșuată sau întreruptă. Checkpointul ar păstra commitul, ID-ul rulării și amprentele recipisei și rapoartelor originale disponibile. La reluare, recitește dovezile și compară-le cu acel checkpoint.
+Proiectul consultativ pornește de la o rulare eșuată sau întreruptă. Checkpointul leagă firul de revizuire de commit, colecție, ID-ul rulării și amprentele artefactelor disponibile.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Cum ar direcționa LangGraph revizuirea dovezilor?
-    accDescr: Verifică întâi dacă există o recipisă finală, apoi compară identitatea dovezilor înainte de a îndruma operatorul către RAG.
-    ID{"Dovezile coincid?"} -->|coincide| RAG["Consultă RAG"]
-    ID -->|cere revizie| CHECK["Consultă rularea"]
+    accTitle: Cine verifică dovezile?
+    accDescr: Pentru originale confirmate, propune o verificare RAG. Operatorul clarifică probele lipsă sau cu identitate diferită.
+    STATE{"Probe?"} -->|coincid| RAG["RAG"]
+    STATE -->|cere date| HUMAN["Operator"]
 ```
 
 <details>
-<summary><strong>Legendă — Cum ar direcționa LangGraph revizuirea dovezilor?</strong></summary>
+<summary><strong>Legendă — Cine verifică dovezile?</strong></summary>
 
-- **Recipisă lipsă.** Păstrează jurnalele și XML-urile parțiale pentru diagnostic. Dacă rularea trebuie repetată, operatorul pornește aceeași colecție din sursa fixată, într-un director nou.
-- **Identitate diferită.** Arată commitul, ID-ul rulării sau amprenta care diferă și lasă operatorul să localizeze originalele înainte de a continua.
-- **Identitate confirmată.** Prezintă dovezile operatorului pentru verificare prin RAG. RAG evaluează verdictul și populația selectată pe baza dovezilor identificate.
+- **RAG.** Operatorul transmite evaluatorului de calificare originalele confirmate.
+- **Operator.** Păstrează logurile parțiale dacă lipsește recipisa. Pentru identitate diferită, identifică valoarea care diferă și localizează originalul.
 
 </details>
 
-Fișa de revizuire ar consemna pasul sugerat, dovezile citate și răspunsul operatorului. PowerShell execută testele, iar RAG decide calificarea.
+| Observație | Acțiune propusă |
+| --- | --- |
+| Recipisă lipsă | Citează logurile și XML-urile rămase. Operatorul poate relua aceeași colecție din sursa fixată, într-un director nou. |
+| Identitate diferită | Indică diferența de commit, ID de rulare sau amprentă și cere originalul corespunzător. |
+| Identitate confirmată | Citează recipisa originală și raportul Extent. Operatorul poate solicita verdictul RAG. |
+
+Un `interrupt()` ar aștepta răspunsul operatorului. Reluarea folosește același `thread_id`, recitește originalele și compară amprentele înainte de a sugera o acțiune. Consemnează recomandarea, referințele și decizia operatorului.
+
+PowerShell execută testele. RAG decide calificarea. [Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
+
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 
@@ -233,14 +239,14 @@ Fișa de revizuire ar consemna pasul sugerat, dovezile citate și răspunsul ope
 
 Colecția de infrastructură execută porțile pe copia înghețată. [Inventarul sursei](../../../config/java-source-layout.json) deține rădăcinile și excluderile exacte; [politica de retenție](../../../config/documentation-policy.json) declară ghidurile active și cere păstrarea materialelor retrase în Git.
 
-| Poartă | Criteriu verificat | Frontieră |
-|---|---|---|
-| Nivel executabil | [Rezolvarea adnotărilor](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) cere un singur nivel permis per build; urmărește forme calificate, compoziție, ambiguități, cicluri și clase Jupiter imbricate. | Graful sursei rezolvă strămoșii cunoscuți, semnăturile substituite și metadatele compuse; baza externă necunoscută cere refuz explicit. Jupiter rămâne oracol independent. |
-| Maven ATF | Markerii Unit, Component, Integration și E2E provin din Kit. Clasele ajutătoare fără teste executabile nu cer marker. | Un marker din alt namespace cu același nume nu califică sursa. |
-| Gradle JVM | Motorul folosește markerul de test RentzComponentLayer cu tag Jupiter; aplicația folosește AndroidComponentLayer ca metadată JUnit 4. | Markerii sunt exclusiv în sursele de test. Producția nu importă ATF sau clasificarea de test. |
-| Documente active | [Testele Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) aplică regulile comune pentru structură, proză, diagrame și linkuri. | Proiectul selectează documentele active și păstrează regulile de retenție a instantaneelor. |
-| Identitatea regulilor | [Manifestul validatorilor](../../../config/documentation-validators.json) asociază fiecare test local cu regulile declarate. | [Biblioteca publicată de J0](../../governance/Shared_Governance.md) execută verificările comune. Rentz păstrează cazurile negative și verifică remedierea. |
-| Schimbarea porților | [Controlul Git](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) confruntă diferențele reale cu baza explicită și [controalele exacte](../../../config/test-change-controls.json). | Controlul unei schimbări nu este acceptanța comportamentului produsului. |
+| Poartă | Control și limită |
+| --- | --- |
+| Nivel executabil | [Rezolvarea adnotărilor](../../../atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java) cere un singur nivel permis per build; urmărește forme calificate, compoziție, ambiguități, cicluri și clase Jupiter imbricate. <br> **Limită.** Graful sursei rezolvă strămoșii cunoscuți, semnăturile substituite și metadatele compuse; baza externă necunoscută cere refuz explicit. Jupiter rămâne oracol independent. |
+| Maven ATF | Markerii Unit, Component, Integration și E2E provin din Kit. Clasele ajutătoare fără teste executabile nu cer marker. <br> **Limită.** Un marker din alt namespace cu același nume nu califică sursa. |
+| Gradle JVM | Motorul folosește markerul de test RentzComponentLayer cu tag Jupiter; aplicația folosește AndroidComponentLayer ca metadată JUnit 4. <br> **Limită.** Markerii sunt exclusiv în sursele de test. Producția nu importă ATF sau clasificarea de test. |
+| Documente active | [Testele Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/) aplică regulile comune pentru structură, proză, diagrame și linkuri. <br> **Limită.** Proiectul selectează documentele active și păstrează regulile de retenție a instantaneelor. |
+| Identitatea regulilor | [Manifestul validatorilor](../../../config/documentation-validators.json) asociază fiecare test local cu regulile declarate. <br> **Limită.** [Biblioteca publicată de J0](../../governance/Shared_Governance.md) execută verificările comune. Rentz păstrează cazurile negative și verifică remedierea. |
+| Schimbarea porților | [Controlul Git](../../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) confruntă diferențele reale cu baza explicită și [controalele exacte](../../../config/test-change-controls.json). <br> **Limită.** Controlul unei schimbări nu este acceptanța comportamentului produsului. |
 
 [Governance Kit](../../../lib/README.Governance.md) admite rădăcinile Maven și pe cele declarate pentru Android și Web. Încărcarea din lansator verifică perechile JAR/POM, iar un singur lot sintactic pe build furnizează ierarhia, adnotările și rândurile colecției. Probe separate verifică rădăcinile suprapuse, sursa invalidă și revenirea după remediere.
 

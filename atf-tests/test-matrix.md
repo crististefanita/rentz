@@ -10,14 +10,25 @@ Folosește matricea pentru a alege runnerul potrivit graniței modificate și pe
 
 ## Matrice detaliată modul × nivel de testare
 
-| Modul sau suprafață de testare | Unitar | Componentă | Integrare | E2E | Granița verificată |
-| --- | :---: | :---: | :---: | :---: | --- |
-| [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — | Reguli, mutări legale și punctaj confirmat prin API-ul motorului. Maven și Gradle descoperă aceleași surse de componentă. |
-| [atf-tests](README.md) | M | M | M | — | Verificări izolate, contractele regulilor și adaptoarelor, arena offline, reconcilierea dovezilor și guvernanță. |
-| [Aplicația Android](../rentz-lab-app/app/README.md) | — | G | — | A | Sesiune, jurnal și proiecții UI pe gazdă. Gesturi, geometrie, punctaj și repornire pe APK-ul instalat. |
-| [Adaptorul Web și Pages](../atf-ui-browser/README.md) | — | W | W | B | Adaptorul și jurnalul comun pe JVM, motorul compilat și adaptorul prin Node, apoi un parcurs într-un browser real. |
+| Modul | Unitar | Comp | Int | E2E |
+| --- | :---: | :---: | :---: | :---: |
+| [game-core](../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
+| [atf-tests](README.md) | M | M | M | — |
+| [Android](../rentz-lab-app/app/README.md) | — | G | — | A |
+| [Web](../atf-ui-browser/README.md) | — | W | W | B |
 
-Codul runnerului indică o cale de verificare. `—` arată că rândul nu are o cale separată la nivelul respectiv. Celulele descriu verificări executabile, independent de cazurile selectate într-o anumită colecție.
+Comp înseamnă componentă, Int înseamnă integrare, iar E2E desemnează parcursul complet. Linia lungă marchează un nivel fără traseu separat. Codurile sunt explicate la [runnere și dovezi](#runners-and-evidence).
+
+<details>
+<summary><strong>Ce verifică fiecare modul</strong></summary>
+
+- **game-core.** Reguli, mutări legale și punctaje confirmate prin motor. Maven și Gradle descoperă aceleași surse de componentă.
+- **atf-tests.** Verificări izolate, contractele regulilor și adaptoarelor, arena offline, reconcilierea dovezilor și guvernanță.
+- **Android.** Sesiune, jurnal și proiecții UI pe gazdă. Gesturi, geometrie, punctaj și repornire pe APK-ul instalat.
+- **Web.** Adaptorul și jurnalul comun pe JVM, motorul compilat și adaptorul prin Node, apoi un parcurs într-un browser real.
+
+</details>
+
 
 Atât `game-core`, cât și aplicația Android declară niveluri de componentă specifice buildului. Verificările JVM pe gazdă se clasifică după ce exercită, inclusiv atunci când taskul Gradle se numește `testDebugUnitTest`. Web `W` folosește motorul compilat real pentru integrare și un mediu controlat pentru componente. [Strategia de testare](../docs/rentz/verification/ATF_TestingStrategy.md) · [Inventarul surselor](../config/java-source-layout.json)
 
@@ -25,13 +36,13 @@ Atât `game-core`, cât și aplicația Android declară niveluri de componentă 
 
 ## Runnere și dovezi
 
-| Cod | Punct de intrare | Dovadă originală de verificat |
-| :---: | --- | --- |
-| M | [Reactorul Maven](../pom.xml) | XML Surefire. Pentru o colecție declarată, consultă și recipisa de execuție și raportul Extent. |
-| G | [Modulele Gradle](../rentz-lab-app/settings.gradle) | XML Gradle din `:game-core:test` sau `:app:testDebugUnitTest`. Taskul aplicației necesită SDK-ul Android și rulează fără dispozitiv. |
-| W | [Buildul și componentele Web](../atf-ui-browser/README.md#compilare-și-verificări-locale) | Ieșirea și codul de terminare al selecției JVM sau Node. Verifică scenariile raportate de runnerul ales. |
-| A | [Acceptanța Android](../docs/rentz/adapters/ATF_Android.md) | Identitatea APK-ului, recipisa rulării pe dispozitiv, capturile originale și comparațiile. |
-| B | [Acceptanța în browser](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Identitatea buildului sau a paginii, observațiile și capturile originale din parcursul în browser. |
+| Runner | Dovezi |
+| --- | --- |
+| **M** · [Maven](../pom.xml) | XML Surefire. Pentru o colecție declarată, citește și recipisa și raportul Extent. |
+| **G** · [Gradle](../rentz-lab-app/settings.gradle) | XML Gradle din `:game-core:test` sau `:app:testDebugUnitTest`. Taskul aplicației necesită SDK-ul Android și rulează fără dispozitiv. |
+| **W** · [Build Web](../atf-ui-browser/README.md#compilare-și-verificări-locale) | Codul de ieșire JVM sau Node și cazurile afișate de runnerul ales. |
+| **A** · [Android](../docs/rentz/adapters/ATF_Android.md) | Identitatea APK-ului, recipisa rulării pe dispozitiv, capturile originale și comparațiile. |
+| **B** · [Browser](../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Identitatea buildului sau a paginii, observațiile și capturile originale din parcursul în browser. |
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
@@ -57,23 +68,23 @@ Găsești selecțiile exacte de metode în [harta testelor executabile](../docs/
 
 ## Propunere LangGraph pentru revizuirea dovezilor
 
-Fluxul consultativ propus începe după o rulare eșuată sau întreruptă. PowerShell execută testele, iar RAG decide calificarea. [Contractul de reluare](../docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
+Fluxul consultativ propus începe după o rulare eșuată sau întreruptă. PowerShell execută testele, iar RAG decide calificarea. [Contractul de reluare](../docs/rentz/verification/ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: Revizuirea propusă a unei rulări salvate
-    accDescr: Compară identitatea salvată cu dovezile de pe disc, apoi sugerează pasul operatorului susținut de dovezi.
-    CHECK{"Dovezile coincid?"}
-    CHECK -->|coincide| RAG["Consultă RAG"]
-    CHECK -->|cere verificare| REVIEW["Consultă rularea"]
+    accTitle: De la rulare la recomandare
+    accDescr: Revizuirea propusă leagă rularea de dovezile verificabile și consemnează o recomandare pentru operator.
+    RUN["Rulare"] -->|leagă| EVIDENCE["Probe"]
+    EVIDENCE -->|susține| ACTION["Pas următor"]
 ```
 
 <details>
-<summary><strong>Legendă — Revizuirea propusă a unei rulări salvate</strong></summary>
+<summary><strong>Legendă — De la rulare la recomandare</strong></summary>
 
-- **Dovezi incomplete sau diferite.** Consultă jurnalele dacă lipsește recipisa finală. Dacă identitatea nu coincide, găsește documentele originale înainte de a continua.
-- **Dovezi identificate.** Checkpointul ar păstra commitul, ID-ul rulării și amprentele recipisei și rapoartelor. Operatorul consultă RAG pe acele originale.
+- **Rulare.** Pornește de la commit, colecție și ID-ul rulării.
+- **Probe.** Consemnează fișierele originale prezente și amprentele lor.
+- **Pas următor.** Operatorul poate consulta logurile, localiza originalele sau consulta RAG cu dovezile confirmate.
 
 </details>
 
