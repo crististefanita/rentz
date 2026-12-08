@@ -94,7 +94,7 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 | Verificare | Ce apare în dovadă |
 |---|---|
 | Commituri curate din același repository | Commitul testat trebuie să fie strămoșul reviziei editoriale. |
-| Flux nativ | Colecția `infrastructure` include `DocumentationNativeFlowTest` cu rezultat PASS. Proba verifică trei mâini complete, cu Rentz prima. Dacă lipsește sau eșuează, reconcilierea este blocată. |
+| Flux nativ | Colecția `infrastructure` include [testul fluxului nativ](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java) cu rezultat PASS. Proba verifică trei mâini complete, cu Rentz prima. Dacă lipsește sau eșuează, reconcilierea este blocată. |
 | Diferența Git | Căile modificate, adăugate sau eliminate sunt fișiere Markdown obișnuite din `docs/rentz`, `docs/feedback`, `docs/README.md` sau `README.md`. |
 | Intrări înghețate | Setul căilor diferite din cele două manifeste coincide cu diferența Git. SHA-256 agregat identifică toate intrările comune, în ordinea căilor. |
 | Dovezi păstrate | Compoziția înregistrează căile și hash-urile receipt-urilor, inclusiv ale execuției pe suite, ale manifestelor și ale rapoartelor Extent originale. Documentele diferite au hash înainte și după. |
@@ -178,7 +178,7 @@ Pornește de la `result.json` din directorul rulării de componente. [Lansatorul
 flowchart LR
     accTitle: Reluarea calificării pe baza dovezilor păstrate
     accDescr: Pornește o rulare nouă când lipsește recipisa finală. RAG verifică recipisele complete și admite dovada sau păstrează diagnosticul.
-    RECEIPT{"Recipisă finală?"} -->|lipsește| RERUN["Rulare nouă"]
+    RECEIPT{"Recipisă?"} -->|lipsește| RERUN["Rulare nouă"]
     RECEIPT -->|se verifică| REVIEW["Verificare RAG"]
 ```
 

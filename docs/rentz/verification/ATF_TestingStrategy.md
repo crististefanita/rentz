@@ -25,8 +25,8 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 flowchart LR
     accTitle: Când cere o schimbare dovezi de pe platformă?
     accDescr: Ambele căi pornesc de la un rezultat observabil. Adaugă o probă pe platformă când rezultatul depinde de dispozitiv sau de browser.
-    OWNER{"Cere platforma?"} -->|se poate izola| HOST["Probe pe gazdă"]
-    OWNER -->|cere rulare reală| PLATFORM["Probă pe platformă"]
+    OWNER{"Platformă?"} -->|se izolează| HOST["Gazdă"]
+    OWNER -->|cere probă| PLATFORM["Platformă"]
 ```
 
 <details>
@@ -90,7 +90,7 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 flowchart LR
     accTitle: De la valorile observate la rezultatul original
     accDescr: Aserțiunea compară valorile observate cu cele așteptate. Runnerul consemnează rezultatul, iar Extent îl poate prezenta în calificare.
-    INPUT["Comparație"] -->|consemnează| SOURCE["Rezultat original"]
+    INPUT["Comparație"] -->|produce| SOURCE["Rezultat"]
 ```
 
 <details>
@@ -154,8 +154,8 @@ Ana câștigă 100 în prima mână. În mâna a doua, Alex ia regele de cupă �
 flowchart LR
     accTitle: Un jurnal pentru punctaj și istoric
     accDescr: Ambele adaptoare reiau același jurnal salvat și verifică datele afișate față de aceleași valori așteptate.
-    FIXTURE["Jurnal salvat"] -->|alimentează| ANDROID["JVM Android"]
-    FIXTURE -->|alimentează| WEB["JVM Pages"]
+    FIXTURE["Jurnal"] -->|duce la| ANDROID["Android"]
+    FIXTURE -->|duce la| WEB["Web"]
 ```
 
 <details>
@@ -179,8 +179,8 @@ Pentru fiecare masă de trei până la șase jucători, reia un jurnal fix de Re
 flowchart LR
     accTitle: Ordinea sosirii în Rentz și istoricul restaurat
     accDescr: Ultima mutare legală confirmă un premiu pentru fiecare loc. Ambele adaptoare compară detaliile și istoricul restaurat cu aceleași valori așteptate.
-    CLOSE["Ultima carte"] -->|ordonează| AWARDS["Premii"]
-    CLOSE -->|înregistrează| HISTORY["Istoric"]
+    CLOSE["Închidere"] -->|ordonează| AWARDS["Premii"]
+    CLOSE -->|scrie| HISTORY["Istoric"]
 ```
 
 <details>
@@ -215,15 +215,15 @@ La șase jucători, Totale urmează după o mână de Whist deja confirmată. Ca
 stateDiagram-v2
     accTitle: De la ultima carte la istoricul restaurat
     accDescr: Ambele adaptoare deschid aceeași salvare. Avansarea prematură o păstrează. Ultima carte legală adaugă un rând, iar reluarea păstrează toate rândurile confirmate.
-    state "Jurnal salvat · 3–6 locuri" as PENDING
-    state "Punctaj și total confirmat" as CONFIRMED
-    state "Istoric restaurat" as RESTORED
-    state "Checkpoint neschimbat" as UNCHANGED
-    state "Fără rând suplimentar" as UNCHANGED_HISTORY
-    PENDING --> CONFIRMED: ultima carte legală
-    PENDING --> UNCHANGED: avansare prematură
-    CONFIRMED --> RESTORED: salvare și reluare
-    CONFIRMED --> UNCHANGED_HISTORY: repetarea ultimei cărți
+    state "Salvare" as PENDING
+    state "Scor" as CONFIRMED
+    state "Istoric" as RESTORED
+    state "Neschimbat" as UNCHANGED
+    state "Fără dubluri" as UNCHANGED_HISTORY
+    PENDING --> CONFIRMED: ultima carte
+    PENDING --> UNCHANGED: avans prematur
+    CONFIRMED --> RESTORED: reluare
+    CONFIRMED --> UNCHANGED_HISTORY: repetă cartea
 ```
 
 <details>
@@ -255,17 +255,17 @@ Android JVM se oprește la rândul alegătorului. Pages execută alegerea botulu
 stateDiagram-v2
     accTitle: Reluare înainte și după ultimul alegător
     accDescr: Redeschide o mână confirmată și avansează o singură dată. Ultimul bot alege după penultima decontare, iar jucătorul alege după ultima decontare din rotație. Istoricul se păstrează la reluare, iar refuzurile lasă mâna nouă neschimbată.
-    state "Punctaj salvat" as SETTLED
-    state "Punctaj încărcat" as LOADED
-    state "Alege ultimul bot" as BOT
-    state "Alege jucătorul" as HUMAN
-    state "Mâna nouă restaurată" as RESTORED
+    state "Scor salvat" as SETTLED
+    state "Încărcat" as LOADED
+    state "Ultimul bot" as BOT
+    state "Jucător" as HUMAN
+    state "Mână nouă" as RESTORED
     SETTLED --> LOADED: reluare
-    LOADED --> BOT: avansare înainte de ultima alegere
-    LOADED --> HUMAN: avansare după ultima alegere
-    BOT --> RESTORED: reluare din nou
-    HUMAN --> RESTORED: reluare din nou
-    RESTORED --> RESTORED: avansare repetată sau contract consumat
+    LOADED --> BOT: înainte de final
+    LOADED --> HUMAN: după final
+    BOT --> RESTORED: reluare
+    HUMAN --> RESTORED: reluare
+    RESTORED --> RESTORED: refuză repetarea
 ```
 
 <details>
