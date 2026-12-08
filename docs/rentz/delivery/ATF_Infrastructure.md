@@ -42,6 +42,39 @@ The [live check](../../../scripts/test-infrastructure-governance.ps1) inventorie
 | Browser | The [page build](../../../atf-ui-browser/Build-RentzPages.ps1) and [adapter components](../../../atf-ui-browser/Test-RentzBrowserComponents.ps1) have registered entries. The component snapshot includes `atf-ui-browser`, with TeaVM Java roots and CLI checks subject to source inventory and package limits. |
 | Achievement calibration | The [offline launcher](../../../scripts/run-achievement-calibration.ps1) uses the catalog and simulator compiled in an admitted Android JVM run. It writes timelines and match statistics to the `learning` collection. |
 
+<a id="host-evidence-handoff"></a>
+## Host evidence for a RAG review
+
+A direct run of Maven, Gradle, PowerShell or the browser produces supporting evidence. Record the source commit and tree, the selection and exit code, and the original files with their SHA-256 digests. The [README](../../../README.md#host-only-verification) records the observed outcome and the external manifest path.
+
+```mermaid
+%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+flowchart LR
+    accTitle: From a source commit to retrievable evidence
+    accDescr: The source identifies the test input, each attempt retains its original output, and the manifest connects results with their artifacts.
+    SOURCE["Source"] -->|identifies| ATTEMPT["Attempt"] -->|produces| PROOF["Evidence"]
+```
+
+<details>
+<summary><strong>Legend — From a source commit to retrievable evidence</strong></summary>
+
+- **Source.** Use the tested commit and tree. The paired editorial commits identify the versions of the guides.
+- **Attempt.** Read the original verdict and its scope. Follow the recovery chain when a process was interrupted or a case was rerun.
+- **Evidence.** Resolve each path against the bundle root and verify its byte length and SHA-256 before citing the result.
+
+</details>
+
+| Review question | Start with | Confirm against |
+| --- | --- | --- |
+| What ran, and on which source? | `source-identity.json` and `rag-intake.json` | `host-result.json` and the command log for that attempt. |
+| Which Maven cases changed on retry? | `maven-case-summary.json` | Surefire XML from the original and recovery attempts, matched by suite, class and case. |
+| What did the browser or a control observe? | The attempt selected in `rag-intake.json` | Browser comparison JSON, screenshots or the PowerShell `controls.json`. |
+| Which evidence can qualify a release? | The [qualification guide](../verification/ATF_Qualification.md#recovering-qualification) | Original receipts from the registered workflow and the Extent reports required by its gates. |
+
+Keep failures and interruptions alongside later passes. A recovery claim covers the cases it ran.
+
+The published APK fixture can confirm catalog identity and integrity. Native behavior requires its own execution receipt.
+
 ## Documentation inventory
 
 The [documentation policy](../../../config/documentation-policy.json) declares active roots and indexes. The [executable contract](../../../atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java) checks classification, reintroduced archives and module routes to registered launchers and collections.
