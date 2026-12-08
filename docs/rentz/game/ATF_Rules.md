@@ -27,7 +27,7 @@ Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. 
 
 - Fiecare jucător primește opt cărți distincte; nu există atu întors sau rest în pachetul activ.
 - Jocurile Rentz noi deschid fiecare culoare cu rangul superior dintre cele două centrale ale pachetului activ.
-- Jurnalele cu politică explicită păstrează rangul ales la început. Pentru un jurnal vechi fără acest câmp se folosește rangul median istoric.
+- Jurnalele cu `sequenceOpening` explicit păstrează politica salvată. Când câmpul lipsește, `ACTIVE_MIDDLE` alege rangul central superior al mesei.
 - Primul alegător și sensul rotației rămân reguli separate de rangul de deschidere.
 
 ## Alegerea și programul

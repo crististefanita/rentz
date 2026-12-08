@@ -64,7 +64,31 @@ Pachetul `ro.rentzlab.core` deține modelul și regulile, iar `ro.rentzlab.ai` d
 
 ### Admiterea scorurilor din registru
 
-[PublicProgress](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) verifică programul, fondul, intervalele, cumulul și alocarea pe locuri înainte de construirea unei continuări. La alegerea pe nevăzute se aplică multiplicatorul și unităților, și premiilor.
+Motorul validează registrul înainte să folosească totalurile sau contractele rămase într-o continuare ipotetică. Verificarea urmărește fiecare mână, în ordinea programului.
+
+```mermaid
+flowchart LR
+    accTitle: Admiterea registrului public înainte de simulare
+    accDescr: Fiecare mână trebuie să respecte programul și să aibă puncte compatibile cu profilul. Alegătorul următor trebuie să corespundă rotației înainte de restaurarea progresului.
+    LEDGER["Mâini confirmate"] -->|verifică ordinea| SCHEDULE{"Program valid?"}
+    SCHEDULE -->|nu| FAIL["Refuză registrul"]
+    SCHEDULE -->|da| SCORE{"Scoruri compatibile?"}
+    SCORE -->|nu| FAIL
+    SCORE -->|da| NEXT{"Alegătorul corespunde?"}
+    NEXT -->|nu| FAIL
+    NEXT -->|da| RESTORE["Reface progresul"]
+```
+
+<details>
+<summary><strong>Legendă — Ce poate invalida registrul</strong></summary>
+
+- **Program** — numerele mâinilor sunt consecutive, alegătorii se rotesc și fiecare loc consumă contractul o singură dată. Ultima alegere pe nevăzute a unui loc este refuzată.
+- **Scoruri** — suma punctelor trebuie să egaleze fondul contractului, fiecare total să continue cumulul și alocarea pe locuri să fie posibilă. Pe nevăzute multiplică atât unitățile, cât și premiile.
+- **Progres** — `PublicProgress` reconstruiește listele imuabile de contracte rămase, totaluri și mâini confirmate. Un registru complet de `8 × jucători` mâini nu mai are continuare.
+
+</details>
+
+[Validatorul registrului](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/progress/PublicProgress.java) · [Testele progresului public](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressTest.java)
 
 | Contract | Condiție suplimentară pentru alocare |
 |---|---|
@@ -117,7 +141,31 @@ Compoziția, geometria și auditul sunt limite separate ale adaptorului nativ. A
 
 Compatibilitatea Android se califică pe API-ul și runtime-ul efectiv. Testele JVM nu confirmă disponibilitatea metodelor Java pe dispozitiv sau randarea WebView ori nativă; [protocolul evoluției](ATF_Learning.md) separă politicile, arena și admiterea E2E.
 
-| Limită de sesiune | Contract |
-|---|---|
-| Restaurare | Repetă comenzile acceptate, cu aceeași identitate de profil și politică. |
-| Proiecție debug | Exclude seed-ul și mâinile adverse; [protocolul Android](../adapters/ATF_Android.md) separă intrările jucătorului și oracolului. |
+### Două căi de reconstruire a stării
+
+Reluarea sesiunii și simularea unei continuări reconstruiesc lucruri diferite. Intrările și rezultatele fiecărei rute explică ce poate observa o politică și ce poate verifica oracolul.
+
+```mermaid
+flowchart LR
+    accTitle: Reluarea sesiunii și continuarea ipotetică
+    accDescr: Jurnalul privat permite reluarea comenzilor valide. Registrul public și o distribuire ipotetică permit construirea unei continuări pentru căutare.
+    PRIVATE["Jurnal privat"] -->|validează identitatea| REPLAY{"Comenzi valide?"}
+    REPLAY -->|da| SESSION["Sesiune reluată"]
+    REPLAY -->|nu| REFUSE["Refuză restaurarea"]
+    PUBLIC["Registru public"] -->|admite scorurile| MODEL["Continuare ipotetică"]
+    DEAL["Distribuire fezabilă"] -->|fixează mâna| MODEL
+```
+
+<details>
+<summary><strong>Legendă — Ce se reconstruiește în fiecare rută</strong></summary>
+
+- **Jurnal privat** — `SessionJson` verifică schema, regulile, profilul și politica. `GameSession.restore` pornește din seed-ul salvat și aplică în ordine comenzile deja înregistrate.
+- **Câmpuri istorice** — fără `rules`, cititorul folosește `RENTZ_RULES_V1`. Fără `sequenceOpening`, folosește `ACTIVE_MIDDLE`, iar `JACK` se păstrează când a fost salvat explicit.
+- **Refuz** — o identitate incompatibilă sau o comandă nevalidă împiedică adoptarea sesiunii. Repository-ul păstrează fișierul citit, iar controllerul poate reîncerca după o eroare de citire.
+- **Continuare** — `fromPublicProgress` reface totalurile, contractele rămase și alegătorul, apoi deschide mâna curentă cu distribuirea fezabilă și un seed ipotetic pentru viitor. Politica primește observația actorului, fără jurnalul privat.
+
+</details>
+
+[Cititorul sesiunii](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/SessionJson.java) · [Proprietatea și checkpointul](ATF_Lifecycle.md)
+
+Proiecția debug exclude seed-ul și mâinile adverse. [Protocolul Android](../adapters/ATF_Android.md) arată cum se leagă acest port de auditul jurnalului privat.

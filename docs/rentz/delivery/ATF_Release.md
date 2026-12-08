@@ -34,25 +34,34 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
 - Revizuiți octeții exacți din `rentz-lab-app/app/build.gradle` și `release/index.json` în [registrul schimbărilor de test](../../../config/test-change-controls.json). Actualizați intrările afectate la pregătirea candidatului și la promovarea catalogului publicat. [Procedura de revizie](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explică păstrarea bazei de comparație și înregistrarea dovezii.
 
+Buildul de produs pornește numai după calificarea aceleiași surse prin probe offline și prin APK-ul separat de test. Verdictul de dinaintea buildului și revizuirea promovării folosesc dovezi diferite.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: De la sursa fixată la APK-ul semnat
-    accDescr: Regresia offline califică o sursă fixată. Un APK Android de test separat furnizează dovada nativă. RAG verifică ambele înainte de buildul de produs.
-    GATES{"Verdict RAG"} -->|admite| SIGNED["Semnează APK"]
-    GATES -->|blochează| BLOCKED["Păstrează diagnosticul"]
+    accTitle: Deciziile înainte și după buildul de produs
+    accDescr: Regresia pe sursa fixată furnizează APK-ul separat de test și dovada nativă. RAG verifică porțile înaintea semnării, apoi confruntă și recipisa buildului înaintea revizuirii operatorului.
+    SOURCE["Snapshot fixat"] -->|rulează| OFFLINE["Regresie offline"]
+    OFFLINE -->|califică sursa| NATIVE["APK de test și probă nativă"]
+    NATIVE -->|aduce dovezile| PRE{"Prebuild admis?"}
+    PRE -->|nu| HOLD["Păstrează diagnosticul"]
+    PRE -->|da| BUILD["Build de produs semnat"]
+    BUILD -->|leagă recipisa| REVIEW{"Eligibil pentru revizuire?"}
+    REVIEW -->|nu| HOLD
+    REVIEW -->|da| HUMAN["Revizuire operator"]
 ```
 
 <details>
-<summary><strong>Legendă — De la sursa fixată la APK-ul semnat</strong></summary>
+<summary><strong>Legendă — Ce deschide fiecare etapă</strong></summary>
 
-- Aceeași sursă identifică regresia, APK-ul de test și receipt-ul nativ.
-- Căutarea furnizează citate. Porțile decid pe baza rapoartelor și receipt-urilor originale.
-- O poartă blocată păstrează diagnosticul. APK-ul semnat trece apoi prin publicare și verificarea descărcării.
-
-- Rulează regresia offline pe sursa fixată, apoi califică APK-ul separat de test UI prin rulare nativă. RAG confruntă ambele rezultate înainte să admită buildul de produs.
+- **Prebuild** — RAG cere `PASS` pentru regresie, Extent-ul componentelor, Android JVM, catalogul local și ambele porți native. Un checkout modificat, lipsa identității Git sau abținerea pe corpus împiedică `readyForProductBuild`.
+- **Semnare** — builderul recalculează poarta și verifică acel commit înainte de a copia sursa Android. APK-ul produsului are propriul hash, distinct de cel al variantei UI-sanity.
+- **Revizuire** — `release-build` adaugă identitatea și recipisa APK-ului semnat peste porțile deja admise. `READY_FOR_MAIN_PROMOTION_REVIEW` permite decizia operatorului, iar operațiile GitHub au propriile dovezi.
 
 </details>
+
+[Evaluatorul de calificare](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Builderul Android](../../../scripts/build-rentz-android.ps1)
+
+[Revizuirea asistată propusă în LangGraph](../verification/ATF_Qualification.md#langgraph-evidence-review) descrie deciziile operatorului după o întrerupere.
 
 ## Ordinea calificării Android curente
 
@@ -85,7 +94,7 @@ RAG citește dovezile originale, aplică verificările de calificare și înregi
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 
 Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Extent confruntă separat capturile și comparațiile originale. Un raport alterat păstrează verdictul execuției și blochează calificarea. [Contractele distribuției](../../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
-- **Distribuție reproductibilă.** Numai traseul consecutiv pornește varianta de test cu distribuția fixă declarată în Gradle. Din meniul normal se alege Rentz, apoi adversarii reali aleg Levate și Whist. Runnerul confruntă seed-ul din jurnal cu configurația și cere trei contracte distincte. Produsul folosește ceasul pentru partidele noi. [Configurația Android](../../../rentz-lab-app/app/build.gradle) · [Proba de componentă](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
+- **Distribuție reproductibilă.** Traseul consecutiv de release folosește distribuirea fixă declarată în Gradle. Proba focalizată `-TableEndings` activează și ea seed-ul de test. Din meniul normal se alege Rentz, apoi adversarii reali aleg Levate și Whist. Runnerul confruntă seed-ul din jurnal cu configurația și cere trei contracte distincte. Produsul folosește ceasul pentru partidele noi. [Configurația Android](../../../rentz-lab-app/app/build.gradle) · [Proba de componentă](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
 - **Jocuri și afișaj.** Varianta `ro.rentzlab.app.uisanity` joacă în aceeași partidă contracte distincte până la `DEAL_END`. Profilul compact folosește 720 × 1280 pixeli, densitate 360 și text la 150%. Raportul verifică locurile, scorurile, istoricul după reluare și replay-ul independent, cu capturi native inline Base64. [Poarta RAG](../../../atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java) · [Probe de release](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java)
 - **Legătura cu produsul:** RAG confruntă commitul și manifestul sursei, APK-ul de produs, APK-ul UI-sanity, raportul Extent și runnerul. Varianta UI-sanity este pachet de test distinct; hash-ul ei nu este raportat drept hash-ul APK-ului produs.
 - **Profil de acceptanță:** runnerul citește dimensiunea logică, densitatea și scala de font din Android. RAG cere profilul compact efectiv și dimensiunea logică la fiecare checkpoint. Pierderea temporară a rădăcinii UI Automator se reîncearcă în limite, iar fiecare tap cere ierarhie proaspătă. Controalele dintr-un `ScrollView` propriu sunt căutate cu un buget finit de gesturi și observații. O ierarhie întârziată este recitită înaintea altui gest; căutarea poate reveni o singură dată spre început. O țintă ambiguă, dezactivată, străină sau observată după termen nu produce atingere.
@@ -163,31 +172,29 @@ Poarta nativă cere amprentele transportului, oracolului și conservării, precu
 Retragerea este o operație explicită după publicare. Un raport local ori un link funcțional, luat separat, nu autorizează ștergerea.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Retragerea edițiilor vechi
-    accDescr: Verifică probele originale și descărcările curente, apoi reconfirmă dreptul de publicare sub rezervarea canalului înainte de retragerea edițiilor vechi.
-    Q[Calificare originală: șapte porți] -->|fixează| E[Două Extent originale și octeții descărcați]
-    E -->|condiționează| R[README remote și descărcări noi]
-    R -->|precedă| L[Rezervarea comună de promovare]
-    L -->|protejează| A[Recitire autoritate și arhivare metadata]
-    A -->|autorizează| D[DELETE numai pentru ediții stabile mai vechi]
-    D -->|cere| C[Confirmare prin inventarul remote]
-    C -->|fundamentează| P[Receipt separat și Extent]
+    accTitle: Retragerea condiționată a unei ediții vechi
+    accDescr: După admiterea dovezilor, retragerea verifică autoritatea sub rezervare și arhivează metadatele. Numai absența din inventar confirmă ștergerea release-ului.
+    EVIDENCE["Dovezi originale și README"] -->|revalidează sub rezervare| AUTH{"Autoritate confirmată?"}
+    AUTH -->|nu| STOP["Oprește retragerea"]
+    AUTH -->|da| ARCHIVE["Arhivează ediția veche"]
+    ARCHIVE -->|după recitire| DELETE["Șterge înregistrarea Release"]
+    DELETE -->|recitește inventarul| ABSENT{"Ediția a dispărut?"}
+    ABSENT -->|da| DONE["Confirmă retragerea"]
+    ABSENT -->|nu sau necunoscut| KEEP["Oprește și păstrează rezervarea"]
 ```
 
 <details>
-<summary><strong>Legendă — Retragerea edițiilor vechi</strong></summary>
+<summary><strong>Legendă — Ce dovedește retragerea</strong></summary>
 
-- Calificarea originală descrie produsul publicat, iar verificarea curentă descrie canalul și uneltele retragerii.
-- Fiecare săgeată exprimă o precondiție. Numai confirmarea inventarului permite raportarea unei ediții drept retrasă.
+- **Autoritate** — trebuie să coincidă commitul README, tagul sursei, `latest`, dreptul de scriere și linkul APK. Verificarea se repetă sub rezervare, înainte și după arhivarea fiecărei ediții eligibile.
+- **Dovadă curentă** — APK-ul și checksum-ul se descarcă din nou, autentificat și anonim. SHA-256 și CRC-urile se confruntă înainte de retragere.
+- **Arhivă** — se păstrează metadatele ediției, inventarul asset-urilor și toate tagurile de sursă. Se operează numai asupra înregistrărilor stabile cu versiune numerică mai veche.
+- **Confirmare** — dacă răspunsul DELETE se pierde, o recitire poate confirma absența fără repetarea cererii. Cât timp rezultatul rămâne necunoscut, adaptorul păstrează rezervarea pentru recuperare.
 
 </details>
 
 - **Două surse de dovadă.** Regresia curentă califică uneltele care execută retragerea. Calificarea originală fixează versiunea, commitul produsului, APK-ul și cele două rapoarte originale. Niciuna nu este rescrisă pentru a o adapta la HEAD.
-- **Autoritate actuală.** Verifică dreptul de scriere, `main`, tagul exact, `latest` și singurul link APK din README. Descarcă din nou APK-ul și checksum-ul, autentificat și anonim, cu SHA-256 și CRC. Repetă verificarea autorității sub aceeași rezervare folosită la promovare și înaintea fiecărui DELETE.
-- **Arie limitată.** Compară numeric versiunile stabile. Păstrează ediția curentă, drafturile, prerelease-urile, etichetele fără versiune și toate tagurile sursei. Arhivează metadata ediției și asset-urilor înainte de ștergere; tagurile au numai operații de citire în adaptorul retragerii.
-- **Răspuns incert.** Nu repetă DELETE automat. Recitește inventarul; dacă rezultatul nu poate fi confirmat, păstrează rezervarea pentru recuperare. O încercare nouă are propriul dosar de audit și confruntă din nou starea remote.
 
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'retire public editions' `
@@ -233,41 +240,33 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 
 ## Publicare și descărcare
 
+Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate. Operatorul actualizează catalogul și linkul din README după ce ambele descărcări sunt confruntate cu binarul semnat.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
-    accTitle: De la APK-ul semnat la linkul din README
-    accDescr: GitHub publică APK-ul semnat și checksum-ul. Verificarea confruntă descărcările pe ambele căi înainte să actualizeze catalogul și README-ul.
-    TAG["Tag calificat"] -->|fixează draftul| RELEASE["Release verificat"]
-    RELEASE -->|oferă ambele fișiere| DOWNLOAD["Octeți descărcați"]
-    DOWNLOAD -->|confirmă ediția| CATALOG["Catalog curent și README"]
+    accTitle: De la release-ul publicat la eligibilitatea retragerii
+    accDescr: Un release publicat este verificat cu și fără autentificare. După actualizarea catalogului, README-ul remote și rapoartele originale decid dacă retragerea poate începe.
+    RELEASE["Release publicat"] -->|verifică accesul| PROOF{"Ambele descărcări trec?"}
+    PROOF -->|nu| HOLD["Păstrează diagnosticul"]
+    PROOF -->|da| README["Actualizează catalogul și README"]
+    README -->|verifică după push| GATE{"Retragere admisă?"}
+    GATE -->|nu| KEEP["Păstrează edițiile"]
+    GATE -->|da| RETIRE["Poate porni retragerea"]
 ```
 
 <details>
-<summary><strong>Legendă — De la APK-ul semnat la linkul din README</strong></summary>
+<summary><strong>Legendă — Ce leagă binarul de linkul public</strong></summary>
 
-- Tagul indică sursa exactă calificată. Draftul identifică APK-ul și checksum-ul.
-- Descărcările autentificată și anonimă au receipt-uri separate. Ambele trebuie să corespundă binarului semnat.
-- Catalogul și README-ul indică ediția verificată. Dovezile originale rămân în depozitul extern.
+- **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
+- **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
+- **README** — `verify-release-readme.ps1` recitește README-ul din commitul remote și confruntă linkul și catalogul cu dovezile descărcării. Un receipt `readme-publication` cu `PASS` poate avea `retirement.allowed=false`.
+- **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
 </details>
 
-| Contract | Aplicare |
-|---|---|
-| Canal | GitHub Releases public, în repository-ul Rentz. |
-| Identitate | URL-ul fixează repository-ul, tagul numeric și `RentzLab-<versiune>.apk`. |
-| Descărcare | Receipts separate pentru acces autentificat și anonim, confruntate cu APK-ul semnat. |
-| Canal privat | Fluxurile restricționate sunt probe ale infrastructurii pentru un canal explicit, separate de distribuția curentă. |
+`-ResumePublicPublication` publică în repository-ul public al sursei. Verificarea cu `-Restricted` rămâne pentru dovada unui canal privat declarat. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Verificarea README](../../../scripts/verify-release-readme.ps1)
 
-1. Promovați commitul calificat pe `main`, creați tagul pe sursa calificată și publicați APK-ul semnat cu checksum în repository-ul Rentz. Pentru un canal privat explicit, porniți [reluarea publicării](#reluarea-publicării-github) cu artefactul semnat și checksum-ul lui.
-2. Citiți receipt-ul publicării înaintea pregătirii catalogului. La întrerupere, păstrați același jurnal și recitiți starea remote.
-3. Verificați README → release curent → asset: bytes efectivi, SHA-256 și toate CRC-urile. Un răspuns 404 salvat cu extensia APK rămâne eroare.
-4. Păstrați distinct accesul autentificat, accesul fără sesiune și blocarea browserului. Tokenul API nu se transmite originilor CDN; o probă Android poate consuma numai redirectul temporar al asset-ului, fără expunerea lui în rapoarte.
-5. Rulați intrarea explicită de acceptanță a distribuției cu classpath-ul calificat și tokenul numai în mediu. Nu o includeți implicit în regresia offline.
-6. Actualizați catalogul și secțiunea **Jocul** din README conform [contractului de navigare](#linkurile-din-readme).
-7. După push, rulați `scripts/verify-release-readme.ps1` (adăugați `-Restricted` numai pentru un canal privat explicit) cu raportul RAG calificat și directorul probelor de distribuție. Verificatorul citește README-ul din commitul remote, confruntă linkurile și octeții descărcați și salvează `readme-publication` în depozitul extern.
-8. Retrageți edițiile anterioare când `readme-publication.retirement.allowed` este `true`. Pe lângă tagul `latest` și descărcarea autentificată, verificatorul recitește Extent-ul componentelor și cel nativ. Pentru apelul direct, transmiteți `-ComponentExtent` și `-NativeExtent` cu căile fișierelor originale.
-9. Păstrați tagurile Git și dovezile de audit. După retragere, confruntați din nou inventarul și descărcarea ediției curente.
+Pentru verificarea directă a eligibilității, transmite `-ComponentExtent` și `-NativeExtent` cu fișierele originale. Proba de acces are propria execuție, separată de regresia offline.
 
 [Calificarea componentelor](../verification/ATF_Qualification.md) · [Protocolul Android](../adapters/ATF_Android.md) · [Catalogul livrării](../../../release/README.md)
 
@@ -281,40 +280,65 @@ Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul G
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
 
-| Stare observată | Efect |
-|---|---|
-| Sursa calificată se află pe `main`, iar repository-ul sursei este public și permite scrierea | RAG recitește toate cele șapte porți și reconciliază un singur tag în același repository. Nu deduce un canal separat. |
-| Există un draft unic pentru tag | Confirmă release ID și salvează identitatea înainte de upload. Verifică inventarul complet al draftului. |
-| GitHub confirmă crearea, iar draftul încă lipsește din inventar | Salvează ID-ul și citește inventarul de cel mult trei ori. Un ID diferit, un duplicat, o sursă diferită sau o ediție stabilă mai nouă opresc publicarea. |
-| APK-ul sau checksum-ul are nume, stare, mărime și SHA-256 identice | Reutilizează fișierul și încarcă doar ce lipsește. |
-| Repo-ul de distribuție are o ediție stabilă mai nouă | Refuză promovarea cu `PUBLICATION-NEWER-STABLE`. Trimite zero cereri `PATCH`. |
-| Inventarul publicării este incomplet ori un tag stabil are format necunoscut | Oprește promovarea. Verifică accesul API și tagurile din canal înainte de reluare. |
-| Draftul are ambele artefacte exacte și versiunea este admisă | Publică draftul verificat și recitește starea. |
-| Ediția căutată este deja publicată și verificată | Refolosește ID-ul și artefactele prin citire, inclusiv după publicarea altei ediții. |
-| Tagul, draftul sau artefactul diferă ori răspunsul la scriere se pierde | Oprește operația. Următoarea rulare recitește starea și jurnalul înainte să decidă următoarea scriere. |
+Jurnalul fixează identitatea încercării, iar inventarul remote stabilește starea curentă. După o întrerupere, recitirea precedă orice scriere nouă.
 
-- Dacă draftul rămâne invizibil, RAG înregistrează `PUBLICATION-DRAFT-NOT-VISIBLE` și păstrează ID-ul pentru reluare. Încărcarea pornește după confirmarea identității.
-- **Inventar.** Citește toate paginile canalului și compară numeric tagurile stabile `vMAJOR.MINOR.PATCH`. Exclude drafturile și prerelease-urile.
-- **Momentul verificării.** Verifică ordinea înaintea scrierilor în GitHub și din nou imediat înainte de promovare.
-- **Recitirea porților.** Valorile întregi din raport și din evaluarea curentă trebuie să fie egale exact. Un număr schimbat sau înlocuit cu text blochează publicarea.
-- **Jurnal și raport.** Jurnalul fixează repository-urile, tagul, commitul, hash-urile și ID-ul observat. Raportul Extent păstrează pașii confirmați și diagnosticul ultimei încercări. [Implementare și mock-uri](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
+```mermaid
+flowchart LR
+    accTitle: Reconcilierea jurnalului cu release-ul și artefactele
+    accDescr: Identitatea și inventarul sunt verificate înainte de creare sau upload. Draftul verificat reutilizează artefactele exacte, iar o ediție publicată se recitește fără o nouă promovare.
+    INPUT["Jurnal și inventar remote"] -->|confruntă| ID{"Identitate coerentă?"}
+    ID -->|nu| STOP["Oprește cu diagnostic"]
+    ID -->|da| STATE{"Deja publicat?"}
+    STATE -->|da| REUSE["Recitește ediția"]
+    STATE -->|nu| DRAFT["Reconciliază draftul"]
+    DRAFT -->|reutilizează octeții| ASSETS["Încarcă doar ce lipsește"]
+    ASSETS -->|confirmă două fișiere| PROMOTE["Verifică promovarea"]
+```
 
-- **Descărcare independentă.** Comanda descarcă APK-ul și checksum-ul cu și fără autentificare. Verifică tagul exact, `latest`, inventarul, SHA-256 și toate CRC-urile arhivei.
-- **Dovezi și navigare.** Păstrează receipt-urile și Extent în `publication-resume/distribution`. README-ul remote se verifică separat după actualizarea linkului.
-- **Reluare.** O descărcare eșuată păstrează jurnalul; următoarea încercare reconciliază release-ul existent fără upload sau promovare repetată.
+<details>
+<summary><strong>Legendă — Ce se repetă și ce se păstrează</strong></summary>
+
+- **Identitate** — comanda revalidează cele șapte porți și commitul calificat prezent în `main`. Jurnalul fixează repository-ul, tagul, commitul și hash-urile, iar un ID sau un asset diferit oprește încercarea.
+- **Valorile recipiselor** — evaluarea curentă trebuie să coincidă cu recipisele păstrate. Un număr schimbat sau înlocuit cu text blochează publicarea.
+- **Draft** — la creare, salvează ID-ul înainte de cel mult trei citiri pentru confirmare. Dacă draftul rămâne invizibil, păstrează ID-ul și `PUBLICATION-DRAFT-NOT-VISIBLE` pentru diagnostic.
+- **ID cunoscut** — o încercare ulterioară cere același ID în inventar. Lipsa lui oprește reluarea înainte de crearea altui draft.
+- **Artefacte** — trebuie să corespundă numele, starea, mărimea și SHA-256. Un fișier prezent și exact se reutilizează, iar un conflict refuză continuarea.
+- **Ediție publicată** — reconcilierea poate reutiliza o ediție mai veche prin citiri. Dovada distribuției cere separat ca ediția verificată să fie `latest`.
+
+</details>
+
+Inventarul include toate paginile, iar ordinea compară numeric tagurile stabile `vMAJOR.MINOR.PATCH`. Un format stabil necunoscut oprește încercarea, iar `PUBLICATION-NEWER-STABLE` blochează scrierile unui draft depășit. [Implementare și mock-uri](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePublicationResumeTest.java)
+
+Rularea publică scrie recipisele separate de descărcare și Extent în `publication-resume/distribution`. O descărcare întreruptă poate fi reluată din același jurnal de publicare.
 
 ### Rezervarea canalului de promovare
 
-Fiecare canal de distribuție are o referință Git comună, `refs/tags/atf-rentz-promotion-lock`. Procesul o creează numai dacă este liberă și înregistrează în Extent SHA-ul proprietarului. Operarea cere acces Git pentru crearea și ștergerea acelei referințe.
+Rezervarea Git coordonează operatorii care folosesc același canal, inclusiv atunci când au jurnale diferite. După obținerea ei, operatorul recitește autoritatea deciziei înainte de PATCH.
 
-| Stare | Efect |
-|---|---|
-| Canal liber | Rezervă canalul cu un SHA unic. Recitește draftul, artefactele și edițiile stabile după obținerea rezervării. |
-| Canal ocupat | Întoarce `PUBLICATION-CHANNEL-IN-USE`, cu zero cereri `PATCH` din încercarea blocată. |
-| Promovare confirmată sau oprire înainte de PATCH | Eliberează referința numai dacă SHA-ul proprietarului corespunde. |
-| PATCH trimis cu rezultat incert | Păstrează rezervarea. Administratorul confruntă identitatea raportată cu starea de pe GitHub. |
+```mermaid
+flowchart LR
+    accTitle: Promovarea sub rezervare și răspunsul incert
+    accDescr: Canalul ocupat refuză promovarea. Cu rezervare, o verificare finală precedă PATCH; confirmarea inventarului eliberează tokenul, iar un rezultat incert îl păstrează.
+    START["Draft verificat"] -->|cere| LEASE{"Canal liber?"}
+    LEASE -->|nu| STOP["Refuză PATCH"]
+    LEASE -->|da| CHECK{"Mai cere promovare?"}
+    CHECK -->|nu| RELEASE["Eliberează rezervarea"]
+    CHECK -->|da| PATCH["Trimite PATCH"]
+    PATCH -->|recitește starea| CONFIRM{"Publicare confirmată?"}
+    CONFIRM -->|da| RELEASE
+    CONFIRM -->|nu| KEEP["Păstrează rezervarea"]
+```
 
-Rezervarea acoperă operatorii care publică prin RAG. Pentru recuperare, confirmați oprirea proprietarului și rezultatul cererii PATCH înainte de preluare.
+<details>
+<summary><strong>Legendă — Ce decide soarta rezervării</strong></summary>
+
+- **Canal** — un SHA unic identifică proprietarul referinței `refs/tags/atf-rentz-promotion-lock`. Un canal ocupat raportează `PUBLICATION-CHANNEL-IN-USE` fără cerere PATCH.
+- **Recitire** — sub rezervare se verifică din nou sursa, inventarul, artefactele și ordinea versiunilor. Un draft devenit deja public sau o oprire înainte de PATCH eliberează rezervarea proprietarului.
+- **Incertitudine** — răspunsul la PATCH poate fi pierdut ori inventarul poate rămâne neconfirmat. Rezervarea rămâne până la reconcilierea stării remote și a SHA-ului proprietarului.
+
+</details>
+
+Pentru recuperare, confirmă oprirea proprietarului anterior și confruntă rezultatul PATCH cu starea GitHub.
 
 1. Citiți SHA-ul curent și confruntați-l cu dovada operației.
 2. Ștergeți referința condiționat folosind SHA-ul confirmat.
