@@ -51,11 +51,8 @@ O regulă se verifică prin API-ul minim care îi observă efectul. Partida virt
 flowchart LR
     accTitle: Așteptări independente
     accDescr: Rulează motorul real pe o stare legală și compară rezultatul cu o așteptare derivată independent din regulă.
-    RULE[Regulă formală] -->|definește| EXPECTED[Așteptare independentă]
-    FIXTURE[Stare legală] -->|exercită| API[API al motorului]
-    API -->|produce| ACTUAL[Rezultat observat]
-    EXPECTED -->|confruntă| CHECK[Comparație]
-    ACTUAL -->|alimentează| CHECK
+    EXPECTED["Așteptat"] -->|verifică| CHECK["Verdict"]
+    ACTUAL["Observat"] -->|furnizează| CHECK
 ```
 
 <details>
@@ -63,6 +60,8 @@ flowchart LR
 
 - Suma cumulativă, cardurile conservate și refuzul unei comenzi au proprietăți independente.
 - O medie de joc, o alegere a botului sau simplul acord cu aceeași funcție auxiliară nu justifică singure rezultatul așteptat.
+
+- Regula stabilește independent așteptarea. O stare de test legală exercită API-ul motorului și furnizează observația.
 
 </details>
 

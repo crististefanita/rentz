@@ -13,11 +13,8 @@ O bibliotecă publicată, un proces încheiat și un HTML prezent au identităț
 flowchart LR
     accTitle: Identitate și comportament
     accDescr: Verifică proveniența binară înainte de rularea populației de componente selectate și de reconcilierea dovezilor.
-    PAIR[Perechi JAR și POM] -->|verifică proveniența| GATE[Poartă binară]
-    POLICY[Colecție explicită] -->|selectează populația| SNAP[Snapshot de sursă]
-    GATE -->|alimentează classpath-ul| SNAP
-    SNAP -->|execută offline| CHECK[Componente și controale]
-    CHECK -->|confruntă așteptat și observat| RESULT[Receipt și raport]
+    LIB["Biblioteci"] -->|leagă| RUN["Rulare atestată"]
+    SELECTION["Selecție"] -->|definește| RUN
 ```
 
 <details>
@@ -25,6 +22,8 @@ flowchart LR
 
 - Hash-ul identifică octeții declarați, nu demonstrează singur corectitudinea sau autenticitatea producătorului.
 - Probele de comportament rulează clasele din JAR-ul efectiv, iar documentele și rezultatele istorice rămân legate de execuția lor originală.
+
+- Leagă perechile JAR și POM aprobate de sursa înghețată și de colecția selectată. Rulează testele offline și reconciliază recipisa și raportul cu rularea respectivă.
 
 </details>
 
@@ -127,9 +126,7 @@ Un import explicit are prioritate față de importurile cu wildcard. Dacă marke
 flowchart LR
     accTitle: Declarație și execuție
     accDescr: O declarație din sursă intră într-o colecție. JUnit furnizează populația observată și rezultatele rulării.
-    SOURCE[Sursă Java] -->|identifică| DECL[Declarație eligibilă]
-    DECL -->|intră în| SELECT[Colecție selectată]
-    SELECT -->|execută prin JUnit| RECEIPT[Rezultat și populație]
+    DECL["Declarație"] -->|selectează| PLAN["Plan JUnit"]
 ```
 
 <details>
@@ -181,10 +178,8 @@ Pornește de la `result.json` din directorul rulării de componente. [Lansatorul
 flowchart LR
     accTitle: Reluarea calificării pe baza dovezilor păstrate
     accDescr: Pornește o rulare nouă când lipsește recipisa finală. RAG verifică recipisele complete și admite dovada sau păstrează diagnosticul.
-    RECEIPT{"Rezultat final?"} -->|lipsește| RERUN["Rulare nouă"]
-    RECEIPT -->|complet| REVIEW["Verificare RAG"]
-    REVIEW -->|dovezi admise| GATE["Regresie acceptată"]
-    REVIEW -->|eșec sau diferență| HOLD["Diagnostic păstrat"]
+    RECEIPT{"Recipisă finală?"} -->|lipsește| RERUN["Rulare nouă"]
+    RECEIPT -->|se verifică| REVIEW["Verificare RAG"]
 ```
 
 <details>
@@ -193,6 +188,8 @@ flowchart LR
 - **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Rulează aceeași colecție din sursa fixată, într-un director nou.
 - **Verificare RAG.** Citește rezultatul original, manifestul sursei și raportul Extent din aceeași rulare.
 - **Regresie acceptată.** Consultă în ghidul de livrare porțile Android și de semnare rămase.
+
+- **Decizia RAG.** O verificare reușită admite dovada de regresie. Un eșec sau o nepotrivire păstrează diagnosticul.
 
 </details>
 
@@ -215,11 +212,8 @@ Pilotul ar sugera pasul următor pentru o rulare eșuată sau întreruptă. Chec
 flowchart LR
     accTitle: Cum ar direcționa LangGraph revizuirea dovezilor?
     accDescr: Verifică întâi dacă există o recipisă finală, apoi compară identitatea dovezilor înainte de a îndruma operatorul către RAG.
-    RECEIPT{"Recipisă finală?"}
-    RECEIPT -->|lipsește| LOGS["Consultă jurnalele"]
-    RECEIPT -->|se verifică| ID{"Dovezile coincid?"}
-    ID -->|diferă| ORIGINAL["Caută originalele"]
-    ID -->|coincide| RAG["Consultă RAG"]
+    ID{"Dovezile coincid?"} -->|coincide| RAG["Consultă RAG"]
+    ID -->|cere revizie| CHECK["Consultă rularea"]
 ```
 
 <details>
@@ -269,10 +263,8 @@ Lansatorul transmite rădăcina originală explicit. Linkurile interne se verifi
 flowchart LR
     accTitle: Octeții runtime-ului calificat
     accDescr: Manifestul confruntă classpath-ul înainte și după planul de teste. Descriptorul identifică runtime-ul executat prin această atestare.
-    BEFORE[Classpath înainte de teste] -->|fixează| MANIFEST[Inventar de octeți]
-    TESTS[Plan JUnit] -->|verifică la final| MANIFEST
-    MANIFEST -->|sigilează| PROOF[Atestare și descriptor]
-    PROOF -->|verifică înainte și după| EXEC[Runtime executat]
+    BEFORE["Înainte de teste"] -->|fixează| PROOF["Atestare"]
+    AFTER["După teste"] -->|verifică| PROOF
 ```
 
 <details>
@@ -280,6 +272,8 @@ flowchart LR
 
 - [Listenerul](../../../atf-tests/src/test/java/atf/rentz/governance/runtime/QualifiedRuntimeListener.java) observă începutul și sfârșitul planului exterior JUnit.
 - Recorderul unei execuții imbricate nu înlocuiește atestarea planului; rezultatul funcțional al testului și stabilitatea binarelor rămân condiții distincte.
+
+- Manifestul leagă classpath-ul observat, iar descriptorul identifică runtime-ul care a fost executat.
 
 </details>
 

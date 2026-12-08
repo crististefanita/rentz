@@ -25,9 +25,8 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 flowchart LR
     accTitle: Când cere o schimbare dovezi de pe platformă?
     accDescr: Ambele căi pornesc de la un rezultat observabil. Adaugă o probă pe platformă când rezultatul depinde de dispozitiv sau de browser.
-    CHANGE["Rezultat observabil"] -->|localizează| OWNER{"Depinde de platformă?"}
-    OWNER -->|se poate izola| HOST["Probe pe gazdă"]
-    OWNER -->|cere platforma| PLATFORM["Probă pe platformă"]
+    OWNER{"Cere platforma?"} -->|se poate izola| HOST["Probe pe gazdă"]
+    OWNER -->|cere rulare reală| PLATFORM["Probă pe platformă"]
 ```
 
 <details>
@@ -91,10 +90,7 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 flowchart LR
     accTitle: De la valorile observate la rezultatul original
     accDescr: Aserțiunea compară valorile observate cu cele așteptate. Runnerul consemnează rezultatul, iar Extent îl poate prezenta în calificare.
-    OBSERVED["Valoare observată"] -->|observat| ASSERTION["Aserțiune"]
-    ORACLE["Valoare așteptată"] -->|așteptat| ASSERTION
-    ASSERTION -->|consemnează verdictul| SOURCE["Rezultat original"]
-    SOURCE -.->|dacă se publică| EXTENT["Extent"]
+    INPUT["Comparație"] -->|consemnează| SOURCE["Rezultat original"]
 ```
 
 <details>
@@ -158,10 +154,8 @@ Ana câștigă 100 în prima mână. În mâna a doua, Alex ia regele de cupă �
 flowchart LR
     accTitle: Un jurnal pentru punctaj și istoric
     accDescr: Ambele adaptoare reiau același jurnal salvat și verifică datele afișate față de aceleași valori așteptate.
-    FIXTURE["Jurnal salvat"] -->|reia| ANDROID["JVM Android"]
-    FIXTURE -->|reia| WEB["JVM Pages"]
-    ANDROID -->|compară| EXPECTED["Rânduri așteptate"]
-    WEB -->|compară| EXPECTED
+    FIXTURE["Jurnal salvat"] -->|alimentează| ANDROID["JVM Android"]
+    FIXTURE -->|alimentează| WEB["JVM Pages"]
 ```
 
 <details>
@@ -169,6 +163,8 @@ flowchart LR
 
 - **Înainte de decontare.** Avansarea prematură păstrează primul rând, iar punctajul mâinii curente rămâne ascuns.
 - **După decontare și reluare.** Ambele adaptoare păstrează aceleași două rânduri, ordinea jucătorilor, punctele cu semn și totalurile. O comandă repetată nu adaugă un rând.
+
+- Ambele adaptoare compară rezultatul cu aceleași rânduri stabilite independent.
 
 </details>
 
@@ -183,10 +179,8 @@ Pentru fiecare masă de trei până la șase jucători, reia un jurnal fix de Re
 flowchart LR
     accTitle: Ordinea sosirii în Rentz și istoricul restaurat
     accDescr: Ultima mutare legală confirmă un premiu pentru fiecare loc. Ambele adaptoare compară detaliile și istoricul restaurat cu aceleași valori așteptate.
-    FIXTURE["Jurnal salvat"] -->|reia| CLOSE["Ultima carte"]
-    CLOSE -->|ordonează| AWARDS["Premii la sosire"]
-    CLOSE -->|înregistrează| HISTORY["Istoric confirmat"]
-    HISTORY -->|restaurează| RESUME["Reluare"]
+    CLOSE["Ultima carte"] -->|ordonează| AWARDS["Premii"]
+    CLOSE -->|înregistrează| HISTORY["Istoric"]
 ```
 
 <details>

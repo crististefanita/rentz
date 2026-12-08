@@ -72,11 +72,8 @@ Verifică împreună commiturile Git în engleză și română. Controlul compar
 flowchart LR
     accTitle: De la ediții la revizia pereche
     accDescr: Compară cele două commituri Git, revizuiește traducerea pe sursă și fixează amprentele rezultate.
-    EN["Commit engleză"] -->|furnizează| COMPARE["Compară contractele"]
-    RO["Commit română"] -->|furnizează| COMPARE
-    COMPARE -->|cere| REVIEW["Revizuiește textul pe sursă"]
-    REVIEW -->|fixează| HASH["Două amprente"]
-    HASH -->|condiționează| CI["Control publicat"]
+    EN["Commit EN"] -->|aduce| REVIEW["Revizie pereche"]
+    RO["Commit RO"] -->|aduce| REVIEW
 ~~~
 
 <details>
@@ -85,6 +82,8 @@ flowchart LR
 - Comparația citește fișierele comise din ambele obiecte Git. Editările locale și rezultatele generate au circuit separat.
 - O schimbare de text poate păstra structura. Amprenta se schimbă și cere o nouă revizie pereche.
 - Snapshoturile edițiilor, feedbackul și ghidurile importate ale bibliotecilor au propriile reguli de validare și retenție.
+
+- Compară structura tehnică și revizuiește sensul traducerii înainte să înregistrezi cele două amprente. Verificarea publicată le recalculează.
 
 </details>
 
