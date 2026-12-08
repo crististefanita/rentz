@@ -26,9 +26,32 @@ Launch the infrastructure tools from PowerShell 7.
 
 ## Allocation and checks
 
-The [allocator](../../../scripts/InfrastructureWorkspaces.psm1) validates category and physical boundaries before creation. It rejects linked roots, locations inside source and locations in system TEMP.
+Git fixes the common root before allocation. Once the physical path is checked, the destination type determines which registry and descriptor apply.
 
-The [live check](../../../scripts/test-infrastructure-governance.ps1) inventories declared directories, descriptors and discovered PowerShell scripts. It separately checks the prohibited legacy build family in system TEMP. Other Windows directories and applications have separate owners.
+```mermaid
+flowchart LR
+    accTitle: Admitting a workspace or artifact destination
+    accDescr: The primary checkout fixes the data root. The physical path is checked before selecting a workspace kind or product collection.
+    GIT["Git common directory"] -->|fixes| ROOT{"Root admitted?"}
+    ROOT -->|no| STOP["Reject destination"]
+    ROOT -->|yes| ROLE{"What is allocated?"}
+    ROLE -->|workspace| WORK["Kind and descriptor"]
+    ROLE -->|artifact| ART["Registered collection"]
+```
+
+<details>
+<summary><strong>Legend — How each destination is checked</strong></summary>
+
+- **Root** — for Git checkouts, `Get-AtfDataRoot` resolves `rentz_back/.imp` from the primary checkout. `RENTZ_DATA_ROOT` can select that root or a descendant, outside source and Windows TEMP.
+- **Physical path** — the allocator checks existing path ancestors and rejects junctions and other reparse points. A registered-looking name gives no authority to traverse a link.
+- **Workspace** — a declared kind produces a `<kind>-<id>` directory and `.atf-workspace.json`. The inventory compares the name, owner, kind and source root against the descriptor.
+- **Artifact** — `Assert-AtfArtifactPath` requires a declared collection under the external root. `infrastructure` has a separate allocator for caches, workspaces and governance.
+
+</details>
+
+[Allocator](../../../scripts/InfrastructureWorkspaces.psm1) · [Infrastructure inventory](../../../scripts/test-infrastructure-governance.ps1)
+
+The live inventory also checks the prohibited legacy build family in system TEMP. Other system directories have separate owners.
 
 | Gate | Behavior |
 |---|---|
@@ -45,24 +68,30 @@ The [live check](../../../scripts/test-infrastructure-governance.ps1) inventorie
 <a id="host-evidence-handoff"></a>
 ## Host evidence for a RAG review
 
-A direct run of Maven, Gradle, PowerShell or the browser produces supporting evidence. Record the source commit and tree, the selection and exit code, and the original files with their SHA-256 digests. The [README](../../../README.md#host-only-verification) records the observed outcome and the external manifest path.
+For review, bind every result to the command, selection and tested source identity. A retry adds its own observation and original files.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: From a source commit to retrievable evidence
-    accDescr: The source identifies the test input, each attempt retains its original output, and the manifest connects results with their artifacts.
-    SOURCE["Source"] -->|identifies| ATTEMPT["Attempt"] -->|produces| PROOF["Evidence"]
+    accTitle: Admitting evidence in a RAG review
+    accDescr: The review identifies the attempt and compares original artifacts. Evidence with uncertain identity remains diagnostic, and verified evidence supports only the claim within its scope.
+    SOURCE["Commit and tree"] -->|identifies| ATTEMPT["Attempt and selection"]
+    ATTEMPT -->|points to originals| CHECK{"Identity confirmed?"}
+    CHECK -->|no| HOLD["Retain diagnosis"]
+    CHECK -->|yes| CLAIM["Support verified claim"]
 ```
 
 <details>
-<summary><strong>Legend — From a source commit to retrievable evidence</strong></summary>
+<summary><strong>Legend — What an attempt can support</strong></summary>
 
-- **Source.** Use the tested commit and tree. The paired editorial commits identify the versions of the guides.
-- **Attempt.** Read the original verdict and its scope. Follow the recovery chain when a process was interrupted or a case was rerun.
-- **Evidence.** Resolve each path against the bundle root and verify its byte length and SHA-256 before citing the result.
+- **Attempt** — retain the log, process exit code, population and results, including failures and interruptions. Match a partial retry to the original XML by suite, class and case.
+- **Identity** — resolve the path against the declared dossier and compare byte count and SHA-256. A missing, changed or differently bound file requires the original or a fresh run.
+- **Claim** — a direct host check supports the selection it exercised. Release gates reread the receipts from the registered workflow and the original Extent reports separately.
 
 </details>
+
+[Qualification and evidence recovery](../verification/ATF_Qualification.md#recovering-qualification) · [Proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review)
+
+The [README](../../../README.md#host-only-verification) records the observed result and the external manifest path.
 
 | Review question | Start with | Confirm against |
 | --- | --- | --- |
@@ -90,23 +119,38 @@ The [documentation policy](../../../config/documentation-policy.json) declares a
 
 ## Script roles and TEMP reads
 
-- Recursive discovery covers PowerShell entry points beyond the producers list and `scripts` directory. Every new script needs a declared role.
-- Generated Maven and Gradle paths and checkout metadata have distinct boundaries. A source package named `target` remains in scope.
-- The inventory rejects links without traversing them.
+The inventory discovers PowerShell files recursively and checks role and syntax before analyzing access to TEMP.
 
-| Declaration | Check |
-|---|---|
-| `producerScripts` | Declared script must exist and be analyzable. Direct TEMP/TMP access, temporary APIs and ambiguous environment names are rejected. |
-| `reviewedTempReaders` | Name the path, role, allowed functions and reason for reading TEMP. Adding a function needs its own review. |
-| Constant environment name | Non-temporary settings are allowed. A loop over a constant list requires non-temporary names and no reassignment of its variable. |
-| Unregistered or missing script | Reject a new entry point without a role or a declaration without source. |
+```mermaid
+flowchart LR
+    accTitle: Admitting a script and a TEMP read
+    accDescr: A discovered script requires a declared role and valid syntax. Identified TEMP reads are admitted only for explicitly reviewed functions.
+    SCRIPT["Discovered script"] -->|checks| ROLE{"Valid role and syntax?"}
+    ROLE -->|no| STOP["Report finding"]
+    ROLE -->|yes| TEMP{"Reads TEMP?"}
+    TEMP -->|no| OK["Pass this check"]
+    TEMP -->|yes or ambiguous| REVIEW{"Reviewed function?"}
+    REVIEW -->|yes| OK
+    REVIEW -->|no| STOP
+```
+
+<details>
+<summary><strong>Legend — What the AST check examines</strong></summary>
+
+- **Role** — producers and reviewed readers have distinct entries. A discovered file without a role, a declaration pointing to a missing file or invalid syntax produces a finding.
+- **Read** — analysis detects `TEMP` and `TMP`, temporary APIs and dynamic environment names it cannot resolve. A loop over constant non-temporary names is accepted if its variable is never reassigned.
+- **Review** — `reviewedTempReaders` fixes path, role, reason and allowed functions. A new function needs its own review scope, and permission to read TEMP gives no allocation rights there.
+
+</details>
+
+Discovery exclusions apply to exact generated roots. A source package named `target` remains in scope, and the inventory reports links without traversing them.
 
 [Fixture controls](../../../atf-tests/tools/test-workspace-governance.ps1) cover omissions, environment APIs, permitted reads, unapproved functions and nested links. The component launcher runs them before Maven. A failure stops execution and retains an external diagnostic.
 
 - **Git fixture.** A nested worktree has a short root within the registered workspace. The fixture separates metadata creation from checkout materialization for the older Windows `GIT_DIR` limit. [Git for Windows](https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html)
 - **Long paths.** Relevant commands set `core.longpaths=true` for their own process. The fixture verifies bytes above 260 characters, the common data root and signing location under a configured artifact boundary.
 
-AST analysis checks declared and recognized forms. Physical destination, ownership and the write-time check also apply. A declared TEMP read does not authorize creating a workspace there.
+The AST check covers declared and recognized forms. Physical destination, ownership and the write-time check also apply.
 
 <a id="curățare-și-probe"></a>
 
@@ -140,33 +184,62 @@ Rerun RAG from the qualified commit with original component, build and native re
 
 ### Maven target inventory
 
-- Supply exact `target` paths, evidence roots, active process commands and Git worktrees. For a registered workspace also give its root through `WorkspaceByTarget`.
-- `KEEP` means a dependency, evidence in the target or incomplete scope. `REVIEW` means the inventory finished without finding a dependency.
-- Recheck paths, references and processes before deletion. Retain the inventory and cleanup result with the run. [Read-only inventory](../../../scripts/BuildRetention.psm1) · [Controls](../../../atf-tests/tools/test-workspace-governance.ps1)
+`Get-RentzBuildRetention` inventories through reads. `REVIEW` hands the target to an operator for review within the scanned scope.
+
+```mermaid
+flowchart LR
+    accTitle: Inventorying a Maven target before review
+    accDescr: Scan the exact target and evidence roots. Retained output, an active reference or an incomplete scan keeps the target.
+    TARGET["Target and scope"] -->|inventories| COMPLETE{"Complete scan?"}
+    COMPLETE -->|no| KEEP["KEEP"]
+    COMPLETE -->|yes| DEP{"Dependency or evidence?"}
+    DEP -->|yes| KEEP
+    DEP -->|no| REVIEW["REVIEW"]
+```
+
+<details>
+<summary><strong>Legend — Why a directory can remain necessary</strong></summary>
+
+- **Inputs** — supply the exact `target` path, evidence roots, process commands and Git worktrees. `WorkspaceByTarget` identifies the enclosing workspace for a target in a staged module.
+- **KEEP** — can indicate XML, Extent, receipts or binaries in the target itself, a reference in evidence, an active process or a worktree. An unreadable or linked evidence file makes the census incomplete.
+- **REVIEW** — no dependency was found in the supplied inputs. The operator rereads paths, processes and references before making a separate cleanup decision.
+
+</details>
+
+[Read-only inventory](../../../scripts/BuildRetention.psm1) · [Independent reference controls](../../../atf-tests/tools/test-workspace-governance.ps1)
+
+Keep the inventory and the outcome of any subsequent cleanup with the run.
 
 <a id="retenția-cache-urilor-și-a-fixture-urilor"></a>
 
 ### Cache and fixture retention
 
-The runtime control groups fixture identity, synthetic output and caches from the same run. An external reference to any path retains the entire group.
+A build cache and a synthetic fixture cache have different contracts. Selecting a Maven cache checks its location, then the run obtains exclusive access before using it.
 
-Files with an APK extension are retained. The download checks use a narrow exception for text fixtures identified by position and a known SHA-256.
+```mermaid
+flowchart LR
+    accTitle: Selecting and reserving the Maven cache
+    accDescr: An explicit cache is checked at its registered path. The default cache needs a completion marker or initial seeding, and a run refuses an already held lock.
+    INPUT{"Explicit cache?"} -->|yes| PATH["Validate directory"]
+    INPUT -->|no| MANAGED["Check cache marker"]
+    PATH -->|supplies path| READY{"Cache ready?"}
+    MANAGED -->|checks state| READY
+    READY -->|no| STOP["Refuse access"]
+    READY -->|yes| LEASE{"Lock available?"}
+    LEASE -->|yes| USE["Use cache"]
+    LEASE -->|no| STOP
+```
 
-| Verdict | Criterion |
-|---|---|
-| `REGENERABLE` | Accepted control receipt, valid descriptor, inventoried files and no references in declared scope. |
-| `KEEP` | Evidence reference, process, worktree, reusable cache, signed binary, linked path or incomplete scan. |
+<details>
+<summary><strong>Legend — What persists after the run</strong></summary>
 
-Supply roots containing receipts, captures, reports and descriptors of active stages. Keep the plan in a separate audit directory.
+- **Explicit** — `-MavenRepository` requires an existing physical directory under `infrastructure/cache`. The normal build cache retains dependencies for later runs.
+- **Default** — if the directory is absent, seed it from the user's Maven repository and write `.atf-j5-cache-ready` after copying. An existing unmarked directory is held for inspection.
+- **Lease** — `.atf-j5-runtime.lock` remains as a file, while exclusive access determines ownership. Closing the handle permits the next run, and eligible synthetic caches use the separate retention plan.
 
-~~~powershell
-.\scripts\run-runtime-retention.ps1 -ControlReceipt $controls -EvidenceRoot $evidenceRoots -PlanFile $plan
-.\scripts\run-runtime-retention.ps1 -Apply -PlanFile $plan -RunRoot $audit -VerifyEvidence $readQualifiedRag
-~~~
+</details>
 
-- The launcher rereads processes, worktrees and dependencies. It compares the receipt hash and inventories before moving files.
-- Quarantine records an explicit mapping. A failed verification restores original locations, with each blocked restore recorded separately.
-- `$readQualifiedRag` rereads the same evidence and returns `$true` after both Extent gates pass. `VERIFIED` allows quarantine retirement. [Release recheck](#verificare-după-curățare) · [Offline tests](../../../atf-tests/tools/test-runtime-retention.ps1)
+[Cache management](../../../scripts/AtfMavenCache.psm1) · [Fixture and cache plan](ATF_Retention.md#planul-pentru-grupul-runtime)
 
 ## Selected delivery dossier
 
