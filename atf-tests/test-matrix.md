@@ -38,11 +38,9 @@ Atât `game-core`, cât și aplicația Android declară niveluri de componentă 
 flowchart LR
     accTitle: Alege dovada pentru granița modificată
     accDescr: O schimbare conduce la o rulare țintită. Adaugă o probă pe platformă dacă riscul depinde de dispozitiv sau de browser.
-    CHANGE["Comportament modificat"] -->|identifică| LEVEL{"Unde se poate observa?"}
-    LEVEL -->|contract pe gazdă| HOST["M / G / W"]
-    LEVEL -->|comportament pe platformă| PLATFORM["A / B"]
-    HOST -->|înregistrează| PROOF["Rezultat original"]
-    PLATFORM -->|înregistrează| PROOF
+    NEED{"Cere platforma?"}
+    NEED -->|se poate izola| HOST["M / G / W"]
+    NEED -->|cere rulare reală| PLATFORM["A / B"]
 ```
 
 <details>
@@ -66,17 +64,16 @@ Fluxul consultativ propus începe după o rulare eșuată sau întreruptă. Powe
 flowchart LR
     accTitle: Revizuirea propusă a unei rulări salvate
     accDescr: Compară identitatea salvată cu dovezile de pe disc, apoi sugerează pasul operatorului susținut de dovezi.
-    START["Rulare salvată"] -->|verifică| ID{"Identitatea dovezilor?"}
-    ID -->|nepotrivire| FIND["Găsește originalul"]
-    ID -->|lipsește recipisa finală| RETRY["Consultă jurnalele"]
-    ID -->|amprentele coincid| RAG["Verifică prin RAG"]
+    CHECK{"Dovezile coincid?"}
+    CHECK -->|coincide| RAG["Consultă RAG"]
+    CHECK -->|cere verificare| REVIEW["Consultă rularea"]
 ```
 
 <details>
 <summary><strong>Legendă — Revizuirea propusă a unei rulări salvate</strong></summary>
 
-- Checkpointul ar păstra commitul, ID-ul rulării și amprentele recipisei și rapoartelor originale. Operatorul ar rezolva nepotrivirile sau ar examina rezultatele parțiale înainte de o nouă rulare.
-- Propunerea ar înregistra acțiunea sugerată, dovezile citate și răspunsul operatorului.
+- **Dovezi incomplete sau diferite.** Consultă jurnalele dacă lipsește recipisa finală. Dacă identitatea nu coincide, găsește documentele originale înainte de a continua.
+- **Dovezi identificate.** Checkpointul ar păstra commitul, ID-ul rulării și amprentele recipisei și rapoartelor. Operatorul consultă RAG pe acele originale.
 
 </details>
 
