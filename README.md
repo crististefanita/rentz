@@ -75,8 +75,8 @@ flowchart LR
 flowchart LR
     accTitle: Ce dovezi precedă publicarea?
     accDescr: Sursa fixată trece prin regresie offline, acceptanță Android nativă și verificările de publicare.
-    HOST["Offline"] -->|precedă| NATIVE["Nativ"]
-    NATIVE -->|susține| RELEASE["Livrare"]
+    HOST["Offline"] -->|furnizează| RELEASE["Livrare"]
+    NATIVE["Nativ"] -->|atestează| RELEASE
 ```
 
 <details>
