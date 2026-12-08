@@ -104,6 +104,22 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 - **Android release path.** 3 complete hands, with Rentz first.
 - **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/delivery/ATF_Release.md)
 
+### Host-only verification
+
+The 8 December 2026 run used commit `e36f6c3`. Original logs, XML and SHA-256 digests are indexed in `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` under the external evidence store.
+
+| Selection | Observed result |
+| --- | --- |
+| Maven | 640/640 recorded cases passed. 69/69 suites passed all reported cases across the initial and recovery runs. |
+| Gradle (Android JVM + game-core) | PASS · 338 tests passed |
+| Web components | PASS · 10173 component checks · 51 viewport contract checks |
+| Static Web build | PASS · 927 Pages component checks · 875 compiled engine checks |
+| PowerShell controls | 6/6 other selections passed. Discovery reported 33/34 checks. The focused retry also reached the parser deadline. |
+| Published APK catalog | PASS · 4 tests passed in an isolated snapshot using the published APK and checksum, verified by digest. |
+| Documentation parity | PASS · 40 guides and four comparator tests |
+
+The evidence supports a future RAG review. Native acceptance and release qualification are outside this run. The release launcher requires a registered ATF checkout. [Qualification guide](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
+
 ## Documentation
 
 [Shared governance](docs/governance/Shared_Governance.md) explains the binary mechanisms, local policy and original native acceptance.
