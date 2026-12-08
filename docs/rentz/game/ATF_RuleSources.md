@@ -35,16 +35,29 @@ Packaged instructions can be read from the identified APK resources. The text de
 
 ## Numeric observations and preset identity
 
-The [numeric inventory](../../../config/rentz-reference-observations.yaml) records each legible value in the publisher's choice and score screenshots. It retains the image URL, observed table and explicit unknowns. Executable profiles have a separate contract.
+Values read from screenshots and values executed by the engine have separate loaders. A visible magnitude keeps its source and table size. An unconfirmed field retains `null`.
 
-| Evidence level | Establishes | Independent verification |
-|---|---|---|
-| Visible numeric label | Magnitude and unit of the labeled contribution. | Classic or Traditional identity when the label is absent. |
-| Awards visible in history | Set of awards assigned at the observed table. | Full order of places tied to finish events. |
-| Statement about doubling | Declared blind-choice contract. | Runtime enforcement for each subgame. |
-| Configured and evaluated profile | Engine behavior at those values. | Equivalence to a publisher preset or another platform. |
+```mermaid
+flowchart LR
+    accTitle: Admitting partial observations and executable scoring
+    accDescr: The catalog checks provenance and retains unknowns. The scoring loader accepts the laboratory profile and provides it to the engine.
+    INPUT["YAML file"] -->|declares| KIND{"Which role?"}
+    KIND -->|observations| CATALOG["RuleCatalog"]
+    CATALOG -->|preserves context| PARTIAL["Partial catalog"]
+    KIND -->|scoring| LOADER["RuleProfiles"]
+    LOADER -->|validates awards| ENGINE["Laboratory profile"]
+```
 
-Simulation establishes behavior only for the selected lab inputs. A screenshot qualifies its visible controls and values. Agreement across platforms on one value leaves the rules to be compared independently.
+<details>
+<summary><strong>Legend — How far the conclusion can go</strong></summary>
+
+- **Partial catalog** — the [observations](../../../config/rentz-reference-observations.yaml) identify the source and four-player table. `RuleCatalog` rejects a named preset, runtime role, different table size and replacement of `null` with `0`.
+- **Observed awards** — the `400` label supports the first-place award at the captured table. The multiset `0, 100, 200, 400` leaves other places unlabeled, and the Whist reward per trick remains unconfirmed.
+- **Laboratory profile** — `RuleProfiles` requires `LABORATORY_ONLY`, `UNCONFIRMED` preset parity and integer magnitudes. The profile supports tests at those values, and confirming an original preset requires separate evidence.
+
+</details>
+
+[Scoring loader](../../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) · [Source and catalog mutation tests](../../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java)
 
 ## Open confirmations
 
