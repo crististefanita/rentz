@@ -258,11 +258,27 @@ flowchart LR
 
 ## Minimum qualification path
 
-1. Run app components through `scripts/test-rentz-android-jvm.ps1` with registered external workspace and cache.
-2. Run `:app:testDebugUnitTest`, `:app:lintDebug` and `:app:assembleUiSanity` in the qualified snapshot. Supply an external `-Prentz.uiEvidence` directory for UI comparisons.
-3. Verify signature, package `ro.rentzlab.app.uisanity`, SHA-256 and source identity. The isolated variant has its own package and receipt.
-4. Run `atf-tests/tools/run-shared-ui-sanity.ps1` with `-BuildQualification` and a fresh `-RunRoot`. The atomic lease precedes ADB. Focused sanity covers one profile and one hand, then restores its state.
-5. Publish evaluated comparisons, native actions, hierarchies and PNGs through `RentzUiIntegrationReport` in the Maven test sources. Verify disclosures and image integrity.
+For the isolated Android route, keep the component snapshot, APK identity and native receipt linked from the beginning.
+
+```mermaid
+flowchart LR
+    accTitle: Admitting the isolated Android build
+    accDescr: The registered snapshot supplies JVM tests, Lint and the isolated APK. Only an admitted build receipt can reach the device runner.
+    SOURCE["Registered component snapshot"] -->|checks and assembles| GATES{"JVM, Lint and identity pass?"}
+    GATES -->|no| HOLD["Retain diagnostics"]
+    GATES -->|yes| RECEIPT["Isolated APK and build receipt"]
+    RECEIPT -->|admits before ADB| NATIVE["Native scenario under lease"]
+    NATIVE -->|retains| RAW["Evaluated comparisons and originals"]
+```
+
+<details>
+<summary><strong>Legend — Read each receipt at its boundary</strong></summary>
+
+- **Components** — use the registered external workspace and cache. Keep `:app:testDebugUnitTest` XML and evaluated comparisons captured through `-Prentz.uiEvidence`.
+- **Isolated binary** — pair `:app:lintDebug` and `:app:assembleUiSanity` with the admitted package, signature, SHA-256 and source inventory. Build and runtime API compatibility have separate evidence.
+- **Native** — pass `-BuildQualification` and a fresh `-RunRoot`, then acquire the device lease. The runner exercises the declared scenario and verifies its cleanup.
+
+</details>
 
 Compile SDK 36 and a recent JDK have different scope from Android 28 runtime API availability. [Java support and desugaring](https://developer.android.com/studio/write/java8-support) explain this boundary. Lint and native acceptance exercise the portable use.
 
@@ -280,15 +296,35 @@ The runner uses scripted selections for a repeatable native path and verifies re
 
 ## Auditing the Extent viewer
 
-- The [focused driver](../../../atf-tests/tools/run-trick-collection-sanity.ps1) plays the last legal move and restores the hand after process stop. Record development fixture exposure before using the emulator.
-- [Frame analysis](../../../atf-tests/tools/analyze-trick-collection.mjs) measures timestamps, card centers and distance from the winner frame. Extent retains the frames and recording hashes.
-- `-CompactScores` checks two-line score fit at 1.5× text and resume after changing language. [Table components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java) check seat values and descriptions at 3–6 players in both languages.
-- `-HelpAwardsOnly` checks navigation and representative awards in EN and RO. [JVM components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) cover the full award matrix and descriptions.
-- `-HistoryDetails` checks the restored journal profile and confirmed finish awards.
-- Spark groups methods by class. Reconcile executed methods and comparison totals separately.
-- Expand steps, assertions and bodies. Verify access to the last row by scrolling the report.
-- Captures link to the viewer. Resolve shared references, compare the PNG with its original, then verify decode, fit and closing the viewer.
-- Offline Chromium can inspect the viewer. Native actions retain their provenance from ADB and UI Automator.
+Start with the run's expected population and the captured originals. The viewer audit checks access to that evidence and leaves the original source of the verdict visible.
+
+```mermaid
+flowchart LR
+    accTitle: Auditing report content against retained evidence
+    accDescr: Reconcile the executed methods and comparison counts, then resolve captured files and verify they remain reachable in the viewer.
+    MANIFEST["Population and original captures"] -->|compares counts| CASES{"Methods and comparisons match?"}
+    CASES -->|no| HOLD["Keep discrepancy for review"]
+    CASES -->|yes| IMAGES{"Referenced images resolve?"}
+    IMAGES -->|no| HOLD
+    IMAGES -->|yes| READ["Expand steps and reach last row"]
+```
+
+<details>
+<summary><strong>Legend — What the viewer check adds</strong></summary>
+
+- **Population** — Spark groups methods by class. Count executed methods and evaluated comparisons separately and inspect the failing values when present.
+- **Captures** — follow shared references back to their original PNG and verify decoding, fit and full dismissal. Expand step, assertion and body disclosures and scroll to the last row.
+- **Source** — Chromium can check the report viewer offline. Device gestures and captures keep the ADB and UI Automator provenance of the original run.
+
+</details>
+
+| Captured scenario | What to read |
+|---|---|
+| Final trick and restart | The [driver](../../../atf-tests/tools/run-trick-collection-sanity.ps1) plays the last legal move. [Frame analysis](../../../atf-tests/tools/analyze-trick-collection.mjs) measures timestamps and card centers against the winner frame. |
+| Compact scores and help | `-CompactScores` covers wrapping and language switching. `-HelpAwardsOnly` covers representative awards, while [JVM score components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) cover the full award matrix. |
+| Restored history details | `-HistoryDetails` binds the saved profile and confirmed awards from the qualified fixture. |
+
+The retained [Android results](ATF_Android.md#observed-android-evidence) and [Web results](../../../atf-ui-browser/README.md#observed-web-evidence) identify the source, layer and population behind each verdict.
 
 <a id="realizări-și-profil-local"></a>
 
@@ -440,16 +476,32 @@ flowchart LR
 
 ### Browser sequence and score adaptation
 
-The shared library owns seat anchors and table measurement. Rentz owns the sequence and game score projection.
+The shared seat anchors define the available center band. The adapter measures the visible table and prepares a replacement while leaving the old frame available.
 
-An empty controls element takes no layout space. Geometry uses the visible table and excludes `data-preparing` trees. Collection movement starts at the card rectangle and ends at the winner's seat.
+```mermaid
+flowchart LR
+    accTitle: Laying out the next browser frame before exposing it
+    accDescr: Common seat placement precedes Rentz sequence measurement. Trick layouts keep their common slots, and prepared frames are excluded from visible geometry checks.
+    MEASURE["Client size and actor clearance"] -->|places seats| KIND{"Rentz sequence?"}
+    KIND -->|yes| BAND["Fit four rows in free band"]
+    KIND -->|no| SLOTS["Use shared trick slots"]
+    BAND -->|refits after placement| FRAME["Expose updated table"]
+    SLOTS -->|provides geometry| FRAME
+```
+
+<details>
+<summary><strong>Legend — What stays stable across a resize</strong></summary>
+
+- **Measurement** — read `clientWidth/clientHeight` before scene scaling. Empty command groups take no layout space and `data-preparing` trees stay outside geometry observations.
+- **Sequence** — the Rentz adapter reapplies the measured band after common placement and on resize. The legal highlight keeps the same engine-selected cards when AutoPlay disables taps.
+- **Tricks** — four seats use the shared cross and other supported tables use the exported rows. Animated copies travel from the original card rectangles to the winner's seat.
+
+</details>
+
+[Live browser adapter](../../../atf-ui-browser/pages/web/rentz-ui.mjs) · [Shared UI controls](../../../atf-ui-browser/pages/verify-shared-ui.mjs)
 
 | Area | Adaptation | Verification |
 |---|---|---|
-| Seats | `RentzCardSpace.profile` provides the shared slots and hand reserve. `BoardSpec` places the center. Only the Rentz sequence uses `fullWidthCardBand` at 3–6 seats. | Compare the pinned AAR and the TeaVM response at the same measurements. |
-| Played faces | Seven trick contracts use common face sizes and slots. Four seats use the cross. Other counts use the exported rows. | Independent reference slots, one or all cards, varied seat indices, font and compact profiles. |
-| Dimensions | Read `clientWidth/clientHeight` before scene scaling. | Use scales below and above one without double scaling. |
-| Delayed measurement | Refit rows after common placement before exposing the table. The panel respects the available band. | Delayed observer, smaller band and subsequent resize at 3–6 seats. |
 | Legal hint | Mark the sequence with a DOM attribute. | Check the outline with and without AutoPlay, including older mobile Chrome. |
 | Mobile browser | Use visible height, including when the address bar is shown. | Viewport mocks and offline Chrome on a device. |
 | Page updates | One content revision identifies imports, worker, styles and font. | Cached page, score-only change, missing dependency and published bytes. |
@@ -497,11 +549,29 @@ Result actions use shared 24/21 unit roles, 50% larger than the base 16/14 roles
 
 ## Menu and history appearance
 
-`RentzGameMenu` uses the common `TableMenuContent.historyFirst` API used by Whist.
+The menu's labels and order come from `RentzGameMenu`. The active projection supplies the data required by each callback.
 
-- Native and Web use the same labels and order; Rentz owns the route contract.
-- Platforms connect callbacks and lifecycle. The shared Whist shell owns the hamburger and `.whist-navigation` panel; Rentz CSS bounds its width at narrow viewports.
-- Components open the initially closed menu, verify panel fit and exercise each route at 280/414/760 px with root text at 16/24 px.
+```mermaid
+flowchart LR
+    accTitle: Resolving history and score actions
+    accDescr: History opens from the current match even before settlement. Live totals and settled hand details use distinct projections.
+    ACTION["Requested score view"] -->|selects| ROOT{"History requested?"}
+    ROOT -->|yes| HISTORY["Show confirmed rows or empty history"]
+    ROOT -->|no| LIVE{"Current total requested?"}
+    LIVE -->|yes| TOTAL["Read live totals by seat"]
+    LIVE -->|no| DETAIL["Use confirmed hand details"]
+```
+
+<details>
+<summary><strong>Legend — Which data each route reads</strong></summary>
+
+- **History** — show confirmed hands in order or an explicit empty history. Keep compact `Δ` and `Σ` in the same player group.
+- **Live totals** — read the active match's running totals. Hand details use a separate confirmed result with the exact contributions and `Δ:` and `Σ:` labels.
+- **Menu** — the shared shell opens and dismisses the menu, and the adapter invokes one local callback. The stop action appears only while AutoPlay is available to stop.
+
+</details>
+
+Components open the initially closed menu, verify the panel fit and exercise every route at 280/414/760 px with root text at 16/24 px.
 
 | Action | Availability |
 |---|---|

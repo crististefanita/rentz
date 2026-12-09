@@ -256,6 +256,36 @@ The [Pages workflow](../.github/workflows/rentz-pages.yml) runs for matching cha
 
 The [main README](../README.md) links to the public game. Keep anonymous checks of the public URL and evidence from a local build or preview tied to their own editions.
 
+<a id="observed-web-evidence"></a>
+
+## Retained Web results
+
+The build's compiled-engine and Chromium checks, the deployed asset receipt and a public restart answer different questions. Select the evidence by the claim being made.
+
+```mermaid
+flowchart LR
+    accTitle: Choosing evidence for browser behavior
+    accDescr: Component results cover the compiled candidate. Published availability takes deployment evidence, and a public resume claim takes a browser interaction.
+    CLAIM["What are we claiming?"] -->|compiled behavior| LOCAL["Read local build and component evidence"]
+    CLAIM -->|public availability| DEPLOY["Read deployed revision"]
+    CLAIM -->|public resume| RESUME["Compare before and after reload"]
+```
+
+<details>
+<summary><strong>Legend — How to keep runs comparable</strong></summary>
+
+- **Local** — retain the exact build revision, component counts and executed browser profiles. The compiled simulation and Chromium component checks each describe their own population.
+- **Deploy** — bind the public manifest to the deployed commit and asset revision. Use the actual served HTML and manifest when checking release of the package.
+- **Resume** — compare the contract, hand, visible cards and totals on the same origin after **Continue game**. A complete mixed-contract run needs both finished contracts and confirmed history.
+
+</details>
+
+| Recorded evidence | Result | Scope |
+|---|---|---|
+| Live-source local build, 9 Dec 2026 | Revision `3a1202bcc26cd2dbcbc1`, 10,173 JVM comparisons, 51 viewport cases, 875 compiled-engine comparisons | Compiled adapter and package checks, including 56 completed trick hands, 96 Chromium menu/history cases and 19 score-action profiles. Counts belong to separate suites. |
+| Public Pages deployment, 9 Dec 2026 | Revision `d39c652476e5f0d2e199` with 25 manifest entries and HTTP 200 | Published package from commit `cfa0f1f`. [GitHub Pages workflow](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
+| Public saved-game resume, 9 Dec 2026 | Hand 2/32, Tricks, same own hand, played cards and running totals | One existing four-seat game reopened through the public UI before and after reload. |
+
 ## Sources
 
 - [Rentz game rules and engine architecture](../rentz-lab-app/game-core/README.md)
@@ -280,11 +310,10 @@ Result actions use the shared 24/21 logical-unit roles, 50% larger than the 16/1
 
 ## Shared menu and history
 
-The test JAR supplies `menu-history-contract.mjs`, and `verify-menu-history.mjs` compares the actual menu and history renderer with the Android adapter's plan from the pinned AAR. Coverage includes Romanian and English, AutoPlay on and off, a confirmed result, 3–6 players, narrow windows and increased text. Titles and tables use normal-weight text, with separators between players that keep each Δ/Σ pair together.
+The shared shell owns the closed-by-default menu, disclosure and history grid. Rentz supplies the localized entries, values and route callbacks.
 
-- The shared Whist shell owns the hamburger control and `.whist-navigation` panel. Rentz projects localized routes and callbacks.
-- The test opens the panel, verifies its fit and checks dismissal and the callback for each route.
-- Browser profiles cover widths of 280, 414 and 760 px with root text at 16 and 24 px.
-- `rentz.css` limits only the shared panel width to fit the viewport at increased font sizes.
-
-The adapters own routes and AI suspension. The [shared contract and native boundaries](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) distinguish component checks from acceptance of a published APK.
+| What the adapter must preserve | Evidence to consult |
+|---|---|
+| Menu placement and dispatch | Open the shell's trigger and check fit, dismissal and one callback for each admissible route. [Chromium checks](pages/verify-menu-history.mjs) |
+| History layout | Keep the regular-weight heading and adjacent `Δ` and `Σ` columns for each player. Compare the shared separator and score actions against the AAR-derived reference. |
+| Route state | History can open while empty, score uses its corresponding projection, and stopping AutoPlay depends on the active state. [Menu decision and native boundaries](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) |

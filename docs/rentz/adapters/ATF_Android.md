@@ -80,19 +80,38 @@ The receipt binds runner, transport and oracle by SHA-256. Offline tests also ch
 
 ## Deliverables and boundaries
 
-- The shared UI sanity check installs the isolated `ro.rentzlab.app.uisanity` variant and checks menu, profile, languages, one hand, history and restart. [Launcher](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Integration protocol](ATF_UiIntegration.md)
-- `-SeatExtremes` runs separately with 3, 5 and 6 seats. It compares seat frames at selection and after the first legal tap in Rentz and Tricks at 720 × 1280, 360 dpi and 1.5 font scale. Native captures in Extent show the active-seat marker and sequence fit.
-- `-TableEndings` plays one Rentz hand at 3, 5 and 6 seats on the same compact profile. It reconciles the monotonic actor log with one confirmed command per frame. Captures show play, the confirmed score and the reopened terminal board.
-- `-TableEndings -ShortTables` uses 720 × 1040, 360 dpi and 1.5 font scale. It measures the finish frame and first Rentz score, then the collection of the first trick by the winner calculated from public cards. It checks seats, hand, continuation and sequence against the actual Android space.
-- The index check uses only the visible area up to the next played card. It compares card identities with the public board and measures visible pixels for rank and suit in the actual PNG. [Verification levels](../verification/ATF_TestingStrategy.md#alegerea-probelor-android)
-- **Android release path.** 3 complete hands, with Rentz first.
+Choose the device scenario by the observation it must establish. The executed package, display profile and checkpoint population define the reach of the receipt.
 
-- `-ConsecutiveSubgames` plays the path within the same game. Captures compare seat frames at every hand boundary. The audit checks the grid, history after restart and an independent journal replay. Extent embeds native screenshots. Components cover 3–6 seats. The release check uses four seats on the compact profile.
-- `-HistoryOnly` checks empty history and loads a 48-hand journal produced by components. Gestures traverse the full width of the final column and then reach the last hand. The check verifies alignment and preserved revision. Android qualifies gestures and display on the executed profile. The component run owns the recorded games. [History contract](ATF_UiIntegration.md#istoricul-adaptiv-rentz)
-- `-HistoryOnly -HistoryMatrix` uses 1.5 font scale at 360 dpi. It reduces the height of the open dialog, verifies the scroll container change and restores the original window height. The launcher saves and restores emulator dimensions, density and font within the same lease. [Launcher](../../../atf-tests/tools/run-shared-ui-sanity.ps1)
-- For an Android System UI dialog, the runner permits up to two **Wait** actions identified through the system hierarchy. Each action retains its screenshot and hierarchy. A fresh observation is required before evaluating the application. A persistent dialog stops the run with `ANDROID_SYSTEM_UI_ANR` and the captured evidence.
-- On a sharing conflict the lease retries for up to four seconds. Release checks the lease identifier and device under the same exclusive lock. Cleanup errors retain their own diagnostics.
-- `-HistoryOnly -HistoryDetails` opens two restored hands, checks score details and returns to the grid. The build receipt binds the qualified journal to its fixture by SHA-256. The check verifies the recorded profile and awards. [Hand detail contract](ATF_UiIntegration.md#detaliul-unei-mâini)
+```mermaid
+flowchart LR
+    accTitle: Choosing a focused Android scenario
+    accDescr: A history question uses a qualified fixture. For active play, a release claim needs consecutive hands, while a targeted gesture or layout uses its focused scenario.
+    QUESTION["Observation to prove"] -->|classifies| HISTORY{"Restored history?"}
+    HISTORY -->|yes| FIXTURE["Qualified history fixture"]
+    HISTORY -->|no| RELEASE{"Release journey?"}
+    RELEASE -->|yes| THREE["Three consecutive hands"]
+    RELEASE -->|no| FOCUS["Focused native scope"]
+```
+
+<details>
+<summary><strong>Legend — What each route can establish</strong></summary>
+
+- **History** — `-HistoryOnly` binds a six-seat, 48-hand fixture and its journal by hash. Swipes and detail checks qualify the grid, while the component run owns the journal's games.
+- **Release** — `-ConsecutiveSubgames` completes Rentz and two distinct standard contracts in one four-seat match. Replay checks totals, history and the confirmed revision before and after restart.
+- **Focused scope** — choose the narrow scenario for the observed gesture or window. Admission verifies the isolated package and option combination before ADB.
+
+</details>
+
+| Scope | Observed behavior |
+|---|---|
+| Default, optionally `-CompactScores` | One hand, menu, name, languages, history and restart. The compact continuation checks two-line score fit at 1.5× text and language switching. |
+| `-SeatExtremes` | At 3, 5 and 6 seats, compare selection, active-seat label and first legal tap in Rentz and Tricks. Use 720 × 1280, 360 dpi and text scale 1.5. |
+| `-TableEndings`, optionally `-ShortTables` | At 3, 5 and 6 seats, compare automatic frames, command revisions, arrival and score. The PNG measures the card index up to the next overlapping card. The 720 × 1040 profile also checks first-trick collection by the winner calculated from public cards. |
+| `-RentzCardMarksOnly` | Check legal outlines and accessible actions through manual play, delegation and pass. |
+| `-HistoryOnly` with `-HistoryMatrix` or `-HistoryDetails` | Traverse both axes to the last player and hand. The matrix resizes an open dialog between 720 × 1280 and 720 × 740 at 360 dpi and font 1.5. Details checks restored awards and profile. |
+| `-HelpAwardsOnly` | Validate bilingual help and representative awards without starting a game. No deal exposure is recorded. |
+
+[Native launcher](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Integration protocol](ATF_UiIntegration.md) · [History layout](ATF_UiIntegration.md#istoricul-adaptiv-rentz)
 
 ### UI command deadlines
 
@@ -109,16 +128,43 @@ An ADB hierarchy command has a 45-second deadline. Waiting for a visible `Tap` a
 - External decisions require the active seat's observation. The JVM check verifies the choice and legal card. The CLI exercises the JSON and Unicode contracts. [Decision test](../../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlowTest.java)
 - The current path uses scripted choices for reproducibility. The [Java oracle](../../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlow.java) reconciles the public projection after independently replaying the journal.
 
-| Deliverable or boundary | Contract |
-|---|---|
-| Maven compilation | The adapter belongs to the test source set. Use its compiled class from the qualified build. |
-| [UI publisher](../../../atf-tests/src/test/java/atf/rentz/android/reporting/RentzUiIntegrationReport.java) | Capture component comparisons when evaluated. Native steps include measured actions, assertions, the original PNG and inline hierarchy. The generic UI label retains the Android driver's ownership. |
-| `native-runtime.json` descriptor | Fully qualified class name, explicit classpath, source identity and compiled class identity. The launcher verifies the descriptor and keeps the qualified snapshot. |
-| [Lifecycle](../game/ATF_Lifecycle.md) | Checkpoint, ownership and background computation. JVM checks precede native calibration for pause, relaunch and filesystem errors. |
-| Qualification | CLI compilation and tests qualify the CLI. Device execution needs native evidence. |
-| External evidence | Evaluated comparisons, actions, original captures and binary identity. |
-| Population | One deal covers its own subgame, display and application. A full match, all resolutions and reference fidelity each need separate evidence. |
-| Failure | Retain the evidence and failing verdict. |
-| Close | Release only the owned token. Other owners and products retain their data. |
+The UI action drives the app. A separate observer reads the actor revision, and the audit reads the private journal to reconstruct the same outcome.
+
+```mermaid
+flowchart LR
+    accTitle: Closing a native execution with traceable evidence
+    accDescr: A fresh frame and evaluated comparisons are retained with the result. The final verdict also requires the declared checkpoint population and successful cleanup.
+    CAPTURE["Admitted checkpoint and evaluated comparisons"] -->|binds| RESULT["Raw UI result"]
+    RESULT -->|checks population and cleanup| CLOSE{"Closeout complete?"}
+    CLOSE -->|no| FAIL["Retain the failure"]
+    CLOSE -->|yes| PUBLISH["Publish the retained inputs with Extent"]
+    FAIL -->|with checkpoints| PUBLISH
+```
+
+<details>
+<summary><strong>Legend — How to read the native receipt</strong></summary>
+
+- **Runtime** — `native-runtime.json` pins the class name, explicit classpath, source and compiled identity of the Maven test adapter. Run the CLI from those qualified bytes.
+- **Evidence** — retain expected and observed values, actions, original PNG, hierarchy and applicable journal hashes. The reporter consumes evaluated comparisons and verifies native exposure evidence.
+- **Closeout** — check the required comparison population, protected package and display restoration, and ownership of the released token. The final receipt keeps cleanup diagnostics and binds the generated report by hash.
+
+</details>
+
+Runs that play a game or load a fixture require a qualified `ComponentRun`. The current runner records exposure in an isolated ledger copy and checks the shared ledger on the declared release and focused journeys. [Qualified oracle](../../../atf-tests/src/test/java/atf/rentz/android/RentzNativeFlow.java) · [Native Extent publisher](../../../atf-tests/src/test/java/atf/rentz/android/reporting/RentzUiIntegrationReport.java) · [Transfer and exposure](../delivery/ATF_Transfer.md#data-transfer-boundaries)
 
 The journal identifies the rules version separately from the numeric profile and player policy. A known legacy format can resume only if every command remains valid. An incompatible choice stops restoration and preserves the original file.
+
+<a id="observed-android-evidence"></a>
+
+## Retained Android results
+
+The retained host results support specific parts of the Android contract. Every row below refers to an existing run, with its own population.
+
+| Evidence already retained | Recorded outcome | What it covers |
+|---|---|---|
+| Android release `0.35.0`, source `f75a6c3` | 185 Android JVM tests passed. Native acceptance passed for Rentz, Tricks and Whist with 101 audited transitions and 37 PNGs. | Four seats, API 28, 720 × 1280, 360 dpi, font 1.5. The receipt records preserved state, restored display and release of the reservation. [Published manifest](../../../release/0.35.0/release-validation.json) |
+| Filtered Android JVM, 8 Dec 2026 | 60 tests in 9 suites, zero failures, errors or skips | Lifecycle, storage, achievements and scoring through an isolated Gradle build. The standard launcher refused the live checkout inventory, so the recorded pass belongs to the filtered isolated run. |
+| Android JVM and oracle, 9 Dec 2026 | 13 presentation and input-permit tests, 4 native-flow contract tests, 112 simulated selector comparisons | Frame, timing, selector and audit contracts on the host. Simulated frames represent inputs to the oracle. |
+| Session and profile, 9 Dec 2026 | 50 lifecycle and persistence tests, 30 profile, achievements and ranking tests | Ownership, checkpoint restore, credit and profile behavior. The two test populations can overlap with earlier filtered tests. |
+
+The newer host results qualify their own source and selections. Device coverage follows the APK and display profile in the corresponding native receipt. [Testing levels](../verification/ATF_TestingStrategy.md#alegerea-probelor-android) · [Web evidence](../../../atf-ui-browser/README.md#observed-web-evidence)

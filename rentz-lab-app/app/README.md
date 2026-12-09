@@ -64,16 +64,33 @@ flowchart LR
 <a id="contractul-documentului-salvat"></a>
 ## Saved document contract
 
-Android and the JVM use the same [strict JsonReader](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html) to decide whether to accept input. `org.json` holds validated values and handles serialization. The [build](build.gradle) declares the dependency version.
+Android and the JVM use the same [strict JsonReader](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html). `org.json` holds validated values and handles serialization. The [build](build.gradle) declares the dependency.
 
-| Boundary | Contract |
-|---|---|
-| Document | Accept one complete object within the reader's explicit nesting limit. Reject duplicate keys, comments, permissive syntax and trailing content. |
-| Numbers | Require exact decimal integer tokens. Reject fractions, exponents and numeric strings. The seed supports the entire `long` range. Each `int` field has its own limit. |
-| Shape | Declare required and optional fields. Require actual strings and booleans. Reject unknown fields. |
-| Commands | Check the seat, integer rank and action-specific payload. The engine then verifies each replayed command against its rules. |
-| Compatibility | An older save can omit `rules`. Its scoring profile must match the logged rules, and replay preserves that profile's awards. |
-| Rejection | The codec reports the error without writing to disk or changing the input. The persistence owner retains the incompatible save. |
+The reader validates the checkpoint before passing commands to the game. A failure leaves the existing file available for diagnosis.
+
+```mermaid
+flowchart LR
+    accTitle: Decoding a saved Android session
+    accDescr: A single strict document must have a supported shape and identity. Commands must then replay legally before the checkpoint is returned.
+    FILE["Private session.json"] -->|parses| DOC{"Strict shape and supported identity?"}
+    DOC -->|no| REFUSE["Report error and preserve bytes"]
+    DOC -->|yes| REPLAY{"Commands replay legally?"}
+    REPLAY -->|no| REFUSE
+    REPLAY -->|yes| RESUME["Return the validated checkpoint"]
+```
+
+<details>
+<summary><strong>Legend — What the two validation gates inspect</strong></summary>
+
+- **Document** — strict `JsonReader` requires one object and enforces the nesting limit of 16. Duplicate or unexpected fields, lenient syntax, trailing content and inexact integer tokens fail admission.
+- **Identity** — distinguish schema, rule version, numeric profile and policy. Supported omissions get legacy defaults, with a matching rule and profile.
+- **Replay** — check seat, card, action payload and play legality. Optional achievement marks are validated before the checkpoint is returned.
+
+</details>
+
+The seed supports the entire `long` range. Each `int` field has its own bounds. The reader rejects fractions, exponents and numeric strings.
+
+An omitted `rules` field uses the supported legacy rule identity. Replay preserves the awards of the matching scoring profile. [Session codec](src/main/java/ro/rentzlab/app/SessionJson.java) · [Validation controls](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · [Retained native and host evidence](../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 <a id="verificare"></a>
 ## Verification
