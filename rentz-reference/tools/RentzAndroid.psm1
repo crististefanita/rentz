@@ -107,7 +107,13 @@ function Invoke-RentzAdb {
     $info.RedirectStandardError = $true
     $info.StandardOutputEncoding = [Text.UTF8Encoding]::new($false)
     $info.StandardErrorEncoding = [Text.UTF8Encoding]::new($false)
-    $info.Environment['ADB_SERVER_SOCKET'] = 'tcp:192.168.56.1:5038'
+    $serverSocket = $env:RENTZ_ADB_SERVER_SOCKET
+    if (!$serverSocket) { $serverSocket = 'tcp:192.168.56.1:5038' }
+    # Both addresses reach the host bridge that owns the shared emulator lease.
+    if ($serverSocket -cnotin @('tcp:192.168.56.1:5038','tcp:10.0.2.2:5038')) {
+        throw 'ANDROID-BRIDGE: unsupported Rentz ADB server socket.'
+    }
+    $info.Environment['ADB_SERVER_SOCKET'] = $serverSocket
     foreach ($argument in @('-s',$own.serial) + $Arguments) { $info.ArgumentList.Add($argument) }
     $extension = if ($Binary) { 'bin' } else { 'txt' }
     $outputFile = Join-Path $RunRoot "$Label.$extension"

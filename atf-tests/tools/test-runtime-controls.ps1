@@ -63,6 +63,23 @@ Case 'UTF8 is explicit on both redirected process streams' {
     Require ($r.Output-eq'Salut ș ț') 'Unicode output was altered'
     Require ($p.StartInfo.StandardOutputEncoding.WebName-eq'utf-8'-and$p.StartInfo.StandardErrorEncoding.WebName-eq'utf-8') 'Process encoding depends on host code page'
 }
+Case 'ADB uses the leased serial through either host bridge route' {
+    $saved=$env:RENTZ_ADB_SERVER_SOCKET
+    try {
+        $env:RENTZ_ADB_SERVER_SOCKET=$null
+        $c=Context 'default-bridge';$p=Fake;Command $c $p|Out-Null
+        Require ($p.StartInfo.Environment['ADB_SERVER_SOCKET'] -ceq 'tcp:192.168.56.1:5038') 'Default host bridge changed'
+        $env:RENTZ_ADB_SERVER_SOCKET='tcp:10.0.2.2:5038'
+        $c=Context 'nat-bridge';$p=Fake;Command $c $p|Out-Null
+        Require ($p.StartInfo.Environment['ADB_SERVER_SOCKET'] -ceq 'tcp:10.0.2.2:5038') 'NAT route was ignored'
+        Require (($p.StartInfo.ArgumentList -join ' ') -ceq '-s offline-fixture offline-only') 'NAT route changed the leased device selection'
+        $env:RENTZ_ADB_SERVER_SOCKET='tcp:127.0.0.1:5037'
+        $c=Context 'other-bridge';$p=Fake;$denied=$false
+        try {Command $c $p|Out-Null} catch {$denied=$_.Exception.Message -match 'ANDROID-BRIDGE'}
+        Require ($denied -and $p.Started -eq 0) 'A different ADB server started a process'
+        $p.Dispose()
+    } finally {$env:RENTZ_ADB_SERVER_SOCKET=$saved}
+}
 Case 'Changed resource owner invalidates an in-flight result' {
     $c=Context 'changed-owner';$p=Fake;$p.LeaseToChange=$c.lease;$failed=$false
     try{Command $c $p|Out-Null}catch{$failed=$_.Exception.Message-match'ANDROID-LEASE'}
