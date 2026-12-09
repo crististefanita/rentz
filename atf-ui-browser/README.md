@@ -4,6 +4,8 @@
 
 GitHub Pages runs Rentz in a local worker. The shared shell sends revision-bound actions; the adapter returns a public projection and a separate local persistence record.
 
+[Adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence) · [Retained local and Pages results](#observed-web-evidence)
+
 ```mermaid
 flowchart LR
     accTitle: Processing a revision-bound page command locally

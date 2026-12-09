@@ -11,6 +11,8 @@ The [UI library](../../docs/rentz/adapters/ATF_UiIntegration.md) supplies the me
 - At the table, **Auto play** (`Joc automat`) delegates your seat to the AI for the current hand. You can turn it off at any time. You regain control when the hand is scored or the app resumes. [Delegating a seat](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
 - **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/adapters/ATF_AchievementsProfile.md)
 
+**Verification.** Use the [native acceptance guide](../../docs/rentz/adapters/ATF_Android.md) for gestures, rendering and device restart. Use the [adapter evidence index](../../docs/rentz/adapters/README.md#rag-evidence) to locate the retained Android JVM and native results for RAG review.
+
 <a id="responsabilități"></a>
 ## Responsibilities
 

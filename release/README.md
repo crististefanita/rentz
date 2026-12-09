@@ -19,4 +19,6 @@ Use the manifest to resolve an original report. Combine `qualification.evidenceR
 
 Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the latest qualified edition. Historical tags and evidence have separate retention.
 
+For Android and Web behavior, start from the [adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence). The versioned manifest remains the source for this edition. The index leads to separate host, local Web and public Pages records for RAG review.
+
 [Delivery process](../docs/rentz/delivery/ATF_Release.md) · [Component qualification](../docs/rentz/verification/ATF_Qualification.md)

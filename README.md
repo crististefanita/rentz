@@ -98,6 +98,16 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 - **Android release path.** 3 complete hands, with Rentz first.
 - **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/delivery/ATF_Release.md)
 
+<a id="android-web-evidence"></a>
+
+### Android and Web evidence for RAG
+
+For Android, the versioned 0.35.0 manifest records native four-seat acceptance, while the retained host runs cover JVM behavior such as session restore and profile state. [Android results](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
+
+For Web, the retained build and Chromium checks describe a local revision. The Pages record identifies the deployed revision and the observed resume after reload. [Web results](atf-ui-browser/README.md#observed-web-evidence)
+
+Use the [adapter evidence index](docs/rentz/adapters/README.md#rag-evidence) to follow a claim from the live code to its guide, source or artifact identity and archived result. For release qualification, use the originals required by the [release process](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
+
 <a id="host-only-verification"></a>
 ### Host-only verification
 

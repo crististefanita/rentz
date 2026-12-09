@@ -9,7 +9,7 @@ Rentz combines trick-taking contracts with suit sequences. The engine defines ea
 | Area | Responsibility |
 |---|---|
 | [Game rules and engine](game/README.md) | Rules, scoring, state, session and offline policies. |
-| [Android and Web adapters](adapters/README.md) | Android evidence and the shared card-table boundary. |
+| [Android and Web adapters](adapters/README.md) | Session restore, shared presentation, and the paths from live code to [retained evidence](adapters/README.md#rag-evidence). |
 | [Verification and governance](verification/README.md) | Test selection, exact selectors, components, documentation and qualifying evidence. |
 | [Delivery and retention](delivery/README.md) | Release, workspaces, archival commitments and guidance for consumers. |
 

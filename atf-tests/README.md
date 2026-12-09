@@ -42,6 +42,8 @@ flowchart LR
 
 The [component launcher](../scripts/run-rentz-components.ps1) runs an isolated copy and retains external XML and HTML. These results cover the modeled Rentz rules. Graphics, expert-level play and equivalence with the reference game each have a separate qualification.
 
+**Android and Web evidence.** Follow the [adapter routes](../docs/rentz/adapters/README.md#adapter-routes) from a source change to its test. The [RAG evidence index](../docs/rentz/adapters/README.md#rag-evidence) identifies the retained selection and artifact for each observation.
+
 ## Offline arena
 
 The [arena launcher](tools/run-arena.ps1) reuses the compiled snapshot and classpath from a passing component run. The evaluated source stays pinned to that run. The arena runs on the CPU.
