@@ -280,6 +280,23 @@ Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încr
 
 Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea curentă citind fișierele de pe disc. Pentru un original recuperat, colectează într-un dosar nou și transmite cheia din manifest și calea fișierului prin `-Recovered`. [Utilitarul de audit](../../../scripts/Test-RentzReleaseDossier.ps1)
 
+<a id="live-checkout-closeout"></a>
+
+### Închiderea livrării în checkout-ul live
+
+```mermaid
+flowchart LR
+    accTitle: Finalizarea unei ediții Rentz publicate
+    accDescr: Checkout-ul live urmează origin/main, depozitul extern păstrează pachetul verificat, iar dosarul portabil păstrează dovezile auditului.
+    ORIGIN["origin/main"] --> MAIN["Main live · fast-forward"]
+    MAIN --> APK["APK și checksum · depozit extern"]
+    APK --> DOSSIER["Dosar portabil · PASS"]
+```
+
+1. Rulează fetch de la `origin` în checkout-ul live și adu ramura curată `main` la `origin/main` cu `git merge --ff-only origin/main`. Păstrează editările și staging-ul de build în spațiul de dezvoltare alocat.
+2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.
+3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
+
 ## Publicare și descărcare
 
 Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate. Operatorul actualizează catalogul și linkul din README după ce ambele descărcări sunt confruntate cu binarul semnat.

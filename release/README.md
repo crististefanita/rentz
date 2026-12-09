@@ -15,7 +15,7 @@ Catalogul arată ultima ediție calificată și starea reală a descărcării. R
 | Manifest | Commitul sursă, semnătura, inventarul, dimensiunile și hash-urile. | [Manifestul ediției](0.36.0/release-validation.json) |
 | Extent și receipt-uri originale | Regresia componentelor, acceptanța nativă, buildul și descărcarea verificată. | [Indexul dovezilor](0.36.0/reports/README.md) |
 
-- Pentru un raport original, combină rădăcina din `qualification.evidenceRoot` cu valoarea `path` a dovezii din `qualification.evidence`, în manifest. Cheile `componentExtent` și `nativeExtent` indică cele două rapoarte HTML. Compară dimensiunea și SHA-256 înainte să îl folosești într-un audit.
+- Manifestul consemnează locația inițială în `qualification.evidenceRoot`. Dosarul portabil păstrează sub `originals/` fiecare cale din `qualification.evidence`. Cheile `componentExtent` și `nativeExtent` indică rapoartele HTML. Compară dimensiunea și SHA-256 înainte să îl folosești într-un audit. [Checkout-ul live și verificarea offline](../docs/rentz/delivery/ATF_Release.md#live-checkout-closeout)
 - Catalogul surselor păstrează numai ultima ediție calificată; tagurile istorice și dovezile de audit sunt arhivate separat.
 - Pentru comportamentul Android și Web, pornește de la [indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence). Manifestul versionat rămâne sursa pentru această ediție. Indexul trimite la dovezile distincte pentru host, Web local și Pages public, folosite la revizuirea RAG.
 - [Fișa de recuperare Android 0.35.0](../docs/rentz/adapters/README.md#native-original-recovery) consemnează amprentele SHA-256 așteptate și rezultatul căutării în arhive pentru recipisa nativă și raportul Extent.
