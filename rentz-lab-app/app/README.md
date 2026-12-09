@@ -7,7 +7,7 @@ Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu tr
 [Nucleul UI](../../docs/rentz/adapters/ATF_UiIntegration.md) este consumat în configurația live: meniu, editor de nume, temă, chenare, geometrie, mână și depuneri. [Atlasul prezentării](src/main/java/ro/rentzlab/app/ui/README.md) delimitează adaptoarele Rentz, iar [feedback-ul](../../docs/feedback/ATF_Rentz_UI_ToDo.md) păstrează diferențele încă necalificate.
 
 - Pe masă, bifa **Joc automat** îi dă AI-ului locul tău pentru mâna curentă. Debifezi oricând, iar controlul revine automat la tine la scor sau la revenirea în aplicație. [Contractul delegării](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
-- **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
+- **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/adapters/ATF_AchievementsProfile.md)
 
 ## Responsabilități
 

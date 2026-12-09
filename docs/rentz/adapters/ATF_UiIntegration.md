@@ -270,23 +270,10 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 
 ## Realizări și profil local
 
-- Meniul **Realizări** prezintă rezultatele confirmate la masă, grupate în trei niveluri. Ordinea recomandă un traseu, iar fiecare obiectiv avansează independent.
-- După salvarea punctajului, un panou temporar sub antet grupează realizările avansate în mâna respectivă. Când apar deblocări și progres parțial, afișează câte un rând din fiecare și numărul celorlalte actualizări. La ultima mână include obiectivele confirmate la clasamentul final.
-- Panoul se închide automat sau prin butonul de închidere. Reafișarea punctajului și reluarea unei partide salvate păstrează progresul fără repetarea notificării.
-- Recomandarea ține cont de numărul de jucători și de dificultatea partidei curente, inclusiv înainte de prima mână. Obiectivele care cer altă configurație rămân vizibile cu regula lor. Filtrul după contract afișează tacticile contractului și obiectivele de varietate sau de scor la care contribuie.
-- **Antrenament** păstrează 800 de obiective și filtrele lor. Catalogul include 500 de obiective Ușor, 200 Mediu și 100 Greu. Identificatorii și dovezile deja salvate rămân valabile când se schimbă ecranul din care sunt accesate.
-- Profilul salvează o identitate aleatorie și fusul orar ales la creare. Numele afișat se poate schimba separat. Sincronizarea între dispozitive și comutarea între profiluri rămân în plan.
-- Progresul se confirmă la închiderea mâinii și se scrie atomic împreună cu partida. Jocul manual, delegarea și pasul obligatoriu au surse distincte. Jurnalele vechi păstrează creditul confirmat, iar obiectivele adăugate încep să numere de la următoarea mână confirmată.
-- Obiectivele pe zile folosesc fusul salvat și cer o distribuire distinctă pentru fiecare zi numărată. Ora provine din dispozitiv.
-- Căutarea recunoaște titlul și regula în română sau engleză, inclusiv când lipsesc diacriticele. Filtrele se combină și păstrează ordinea de învățare. Rândurile spun explicit dacă obiectivul este blocat, în progres sau deblocat.
-- Dialogul de filtre aparține cadrului Android care l-a deschis. Reconstrucția sau suspendarea închide dialogul și invalidează Apply și Reset deja livrate în coadă. Ultima selecție aplicată rămâne în starea ecranului.
-- Ecranul folosește verdele tablei și paleta locurilor la masă. Cartonașele deblocate au fundal crem și text de stare, iar bara din antet arată progresul total.
-- Lista virtualizată, fereastra de detaliu și panoul de progres sunt randate de `card-table-ui`. Rentz furnizează ordinea, textele, eligibilitatea, filtrele și datele deja confirmate.
-- Detaliul folosește aceeași evaluare ca acordarea creditului. El arată criteriul, tipul dovezii și ce a lipsit din ultima mână a partidei curente. O mână eligibilă poate avea deja credit dacă dovada a mai fost înregistrată.
-- Clasările din Realizări folosesc rezultatul terminal Rentz. Egalitățile păstrează locul comun. O partidă integral manuală cere decizii manuale confirmate de la început și permite pasul automat obligatoriu.
-- Testele cu mâini simulate verifică ordinea, pragurile, proveniența și reluarea. Partidele offline verifică disponibilitatea obiectivelor pe loturi separate. Rularea nativă are puncte distincte pentru Realizări și Antrenament.
+Profilul local și jurnalul mâinii acceptate stabilesc progresul afișat după punctaj. Android separă Realizări și Antrenament. Browserul prezintă aceleași reguli prin catalogul combinat.
 
-[Catalogul executabil](../../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Planul calibrării](../../../rentz-lab-app/config/rentz-achievement-calibration.yaml) · [Componentele Realizări](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) · [Extinderi și acceptanță](../../feedback/ATF_Rentz_Achievements_ToDo.md)
+Ghidul explică persistența profilului, dovezile manuale și delegate, creditarea repetată, filtrele și notificarea afișată după salvarea reușită a checkpoint-ului. [Realizări și profil local](ATF_AchievementsProfile.md)
+
 
 ## Clasamentul final
 
