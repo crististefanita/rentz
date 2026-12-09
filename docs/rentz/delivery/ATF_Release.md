@@ -150,13 +150,14 @@ The runner holds the same lease through preparation, execution and restore. Phas
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Android lease and recovery
     accDescr: One owner keeps the lease through preparation, testing and restore. Incomplete restoration returns to recovery with the same owner.
     state "Recovery" as RECOVERY
     [*] --> PREPARE: exclusive lease
     PREPARE --> TEST: backup verified before uninstall
     TEST --> RESTORE: test passes or fails
-    RESTORE --> [*]: data and display verified, owned lease released
+    RESTORE --> [*]: verified and released
     RESTORE --> RECOVERY: restoration incomplete
     RECOVERY --> RESTORE: same owner and intact backup
 ```
@@ -258,10 +259,11 @@ Use the manifest from the published Git revision and keep its SHA-256 independen
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
+    direction LR
     accTitle: What the portable dossier can prove
     accDescr: Verify the manifest digest, then the APK, checksum and originals. Missing originals and integrity failures have different outcomes.
     state "Verify the manifest" as MANIFEST
-    state "Check APK, checksum and originals" as FILES
+    state "Check archive" as FILES
     state "Integrity error" as ERROR
     state "INCOMPLETE · exit 2" as INCOMPLETE
     state "PASS · exit 0" as PASS

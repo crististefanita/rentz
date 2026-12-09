@@ -85,17 +85,18 @@ The proposed review starts from a final regression receipt, including a failure 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
+    direction LR
     accTitle: Proposed review of matching, missing or different originals
     accDescr: The proposed review pins the final receipt. It pauses for missing originals, blocks on a digest mismatch and presents verified evidence to the operator.
-    state "Final regression receipt" as RECEIPT
-    state "Compare original digests" as CHECK
+    state "Final receipt" as RECEIPT
+    state "Check digests" as CHECK
     state "Ask for missing original" as WAIT
     state "Record mismatch" as BLOCK
     state "Propose a next step" as ADVICE
     state "Operator decision" as OPERATOR
     RECEIPT --> CHECK: pins run identity
     CHECK --> WAIT: original missing
-    WAIT --> CHECK: same run after recovery
+    WAIT --> CHECK: same run
     CHECK --> BLOCK: digest differs
     CHECK --> ADVICE: originals match
     ADVICE --> OPERATOR: records decision

@@ -50,6 +50,7 @@ $cases = @(
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: What a focused JVM receipt proves
     accDescr: The launcher runs Maven from an archived commit, checks the original Surefire XML and records its evidence in the receipt.
     state "Source pinned" as GIT

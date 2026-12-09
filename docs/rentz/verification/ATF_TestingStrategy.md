@@ -293,6 +293,7 @@ At six seats, Totals follows a confirmed Whist hand. That case checks both histo
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: From the closing card to restored history
     accDescr: Both adapters open the same saved prefix. Early advance leaves it unchanged. The final legal card adds one row, and resuming preserves all confirmed rows.
     state "Saved" as PENDING
@@ -333,6 +334,7 @@ Android JVM stops at the chooser’s turn. Pages runs the bot choice before retu
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Resume on either side of the final chooser
     accDescr: Open a confirmed hand and advance once. The last bot chooses after the penultimate settlement, and the player chooses after the final settlement in the rotation. Reopening preserves history, and rejected commands leave the new hand unchanged.
     state "Saved score" as SETTLED

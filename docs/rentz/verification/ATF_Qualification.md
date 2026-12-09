@@ -256,6 +256,7 @@ This proposed LangGraph pilot would guide recovery from a completed `regression`
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Proposed review of a regression receipt
     accDescr: The review offers advice when original evidence matches, pauses for a missing original and blocks a mismatch. Resumption rechecks the same run.
     state "Review evidence" as READ

@@ -34,7 +34,9 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 - [Download Rentz APK 0.36.0](https://github.com/crististefanita/rentz/releases/download/v0.36.0/RentzLab-0.36.0.apk)
 - [Play Rentz online](https://crististefanita.github.io/rentz/)
 
-## ATF architecture
+## Module map
+
+<a id="atf-architecture"></a>
 
 The two clients share the game rules. Each keeps its own session, visible state and saved journal.
 
@@ -42,23 +44,19 @@ The two clients share the game rules. Each keeps its own session, visible state 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     accTitle: From player command to table and saved journal
-    accDescr: Android and Web receive commands in separate sessions. The same game rules govern both. Each client updates its table and keeps a local journal.
+    accDescr: Android and Web apply shared rules in separate sessions. Each publishes its view and keeps a local journal.
     COMMAND["Player command"]
-    CORE["game-core<br/>rules · scoring · AI"]
+    CORE["Game rules"]
     ANDROID["Android session"]
-    WEB["Web session<br/>TeaVM worker"]
-    AND_TABLE["Android table<br/>and score"]
-    WEB_TABLE["Browser table<br/>and score"]
-    AND_SAVE["Local Android<br/>journal"]
-    WEB_SAVE["Browser journal<br/>localStorage"]
-    COMMAND -->|native gesture| ANDROID
-    COMMAND -->|page action| WEB
-    CORE -->|supplies Java rules| ANDROID
-    CORE -->|supplies compiled rules| WEB
-    ANDROID -->|updates the view| AND_TABLE
-    WEB -->|returns the view| WEB_TABLE
-    ANDROID -->|writes the save| AND_SAVE
-    WEB -->|returns the save| WEB_SAVE
+    WEB["Web session"]
+    NATIVE["Screen and save"]
+    BROWSER["Page and save"]
+    COMMAND -->|dispatches| ANDROID
+    COMMAND -->|dispatches| WEB
+    CORE -->|governs| ANDROID
+    CORE -->|governs| WEB
+    ANDROID -->|publishes| NATIVE
+    WEB -->|publishes| BROWSER
 ```
 
 <details>
@@ -86,29 +84,22 @@ flowchart LR
 
 ## Verification and delivery
 
-The Android delivery path qualifies the test APK, then ties the signed product APK to the same source and accepted evidence.
+The Git revision pins the source for offline regression, native qualification and the signed product. Two RAG checks qualify signing and operator review.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
-stateDiagram-v2
-    accTitle: Android source, evidence and publication
-    accDescr: Offline regression and native acceptance provide the evidence needed to sign. RAG checks the signed product before operator review and publication. A missing or inconsistent proof sends the operator back to the affected stage.
-    state "Pinned Git source" as SOURCE
-    state "Offline regression · Maven and Android JVM" as HOST
-    state "UI-sanity APK · native acceptance" as NATIVE
-    state "RAG review before signing" as PREBUILD
-    state "Signed APK and SHA-256" as PRODUCT
-    state "RAG review before promotion" as PROMOTION
-    state "Recover evidence for the affected stage" as REPAIR
-    state "GitHub Release and verified downloads" as RELEASE
-    SOURCE --> HOST: pins the inputs
-    HOST --> NATIVE: admits the test build
-    NATIVE --> PREBUILD: submits host and native originals
-    PREBUILD --> PRODUCT: admits signing
-    PREBUILD --> REPAIR: requests more evidence
-    PRODUCT --> PROMOTION: adds the signed build receipt
-    PROMOTION --> REPAIR: requests more evidence
-    PROMOTION --> RELEASE: operator approves
+flowchart LR
+    accTitle: From pinned source to verified release
+    accDescr: Offline and native evidence qualify signing. RAG checks the signed APK before operator review, and publication verifies the download.
+    SOURCE["Git revision"]
+    EVIDENCE["JVM + native"]
+    PRODUCT["Signed APK"]
+    REVIEW["Operator review"]
+    RELEASE["Verified release"]
+    SOURCE -->|pins| EVIDENCE
+    EVIDENCE -->|RAG admits| PRODUCT
+    PRODUCT -->|RAG admits| REVIEW
+    REVIEW -->|approves| RELEASE
 ```
 
 <details>
@@ -117,6 +108,7 @@ stateDiagram-v2
 - **Regression.** The original XML, Extent report and receipt identify the tested inputs and the executed selection.
 - **Native acceptance.** The UI-sanity package exercises three complete hands, starting with Rentz, with display and resumption evidence. The signed product has a separate package identity and digest.
 - **RAG.** `readyForProductBuild` admits signing and `readyForMainPromotionReview` admits operator review once the signed build proof is present. [Android qualification sequence](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Recovery.** If either RAG check requests more evidence, return to the affected stage and verify its original output.
 - **Publication.** An operator approves promotion. Publication records its own download evidence.
 
 </details>

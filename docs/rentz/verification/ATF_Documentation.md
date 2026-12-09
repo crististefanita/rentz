@@ -25,11 +25,11 @@ Start with one question and choose the smallest diagram that answers it. Show th
 | How do inputs become a result? | `flowchart LR` | Read input, transformation and output from left to right. Keep branches near the decision that owns them. |
 | How are checks grouped by boundary? | `flowchart TB` where the profile allows it | Use a vertical hierarchy when it gives the reader shorter labels, fewer crossings or less width. Compare both layouts before choosing. |
 | In which order do the participants act? | `sequenceDiagram` | Keep the participants that own steps and show the order of requests and observations. |
-| What changes after a command or refusal? | `stateDiagram-v2` | Show the relevant states and the conditions for their transitions. |
+| What changes after a command or refusal? | `stateDiagram-v2` with `direction LR` | Read states from left to right with conditions on the transitions. |
 
 Shorten labels and split unrelated branches before changing orientation. Keep the approved layout of an existing diagram when its question and readability still hold. Preserve node IDs, topology, reading order and orientation in both editions. Translate labels and the accessible description. [ATF documentation practices](https://github.com/crististefanita/atf_j0/blob/main/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
 
-The current Rentz validator requires `LR` for guide flowcharts. If a hierarchy becomes too wide, split the question into two diagrams or use a decision table. [Rentz Mermaid governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
+Governance Kit checks left-to-right flowcharts and applies the compact module-map profile in the root README. Keep each module-map node within 18 visible characters and each edge label within 12, with details in the legend. The Rentz test uses the same parser to check the opening `direction LR` in state diagrams. [Rentz Mermaid governance](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
 
 In GitHub Preview, check the diagram and open its legend at the default zoom and at a narrow width. Measure the article and table widths, since GitHub’s gutters reduce usable space. Keep the comparison axes in the table and move long descriptions below it.
 
