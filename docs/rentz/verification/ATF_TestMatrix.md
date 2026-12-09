@@ -47,13 +47,23 @@ Atât `game-core`, cât și aplicația Android declară niveluri de componentă 
 Taskurile Gradle sunt `:game-core:test` pentru motor și `:app:testDebugUnitTest` pentru aplicație.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Alege dovada pentru granița modificată
-    accDescr: O schimbare conduce la o rulare țintită. Adaugă o probă pe platformă dacă riscul depinde de dispozitiv sau de browser.
-    NEED{"Platformă?"}
-    NEED -->|se izolează| HOST["M / G / W"]
-    NEED -->|cere probă| PLATFORM["A / B"]
+    accTitle: Alegerea runnerului după ce poate observa
+    accDescr: Alege verificarea pe host, Android sau browser după frontiera schimbată. Păstrează identitatea și observațiile originale pentru fiecare runner selectat.
+    CHANGE["Comportament modificat"]
+    NEED{"Ce frontieră îl poate observa?"}
+    HOST["Runnere pe host · M / G / W"]
+    ANDROID["Android instalat · A"]
+    WEB["Traseu în browser · B"]
+    PROOF["Identitatea rulării și dovezi originale"]
+    CHANGE -->|identifică frontiera| NEED
+    NEED -->|izolează comportamentul| HOST
+    NEED -->|cere dispozitiv| ANDROID
+    NEED -->|cere browser| WEB
+    HOST -->|păstrează rezultatul| PROOF
+    ANDROID -->|păstrează captura| PROOF
+    WEB -->|păstrează observațiile| PROOF
 ```
 
 <details>
@@ -70,14 +80,25 @@ Găsești selecțiile exacte de metode în [harta testelor executabile](ATF_Exec
 
 ## Propunere LangGraph pentru revizuirea dovezilor
 
-Fluxul consultativ propus începe după o rulare eșuată sau întreruptă. PowerShell execută testele, iar RAG decide calificarea. [Contractul de reluare](ATF_Qualification.md#langgraph-evidence-review)
+Revizuirea propusă pornește de la recipisa finală de regresie, inclusiv una cu verdict negativ. O întrerupere înainte de recipisa finală se tratează prin procedura de recuperare a launcherului. PowerShell execută testele, iar RAG decide calificarea. [Contractul de reluare](ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
-flowchart LR
-    accTitle: De la rulare la recomandare
-    accDescr: Revizuirea propusă leagă rularea de dovezile verificabile și consemnează o recomandare pentru operator.
-    RUN["Probe"] -->|indică| ACTION["Pas următor"]
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+stateDiagram-v2
+    accTitle: Revizuire propusă pentru originale conforme, lipsă sau diferite
+    accDescr: Revizuirea propusă fixează recipisa finală. Așteaptă originalele lipsă, se blochează la o amprentă diferită și prezintă operatorului dovezile verificate.
+    state "Recipisa finală de regresie" as RECEIPT
+    state "Compară amprentele originalelor" as CHECK
+    state "Cere originalul lipsă" as WAIT
+    state "Înregistrează diferența" as BLOCK
+    state "Propune următorul pas" as ADVICE
+    state "Decizia operatorului" as OPERATOR
+    RECEIPT --> CHECK: fixează identitatea rulării
+    CHECK --> WAIT: original lipsă
+    WAIT --> CHECK: aceeași rulare după recuperare
+    CHECK --> BLOCK: amprentă diferită
+    CHECK --> ADVICE: originale conforme
+    ADVICE --> OPERATOR: consemnează decizia
 ```
 
 <details>

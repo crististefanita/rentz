@@ -15,17 +15,25 @@ Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențel
 | Jurnale comune Web–Android | [Punctaj și istoric](#web-android-score-history) · [Finalul Rentz](#rentz-finish-journal) · [Contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume) |
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 sequenceDiagram
-    accTitle: Cum verifici un caz selectat
-    accDescr: Runnerul selectează cazul indicat, exercită granița publică și păstrează comparația în rezultat.
+    accTitle: De la cazul selectat la dovada originală
+    accDescr: Cazul selectat exercită API-ul public. Aserțiunea urmărește tranziția confirmată sau refuzul, iar runnerul consemnează rezultatul original.
     participant R as Runner
     participant C as Caz de test
     participant P as API public
-    R->>C: Selectează cazul
-    C->>P: Aplică o comandă
-    P-->>C: Întoarce observația
-    C-->>R: Înregistrează verdictul
+    participant E as Rezultat original
+    R->>C: Selectează metoda numită
+    C->>P: Aplică comanda
+    alt Comandă acceptată
+        P-->>C: Returnează tranziția confirmată
+        C->>C: Compară rezultatul așteptat
+    else Comandă refuzată
+        P-->>C: Returnează refuzul și starea curentă
+        C->>C: Compară cu starea inițială
+    end
+    C-->>R: Returnează verdictul cazului
+    R->>E: Consemnează metoda și verdictul
 ```
 
 <details>

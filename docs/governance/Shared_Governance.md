@@ -5,12 +5,21 @@
 Rentz consumă biblioteca comună de guvernanță în format binar. Mecanismele comune inspectează dovezile; politicile locale stabilesc ce trebuie să demonstreze Rentz. Testele JUnit originale rămân autoritatea acceptanței.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Responsabilități și dovezi
-    accDescr: JUnit aplică politica proiectului prin Governance Kit. Diagnosticele și dovezile rămân legate de execuție.
-    POLICY["Politică locală"] -->|selectează| GATE["Poartă JUnit"]
-    KIT["Governance Kit"] -->|verifică| GATE
+    accTitle: Cum devin controalele comune dovezi Rentz
+    accDescr: Politica locală stabilește domeniul, iar Governance Kit furnizează controalele. Poarta JUnit locală consemnează verdictul original și constatările.
+    POLICY["Politica Rentz"]
+    KIT["Governance Kit comun"]
+    GATE["Poarta JUnit locală"]
+    ORIGINAL["Verdict JUnit original"]
+    FINDINGS["Constatări pe fișier și regulă"]
+    REPORT["Raport publicat"]
+    POLICY -->|definește domeniul| GATE
+    KIT -->|furnizează controalele| GATE
+    GATE -->|înregistrează execuția| ORIGINAL
+    GATE -->|raportează abaterile| FINDINGS
+    ORIGINAL -->|fundamentează| REPORT
 ```
 
 <details>

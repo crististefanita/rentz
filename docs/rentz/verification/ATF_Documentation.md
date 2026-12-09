@@ -18,7 +18,7 @@ Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate.
 
 ### Diagrame și legende
 
-Pornește de la o singură întrebare și alege cea mai mică diagramă care răspunde la ea. Folosește un verb scurt pe fiecare muchie a fluxului. Dă diagramei un titlu și o descriere accesibile și pune imediat dedesubt o singură legendă pliabilă.
+Pornește de la o singură întrebare și alege cea mai mică diagramă care răspunde la ea. Arată pasul și responsabilul, decizia sau transferul relevant, apoi rezultatul observabil. O propoziție sau un tabel poate explica o relație simplă. Folosește un verb scurt pe fiecare muchie a fluxului. Dă diagramei un titlu și o descriere accesibile și pune imediat dedesubt o singură legendă pliabilă.
 
 | Întrebare | Formă | Ce rămâne vizibil |
 | --- | --- | --- |

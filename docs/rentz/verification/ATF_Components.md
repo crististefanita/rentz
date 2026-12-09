@@ -47,12 +47,21 @@ O regulă se verifică prin API-ul minim care îi observă efectul. Partida virt
 ## Oracol și control negativ
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Așteptări independente
-    accDescr: Rulează motorul real pe o stare legală și compară rezultatul cu o așteptare derivată independent din regulă.
-    EXPECTED["Așteptat"] -->|verifică| CHECK["Verdict"]
-    ACTUAL["Observat"] -->|furnizează| CHECK
+    accTitle: Ce face independentă aserțiunea de componentă
+    accDescr: Rezultatul așteptat derivă din regulă și profil. Compară-l cu scorul sau starea returnată de motorul real pe un scenariu controlat.
+    RULE["Regulă și profil de punctaj"]
+    EXPECTED["Valoare sau invariant așteptat"]
+    FIXTURE["Scenariu legal și comandă"]
+    ENGINE["API-ul motorului real"]
+    OBSERVED["Scor sau stare observată"]
+    CHECK["Comparație și verdict"]
+    RULE -->|derivă independent| EXPECTED
+    FIXTURE -->|exercită| ENGINE
+    ENGINE -->|returnează| OBSERVED
+    EXPECTED -->|definește succesul| CHECK
+    OBSERVED -->|furnizează rezultatul| CHECK
 ```
 
 <details>

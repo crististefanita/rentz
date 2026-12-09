@@ -9,12 +9,22 @@ O rulare de calificare leagă commitul și cazurile selectate de rezultatele ori
 O bibliotecă publicată, un proces încheiat și un HTML prezent au identități distincte de acceptanța produsului. Calificarea leagă intrările înghețate, populația selectată și rezultatele observate; un rezultat al altui consumator nu este acceptanță locală.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Identitate și comportament
-    accDescr: Verifică proveniența binară înainte de rularea populației de componente selectate și de reconcilierea dovezilor.
-    LIB["Biblioteci"] -->|leagă| RUN["Rulare atestată"]
-    SELECTION["Selecție"] -->|definește| RUN
+    accTitle: Ce identifică o rulare offline calificată
+    accDescr: Sursa, bibliotecile și colecția identifică rularea. Rezultatele originale permit verificarea cazurilor selectate și a verdictelor înregistrate.
+    SOURCE["Manifestul sursei"]
+    LIB["Perechi JAR și POM aprobate"]
+    SELECTION["Colecția selectată"]
+    RUN["Execuție offline"]
+    ORIGINAL["Rezultate originale și recipisă"]
+    RECONCILE["Controlul cazurilor și verdictelor"]
+    SOURCE -->|fixează revizia| RUN
+    LIB -->|fixează binarele| RUN
+    SELECTION -->|definește cazurile| RUN
+    RUN -->|păstrează| ORIGINAL
+    ORIGINAL -->|fundamentează| RECONCILE
+    SELECTION -->|stabilește cazurile| RECONCILE
 ```
 
 <details>
@@ -122,11 +132,21 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 Un import explicit are prioritate față de importurile cu wildcard. Dacă markerul simplu rămâne ambiguu între pachete necunoscute, declarați importul explicit sau numele calificat; existența unui marker în altă clasă nu autorizează metoda legată.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Declarație și execuție
-    accDescr: O declarație din sursă intră într-o colecție. JUnit furnizează populația observată și rezultatele rulării.
-    DECL["Declarație"] -->|selectează| PLAN["Plan JUnit"]
+    accTitle: De la regula declarată la cazul executat
+    accDescr: Legarea în sursă verifică declarația și o poate respinge. JUnit descoperă și execută selecția, apoi consemnează cazurile și rezultatele.
+    DECL["Manifestul regulii"]
+    BIND{"Legătură validă în sursă?"}
+    PLAN["Planul JUnit selectat"]
+    FINDING["Diagnostic pe regulă, fișier și metodă"]
+    RUN["Execuția cazurilor descoperite"]
+    RESULT["Cazuri și rezultate originale"]
+    DECL -->|numește metoda| BIND
+    BIND -->|admite declarația| PLAN
+    BIND -->|raportează refuzul| FINDING
+    PLAN -->|descoperă cazuri| RUN
+    RUN -->|consemnează rezultate| RESULT
 ```
 
 <details>
@@ -290,12 +310,23 @@ Lansatorul transmite rădăcina originală explicit. Linkurile interne se verifi
 [Inventarul classpath-ului](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) păstrează ordinea intrărilor și hash-ul fiecărui JAR, fiecărei clase și resurse din directoare. Schimbarea datei unui fișier nu schimbă identitatea octeților; adăugarea și ștergerea sunt schimbări de populație.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Octeții runtime-ului calificat
-    accDescr: Manifestul confruntă classpath-ul înainte și după planul de teste. Descriptorul identifică runtime-ul executat prin această atestare.
-    BEFORE["Înainte de teste"] -->|fixează| PROOF["Atestare"]
-    AFTER["După teste"] -->|verifică| PROOF
+    accTitle: Ce runtime au calificat testele?
+    accDescr: Compară inventarele complete și ordonate la începutul și la finalul planului JUnit. Potrivirea octeților identifică descriptorul, verificat independent de launcher.
+    BEFORE["Classpath la începutul planului"]
+    AFTER["Classpath la finalul planului"]
+    COMPARE{"Aceeași ordine și aceiași octeți?"}
+    PROOF["Atestare runtime"]
+    BLOCK["Calificare blocată"]
+    DESCRIPTOR["Descriptor calificat"]
+    LAUNCH["Controalele launcherului"]
+    BEFORE -->|capturează| COMPARE
+    AFTER -->|capturează| COMPARE
+    COMPARE -->|atestă potrivirea| PROOF
+    COMPARE -->|respinge diferențele| BLOCK
+    PROOF -->|ancorează| DESCRIPTOR
+    DESCRIPTOR -->|ghidează reverificarea| LAUNCH
 ```
 
 <details>

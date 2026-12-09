@@ -21,12 +21,20 @@ Un caz focalizat se oprește la prima stare care dovedește regula sau refuzul. 
 ### De la schimbare la dovadă
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Când cere o schimbare dovezi de pe platformă?
-    accDescr: Ambele căi pornesc de la un rezultat observabil. Adaugă o probă pe platformă când rezultatul depinde de dispozitiv sau de browser.
-    OWNER{"Platformă?"} -->|se izolează| HOST["Gazdă"]
-    OWNER -->|cere probă| PLATFORM["Platformă"]
+    accTitle: De la schimbarea observabilă la dovadă
+    accDescr: Prima verificare folosește cea mai restrânsă frontieră care poate observa rezultatul. Adaugă o probă pe dispozitiv sau în browser pentru comportamentele de platformă.
+    CHANGE["Schimbare de comportament"]
+    OWNER{"Ce frontieră o poate dovedi?"}
+    HOST["Test unitar sau de componentă"]
+    PLATFORM["Atingere, randare sau relansare"]
+    PROOF["Rezultat așteptat și observație originală"]
+    CHANGE -->|definește observația| OWNER
+    OWNER -->|izolează contractul| HOST
+    OWNER -->|cere runtime real| PLATFORM
+    HOST -->|verifică contractul| PROOF
+    PLATFORM -->|consemnează proba| PROOF
 ```
 
 <details>
@@ -117,11 +125,21 @@ Probele focalizate se aleg după interacțiunea afectată. Nativul păstrează g
 ## Anatomia unui test auditabil
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: De la valorile observate la rezultatul original
-    accDescr: Aserțiunea compară valorile observate cu cele așteptate. Runnerul consemnează rezultatul, iar Extent îl poate prezenta în calificare.
-    INPUT["Comparație"] -->|produce| SOURCE["Rezultat"]
+    accTitle: De unde vine verdictul unui caz auditabil
+    accDescr: Acțiunea produce observația, iar o regulă independentă furnizează așteptarea. Runnerul consemnează rezultatul aserțiunii înainte de reconcilierea raportului.
+    ACTION["Scenariu și acțiune"]
+    OBSERVED["Valoare sau stare observată"]
+    ORACLE["Așteptare independentă"]
+    ASSERT["Aserțiunea cazului"]
+    ORIGINAL["XML sau recipisă originală"]
+    EXTENT["Reconciliere Extent la publicare"]
+    ACTION -->|produce| OBSERVED
+    OBSERVED -->|furnizează observația| ASSERT
+    ORACLE -->|furnizează așteptarea| ASSERT
+    ASSERT -->|consemnează cazul| ORIGINAL
+    ORIGINAL -->|fundamentează reconcilierea| EXTENT
 ```
 
 <details>
@@ -182,11 +200,22 @@ Ana câștigă 100 în prima mână. În mâna a doua, Alex ia regele de cupă �
 [Jurnal comun de punctaj și istoric](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Selectori exacți și cazuri negative](ATF_ExecutableTests.md#web-android-score-history)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Un jurnal pentru punctaj și istoric
-    accDescr: Ambele adaptoare reiau același jurnal salvat și verifică datele afișate față de aceleași valori așteptate.
-    FIXTURE["Jurnal"] -->|duce la| ANDROID["Android"]
-    FIXTURE -->|duce la| WEB["Web"]
+    accTitle: Cum verifică două reluări același scor și istoric
+    accDescr: Android și Web reiau același jurnal și proiectează separat scorul și istoricul. Fiecare rezultat se compară cu rândurile fixe, inclusiv după reluare și la repetarea acțiunii.
+    FIXTURE["Jurnal salvat comun"]
+    ANDROID["Reluare Android"]
+    WEB["Reluare Web"]
+    ACTUAL["Proiecții de scor și istoric"]
+    EXPECTED["Puncte cu semn și totaluri fixe"]
+    CHECK["Aserțiuni la finalizare și reluare"]
+    FIXTURE -->|alimentează| ANDROID
+    FIXTURE -->|alimentează| WEB
+    ANDROID -->|proiectează| ACTUAL
+    WEB -->|proiectează| ACTUAL
+    ACTUAL -->|furnizează ambele rezultate| CHECK
+    EXPECTED -->|definește rândurile| CHECK
 ```
 
 <details>
@@ -207,11 +236,23 @@ Pentru fiecare masă de trei până la șase jucători, reia un jurnal fix de Re
 [Jurnale comune pentru 3–6 jucători](../../../rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json) · [Selectori focalizați pentru Android și Web](ATF_ExecutableTests.md#rentz-finish-journal)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Ordinea sosirii în Rentz și istoricul restaurat
-    accDescr: Ultima mutare legală confirmă un premiu pentru fiecare loc. Ambele adaptoare compară detaliile și istoricul restaurat cu aceleași valori așteptate.
-    CLOSE["Închidere"] -->|ordonează| AWARDS["Premii"]
-    CLOSE -->|scrie| HISTORY["Istoric"]
+    accTitle: Ce confirmă încheierea unei mâini de Rentz
+    accDescr: Avansarea prematură lasă mâna deschisă. Ultima acțiune confirmă premiile în ordinea sosirii, iar istoricul păstrează ordinea locurilor și un singur rând după reluare.
+    FIXTURE["Prefix salvat · 3–6 locuri"]
+    EARLY["Avansare prematură"]
+    CLOSE["Ultima acțiune legală"]
+    HIDDEN["Puncte încă neconfirmate"]
+    AWARDS["Premii în ordinea sosirii"]
+    HISTORY["Un rând în ordinea locurilor"]
+    RESUME["Același istoric după reluare"]
+    FIXTURE -->|fixează mâna deschisă| EARLY
+    FIXTURE -->|alimentează ultima acțiune| CLOSE
+    EARLY -->|păstrează mâna deschisă| HIDDEN
+    CLOSE -->|confirmă ordinea sosirii| AWARDS
+    CLOSE -->|înregistrează pe locuri| HISTORY
+    HISTORY -->|reia o singură dată| RESUME
 ```
 
 <details>

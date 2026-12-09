@@ -251,15 +251,21 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 Folosește manifestul din revizia Git publicată și păstrează amprenta SHA-256 independent de dosarul copiat. Păstrează fișierul oficial `.sha256` lângă APK-ul descărcat.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
-    accTitle: Verificarea offline a unui dosar portabil de livrare
-    accDescr: O amprentă de încredere fixează manifestul. Verificarea confruntă apoi APK-ul, checksum-ul și dovezile originale cu acel manifest.
-    state "Manifest fixat" as MANIFEST
-    state "Fișiere verificate" as CHECK
-    state "Starea dosarului" as VERDICT
-    [*] --> MANIFEST: amprentă de încredere
-    MANIFEST --> CHECK: compară
-    CHECK --> VERDICT: raportează
+    accTitle: Ce poate dovedi dosarul portabil
+    accDescr: Verificarea compară amprenta manifestului, apoi APK-ul, checksum-ul și originalele. Originalele lipsă și erorile de integritate au rezultate distincte.
+    state "Verifică manifestul" as MANIFEST
+    state "Controlează APK-ul, checksum-ul și originalele" as FILES
+    state "Eroare de integritate" as ERROR
+    state "INCOMPLETE · cod 2" as INCOMPLETE
+    state "PASS · cod 0" as PASS
+    [*] --> MANIFEST: citește amprenta de încredere
+    MANIFEST --> FILES: manifest conform
+    MANIFEST --> ERROR: manifest diferit
+    FILES --> ERROR: fișier prezent diferit
+    FILES --> INCOMPLETE: original obligatoriu lipsă
+    FILES --> PASS: toate fișierele corespund
 ```
 
 <details>
