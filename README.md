@@ -113,46 +113,16 @@ flowchart LR
 
 </details>
 
-Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerShell 7 cu JDK 21 și mediul pregătit. Rularea își păstrează dovezile într-un spațiu de lucru dedicat. [Pregătirea mediului](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare)
-
-```powershell
-.\scripts\run-rentz-components.ps1
-```
-
-- **Componente și guvernanță.** Reguli, scor, cazuri de frontieră, selecția suitelor și integritatea dovezilor. [Strategia de testare](docs/rentz/verification/ATF_TestingStrategy.md) · [Harta testelor executabile](docs/rentz/verification/ATF_ExecutableTests.md) · [Calificarea consumatorului](docs/rentz/verification/ATF_Qualification.md)
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
-- **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/delivery/ATF_Release.md)
 
 <a id="android-web-evidence"></a>
 
-### Dovezi Android și Web pentru RAG
-
-Pentru Android, manifestul ediției 0.36.0 consemnează acceptanța nativă la patru locuri, iar rulările păstrate pe host acoperă comportamente JVM precum reluarea sesiunii și starea profilului. [Rezultate Android](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
-
-Pentru Web, buildul păstrat și verificările Chromium descriu o revizie locală. Dovezile Pages identifică revizia publicată și reluarea observată după reîncărcare. [Rezultate Web](atf-ui-browser/README.md#observed-web-evidence)
-
-Folosește [indexul dovezilor pentru adaptoare](docs/rentz/adapters/README.md#rag-evidence) ca să urmărești o afirmație de la codul live la ghid, identitatea sursei sau a artefactului și rezultatul arhivat. Pentru calificarea release-ului, folosește originalele cerute de [procesul de livrare](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
-
-[Originale Android 0.35.0 și SHA-256](docs/rentz/adapters/README.md#native-original-recovery)
-
-<a id="host-only-verification"></a>
-### Verificare fără emulator
-
-Rularea din 8 decembrie 2026 a folosit commitul `e36f6c3`. Logurile originale, XML-urile și amprentele SHA-256 sunt indexate în `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` din depozitul extern de dovezi.
-
-| Selecție | Rezultat observat |
+| Întrebare | Ghid |
 | --- | --- |
-| Maven | 640/640 cazuri consemnate au trecut. 69/69 suite au trecut toate cazurile raportate în rularea inițială și în reluări. |
-| Gradle (Android JVM + game-core) | PASS · 338 teste trecute |
-| Componente Web | PASS · 10173 verificări de componente · 51 verificări ale contractului de viewport |
-| Build Web static | PASS · 927 verificări de componente Pages · 875 verificări ale motorului compilat |
-| Controale PowerShell | 6/6 dintre celelalte selecții au trecut. Reverificarea descoperirii testelor a trecut 34/34 controale după expirările inițiale ale parserului. |
-| Catalogul APK publicat | PASS · 4 teste trecute într-un snapshot izolat, cu APK-ul și fișierul de checksum din ediția publicată, verificate prin amprentă. |
-| Paritatea documentației | PASS · 40 de ghiduri și patru teste ale comparatorului |
-
-Dovezile pot fi folosite la o revizuire RAG ulterioară. Acceptanța nativă și calificarea livrării sunt în afara acestei rulări. Lansatorul de livrare cere un checkout ATF înregistrat. [Ghidul de calificare](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
-
-[Cum se citesc dovezile rulării fără emulator](docs/rentz/delivery/ATF_Infrastructure.md#host-evidence-handoff)
+| Ce verificări aleg? | [Strategia de testare](docs/rentz/verification/ATF_TestingStrategy.md) · [Cazuri executabile](docs/rentz/verification/ATF_ExecutableTests.md) |
+| Cum le rulez? | [Ghidul de testare](docs/rentz/verification/ATF_TestingGuide.md) · [Pregătirea mediului](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare) |
+| Unde sunt artefactele originale? | [Indexul dovezilor pentru adaptoare](docs/rentz/adapters/README.md#rag-evidence) · [Citirea dovezilor păstrate](docs/rentz/delivery/ATF_Infrastructure.md#host-evidence-handoff) |
+| Cum se califică o ediție? | [Calificarea consumatorului](docs/rentz/verification/ATF_Qualification.md) · [Procesul de livrare](docs/rentz/delivery/ATF_Release.md) |
 
 ## Documentație
 

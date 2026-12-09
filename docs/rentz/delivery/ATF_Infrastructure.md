@@ -89,7 +89,7 @@ flowchart LR
 
 [Calificare și recuperarea dovezilor](../verification/ATF_Qualification.md#recovering-qualification) · [Propunerea LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
-[README-ul](../../../README.md#host-only-verification) consemnează rezultatul observat și calea manifestului extern.
+**Exemplu arhivat.** Pentru rularea din 8 decembrie 2026 pe commitul `e36f6c3`, pornește de la `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` din depozitul extern de dovezi. Urmărește referințele către rezultatele originale, inclusiv încercările folosite la reluare.
 
 | Întrebarea de verificare | De unde începem | Cu ce confirmăm |
 | --- | --- | --- |
