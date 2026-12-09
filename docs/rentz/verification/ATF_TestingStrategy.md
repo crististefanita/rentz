@@ -4,7 +4,7 @@
 
 Alege cea mai restrânsă graniță de test care face vizibil comportamentul modificat. Extinde proba când cerința depinde de mediul real de execuție, de randare sau de artefactul instalat. Fiecare rezultat trebuie să identifice cazul, observația și rularea din care provine.
 
-[Matricea modul × nivel](../../../atf-tests/test-matrix.md) · [Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
+[Matricea modul × nivel](ATF_TestMatrix.md) · [Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
 
 ## Alegerea nivelului
 

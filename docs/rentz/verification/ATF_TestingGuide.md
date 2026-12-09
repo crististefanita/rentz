@@ -6,7 +6,7 @@ Alege nivelul în [strategia de testare](ATF_TestingStrategy.md). Folosește ghi
 
 ## Matricea de testare
 
-Consultă [matricea detaliată modul × nivel de testare](../../../atf-tests/test-matrix.md) pentru căile de rulare, dovezi și guvernanța documentației.
+Consultă [matricea detaliată modul × nivel de testare](ATF_TestMatrix.md) pentru căile de rulare, dovezi și guvernanța documentației.
 
 | Zonă | Cu ce începi | Dovadă |
 | --- | --- | --- |

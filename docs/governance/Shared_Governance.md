@@ -60,7 +60,7 @@ Extent provine din aceeași distribuție Reporting folosită de producător. Ren
 Din rădăcina proiectului, cu JDK 21 și perechile fizice selectate prezente:
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' -Dsurefire.failIfNoSpecifiedTests=false test
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
 Comanda rulează teste existente de componentă și guvernanță. Nu execută acceptanța Android ori E2E în browser.

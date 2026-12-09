@@ -4,6 +4,8 @@
 
 JAR-ul `atf-governance-kit` selectat deține mecanismele comune de calitate. Rentz furnizează politica explicită și își execută propria acceptanță JUnit. Consumă perechea fizică declarată de POM-ul rădăcină și manifestul provenienței.
 
+Perechea selectată are coordonata `atf.api:atf-governance-kit:1.0.0-g19`. [Versiunea din reactor](../pom.xml)
+
 | Nevoie | Punct comun de intrare |
 |---|---|
 | Inspectarea documentației proiectului | `DocumentationGovernance` și un `DocumentationProfile` explicit |
@@ -30,9 +32,9 @@ Biblioteca deține parsarea și algoritmii reutilizabili. Rentz deține numele n
 <summary><strong>Rulați poarta locală de adopție</strong></summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am -Dtest=LibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
 </details>
 
-Consultați [politica surselor](../config/java-source-layout.json), [asocierile documentației](../config/documentation-validators.json) și [ghidul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/ATF_Governance_Library.md).
+Consultați [politica surselor](../config/java-source-layout.json), [asocierile documentației](../config/documentation-validators.json) și [ghidul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md).

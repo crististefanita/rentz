@@ -161,7 +161,7 @@ Măsoară separat lucrul consumat și plafonul. Raportează obiectivul declarat 
 | Evaluare rezervată | O partidă văzută nu devine rezervată prin schimbarea numelui directorului. |
 | Progres strategic | O stare controlată permite comparație reproductibilă; calificarea cere și evaluare pe date noi. |
 
-Înainte de transferul unui mecanism, numește responsabilul și folosește fixture-urile, oracolul de reguli și verificările de acceptanță ale consumatorului. Folosește [matricea de teste](../../../atf-tests/test-matrix.md) pentru a lega cazurile executabile de dovezile originale.
+Înainte de transferul unui mecanism, numește responsabilul și folosește fixture-urile, oracolul de reguli și verificările de acceptanță ale consumatorului. Folosește [matricea de teste](../verification/ATF_TestMatrix.md) pentru a lega cazurile executabile de dovezile originale.
 
 ## Aplicare la Hold’em
 

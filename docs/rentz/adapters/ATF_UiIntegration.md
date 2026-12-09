@@ -111,7 +111,7 @@ Etichetele și calculele Rentz rămân ale jocului. Actualizarea bibliotecii nu 
 | Geometrie sau animație | Măsoară aranjarea ori tranziția comună. | Cerința depinde de atingere, scară de font sau temporizare reală. |
 | Stare confirmată sau istoric | Redă jurnalul salvat și verifică proiecția restaurată. | Cerința include repornirea Android sau persistența în Web. |
 
-[Selecții pentru jurnal](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Matricea de testare](../../../atf-tests/test-matrix.md)
+[Selecții pentru jurnal](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Matricea de testare](../verification/ATF_TestMatrix.md)
 
 ## Componente și acceptanță
 

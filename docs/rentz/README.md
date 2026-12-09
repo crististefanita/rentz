@@ -20,6 +20,6 @@ Rentz combină sub-jocuri cu levate și construirea secvențelor pe culori. Mode
 3. Modificați componenta și motorul; confruntați independent observația și scorul.
 4. Actualizați documentul responsabil și păstrați rezultatele extern.
 
-Folosește [matricea de testare](../../atf-tests/test-matrix.md) ca să alegi runnerul. Păstrează cazul și rezultatul original lângă schimbarea regulii, astfel încât un alt revizor să poată reproduce comparația.
+Folosește [matricea de testare](verification/ATF_TestMatrix.md) ca să alegi runnerul. Păstrează cazul și rezultatul original lângă schimbarea regulii, astfel încât un alt revizor să poată reproduce comparația.
 
 [Proiect](../../README.md) · [Motor](../../rentz-lab-app/game-core/README.md) · [Feedback](../feedback/ATF_Rentz.md)

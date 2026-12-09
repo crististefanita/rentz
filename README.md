@@ -6,7 +6,7 @@ Rentz Lab este un joc de cărți pentru Android și browser, cu opt sub-jocuri �
 
 Proiectul Rentz modelează regulile jocului în Java și verifică motorul folosit de aplicația Android și de adaptorul browser. Verificările offline acoperă regulile, scorul și prezentarea; acceptanțele native verifică numai comportamentele care depind de platformă. Cele două interfețe împart regulile și proiecțiile de domeniu, dar randarea, gesturile și fonturile se califică separat pe fiecare platformă.
 
-[Matricea de testare](atf-tests/test-matrix.md) · [Verificare și livrare](#delivery-verification) · [Harta documentației](docs/README.md)
+[Matricea de testare](docs/rentz/verification/ATF_TestMatrix.md) · [Verificare și livrare](#delivery-verification) · [Harta documentației](docs/README.md)
 
 ## Stack tehnologic — execuție, raportare și verificare
 
