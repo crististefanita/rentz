@@ -54,23 +54,23 @@
     },
     {
       "proof": "ReleaseGovernanceTest and the same-source Android build and RAG qualification.",
-      "reason": "Identify the current 0.35.0 candidate at version code 39.",
+      "reason": "Identify the staged 0.36.0 candidate at version code 40.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android release",
-      "sha256": "475b18d22752cb6b313fbaccabe288360e80fcfebe21113a02965d7d58b5157f",
+      "sha256": "6e2acd3ce378bf1b22d17789649bcd686ab4338430ac90ab071e7b3ce8be6092",
       "criterion": "The product keeps the public application ID and unsuffixed version name. The separately isolated UI test build remains distinct."
     },
     {
-      "proof": "ReleaseGovernanceTest, release-validation.json, and the same-source public distribution receipts.",
-      "reason": "Promote the verified published edition to current and retire the staged catalog row.",
+      "proof": "ReleaseGovernanceTest, the published 0.35.0 manifest and the 0.36.0 RAG local-catalog gate.",
+      "reason": "Stage the 0.36.0 candidate while preserving the verified 0.35.0 publication.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "1c634a6328ef869c240607856b91a8ccc1cdc6c7d3ed4d5d4e10043e3b6d459b",
-      "criterion": "The active catalog contains 0.35.0 alone and resolves the signed, verified public APK from the root guide."
+      "sha256": "631c91fc139a6a750af84c0025b10e9c9ae3401f46ecf59bd8d97e5561498a87",
+      "criterion": "The catalog keeps 0.35.0 current and records 0.36.0 with version code 40 separately until publication succeeds."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
