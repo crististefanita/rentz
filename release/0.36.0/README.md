@@ -1,4 +1,4 @@
-# Rentz Lab 0.35.0
+# Rentz Lab 0.36.0
 
 [Descarcă APK-ul](../../README.md#jocul) · [Notele ediției](release-notes.md) · [Indexul dovezilor](reports/README.md)
 
