@@ -242,16 +242,40 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 
 ### Dosar portabil pentru audit offline
 
-Preia manifestul din revizia publicată și păstrează amprenta lui într-o sursă independentă de dosar. Copiază APK-ul, checksum-ul oficial și originalele disponibile într-un director extern nou. Pentru un original recuperat din altă locație, transmite cheia din manifest și calea prin `-Recovered`.
+Folosește manifestul din revizia Git publicată și păstrează amprenta SHA-256 independent de dosarul copiat. Păstrează fișierul oficial `.sha256` lângă APK-ul descărcat.
+
+```mermaid
+flowchart TB
+    accTitle: Verificarea offline a unui dosar portabil de livrare
+    accDescr: O amprentă de încredere fixează manifestul. Verificarea confruntă apoi APK-ul, checksum-ul și dovezile originale cu acel manifest.
+    TRUST["Amprentă de încredere"] -->|fixează| MANIFEST["Manifest"]
+    MANIFEST -->|ghidează| CHECK["Verificarea fișierelor"]
+    CHECK -->|stabilește| VERDICT["Starea dosarului"]
+```
+
+<details>
+<summary><strong>Legendă — Pe ce se bazează auditul offline</strong></summary>
+
+- **Manifest.** `-ManifestSha256` identifică fișierul `release-validation.json` publicat. Calculează amprenta dintr-o copie de încredere înainte să muți dosarul.
+- **Verificarea fișierelor.** Utilitarul verifică dimensiunea și amprenta APK-ului, textul checksum-ului oficial, precum și dimensiunea și amprenta fiecărui original. În dosar, fișierele se află în `apk/` și `originals/`.
+- **Starea dosarului.** Verificarea măsoară integritatea dovezilor arhivate și arată dacă dosarul este complet. Păstrează proba nativă pe APK-ul semnat instalat împreună cu propriile dovezi.
+
+</details>
+
+Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încredere și `$apk` la APK-ul descărcat. Setează `$originals` la rădăcina declarată a dovezilor și `$dossier` la un director nou din afara checkoutului.
 
 ~~~powershell
 .\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
-- **Integritate.** Verifică dimensiunea și SHA-256 pentru fiecare original.
-- **Verdict.** `PASS` cere toate originalele. `INCOMPLETE` listează cheile lipsă și întoarce codul 2.
-- **Probă nativă.** Păstrează separat verificarea APK-ului semnat instalat. [Utilitar](../../../scripts/Test-RentzReleaseDossier.ps1)
+| Rezultat | Semnificație |
+| --- | --- |
+| `PASS` · cod 0 | Toate originalele cerute și APK-ul corespund manifestului. |
+| `INCOMPLETE` · cod 2 | APK-ul și originalele prezente corespund. Lista `missing` arată cheile din manifest ale originalelor care lipsesc. |
+| Eroare cu oprire | O verificare de integritate a eșuat sau o intrare obligatorie este invalidă. |
+
+Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea curentă citind fișierele de pe disc. Pentru un original recuperat, colectează într-un dosar nou și transmite cheia din manifest și calea fișierului prin `-Recovered`. [Utilitarul de audit](../../../scripts/Test-RentzReleaseDossier.ps1)
 
 ## Publicare și descărcare
 

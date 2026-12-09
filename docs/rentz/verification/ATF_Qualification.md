@@ -222,28 +222,38 @@ flowchart LR
 
 #### Propunere LangGraph pentru revizuirea dovezilor
 
-Propunerea LangGraph descrie revizuirea asistată a dovezilor după o întrerupere. Checkpointul revizuirii leagă `thread_id`, commitul, colecția, ID-ul rulării și amprentele originalelor disponibile.
+Pilotul propus revizuiește o recipisă finală de `regression` cu un commit atestat, când trebuie recuperate dovezi. Folosește un checkpoint LangGraph persistent. Lansatorul de componente execută testele, iar RAG evaluează porțile de calificare.
 
 ```mermaid
-flowchart LR
-    accTitle: Revizuire asistată cu reluare după intervenția operatorului
-    accDescr: Revizuirea compară originalele la intrare și după reluare. Când probele coincid, operatorul poate solicita evaluarea RAG și consemna verdictul.
-    READ["Recitește originalele"] -->|compară| MATCH{"Identitate confirmată?"}
-    MATCH -->|lipsă sau diferită| PAUSE["Așteaptă operatorul"]
-    PAUSE -->|reia același fir| READ
-    MATCH -->|da| REVIEW["Propune evaluare RAG"]
+flowchart TB
+    accTitle: Revizuirea propusă a unei recipise de regresie
+    accDescr: Revizuirea propune un pas când originalele coincid, așteaptă dacă lipsește un original și se blochează la diferențe. Reluarea verifică din nou aceeași rulare.
+    READ["Rulare fixată"] -->|verifică| MATCH{"Amprente identice?"}
+    MATCH -->|nu| BLOCK["Blochează"]
+    MATCH -->|da| PRESENT{"Originale prezente?"}
+    PRESENT -->|da| ADVICE["Recomandare"]
+    PRESENT -->|lipsesc| PAUSE["Cere originalul"]
+    PAUSE -.->|reia| READ
 ```
 
 <details>
-<summary><strong>Legendă — Ce păstrează checkpointul de revizuire</strong></summary>
+<summary><strong>Legendă — Ce rămâne legat de revizuire</strong></summary>
 
-- **Recitește.** Compară commitul, colecția, ID-ul și hash-urile cu checkpointul. Separă recipisa lipsă de artefactul prezent cu hash diferit.
-- **Așteaptă** — un `interrupt()` ar cere originalul sau o decizie de reluare, apoi același `thread_id` reia comparația. O rulare nouă păstrează propriul ID și propriile amprente.
-- **Propune.** Consemnează referințele originale, recomandarea și decizia operatorului. PowerShell execută colecția, iar evaluatorul existent stabilește verdictul de calificare.
+- **Rulare fixată.** Checkpointul leagă `thread_id` de directorul extern al rulării, `sourceCommit`, `collection.name` și SHA-256 al fișierului final `result.json`. Recipisa leagă deja prin amprente manifestul sursei, intrarea suitei și raportul Extent, când sunt disponibile.
+- **Amprente.** Compară mai întâi amprentele fișierelor prezente la care trimite recipisa.
+- **Cere originalul.** Un nod separat cu `interrupt()` cere originalul lipsă. LangGraph repornește nodul pe același `thread_id`, așa că înainte de întrerupere nodul doar citește date, iar pasul următor verifică din nou dovezile.
+- **Recomandare.** Păstrează referințele la dovezi, pasul propus și decizia operatorului. Dacă o amprentă diferă, revizuirea se blochează, iar o execuție nouă are propriul director, propria recipisă și propriul fir de revizuire.
 
 </details>
 
-[Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
+| Situație | Comportamentul așteptat al pilotului |
+| --- | --- |
+| Lipsește `result.json` final | Aplică procedura de recuperare de mai sus și păstrează rularea parțială. Deschide revizuirea după apariția unei recipise finale. |
+| Originalul sosește după pauză | Reia același `thread_id` și verifică fișierul față de amprenta din recipisa fixată. |
+| O amprentă diferă | Consemnează fișierul și amprentele așteptată și observată. Revizuirea rămâne blocată. |
+| Toate originalele referite coincid | Pentru o recipisă `FAIL`, recomandă diagnosticarea. Pentru o recipisă `PASS`, operatorul poate cere verdictele RAG pe porți. |
+
+[Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts) · [Persistență LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 

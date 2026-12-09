@@ -18,28 +18,54 @@ Consultă [matricea detaliată modul × nivel de testare](ATF_TestMatrix.md) pen
 
 ## Rulează o probă țintită
 
-Exemplul Maven leagă două cazuri de punctaj. Primul verifică ordinea sosirii, punctajul mâinii, totalul și contribuțiile fiecărui loc. Al doilea respinge decontarea când lipsește o valoare confirmată.
+| Ce vrei să verifici | Ce rulezi | Ce deschizi întâi |
+| --- | --- | --- |
+| O regulă de punctaj și cazul ei negativ | Exemplul țintit de mai jos | `evidence/result.json` |
+| Populația JVM declarată | Jobul `quick` din [GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) | Artefactul `rentz-jvm-evidence` din workflow |
+| Colecția completă de regresie offline | Lansatorul de componente cu `regression` | `result.json` din rularea de componente |
 
-Rulează din rădăcina proiectului după pregătirea cache-ului Maven. Folosește comanda PowerShell separată când schimbarea cere colecția completă de regresie.
+Pentru regresia completă locală, rulează lansatorul de componente din rădăcina proiectului. Pentru calificarea unei livrări, folosește [sursa atestată](ATF_Qualification.md#reproducerea-sursei-atestate).
 
 ~~~powershell
-mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
 .\scripts\run-rentz-components.ps1 -Collection regression
 ~~~
 
-În XML-ul Surefire al selecției țintite, confirmă că ambele metode indicate au rulat și au trecut. Codul de terminare nu identifică singur scenariile executate.
-
-După colecție, deschide `component-suite-extent.html` și verifică selecția față de `component-suite-input.json` și `result.json` din aceeași rulare. Selecția Maven țintită produce propriile rezultate Surefire. [Dovezile componentelor](ATF_Components.md) · [Calificare](ATF_Qualification.md)
+Compară `component-suite-extent.html` cu `component-suite-input.json` și `result.json` din aceeași rulare. [Dovezile componentelor](ATF_Components.md) · [Calificare](ATF_Qualification.md)
 
 <a id="focused-selection-receipt"></a>
 
-### Recepisa unei selecții JVM
+### Recipisa unei selecții JVM
 
-Din rădăcina proiectului, alege un director extern nou și metodele pe care vrei să le verifici. Lansatorul extrage sursa din commitul Git și păstrează logul Maven, XML-ul original și rapoartele HTML emise de selecție. Recepisa `evidence/result.json` consemnează commitul, arborele, selecția, verdictul și SHA-256 pentru fiecare fișier.
+Rulează în PowerShell 7, din rădăcina proiectului. Exemplul verifică ordinea sosirii, punctajul mâinii, totalul și contribuțiile fiecărui loc, apoi verifică respingerea decontării când lipsește o valoare confirmată.
 
 ~~~powershell
 $commit = (git rev-parse HEAD).Trim()
-.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $evidenceRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector 'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+$runRoot = Join-Path (Split-Path -Parent (Get-Location).Path) "rentz-jvm-$([guid]::NewGuid())"
+$cases = @(
+    'ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions'
+    'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+)
+.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $runRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector $cases
 ~~~
 
-[Calificarea JVM în GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) rulează selecția `quick` pe commitul cerut și publică directorul de dovezi. Această selecție acoperă testele JVM declarate.
+```mermaid
+flowchart TB
+    accTitle: Ce dovedește recipisa unei selecții JVM
+    accDescr: Lansatorul rulează Maven din arhiva commitului, verifică XML-ul Surefire original și consemnează dovezile în recipisă.
+    GIT["Commit fixat"] -->|pregătește sursa| MAVEN["Rulare Maven"]
+    MAVEN -->|emite| XML["XML Surefire"]
+    XML -->|susține| RECEIPT["Recipisă JVM"]
+```
+
+<details>
+<summary><strong>Legendă — De la sursa din Git la rezultatul metodelor alese</strong></summary>
+
+- **Commit fixat.** Câmpurile `sourceCommit`, `sourceTree` și `sourceArchiveSha256` identifică sursa din Git folosită de Maven.
+- **XML Surefire.** Lansatorul confruntă ID-ul rulării, commitul și selectorul cu valorile din XML. Pentru `PASS` țintit, fiecare selector declarat trebuie să fi rulat, iar toate cazurile observate trebuie să aparțină selecției și să fi trecut.
+- **Recipisă JVM.** În `evidence/result.json` găsești `kind: jvm-selection`, `runId`, verdictul și amprentele jurnalului, ale XML-urilor și ale eventualelor rapoarte HTML emise.
+
+</details>
+
+Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
+
+Workflow-ul `quick` verifică populația declarată și încarcă `evidence/`. La pull request folosește SHA-ul commitului din workflow, iar la declanșarea manuală primește SHA-ul complet pe care îl indici.
