@@ -294,23 +294,9 @@ The runner uses scripted selections for a repeatable native path and verifies re
 
 ## Achievements and local profile
 
-- **Achievements** presents confirmed match results grouped into three difficulties. The suggested order guides learning while goals advance independently.
-- After saving the score, a temporary panel groups updates from that hand. It can show one unlock, one partial update and the number of others. The final hand includes achievements from confirmed standings.
-- The panel dismisses automatically or by its close button. Reopening the score or resuming keeps progress without repeating the notification.
-- Recommendations use table size and difficulty, including before the first hand. Other goals remain visible with their conditions. Contract filters show tactics and eligible score or variety objectives.
-- **Training** retains 800 objectives and their filters, with 500 Easy, 200 Medium and 100 Hard. Existing IDs and evidence remain valid.
-- The local profile stores a random identity and its chosen time zone. The display name edits separately. Cross-device sync and switching profiles are plans.
-- Progress is confirmed at settlement and written atomically with the match. Manual play, delegated play and forced pass have distinct sources. Historical credit stays intact, and new goals count from the next confirmed hand.
-- Day goals use the saved time zone and require one distinct deal per counted day. Device time supplies the date.
-- Search matches EN or RO title and rule, including queries without diacritics. Combined filters keep learning order and show locked, in-progress or unlocked status.
-- The opening Android frame owns the filter dialog. A rebuild or suspend invalidates pending Apply or Reset. The last applied selection stays in screen state.
-- The dialog uses the table palette. Unlocked cards use cream fill and a status label, and the header bar shows total progress.
-- `card-table-ui` renders the virtualized list, detail and progress panel. Rentz supplies ordering, texts, filters, eligibility and confirmed data.
-- Details use the same evaluation as credit. They show the criterion, evidence type and what was missing in the latest hand. Eligible evidence can already have credit.
-- Achievement standings use the final Rentz result and retain ties. A fully manual match requires confirmed manual decisions throughout and permits forced automatic passes.
-- Simulated hands check order, thresholds, provenance and resume. Offline matches verify opportunities on separate populations. Native acceptance has distinct Achievements and Training checkpoints.
+The local profile and the accepted hand journal determine what progress appears after a settlement. Android separates Achievements and Training. The browser presents the same rules through its combined catalog.
 
-[Executable catalog](../../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Calibration plan](../../../rentz-lab-app/config/rentz-achievement-calibration.yaml) · [Achievement components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) · [Open acceptance](../../feedback/ATF_Rentz_Achievements_ToDo.md)
+The guide covers profile persistence, manual and delegated evidence, duplicate credit, filters and the notice shown after a successful checkpoint. [Achievements and local profile](ATF_AchievementsProfile.md)
 
 <a id="clasamentul-final"></a>
 

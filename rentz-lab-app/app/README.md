@@ -9,7 +9,7 @@ The native app presents the Rentz engine to three to six players, who can choose
 The [UI library](../../docs/rentz/adapters/ATF_UiIntegration.md) supplies the menu, name editor, theme, borders, layout geometry, hand and card placements in the live configuration. The [presentation guide](src/main/java/ro/rentzlab/app/ui/README.md) describes the Rentz adapters. The [feedback register](../../docs/feedback/ATF_Rentz_UI_ToDo.md) tracks differences still awaiting qualification.
 
 - At the table, **Auto play** (`Joc automat`) delegates your seat to the AI for the current hand. You can turn it off at any time. You regain control when the hand is scored or the app resumes. [Delegating a seat](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
-- **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
+- **Achievements** lists goals earned in play. **Training** has its own catalog and filters on the same local profile. [Progress and eligibility](../../docs/rentz/adapters/ATF_AchievementsProfile.md)
 
 <a id="responsabilități"></a>
 ## Responsibilities
