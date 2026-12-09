@@ -39,7 +39,9 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 ## Comparative review against J4, J7, J1 and J8
 
-Reviewed on 2026-12-09 from pinned Git revisions and the published Rentz catalog at `3ee3400`. The table retains the maturity scale from the previous review. Rentz gains three points for recovering the full 0.36.0 dossier, verifying its files and successfully rereading it with RAG. These scores assess the proof for each axis.
+Reviewed on 2026-12-09 from pinned Git revisions and the published Rentz catalog at `3ee3400`. The table retains the maturity scale from the previous review.
+
+Rentz gains three points for recovering the full 0.36.0 dossier, verifying its files and successfully rereading it with RAG. These scores assess the proof for each axis.
 
 | Axis | Rentz / reference, out of 100 | Observation | Next proof |
 |---|---:|---|---|
@@ -80,6 +82,10 @@ flowchart LR
 
 The local evidence under `validation/rentz-036-comparison/repository-cohort-verified` includes the matching class hashes, JUnit logs, JaCoCo XML, execution data and negative-control verdict.
 
-**Android JVM baseline on `3ee3400`.** The normal debug test cohort passed all 185 cases with JaCoCo 0.8.13. It reached 1,664/2,835 lines (58.69%) and 1,464/2,184 branches (67.03%) in the Android app classes. The module report is `validation/rentz-036-comparison/android-jvm/jacoco.xml`. The full suite already reached both `publishIfCurrent` branches indirectly. The focused case now verifies the rejection and byte-identical projection explicitly.
+**Android JVM baseline on `3ee3400`.**
+
+The normal debug test cohort passed all 185 cases with JaCoCo 0.8.13. It reached 1,664/2,835 lines (58.69%) and 1,464/2,184 branches (67.03%) in the Android app classes. The module report is `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
+
+The full suite already reached both `publishIfCurrent` branches indirectly. The focused case now verifies the rejection and byte-identical projection explicitly.
 
 The next JVM candidate is the busy state reported by `SessionController.publish` on GAME versus MENU when the player is forced to pass. That method reached 13 of 20 branches. Keep touch and rendering proof for the real Android panel. [Session controller](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)

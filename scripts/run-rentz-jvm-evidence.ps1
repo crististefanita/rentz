@@ -76,16 +76,22 @@ try {
     $arguments = @('-B', '-ntp', '-pl', $Module, '-am', '-Dstyle.color=never',
         "-Dtest=$selection", '-Dsurefire.failIfNoSpecifiedTests=false',
         "-Dmaven.repo.local=$repository", "-Datf.evidence.runId=$runId", "-Datf.evidence.source=$commit",
-        "-Djava.io.tmpdir=$data", "-Drentz.report.output=$rendered/rentz-rules.html",
+        "-Drentz.report.output=$rendered/rentz-rules.html",
         "-Drentz.release.report.directory=$rendered", 'test')
     if ($Offline) { $arguments = @('-o') + $arguments }
+    $savedJavaOptions = $env:JAVA_TOOL_OPTIONS
     Push-Location $stage
     try {
+        # The JDK reads its default temporary directory at startup, including in Surefire forks.
+        $env:JAVA_TOOL_OPTIONS = ('{0} -Djava.io.tmpdir="{1}"' -f $savedJavaOptions, $data).Trim()
         & $Maven --version *> $log
         if ($LASTEXITCODE) { throw 'Maven toolchain could not be identified.' }
         & $Maven @arguments *>> $log
         $testExit = $LASTEXITCODE
-    } finally { Pop-Location }
+    } finally {
+        $env:JAVA_TOOL_OPTIONS = $savedJavaOptions
+        Pop-Location
+    }
 
     $modules = @('rentz-lab-app/game-core', 'atf-tests')
     if ($focused) {
