@@ -254,7 +254,9 @@ Read the manifest at the published revision and retain its digest independently 
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
-Verification rereads size and SHA-256. `PASS` requires all declared originals. `INCOMPLETE` lists the missing keys and exits with code 2. Retain a check on the installed signed APK as separate native evidence. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
+- **Integrity.** Check the size and SHA-256 of every original.
+- **Verdict.** `PASS` requires all originals. `INCOMPLETE` lists missing keys and exits with code 2.
+- **Native check.** Retain the check on the installed signed APK separately. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
 
 ## Publication and download
 
