@@ -85,6 +85,16 @@ Actualizează împreună selecția, fixture-ul RAG și [controlul schimbării te
 | Help prezintă premiile Rentz pentru locurile reale | [Test premii](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) verifică matricea de premiere pentru 3–6 jucători și descrierile RO și EN. <br> **Android.** Sanity-ul focalizat verifică deschiderea, afișarea și accesibilitatea unor premii reprezentative, apoi revenirea în meniu. |
 | Titlul se acordă numai după o partidă confirmată | [Test credit](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) confruntă cheia salvată pentru o partidă în curs și pentru locul întâi confirmat. [Test reluare](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifică refuzul și după reluarea unei mâini jucate. <br> **Android.** Traseul dovedește creditul manual, progresul asistat și păstrarea progresului după repornire. |
 
+### Măsoară aserțiunea cu JaCoCo
+
+| Pas | Dovada de păstrat |
+| --- | --- |
+| Identifică ramura | Numește metoda de producție și rezultatul observabil pe care cazul trebuie să-l verifice direct. |
+| Repetă măsurarea | Folosește aceleași fișiere de clasă și aceeași versiune JaCoCo. Notează pentru metodă ramurile acoperite și totalul, apoi cazurile trecute înainte și după schimbarea testului. |
+| Verifică aserțiunea | Rulează cazul nou pe o copie izolată din care ai eliminat condiția. Păstrează eșecul așteptat alături de logurile JUnit și de XML-ul JaCoCo original. |
+
+[Exemple de componente Rentz](../../feedback/ATF_RentzQuality.md#rentz-comparative-review)
+
 ## Alegerea probelor Android
 
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
@@ -304,6 +314,7 @@ stateDiagram-v2
 | --- | --- |
 | O regulă sau o tranziție pe Android JVM | [Harta executabilă](ATF_ExecutableTests.md) indică probele și selectorul exact. <br> **Dovezi.** Citește XML-ul runnerului și confirmă că metodele selectate au rulat și au trecut. |
 | Paritatea adaptorului Web | Folosește selectorul Pages focalizat, de exemplu [mâna următoare după reluare](ATF_ExecutableTests.md#next-hand-after-resume). <br> **Dovezi.** Verifică rezultatul comenzii și cazurile afișate de runner, inclusiv numărul de locuri când jurnalul acoperă mai multe mărimi de masă. |
+| Maven quick în CI | Rulează [workflow-ul quick](../../../.github/workflows/rentz-jvm-qualification.yml) pe commitul complet din `main`. <br> **Dovezi.** Confruntă rularea și recipisa cu acel commit, compară XML-urile Surefire originale cu totalurile Maven și verifică inventarul recipisei. |
 | Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. <br> **Dovezi.** [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
 | Efect vizibil pe dispozitiv | [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. <br> **Dovezi.** Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
 | Probă manuală pe dispozitiv sau în browser | Notează amprenta artefactului sau revizia publicată, platforma și profilul, pașii, rezultatul așteptat și cel observat, plus captura sau logul original. Atașează dovada la scenariul verificat. Verdictul acoperă observația respectivă. |
