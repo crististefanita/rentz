@@ -39,7 +39,9 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 ## Revizuire comparativă cu J4, J7, J1 și J8
 
-Am reverificat la 2026-12-09 pe revizii Git fixate și pe catalogul Rentz publicat la `3ee3400`. Tabelul păstrează scara de maturitate din comparația anterioară. Rentz câștigă trei puncte pentru dosarul 0.36.0 complet, verificarea fișierelor și recitirea reușită prin RAG. Notele evaluează dovezile pentru fiecare axă.
+Am reverificat la 2026-12-09 pe revizii Git fixate și pe catalogul Rentz publicat la `3ee3400`. Tabelul păstrează scara de maturitate din comparația anterioară.
+
+Rentz câștigă trei puncte pentru dosarul 0.36.0 complet, verificarea fișierelor și recitirea reușită prin RAG. Notele evaluează dovezile pentru fiecare axă.
 
 | Axă | Rentz / reper, din 100 | Observație | Următoarea dovadă |
 |---|---:|---|---|
@@ -80,6 +82,10 @@ flowchart LR
 
 Dovezile locale din `validation/rentz-036-comparison/repository-cohort-verified` includ amprentele claselor, logurile JUnit, XML-ul JaCoCo, datele de execuție și verdictul controlului negativ.
 
-**Reper Android JVM pe `3ee3400`.** Suita normală debug a trecut toate cele 185 de cazuri cu JaCoCo 0.8.13. În clasele aplicației Android a atins 1.664/2.835 de linii (58,69%) și 1.464/2.184 de ramuri (67,03%). Raportul modulului este `validation/rentz-036-comparison/android-jvm/jacoco.xml`. Suita completă atingea deja indirect ambele ramuri din `publishIfCurrent`. Cazul focalizat verifică explicit refuzul și proiecția identică octet cu octet.
+**Reper Android JVM pe `3ee3400`.**
+
+Suita normală debug a trecut toate cele 185 de cazuri cu JaCoCo 0.8.13. În clasele aplicației Android a atins 1.664/2.835 de linii (58,69%) și 1.464/2.184 de ramuri (67,03%). Raportul modulului este `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
+
+Suita completă atingea deja indirect ambele ramuri din `publishIfCurrent`. Cazul focalizat verifică explicit refuzul și proiecția identică octet cu octet.
 
 Următorul candidat JVM este starea de ocupare publicată de `SessionController.publish` în GAME și MENU când jucătorul este obligat să paseze. Metoda a atins 13 din 20 de ramuri. Păstrează proba pentru atingere și randare pe panoul Android real. [Controlerul sesiunii](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
