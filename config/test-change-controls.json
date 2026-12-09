@@ -691,14 +691,14 @@
       "criterion": "Mutating the input cannot alter a published achievement notice, and both its list and preview reject mutation. The first manual hand includes both the first completion unlock and 1/3 contract progress in the score notice."
     },
     {
-      "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance.",
-      "reason": "Introduce a direct regression for the Android static-review finding.",
+      "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance. Focused JUnit and JaCoCo before and after the regression. Removing the guard in an isolated copy breaks the new test.",
+      "reason": "Introduce a direct regression for the Android static-review finding. Exercise the conditional publication guard for a revoked session owner.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android",
-      "sha256": "f1220b5f2940dd82242e13a23eb3eb8d44882108beb46d1be794308cfb04fa2e",
-      "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle."
+      "sha256": "7bc044b8fd4010fcf42e4fc508ea60aa6e3c4c1f98bf01d2bf796efb93b75974",
+      "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle. A revoked handle receives false from conditional publication and leaves the current actor projection byte-identical."
     },
     {
       "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",

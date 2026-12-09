@@ -20,7 +20,7 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
-| 1 | **P1 · Originale de release și probă pe APK-ul semnat** · [auditul comparativ](ATF_RentzQuality.md#rentz-comparative-review) | 94 (40+28+17+9) | Adună originalele din manifest și verifică APK-ul semnat instalat pe dispozitivul rezervat. |
+| 1 | **P1 · Originale de release și probă pe APK-ul semnat** · [auditul comparativ](ATF_RentzQuality.md#rentz-comparative-review) | 94 (40+28+17+9) | Dosarul 0.36.0 a trecut pentru toate cele 13 originale. Consemnează proba pe APK-ul semnat instalat, pe dispozitivul rezervat. |
 | 2 | **P1 · Acceptanță nativă a mesei, turei și scorului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Rămân mâna cu o carte sau fără cărți pe fereastră scundă, pasul forțat, reluarea după pauză și egalitățile. Verificați și rangurile din evantai și etichetele actorului la text mărit. |
 | 3 | **P1 · Regulile și valorile versiunii originale** · [registrul regulilor](ATF_Rentz.md) | 84 (36+26+14+8) | Confirmați independent preset-ul, valorile neetichetate și frontierele execuției originale; declarațiile din instrucțiuni nu țin loc de rulare verificată. |
 | 4 | **P1 · Calificare CI pe commit fix** · [auditul comparativ](ATF_RentzQuality.md#rentz-comparative-review) | 83 (34+24+18+7) | Confirmă prima execuție găzduită a colecției rapide și deschide recipisa și XML-ul pentru SHA-ul selectat. |

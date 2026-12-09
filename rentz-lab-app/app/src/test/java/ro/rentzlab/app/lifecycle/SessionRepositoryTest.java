@@ -37,6 +37,21 @@ public class SessionRepositoryTest {
         assertEquals("{",storage.saved);assertEquals(0,storage.writes);
     }
 
+    @Test public void revokedOwnerCannotOverwriteTheCurrentProjection() throws Exception {
+        var storage = new LifecycleFixture.Memory();
+        var repository = new SessionRepository(storage);
+        var previous = repository.claim();
+        var current = repository.claim();
+        var game = new GameSession(4, 99, RentzPlayer.Difficulty.NORMAL);
+
+        assertTrue(current.publishIfCurrent(game, "GAME", false));
+        String published = storage.actor;
+        assertNotNull(published);
+
+        assertFalse(previous.publishIfCurrent(game, "MENU", true));
+        assertEquals(published, storage.actor);
+    }
+
     @Test public void claimingAndPersistingDoNotUseThePublicMonitor() throws ExecutionException, InterruptedException {
         var storage = new LifecycleFixture.Memory();
         var repository = new SessionRepository(storage);
