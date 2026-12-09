@@ -49,12 +49,16 @@ $cases = @(
 ~~~
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: Ce dovedește recipisa unei selecții JVM
     accDescr: Lansatorul rulează Maven din arhiva commitului, verifică XML-ul Surefire original și consemnează dovezile în recipisă.
-    GIT["Commit fixat"] -->|pregătește sursa| MAVEN["Rulare Maven"]
-    MAVEN -->|emite| XML["XML Surefire"]
-    XML -->|susține| RECEIPT["Recipisă JVM"]
+    state "Sursă fixată" as GIT
+    state "Rulare Maven" as MAVEN
+    state "XML verificat" as XML
+    state "Recipisă JVM" as RECEIPT
+    GIT --> MAVEN: pregătește și rulează
+    MAVEN --> XML: verifică originalele
+    XML --> RECEIPT: consemnează rezultatul
 ```
 
 <details>

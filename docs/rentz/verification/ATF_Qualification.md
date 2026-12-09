@@ -225,15 +225,15 @@ flowchart LR
 Pilotul propus revizuiește o recipisă finală de `regression` cu un commit atestat, când trebuie recuperate dovezi. Folosește un checkpoint LangGraph persistent. Lansatorul de componente execută testele, iar RAG evaluează porțile de calificare.
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: Revizuirea propusă a unei recipise de regresie
     accDescr: Revizuirea propune un pas când originalele coincid, așteaptă dacă lipsește un original și se blochează la diferențe. Reluarea verifică din nou aceeași rulare.
-    READ["Rulare fixată"] -->|verifică| MATCH{"Amprente identice?"}
-    MATCH -->|nu| BLOCK["Blochează"]
-    MATCH -->|da| PRESENT{"Originale prezente?"}
-    PRESENT -->|da| ADVICE["Recomandare"]
-    PRESENT -->|lipsesc| PAUSE["Cere originalul"]
-    PAUSE -.->|reia| READ
+    state "Revizuiește dovezile" as READ
+    state "Așteaptă originalul" as PAUSE
+    state "Decizie consemnată" as OUTCOME
+    READ --> PAUSE: original lipsă
+    PAUSE --> READ: același fir
+    READ --> OUTCOME: revizuire încheiată
 ```
 
 <details>

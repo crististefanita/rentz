@@ -245,12 +245,15 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 Folosește manifestul din revizia Git publicată și păstrează amprenta SHA-256 independent de dosarul copiat. Păstrează fișierul oficial `.sha256` lângă APK-ul descărcat.
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: Verificarea offline a unui dosar portabil de livrare
     accDescr: O amprentă de încredere fixează manifestul. Verificarea confruntă apoi APK-ul, checksum-ul și dovezile originale cu acel manifest.
-    TRUST["Amprentă de încredere"] -->|fixează| MANIFEST["Manifest"]
-    MANIFEST -->|ghidează| CHECK["Verificarea fișierelor"]
-    CHECK -->|stabilește| VERDICT["Starea dosarului"]
+    state "Manifest fixat" as MANIFEST
+    state "Fișiere verificate" as CHECK
+    state "Starea dosarului" as VERDICT
+    [*] --> MANIFEST: amprentă de încredere
+    MANIFEST --> CHECK: compară
+    CHECK --> VERDICT: raportează
 ```
 
 <details>
