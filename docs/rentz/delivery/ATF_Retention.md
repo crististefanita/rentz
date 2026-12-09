@@ -47,6 +47,12 @@ Inventory uncommitted changes, worktrees and runtime dependencies before moving 
 
 Qualify a fresh run in the external store when the original cannot be reread. Verify the current edition download with the qualification checks.
 
+| Keep available for | Files that matter |
+| --- | --- |
+| Offline audit | Published manifest, signed APK, official checksum and every original in the portable dossier. [Dossier verification](ATF_Release.md#portable-release-dossier) |
+| RAG reread | The bound checkout, runtime and classpath, suite XML and Extent, Android receipts and raw evidence at the referenced paths. Verify the phase again after moving scratch files. [Qualification](../verification/ATF_Qualification.md#recovering-qualification) |
+| Workspace cleanup | Reproducible probes, materialized catalog copies and synthetic fixture groups with an admitted retention plan. Retain the plan and the post-cleanup verdict. |
+
 <a id="planul-pentru-grupul-runtime"></a>
 
 ### Plan for the runtime group

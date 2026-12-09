@@ -88,11 +88,17 @@ After `readyForProductBuild=true`, use the provisioned signing identity to build
 .\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
 
-RAG reads the original evidence, applies the qualification checks and records its verdict.
+Read `report/release-rag-report.json` in the fresh RAG output directory. Review the fields that open the next stage.
 
-- The Java evaluator receives the permanent `rentz_back/.imp` root derived from the Git common directory. `RENTZ_DATA_ROOT` may select this root or a descendant. Register the component workspace against the tested source. RAG checks the same root when reading Android JVM evidence, including invocations from another checkout.
-- `READY_FOR_MAIN_PROMOTION_REVIEW` permits operator review.
-- Publication and download checks have their own gates.
+| Decision | Read in the report |
+| --- | --- |
+| Build and sign | `releaseWorkflow.readyForProductBuild=true` after the offline, local catalog and native gates pass. |
+| Review promotion | `releaseWorkflow.readyForMainPromotionReview=true` after `release-build` also passes for the same source. |
+| Verify publication | Read the publication, download and README receipts for the approved APK digest. Their gates can still be `NOT_RUN` in the pre-publication report. |
+
+The launcher prints the aggregate result. A pre-publication run can print `RAG-BLOCKED` while the requested stage is ready. Read its `releaseWorkflow` flag and individual `gates` before proceeding. [Evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
+
+- Invoke release RAG from the pinned checkout recorded as `source` in the component receipt. Use the same registered `rentz_back/.imp` data root for the original runs and a fresh output directory for each evaluation. The [editorial reconciliation](../verification/ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) path has its own inputs.
 
 - **Local qualification** binds regression, Extent, Android JVM, build and required native acceptance to the same commit.
 - **Android release path.** 3 complete hands, with Rentz first.

@@ -72,7 +72,7 @@ The receipt binds runner, transport and oracle by SHA-256. Offline tests also ch
 
 | Component | Responsibility |
 |---|---|
-| [ADB transport](../../../rentz-reference/tools/RentzAndroid.psm1) | Verifies the lease, runs commands and retrieves a hierarchy and capture from the same attempt. |
+| [ADB transport](../../../rentz-reference/tools/RentzAndroid.psm1) | Verifies the lease and targets `127.0.0.1:5555`. The default server is `tcp:192.168.56.1:5038`. A VirtualBox guest can set `RENTZ_ADB_SERVER_SOCKET` to `tcp:10.0.2.2:5038`. Hierarchy and capture come from the same attempt. |
 | [UI oracle](../../../rentz-reference/tools/RentzUiOracle.psm1) | Waits for the requested label or revision, chooses controls and rejects stale observations. Its observation interfaces support offline fixtures. |
 | [Native runner](../../../atf-tests/tools/run-shared-ui-sanity.ps1) | Binds actions to concrete interfaces. Publishes the frame admitted by the oracle and its scenario comparisons to Extent. |
 

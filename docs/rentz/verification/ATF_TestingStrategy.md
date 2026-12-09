@@ -315,9 +315,10 @@ stateDiagram-v2
 | Web adapter parity | Use the focused Pages selector, for example [next hand after resuming](ATF_ExecutableTests.md#next-hand-after-resume). <br> **Evidence.** Check the exit code and the cases printed by the runner, including seat counts when the journal has several table sizes. |
 | Offline regression | [ATF collections](ATF_Qualification.md#colecții-și-populații) select Maven and Android JVM checks. <br> **Evidence.** The [suite Extent report and execution receipt](ATF_Components.md#execuție) link the source manifest, XML inventory and verdict. |
 | Visible device behavior | [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. <br> **Evidence.** Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
+| Manual device or browser check | Record the artifact digest or deployed revision, platform and profile, steps, expected and observed behavior, and original capture or log. Attach it to the scenario reviewed. Its verdict covers that observation. |
 | Published edition | The [release catalog](../../../release/README.md) links to the edition manifest. <br> **Evidence.** Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |
 
-A focused run proves the scenarios it selected. Qualifying an APK requires the gates in the [release process](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
+A focused run proves the scenarios it selected. Manual evidence supports operator review. The APK release decision uses the source-bound receipts and original reports in the [release process](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
 <a id="limba-rapoartelor"></a>
 ### Report language

@@ -232,7 +232,7 @@ flowchart LR
 
 #### Proposed LangGraph evidence review
 
-The proposed pilot reviews a completed `regression` receipt with an attested commit when evidence needs recovery. It uses a durable LangGraph checkpoint. The component launcher executes tests, and RAG evaluates the qualification gates.
+This proposed LangGraph pilot would guide recovery from a completed `regression` receipt. The current path uses the component launcher for execution and the RAG evaluator for decisions. The pilot would checkpoint the review and return control to the operator.
 
 ```mermaid
 stateDiagram-v2
@@ -240,10 +240,13 @@ stateDiagram-v2
     accDescr: The review offers advice when original evidence matches, pauses for a missing original and blocks a mismatch. Resumption rechecks the same run.
     state "Review evidence" as READ
     state "Wait for original" as PAUSE
-    state "Outcome recorded" as OUTCOME
+    state "Inputs match" as OUTCOME
+    state "Mismatch recorded" as BLOCKED
+    [*] --> READ
     READ --> PAUSE: missing original
-    PAUSE --> READ: same thread
-    READ --> OUTCOME: review complete
+    PAUSE --> READ: same thread and digest check
+    READ --> BLOCKED: digest differs
+    READ --> OUTCOME: verified originals
 ```
 
 <details>
