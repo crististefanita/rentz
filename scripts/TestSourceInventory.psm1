@@ -10,7 +10,7 @@ function Invoke-RentzInventoryProcess {
     try{
         if(-not$process.Start()){throw 'TEST-INVENTORY: process did not start'}
         $stdout=$process.StandardOutput.ReadToEndAsync();$stderr=$process.StandardError.ReadToEndAsync()
-        if(-not$process.WaitForExit(60000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw "TEST-INVENTORY: bounded parser deadline exceeded ($([IO.Path]::GetFileName($Executable)))"}
+        if(-not$process.WaitForExit(120000)){$process.Kill($true);[void]$process.WaitForExit(5000);throw "TEST-INVENTORY: bounded parser deadline exceeded ($([IO.Path]::GetFileName($Executable)))"}
         if(-not$stdout.Wait(5000)-or-not$stderr.Wait(5000)){throw 'TEST-INVENTORY: parser streams did not finish'}
         $output=$stdout.GetAwaiter().GetResult();$diagnostic=$stderr.GetAwaiter().GetResult()
         if($process.ExitCode-ne0){throw "TEST-INVENTORY: parser failed. $diagnostic $output"}

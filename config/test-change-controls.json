@@ -170,7 +170,7 @@
       "allowDelete": false,
       "owner": "Rentz governance and J0 shared library adoption",
       "sha256": "5493613c6dfcd091f181e46b865c4f2c5eb69fa18752cbaf75c281b268cb6e3c",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes."
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout."
     },
     {
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
@@ -180,7 +180,7 @@
       "allowDelete": false,
       "owner": "Rentz governance and J0 shared library adoption",
       "sha256": "3d1c23bd96cf9978cb4a74abb470008189ecf8b201e80ad36c486361a6d2aac6",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes."
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout."
     },
     {
       "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
@@ -415,7 +415,7 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
@@ -425,7 +425,7 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestHierarchy.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
@@ -435,7 +435,7 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
@@ -445,7 +445,7 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
@@ -485,7 +485,7 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The Rentz binding facade must invoke the published JavaSourceParser; the previous local compiler route produces a diagnostic with the physical source and a repair hint.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout. The Rentz binding facade must invoke the published JavaSourceParser; the previous local compiler route produces a diagnostic with the physical source and a repair hint.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
@@ -525,12 +525,12 @@
     {
       "path": "scripts/TestSourceInventory.psm1",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The parser has a 120-second deadline on the Windows VM and still terminates its process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "0227b3becf3a340c0c13073272f53048cc674e50eeb3b3c9197bef98dc2929df"
+      "sha256": "33767086fa597e36a897e2c03347897842c8aed98a774fa3998d756ccfb6c8c5"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
