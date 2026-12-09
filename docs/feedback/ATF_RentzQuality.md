@@ -79,3 +79,7 @@ flowchart LR
 - **Domeniu** — contoarele aparțin unei metode și suitei selectate. Proba pe APK păstrează separat identitatea instalată și dovezile ei. Pentru remăsurare, folosește aceleași fișiere de clasă și același numitor. [Strategia](../rentz/verification/ATF_TestingStrategy.md#rulare-și-dovezi) · [Contoarele JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
 
 Dovezile locale din `validation/rentz-036-comparison/repository-cohort-verified` includ amprentele claselor, logurile JUnit, XML-ul JaCoCo, datele de execuție și verdictul controlului negativ.
+
+**Reper Android JVM pe `3ee3400`.** Suita normală debug a trecut toate cele 185 de cazuri cu JaCoCo 0.8.13. În clasele aplicației Android a atins 1.664/2.835 de linii (58,69%) și 1.464/2.184 de ramuri (67,03%). Raportul modulului este `validation/rentz-036-comparison/android-jvm/jacoco.xml`. Suita completă atingea deja indirect ambele ramuri din `publishIfCurrent`. Cazul focalizat verifică explicit refuzul și proiecția identică octet cu octet.
+
+Următorul candidat JVM este starea de ocupare publicată de `SessionController.publish` în GAME și MENU când jucătorul este obligat să paseze. Metoda a atins 13 din 20 de ramuri. Păstrează proba pentru atingere și randare pe panoul Android real. [Controlerul sesiunii](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
