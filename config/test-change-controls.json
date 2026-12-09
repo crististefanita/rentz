@@ -63,14 +63,14 @@
       "criterion": "The product keeps the public application ID and unsuffixed version name. The separately isolated UI test build remains distinct."
     },
     {
-      "proof": "ReleaseGovernanceTest, the published 0.35.0 manifest and the 0.36.0 RAG local-catalog gate.",
-      "reason": "Stage the 0.36.0 candidate while preserving the verified 0.35.0 publication.",
+      "proof": "Signed build, RAG promotion review and both public download receipts.",
+      "reason": "Promote the verified published 0.36.0 edition to current.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "631c91fc139a6a750af84c0025b10e9c9ae3401f46ecf59bd8d97e5561498a87",
-      "criterion": "The catalog keeps 0.35.0 current and records 0.36.0 with version code 40 separately until publication succeeds."
+      "sha256": "62205c1d9a8f6448720aa39f6251a16d4a43685b4b65f134e3495c40360a26e8",
+      "criterion": "The current catalog and README identify the exact 0.36.0 APK and its published source commit."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",

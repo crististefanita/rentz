@@ -31,7 +31,7 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 
 ## The game
 
-- [Download Rentz APK 0.35.0](https://github.com/crististefanita/rentz/releases/download/v0.35.0/RentzLab-0.35.0.apk)
+- [Download Rentz APK 0.36.0](https://github.com/crististefanita/rentz/releases/download/v0.36.0/RentzLab-0.36.0.apk)
 - [Play Rentz online](https://crististefanita.github.io/rentz/)
 
 ## ATF architecture
@@ -102,7 +102,7 @@ Maven regression and Android JVM checks run from the project root in PowerShell 
 
 ### Android and Web evidence for RAG
 
-For Android, the versioned 0.35.0 manifest records native four-seat acceptance, while the retained host runs cover JVM behavior such as session restore and profile state. [Android results](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
+For Android, the versioned 0.36.0 manifest records native four-seat acceptance, while the retained host runs cover JVM behavior such as session restore and profile state. [Android results](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 For Web, the retained build and Chromium checks describe a local revision. The Pages record identifies the deployed revision and the observed resume after reload. [Web results](atf-ui-browser/README.md#observed-web-evidence)
 
@@ -135,7 +135,7 @@ The evidence supports a future RAG review. Native acceptance and release qualifi
 
 - [Rentz documentation map](docs/README.md)
 - [Offline evaluation of AI players](docs/rentz/game/ATF_Learning.md)
-- [Rentz Lab 0.35.0 edition documentation](release/0.35.0/README.md)
+- [Rentz Lab 0.36.0 edition documentation](release/0.36.0/README.md)
 - [Edition catalog](release/README.md)
 - [Active feedback](docs/feedback/README.md)
 
