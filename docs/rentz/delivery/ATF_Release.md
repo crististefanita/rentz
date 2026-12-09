@@ -285,6 +285,23 @@ Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest 
 
 Collection writes `result.json`. `-Verify` recomputes and prints the current status from disk. To include a recovered original, collect into a new dossier and pass its manifest key and file path in `-Recovered`. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
 
+<a id="live-checkout-closeout"></a>
+
+### Live checkout closeout
+
+```mermaid
+flowchart LR
+    accTitle: Finalizing a published Rentz edition
+    accDescr: The live checkout follows origin/main, the external store holds the verified package, and the portable dossier preserves the audit.
+    ORIGIN["origin/main"] --> MAIN["Live main · fast-forward"]
+    MAIN --> APK["APK and checksum · external store"]
+    APK --> DOSSIER["Portable dossier · PASS"]
+```
+
+1. Fetch `origin` from the live checkout and fast-forward a clean `main` to `origin/main` with `git merge --ff-only origin/main`. Keep edits and build staging in the allocated development workspace.
+2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
+3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
+
 ## Publication and download
 
 Publication, confirmed access and retirement eligibility have separate results. The operator updates the catalog and README link after both downloads match the signed binary.
