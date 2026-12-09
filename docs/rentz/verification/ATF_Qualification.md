@@ -235,15 +235,15 @@ flowchart LR
 The proposed pilot reviews a completed `regression` receipt with an attested commit when evidence needs recovery. It uses a durable LangGraph checkpoint. The component launcher executes tests, and RAG evaluates the qualification gates.
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: Proposed review of a regression receipt
     accDescr: The review offers advice when original evidence matches, pauses for a missing original and blocks a mismatch. Resumption rechecks the same run.
-    READ["Pinned run"] -->|rechecks| MATCH{"Hashes match?"}
-    MATCH -->|no| BLOCK["Block review"]
-    MATCH -->|yes| PRESENT{"Originals present?"}
-    PRESENT -->|yes| ADVICE["Record advice"]
-    PRESENT -->|missing| PAUSE["Ask operator"]
-    PAUSE -.->|resume| READ
+    state "Review evidence" as READ
+    state "Wait for original" as PAUSE
+    state "Outcome recorded" as OUTCOME
+    READ --> PAUSE: missing original
+    PAUSE --> READ: same thread
+    READ --> OUTCOME: review complete
 ```
 
 <details>

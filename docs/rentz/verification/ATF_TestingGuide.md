@@ -49,12 +49,16 @@ $cases = @(
 ~~~
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: What a focused JVM receipt proves
     accDescr: The launcher runs Maven from an archived commit, checks the original Surefire XML and records its evidence in the receipt.
-    GIT["Pinned commit"] -->|stages| MAVEN["Maven run"]
-    MAVEN -->|emits| XML["Surefire XML"]
-    XML -->|supports| RECEIPT["JVM receipt"]
+    state "Source pinned" as GIT
+    state "Maven run" as MAVEN
+    state "XML checked" as XML
+    state "JVM receipt" as RECEIPT
+    GIT --> MAVEN: stage and run
+    MAVEN --> XML: check originals
+    XML --> RECEIPT: record result
 ```
 
 <details>

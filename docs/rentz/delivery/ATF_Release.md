@@ -250,12 +250,15 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 Use the manifest from the published Git revision and keep its SHA-256 independently of the copied dossier. Keep the official `.sha256` file next to the downloaded APK.
 
 ```mermaid
-flowchart TB
+stateDiagram-v2
     accTitle: Offline verification of a portable release dossier
     accDescr: A trusted digest pins the manifest. The verifier then checks the APK, its checksum and the original evidence against that manifest.
-    TRUST["Trusted digest"] -->|pins| MANIFEST["Manifest"]
-    MANIFEST -->|guides| CHECK["File checks"]
-    CHECK -->|determine| VERDICT["Dossier status"]
+    state "Manifest pinned" as MANIFEST
+    state "Files checked" as CHECK
+    state "Dossier status" as VERDICT
+    [*] --> MANIFEST: trusted digest
+    MANIFEST --> CHECK: compare
+    CHECK --> VERDICT: report
 ```
 
 <details>
