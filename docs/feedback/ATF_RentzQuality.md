@@ -78,10 +78,19 @@ The ATF-AI coverage guide ties every measurement to its source, class files, exe
 flowchart LR
     accTitle: Move the stale owner contract to a JVM component
     accDescr: JaCoCo identifies the missed branch, the test compares the saved projection, and a negative control checks the oracle.
-    MEASURE["Same bytecode · missed branch"] --> CASE["Revoked owner publication"]
-    CASE --> ORACLE["False result and identical projection"]
-    ORACLE --> VERIFY["Repeat measurement and negative control"]
+    MEASURE["Same bytecode · missed branch"] -->|selects| CASE["Revoked owner publication"]
+    CASE -->|asserts| ORACLE["False result and identical projection"]
+    ORACLE -->|validates| VERIFY["Repeat measurement and negative control"]
 ```
+
+<details>
+<summary><strong>Legend — baseline, assertion and repeat measurement</strong></summary>
+
+- **Baseline.** The same compiled class anchors both JaCoCo measurements.
+- **Assertion.** The revoked owner receives a rejection and the saved projection stays identical.
+- **Repeat measurement.** The negative control checks that the new case detects a missing guard.
+
+</details>
 
 | Cohort | JUnit | Branches in `publishIfCurrent` |
 |---|---:|---:|

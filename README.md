@@ -36,21 +36,37 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 
 ## ATF architecture
 
+The two clients share the game rules. Each keeps its own session, visible state and saved journal.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    accTitle: Which clients use the game engine?
-    accDescr: Android and the browser pass player commands to the shared Java engine and present the resulting state through their own interfaces.
-    APP["Android"] -->|calls| CORE["Engine"]
-    WEB["Web"] -->|calls| CORE
+    accTitle: From player command to table and saved journal
+    accDescr: Android and Web receive commands in separate sessions. The same game rules govern both. Each client updates its table and keeps a local journal.
+    COMMAND["Player command"]
+    CORE["game-core<br/>rules · scoring · AI"]
+    ANDROID["Android session"]
+    WEB["Web session<br/>TeaVM worker"]
+    AND_TABLE["Android table<br/>and score"]
+    WEB_TABLE["Browser table<br/>and score"]
+    AND_SAVE["Local Android<br/>journal"]
+    WEB_SAVE["Browser journal<br/>localStorage"]
+    COMMAND -->|native gesture| ANDROID
+    COMMAND -->|page action| WEB
+    CORE -->|supplies Java rules| ANDROID
+    CORE -->|supplies compiled rules| WEB
+    ANDROID -->|updates the view| AND_TABLE
+    WEB -->|returns the view| WEB_TABLE
+    ANDROID -->|writes the save| AND_SAVE
+    WEB -->|returns the save| WEB_SAVE
 ```
 
 <details>
-<summary><strong>Legend — Which clients use the game engine?</strong></summary>
+<summary><strong>Legend — commands, display and saved state</strong></summary>
 
-- **Android.** Owns the native session, navigation, profile and persistence. The shared UI library supplies visual components.
-- **Web.** Projects public state into the shared browser shell and keeps the browser profile locally.
-- **Engine.** Owns legal moves, scoring and state. AI policies receive the acting player’s observation.
+- **Shared rules.** The engine owns legal moves and scoring. AI policies receive the acting player's observation.
+- **Android.** The controller applies commands, commits accepted changes and exposes the session to the native presentation. The repository owns the journal used after reopening. [Session controller](rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+- **Web.** The worker responds with the visible state and a checkpoint. The page stores the checkpoint in `localStorage` and restores it after reload. [Pages entry point](atf-ui-browser/pages/src/main/java/ro/cardtable/browser/RentzPage.java)
 
 </details>
 
@@ -70,21 +86,38 @@ flowchart LR
 
 ## Verification and delivery
 
+The Android delivery path qualifies the test APK, then ties the signed product APK to the same source and accepted evidence.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":6}}}%%
-flowchart LR
-    accTitle: What evidence precedes publication?
-    accDescr: The pinned source goes through offline regression, native Android acceptance and publication checks.
-    HOST["Offline"] -->|feeds| RELEASE["Delivery"]
-    NATIVE["Native"] -->|attests| RELEASE
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+stateDiagram-v2
+    accTitle: Android source, evidence and publication
+    accDescr: Offline regression and native acceptance provide the evidence needed to sign. RAG checks the signed product before operator review and publication. A missing or inconsistent proof sends the operator back to the affected stage.
+    state "Pinned Git source" as SOURCE
+    state "Offline regression · Maven and Android JVM" as HOST
+    state "UI-sanity APK · native acceptance" as NATIVE
+    state "RAG review before signing" as PREBUILD
+    state "Signed APK and SHA-256" as PRODUCT
+    state "RAG review before promotion" as PROMOTION
+    state "Recover evidence for the affected stage" as REPAIR
+    state "GitHub Release and verified downloads" as RELEASE
+    SOURCE --> HOST: pins the inputs
+    HOST --> NATIVE: admits the test build
+    NATIVE --> PREBUILD: submits host and native originals
+    PREBUILD --> PRODUCT: admits signing
+    PREBUILD --> REPAIR: requests more evidence
+    PRODUCT --> PROMOTION: adds the signed build receipt
+    PROMOTION --> REPAIR: requests more evidence
+    PROMOTION --> RELEASE: operator approves
 ```
 
 <details>
-<summary><strong>Legend — What evidence precedes publication?</strong></summary>
+<summary><strong>Legend — source, evidence and release decisions</strong></summary>
 
-- **Offline.** Maven and Android JVM check the engine, shared presentation, persistence and ATF contracts.
-- **Native.** The test APK provides gameplay, display and restart evidence for the identified build.
-- **Delivery.** RAG checks the originals before signing and the signed APK before promotion. Publication verifies the completed download.
+- **Regression.** The original XML, Extent report and receipt identify the tested inputs and the executed selection.
+- **Native acceptance.** The UI-sanity package exercises three complete hands, starting with Rentz, with display and resumption evidence. The signed product has a separate package identity and digest.
+- **RAG.** `readyForProductBuild` admits signing and `readyForMainPromotionReview` admits operator review once the signed build proof is present. [Android qualification sequence](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Publication.** An operator approves promotion. Publication records its own download evidence.
 
 </details>
 

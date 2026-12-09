@@ -299,10 +299,19 @@ Collection writes `result.json`. `-Verify` recomputes and prints the current sta
 flowchart LR
     accTitle: Finalizing a published Rentz edition
     accDescr: The live checkout follows origin/main, the external store holds the verified package, and the portable dossier preserves the audit.
-    ORIGIN["origin/main"] --> MAIN["Live main · fast-forward"]
-    MAIN --> APK["APK and checksum · external store"]
-    APK --> DOSSIER["Portable dossier · PASS"]
+    ORIGIN["origin/main"] -->|synchronizes| MAIN["Live main · fast-forward"]
+    MAIN -->|identifies| APK["APK and checksum · external store"]
+    APK -->|supplies evidence| DOSSIER["Portable dossier · PASS"]
 ```
+
+<details>
+<summary><strong>Legend — synchronized source and portable evidence</strong></summary>
+
+- **Live main.** A fast-forward records the exact published source revision.
+- **Published package.** Verify the signer, Android metadata and SHA-256 against the release records.
+- **Portable dossier.** Record the source tag and the verification result for the archived evidence.
+
+</details>
 
 1. Fetch `origin` from the live checkout and fast-forward a clean `main` to `origin/main` with `git merge --ff-only origin/main`. Keep edits and build staging in the allocated development workspace.
 2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
