@@ -285,6 +285,7 @@ La șase jucători, Totale urmează după o mână de Whist deja confirmată. Ca
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: De la ultima carte la istoricul restaurat
     accDescr: Ambele adaptoare deschid aceeași salvare. Avansarea prematură o păstrează. Ultima carte legală adaugă un rând, iar reluarea păstrează toate rândurile confirmate.
     state "Salvare" as PENDING
@@ -325,6 +326,7 @@ Android JVM se oprește la rândul alegătorului. Pages execută alegerea botulu
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Reluare înainte și după ultimul alegător
     accDescr: Redeschide o mână confirmată și avansează o singură dată. Ultimul bot alege după penultima decontare, iar jucătorul alege după ultima decontare din rotație. Istoricul se păstrează la reluare, iar refuzurile lasă mâna nouă neschimbată.
     state "Scor salvat" as SETTLED

@@ -223,14 +223,14 @@
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
     },
     {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Follow the relocated live guide in the shared documentation fixture.",
+      "proof": "DocumentationControlsTest with positive and negative diagram fixtures",
+      "reason": "Recognize the canonical localized module-map headings and verify the state diagram orientation policy.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "8059fe4c4d4ea942edfd1eb2bff5b21a7ccdabbdbfc1c2a31f8b2bffd17d0269",
-      "criterion": "The healthy guide resolves and its mutations still produce independently identified diagnostics."
+      "sha256": "d24d6f5927771e155703182a7450e50064175431095d2454d97e6a3efff5ea2b",
+      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -554,13 +554,13 @@
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
-      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths.",
-      "proof": "DocumentationContractTest and DocumentationControlsTest",
+      "reason": "Apply the Rentz left-to-right state diagram policy using the pinned Governance Kit Markdown and Mermaid projections.",
+      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive.",
+      "proof": "DocumentationDiagramGovernanceTest and DocumentationControlsTest",
       "owner": "Rentz executable documentation",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "04afe10a60c8ff44b5cdcc91d039abe48f1a2a1c955a36c40e4f7995a5dba252"
+      "sha256": "1b4fcc36537f9ae202fc17a088caf1f36bacf5fd89f0d8c526b18b3ba85e10ac"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",

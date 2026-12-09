@@ -25,11 +25,11 @@ Pornește de la o singură întrebare și alege cea mai mică diagramă care ră
 | Cum devin intrările un rezultat? | `flowchart LR` | Citește de la stânga la dreapta intrarea, transformarea și ieșirea. Păstrează ramurile lângă decizia de care aparțin. |
 | Cum sunt grupate verificările pe granițe? | `flowchart TB` unde profilul îl acceptă | Folosește o ierarhie verticală dacă obții etichete mai scurte, mai puține încrucișări sau o lățime mai mică. Compară ambele orientări înainte de alegere. |
 | În ce ordine acționează participanții? | `sequenceDiagram` | Păstrează participanții responsabili de pași și arată ordinea cererilor și a observațiilor. |
-| Ce se schimbă după o comandă sau un refuz? | `stateDiagram-v2` | Arată stările relevante și condițiile tranzițiilor dintre ele. |
+| Ce se schimbă după o comandă sau un refuz? | `stateDiagram-v2` cu `direction LR` | Citește stările de la stânga la dreapta, cu condițiile pe tranziții. |
 
 Scurtează etichetele și separă ramurile fără legătură înainte să schimbi orientarea. Păstrează aranjarea aprobată a unei diagrame când întrebarea și lizibilitatea ei rămân valabile. Menține aceleași ID-uri, topologie, ordine de citire și orientare în ambele ediții. Tradu etichetele și descrierea accesibilă. [Bune practici ATF pentru documentație](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/practices/README_Atf_DocumentationBestPractices.md#diagrams-one-question-one-perspective)
 
-Pentru diagramele de flux din ghidurile Rentz, validatorul curent cere `LR`. Dacă o ramificație ierarhică devine prea lată, împarte întrebarea în două diagrame sau folosește un tabel pentru decizii. [Verificarea Mermaid din Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
+Governance Kit verifică fluxurile de la stânga la dreapta și aplică profilul compact al hărții de module din README-ul principal. Limita este de 18 caractere vizibile per nod și 12 per etichetă de săgeată, cu detaliile în legendă. Testul Rentz folosește același parser pentru a verifica declarația inițială `direction LR` din diagramele de stare. [Verificarea Mermaid din Rentz](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java)
 
 În previzualizarea GitHub, verifică diagrama și deschide legenda la zoom implicit și la lățime mică. Măsoară lățimea articolului și a tabelului, deoarece marginile GitHub reduc spațiul util. Păstrează axele comparației în tabel și mută descrierile lungi sub el.
 

@@ -246,6 +246,7 @@ Pilotul LangGraph propus ar ghida recuperarea pornind de la o recipisă finală 
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Revizuirea propusă a unei recipise de regresie
     accDescr: Revizuirea propune un pas când originalele coincid, așteaptă dacă lipsește un original și se blochează la diferențe. Reluarea verifică din nou aceeași rulare.
     state "Revizuiește dovezile" as READ

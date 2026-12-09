@@ -108,6 +108,25 @@ class DocumentationControlsTest {
         assertEquals(List.of(), violations);
     }
 
+    @Test void stateDiagramDirectionMustBeExplicitAndHorizontal() throws Exception {
+        Path guide = root.resolve("README.md");
+        String diagram = "~~~mermaid\nstateDiagram-v2\n%sREADY --> RUNNING: start\n~~~\n\n"
+                + "<details>\n<summary>Legend — Run state</summary>\n\n"
+                + "- The launch moves the suite from ready to running.\n\n</details>\n";
+        Files.writeString(guide, diagram.formatted("direction LR\n"));
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        DocumentationDiagramGovernanceTest.validate(guide, root, violations);
+        assertEquals(List.of(), violations);
+
+        for (String direction : List.of("", "direction TB\n", "%% direction LR\n")) {
+            Files.writeString(guide, diagram.formatted(direction));
+            violations.clear();
+            DocumentationDiagramGovernanceTest.validate(guide, root, violations);
+            assertEquals(List.of("DOC-DIAG-STATE-ORIENTATION"),
+                    violations.stream().map(DocumentationGovernanceSupport.Violation::code).toList(), direction);
+        }
+    }
+
     @Test void existingFilesOutsideTheCheckoutCannotSatisfyTheDocumentationContract() throws Exception {
         Path project = Files.createDirectory(root.resolve("project"));
         Path guide = project.resolve("README.md");
@@ -162,7 +181,7 @@ class DocumentationControlsTest {
     @Test void rootReadmeIntroducesArchitectureAndEvidenceBeforeTheFirstGame() throws Exception {
         String readme = Files.readString(GovernanceProject.root().resolve("README.md"));
         boolean romanian = readme.contains("## Pe scurt");
-        int architecture = readme.indexOf(romanian ? "## Arhitectura ATF" : "## ATF architecture");
+        int architecture = readme.indexOf(romanian ? "## Harta modulelor" : "## Module map");
         int evidence = readme.indexOf(romanian ? "## Verificare și livrare" : "## Verification and delivery");
         int firstGame = readme.indexOf(romanian ? "## Prima partidă" : "## First game");
         assertTrue(architecture >= 0 && evidence > architecture && firstGame > evidence,

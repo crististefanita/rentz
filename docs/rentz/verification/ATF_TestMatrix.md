@@ -85,17 +85,18 @@ Revizuirea propusă pornește de la recipisa finală de regresie, inclusiv una c
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
+    direction LR
     accTitle: Revizuire propusă pentru originale conforme, lipsă sau diferite
     accDescr: Revizuirea propusă fixează recipisa finală. Așteaptă originalele lipsă, se blochează la o amprentă diferită și prezintă operatorului dovezile verificate.
-    state "Recipisa finală de regresie" as RECEIPT
-    state "Compară amprentele originalelor" as CHECK
+    state "Recipisă finală" as RECEIPT
+    state "Verifică amprente" as CHECK
     state "Cere originalul lipsă" as WAIT
     state "Înregistrează diferența" as BLOCK
     state "Propune următorul pas" as ADVICE
     state "Decizia operatorului" as OPERATOR
     RECEIPT --> CHECK: fixează identitatea rulării
     CHECK --> WAIT: original lipsă
-    WAIT --> CHECK: aceeași rulare după recuperare
+    WAIT --> CHECK: aceeași rulare
     CHECK --> BLOCK: amprentă diferită
     CHECK --> ADVICE: originale conforme
     ADVICE --> OPERATOR: consemnează decizia

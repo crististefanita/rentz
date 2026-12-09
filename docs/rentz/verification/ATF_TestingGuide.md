@@ -50,6 +50,7 @@ $cases = @(
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Ce dovedește recipisa unei selecții JVM
     accDescr: Lansatorul rulează Maven din arhiva commitului, verifică XML-ul Surefire original și consemnează dovezile în recipisă.
     state "Sursă fixată" as GIT

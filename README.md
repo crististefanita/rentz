@@ -34,31 +34,29 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 - [Descarcă Rentz APK 0.36.0](https://github.com/crististefanita/rentz/releases/download/v0.36.0/RentzLab-0.36.0.apk)
 - [Joacă Rentz online](https://crististefanita.github.io/rentz/)
 
-## Arhitectura ATF
+## Harta modulelor
+
+<a id="arhitectura-atf"></a>
 
 Cele două interfețe folosesc aceleași reguli. Fiecare își păstrează propria sesiune, starea vizibilă și jurnalul salvat.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    accTitle: De la comanda jucătorului la masă și salvare
-    accDescr: Android și Web primesc comenzi în sesiuni distincte. Aceleași reguli se aplică în ambele. Fiecare client actualizează masa și păstrează un jurnal local.
-    COMMAND["Comanda jucătorului"]
-    CORE["game-core<br/>reguli · punctaj · AI"]
+    accTitle: De la comanda jucătorului la masă și jurnal
+    accDescr: Android și Web aplică regulile comune în sesiuni separate. Fiecare afișează starea și păstrează un jurnal local.
+    COMMAND["Comandă jucător"]
+    CORE["Reguli de joc"]
     ANDROID["Sesiune Android"]
-    WEB["Sesiune Web<br/>worker TeaVM"]
-    AND_TABLE["Masă și scor<br/>pe Android"]
-    WEB_TABLE["Masă și scor<br/>în browser"]
-    AND_SAVE["Jurnal local<br/>pe Android"]
-    WEB_SAVE["Jurnal în browser<br/>localStorage"]
-    COMMAND -->|gest nativ| ANDROID
-    COMMAND -->|acțiune în pagină| WEB
-    CORE -->|furnizează regulile Java| ANDROID
-    CORE -->|furnizează regulile compilate| WEB
-    ANDROID -->|actualizează afișarea| AND_TABLE
-    WEB -->|returnează starea vizibilă| WEB_TABLE
-    ANDROID -->|scrie salvarea| AND_SAVE
-    WEB -->|returnează salvarea| WEB_SAVE
+    WEB["Sesiune Web"]
+    NATIVE["Ecran și salvare"]
+    BROWSER["Pagină și salvare"]
+    COMMAND -->|trimite| ANDROID
+    COMMAND -->|trimite| WEB
+    CORE -->|guvernează| ANDROID
+    CORE -->|guvernează| WEB
+    ANDROID -->|publică| NATIVE
+    WEB -->|publică| BROWSER
 ```
 
 <details>
@@ -86,29 +84,22 @@ flowchart LR
 
 ## Verificare și livrare
 
-Traseul Android califică APK-ul de test, apoi leagă APK-ul semnat de aceeași sursă și de dovezile admise.
+Revizia Git fixează sursa pentru regresia offline, calificarea nativă și APK-ul de produs. Două verificări RAG califică semnarea și revizuirea operatorului.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
-stateDiagram-v2
-    accTitle: Sursa, dovezile și publicarea Android
-    accDescr: Regresia offline și acceptanța nativă furnizează dovezile pentru semnare. RAG verifică produsul semnat înaintea revizuirii și publicării. O dovadă lipsă sau neconcordantă trimite operatorul la etapa afectată.
-    state "Sursă Git fixată" as SOURCE
-    state "Regresie offline · Maven și Android JVM" as HOST
-    state "APK UI-sanity · acceptanță nativă" as NATIVE
-    state "Revizuire RAG înainte de semnare" as PREBUILD
-    state "APK semnat și SHA-256" as PRODUCT
-    state "Revizuire RAG înainte de promovare" as PROMOTION
-    state "Recuperează dovezile etapei afectate" as REPAIR
-    state "GitHub Release și descărcări verificate" as RELEASE
-    SOURCE --> HOST: fixează intrările
-    HOST --> NATIVE: admite buildul de test
-    NATIVE --> PREBUILD: predă originalele JVM și native
-    PREBUILD --> PRODUCT: admite semnarea
-    PREBUILD --> REPAIR: cere dovezi suplimentare
-    PRODUCT --> PROMOTION: adaugă recipisa buildului semnat
-    PROMOTION --> REPAIR: cere dovezi suplimentare
-    PROMOTION --> RELEASE: operatorul aprobă
+flowchart LR
+    accTitle: De la revizia sursei la ediția verificată
+    accDescr: Dovezile offline și native califică semnarea. RAG verifică APK-ul semnat înaintea revizuirii operatorului, iar publicarea verifică descărcarea.
+    SOURCE["Revizie Git"]
+    EVIDENCE["JVM + nativ"]
+    PRODUCT["APK semnat"]
+    REVIEW["Revizuire operator"]
+    RELEASE["Ediție verificată"]
+    SOURCE -->|fixează| EVIDENCE
+    EVIDENCE -->|RAG admite| PRODUCT
+    PRODUCT -->|RAG admite| REVIEW
+    REVIEW -->|aprobă| RELEASE
 ```
 
 <details>
@@ -117,6 +108,7 @@ stateDiagram-v2
 - **Regresie.** XML-ul original, raportul Extent și recipisa identifică intrările verificate și selecția executată.
 - **Acceptanță nativă.** Pachetul UI-sanity verifică trei mâini complete, cu Rentz prima, și păstrează dovezile de afișare și reluare. APK-ul de produs semnat are pachet și amprentă proprii.
 - **RAG.** `readyForProductBuild` permite semnarea, iar `readyForMainPromotionReview` permite revizuirea operatorului după admiterea dovezii buildului semnat. [Ordinea calificării Android](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Recuperare.** Dacă o verificare RAG cere dovezi suplimentare, revino la etapa afectată și verifică rezultatul original.
 - **Publicare.** Operatorul aprobă promovarea. Publicarea consemnează separat verificarea descărcărilor.
 
 </details>

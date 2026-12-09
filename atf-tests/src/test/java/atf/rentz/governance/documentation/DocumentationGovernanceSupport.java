@@ -3,6 +3,8 @@ package atf.rentz.governance.documentation;
 import atf.governance.documentation.DocumentationGovernance;
 import atf.governance.documentation.DocumentationProfile;
 import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MermaidGraph;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -64,6 +66,23 @@ public final class DocumentationGovernanceSupport {
         for (var finding : findings) {
             violations.add(new Violation(finding.code(), finding.file(), finding.line(),
                     finding.finding(), finding.rule(), finding.fix()));
+        }
+        if (rule == DocumentationGovernance.Rule.DIAGRAM) {
+            validateStateOrientations(path, root, lines, violations);
+        }
+    }
+
+    private static void validateStateOrientations(Path path, Path root, List<String> lines, List<Violation> violations) {
+        for (var block : MarkdownSource.parse(String.join("\n", lines)).blocks()) {
+            if (!block.closed() || !block.language().equals("mermaid")) continue;
+            var statements = MermaidGraph.statements(block.body());
+            if (statements.isEmpty() || !statements.getFirst().text().matches("stateDiagram-v2;?")) continue;
+            if (statements.size() < 2 || !statements.get(1).text().matches("direction\\s+LR;?")) {
+                violations.add(violation("DOC-DIAG-STATE-ORIENTATION", root, path, block.start(),
+                        "state diagram has no opening left-to-right direction",
+                        "Rentz state diagrams read from left to right",
+                        "declare direction LR immediately after stateDiagram-v2"));
+            }
         }
     }
 

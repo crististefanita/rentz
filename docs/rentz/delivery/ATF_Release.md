@@ -145,13 +145,14 @@ Runnerul păstrează **aceeași rezervare** în pregătire, execuție și restau
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     accTitle: Rezervarea și recuperarea Android
     accDescr: Același proprietar păstrează rezervarea în pregătire, testare și restaurare. Restaurarea incompletă trece la recuperare cu același proprietar.
     state "Recuperare" as RECOVERY
     [*] --> PREPARE: rezervare exclusivă
     PREPARE --> TEST: backup verificat înainte de dezinstalare
     TEST --> RESTORE: succes sau eșec al testului
-    RESTORE --> [*]: date și afișaj verificate, eliberare proprie
+    RESTORE --> [*]: verifică și eliberează
     RESTORE --> RECOVERY: restaurare incompletă
     RECOVERY --> RESTORE: același proprietar și backup intact
 ```
@@ -253,10 +254,11 @@ Folosește manifestul din revizia Git publicată și păstrează amprenta SHA-25
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
+    direction LR
     accTitle: Ce poate dovedi dosarul portabil
     accDescr: Verificarea compară amprenta manifestului, apoi APK-ul, checksum-ul și originalele. Originalele lipsă și erorile de integritate au rezultate distincte.
     state "Verifică manifestul" as MANIFEST
-    state "Controlează APK-ul, checksum-ul și originalele" as FILES
+    state "Verifică dosarul" as FILES
     state "Eroare de integritate" as ERROR
     state "INCOMPLETE · cod 2" as INCOMPLETE
     state "PASS · cod 0" as PASS
