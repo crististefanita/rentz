@@ -711,14 +711,14 @@
       "criterion": "The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
     },
     {
-      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
-      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
+      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance. Focused JUnit covers the command payload before replay. Removing the PLAY flag check in an isolated copy breaks the new test.",
+      "reason": "Qualify checkpoint validation on the JVM, including the fields allowed for each command.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android",
-      "sha256": "6ed964481ddad61ae62c1505b2341fbc2d7535c4f68832d17503bac9f7a28c5f",
-      "criterion": "Replay accepts existing journals and valid progress, rejects an opponent continuation, and refuses malformed progress before applying the journal."
+      "sha256": "1862b78c6cd360df34ad08664e89b7372d94d34bd530a9bca39bb60bcdd6b0fe",
+      "criterion": "Replay accepts existing journals and valid progress, rejects an opponent continuation, and refuses malformed progress before applying the journal. Seven single-field variants of valid REVEAL, CHOOSE and PLAY commands are refused during decoding. The original restores the same journal and observation."
     },
     {
       "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",

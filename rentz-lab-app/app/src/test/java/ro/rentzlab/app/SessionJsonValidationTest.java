@@ -77,10 +77,7 @@ public class SessionJsonValidationTest {
     }
 
     @Test public void commandFieldsAreTypedAndIrrelevantPayloadIsRefused() throws Exception {
-        var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
-        session.apply(new GameSession.Command(GameSession.Action.REVEAL, 0, null, null, false));
-        session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.WHIST, false));
-        session.apply(new GameSession.Command(GameSession.Action.PLAY, 0, session.view().legal().get(0), null, false));
+        var session = whistAfterOpeningPlay();
         String original = SessionJson.saved(session).toString();
         for (Object invalid : List.of(0.5, "0", true, JSONObject.NULL, 4294967296L)) {
             var json = new JSONObject(original); json.getJSONArray("commands").getJSONObject(0).put("seat", invalid);
@@ -93,6 +90,45 @@ public class SessionJsonValidationTest {
         var rank = new JSONObject(original); rank.getJSONArray("commands").getJSONObject(2).getJSONObject("card").put("rank", session.save().commands().get(2).card().rank() + 0.5); refused(rank.toString());
         var duplicate = original.replace("\"seat\":0", "\"seat\":0,\"seat\":0"); refused(duplicate);
         assertEquals(session.view(), SessionJson.restore(original).view());
+    }
+
+    @Test public void rejectsWrongPayloadForOtherwiseLegalSavedCommands() throws JSONException {
+        var session = whistAfterOpeningPlay();
+        var checkpoint = SessionJson.saved(session);
+        String original = checkpoint.toString();
+        var openingCard = checkpoint.getJSONArray("commands").getJSONObject(2).getJSONObject("card");
+
+        record PayloadChange(int commandIndex, String field, Object value) { }
+        var changes = List.of(
+                new PayloadChange(0, "card", openingCard),
+                new PayloadChange(0, "blind", true),
+                new PayloadChange(1, "card", openingCard),
+                new PayloadChange(1, "contract", JSONObject.NULL),
+                new PayloadChange(2, "card", JSONObject.NULL),
+                new PayloadChange(2, "contract", Contract.WHIST.name()),
+                new PayloadChange(2, "blind", true));
+
+        for (var change : changes) {
+            var damaged = new JSONObject(original);
+            var row = damaged.getJSONArray("commands").getJSONObject(change.commandIndex());
+            row.put(change.field(), change.value());
+            String label = row.getString("action") + "." + change.field();
+            var refusal = assertThrows(label, IllegalArgumentException.class,
+                    () -> SessionJson.restore(damaged.toString()));
+            assertEquals(label, "Unexpected saved command payload", refusal.getMessage());
+        }
+
+        var restored = SessionJson.restore(original);
+        assertEquals(session.save(), restored.save());
+        assertEquals(session.view(), restored.view());
+    }
+
+    private static GameSession whistAfterOpeningPlay() {
+        var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
+        session.apply(new GameSession.Command(GameSession.Action.REVEAL, 0, null, null, false));
+        session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.WHIST, false));
+        session.apply(new GameSession.Command(GameSession.Action.PLAY, 0, session.view().legal().get(0), null, false));
+        return session;
     }
 
     @Test public void exactLongSeedsCanonicalCommandsAndWhitespaceRoundTrip() throws Exception {

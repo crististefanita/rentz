@@ -116,3 +116,14 @@ Dovezile locale din `validation/rentz-036-comparison/repository-cohort-verified`
 
 - **Probă de componentă** — publicarea păstrează starea salvată și nu programează execuții. Selecția JUnit a crescut de la 17 la 18 cazuri cu tura delegată și apoi la 19 cu pasul forțat. JaCoCo a măsurat 9/20, 13/20 și apoi 14/20 de ramuri în `SessionController.publish(String, boolean)` pe aceeași clasă de producție.
 - **Control negativ** — eliminarea oricăreia dintre condiții dintr-o copie izolată face să eșueze cazul corespunzător. Rezultatele sunt în `validation/rentz-036-comparison`, în `controller-cohort` și `forced-pass-cohort`. [Testul controlerului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java)
+
+**Validarea comenzilor salvate**
+
+| Comandă salvată | Modificări refuzate înainte de reluare |
+|---|---|
+| Dezvăluirea cărților | O carte sau indicatorul de joc pe nevăzute |
+| Alegerea contractului | O carte sau lipsa contractului |
+| Jucarea unei cărți | Lipsa cărții, un contract sau indicatorul de joc pe nevăzute |
+
+- **Probă de componentă** — jurnalul original reface aceleași comenzi și aceeași observație. Selecția JUnit a crescut de la 10 la 11 teste trecute. Pe aceeași clasă de producție, JaCoCo a măsurat 14/21 → 21/21 de ramuri în `SessionCheckpoint.requirePayload`.
+- **Control negativ** — eliminarea verificării indicatorului pentru PLAY face să eșueze cazul nou. Cele două rapoarte XML JaCoCo și eșecul izolat sunt în `validation/rentz-036-comparison/checkpoint-command-cohort`. [Scenariul executabil](../rentz/verification/ATF_ExecutableTests.md#saved-commands)

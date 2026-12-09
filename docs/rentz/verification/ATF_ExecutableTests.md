@@ -11,7 +11,7 @@ Rulează fiecare comandă PowerShell din rădăcina proiectului, cu dependențel
 | Zonă | De unde pornești |
 |---|---|
 | Motor și reguli | [Alegerea contractului](#contract-choice) · [Pasul forțat](#forced-pass) · [Închiderea levatei](#closing-the-trick) · [Punctajul confirmat](#confirmed-scoring) · [Mutarea ilegală](#illegal-move) |
-| Sesiune | [Reluarea progresului la realizări](#resuming-achievements) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) |
+| Sesiune | [Reluarea progresului la realizări](#resuming-achievements) · [Jocul Automat](#automatic-play) · [Mâna următoare](#next-hand) · [Comenzile salvate](#saved-commands) |
 | Jurnale comune Web–Android | [Punctaj și istoric](#web-android-score-history) · [Finalul Rentz](#rentz-finish-journal) · [Contracte cu levate](#trick-contract-journals) · [Mâna următoare după reluare](#next-hand-after-resume) |
 
 ```mermaid
@@ -75,6 +75,16 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzSequenceTest#pu
 
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
+~~~
+
+<a id="saved-commands"></a>
+### Comenzile salvate
+
+- **Pozitiv.** [`SessionJsonValidationTest#commandFieldsAreTypedAndIrrelevantPayloadIsRefused`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · Restaurarea jurnalului WHIST original reproduce observația de după cartea de deschidere.
+- **Negativ.** [`SessionJsonValidationTest#rejectsWrongPayloadForOtherwiseLegalSavedCommands`](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · În fiecare dintre cele șapte variante, un singur câmp schimbat provoacă un refuz la citirea salvării, înainte de reluare. Originalul reface același jurnal și aceeași observație.
+
+~~~powershell
+.\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.SessionJsonValidationTest.commandFieldsAreTypedAndIrrelevantPayloadIsRefused' --tests 'ro.rentzlab.app.SessionJsonValidationTest.rejectsWrongPayloadForOtherwiseLegalSavedCommands'
 ~~~
 
 <a id="resuming-achievements"></a>
