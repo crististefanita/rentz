@@ -249,7 +249,9 @@ Preia manifestul din revizia publicată și păstrează amprenta lui într-o sur
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
-Verificarea recitește dimensiunea și SHA-256. `PASS` cere toate originalele declarate. `INCOMPLETE` listează cheile lipsă și întoarce codul 2. Păstrează proba pe APK-ul semnat instalat ca rezultat nativ distinct. [Utilitar](../../../scripts/Test-RentzReleaseDossier.ps1)
+- **Integritate.** Verifică dimensiunea și SHA-256 pentru fiecare original.
+- **Verdict.** `PASS` cere toate originalele. `INCOMPLETE` listează cheile lipsă și întoarce codul 2.
+- **Probă nativă.** Păstrează separat verificarea APK-ului semnat instalat. [Utilitar](../../../scripts/Test-RentzReleaseDossier.ps1)
 
 ## Publicare și descărcare
 
