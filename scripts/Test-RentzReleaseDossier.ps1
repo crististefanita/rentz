@@ -45,7 +45,7 @@ $identity = $manifest.release
 $version = $identity.versionName
 if ($manifest.publication.state -cne 'PUBLISHED' -or $manifest.qualification.status -cne 'PASS' -or
         $version -cnotmatch '^\d+\.\d+\.\d+$' -or $identity.apkName -cne "RentzLab-$version.apk" -or
-        $identity.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $identity.apkBytes -le 0 -or
+        $identity.sourceCommit -cnotmatch '^[a-f0-9]{40}$' -or $identity.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $identity.apkBytes -le 0 -or
         !$manifest.qualification.evidence.Count) {
     throw 'Expected a published edition with qualified originals.'
 }
@@ -112,3 +112,4 @@ $json = $result | ConvertTo-Json -Depth 4
 if (!$Verify) { $json | Set-Content -LiteralPath (Join-Path $Dossier 'result.json') -Encoding utf8NoBOM }
 Write-Output $json
 if ($missing.Count) { exit 2 }
+exit 0

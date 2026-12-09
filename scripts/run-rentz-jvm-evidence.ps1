@@ -44,14 +44,22 @@ $data = Join-Path $RunRoot 'data'
 $savedData = $env:RENTZ_DATA_ROOT
 $runId = [guid]::NewGuid().ToString()
 $testExit = $null
+$archiveHash = $null
 $status = 'FAIL'
 $rows = @()
 $failure = $null
 
+$env:RENTZ_DATA_ROOT = $data
+try {
+    $null = Get-AtfDataRoot -ProjectRoot $stage
+} finally {
+    $env:RENTZ_DATA_ROOT = $savedData
+}
 $null = New-Item -ItemType Directory -Path $RunRoot, $stage, $evidence, $raw, $rendered, $data
 try {
     git -C $root archive --format=zip --output=$archive $commit
     if ($LASTEXITCODE) { throw 'Git archive failed.' }
+    $archiveHash = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
     Expand-Archive -LiteralPath $archive -DestinationPath $stage
     $env:RENTZ_DATA_ROOT = $data
     Import-Module (Join-Path $stage 'scripts/TestCollections.psm1') -Force
@@ -73,11 +81,21 @@ try {
     if ($Offline) { $arguments = @('-o') + $arguments }
     Push-Location $stage
     try {
-        & $Maven @arguments *> $log
+        & $Maven --version *> $log
+        if ($LASTEXITCODE) { throw 'Maven toolchain could not be identified.' }
+        & $Maven @arguments *>> $log
         $testExit = $LASTEXITCODE
     } finally { Pop-Location }
 
-    $modules = if ($focused) { @($Module) } else { @('rentz-lab-app/game-core', 'atf-tests') }
+    $modules = @('rentz-lab-app/game-core', 'atf-tests')
+    if ($focused) {
+        $other = $modules | Where-Object { $_ -cne $Module }
+        $otherReports = Join-Path $stage "$other/target/surefire-reports"
+        if (Get-ChildItem -LiteralPath $otherReports -File -Filter 'TEST-*.xml' -ErrorAction SilentlyContinue) {
+            throw 'The focused selection ran in more than its declared module.'
+        }
+        $modules = @($Module)
+    }
     $observed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($owner in $modules) {
         $reports = Join-Path $stage "$owner/target/surefire-reports"
@@ -130,6 +148,7 @@ try {
     })
     [ordered]@{
         schemaVersion=1; kind='jvm-selection'; status=$status; runId=$runId; sourceCommit=$commit; sourceTree=$tree
+        sourceArchiveSha256=$archiveHash; launcherSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()
         module=$Module; selectors=@($Selector); mavenExitCode=$testExit; error=$failure
         tests=[int](($rows | Measure-Object -Property tests -Sum).Sum); files=$files
     } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8NoBOM
