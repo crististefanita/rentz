@@ -89,6 +89,16 @@ Update the selection, RAG fixture and [test-change control](ATF_Qualification.md
 | Help displays Rentz awards for the actual seat count | [Awards test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the award matrix for three to six players and the RO/EN descriptions. <br> **Android.** Open Help, observe representative awards and their accessibility, then return to the menu. |
 | Only a confirmed match awards the title | [Credit test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java) checks the saved key during a match and after confirmed first place. [Resume test](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java) verifies refusal after resuming a played hand. <br> **Android.** Observe manual credit, assisted progress and preservation of progress across restart. |
 
+### Measure the assertion with JaCoCo
+
+| Step | Evidence to keep |
+| --- | --- |
+| Identify a branch | Name the production method and the caller-visible result that needs a direct assertion. |
+| Repeat the same measurement | Use the same production class files and JaCoCo version. Report the covered and total branches for the named method and the passing case counts before and after the test change. |
+| Check the assertion | Run the new case on an isolated copy with the condition removed. Record the expected failure alongside the original JUnit logs and JaCoCo XML. |
+
+[Rentz component examples](../../feedback/ATF_RentzQuality.md#rentz-comparative-review)
+
 <a id="alegerea-probelor-android"></a>
 ## Choosing Android evidence
 
@@ -313,6 +323,7 @@ stateDiagram-v2
 | --- | --- |
 | One rule or Android JVM transition | The [executable map](ATF_ExecutableTests.md) links the cases and exact selector. <br> **Evidence.** Read the runner XML to confirm the selected methods ran and passed. |
 | Web adapter parity | Use the focused Pages selector, for example [next hand after resuming](ATF_ExecutableTests.md#next-hand-after-resume). <br> **Evidence.** Check the exit code and the cases printed by the runner, including seat counts when the journal has several table sizes. |
+| Hosted Maven quick | Run the [quick workflow](../../../.github/workflows/rentz-jvm-qualification.yml) on the full commit from `main`. <br> **Evidence.** Match the run and receipt to that commit, compare the original Surefire XML with Maven totals, and verify the receipt inventory. |
 | Offline regression | [ATF collections](ATF_Qualification.md#colecții-și-populații) select Maven and Android JVM checks. <br> **Evidence.** The [suite Extent report and execution receipt](ATF_Components.md#execuție) link the source manifest, XML inventory and verdict. |
 | Visible device behavior | [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. <br> **Evidence.** Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
 | Manual device or browser check | Record the artifact digest or deployed revision, platform and profile, steps, expected and observed behavior, and original capture or log. Attach it to the scenario reviewed. Its verdict covers that observation. |

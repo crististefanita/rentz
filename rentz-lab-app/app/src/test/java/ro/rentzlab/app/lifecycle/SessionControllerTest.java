@@ -51,6 +51,23 @@ public class SessionControllerTest {
         }
     }
 
+    @Test public void forcedPassIsBusyInGameBeforeAnyAutomaticWorkStarts() throws Exception {
+        try (var fixture = new LifecycleFixture()) {
+            var controller = fixture.controller;
+            assertTrue(controller.newGame(4, 35, RentzPlayer.Difficulty.NORMAL));
+            assertTrue(controller.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.RENTZ, true)));
+            assertTrue(controller.session().hasForcedHumanPass());
+            var checkpoint = fixture.storage.saved;
+
+            controller.publish("GAME");
+
+            assertTrue(new org.json.JSONObject(fixture.storage.actor).getBoolean("busy"));
+            assertFalse(controller.isBusy());
+            assertTrue(fixture.worker.tasks.isEmpty());
+            assertEquals(checkpoint, fixture.storage.saved);
+        }
+    }
+
     @Test public void callbackQueuedBeforeCloseCannotReachTheDestroyedOwner() throws Exception {
         try(var f=new LifecycleFixture()){
             f.controller.resume();f.worker.next();assertFalse(f.delivery.tasks.isEmpty());
