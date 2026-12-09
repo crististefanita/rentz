@@ -46,9 +46,20 @@ Rentz gains three points for recovering the full 0.36.0 dossier, verifying its f
 | Axis | Rentz / reference, out of 100 | Observation | Next proof |
 |---|---:|---|---|
 | J7 · Release evidence | 95 / 97 | Rentz 0.36.0 has a verified portable dossier with 13 originals. The J7 archive includes an API 28 receipt that names the digest of the installed signed APK. It also retains the LangGraph review result. [Rentz manifest](../../release/0.36.0/release-validation.json) · [J7 archive](https://github.com/crististefanita/chess/blob/0b1fa576686427d69b933db9b7d30694e29f751a/release/0.18.2/reports/README.md) | Capture a short signed-APK smoke receipt with the installed identity, platform, expected and observed behavior, and original capture. |
-| J4 · Commit-bound CI | 79 / 91 | J4 has a SHA-pinned workflow and a successful hosted run. Its artifact list is empty at review time. GitHub lists zero runs for the Rentz JVM qualification workflow. [J4 workflow](https://github.com/crististefanita/whist/blob/0d1b41ec53465c6f6be2b137abf67ac942534210/.github/workflows/whist-components.yml) · [J4 run](https://github.com/crististefanita/whist/actions/runs/44737166014) · [Rentz workflow](../../.github/workflows/rentz-jvm-qualification.yml) | Run the existing `quick` workflow on a full SHA and retain the original XML, log and receipt before the CI artifact expires. |
+| J4 · Commit-bound CI | 91 / 91 | Rentz verified its hosted `quick` result against 12 original XML reports, the Maven log and the receipt. J4 has a successful pinned run whose artifact list was empty at review time. [Rentz run](https://github.com/crististefanita/rentz/actions/runs/48341269283) · [J4 run](https://github.com/crististefanita/whist/actions/runs/44737166014) | Retain the ZIP and verification record with the next review that relies on hosted evidence. |
 | J1 · Focused selection receipts | 92 / 96 | Rentz pins the revision, selector and original XML. J1 also documents the launch ID and ties each invocation to original XML and optional Extent bytes. [Rentz receipt](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) · [J1 receipts](https://github.com/crististefanita/atf_j1/blob/e88dca217fd6f9808d975b07a002b70d711eb4f4/docs/testing/ATF_Test_Evidence.md) | Preserve the exact observed method population and its results when a narrow regression gates a change. |
 | J8 · Shared oracle across adapters | 89 / 92 | Rentz reuses a journal for resumption and duplicate advance across Android and Web. J8 extracts normalized expected values with stable owner and comparison names through `EngineParity`. [Rentz executable map](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) · [J8 parity implementation](https://github.com/crististefanita/atf_j8/blob/e209ab60dc68a02d06d27116bade6a2b88f5a036/atf-governance/src/main/java/com/atf/governance/review/EngineParity.java) | Use the same input and expected public state for contract choice and forced pass when a change affects both adapters. |
+
+### Hosted `quick` evidence
+
+| Run | Commit | Result |
+|---|---|---|
+| [First run](https://github.com/crististefanita/rentz/actions/runs/48338281791) | `358bef8` | 127 cases · 5 failures · 3 errors |
+| [After the corrections](https://github.com/crististefanita/rentz/actions/runs/48341269283) | `f084d03` | 127 passed · 12 original XML reports |
+
+- **Corrections** — the launcher sets the temporary directory at JVM startup, including for Surefire forks. The coverage baseline now uses a table.
+- **Verification** — the Maven totals and XML outcomes agree with the receipt. The receipt identifies the commit and tree and lists the 15 file hashes checked after download.
+- **Scope** — `quick` covers the Maven rules, components and governance selection. The Android lifecycle tests use their own JVM reports. [Workflow](../../.github/workflows/rentz-jvm-qualification.yml)
 
 ### Auditul de disponibilitate
 
@@ -93,4 +104,13 @@ The local evidence under `validation/rentz-036-comparison/repository-cohort-veri
 - The module report is `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
 - The full suite already reached both `publishIfCurrent` branches indirectly. The focused case checks the rejection and byte-identical projection.
 
-The next JVM candidate is the busy state reported by `SessionController.publish` on GAME versus MENU when the player is forced to pass. That method reached 13 of 20 branches. Keep touch and rendering proof for the real Android panel. [Session controller](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+**Published busy state**
+
+| Pending human decision | Screen | Expected `busy` |
+|---|---|---|
+| Manual | GAME | `false` |
+| Delegated | GAME | `true` |
+| Delegated | MENU | `false` |
+
+- **Component proof** — publication preserves the checkpoint and schedules no work. The focused JUnit cohort grew from 17 to 18 passing cases. JaCoCo coverage of `SessionController.publish(String, boolean)` moved from 9/20 to 13/20 branches on the same production class.
+- **Negative control** — removing the automatic-decision condition in an isolated copy fails the new case. Local results are under `validation/rentz-036-comparison/controller-cohort`. [Session controller test](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java)
