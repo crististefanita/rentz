@@ -91,7 +91,7 @@ flowchart LR
 
 [Qualification and evidence recovery](../verification/ATF_Qualification.md#recovering-qualification) · [Proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
-The [README](../../../README.md#host-only-verification) records the observed result and the external manifest path.
+**Archived example.** For the 8 December 2026 run on commit `e36f6c3`, start from `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` in the external evidence store. Follow its references to the original results, including the attempts used for recovery.
 
 | Review question | Start with | Confirm against |
 | --- | --- | --- |

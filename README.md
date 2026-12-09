@@ -113,46 +113,16 @@ flowchart LR
 
 </details>
 
-Maven regression and Android JVM checks run from the project root in PowerShell 7 with JDK 21 and the prepared environment. Each run keeps its evidence in a dedicated workspace. [Environment setup](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare)
-
-```powershell
-.\scripts\run-rentz-components.ps1
-```
-
-- **Components and governance.** Rules, scoring, edge cases, suite selection, and evidence integrity. [Test strategy](docs/rentz/verification/ATF_TestingStrategy.md) · [Executable test map](docs/rentz/verification/ATF_ExecutableTests.md) · [Consumer qualification](docs/rentz/verification/ATF_Qualification.md)
 - **Android release path.** 3 complete hands, with Rentz first.
-- **Delivery.** Qualification checks session resume, and the download is verified after publication. [Release process](docs/rentz/delivery/ATF_Release.md)
 
 <a id="android-web-evidence"></a>
 
-### Android and Web evidence for RAG
-
-For Android, the versioned 0.36.0 manifest records native four-seat acceptance, while the retained host runs cover JVM behavior such as session restore and profile state. [Android results](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
-
-For Web, the retained build and Chromium checks describe a local revision. The Pages record identifies the deployed revision and the observed resume after reload. [Web results](atf-ui-browser/README.md#observed-web-evidence)
-
-Use the [adapter evidence index](docs/rentz/adapters/README.md#rag-evidence) to follow a claim from the live code to its guide, source or artifact identity and archived result. For release qualification, use the originals required by the [release process](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
-
-[Android 0.35.0 originals and SHA-256](docs/rentz/adapters/README.md#native-original-recovery)
-
-<a id="host-only-verification"></a>
-### Host-only verification
-
-The 8 December 2026 run used commit `e36f6c3`. Original logs, XML and SHA-256 digests are indexed in `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` under the external evidence store.
-
-| Selection | Observed result |
+| Question | Guide |
 | --- | --- |
-| Maven | 640/640 recorded cases passed. 69/69 suites passed all reported cases across the initial and recovery runs. |
-| Gradle (Android JVM + game-core) | PASS · 338 tests passed |
-| Web components | PASS · 10173 component checks · 51 viewport contract checks |
-| Static Web build | PASS · 927 Pages component checks · 875 compiled engine checks |
-| PowerShell controls | 6/6 other selections passed. Discovery recheck passed 34/34 controls after the earlier parser timeouts. |
-| Published APK catalog | PASS · 4 tests passed in an isolated snapshot using the published APK and checksum, verified by digest. |
-| Documentation parity | PASS · 40 guides and four comparator tests |
-
-The evidence supports a future RAG review. Native acceptance and release qualification are outside this run. The release launcher requires a registered ATF checkout. [Qualification guide](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
-
-[Reading the host evidence](docs/rentz/delivery/ATF_Infrastructure.md#host-evidence-handoff)
+| Which checks should run? | [Test strategy](docs/rentz/verification/ATF_TestingStrategy.md) · [Executable cases](docs/rentz/verification/ATF_ExecutableTests.md) |
+| How do I run them? | [Testing guide](docs/rentz/verification/ATF_TestingGuide.md) · [Environment setup](docs/rentz/delivery/ATF_Infrastructure.md#creare-și-verificare) |
+| Where are the original artifacts? | [Adapter evidence index](docs/rentz/adapters/README.md#rag-evidence) · [Reading retained evidence](docs/rentz/delivery/ATF_Infrastructure.md#host-evidence-handoff) |
+| How is an edition qualified? | [Consumer qualification](docs/rentz/verification/ATF_Qualification.md) · [Release process](docs/rentz/delivery/ATF_Release.md) |
 
 ## Documentation
 
