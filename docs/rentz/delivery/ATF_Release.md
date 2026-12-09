@@ -238,6 +238,19 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 
 [Politica de reproducere a sursei](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace. Dacă regresia a fost întreruptă, [schema de reluare](../verification/ATF_Qualification.md#recovering-qualification) arată ce poate citi RAG și când este nevoie de o rulare nouă.
 
+<a id="portable-release-dossier"></a>
+
+### Dosar portabil pentru audit offline
+
+Preia manifestul din revizia publicată și păstrează amprenta lui într-o sursă independentă de dosar. Copiază APK-ul, checksum-ul oficial și originalele disponibile într-un director extern nou. Pentru un original recuperat din altă locație, transmite cheia din manifest și calea prin `-Recovered`.
+
+~~~powershell
+.\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
+.\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
+~~~
+
+Verificarea recitește dimensiunea și SHA-256. `PASS` cere toate originalele declarate. `INCOMPLETE` listează cheile lipsă și întoarce codul 2. Păstrează proba pe APK-ul semnat instalat ca rezultat nativ distinct. [Utilitar](../../../scripts/Test-RentzReleaseDossier.ps1)
+
 ## Publicare și descărcare
 
 Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate. Operatorul actualizează catalogul și linkul din README după ce ambele descărcări sunt confruntate cu binarul semnat.

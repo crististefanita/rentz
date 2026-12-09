@@ -30,3 +30,16 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlemen
 În XML-ul Surefire al selecției țintite, confirmă că ambele metode indicate au rulat și au trecut. Codul de terminare nu identifică singur scenariile executate.
 
 După colecție, deschide `component-suite-extent.html` și verifică selecția față de `component-suite-input.json` și `result.json` din aceeași rulare. Selecția Maven țintită produce propriile rezultate Surefire. [Dovezile componentelor](ATF_Components.md) · [Calificare](ATF_Qualification.md)
+
+<a id="focused-selection-receipt"></a>
+
+### Recepisa unei selecții JVM
+
+Din rădăcina proiectului, alege un director extern nou și metodele pe care vrei să le verifici. Lansatorul extrage sursa din commitul Git și păstrează logul Maven, XML-ul original și rapoartele HTML emise de selecție. Recepisa `evidence/result.json` consemnează commitul, arborele, selecția, verdictul și SHA-256 pentru fiecare fișier.
+
+~~~powershell
+$commit = (git rev-parse HEAD).Trim()
+.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $evidenceRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector 'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+~~~
+
+[Calificarea JVM în GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) rulează selecția `quick` pe commitul cerut și publică directorul de dovezi. Această selecție acoperă testele JVM declarate.
