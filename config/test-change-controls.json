@@ -525,12 +525,12 @@
     {
       "path": "scripts/TestSourceInventory.psm1",
       "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
+      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. Inventory scanning allows 120 seconds per parser process and terminates the process tree on timeout.",
       "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "0227b3becf3a340c0c13073272f53048cc674e50eeb3b3c9197bef98dc2929df"
+      "sha256": "33767086fa597e36a897e2c03347897842c8aed98a774fa3998d756ccfb6c8c5"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
