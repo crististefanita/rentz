@@ -30,6 +30,27 @@ public class SessionControllerTest {
             assertTrue(f.worker.tasks.isEmpty());
         }
     }
+    @Test public void delegatedHumanDecisionIsBusyOnTheGameScreenOnly() throws Exception {
+        try (var fixture = new LifecycleFixture()) {
+            var controller = fixture.controller;
+            assertTrue(controller.session().hasPendingHumanDecision());
+            var checkpoint = fixture.storage.saved;
+
+            controller.publish("GAME");
+            assertFalse(new org.json.JSONObject(fixture.storage.actor).getBoolean("busy"));
+
+            controller.publish("GAME", true);
+            assertTrue(new org.json.JSONObject(fixture.storage.actor).getBoolean("busy"));
+
+            controller.publish("MENU", true);
+            var menu = new org.json.JSONObject(fixture.storage.actor);
+            assertEquals("MENU", menu.getString("screen"));
+            assertFalse(menu.getBoolean("busy"));
+            assertTrue(fixture.worker.tasks.isEmpty());
+            assertEquals(checkpoint, fixture.storage.saved);
+        }
+    }
+
     @Test public void callbackQueuedBeforeCloseCannotReachTheDestroyedOwner() throws Exception {
         try(var f=new LifecycleFixture()){
             f.controller.resume();f.worker.next();assertFalse(f.delivery.tasks.isEmpty());

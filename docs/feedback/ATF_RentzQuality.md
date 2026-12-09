@@ -46,9 +46,20 @@ Rentz câștigă trei puncte pentru dosarul 0.36.0 complet, verificarea fișiere
 | Axă | Rentz / reper, din 100 | Observație | Următoarea dovadă |
 |---|---:|---|---|
 | J7 · Dovezi de release | 95 / 97 | Rentz 0.36.0 are dosar portabil verificat cu 13 originale. Arhiva J7 include o recipisă API 28 care identifică amprenta APK-ului semnat instalat. Păstrează și rezultatul revizuirii LangGraph. [Manifestul Rentz](../../release/0.36.0/release-validation.json) · [Arhiva J7](https://github.com/crististefanita/chess/blob/0b1fa576686427d69b933db9b7d30694e29f751a/release/0.18.2/reports/README.md) | Reține o recipisă scurtă de smoke pe APK-ul semnat, cu identitatea instalată, platforma, rezultatul așteptat și cel observat, plus captura originală. |
-| J4 · CI legat de commit | 79 / 91 | J4 are workflow cu SHA fix și o rulare găzduită reușită. Lista de artefacte a acelei rulări este goală la data revizuirii. GitHub listează zero rulări ale workflow-ului Rentz de calificare JVM. [Workflow J4](https://github.com/crististefanita/whist/blob/0d1b41ec53465c6f6be2b137abf67ac942534210/.github/workflows/whist-components.yml) · [Rularea J4](https://github.com/crististefanita/whist/actions/runs/44737166014) · [Workflow Rentz](../../.github/workflows/rentz-jvm-qualification.yml) | Rulează workflow-ul `quick` existent pe un SHA complet și păstrează XML-ul original, logul și recipisa înainte să expire artefactul CI. |
+| J4 · CI legat de commit | 91 / 91 | Rentz a confruntat rularea găzduită `quick` cu 12 rapoarte XML originale, logul Maven și recipisa. J4 are o rulare reușită pe commit fix, cu lista de artefacte goală la data revizuirii. [Rularea Rentz](https://github.com/crististefanita/rentz/actions/runs/48341269283) · [Rularea J4](https://github.com/crististefanita/whist/actions/runs/44737166014) | Păstrează arhiva și rezultatul verificării la următoarea revizuire bazată pe o rulare găzduită. |
 | J1 · Recipise pentru selecții focalizate | 92 / 96 | Rentz fixează revizia, selectorul și XML-urile originale. J1 documentează și identificatorul lansării și leagă fiecare invocare de XML-ul original și de fișierul Extent, când este produs. [Recipisa Rentz](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) · [Recipisele J1](https://github.com/crististefanita/atf_j1/blob/e88dca217fd6f9808d975b07a002b70d711eb4f4/docs/testing/ATF_Test_Evidence.md) | Păstrează populația exactă a metodelor observate și rezultatele lor când o regresie focalizată condiționează o schimbare. |
 | J8 · Oracol comun între adaptoare | 89 / 92 | Rentz refolosește un jurnal pentru reluare și refuzul avansării duplicate în Android și Web. J8 extrage prin `EngineParity` așteptările normalizate cu nume stabile pentru proprietar și comparație. [Harta executabilă Rentz](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) · [Implementarea J8](https://github.com/crististefanita/atf_j8/blob/e209ab60dc68a02d06d27116bade6a2b88f5a036/atf-governance/src/main/java/com/atf/governance/review/EngineParity.java) | Folosește aceeași intrare și stare publică așteptată pentru alegerea contractului și pasul forțat când o schimbare afectează ambele adaptoare. |
+
+### Dovezile rulării găzduite `quick`
+
+| Rulare | Commit | Rezultat |
+|---|---|---|
+| [Prima rulare](https://github.com/crististefanita/rentz/actions/runs/48338281791) | `358bef8` | 127 de cazuri · 5 aserțiuni eșuate · 3 erori |
+| [După corecții](https://github.com/crististefanita/rentz/actions/runs/48341269283) | `f084d03` | 127 trecute · 12 rapoarte XML originale |
+
+- **Corecții** — lansatorul fixează directorul temporar la pornirea JVM, inclusiv pentru procesele Surefire. Reperul de acoperire folosește un tabel.
+- **Verificare** — totalurile Maven și rezultatele XML corespund recipisei. Recipisa identifică sursa și enumeră amprentele celor 15 fișiere verificate după descărcare.
+- **Domeniu** — `quick` acoperă selecția Maven pentru reguli, componente și guvernanță. Testele de ciclu de viață Android au propriile rapoarte JVM. [Workflow](../../.github/workflows/rentz-jvm-qualification.yml)
 
 ### Auditul de disponibilitate
 
@@ -93,4 +104,13 @@ Dovezile locale din `validation/rentz-036-comparison/repository-cohort-verified`
 - Raportul modulului este `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
 - Suita completă atingea deja indirect ambele ramuri din `publishIfCurrent`. Cazul focalizat verifică refuzul și proiecția identică octet cu octet.
 
-Următorul candidat JVM este starea de ocupare publicată de `SessionController.publish` în GAME și MENU când jucătorul este obligat să paseze. Metoda a atins 13 din 20 de ramuri. Păstrează proba pentru atingere și randare pe panoul Android real. [Controlerul sesiunii](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+**Starea de ocupare publicată**
+
+| Decizia jucătorului | Ecran | Valoare așteptată pentru `busy` |
+|---|---|---|
+| Manuală | GAME | `false` |
+| Delegată | GAME | `true` |
+| Delegată | MENU | `false` |
+
+- **Probă de componentă** — publicarea păstrează starea salvată și nu programează execuții. Selecția JUnit a crescut de la 17 la 18 cazuri trecute. JaCoCo a măsurat o creștere de la 9/20 la 13/20 de ramuri în `SessionController.publish(String, boolean)` pe aceeași clasă de producție.
+- **Control negativ** — eliminarea condiției pentru decizia automată dintr-o copie izolată face să eșueze cazul nou. Rezultatele locale sunt în `validation/rentz-036-comparison/controller-cohort`. [Testul controlerului](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java)
