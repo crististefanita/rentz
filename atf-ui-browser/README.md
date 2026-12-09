@@ -138,13 +138,27 @@ Marcajele cărților legale vin din motor și rămân vizibile în AutoPlay, câ
 
 ### Scor și clasament comune
 
-- `ScoreSettlement` păstrează ordinea de sosire la Rentz; la celelalte sub-jocuri păstrează ordinea locurilor.
-- Fiecare rând de rezultat adaptează delta, totalul confirmat și contribuțiile din istoricul motorului.
-- Rezultatul folosește rendererul comun de punctaj: un rând pentru fiecare jucător și coloanele Jucător, Δ:, Σ:, cu text normal și legendă imediat sub tabel. Contribuțiile exacte rămân în „Detalii de punctaj”.
-- Istoricul complet păstrează două coloane Δ și Σ, fără două puncte, pentru fiecare loc și identifică mâna împreună cu sub-jocul. `rentz-score.mjs` adaptează cele două prezentări fără să recalculeze puncte.
-- Fluxul WEB verifică același contract de etichete ca rendererul și adaptorul Android; probele rapide includ un scor valid și refuzul etichetelor învechite.
-- `ScoreStandings` aplică departajarea competitivă și eticheta totalului final folosite de APK.
-- Testele compară adaptoarele Android și WEB cu rezultatul motorului pentru mese de 3–6 jucători și verifică un singur zero la Rentz.
+```mermaid
+flowchart LR
+    accTitle: Ce proiecție a scorului ajunge în browser?
+    accDescr: Motorul furnizează scorurile confirmate. Rezultatul compact cere concordanța valorilor și etichetelor canonice, iar istoricul păstrează fiecare mână și perechea de valori per loc.
+    CONFIRMED["Valori confirmate de motor"] -->|alege| VIEW{"Ce ecran?"}
+    VIEW -->|rezultat| MATCH{"Corespund cele trei coloane?"}
+    MATCH -->|da| SCORE["Afișează scorul confirmat"]
+    MATCH -->|nu| REFUSE["Respinge proiecția"]
+    VIEW -->|istoric| GRID["Afișează fiecare mână"]
+```
+
+<details>
+<summary><strong>Legendă — Ce proiecție a scorului ajunge în browser?</strong></summary>
+
+- **Rezultat.** Pentru 3–6 locuri, cere un singur rând de perechi confirmate și concordanță pentru numele, delta și totalul fiecărui loc. Tabelul compact afișează Jucător, Δ: și Σ: cu text normal și legenda dedesubt. Contribuțiile exacte rămân în detalii.
+- **Istoric.** Fiecare mână are o pereche Δ și Σ pentru fiecare loc, fără punctuație în antet. Adaptorul afișează etichetele mâinii și sub-jocului și transmite rendererului comun valorile confirmate.
+- **Motor.** `ScoreSettlement` deține ordinea de sosire la Rentz și ordinea locurilor la celelalte contracte. `ScoreStandings` deține departajarea competitivă. Probele adaptoarelor compară valorile motorului la 3–6 locuri și verifică premiul unic de zero în profilul Rentz curent.
+
+</details>
+
+[Adaptorul de scor Web](pages/web/rentz-score.mjs) · [Verificările acțiunilor din scor](pages/verify-score-actions.mjs) · [Contractul istoricului Android](../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
 
 ### Levatele folosesc animația comună
 
@@ -190,7 +204,26 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $pages
 ```
 
-`Test-RentzBrowserComponents.ps1` rulează testele JVM ale adaptorului și ale sesiunii comune, apoi extrage runtime-ul și testul versionate și rulează cazurile de viewport din JAR-ul de teste adoptat. Build-ul WEB rulează, în ordine, testele JVM ale endpoint-ului, comparația cu biblioteca APK, compilarea TeaVM, verificările Node asupra motorului generat și verificările DOM. O eroare la oricare strat oprește build-ul.
+```mermaid
+flowchart LR
+    accTitle: Ce verificări admit un pachet Pages?
+    accDescr: Verifică adaptorul JVM și intrările fixate, compilează motorul TeaVM și verifică rendererul livrat înainte de versionarea și verificarea grafului de resurse.
+    INPUT["Intrări fixate și JVM"] -->|compilează| ENGINE["Motor TeaVM"]
+    ENGINE -->|verifică| BEHAVIOR{"Trec probele de livrare?"}
+    BEHAVIOR -->|da| PACKAGE["Versionează și verifică pachetul"]
+    BEHAVIOR -->|nu| HOLD["Oprește buildul"]
+```
+
+<details>
+<summary><strong>Legendă — Ce verificări admit un pachet Pages?</strong></summary>
+
+- **Intrări.** Lansatorul componentelor verifică endpointul, sesiunea comună și viewportul cu runtime-ul și testele fixate. Builderul Pages confruntă și numele și prezentarea cu artefactele Android fixate.
+- **Comportament.** Node verifică motorul compilat, transportul și rendererul livrat. Chromium verifică meniul, istoricul și acțiunile din scor în pagina construită.
+- **Pachet.** Versionează resursele și recitește graful împachetat, verificând resursele meniului și ancorele UI pentru ediția versionată.
+
+</details>
+
+Logul Pages păstrat pentru `3a1202bcc26cd2dbcbc1` consemnează 16 cazuri de redare, 24 de cazuri de colectare măsurată, 56 de mâini complete cu levate și 356 de colectări. Mai consemnează două verificări ale răspunsurilor de transport, 96 de cazuri Chromium pentru meniu și istoric și 19 profiluri pentru acțiunile din scor. Cifrele descriu buildul local. [Builderul Pages](Build-RentzPages.ps1) · [Rezultate păstrate](#observed-web-evidence)
 
 ### Acceptanța WEB prin browser MCP
 

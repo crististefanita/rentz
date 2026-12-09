@@ -17,24 +17,33 @@ Grila prezintă câte un rând pentru fiecare mână confirmată. Coloana din st
 
 ## Cum se păstrează contextul
 
-| | Coloana mâinii | Coloanele jucătorilor |
-|---|---|---|
-| Antet | „Mână · joc” | Nume, Δ și Σ |
-| Rânduri | Identitatea mâinii și alegătorul | Delta și totalul pentru fiecare loc |
+```mermaid
+flowchart LR
+    accTitle: Ce zonă derulează istoricul?
+    accDescr: Măsoară un rând complet cu stilurile textului afișat. Dacă încape, derulează rândurile sub antetul păstrat. Altfel derulează întregul conținut.
+    MEASURE["Măsoară un rând complet"] -->|compară cu fereastra| FIT{"Încape primul rând?"}
+    FIT -->|da| BODY["Derulează rândurile"]
+    FIT -->|nu| FULL["Derulează tot conținutul"]
+```
 
-- Derularea orizontală mută împreună antetul jucătorilor și valorile lor.
-- Derularea verticală folosește un singur viewport pentru ambele jumătăți ale fiecărui rând.
-- Antetul și legenda rămân vizibile vertical dacă încape cel puțin primul rând complet. Într-o fereastră mai scundă, conținutul folosește derularea integrală.
+<details>
+<summary><strong>Legendă — Ce zonă derulează istoricul?</strong></summary>
+
+- **Rânduri.** Eticheta mâinii și celulele jucătorilor partajează zona de derulare verticală. Antetul și legenda rămân vizibile dacă primul rând încape integral.
+- **Conținut integral.** Într-o fereastră scundă, containerul exterior derulează pentru a păstra accesul la rânduri și legendă.
+- **Orizontal.** Mută împreună antetele jucătorilor și celulele Δ și Σ. Eticheta mâinii identifică sub-jocul și alegătorul.
+
+</details>
 
 ## Decizii de păstrat la următoarea schimbare
 
-- Măsoară numele, etichetele și numerele cu stilul care le va desena. Coloana mâinii se poate împărți pe mai multe rânduri, iar numerele își păstrează lățimea necesară, inclusiv semnul minus.
-- Aplică aceleași dimensiuni antetului și celulelor. Înălțimea unui rând este maximul dintre descrierea mâinii și valorile jucătorilor, astfel încât despărțirea în două coloane de layout să păstreze alinierea.
-- Tratează locul jucătorului ca identitate. Editarea numelui schimbă eticheta afișată, iar poziția, delta și totalul vin din aceeași înregistrare confirmată.
-- Confruntă lățimea completă a grupului de la margine. Prezența textului în ierarhia Android poate coexista cu o celulă vizibilă doar parțial.
-- Folosește un jurnal legal și determinist pentru testarea unei tabele lungi. Componentele verifică proiecția și restaurarea, iar Android verifică gesturile, măsurarea și accesul la capetele tabelului.
-- La redimensionare, verifică separat cine derulează vertical. Fereastra înaltă folosește viewportul rândurilor, iar fereastra scundă folosește containerul exterior pentru a păstra accesul la rânduri și legendă.
-- Măsoară limitele gesturilor în coordonatele logice din ierarhia Android. Pe emulatorul API 28, PNG-ul poate păstra dimensiunea fizică chiar după ce WindowManager a aplicat o dimensiune logică mai mică.
+| Punct de verificare | Control |
+| --- | --- |
+| Text și aliniere | Măsoară numele, etichetele și numerele cu semn în stilurile de afișare. Permite împărțirea descrierii mâinii pe mai multe linii, folosește aceleași lățimi pentru antet și corp și alege înălțimea maximă a celor două jumătăți ale rândului. |
+| Identitate și reluare | Locul este identitatea, iar numele este eticheta lui. Compară mâna, delta și totalul înainte și după restaurarea unui jurnal determinist. |
+| Ultima coloană și gesturi | Verifică limitele complete ale ultimului grup, inclusiv valorile numerice. Folosește coordonatele logice din ierarhie. Pe API 28, PNG-ul poate păstra dimensiunile fizice după ce WindowManager micșorează fereastra logică. |
+
+[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) acoperă măsurarea rândurilor și ferestrei. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) acoperă valorile confirmate și egalitățile restaurate. Recipisa păstrată a rulării Gradle filtrate consemnează 13 cazuri trecute în `RentzScoreContentTest`. [Rezultate Android păstrate](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 ## Contribuții și locuri
 

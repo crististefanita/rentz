@@ -21,4 +21,6 @@ Catalogul surselor păstrează numai ultima ediție calificată; tagurile istori
 
 Pentru comportamentul Android și Web, pornește de la [indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence). Manifestul versionat rămâne sursa pentru această ediție. Indexul trimite la dovezile distincte pentru host, Web local și Pages public, folosite la revizuirea RAG.
 
+[Fișa de recuperare Android 0.35.0](../docs/rentz/adapters/README.md#native-original-recovery) consemnează amprentele SHA-256 așteptate și rezultatul căutării în arhive pentru recipisa nativă și raportul Extent.
+
 [Procesul livrării](../docs/rentz/delivery/ATF_Release.md) · [Calificarea componentelor](../docs/rentz/verification/ATF_Qualification.md)

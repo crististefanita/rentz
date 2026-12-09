@@ -108,6 +108,8 @@ Pentru Web, buildul păstrat și verificările Chromium descriu o revizie local�
 
 Folosește [indexul dovezilor pentru adaptoare](docs/rentz/adapters/README.md#rag-evidence) ca să urmărești o afirmație de la codul live la ghid, identitatea sursei sau a artefactului și rezultatul arhivat. Pentru calificarea release-ului, folosește originalele cerute de [procesul de livrare](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
+[Originale Android 0.35.0 și SHA-256](docs/rentz/adapters/README.md#native-original-recovery)
+
 <a id="host-only-verification"></a>
 ### Verificare fără emulator
 

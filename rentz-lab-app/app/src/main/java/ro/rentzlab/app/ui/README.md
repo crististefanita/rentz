@@ -34,17 +34,35 @@ flowchart LR
 
 </details>
 
+<a id="continuitate-și-limite"></a>
+
 ## Continuitate și limite
 
-- `TrickPreview` observă evenimente publice noi și furnizează cărțile și locul câștigător către animatorul comun. Fereastra este 1500 ms, cu deplasare, micșorare și estompare în ultimele 500 ms.
-- Prima reluare după pornirea rece arată din jurnal ultima levată confirmată, dacă partida este încă la limita acelei levate. Bugetul începe la primul cadru pregătit pentru desen. Redesenarea folosește termenul existent, iar reluările din același proces continuă de la masa curentă.
-- O levată parțială și sub-jocul Rentz păstrează afișarea lor curentă. Colectarea din checkpoint este o operație de prezentare și lasă jurnalul și punctajul neschimbate.
-- Mâna vizibilă urmează ordinea ♠ ♥ ♣ ♦ și rangul crescător. Adaptorul rezolvă selecția prin identitatea cărții și legalitatea curentă.
-- În tura manuală, o atingere respinsă marchează temporar cartea în roșu și arată alternativele legale în auriu. În sub-jocul Rentz, marcajul cărților legale rămâne vizibil și la delegare.
-- Același loc primește același nume de adversar la masă, pe depuneri și în istoric. Chenarul afișează Δ și Σ, iar descrierea accesibilă citește complet punctele și totalul.
-- După ultima levată, ecranul de punctaj folosește rândul confirmat din istoric. Jucătorul poate continua, reveni la masă sau deschide istoricul.
-- [Sugestia AI](screens/ContractAdvice.java) folosește numai observația mâinii dezvăluite și opțiunile legale ale jucătorului. Dialogul anulează calculul dacă alegerea se închide sau ecranul se schimbă.
-- Tabla Rentz folosește rangul de deschidere real al motorului pentru fiecare număr de locuri. Slotul gol și ancora nu sunt cărți depuse.
-- UI-ul afișează locul activ după primul cadru și așteaptă 550 ms înaintea fiecărei mutări automate; pasa forțată folosește aceeași pauză. Calculul rămâne în worker, iar animația de zbor pentru fiecare carte adversă este o calificare separată.
+```mermaid
+flowchart LR
+    accTitle: Ce afișează Android la revenirea la masă?
+    accDescr: La prima reluare după pornirea rece, Android poate afișa ultima levată confirmată dacă există o levată completă și cea curentă e goală. Celelalte reluări afișează masa curentă.
+    OPEN["Reia masa"] -->|verifică| COLD{"Prima reluare la rece?"}
+    COLD -->|nu| TABLE["Afișează masa curentă"]
+    COLD -->|da| BOUNDARY{"La limita unei levate?"}
+    BOUNDARY -->|nu| TABLE
+    BOUNDARY -->|da| PREVIEW["Afișează ultima levată"]
+```
 
-[Contractul aplicației](../../../../../../../README.md)
+<details>
+<summary><strong>Legendă — Ce afișează Android la revenirea la masă?</strong></summary>
+
+- **Limită.** Previzualizarea cere o levată publică încheiată și o levată curentă goală. O levată parțială sau o secvență Rentz folosește masa curentă.
+- **Ceas.** Cele 1.500 ms pornesc la primul cadru pregătit pentru desen, cu deplasare, micșorare și estompare în ultimele 500 ms. Redesenarea folosește același termen. O secvență Rentz tocmai încheiată are propria fereastră de sosire de 1.800 ms.
+- **Stare.** Previzualizarea citește jurnalul public. Colectarea din checkpoint ține de prezentare și păstrează mutările și scorul originale.
+
+</details>
+
+| La masă | Contractul prezentării |
+| --- | --- |
+| Mâna vizibilă | Ordonează ♠ ♥ ♣ ♦ și rangurile crescător. Rezolvă atingerea după identitatea cărții și legalitatea curentă. O atingere manuală respinsă marchează temporar cartea în roșu și alternativele legale în auriu. Rentz păstrează marcajele legale și la delegare. |
+| Locuri și scor | Un loc are același nume la masă, pe cărțile depuse și în istoric. Citește Δ și Σ ca puncte și total. După ultima levată, rândul confirmat alimentează ecranul scorului și rutele către următoarea mână, masă și istoric. |
+| Sugestie | [Sugestia pentru contract](screens/ContractAdvice.java) folosește mâna vizibilă și opțiunile legale. Închiderea alegerii sau schimbarea ecranului anulează calculul. |
+| Secvență Rentz | Folosește rangul de deschidere al motorului pentru numărul ales de locuri. Sloturile goale și ancorele de deschidere arată pozițiile disponibile. Mutarea automată sau pasa forțată așteaptă 550 ms după afișarea locului activ și folosește workerul. |
+
+[TrickPreview](table/TrickPreview.java) deține fereastra de afișare. Selecția păstrată pe host consemnează 13 cazuri trecute pentru previzualizare și permisul de intrare după ce încercarea cu stub-ul SDK s-a oprit la construirea JSON. Selecția a verificat cadrul și termenul de afișare. [Rezultate Android păstrate](../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence) · [Contractul aplicației](../../../../../../../README.md)

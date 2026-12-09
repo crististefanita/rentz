@@ -43,7 +43,7 @@ flowchart LR
 | Dovadă | Ce susține |
 | --- | --- |
 | Android JVM, 8–9 dec. 2026 | Rularea Gradle izolată a consemnat 60 de cazuri în 9 suite. Selecții separate pe host au consemnat 50 de cazuri pentru lifecycle și persistență și 30 pentru realizări, profil și clasament. Selecțiile se pot suprapune. [Selecții pe host](ATF_Android.md#observed-android-evidence) |
-| Android 0.35.0, sursa `f75a6c3` | Acceptanța nativă a trecut pentru Rentz, Levate și Whist la patru locuri pe API 28. Manifestul publicat consemnează 101 tranziții auditate. Receipt-ul nativ și raportul Extent au lipsit din căile locale consemnate la această revizie. [Manifestul publicat](../../../release/0.35.0/release-validation.json) |
+| Android 0.35.0, sursa `f75a6c3` | Manifestul publicat consemnează acceptanța nativă pentru Rentz, Levate și Whist la patru locuri pe API 28 și 101 tranziții auditate. [Manifestul publicat](../../../release/0.35.0/release-validation.json) · [Originale și SHA-256](#native-original-recovery) |
 | Web local, 9 dec. 2026, revizia `3a1202bcc26cd2dbcbc1` | Verificările păstrate pentru pachet cuprind 56 de mâini complete cu levate, 96 de cazuri Chromium pentru meniu și istoric și 19 profiluri pentru acțiunile din scor. [Rezultatele buildului local](../../../atf-ui-browser/README.md#observed-web-evidence) |
 | Pages public, 9 dec. 2026, revizia `d39c652476e5f0d2e199` | Publicarea a livrat 25 de intrări în manifest. Mâna salvată de Levate la patru locuri s-a redeschis după reîncărcare la 2/32. [Publicare](https://github.com/crististefanita/rentz/actions/runs/48189677266) · [Rezultatul reluării](../../../atf-ui-browser/README.md#observed-web-evidence) |
 
@@ -54,8 +54,21 @@ Căile din tabel sunt relative la directorul extern `validation`. Dosarul de tra
 | Dovadă | Locație în arhivă |
 | --- | --- |
 | Android pe host | `rentz-content-depth-20261208/android-jvm-direct-result.json`, `rentz-lifecycle-transfer-20261209/lifecycle-junit.log`, `rentz-achievements-profile-20261209/achievement-profile-junit.log` |
-| Release Android | Combină `qualification.evidenceRoot` cu valorile `path` pentru `nativeReceipt` și `nativeExtent` din [manifestul publicat](../../../release/0.35.0/release-validation.json). |
+| Release Android | [Originale recuperate și amprentele din manifest](#native-original-recovery). Pentru calea inițială, combină `qualification.evidenceRoot` cu valoarea `path` a fiecărei intrări. |
 | Web local | `rentz-ui-browser-20261209/browser-components.log` și `rentz-ui-browser-20261209/pages-build.log` |
 | Pages public | `rentz-achievements-profile-20261209/public-asset-revision.json` și `rentz-achievements-profile-20261209/public-pages-resume.json` |
+
+<a id="native-original-recovery"></a>
+
+### Recuperarea originalelor Android 0.35.0
+
+| Intrare din manifest | Octeți așteptați | SHA-256 așteptat | Rezultatul căutării |
+| --- | ---: | --- | --- |
+| `nativeReceipt` | 126.308 | `27161fbb1cfcb3cb52dddf90e9c8e1d91267613196b9ae890798c29c34a40973` | SHA-256 verificat · `rentz-native-archive-20261209/verified-originals/result.json` |
+| `nativeExtent` | 13.497.744 | `83fffc3e5840e31e56f30f9c22a2e538107a91ffb09bbe526549be04bda2b57c` | SHA-256 verificat · `rentz-native-archive-20261209/verified-originals/android-extent.html` |
+
+Arhiva locală a păstrat fișierele la căile din manifest. Pentru fiecare fișier recuperat, dimensiunea și SHA-256 au coincis cu manifestul înainte și după copierea în depozitul extern de dovezi. Recipisa `PASS` identifică același raport prin câmpul `extentReportSha256`.
+
+Folosește [manifestul ediției](../../../release/0.35.0/release-validation.json) pentru rezultatul consemnat al acceptanței. Fișierul extern `validation/rentz-native-archive-20261209/native-original-recovery.json` consemnează aria căutării, amprentele fișierelor candidate și disponibilitatea celor două originale pentru următorul RAG.
 
 Pentru căutare, pornește de la [rezumatul dovezilor din README-ul principal](../../../README.md#android-web-evidence), indexat ca `product-navigation` în [corpusul de release](../../../config/release-rag-corpus.json). Urmează legăturile și folosește originalele ca să verifici afirmația. [Lansatorul de release](../../../scripts/run-release-rag.ps1) evaluează separat calificarea și cere receipt-uri legate de sursa candidatului. [Ordinea calificării](../delivery/ATF_Release.md#ordinea-calificării-android-curente)

@@ -160,9 +160,11 @@ Rezultatele deja păstrate pe host susțin părți distincte ale contractului An
 
 | Dovadă deja păstrată | Rezultat consemnat | Ce acoperă |
 |---|---|---|
-| Release Android `0.35.0`, sursa `f75a6c3` | 185 de teste Android JVM trecute. Acceptanța nativă a trecut pentru Rentz, Levate și Whist, cu 101 tranziții auditate și 37 PNG-uri. | Patru locuri, API 28, 720 × 1280, 360 dpi, font 1,5. Recipisa consemnează păstrarea stării, restaurarea afișajului și eliberarea rezervării. [Manifestul publicat](../../../release/0.35.0/release-validation.json) |
+| Release Android `0.35.0`, sursa `f75a6c3` | 185 de teste Android JVM trecute. Acceptanța nativă a trecut pentru Rentz, Levate și Whist, cu 101 tranziții auditate și 37 PNG-uri. | Patru locuri, API 28, 720 × 1280, 360 dpi, font 1,5. Manifestul consemnează păstrarea stării, restaurarea afișajului și eliberarea rezervării. [Manifestul publicat](../../../release/0.35.0/release-validation.json) |
 | Android JVM filtrat, 8 dec. 2026 | 60 de teste în 9 suite, zero eșecuri, erori sau cazuri omise | Lifecycle, salvare, realizări și punctaj dintr-un build Gradle izolat. Lansatorul standard a refuzat inventarul checkout-ului live, astfel că verdictul aparține rulării filtrate și izolate. |
 | Android JVM și oracol, 9 dec. 2026 | 13 teste de prezentare și permis de intrare, 4 teste ale contractului nativ, 112 comparații simulate pentru selectori | Cadru, temporizare, selectori și audit pe host. Cadrele simulate sunt intrări pentru oracol. |
 | Sesiune și profil, 9 dec. 2026 | 50 de teste de lifecycle și persistență, 30 de teste de profil, realizări și clasament | Proprietate, restaurare, creditare și profil. Populațiile se pot suprapune cu selecția filtrată anterioară. |
 
 Rezultatele mai recente de pe host califică sursa și selecțiile lor. Acoperirea pe dispozitiv urmează APK-ul și profilul de afișaj din recipisa nativă corespunzătoare. [Nivelurile de testare](../verification/ATF_TestingStrategy.md#alegerea-probelor-android) · [Dovezi WEB](../../../atf-ui-browser/README.md#observed-web-evidence)
+
+Manifestul publicat consemnează rezultatul nativ pentru 0.35.0. [Căutarea în arhive](README.md#native-original-recovery) consemnează separat disponibilitatea recipisei și a raportului Extent, cu amprentele exacte așteptate pentru fiecare original.
