@@ -59,16 +59,33 @@ flowchart LR
 
 ## Contractul documentului salvat
 
-Citirea folosește același [JsonReader strict](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html) în JVM și Android. `org.json` păstrează valorile validate și serializarea; parserul său textual nu decide acceptarea salvării. Versiunea dependenței este declarată în [build](build.gradle).
+Android și JVM folosesc același [JsonReader strict](https://javadoc.io/static/com.google.code.gson/gson/2.11.0/com.google.gson/com/google/gson/stream/JsonReader.html). `org.json` păstrează valorile validate și le serializează. [Build-ul](build.gradle) declară dependența.
 
-| Frontieră | Contract |
-|---|---|
-| Document | Un obiect complet, fără chei duplicate, comentarii, sintaxă permisivă sau conținut ulterior; imbricarea are limită explicită în cititor. |
-| Numere | Token întreg zecimal exact, fără fracții, exponenți sau șiruri numerice; seed-ul păstrează întregul domeniu `long`, iar câmpurile `int` au limită proprie. |
-| Formă | Câmpuri obligatorii și opționale explicite, tipuri reale de text și boolean; câmpurile necunoscute sunt refuzate. |
-| Comenzi | Loc valid, rang întreg și payload specific acțiunii; apoi motorul confruntă legalitatea fiecărei comenzi rejucate. |
-| Compatibilitate | Formatul vechi poate lipsi de câmpul `rules`. Profilul de punctaj trebuie să corespundă regulilor jurnalului, iar replay-ul păstrează premiile acelui profil. |
-| Refuz | Codec-ul nu scrie fișiere și nu repară implicit intrarea; eroarea ajunge la proprietarul persistenței, care păstrează salvarea incompatibilă. |
+Cititorul validează checkpoint-ul înainte să transmită comenzile motorului. O eroare lasă fișierul existent disponibil pentru diagnostic.
+
+```mermaid
+flowchart LR
+    accTitle: Decodarea unei sesiuni Android salvate
+    accDescr: Un singur document strict trebuie să aibă formă și identitate acceptate. Comenzile trebuie apoi rejucate legal înainte de returnarea checkpoint-ului.
+    FILE["session.json privat"] -->|parsează| DOC{"Formă strictă și identitate acceptată?"}
+    DOC -->|nu| REFUSE["Raportează eroarea și păstrează octeții"]
+    DOC -->|da| REPLAY{"Comenzi legale la replay?"}
+    REPLAY -->|nu| REFUSE
+    REPLAY -->|da| RESUME["Întoarce checkpoint-ul validat"]
+```
+
+<details>
+<summary><strong>Legendă — Ce inspectează cele două porți</strong></summary>
+
+- **Document** — `JsonReader` strict cere un singur obiect și verifică limita de imbricare 16. Câmpurile duplicate sau neașteptate, sintaxa permisivă, conținutul ulterior și tokenurile întregi inexacte duc la refuz.
+- **Identitate** — schema, versiunea regulilor, profilul numeric și politica au câmpuri distincte. Omisiunile acceptate folosesc valori implicite vechi, cu reguli și profil compatibile.
+- **Replay** — verifică locul, cartea, payload-ul acțiunii și legalitatea mutării. Marcajele opționale de realizări se validează înainte de returnarea checkpoint-ului.
+
+</details>
+
+Seed-ul folosește întregul domeniu `long`. Fiecare câmp `int` are limitele sale. Cititorul refuză fracții, exponenți și șiruri numerice.
+
+Omiterea câmpului `rules` folosește identitatea de reguli veche acceptată. Replay-ul păstrează premiile profilului de punctaj corespunzător. [Codec-ul sesiunii](src/main/java/ro/rentzlab/app/SessionJson.java) · [Controalele validării](src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · [Dovezile native și de pe host](../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 ## Verificare
 

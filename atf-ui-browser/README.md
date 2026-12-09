@@ -252,6 +252,36 @@ $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 
 [README-ul principal](../README.md) trimite la jocul public. Păstrează verificarea anonimă a URL-ului public și dovezile din build-ul local sau preview la edițiile lor.
 
+<a id="observed-web-evidence"></a>
+
+## Rezultate WEB păstrate
+
+Controalele motorului compilat și din Chromium, recipisa resurselor publicate și reluarea publică răspund unor întrebări diferite. Alege dovada potrivită afirmației.
+
+```mermaid
+flowchart LR
+    accTitle: Alegerea dovezii pentru comportamentul WEB
+    accDescr: Componentele acoperă candidatul compilat. Disponibilitatea publică cere dovada publicării, iar reluarea publică cere o interacțiune în browser.
+    CLAIM["Ce trebuie confirmat?"] -->|comportament compilat| LOCAL["Citește build-ul local și componentele"]
+    CLAIM -->|disponibilitate publică| DEPLOY["Citește revizia publicată"]
+    CLAIM -->|reluare publică| RESUME["Confruntă starea înainte și după reload"]
+```
+
+<details>
+<summary><strong>Legendă — Cum păstrăm rulările comparabile</strong></summary>
+
+- **Local** — păstrează revizia build-ului, numărătorile de componente și profilurile browser executate. Simularea compilată și componentele Chromium descriu fiecare propria populație.
+- **Publicare** — leagă manifestul public de commitul publicat și de revizia resurselor. Verificarea livrării folosește HTML-ul și manifestul servite efectiv.
+- **Reluare** — confruntă contractul, mâna, cărțile vizibile și totalurile pe aceeași origine după **Continuă partida**. Traseul mixt complet cere ambele contracte încheiate și istoricul confirmat.
+
+</details>
+
+| Dovadă consemnată | Rezultat | Domeniu |
+|---|---|---|
+| Build local din sursa live, 9 dec. 2026 | Revizia `3a1202bcc26cd2dbcbc1`, 10.173 de comparații JVM, 51 de cazuri de viewport, 875 de comparații ale motorului compilat | Adaptor și pachet compilat, inclusiv 56 de mâini de levate încheiate, 96 de cazuri Chromium pentru meniu și istoric și 19 profile pentru acțiunile de scor. Numărătorile aparțin unor suite distincte. |
+| Publicare Pages, 9 dec. 2026 | Revizia `d39c652476e5f0d2e199` cu 25 de intrări în manifest și HTTP 200 | Pachet publicat din commitul `cfa0f1f`. [Workflow GitHub Pages](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
+| Reluare publică, 9 dec. 2026 | Mâna 2/32, Levate, aceeași mână proprie, aceleași cărți depuse și totaluri | O partidă existentă la patru locuri, redeschisă prin UI-ul public înainte și după reîncărcare. |
+
 ## Surse
 
 - [Regulile și arhitectura motorului Rentz](../rentz-lab-app/game-core/README.md)
@@ -276,10 +306,10 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 ## Meniu și istoric comune
 
-JAR-ul de teste livrează `menu-history-contract.mjs`, iar `verify-menu-history.mjs` confruntă meniul real și istoricul rendererului cu planul emis de adaptorul Android din AAR-ul fixat. Verificările includ RO/EN, AutoPlay pornit/oprit, rezultatul confirmat, 3–6 jucători, ferestre înguste și text mărit. Titlul și tabelul folosesc text normal; separatoarele apar între jucători, fără a despărți Δ de Σ.
+Shell-ul comun deține meniul inițial închis, extinderea lui și grila istoricului. Rentz furnizează intrările localizate, valorile și callback-urile rutelor.
 
-- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; Rentz proiectează rutele și callback-urile localizate.
-- Testul deschide panoul, verifică încadrarea și confirmă închiderea și callback-ul fiecărei rute.
-- Profilurile WEB acoperă lățimi de 280, 414 și 760 px, cu text-rădăcină de 16 și 24 px.
-- `rentz.css` limitează numai lățimea panoului comun pentru a-l păstra în viewport la text mărit.
-Rutele și suspendarea AI rămân în adaptoare. [Contractul comun și limitele native](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) separă componentele de acceptanța unui APK publicat.
+| Ce trebuie să păstreze adaptorul | Dovada de consultat |
+|---|---|
+| Poziția meniului și acțiunile | Deschide comanda shell-ului și verifică încadrarea, închiderea și un singur callback pentru fiecare rută admisă. [Controale Chromium](pages/verify-menu-history.mjs) |
+| Dispunerea istoricului | Păstrează titlul cu text normal și coloanele `Δ` și `Σ` alăturate pentru fiecare jucător. Confruntă separatorul comun și acțiunile scorului cu reperul extras din AAR. |
+| Starea rutelor | Istoricul se poate deschide și gol, scorul își folosește proiecția corespunzătoare, iar oprirea AutoPlay depinde de starea activă. [Decizia meniului și limitele native](../docs/rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) |

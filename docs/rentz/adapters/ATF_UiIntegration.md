@@ -234,11 +234,27 @@ flowchart LR
 
 ## Traseul minim de calificare
 
-1. Rulați componentele aplicației prin `scripts/test-rentz-android-jvm.ps1`, cu workspace și cache externe înregistrate.
-2. În snapshot-ul calificat, executați `:app:testDebugUnitTest`, `:app:lintDebug` și `:app:assembleUiSanity`; pentru comparațiile UI furnizați `-Prentz.uiEvidence=<director-extern>`.
-3. Verificați semnătura, pachetul `ro.rentzlab.app.uisanity`, SHA-256 și identitatea surselor. Varianta izolată nu înlocuiește aplicația utilizatorului sau APK-ul de release.
-4. Rulați `atf-tests/tools/run-shared-ui-sanity.ps1` cu `-BuildQualification` și un `-RunRoot` nou. Rezervarea atomică precede ADB; traseul acoperă un profil de afișaj și o singură mână, apoi cleanup-ul propriu.
-5. Publicați comparațiile capturate, acțiunile native, ierarhiile și PNG-urile prin `RentzUiIntegrationReport`, compilat în source-set-ul Maven de test. Verificați expandarea raportului și integritatea imaginilor.
+În traseul Android izolat, leagă de la început copia pentru componente, identitatea APK-ului și recipisa nativă.
+
+```mermaid
+flowchart LR
+    accTitle: Admiterea build-ului Android izolat
+    accDescr: Copia înregistrată furnizează testele JVM, Lint și APK-ul izolat. Numai recipisa de build admisă ajunge la lansatorul de dispozitiv.
+    SOURCE["Copie înregistrată pentru componente"] -->|verifică și asamblează| GATES{"JVM, Lint și identitate trec?"}
+    GATES -->|nu| HOLD["Păstrează diagnosticul"]
+    GATES -->|da| RECEIPT["APK izolat și recipisă de build"]
+    RECEIPT -->|admite înainte de ADB| NATIVE["Scenariu nativ sub rezervare"]
+    NATIVE -->|păstrează| RAW["Comparații evaluate și originale"]
+```
+
+<details>
+<summary><strong>Legendă — Cum citim fiecare recipisă</strong></summary>
+
+- **Componente** — folosește workspace-ul și cache-ul extern înregistrat. Păstrează XML-ul `:app:testDebugUnitTest` și comparațiile evaluate prin `-Prentz.uiEvidence`.
+- **Binar izolat** — leagă `:app:lintDebug` și `:app:assembleUiSanity` de pachetul admis, semnătură, SHA-256 și inventarul sursei. Build-ul și compatibilitatea API la execuție au dovezi separate.
+- **Nativ** — transmite `-BuildQualification` și un `-RunRoot` nou, apoi obține rezervarea dispozitivului. Lansatorul exercită scenariul declarat și verifică restaurarea.
+
+</details>
 
 Un JDK nou și compileSdk 36 nu garantează disponibilitatea API-ului Java pe Android 28. [API-urile Java și desugaring](https://developer.android.com/studio/write/java8-support) au un contract separat; adaptorul folosește colectorul portabil imutabil, iar Lint și proba nativă protejează această frontieră.
 
@@ -256,17 +272,35 @@ Varianta izolată are receipt propriu. Runnerul curent folosește alegeri script
 
 ## Auditul cititorului Extent
 
-- [Driverul focalizat](../../../atf-tests/tools/run-trick-collection-sanity.ps1) execută ultima mutare legală și reia mâna după oprirea procesului. Înregistrați fixture-ul de dezvoltare înainte de a-l expune emulatorului.
-- [Analiza cadrelor](../../../atf-tests/tools/analyze-trick-collection.mjs) măsoară timestamp-urile, centrele cărților și apropierea de chenarul câștigător. Extent include cadrele și hash-urile înregistrărilor.
+Pornește de la populația așteptată a rulării și de la originalele capturate. Auditul viewerului verifică accesul la aceste dovezi și păstrează vizibilă sursa verdictului.
 
-- `-CompactScores` verifică încadrarea valorilor pe două rânduri la font 1,5 și reluarea aceleiași sesiuni după schimbarea limbii. [Componentele mesei](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzTableContentTest.java) verifică valorile și descrierile fiecărui loc la 3–6 jucători, în ambele limbi.
-- `-HelpAwardsOnly` verifică navigarea, afișarea și accesibilitatea unor premii reprezentative în ambele limbi. Matricea completă a premiilor și descrierilor pentru 3–6 jucători se verifică la [componentă JVM](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java).
-- `-HistoryDetails` confruntă profilul jurnalului și premiile locurilor confirmate.
+```mermaid
+flowchart LR
+    accTitle: Auditarea raportului față de dovezile păstrate
+    accDescr: Confruntă metodele executate și numărul comparațiilor, apoi rezolvă fișierele capturate și verifică accesul la ele în viewer.
+    MANIFEST["Populație și capturi originale"] -->|confruntă numărătorile| CASES{"Metodele și comparațiile coincid?"}
+    CASES -->|nu| HOLD["Păstrează abaterea pentru revizie"]
+    CASES -->|da| IMAGES{"Imaginile referite se deschid?"}
+    IMAGES -->|nu| HOLD
+    IMAGES -->|da| READ["Extinde pașii și atinge ultimul rând"]
+```
 
-- Spark grupează metodele sub clasă: confruntați atât populația metodelor, cât și suma comparațiilor; numărul intrărilor din stânga nu este numărul testelor.
-- Folosiți controlul standard de expandare, apoi disclosure-urile acțiunilor, aserțiunilor și corpurilor. Toate rândurile trebuie desfăcute, iar ultimul trebuie accesibil prin derulare reală.
-- Captura este un link către viewer, nu un `<img>` permanent în tabel. Capturile identice pot folosi referințe; verificați PNG-ul rezolvat față de original, decodarea, încadrarea și închiderea completă a viewer-ului înaintea următorului click.
-- Verificarea cititorului poate utiliza Chromium offline; acest lucru nu schimbă proveniența acțiunilor Android, executate prin ADB și UI Automator.
+<details>
+<summary><strong>Legendă — Ce adaugă verificarea viewerului</strong></summary>
+
+- **Populație** — Spark grupează metodele după clasă. Numără separat metodele executate și comparațiile evaluate și inspectează valorile care au eșuat.
+- **Capturi** — urmărește referințele comune către PNG-ul original și verifică decodarea, încadrarea și închiderea completă. Extinde pașii, aserțiunile și corpurile și derulează până la ultimul rând.
+- **Sursă** — Chromium poate verifica offline viewerul raportului. Gesturile și capturile de pe dispozitiv păstrează proveniența ADB și UI Automator din rularea inițială.
+
+</details>
+
+| Scenariu capturat | Ce citim |
+|---|---|
+| Ultima levată și repornire | [Driverul](../../../atf-tests/tools/run-trick-collection-sanity.ps1) joacă ultima mutare legală. [Analiza cadrelor](../../../atf-tests/tools/analyze-trick-collection.mjs) măsoară timestamp-urile și centrele cărților față de chenarul câștigătorului. |
+| Scor compact și ajutor | `-CompactScores` verifică împachetarea și schimbarea limbii. `-HelpAwardsOnly` acoperă premii reprezentative, iar [componentele JVM de scor](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) acoperă întreaga matrice. |
+| Detalii din istoricul restaurat | `-HistoryDetails` leagă profilul salvat și premiile confirmate din fixture-ul calificat. |
+
+[Rezultatele Android](ATF_Android.md#observed-android-evidence) și [rezultatele WEB](../../../atf-ui-browser/README.md#observed-web-evidence) identifică sursa, nivelul și populația fiecărui verdict.
 
 ## Realizări și profil local
 
@@ -403,16 +437,32 @@ flowchart LR
 
 ### Adaptarea secvenței și a scorului în browser
 
-Biblioteca comună deține ancorele locurilor și măsurarea mesei; adaptorul Rentz specializează numai secvența și proiecția punctajului.
+Ancorele comune stabilesc banda centrală disponibilă. Adaptorul măsoară masa vizibilă și pregătește cadrul următor cât timp cadrul vechi rămâne disponibil.
 
-În browser, un container de comenzi gol nu intră în fluxul mesei, indiferent de spațierea CSS. Observațiile geometrice folosesc numai masa vizibilă, excluzând arborii `data-preparing`. La colectare, copia animată pornește pe dreptunghiul cărții și ajunge la chenarul câștigătorului; această mișcare intenționată se verifică separat de stabilitatea sloturilor.
+```mermaid
+flowchart LR
+    accTitle: Așezarea cadrului WEB înainte de afișare
+    accDescr: Poziționarea comună precedă măsurarea secvenței Rentz. Levatele păstrează sloturile comune, iar cadrele în pregătire rămân în afara măsurătorilor vizibile.
+    MEASURE["Dimensiune utilă și rezerva actorului"] -->|poziționează locurile| KIND{"Secvență Rentz?"}
+    KIND -->|da| BAND["Așază patru șiruri în banda liberă"]
+    KIND -->|nu| SLOTS["Folosește sloturile comune de levată"]
+    BAND -->|recalculează după poziționare| FRAME["Afișează masa actualizată"]
+    SLOTS -->|furnizează geometria| FRAME
+```
+
+<details>
+<summary><strong>Legendă — Ce rămâne stabil la redimensionare</strong></summary>
+
+- **Măsurare** — citește `clientWidth/clientHeight` înaintea scalării scenei. Grupurile goale de comenzi nu ocupă spațiu, iar arborii `data-preparing` rămân în afara observațiilor geometrice.
+- **Secvență** — adaptorul Rentz reaplică banda măsurată după poziționarea comună și la redimensionare. Marcajul legal păstrează cărțile selectate de motor când AutoPlay dezactivează atingerea.
+- **Levate** — patru locuri folosesc crucea comună, iar celelalte mese acceptate folosesc rândurile exportate. Copiile animate pleacă din dreptunghiurile cărților spre locul câștigătorului.
+
+</details>
+
+[Adaptorul WEB live](../../../atf-ui-browser/pages/web/rentz-ui.mjs) · [Controalele UI comune](../../../atf-ui-browser/pages/verify-shared-ui.mjs)
 
 | Zonă | Contract de adaptare | Verificare |
 |---|---|---|
-| Locuri | `RentzCardSpace.profile` furnizează aceleași sloturi `PlayedCardMetrics` și rezervarea mâinii; `BoardSpec` stabilește centrul. Numai secvența Rentz folosește `fullWidthCardBand`, la 3–6 locuri. | Confruntă adaptorul nativ și AAR-ul fixat cu răspunsul TeaVM pentru aceleași măsurători. |
-| Fețe depuse | Cele șapte contracte cu levate folosesc aceleași dimensiuni și sloturi comune. Patru locuri formează crucea; celelalte mese folosesc rândurile exportate de bibliotecă. | Poziții de referință independente, una și toate cărțile vizibile, indici de loc în ordine diferită, fonturi și ferestre compacte. |
-| Dimensiuni | Măsoară `clientWidth/clientHeight` înainte de scalarea scenei. | Scalare subunitară și supraunitară, fără micșorare dublă. |
-| Măsurare întârziată | După poziționarea comună, recalculează șirurile înainte de expunerea mesei. Înălțimea panoului nu poate depăși banda curentă. | Observer întârziat, bandă micșorată și redimensionare ulterioară la 3–6 locuri, fără mărirea temporară a fețelor. |
 | Hint legal | Marchează starea secvenței prin atribut DOM; nu depinde de selectorul CSS `:has`. | Conturul rămâne activ cu sau fără AutoPlay, inclusiv pe Chrome mobil mai vechi. |
 | Browser mobil | Folosește înălțimea vizibilă pentru container, inclusiv cu bara de adresă deschisă. | Mock de viewport și verificare Chrome offline pe dispozitiv. |
 | Actualizarea paginii | O singură revizie de conținut identifică toate importurile, workerul, stilurile și fontul. | Cache deja populat, schimbare numai în adaptorul de scor, dependență lipsă și recitirea octeților publicați. |
@@ -452,12 +502,30 @@ Acțiunile de rezultat folosesc rolurile comune de 24/21 unități logice, cu 50
 
 ## Meniul și aspectul istoricului
 
-`RentzGameMenu` folosește API-ul comun `TableMenuContent.historyFirst`, ca meniul Whist.
+Etichetele și ordinea meniului vin din `RentzGameMenu`. Proiecția activă furnizează datele cerute de fiecare acțiune.
 
-- Acțiunile native și intrările serializate pentru WEB folosesc aceeași ordine și etichete.
-- Platformele conectează callback-urile și ciclul de viață; regulile și destinațiile rămân ale Rentz.
-- Shell-ul comun Whist deține hamburgerul și panoul `.whist-navigation`; `rentz.css` limitează numai lățimea panoului pentru viewporturi înguste și text mărit.
-- Componentele pornesc cu meniul închis, validează disclosure-ul, încadrarea panoului și apelarea fiecărei rute la 280/414/760 px și text-rădăcină 16/24 px.
+```mermaid
+flowchart LR
+    accTitle: Rezolvarea acțiunilor pentru istoric și scor
+    accDescr: Istoricul se deschide din partida curentă și înainte de decontare. Totalurile curente și detaliile unei mâini punctate folosesc proiecții distincte.
+    ACTION["Vederea de scor solicitată"] -->|alege| ROOT{"Se cere istoricul?"}
+    ROOT -->|da| HISTORY["Afișează rânduri confirmate sau istoric gol"]
+    ROOT -->|nu| LIVE{"Se cere totalul curent?"}
+    LIVE -->|da| TOTAL["Citește totalurile curente pe loc"]
+    LIVE -->|nu| DETAIL["Folosește detaliul mâinii confirmate"]
+```
+
+<details>
+<summary><strong>Legendă — Ce date citește fiecare rută</strong></summary>
+
+- **Istoric** — afișează în ordine mâinile confirmate sau istoricul explicit gol. Antetele compacte `Δ` și `Σ` rămân în grupul aceluiași jucător.
+- **Totaluri curente** — citește totalurile partidei active. Detaliul mâinii folosește rezultatul confirmat separat, cu contribuțiile exacte și etichetele `Δ:` și `Σ:`.
+- **Meniu** — shell-ul comun deschide și închide meniul, iar adaptorul apelează o dată acțiunea locală. Oprirea apare numai cât jocul automat poate fi oprit.
+
+</details>
+
+Componentele deschid meniul inițial închis, verifică încadrarea panoului și exercită fiecare rută la 280/414/760 px, cu text-rădăcină la 16/24 px.
+
 | Acțiune | Disponibilitate |
 |---|---|
 | Istoricul scorului | Prima acțiune, chiar înaintea primei mâini confirmate. |
