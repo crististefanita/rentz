@@ -1,0 +1,41 @@
+name: Rentz focused JVM qualification
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Full commit SHA from this repository
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the pinned quick selection
+        shell: pwsh
+        env:
+          REQUESTED_SOURCE: ${{ inputs.source || github.sha }}
+          QUALIFICATION_ROOT: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          .\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $env:QUALIFICATION_ROOT -SourceCommit $env:REQUESTED_SOURCE
+      - name: Retain the native reports and execution receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rentz-jvm-evidence
+          path: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}\evidence
+          if-no-files-found: error
