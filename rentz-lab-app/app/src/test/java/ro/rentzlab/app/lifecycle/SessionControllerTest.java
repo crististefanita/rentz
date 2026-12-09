@@ -235,7 +235,16 @@ public class SessionControllerTest {
             var notice = controller.takeAchievementNotice(1);
             assertNotNull(notice);
             assertFalse(notice.matchEnd());
-            assertTrue(notice.changes().stream().anyMatch(change -> change.badge().id().equals("play-first-hand")));
+            var preview = notice.previewChanges();
+            assertEquals("The score notice shows the first unlock and one partial goal", 2, preview.size());
+            var firstHand = preview.get(0);
+            assertEquals("play-first-hand", firstHand.badge().id());
+            assertTrue(firstHand.unlocked());
+            var contracts = preview.get(1);
+            assertEquals("play-three-contracts", contracts.badge().id());
+            assertEquals(1, contracts.count());
+            assertEquals(3, contracts.badge().goal());
+            assertFalse(contracts.unlocked());
             assertNull(controller.takeAchievementNotice(1));
 
             controller.deactivate();
