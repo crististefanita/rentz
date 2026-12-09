@@ -47,6 +47,12 @@ Inventariază modificările necomise, worktree-urile și dependențele runtime �
 
 Califică o rulare nouă în depozitul extern dacă originalul nu mai poate fi recitit. Verifică descărcarea ediției curente cu controalele de calificare.
 
+| Ce trebuie să poți face | Fișiere necesare |
+| --- | --- |
+| Audit offline | Manifestul publicat, APK-ul semnat, checksum-ul oficial și toate originalele din dosarul portabil. [Verificarea dosarului](ATF_Release.md#portable-release-dossier) |
+| Recitire RAG | Checkout-ul fixat, runtime-ul și classpath-ul, XML-ul și Extent-ul suitei, recipisele Android și dovezile brute la căile citate. Verifică din nou etapa după mutarea fișierelor temporare. [Calificare](../verification/ATF_Qualification.md#recovering-qualification) |
+| Curățarea workspace-ului | Probe reproductibile, copii de catalog materializate și grupuri de fixture-uri sintetice cu plan de retenție admis. Păstrează planul și verdictul de după curățare. |
+
 <a id="planul-pentru-grupul-runtime"></a>
 
 ### Planul pentru grupul runtime

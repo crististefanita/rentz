@@ -222,7 +222,7 @@ flowchart LR
 
 #### Propunere LangGraph pentru revizuirea dovezilor
 
-Pilotul propus revizuiește o recipisă finală de `regression` cu un commit atestat, când trebuie recuperate dovezi. Folosește un checkpoint LangGraph persistent. Lansatorul de componente execută testele, iar RAG evaluează porțile de calificare.
+Pilotul LangGraph propus ar ghida recuperarea pornind de la o recipisă finală de `regression`. Traseul curent folosește lansatorul de componente pentru execuție și evaluatorul RAG pentru decizii. Pilotul ar salva starea revizuirii și ar reda controlul operatorului.
 
 ```mermaid
 stateDiagram-v2
@@ -230,10 +230,13 @@ stateDiagram-v2
     accDescr: Revizuirea propune un pas când originalele coincid, așteaptă dacă lipsește un original și se blochează la diferențe. Reluarea verifică din nou aceeași rulare.
     state "Revizuiește dovezile" as READ
     state "Așteaptă originalul" as PAUSE
-    state "Decizie consemnată" as OUTCOME
+    state "Intrări confirmate" as OUTCOME
+    state "Diferență consemnată" as BLOCKED
+    [*] --> READ
     READ --> PAUSE: original lipsă
-    PAUSE --> READ: același fir
-    READ --> OUTCOME: revizuire încheiată
+    PAUSE --> READ: același fir și verificarea amprentei
+    READ --> BLOCKED: amprentă diferită
+    READ --> OUTCOME: originale verificate
 ```
 
 <details>

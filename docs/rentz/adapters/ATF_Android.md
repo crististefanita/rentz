@@ -72,7 +72,7 @@ Receipt-ul leagă runnerul, transportul și oracolul prin SHA-256. Testele offli
 
 | Componentă | Responsabilitate |
 |---|---|
-| [Transport ADB](../../../rentz-reference/tools/RentzAndroid.psm1) | Verifică rezervarea, execută comenzi și extrage ierarhia și captura asociate aceleiași încercări. |
+| [Transport ADB](../../../rentz-reference/tools/RentzAndroid.psm1) | Verifică rezervarea și țintește `127.0.0.1:5555`. Serverul implicit este `tcp:192.168.56.1:5038`. Într-un VM VirtualBox poți seta `RENTZ_ADB_SERVER_SOCKET` la `tcp:10.0.2.2:5038`. Ierarhia și captura vin din aceeași încercare. |
 | [Oracolul UI](../../../rentz-reference/tools/RentzUiOracle.psm1) | Așteaptă eticheta sau revizia cerută, alege controalele și respinge observația întârziată. Primește observații prin porturi care pot fi simulate offline. |
 | [Runnerul nativ](../../../atf-tests/tools/run-shared-ui-sanity.ps1) | Leagă acțiunile de porturile concrete și publică în Extent doar cadrul admis de oracol, cu comparațiile scenariului. |
 

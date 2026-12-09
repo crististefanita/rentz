@@ -306,9 +306,10 @@ stateDiagram-v2
 | Paritatea adaptorului Web | Folosește selectorul Pages focalizat, de exemplu [mâna următoare după reluare](ATF_ExecutableTests.md#next-hand-after-resume). <br> **Dovezi.** Verifică rezultatul comenzii și cazurile afișate de runner, inclusiv numărul de locuri când jurnalul acoperă mai multe mărimi de masă. |
 | Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. <br> **Dovezi.** [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
 | Efect vizibil pe dispozitiv | [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. <br> **Dovezi.** Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
+| Probă manuală pe dispozitiv sau în browser | Notează amprenta artefactului sau revizia publicată, platforma și profilul, pașii, rezultatul așteptat și cel observat, plus captura sau logul original. Atașează dovada la scenariul verificat. Verdictul acoperă observația respectivă. |
 | Ediție deja publicată | [Catalogul de release](../../../release/README.md) duce la manifestul ediției. <br> **Dovezi.** APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
 
-O rulare focalizată dovedește scenariile pe care le-a selectat. Calificarea unui APK cere porțile descrise în [procesul de livrare](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
+O rulare focalizată dovedește scenariile selectate. Probele manuale sprijină revizuirea operatorului. Decizia de release folosește recipisele legate de sursă și rapoartele originale din [procesul de livrare](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
 ### Limba rapoartelor
 

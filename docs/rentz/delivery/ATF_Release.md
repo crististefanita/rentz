@@ -84,11 +84,17 @@ După verdictul `readyForProductBuild=true`, construiți produsul cu identitatea
 .\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
 
-RAG citește dovezile originale, aplică verificările de calificare și înregistrează verdictul.
+Citește `report/release-rag-report.json` din directorul nou de ieșire RAG și verifică câmpurile care deschid etapa următoare.
 
-- Evaluatorul Java primește rădăcina permanentă `rentz_back/.imp`, calculată din Git common directory. `RENTZ_DATA_ROOT` poate selecta numai această rădăcină sau un descendent al ei. Workspace-ul de componente se înregistrează pe rădăcina sursei testate. RAG validează aceeași rădăcină la citirea dovezii Android JVM, inclusiv când scriptul este lansat din alt checkout.
-- `READY_FOR_MAIN_PROMOTION_REVIEW` permite revizuirea operatorului.
-- Publicarea și probele de descărcare au porți proprii.
+| Decizie | Ce verifici în raport |
+| --- | --- |
+| Build și semnare | `releaseWorkflow.readyForProductBuild=true` după trecerea porților offline, de catalog local și native. |
+| Revizuirea promovării | `releaseWorkflow.readyForMainPromotionReview=true` după ce trece și `release-build` pentru aceeași sursă. |
+| Confirmarea publicării | Citește recipisele de publicare, descărcare și README pentru amprenta APK-ului aprobat. Porțile lor pot fi încă `NOT_RUN` în raportul dinaintea publicării. |
+
+Lansatorul afișează verdictul agregat. O rulare dinaintea publicării poate afișa `RAG-BLOCKED` când etapa cerută este pregătită. Citește câmpul din `releaseWorkflow` și stările individuale din `gates` înainte de a continua. [Evaluatorul](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
+
+- Lansează RAG pentru release din checkout-ul fixat în câmpul `source` al recipisei de componente. Folosește aceeași rădăcină de date înregistrată `rentz_back/.imp` pentru rulările originale și un director nou de ieșire pentru fiecare evaluare. [Reconcilierea editorială](../verification/ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) are propriile intrări.
 
 - **Calificare locală:** regresie, Extent, Android JVM, build și acceptanța nativă obligatorie trebuie legate de același commit.
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
