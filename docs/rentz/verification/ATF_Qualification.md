@@ -232,28 +232,38 @@ flowchart LR
 
 #### Proposed LangGraph evidence review
 
-The LangGraph proposal describes assisted evidence review after an interruption. The review checkpoint binds `thread_id`, commit, collection, run ID and the digests of the available originals.
+The proposed pilot reviews a completed `regression` receipt with an attested commit when evidence needs recovery. It uses a durable LangGraph checkpoint. The component launcher executes tests, and RAG evaluates the qualification gates.
 
 ```mermaid
-flowchart LR
-    accTitle: Assisted review with resumption after operator input
-    accDescr: The review compares original artifacts at entry and after resumption. When the evidence matches, the operator can request the RAG evaluation and record its verdict.
-    READ["Reread originals"] -->|compares| MATCH{"Identity confirmed?"}
-    MATCH -->|missing or different| PAUSE["Wait for operator"]
-    PAUSE -->|resume same thread| READ
-    MATCH -->|yes| REVIEW["Propose RAG evaluation"]
+flowchart TB
+    accTitle: Proposed review of a regression receipt
+    accDescr: The review offers advice when original evidence matches, pauses for a missing original and blocks a mismatch. Resumption rechecks the same run.
+    READ["Pinned run"] -->|rechecks| MATCH{"Hashes match?"}
+    MATCH -->|no| BLOCK["Block review"]
+    MATCH -->|yes| PRESENT{"Originals present?"}
+    PRESENT -->|yes| ADVICE["Record advice"]
+    PRESENT -->|missing| PAUSE["Ask operator"]
+    PAUSE -.->|resume| READ
 ```
 
 <details>
-<summary><strong>Legend — What the review checkpoint preserves</strong></summary>
+<summary><strong>Legend — What stays bound to the review</strong></summary>
 
-- **Reread.** Compare commit, collection, run ID and hashes with the checkpoint. Distinguish a missing receipt from a present artifact with a different hash.
-- **Wait** — an `interrupt()` would ask for the original or a retry decision, then the same `thread_id` resumes the comparison. A new run keeps its own ID and digests.
-- **Propose.** Record the original references, recommendation and operator decision. PowerShell runs the collection, and the existing evaluator determines the qualification verdict.
+- **Pinned run.** The checkpoint binds `thread_id` to the external run directory, `sourceCommit`, `collection.name` and SHA-256 of its final `result.json`. The receipt already binds the source manifest, suite input and Extent report through their digests when available.
+- **Hashes.** First compare the hashes of present files referenced by the receipt.
+- **Ask operator.** A separate `interrupt()` node requests the missing original. LangGraph restarts that node on the same `thread_id`, so code before the interrupt only reads data and the next step rechecks the evidence.
+- **Record advice.** Save the evidence references, proposed next step and operator decision. A digest mismatch blocks the review, and any new execution gets its own directory, receipt and review thread.
 
 </details>
 
-[LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts)
+| Scenario | Expected pilot behavior |
+| --- | --- |
+| Final `result.json` absent | Use the recovery procedure above and preserve the partial run. Start a review once a final receipt exists. |
+| Original arrives after the pause | Resume the same `thread_id` and validate its bytes against the digest in the pinned receipt. |
+| A bound digest differs | Record the affected file and the expected and observed hashes. Keep the review blocked. |
+| All referenced originals match | For a `FAIL` receipt, advise diagnosis. For a `PASS` receipt, the operator can request the RAG gate verdicts. |
+
+[LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) · [LangGraph persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 

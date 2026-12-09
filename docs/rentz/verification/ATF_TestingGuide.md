@@ -18,28 +18,54 @@ See the [detailed matrix by module and test level](ATF_TestMatrix.md) for execut
 
 ## Run a focused check
 
-The Maven example pairs two scoring cases. One checks finish order, each seat's hand score, total and contributions. The other rejects settlement with a missing confirmed value.
+| If you need to verify | Use | Open first |
+| --- | --- | --- |
+| A scoring rule and its negative case | The focused example below | `evidence/result.json` |
+| The registered JVM population | The `quick` job in [GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) | `rentz-jvm-evidence` workflow artifact |
+| The full offline regression collection | The component launcher with `regression` | `result.json` in the component run |
 
-Run from the project root after preparing the Maven cache. Use the separate PowerShell command when the change requires the full regression collection.
+Use the component launcher from the project root for full local regression. For release qualification, use [attested source](ATF_Qualification.md#reproducerea-sursei-atestate).
 
 ~~~powershell
-mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions,ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues' test
 .\scripts\run-rentz-components.ps1 -Collection regression
 ~~~
 
-In the focused Surefire XML, confirm both named methods ran and passed. A successful command exit alone does not identify which scenarios ran.
-
-After the collection, open `component-suite-extent.html` and compare the selected cases with `component-suite-input.json` and `result.json` in the same run. The focused Maven command produces its own Surefire results. [Component evidence](ATF_Components.md) · [Qualification](ATF_Qualification.md)
+Compare `component-suite-extent.html` with `component-suite-input.json` and `result.json` from that run. [Component evidence](ATF_Components.md) · [Qualification](ATF_Qualification.md)
 
 <a id="focused-selection-receipt"></a>
 
 ### Focused JVM selection receipt
 
-From the project root, choose a fresh external directory and the methods to verify. The launcher extracts the Git commit and keeps the Maven log, original XML and HTML reports emitted by the selection. Its `evidence/result.json` records the commit, tree, selector, outcome and SHA-256 of each file.
+Run in PowerShell 7 from the project root. The example checks the finishing order, hand score, total and contributions for every seat, then checks that settlement rejects a missing confirmed value.
 
 ~~~powershell
 $commit = (git rev-parse HEAD).Trim()
-.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $evidenceRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector 'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+$runRoot = Join-Path (Split-Path -Parent (Get-Location).Path) "rentz-jvm-$([guid]::NewGuid())"
+$cases = @(
+    'ro.rentzlab.core.score.ScoreSettlementTest#rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions'
+    'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+)
+.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $runRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector $cases
 ~~~
 
-[GitHub Actions JVM qualification](../../../.github/workflows/rentz-jvm-qualification.yml) runs the `quick` selection at the requested commit and publishes its evidence directory. This selection covers the registered JVM checks.
+```mermaid
+flowchart TB
+    accTitle: What a focused JVM receipt proves
+    accDescr: The launcher runs Maven from an archived commit, checks the original Surefire XML and records its evidence in the receipt.
+    GIT["Pinned commit"] -->|stages| MAVEN["Maven run"]
+    MAVEN -->|emits| XML["Surefire XML"]
+    XML -->|supports| RECEIPT["JVM receipt"]
+```
+
+<details>
+<summary><strong>Legend — From committed source to named test results</strong></summary>
+
+- **Pinned commit.** `sourceCommit`, `sourceTree` and `sourceArchiveSha256` identify the Git snapshot used by Maven.
+- **Surefire XML.** The launcher checks the run stamp, commit and selector against the XML. Focused `PASS` requires evidence that every declared selector ran and that all observed cases belong to the selection and passed.
+- **JVM receipt.** `evidence/result.json` records `kind: jvm-selection`, `runId`, the result and file hashes for the log, XML and any HTML reports emitted.
+
+</details>
+
+The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
+
+The `quick` workflow checks the registered population and uploads `evidence/`. The pull request trigger uses the workflow's commit SHA, and manual dispatch takes the full SHA you provide.

@@ -247,16 +247,40 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 
 ### Portable dossier for offline review
 
-Read the manifest at the published revision and retain its digest independently of the dossier. Collect the APK, official checksum and available originals in a fresh external directory. Supply the manifest key and original path through `-Recovered` when a recovered file lives at another location.
+Use the manifest from the published Git revision and keep its SHA-256 independently of the copied dossier. Keep the official `.sha256` file next to the downloaded APK.
+
+```mermaid
+flowchart TB
+    accTitle: Offline verification of a portable release dossier
+    accDescr: A trusted digest pins the manifest. The verifier then checks the APK, its checksum and the original evidence against that manifest.
+    TRUST["Trusted digest"] -->|pins| MANIFEST["Manifest"]
+    MANIFEST -->|guides| CHECK["File checks"]
+    CHECK -->|determine| VERDICT["Dossier status"]
+```
+
+<details>
+<summary><strong>Legend — What anchors the offline audit</strong></summary>
+
+- **Manifest.** `-ManifestSha256` identifies the exact published `release-validation.json`. Take it from a trusted copy before moving the dossier.
+- **File checks.** The tool verifies the APK's size and digest, the official checksum text, and each original's size and digest. In the dossier, these files live under `apk/` and `originals/`.
+- **Dossier status.** The check measures integrity and completeness of the archived evidence. Keep the native check of the installed signed APK with its own evidence.
+
+</details>
+
+Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest and `$apk` to the downloaded APK. Set `$originals` to the evidence root declared by the release and `$dossier` to a new directory outside the checkout.
 
 ~~~powershell
 .\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
-- **Integrity.** Check the size and SHA-256 of every original.
-- **Verdict.** `PASS` requires all originals. `INCOMPLETE` lists missing keys and exits with code 2.
-- **Native check.** Retain the check on the installed signed APK separately. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
+| Outcome | Meaning |
+| --- | --- |
+| `PASS` · exit 0 | All required originals and the APK match. |
+| `INCOMPLETE` · exit 2 | APK and present originals match. The `missing` array lists absent originals by manifest key. |
+| Terminating error | An integrity check failed or a required input is invalid. |
+
+Collection writes `result.json`. `-Verify` recomputes and prints the current status from disk. To include a recovered original, collect into a new dossier and pass its manifest key and file path in `-Recovered`. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
 
 ## Publication and download
 
