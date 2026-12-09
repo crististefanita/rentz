@@ -53,7 +53,7 @@ flowchart LR
 <summary><strong>Legend — What does Android show when the table reopens?</strong></summary>
 
 - **Boundary.** A completed public trick and an empty current trick admit the preview. A partial trick or Rentz sequence uses the current table.
-- **Clock.** The 1,500 ms starts at the first drawable frame, with movement, shrinking and fading in the final 500 ms. Redraws use the same deadline. A newly settled Rentz sequence has its own 1,800 ms arrival window.
+- **Clock.** A trick has 1,500 ms from the first drawable frame with movement, shrinking and fading in the final 500 ms and the same deadline through redraws. A newly settled Rentz sequence has its own 1,800 ms arrival window.
 - **State.** The preview reads the public journal. Collection from a checkpoint is presentation only, with the original moves and score preserved.
 
 </details>

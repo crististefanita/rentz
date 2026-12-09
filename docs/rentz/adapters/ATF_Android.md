@@ -4,6 +4,8 @@
 
 Start with an identified APK and device lease. Choose the shortest journey that captures the expected touch, rendered frame or restart. The [testing strategy](../verification/ATF_TestingStrategy.md) identifies checks that can run on the host.
 
+- **Android release path.** 3 complete hands, with Rentz first.
+
 ## Scope
 
 The native adapter uses the offline engine and players with the declared lab profile. The local and reference applications have separate packages, data and qualifications. Local acceptance covers the lab application, while reference presets and interface fidelity require their own evidence.

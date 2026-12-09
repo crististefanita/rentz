@@ -234,8 +234,8 @@ flowchart LR
 <summary><strong>Legend — What persists after the run</strong></summary>
 
 - **Explicit** — `-MavenRepository` requires an existing physical directory under `infrastructure/cache`. The normal build cache retains dependencies for later runs.
-- **Default** — if the directory is absent, seed it from the user's Maven repository and write `.atf-j5-cache-ready` after copying. An existing unmarked directory is held for inspection.
-- **Lease** — `.atf-j5-runtime.lock` remains as a file, while exclusive access determines ownership. Closing the handle permits the next run, and eligible synthetic caches use the separate retention plan.
+- **Default** — if the directory is absent, seed it from the user's Maven repository and write the readiness marker after copying. An existing unmarked directory is held for inspection.
+- **Lease** — The lease file persists after the run, and closing the exclusive handle allows the next run. Eligible synthetic caches follow the separate retention plan.
 
 </details>
 

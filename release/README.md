@@ -15,12 +15,9 @@ The catalog identifies the latest qualified edition and download status. Origina
 | Manifest | Source commit, signature, inventory, sizes and digests. | [Release manifest](0.35.0/release-validation.json) |
 | Original Extent and receipts | Component regression, native acceptance, build and verified download. | [Evidence index](0.35.0/reports/README.md) |
 
-Use the manifest to resolve an original report. Combine `qualification.evidenceRoot` with the `path` of the item in `qualification.evidence`. The `componentExtent` and `nativeExtent` entries identify the HTML reports.
-
-Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the latest qualified edition. Historical tags and evidence have separate retention.
-
-For Android and Web behavior, start from the [adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence). The versioned manifest remains the source for this edition. The index leads to separate host, local Web and public Pages records for RAG review.
-
-The [Android 0.35.0 recovery record](../docs/rentz/adapters/README.md#native-original-recovery) lists the expected SHA-256 and the archive search outcome for the native receipt and Extent report.
+- Use the manifest to resolve an original report. Combine `qualification.evidenceRoot` with the `path` of the item in `qualification.evidence`. The `componentExtent` and `nativeExtent` entries identify the HTML reports.
+- Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the latest qualified edition. Historical tags and evidence have separate retention.
+- For Android and Web behavior, start from the [adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence). The versioned manifest remains the source for this edition. The index leads to separate host, local Web and public Pages records for RAG review.
+- The [Android 0.35.0 recovery record](../docs/rentz/adapters/README.md#native-original-recovery) lists the expected SHA-256 and the archive search outcome for the native receipt and Extent report.
 
 [Delivery process](../docs/rentz/delivery/ATF_Release.md) · [Component qualification](../docs/rentz/verification/ATF_Qualification.md)

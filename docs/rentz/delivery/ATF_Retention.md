@@ -73,7 +73,7 @@ flowchart LR
 
 </details>
 
-An eligible synthetic cache is empty or contains only the zero-byte `.atf-j5-runtime.lock` with no active holder. Older controls may name the cache in per-case receipts. Declare the roots of receipts and active evidence, then save the plan outside those roots. [Runtime plan](../../../scripts/BuildRetention.psm1)
+An eligible synthetic cache is empty or contains only the zero-byte lease file with no active holder. Older controls may name the cache in per-case receipts. Declare the roots of receipts and active evidence, then save the plan outside those roots. [Runtime plan](../../../scripts/BuildRetention.psm1)
 
 Build the plan from the control receipt and evidence roots.
 

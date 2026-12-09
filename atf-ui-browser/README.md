@@ -152,9 +152,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — Which score projection reaches the browser?</strong></summary>
 
-- **Settlement.** For 3–6 seats, require one row of confirmed pairs and agree on every player label, delta and total. The compact table renders Player, Δ: and Σ: in regular text with the legend below. Exact contributions stay in the details.
+- **Settlement.** For 3–6 seats, the compact table shows one confirmed row with Player, Δ: and Σ: in regular text and the legend below. Checks compare each label, delta and total, and the details retain exact contributions.
 - **History.** A hand has a Δ and Σ pair per seat, without punctuation on the headings. The adapter displays hand and subgame labels and passes the confirmed values to the shared renderer.
-- **Engine.** `ScoreSettlement` owns finish order for Rentz and seat order for the other contracts. `ScoreStandings` owns the competitive tie-break. Adapter checks compare the engine values at 3–6 seats and verify the single zero award in the current Rentz profile.
+- **Engine.** `ScoreSettlement` orders Rentz finishers and seats in other contracts, while `ScoreStandings` breaks ties. Adapter checks compare engine values at 3–6 seats and verify the single zero award.
 
 </details>
 
