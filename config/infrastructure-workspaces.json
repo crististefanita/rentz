@@ -65,6 +65,8 @@
   ],
   "producerScripts": [
     "scripts/run-rentz-components.ps1",
+    "scripts/run-rentz-jvm-evidence.ps1",
+    "scripts/Test-RentzReleaseDossier.ps1",
     "scripts/run-release-rag.ps1",
     "scripts/verify-release-readme.ps1",
     "scripts/build-rentz-android.ps1",
