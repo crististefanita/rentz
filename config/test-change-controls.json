@@ -861,14 +861,24 @@
       "criterion": "The corpus retains the original owners and gates and produces genuine live citations."
     },
     {
+      "proof": "Injected runtime controls and candidate native ADB evidence.",
+      "reason": "Allow explicit selection of the VirtualBox NAT path to the host bridge when the host-only path resets.",
+      "path": "rentz-reference/tools/RentzAndroid.psm1",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz Android transport",
+      "sha256": "565f40c20d644d376c4dcc0df0b2b94c19fce5101581c8662d98bea333885db3",
+      "criterion": "Keep the default bridge and shared device lease. The NAT route selects the same leased serial, and unsupported endpoints fail before a process starts."
+    },
+    {
       "proof": "Runtime controls JSON; clean plan, missing Android test and unclassified cases.",
       "reason": "Populate the fixture for each declared build group.",
       "path": "atf-tests/tools/test-runtime-controls.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz runtime test inventory",
-      "sha256": "35250ebb1682aaf36730d04cd4de61ebfc39c8f8b43d8eceafa8755d618557fd",
-      "criterion": "The valid plan has an ordinary source in each group and the platform test still runs. Negative probes retain their exact missing-source and wrong-layer diagnoses."
+      "sha256": "482143e675f03d36bcaeded245c7f8f3946c663373d51657ccaaf42a79aa2f1f",
+      "criterion": "The valid plan has an ordinary source in each group and the platform test still runs. Negative probes retain their exact missing-source and wrong-layer diagnoses. The fixture checks the default and NAT bridge routes with the same leased serial and rejects an unapproved server before startup."
     },
     {
       "proof": "Build-RentzPages.ps1 -ComponentsOnly; four shared-journal comparisons.",
