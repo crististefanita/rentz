@@ -23,7 +23,7 @@ The table scores remediation priority by adding impact (40), unmet criteria (30)
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
-| 1 | **P1 · Release originals and signed APK smoke** · [comparative audit](ATF_RentzQuality.md#rentz-comparative-review) | 94 (40+28+17+9) | Locate the originals listed in the manifest and verify the installed signed APK on a reserved device. |
+| 1 | **P1 · Release originals and signed APK smoke** · [comparative audit](ATF_RentzQuality.md#rentz-comparative-review) | 94 (40+28+17+9) | The 0.36.0 dossier passed for all 13 originals. Record the installed signed APK smoke on a reserved device. |
 | 2 | **P1 · Native table, turn and score acceptance** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Observe a one-card or empty hand in a short window, forced pass, resumption after pause and ties. Check ranks in the fan and actor labels with enlarged text. |
 | 3 | **P1 · Original-version rules and values** · [rule register](ATF_Rentz.md) | 84 (36+26+14+8) | Independently confirm the preset, unlabeled values and execution boundaries. Claims in the instructions require their own original-run evidence. |
 | 4 | **P1 · Commit-bound CI qualification** · [comparative audit](ATF_RentzQuality.md#rentz-comparative-review) | 83 (34+24+18+7) | Retain the first hosted quick run with the pinned SHA, original XML and execution receipt. |

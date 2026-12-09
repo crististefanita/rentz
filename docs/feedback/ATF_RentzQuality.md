@@ -37,19 +37,45 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 <a id="rentz-comparative-review"></a>
 
-## Revizuire comparativă cu J4, J7, J1 și J8
+## Comparative review against J4, J7, J1 and J8
 
-Notele de maturitate sunt cele consemnate în comparație. Prioritatea folosește grila Rentz pentru impact, criterii rămase, fezabilitate și datorie de documentare. [Calificare J4](https://github.com/crististefanita/whist/blob/8cfafc7d3979dae6c5a61628a5817c63e7b6eca3/.github/workflows/whist-components.yml) · [Arhivă J7](https://github.com/crististefanita/chess/blob/0b1fa576686427d69b933db9b7d30694e29f751a/release/0.18.2/reports/README.md) · [Recepise J1](https://github.com/crististefanita/atf_j1/blob/e88dca217fd6f9808d975b07a002b70d711eb4f4/docs/testing/ATF_Test_Evidence.md) · [Paritate J8](https://github.com/crististefanita/atf_j8/blob/e5566374b918cdc7b9474fbfd90fa929023cd4d9/artifacts/reports/README.md)
+Reviewed on 2026-12-09 from pinned Git revisions and the published Rentz catalog at `3ee3400`. The table retains the maturity scale from the previous review. Rentz gains three points for recovering the full 0.36.0 dossier, verifying its files and successfully rereading it with RAG. These scores assess the proof for each axis.
 
-| Măsură | Rentz și reper /100 | Prioritate de remediere | Verificare și criteriu |
-|---|---|---:|---|
-| Dovezi portabile de release · J7 | 92 și 97 | 94 (40+28+17+9) | Dosarul recitește offline APK-ul, checksum-ul și originalele pe baza manifestului. Pentru închidere sunt necesare toate originalele și o probă nativă separată cu SHA-256 al APK-ului semnat instalat. [Procedură](../rentz/delivery/ATF_Release.md#portable-release-dossier) |
-| Calificare CI pe commit fix · J4 | 79 și 91 | 83 (34+24+18+7) | Workflow-ul folosește selecția `quick` și arhivează logul, XML-ul și recipisa. Prima rulare găzduită trebuie să publice aceste fișiere pentru SHA-ul selectat. [Workflow](../../.github/workflows/rentz-jvm-qualification.yml) |
-| Recepise pentru selecții focalizate · J1 | 92 și 96 | 76 (31+19+19+7) | Este disponibil un lansator care leagă commitul, arborele Git, selectorul și XML-urile originale. Cele două metode de punctaj selectate nominal au trecut. [Comandă și recepție](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
-| Același oracol pe ambele adaptoare · J8 | 89 și 92 | 71 (29+17+18+7) | Contractul existent verifică reluarea, istoricul, rotația alegerii și duplicatele la 3–6 locuri. Au trecut cele două metode Android JVM și probele Web la 3, 4, 5 și 6 locuri, inclusiv refuzul avansării duplicate. [Metode și comenzi](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) |
+| Axis | Rentz / reference, out of 100 | Observation | Next proof |
+|---|---:|---|---|
+| J7 · Release evidence | 95 / 97 | Rentz 0.36.0 has a verified portable dossier with 13 originals. The J7 archive includes an API 28 receipt that names the digest of the installed signed APK. It also retains the LangGraph review result. [Rentz manifest](../../release/0.36.0/release-validation.json) · [J7 archive](https://github.com/crististefanita/chess/blob/0b1fa576686427d69b933db9b7d30694e29f751a/release/0.18.2/reports/README.md) | Capture a short signed-APK smoke receipt with the installed identity, platform, expected and observed behavior, and original capture. |
+| J4 · Commit-bound CI | 79 / 91 | J4 has a SHA-pinned workflow and a successful hosted run. Its artifact list is empty at review time. GitHub lists zero runs for the Rentz JVM qualification workflow. [J4 workflow](https://github.com/crististefanita/whist/blob/0d1b41ec53465c6f6be2b137abf67ac942534210/.github/workflows/whist-components.yml) · [J4 run](https://github.com/crististefanita/whist/actions/runs/44737166014) · [Rentz workflow](../../.github/workflows/rentz-jvm-qualification.yml) | Run the existing `quick` workflow on a full SHA and retain the original XML, log and receipt before the CI artifact expires. |
+| J1 · Focused selection receipts | 92 / 96 | Rentz pins the revision, selector and original XML. J1 also documents the launch ID and ties each invocation to original XML and optional Extent bytes. [Rentz receipt](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) · [J1 receipts](https://github.com/crististefanita/atf_j1/blob/e88dca217fd6f9808d975b07a002b70d711eb4f4/docs/testing/ATF_Test_Evidence.md) | Preserve the exact observed method population and its results when a narrow regression gates a change. |
+| J8 · Shared oracle across adapters | 89 / 92 | Rentz reuses a journal for resumption and duplicate advance across Android and Web. J8 extracts normalized expected values with stable owner and comparison names through `EngineParity`. [Rentz executable map](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) · [J8 parity implementation](https://github.com/crististefanita/atf_j8/blob/e209ab60dc68a02d06d27116bade6a2b88f5a036/atf-governance/src/main/java/com/atf/governance/review/EngineParity.java) | Use the same input and expected public state for contract choice and forced pass when a change affects both adapters. |
 
 ### Auditul de disponibilitate
+
+- **0.36.0.** The signed APK, checksum and 13 original files passed portable verification. The post-retention RAG reread confirmed all seven local gates for the same source. [Edition manifest](../../release/0.36.0/release-validation.json) · [Offline verification](../rentz/delivery/ATF_Release.md#portable-release-dossier)
 
 - **0.34.0.** Manifestul indică 766 de teste și trei mâini native complete, în ordinea Rentz, Levate și Whist. La audit, cele 11 originale externe lipseau de la căile declarate, iar APK-ul și checksum-ul lipseau din dosarul local. Dosarul de calificare rămâne incomplet. [Manifestul ediției 0.34.0](https://github.com/crististefanita/rentz/blob/47f17e951cb5f47ed0125017ea6b368e5b0528ff/release/0.34.0/release-validation.json)
 - **Recuperare 0.34.0.** APK-ul și checksum-ul recuperate din copia arhivată a catalogului public corespund manifestului. Verificarea portabilă returnează `INCOMPLETE` cu toate cele 11 chei ale originalelor lipsă.
 - **0.35.0.** APK-ul și checksum-ul au fost confruntate cu manifestul. Cele două originale Android recuperate corespund după dimensiune și SHA-256. Dosarul returnează `INCOMPLETE` cu celelalte 11 chei lipsă. Proba nativă rămâne deschisă și se leagă de SHA-256 al APK-ului semnat instalat. [Indexul dovezilor Android](../rentz/adapters/README.md#native-original-recovery)
+
+### Shift-left backed by JaCoCo
+
+The ATF-AI coverage guide ties every measurement to its source, class files, executed cohort and native verdict. The Rentz recheck applies that model to `SessionRepositoryTest` on the production bytecode retained from 0.36.0. [ATF-AI coverage guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)
+
+```mermaid
+flowchart LR
+    accTitle: Move the stale owner contract to a JVM component
+    accDescr: JaCoCo identifies the missed branch, the test compares the saved projection, and a negative control checks the oracle.
+    MEASURE["Same bytecode · missed branch"] --> CASE["Revoked owner publication"]
+    CASE --> ORACLE["False result and identical projection"]
+    ORACLE --> VERIFY["Repeat measurement and negative control"]
+```
+
+| Cohort | JUnit | Branches in `publishIfCurrent` |
+|---|---:|---:|
+| Original component suite | 5 passed | 1/2 |
+| With revoked owner regression | 6 passed | 2/2 |
+
+- **Positive and rejected paths** — the current owner publishes. The revoked owner returns `false` and the actor projection keeps the same bytes.
+- **Negative control** — removing only the stale-owner guard in an isolated copy fails the new case. The path used for coverage uses the unmodified production class.
+- **Scope** — the counters belong to one method and its selected suite. The APK smoke keeps its own installed identity and evidence. Use the same class files and denominator for a repeat measurement. [Strategy](../rentz/verification/ATF_TestingStrategy.md#rulare-și-dovezi) · [JaCoCo counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html)
+
+The local evidence under `validation/rentz-036-comparison/repository-cohort-verified` includes the matching class hashes, JUnit logs, JaCoCo XML, execution data and negative-control verdict.
