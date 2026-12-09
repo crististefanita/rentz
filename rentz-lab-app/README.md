@@ -4,6 +4,8 @@
 
 Directorul deține modelul local independent al jocului, jucătorii Normal/Hard și [prezentarea Android](app/README.md). [Motorul](game-core/README.md) se verifică fără dispozitiv și este folosit și de [adaptorul Web](../atf-ui-browser/README.md). Jurnalul privat și observația jucătorului rămân intrări distincte.
 
+Pentru o schimbare la sesiune sau prezentare, urmărește [traseele Android și Web](../docs/rentz/adapters/README.md#adapter-routes) de la implementare la verificare. [Rezultatele păstrate](../docs/rentz/adapters/README.md#rag-evidence) identifică sursa sau artefactul și domeniul observat.
+
 ## Intrări
 
 | Intrare | Scop |

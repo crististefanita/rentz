@@ -4,6 +4,8 @@
 
 GitHub Pages rulează Rentz într-un worker local. Shell-ul comun trimite acțiuni legate de revizie, iar adaptorul întoarce o proiecție publică și o înregistrare locală separată pentru persistență.
 
+[Indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence) · [Rezultatele păstrate pentru Web local și Pages](#observed-web-evidence)
+
 ```mermaid
 flowchart LR
     accTitle: Procesarea locală a comenzii cu revizie

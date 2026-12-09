@@ -42,6 +42,8 @@ flowchart LR
 
 [Lansatorul componentelor](../scripts/run-rentz-components.ps1) execută copia izolată și păstrează XML-ul și HTML-ul extern. Scopul este contractul Rentz modelat; grafica, nivelul expert și echivalența cu referința au calificări distincte.
 
+**Dovezi Android și Web.** Urmărește [traseele adaptoarelor](../docs/rentz/adapters/README.md#adapter-routes) de la modificarea sursei la proba de verificare. [Indexul dovezilor pentru RAG](../docs/rentz/adapters/README.md#rag-evidence) identifică selecția păstrată și artefactul pentru fiecare observație.
+
 ## Arena offline
 
 [Lansatorul arenei](tools/run-arena.ps1) folosește snapshot-ul compilat și classpath-ul unei rulări de componente trecute. Nu înlocuiește sursa înghețată cu HEAD și nu pornește Android.

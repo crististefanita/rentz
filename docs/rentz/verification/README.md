@@ -14,5 +14,6 @@ Alege proba după comportamentul afectat. Ghidurile leagă contractul, selecția
 | Verifici datele de test, oracolul independent și limitele dovezii | [Contractele componentelor](ATF_Components.md) |
 | Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) · [Reluarea după o întrerupere](ATF_Qualification.md#recovering-qualification) |
 | Confirmi că un ghid descrie implementarea curentă | [Standardul documentației](ATF_Documentation.md) |
+| Urmărești o afirmație despre o platformă până la cod și domeniul verificat | [Indexul dovezilor Android și Web](../adapters/README.md#rag-evidence) |
 
 Folosește [ghidul Android](../adapters/ATF_Android.md) pentru interacțiunea nativă și [procesul de release](../delivery/ATF_Release.md) pentru calificarea ediției.

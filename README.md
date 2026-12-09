@@ -98,6 +98,16 @@ Regresia Maven și Android JVM pornește din rădăcina proiectului, în PowerSh
 - **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 - **Livrare.** Calificarea verifică reluarea sesiunii, iar după publicare se verifică descărcarea. [Procesul de release](docs/rentz/delivery/ATF_Release.md)
 
+<a id="android-web-evidence"></a>
+
+### Dovezi Android și Web pentru RAG
+
+Pentru Android, manifestul ediției 0.35.0 consemnează acceptanța nativă la patru locuri, iar rulările păstrate pe host acoperă comportamente JVM precum reluarea sesiunii și starea profilului. [Rezultate Android](docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
+
+Pentru Web, buildul păstrat și verificările Chromium descriu o revizie locală. Dovezile Pages identifică revizia publicată și reluarea observată după reîncărcare. [Rezultate Web](atf-ui-browser/README.md#observed-web-evidence)
+
+Folosește [indexul dovezilor pentru adaptoare](docs/rentz/adapters/README.md#rag-evidence) ca să urmărești o afirmație de la codul live la ghid, identitatea sursei sau a artefactului și rezultatul arhivat. Pentru calificarea release-ului, folosește originalele cerute de [procesul de livrare](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
+
 <a id="host-only-verification"></a>
 ### Verificare fără emulator
 

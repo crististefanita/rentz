@@ -9,6 +9,8 @@ Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu tr
 - Pe masă, bifa **Joc automat** îi dă AI-ului locul tău pentru mâna curentă. Debifezi oricând, iar controlul revine automat la tine la scor sau la revenirea în aplicație. [Contractul delegării](../../docs/rentz/game/ATF_Lifecycle.md#joc-automat-pentru-locul-tău)
 - **Realizări** arată obiectivele acordate din joc. **Antrenament** are catalog și filtre proprii, pe același profil local. [Progres și eligibilitate](../../docs/rentz/adapters/ATF_AchievementsProfile.md)
 
+**Verificare.** Folosește [ghidul de acceptanță nativă](../../docs/rentz/adapters/ATF_Android.md) pentru gesturi, randare și repornirea aplicației pe dispozitiv. În [indexul dovezilor pentru adaptoare](../../docs/rentz/adapters/README.md#rag-evidence) găsești rezultatele Android JVM și native păstrate pentru revizuirea RAG.
+
 ## Responsabilități
 
 | Componentă | Contract |

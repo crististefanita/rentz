@@ -9,7 +9,7 @@ Rentz combină sub-jocuri cu levate și construirea secvențelor pe culori. Mode
 | Zonă | Responsabilitate |
 |---|---|
 | [Reguli și motor](game/README.md) | Reguli, punctaj, stare, sesiune și politici offline. |
-| [Adaptoare Android și Web](adapters/README.md) | Dovezile Android și integrarea bibliotecii comune pentru masă. |
+| [Adaptoare Android și Web](adapters/README.md) | Reluarea sesiunii, prezentarea comună și traseele de la codul live la [dovezile păstrate](adapters/README.md#rag-evidence). |
 | [Verificare și guvernanță](verification/README.md) | Niveluri, selectori exacți, componente, documentație și dovezi de calificare. |
 | [Livrare și retenție](delivery/README.md) | Ediții, workspace-uri, arhive și transfer către consumatori. |
 
