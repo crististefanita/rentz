@@ -6,7 +6,7 @@ Choose the level in the [testing strategy](ATF_TestingStrategy.md). Use this gui
 
 ## Test matrix
 
-See the [detailed matrix by module and test level](../../../atf-tests/test-matrix.md) for executable routes, evidence and documentation governance.
+See the [detailed matrix by module and test level](ATF_TestMatrix.md) for executable routes, evidence and documentation governance.
 
 | Area | Start with | Evidence |
 | --- | --- | --- |

@@ -119,7 +119,7 @@ Rentz owns its scoring and labels. Library updates preserve `Δ` and `Σ` in his
 | Layout geometry or motion | Measure the shared layout or transition. | The requirement depends on real touch, font scale or timing. |
 | Confirmed state or history | Replay the saved journal and check the restored projection. | The requirement includes Android restart or Web persistence. |
 
-[Journal selectors](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Test matrix](../../../atf-tests/test-matrix.md)
+[Journal selectors](../verification/ATF_ExecutableTests.md#web-android-score-history) · [Test matrix](../verification/ATF_TestMatrix.md)
 
 ## Components and acceptance
 

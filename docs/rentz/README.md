@@ -20,6 +20,6 @@ Rentz combines trick-taking contracts with suit sequences. The engine defines ea
 3. Exercise the engine and compare the observation and score with an independent expectation.
 4. Update the owning guide and retain the evidence outside the checkout.
 
-Use the [test matrix](../../atf-tests/test-matrix.md) to choose a runner. Keep the case and original result with the rule change so another reviewer can reproduce the comparison.
+Use the [test matrix](verification/ATF_TestMatrix.md) to choose a runner. Keep the case and original result with the rule change so another reviewer can reproduce the comparison.
 
 [Project](../../README.md) · [Engine](../../rentz-lab-app/game-core/README.md) · [Feedback](../feedback/ATF_Rentz.md)

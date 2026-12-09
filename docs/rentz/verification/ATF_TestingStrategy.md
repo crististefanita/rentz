@@ -6,7 +6,7 @@
 
 Choose the smallest test boundary that exposes the changed behavior. Extend the proof when the requirement depends on a real runtime, renderer or installed artifact. Every result should name the case, the observation and the run that produced it.
 
-[Module × level matrix](../../../atf-tests/test-matrix.md) · [Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
+[Module × level matrix](ATF_TestMatrix.md) · [Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
 
 <a id="alegerea-nivelului"></a>
 ## Choosing a test level

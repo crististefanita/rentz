@@ -4,6 +4,8 @@
 
 The selected `atf-governance-kit` JAR owns common quality mechanisms. Rentz supplies explicit policy and executes its own JUnit acceptance. It consumes the physical pair declared by the root POM and provenance manifest.
 
+The selected pair has the coordinate `atf.api:atf-governance-kit:1.0.0-g19`. [Reactor version](../pom.xml)
+
 | Need | Shared entry point |
 |---|---|
 | Inspect project documentation | `DocumentationGovernance` and an explicit `DocumentationProfile` |
@@ -30,9 +32,9 @@ The [provenance manifest](../config/library-provenance.json) carries producer in
 <summary><strong>Run the local adoption gate</strong></summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am -Dtest=LibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
 </details>
 
-See [source policy](../config/java-source-layout.json), [documentation bindings](../config/documentation-validators.json) and the [producer guide](https://github.com/crististefanita/atf_j0/blob/main/docs/ATF_Governance_Library.md).
+See [source policy](../config/java-source-layout.json), [documentation bindings](../config/documentation-validators.json) and the [producer guide](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).

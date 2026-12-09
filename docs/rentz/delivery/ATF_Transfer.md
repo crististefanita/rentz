@@ -165,7 +165,7 @@ Measure work consumed separately from its cap. Report the objective declared bef
 | Reserved evaluation | A deal already seen remains exposed even after its directory is renamed. |
 | Strategic progress | Controlled states provide reproducibility. Qualification also needs fresh evaluation data. |
 
-Before transferring a mechanism, name the new owner and use the consumer’s own fixtures, rule oracle and acceptance checks. Use the [test matrix](../../../atf-tests/test-matrix.md) to link executable cases with original evidence.
+Before transferring a mechanism, name the new owner and use the consumer’s own fixtures, rule oracle and acceptance checks. Use the [test matrix](../verification/ATF_TestMatrix.md) to link executable cases with original evidence.
 
 <a id="aplicare-la-holdem"></a>
 

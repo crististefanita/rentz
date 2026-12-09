@@ -60,7 +60,7 @@ Extent comes from the same Reporting distribution used by the producer. Rentz ad
 From the project root, with JDK 21 and the selected physical pairs present:
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' -Dsurefire.failIfNoSpecifiedTests=false test
+mvn -B -ntp -pl atf-tests -am '-Dtest=LibraryAdoptionTest,SourceLayout*Test,TestLayerGovernanceTest,TestSourceInventoryTest,InheritedTestInventoryTest,Documentation*Test,DynamicPathDocumentationArchitectureTest,ReportNarrativeGovernanceTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
 
 This command runs existing component and governance tests. It does not execute Android acceptance or browser E2E.

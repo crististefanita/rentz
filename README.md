@@ -6,7 +6,7 @@ Rentz Lab is an Android and browser card game with eight Rentz sub-games and off
 
 The ATF verifies the game engine and its platform adapters in separate layers: offline component suites cover rules, scoring, and shared presentation contracts, while Android and browser acceptance cover platform-dependent behavior. Shared game logic does not imply identical rendering, so each interface is qualified against its own display and input behavior.
 
-[Test matrix](atf-tests/test-matrix.md) · [Verification and delivery](#delivery-verification) · [Documentation map](docs/README.md)
+[Test matrix](docs/rentz/verification/ATF_TestMatrix.md) · [Verification and delivery](#delivery-verification) · [Documentation map](docs/README.md)
 
 ## Technology stack — execution, reporting, and verification
 
