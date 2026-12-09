@@ -116,3 +116,14 @@ The local evidence under `validation/rentz-036-comparison/repository-cohort-veri
 
 - **Component proof** — publication preserves the checkpoint and schedules no work. The focused JUnit cohort grew from 17 to 18 with the delegated-turn case, then to 19 with the forced-pass case. JaCoCo coverage of `SessionController.publish(String, boolean)` grew from 9/20 to 13/20 and then 14/20 branches on the same production class.
 - **Negative control** — removing either condition in an isolated copy fails its corresponding case. Results are under `validation/rentz-036-comparison` in `controller-cohort` and `forced-pass-cohort`. [Session controller test](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java)
+
+**Saved command validation**
+
+| Saved command | Changes refused before replay |
+|---|---|
+| Reveal | A card or a blind flag |
+| Choose a contract | A card or a missing contract |
+| Play a card | A missing card, a contract or a blind flag |
+
+- **Component proof** — the original journal restores the same commands and observation. The focused JUnit cohort grew from 10 to 11 passing tests. On the same production class, JaCoCo measured 14/21 → 21/21 branches for `SessionCheckpoint.requirePayload`.
+- **Negative control** — omitting the blind-flag check for PLAY makes the new case fail. The evidence includes both JaCoCo XML reports and the isolated failure under `validation/rentz-036-comparison/checkpoint-command-cohort`. [Executable scenario](../rentz/verification/ATF_ExecutableTests.md#saved-commands)
