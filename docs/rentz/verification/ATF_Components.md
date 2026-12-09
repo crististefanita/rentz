@@ -49,12 +49,21 @@ The [source policy](../../../config/java-source-layout.json) declares modules, m
 ## Independent oracle and negative control
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Independent expectations
-    accDescr: Run the real engine on a legal state and compare its output with an expectation derived independently from the rule.
-    EXPECTED["Expected"] -->|checks| CHECK["Verdict"]
-    ACTUAL["Observed"] -->|feeds| CHECK
+    accTitle: What makes a component assertion independent
+    accDescr: Derive the expected value from the rule and profile. Compare it with the score or snapshot returned by the real engine on a controlled fixture.
+    RULE["Rule and scoring profile"]
+    EXPECTED["Expected value or invariant"]
+    FIXTURE["Legal fixture and command"]
+    ENGINE["Production engine API"]
+    OBSERVED["Observed score or snapshot"]
+    CHECK["Comparison and verdict"]
+    RULE -->|derives independently| EXPECTED
+    FIXTURE -->|exercises| ENGINE
+    ENGINE -->|returns| OBSERVED
+    EXPECTED -->|defines success| CHECK
+    OBSERVED -->|supplies result| CHECK
 ```
 
 <details>

@@ -256,15 +256,21 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 Use the manifest from the published Git revision and keep its SHA-256 independently of the copied dossier. Keep the official `.sha256` file next to the downloaded APK.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 stateDiagram-v2
-    accTitle: Offline verification of a portable release dossier
-    accDescr: A trusted digest pins the manifest. The verifier then checks the APK, its checksum and the original evidence against that manifest.
-    state "Manifest pinned" as MANIFEST
-    state "Files checked" as CHECK
-    state "Dossier status" as VERDICT
-    [*] --> MANIFEST: trusted digest
-    MANIFEST --> CHECK: compare
-    CHECK --> VERDICT: report
+    accTitle: What the portable dossier can prove
+    accDescr: Verify the manifest digest, then the APK, checksum and originals. Missing originals and integrity failures have different outcomes.
+    state "Verify the manifest" as MANIFEST
+    state "Check APK, checksum and originals" as FILES
+    state "Integrity error" as ERROR
+    state "INCOMPLETE · exit 2" as INCOMPLETE
+    state "PASS · exit 0" as PASS
+    [*] --> MANIFEST: read trusted digest
+    MANIFEST --> FILES: manifest matches
+    MANIFEST --> ERROR: manifest differs
+    FILES --> ERROR: present file differs
+    FILES --> INCOMPLETE: required original missing
+    FILES --> PASS: all files match
 ```
 
 <details>

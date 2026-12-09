@@ -24,12 +24,20 @@ A focused check stops at the first state that proves its rule or rejection. The 
 ### From change to evidence
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: When does a change need platform evidence?
-    accDescr: Both paths start from a visible outcome. Add a platform check when the outcome depends on the device or browser.
-    OWNER{"Platform?"} -->|can isolate| HOST["Host"]
-    OWNER -->|needs runtime| PLATFORM["Platform"]
+    accTitle: Start from the observable change
+    accDescr: The smallest reliable boundary determines the first check. Add a device or browser check for platform behavior and retain the expected and observed results.
+    CHANGE["Behavior change"]
+    OWNER{"Which boundary proves it?"}
+    HOST["Focused unit or component check"]
+    PLATFORM["Touch, render or restart"]
+    PROOF["Expected outcome and original observation"]
+    CHANGE -->|defines observation| OWNER
+    OWNER -->|isolates contract| HOST
+    OWNER -->|requires real runtime| PLATFORM
+    HOST -->|checks contract| PROOF
+    PLATFORM -->|records platform result| PROOF
 ```
 
 <details>
@@ -123,11 +131,21 @@ Choose a focused check according to the interaction that changed. Native evidenc
 ## Anatomy of an auditable test
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: From observed values to the original result
-    accDescr: The assertion compares observed and expected values. The runner records the result, and Extent may present it as part of qualification.
-    INPUT["Comparison"] -->|records| SOURCE["Result"]
+    accTitle: Where an auditable case gets its verdict
+    accDescr: An action produces an observation and an independent rule supplies the expectation. The runner records the assertion outcome before report reconciliation.
+    ACTION["Fixture and action"]
+    OBSERVED["Observed value or state"]
+    ORACLE["Independent expectation"]
+    ASSERT["Case assertion"]
+    ORIGINAL["Original XML or runner receipt"]
+    EXTENT["Extent reconciliation when published"]
+    ACTION -->|produces| OBSERVED
+    OBSERVED -->|supplies actual value| ASSERT
+    ORACLE -->|supplies expected value| ASSERT
+    ASSERT -->|records case result| ORIGINAL
+    ORIGINAL -->|grounds reconciliation| EXTENT
 ```
 
 <details>
@@ -190,11 +208,22 @@ The first hand awards Ana 100. In the second hand, Alex takes the king of hearts
 [Shared score/history fixture](../../../rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json) · [Exact selectors and negative cases](ATF_ExecutableTests.md#web-android-score-history)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: One journal for score and history
-    accDescr: Both adapters replay one saved prefix and check their published projections against the same fixed expected values.
-    FIXTURE["Journal"] -->|feeds| ANDROID["Android"]
-    FIXTURE -->|feeds| WEB["Web"]
+    accTitle: How two replays prove the same score and history
+    accDescr: Android and Web replay one journal and project score and history separately. Compare each output with the fixed rows, including after resume and after a repeated action.
+    FIXTURE["Shared saved journal"]
+    ANDROID["Android replay"]
+    WEB["Web replay"]
+    ACTUAL["Score and history projections"]
+    EXPECTED["Fixed signed points and totals"]
+    CHECK["Assertions after settlement and resume"]
+    FIXTURE -->|feeds| ANDROID
+    FIXTURE -->|feeds| WEB
+    ANDROID -->|projects| ACTUAL
+    WEB -->|projects| ACTUAL
+    ACTUAL -->|supplies both outputs| CHECK
+    EXPECTED -->|defines rows| CHECK
 ```
 
 <details>
@@ -215,11 +244,23 @@ For each table size from three to six, replay a fixed Rentz journal up to the la
 [Shared 3–6 seat journals](../../../rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json) · [Focused Android and Web selectors](ATF_ExecutableTests.md#rentz-finish-journal)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Rentz finishing order and restored history
-    accDescr: The final legal action confirms one award per seat. Both adapters compare the restored score details and history with the same expectations.
-    CLOSE["Close"] -->|ranks| AWARDS["Awards"]
-    CLOSE -->|records| HISTORY["History"]
+    accTitle: What finishing a Rentz hand confirms
+    accDescr: Early advance leaves the hand pending. The final action confirms awards in arrival order, while history keeps seat order and survives resume without a duplicate row.
+    FIXTURE["Saved prefix · 3–6 seats"]
+    EARLY["Early advance"]
+    CLOSE["Final legal action"]
+    HIDDEN["No confirmed points yet"]
+    AWARDS["Awards in finish order"]
+    HISTORY["One row in seat order"]
+    RESUME["Same history after resume"]
+    FIXTURE -->|sets pending hand| EARLY
+    FIXTURE -->|feeds final action| CLOSE
+    EARLY -->|preserves pending state| HIDDEN
+    CLOSE -->|confirms finish order| AWARDS
+    CLOSE -->|records by seat| HISTORY
+    HISTORY -->|replays once| RESUME
 ```
 
 <details>

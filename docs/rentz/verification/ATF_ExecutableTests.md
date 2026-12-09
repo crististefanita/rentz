@@ -15,17 +15,25 @@ Run each PowerShell command from the project root with cached dependencies. Mave
 | Shared Web–Android journals | [Score and history](#web-android-score-history) · [Rentz finish](#rentz-finish-journal) · [Trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume) |
 
 ```mermaid
-%%{init: {"sequence":{"actorMargin":18,"width":76,"wrap":false,"messageMargin":23,"mirrorActors":false}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 sequenceDiagram
-    accTitle: How to verify a selected case
-    accDescr: A runner selects the named case, exercises the public boundary and preserves the comparison in its result.
+    accTitle: From a selected case to its original evidence
+    accDescr: Run the named case against the public API. The assertion follows either a confirmed transition or a refusal, and the runner records the original outcome.
     participant R as Runner
     participant C as Test case
     participant P as Public API
-    R->>C: Select named case
-    C->>P: Apply command
-    P-->>C: Return observation
-    C-->>R: Record verdict
+    participant E as Original result
+    R->>C: Select the named method
+    C->>P: Apply the command
+    alt Command accepted
+        P-->>C: Return the confirmed transition
+        C->>C: Compare the expected outcome
+    else Command refused
+        P-->>C: Return the refusal and current state
+        C->>C: Compare the state with the baseline
+    end
+    C-->>R: Return the case verdict
+    R->>E: Record method and verdict
 ```
 
 <details>

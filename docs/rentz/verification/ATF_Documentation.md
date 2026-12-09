@@ -18,7 +18,7 @@ Use one main title, ordered headings and typed code blocks. Use short tables or 
 
 ### Diagrams and legends
 
-Start with one question and choose the smallest diagram that answers it. Use a short verb on each flowchart edge. Give the diagram an accessible title and description and place one collapsed legend directly below it.
+Start with one question and choose the smallest diagram that answers it. Show the responsible step, the relevant decision or hand-off and the observable result. A sentence or a table can carry a simple relationship. Use a short verb on each flowchart edge. Give the diagram an accessible title and description and place one collapsed legend directly below it.
 
 | Question | Form | What to keep visible |
 | --- | --- | --- |

@@ -5,12 +5,21 @@
 Rentz consumes the common governance library as a binary. Shared mechanisms inspect evidence; local policies decide what Rentz must prove. The original JUnit tests remain the acceptance authority.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Ownership and evidence
-    accDescr: JUnit applies the project policy through Governance Kit. The diagnostics and evidence remain attributable to the execution.
-    POLICY["Local policy"] -->|selects| GATE["JUnit gate"]
-    KIT["Governance Kit"] -->|validates| GATE
+    accTitle: How shared checks become Rentz evidence
+    accDescr: Local policy selects the scope and Governance Kit supplies checks. The local JUnit gate records original verdicts and actionable findings.
+    POLICY["Rentz policy"]
+    KIT["Shared Governance Kit"]
+    GATE["Local JUnit gate"]
+    ORIGINAL["Original JUnit verdict"]
+    FINDINGS["File and rule findings"]
+    REPORT["Published report"]
+    POLICY -->|defines scope| GATE
+    KIT -->|supplies checks| GATE
+    GATE -->|records execution| ORIGINAL
+    GATE -->|reports violations| FINDINGS
+    ORIGINAL -->|grounds| REPORT
 ```
 
 <details>

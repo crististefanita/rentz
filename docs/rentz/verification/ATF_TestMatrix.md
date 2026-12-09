@@ -47,13 +47,23 @@ Both `game-core` and the Android app declare build-specific component layers. Ho
 Gradle tasks are `:game-core:test` for the engine and `:app:testDebugUnitTest` for the app.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Choose evidence for the changed boundary
-    accDescr: A changed behavior leads to a focused runner. Add a platform run when the risk depends on the real device or browser.
-    NEED{"Platform?"}
-    NEED -->|can isolate| HOST["M / G / W"]
-    NEED -->|needs runtime| PLATFORM["A / B"]
+    accTitle: Choose a runner by what it can observe
+    accDescr: Select a focused host, Android or browser check based on the changed boundary. Retain the identity and original observations from each selected runner.
+    CHANGE["Changed behavior"]
+    NEED{"Which boundary can observe it?"}
+    HOST["Host runners · M / G / W"]
+    ANDROID["Installed Android · A"]
+    WEB["Browser journey · B"]
+    PROOF["Run identity and original evidence"]
+    CHANGE -->|identifies boundary| NEED
+    NEED -->|isolates behavior| HOST
+    NEED -->|requires device| ANDROID
+    NEED -->|requires browser| WEB
+    HOST -->|retains result| PROOF
+    ANDROID -->|retains native capture| PROOF
+    WEB -->|retains observations| PROOF
 ```
 
 <details>
@@ -70,14 +80,25 @@ Find exact method selectors in the [executable test map](ATF_ExecutableTests.md)
 
 ## Proposed LangGraph evidence review
 
-The proposed advisory flow starts after a failed or interrupted run. PowerShell owns execution and RAG owns the qualification decision. [Recovery contract](ATF_Qualification.md#langgraph-evidence-review)
+The proposed review starts from a final regression receipt, including a failure receipt. An interruption before the final receipt follows launcher recovery. PowerShell owns execution, and RAG owns qualification. [Recovery contract](ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
-flowchart LR
-    accTitle: From a run to a recommendation
-    accDescr: The proposed review connects a run with the evidence it can verify and records a recommendation for the operator.
-    RUN["Run evidence"] -->|guides| ACTION["Next step"]
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
+stateDiagram-v2
+    accTitle: Proposed review of matching, missing or different originals
+    accDescr: The proposed review pins the final receipt. It pauses for missing originals, blocks on a digest mismatch and presents verified evidence to the operator.
+    state "Final regression receipt" as RECEIPT
+    state "Compare original digests" as CHECK
+    state "Ask for missing original" as WAIT
+    state "Record mismatch" as BLOCK
+    state "Propose a next step" as ADVICE
+    state "Operator decision" as OPERATOR
+    RECEIPT --> CHECK: pins run identity
+    CHECK --> WAIT: original missing
+    WAIT --> CHECK: same run after recovery
+    CHECK --> BLOCK: digest differs
+    CHECK --> ADVICE: originals match
+    ADVICE --> OPERATOR: records decision
 ```
 
 <details>

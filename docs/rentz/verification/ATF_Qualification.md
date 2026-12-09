@@ -9,12 +9,22 @@ A qualifying run binds the commit and selected cases to the original results. Us
 Qualification connects frozen inputs, the selected test population and observed results. A published library identifies a delivery, while a process exit and an HTML report each describe a particular execution. Rentz accepts that delivery by exercising its own contracts.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Identity and behavior
-    accDescr: Verify binary provenance before running the selected component population and reconciling its evidence.
-    LIB["Libraries"] -->|bind| RUN["Qualified run"]
-    SELECTION["Selection"] -->|defines| RUN
+    accTitle: What binds a qualified offline run
+    accDescr: Source, libraries and selection identify the run. The original results support a check of the selected population and its recorded verdicts.
+    SOURCE["Source manifest"]
+    LIB["Approved JAR and POM pairs"]
+    SELECTION["Selected collection"]
+    RUN["Offline execution"]
+    ORIGINAL["Original results and receipt"]
+    RECONCILE["Population and verdict check"]
+    SOURCE -->|pins revision| RUN
+    LIB -->|pins bytes| RUN
+    SELECTION -->|defines cases| RUN
+    RUN -->|retains| ORIGINAL
+    ORIGINAL -->|grounds| RECONCILE
+    SELECTION -->|sets expected cases| RECONCILE
 ```
 
 <details>
@@ -132,11 +142,21 @@ The [syntax verifier](../../../atf-tests/src/main/java/atf/rentz/bindings/TestVe
 An explicit import takes precedence over wildcard imports. When a simple marker is ambiguous across unknown packages, use an explicit import or qualified name. The method binding must resolve its own marker.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Declaration and execution
-    accDescr: A source declaration enters a collection. JUnit provides the observed population and results for that run.
-    DECL["Declaration"] -->|selects| PLAN["JUnit plan"]
+    accTitle: From a rule declaration to an executed case
+    accDescr: Source binding checks the declaration and can reject it. JUnit discovers and executes the selected cases and records their population and outcomes.
+    DECL["Rule manifest"]
+    BIND{"Valid source binding?"}
+    PLAN["Selected JUnit plan"]
+    FINDING["Rule, file and method diagnostic"]
+    RUN["Discovered execution"]
+    RESULT["Original population and outcomes"]
+    DECL -->|names method| BIND
+    BIND -->|admits declaration| PLAN
+    BIND -->|reports rejection| FINDING
+    PLAN -->|discovers cases| RUN
+    RUN -->|records outcomes| RESULT
 ```
 
 <details>
@@ -306,12 +326,23 @@ The launcher passes the original root explicitly and checks internal links in th
 The [classpath inventory](../../../atf-tests/src/main/java/atf/rentz/runtime/ClasspathInventory.java) retains entry order and the hashes of each JAR, class and resource in directory entries. A timestamp change leaves byte identity intact. Additions and deletions change the population.
 
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
 flowchart LR
-    accTitle: Qualified runtime bytes
-    accDescr: The manifest compares the classpath before and after the test plan. The descriptor identifies the executed runtime from that attestation.
-    BEFORE["Before tests"] -->|records| PROOF["Attestation"]
-    AFTER["After tests"] -->|verifies| PROOF
+    accTitle: Which runtime did the tests qualify?
+    accDescr: Compare full ordered inventories before and after the JUnit plan. Evidence of matching bytes anchors the descriptor, which the launcher checks independently.
+    BEFORE["Classpath at plan start"]
+    AFTER["Classpath at plan finish"]
+    COMPARE{"Same ordered bytes?"}
+    PROOF["Runtime attestation"]
+    BLOCK["Qualification blocked"]
+    DESCRIPTOR["Qualified descriptor"]
+    LAUNCH["Launcher byte checks"]
+    BEFORE -->|captures| COMPARE
+    AFTER -->|captures| COMPARE
+    COMPARE -->|attests match| PROOF
+    COMPARE -->|rejects drift| BLOCK
+    PROOF -->|anchors| DESCRIPTOR
+    DESCRIPTOR -->|guides recheck| LAUNCH
 ```
 
 <details>
