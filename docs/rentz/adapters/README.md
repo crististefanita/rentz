@@ -43,7 +43,7 @@ flowchart LR
 | Evidence | What it supports |
 | --- | --- |
 | Android JVM, 8–9 Dec 2026 | The isolated Gradle run recorded 60 cases in 9 suites. Separate host selections recorded 50 lifecycle and persistence cases and 30 achievements, profile and ranking cases. The populations may overlap. [Host selections](ATF_Android.md#observed-android-evidence) |
-| Android 0.35.0, source `f75a6c3` | Native acceptance passed for Rentz, Tricks and Whist at four seats on API 28. The published manifest records 101 audited transitions. The native receipt and Extent report were unavailable at their recorded local paths during this review. [Published manifest](../../../release/0.35.0/release-validation.json) |
+| Android 0.35.0, source `f75a6c3` | The published manifest records native acceptance for Rentz, Tricks and Whist at four seats on API 28 and 101 audited transitions. [Published manifest](../../../release/0.35.0/release-validation.json) · [Originals and SHA-256](#native-original-recovery) |
 | Local Web, 9 Dec 2026, revision `3a1202bcc26cd2dbcbc1` | The retained package checks include 56 completed trick hands, 96 Chromium menu and history cases, and 19 score-action profiles. [Local build results](../../../atf-ui-browser/README.md#observed-web-evidence) |
 | Public Pages, 9 Dec 2026, revision `d39c652476e5f0d2e199` | The deployment delivered 25 manifest entries. The saved four-seat Tricks hand reopened after reload at 2/32. [Deployment](https://github.com/crististefanita/rentz/actions/runs/48189677266) · [Resume result](../../../atf-ui-browser/README.md#observed-web-evidence) |
 
@@ -54,8 +54,21 @@ Paths in the table are relative to the external `validation` directory. The hand
 | Evidence | Archive location |
 | --- | --- |
 | Android host | `rentz-content-depth-20261208/android-jvm-direct-result.json`, `rentz-lifecycle-transfer-20261209/lifecycle-junit.log`, `rentz-achievements-profile-20261209/achievement-profile-junit.log` |
-| Android release | Resolve `qualification.evidenceRoot` with the paths for `nativeReceipt` and `nativeExtent` in the [published manifest](../../../release/0.35.0/release-validation.json). |
+| Android release | [Recovered originals and manifest digests](#native-original-recovery). The edition manifest records the original paths as `qualification.evidenceRoot` plus each item's `path`. |
 | Local Web | `rentz-ui-browser-20261209/browser-components.log` and `rentz-ui-browser-20261209/pages-build.log` |
 | Public Pages | `rentz-achievements-profile-20261209/public-asset-revision.json` and `rentz-achievements-profile-20261209/public-pages-resume.json` |
+
+<a id="native-original-recovery"></a>
+
+### Recovering the Android 0.35.0 originals
+
+| Manifest item | Expected bytes | Expected SHA-256 | Search outcome |
+| --- | ---: | --- | --- |
+| `nativeReceipt` | 126,308 | `27161fbb1cfcb3cb52dddf90e9c8e1d91267613196b9ae890798c29c34a40973` | SHA-256 verified · `rentz-native-archive-20261209/verified-originals/result.json` |
+| `nativeExtent` | 13,497,744 | `83fffc3e5840e31e56f30f9c22a2e538107a91ffb09bbe526549be04bda2b57c` | SHA-256 verified · `rentz-native-archive-20261209/verified-originals/android-extent.html` |
+
+The local backup retained the files at the paths recorded in the manifest. Each recovered file matched the expected size and SHA-256 before and after copying it to the external evidence store. The `PASS` receipt also names the same Extent digest in `extentReportSha256`.
+
+Use the [edition manifest](../../../release/0.35.0/release-validation.json) for the recorded acceptance outcome. The external `validation/rentz-native-archive-20261209/native-original-recovery.json` records the search scope, candidate digests and availability of both originals for the next RAG.
 
 For retrieval, start with the [root README evidence summary](../../../README.md#android-web-evidence), indexed as `product-navigation` in the [release corpus](../../../config/release-rag-corpus.json). Follow its links and use the originals to check a claim. The [release launcher](../../../scripts/run-release-rag.ps1) evaluates qualification separately and requires receipts bound to the candidate source. [Qualification sequence](../delivery/ATF_Release.md#ordinea-calificării-android-curente)

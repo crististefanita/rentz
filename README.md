@@ -108,6 +108,8 @@ For Web, the retained build and Chromium checks describe a local revision. The P
 
 Use the [adapter evidence index](docs/rentz/adapters/README.md#rag-evidence) to follow a claim from the live code to its guide, source or artifact identity and archived result. For release qualification, use the originals required by the [release process](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente).
 
+[Android 0.35.0 originals and SHA-256](docs/rentz/adapters/README.md#native-original-recovery)
+
 <a id="host-only-verification"></a>
 ### Host-only verification
 

@@ -17,24 +17,33 @@ The grid has one row per confirmed hand. Its left column identifies the hand, su
 
 ## Keeping context while scrolling
 
-| | Hand column | Player columns |
-|---|---|---|
-| Header | “Hand · game” | Name, Δ and Σ |
-| Rows | Hand identity and chooser | Delta and total for each seat |
+```mermaid
+flowchart LR
+    accTitle: Which viewport scrolls the history?
+    accDescr: Measure a complete row using the rendered text styles. When it fits, scroll rows below the retained header. Otherwise scroll the full content.
+    MEASURE["Measure a complete row"] -->|compares with viewport| FIT{"First row fits?"}
+    FIT -->|yes| BODY["Scroll rows"]
+    FIT -->|no| FULL["Scroll full content"]
+```
 
-- Horizontal scrolling moves the player header and values together.
-- Vertical scrolling uses one viewport for both halves of each row.
-- The header and legend stay visible vertically when the first row fits entirely. A shorter window scrolls the complete content.
+<details>
+<summary><strong>Legend — Which viewport scrolls the history?</strong></summary>
+
+- **Rows.** The hand label and player cells share a vertical viewport. Keep the header and legend visible when the first row fits entirely.
+- **Full content.** A short viewport scrolls the outer container so the rows and legend are reachable.
+- **Horizontal.** Move player headings and their Δ and Σ cells together. The hand label identifies the contract and chooser.
+
+</details>
 
 ## Invariants for future changes
 
-- Measure names, labels and numbers with the style that renders them. Wrap the hand column and preserve the width of numeric values, including the minus sign.
-- Apply the same dimensions to header and cells. Row height is the greater of the hand description and player values so both halves line up.
-- Use the seat as player identity. A name edit changes the label. The seat, delta and total still come from the same confirmed record.
-- Check the complete width of the last group. Text can appear in the Android hierarchy while its cell is only partly visible.
-- Use a legal deterministic journal to test a long grid. Components check projection and restore. Android checks gestures, measurement and access to both ends of the table.
-- On resize, identify the vertical scroll container. A tall window scrolls the rows, while a short window scrolls the outer container to keep rows and legend reachable.
-- Measure gestures using logical Android hierarchy coordinates. On API 28, the PNG can keep its physical size after WindowManager applies a smaller logical size.
+| Review point | Check |
+| --- | --- |
+| Text and alignment | Measure names, labels and signed numbers in their rendered styles. Let the hand description wrap, share the same column dimensions across header and body, and take the greater height of each row's two halves. |
+| Identity and replay | Use the seat as identity and the name as its label. With a deterministic journal, compare the hand, delta and total before and after restore. |
+| Last column and gesture | Check the full bounds of the last group, including the numeric values. Use logical hierarchy coordinates. On API 28 the PNG can retain its physical dimensions after WindowManager reduces the logical window. |
+
+[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) covers row and viewport measurement. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) covers confirmed values and restored ties. The retained filtered Gradle receipt records 13 passing `RentzScoreContentTest` cases. [Retained Android results](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 ## Contributions and places
 

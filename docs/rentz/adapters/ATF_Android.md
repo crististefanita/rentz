@@ -162,9 +162,11 @@ The retained host results support specific parts of the Android contract. Every 
 
 | Evidence already retained | Recorded outcome | What it covers |
 |---|---|---|
-| Android release `0.35.0`, source `f75a6c3` | 185 Android JVM tests passed. Native acceptance passed for Rentz, Tricks and Whist with 101 audited transitions and 37 PNGs. | Four seats, API 28, 720 × 1280, 360 dpi, font 1.5. The receipt records preserved state, restored display and release of the reservation. [Published manifest](../../../release/0.35.0/release-validation.json) |
+| Android release `0.35.0`, source `f75a6c3` | 185 Android JVM tests passed. Native acceptance passed for Rentz, Tricks and Whist with 101 audited transitions and 37 PNGs. | Four seats, API 28, 720 × 1280, 360 dpi, font 1.5. The manifest records preserved state, restored display and release of the reservation. [Published manifest](../../../release/0.35.0/release-validation.json) |
 | Filtered Android JVM, 8 Dec 2026 | 60 tests in 9 suites, zero failures, errors or skips | Lifecycle, storage, achievements and scoring through an isolated Gradle build. The standard launcher refused the live checkout inventory, so the recorded pass belongs to the filtered isolated run. |
 | Android JVM and oracle, 9 Dec 2026 | 13 presentation and input-permit tests, 4 native-flow contract tests, 112 simulated selector comparisons | Frame, timing, selector and audit contracts on the host. Simulated frames represent inputs to the oracle. |
 | Session and profile, 9 Dec 2026 | 50 lifecycle and persistence tests, 30 profile, achievements and ranking tests | Ownership, checkpoint restore, credit and profile behavior. The two test populations can overlap with earlier filtered tests. |
 
 The newer host results qualify their own source and selections. Device coverage follows the APK and display profile in the corresponding native receipt. [Testing levels](../verification/ATF_TestingStrategy.md#alegerea-probelor-android) · [Web evidence](../../../atf-ui-browser/README.md#observed-web-evidence)
+
+The published manifest records the 0.35.0 native result. The [archive search](README.md#native-original-recovery) records the receipt and Extent availability separately, with the exact digests expected for each original.

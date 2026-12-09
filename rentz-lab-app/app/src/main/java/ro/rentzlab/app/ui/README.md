@@ -38,15 +38,31 @@ flowchart LR
 
 ## Continuity and boundaries
 
-- `TrickPreview` observes new public events and supplies the cards and winning seat to the shared animator. The window lasts 1,500 ms. Movement, shrinking and fading occur in the final 500 ms.
-- The first resume after a cold start shows the last confirmed trick from the journal when the game is still at that trick boundary. Timing starts at the first drawable frame. Redraws use the existing deadline. Subsequent resumes in the same process continue from the current table.
-- A partial trick and the Rentz sequence keep their current display. Collecting from a checkpoint is a presentation operation. The journal and score retain their recorded values.
-- The visible hand uses ♠ ♥ ♣ ♦ order and ascending rank. The adapter resolves selections by card identity and current legality.
-- On a manual turn a rejected tap briefly marks the card red and legal alternatives gold. The Rentz sequence keeps legal cards highlighted when play is delegated.
-- Each opponent has the same seat name at the table, on played cards and in history. The frame shows Δ and Σ. Its accessible description spells out the points and total.
-- After the last trick, the score screen uses the confirmed history row. The player can continue, return to the table or open history.
-- [AI advice](screens/ContractAdvice.java) uses only the revealed hand observation and the player's legal choices. The dialog cancels the calculation when the choice closes or the screen changes.
-- The Rentz board uses the engine's actual opening rank for each seat count. Empty slots and opening anchors represent available positions.
-- The UI displays the active seat after the first frame and waits 550 ms before each automatic move, including a forced pass. Calculation runs on the worker. Per-opponent card-flight animation has a separate qualification.
+```mermaid
+flowchart LR
+    accTitle: What does Android show when the table reopens?
+    accDescr: On the first cold resume, Android can hold the last confirmed trick if a complete trick exists and the current trick is empty. Other resumes show the current table.
+    OPEN["Resume table"] -->|checks| COLD{"First cold resume?"}
+    COLD -->|no| TABLE["Show current table"]
+    COLD -->|yes| BOUNDARY{"At a trick boundary?"}
+    BOUNDARY -->|no| TABLE
+    BOUNDARY -->|yes| PREVIEW["Show last confirmed trick"]
+```
 
-[Application contract](../../../../../../../README.md)
+<details>
+<summary><strong>Legend — What does Android show when the table reopens?</strong></summary>
+
+- **Boundary.** A completed public trick and an empty current trick admit the preview. A partial trick or Rentz sequence uses the current table.
+- **Clock.** The 1,500 ms starts at the first drawable frame, with movement, shrinking and fading in the final 500 ms. Redraws use the same deadline. A newly settled Rentz sequence has its own 1,800 ms arrival window.
+- **State.** The preview reads the public journal. Collection from a checkpoint is presentation only, with the original moves and score preserved.
+
+</details>
+
+| At the table | Presentation contract |
+| --- | --- |
+| Visible hand | Sort ♠ ♥ ♣ ♦ and ascending rank. Resolve the tap against card identity and current legality. A rejected manual tap briefly marks the card red and legal alternatives gold. Rentz keeps the legal highlights during delegation. |
+| Seats and score | A seat has the same name at the table, on played cards and in history. Read Δ and Σ as points and total. After the last trick, the confirmed row supplies the score screen and its continue, table and history routes. |
+| Advice | [Contract advice](screens/ContractAdvice.java) uses the visible hand and legal offers. Closing the choice or changing screen cancels its calculation. |
+| Rentz sequence | Use the engine's opening rank for the selected seat count. Empty slots and opening anchors show available positions. An automatic move or a forced pass waits 550 ms after the active seat is shown, then uses the worker. |
+
+[TrickPreview](table/TrickPreview.java) owns the display window. The retained host selection recorded 13 passing preview and input-permit cases after the SDK-stub attempt failed in JSON construction. That selection exercised frame and deadline behavior. [Retained Android results](../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence) · [Application contract](../../../../../../../README.md)

@@ -138,13 +138,27 @@ Legal-card highlights come from the engine and stay visible during AutoPlay, whe
 
 ### Shared scoring and standings
 
-- `ScoreSettlement` preserves finish order for Rentz and seat order for the other subgames.
-- Each result row adapts the delta, confirmed total and contributions from engine history.
-- The shared score renderer displays one row per player, with Player, Δ: and Σ: columns in normal-weight text. The legend follows the table. Exact contributions remain in Score details.
-- Full history uses Δ and Σ columns for each seat, without colons, and identifies the hand and subgame. `rentz-score.mjs` adapts both views without recalculating points.
-- The web flow checks the same label contract as the renderer and Android adapter. Fast controls accept a valid score and reject obsolete labels.
-- `ScoreStandings` applies the competitive tie-break and final-total label used in the APK.
-- Tests compare both adapters against the engine result for 3–6 players and verify exactly one zero in Rentz.
+```mermaid
+flowchart LR
+    accTitle: Which score projection reaches the browser?
+    accDescr: The engine supplies confirmed scores. A settlement requires matching canonical values and labels, while history preserves each hand and its pair of values per seat.
+    CONFIRMED["Confirmed engine values"] -->|selects| VIEW{"Which view?"}
+    VIEW -->|settlement| MATCH{"Three columns match?"}
+    MATCH -->|yes| SCORE["Render confirmed score"]
+    MATCH -->|no| REFUSE["Reject projection"]
+    VIEW -->|history| GRID["Render each hand"]
+```
+
+<details>
+<summary><strong>Legend — Which score projection reaches the browser?</strong></summary>
+
+- **Settlement.** For 3–6 seats, require one row of confirmed pairs and agree on every player label, delta and total. The compact table renders Player, Δ: and Σ: in regular text with the legend below. Exact contributions stay in the details.
+- **History.** A hand has a Δ and Σ pair per seat, without punctuation on the headings. The adapter displays hand and subgame labels and passes the confirmed values to the shared renderer.
+- **Engine.** `ScoreSettlement` owns finish order for Rentz and seat order for the other contracts. `ScoreStandings` owns the competitive tie-break. Adapter checks compare the engine values at 3–6 seats and verify the single zero award in the current Rentz profile.
+
+</details>
+
+[Web score adapter](pages/web/rentz-score.mjs) · [Score action checks](pages/verify-score-actions.mjs) · [Android history contract](../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
 
 ### Shared trick animation
 
@@ -192,7 +206,26 @@ $pages = Join-Path $env:RENTZ_WORK_ROOT 'browser-pages'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $pages
 ```
 
-`Test-RentzBrowserComponents.ps1` runs JVM tests for the adapter and shared session, extracts the versioned runtime and test bundle, and runs the viewport cases from the pinned test JAR. The web build runs endpoint JVM tests, compares the APK library, compiles TeaVM, verifies the generated engine with Node and runs DOM checks. A failure at any layer stops the build.
+```mermaid
+flowchart LR
+    accTitle: Which checks admit a packaged Pages build?
+    accDescr: Validate the JVM adapter and pinned inputs, compile the TeaVM engine and exercise the delivered renderer before stamping and checking the asset graph.
+    INPUT["Pinned inputs and JVM"] -->|compile| ENGINE["TeaVM engine"]
+    ENGINE -->|exercises| BEHAVIOR{"Delivery checks pass?"}
+    BEHAVIOR -->|yes| PACKAGE["Stamp and verify package"]
+    BEHAVIOR -->|no| HOLD["Stop the build"]
+```
+
+<details>
+<summary><strong>Legend — Which checks admit a packaged Pages build?</strong></summary>
+
+- **Inputs.** The component runner checks the endpoint, shared session and viewport using the pinned runtime and tests. The Pages builder also compares names and presentation with the pinned Android artifacts.
+- **Behavior.** Node checks the compiled engine, transport and delivered renderer. Chromium checks menu, history and score actions against the built page.
+- **Package.** Version the assets and reread the packaged graph, verifying menu assets and UI anchors for the stamped edition.
+
+</details>
+
+The retained Pages log for `3a1202bcc26cd2dbcbc1` recorded 16 playback cases, 24 measured collection cases, 56 complete trick hands and 356 collections. It also recorded two transport reply checks, 96 Chromium menu and history cases, and 19 score-action profiles. These counts describe the local build. [Pages builder](Build-RentzPages.ps1) · [Retained results](#observed-web-evidence)
 
 <a id="acceptanța-web-prin-browser-mcp"></a>
 
