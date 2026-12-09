@@ -46,7 +46,7 @@ Notele de maturitate sunt cele consemnate în comparație. Prioritatea foloseșt
 | Dovezi portabile de release · J7 | 92 și 97 | 94 (40+28+17+9) | Dosarul recitește offline APK-ul, checksum-ul și originalele pe baza manifestului. Pentru închidere sunt necesare toate originalele și o probă nativă separată cu SHA-256 al APK-ului semnat instalat. [Procedură](../rentz/delivery/ATF_Release.md#portable-release-dossier) |
 | Calificare CI pe commit fix · J4 | 79 și 91 | 83 (34+24+18+7) | Workflow-ul folosește selecția `quick` și arhivează logul, XML-ul și recipisa. Prima rulare găzduită trebuie să publice aceste fișiere pentru SHA-ul selectat. [Workflow](../../.github/workflows/rentz-jvm-qualification.yml) |
 | Recepise pentru selecții focalizate · J1 | 92 și 96 | 76 (31+19+19+7) | Este disponibil un lansator care leagă commitul, arborele Git, selectorul și XML-urile originale. Cele două metode de punctaj selectate nominal au trecut. [Comandă și recepție](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
-| Același oracol pe ambele adaptoare · J8 | 89 și 92 | 71 (29+17+18+7) | Contractul existent verifică reluarea, istoricul, rotația alegerii și duplicatele la 3–6 locuri. Același jurnal alimentează două probe de componentă. [Metode și comenzi](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) |
+| Același oracol pe ambele adaptoare · J8 | 89 și 92 | 71 (29+17+18+7) | Contractul existent verifică reluarea, istoricul, rotația alegerii și duplicatele la 3–6 locuri. Au trecut cele două metode Android JVM și probele Web la 3, 4, 5 și 6 locuri, inclusiv refuzul avansării duplicate. [Metode și comenzi](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) |
 
 ### Auditul de disponibilitate
 
