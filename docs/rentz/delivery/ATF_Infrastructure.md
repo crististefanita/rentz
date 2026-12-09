@@ -225,8 +225,8 @@ flowchart LR
 <summary><strong>Legendă — Ce persistă după rulare</strong></summary>
 
 - **Explicit** — `-MavenRepository` cere un director fizic existent sub `infrastructure/cache`. Cache-ul obișnuit păstrează dependențele pentru alte rulări.
-- **Implicit** — dacă directorul lipsește, pornește din depozitul Maven al utilizatorului și scrie `.atf-j5-cache-ready` după copiere. Un director existent fără marker este oprit pentru inspecție.
-- **Rezervare** — `.atf-j5-runtime.lock` rămâne un fișier, dar proprietatea este dată de deschiderea exclusivă. Eliberarea handle-ului permite următoarea rulare, iar cache-ul sintetic eligibil urmează planul de retenție separat.
+- **Implicit** — dacă directorul lipsește, pornește din depozitul Maven al utilizatorului și scrie markerul de inițializare după copiere. Un director existent fără marker este oprit pentru inspecție.
+- **Rezervare** — Fișierul de rezervare persistă după rulare, iar închiderea lui permite următoarea rezervare. Cache-urile sintetice eligibile urmează planul de retenție separat.
 
 </details>
 

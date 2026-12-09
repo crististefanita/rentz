@@ -53,7 +53,7 @@ flowchart LR
 <summary><strong>Legendă — Ce afișează Android la revenirea la masă?</strong></summary>
 
 - **Limită.** Previzualizarea cere o levată publică încheiată și o levată curentă goală. O levată parțială sau o secvență Rentz folosește masa curentă.
-- **Ceas.** Cele 1.500 ms pornesc la primul cadru pregătit pentru desen, cu deplasare, micșorare și estompare în ultimele 500 ms. Redesenarea folosește același termen. O secvență Rentz tocmai încheiată are propria fereastră de sosire de 1.800 ms.
+- **Ceas.** Levada are 1.500 ms de la primul cadru desenabil cu deplasare, micșorare și estompare în ultimele 500 ms, fără resetarea termenului la redesenare. O secvență Rentz încheiată are propria fereastră de sosire de 1.800 ms.
 - **Stare.** Previzualizarea citește jurnalul public. Colectarea din checkpoint ține de prezentare și păstrează mutările și scorul originale.
 
 </details>

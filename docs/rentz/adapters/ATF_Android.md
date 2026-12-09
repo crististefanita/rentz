@@ -4,6 +4,8 @@
 
 Pornește de la un APK identificat și un dispozitiv rezervat. Alege cel mai scurt parcurs care surprinde atingerea, cadrul randat sau repornirea așteptată. [Strategia de testare](../verification/ATF_TestingStrategy.md) indică probele care pot rula pe gazdă.
 
+- **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
+
 ## Domeniu
 
 Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de laborator declarat. Aplicația locală și aplicația originală au pachete, date și calificări distincte; un succes local nu confirmă preset-urile sau interfața referinței.

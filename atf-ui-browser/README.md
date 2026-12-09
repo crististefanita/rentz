@@ -152,9 +152,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — Ce proiecție a scorului ajunge în browser?</strong></summary>
 
-- **Rezultat.** Pentru 3–6 locuri, cere un singur rând de perechi confirmate și concordanță pentru numele, delta și totalul fiecărui loc. Tabelul compact afișează Jucător, Δ: și Σ: cu text normal și legenda dedesubt. Contribuțiile exacte rămân în detalii.
+- **Rezultat.** Pentru 3–6 locuri, tabelul compact afișează un rând confirmat cu Jucător, Δ: și Σ: în text normal și legenda dedesubt. Verificarea confruntă numele, diferența și totalul fiecărui loc, iar detaliile păstrează contribuțiile exacte.
 - **Istoric.** Fiecare mână are o pereche Δ și Σ pentru fiecare loc, fără punctuație în antet. Adaptorul afișează etichetele mâinii și sub-jocului și transmite rendererului comun valorile confirmate.
-- **Motor.** `ScoreSettlement` deține ordinea de sosire la Rentz și ordinea locurilor la celelalte contracte. `ScoreStandings` deține departajarea competitivă. Probele adaptoarelor compară valorile motorului la 3–6 locuri și verifică premiul unic de zero în profilul Rentz curent.
+- **Motor.** `ScoreSettlement` stabilește ordinea de sosire la Rentz și ordinea locurilor la celelalte contracte, iar `ScoreStandings` aplică departajarea. Probele adaptoarelor confruntă valorile la 3–6 locuri și premiul unic de zero.
 
 </details>
 

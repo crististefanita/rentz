@@ -73,7 +73,7 @@ flowchart LR
 
 </details>
 
-Un cache sintetic eligibil este gol sau conține doar `.atf-j5-runtime.lock` de zero octeți, fără rezervare activă. Controalele vechi pot indica aceste căi în recipisele fiecărui caz. Declară rădăcinile recipiselor și ale dovezilor active, apoi salvează planul în afara lor. [Planul runtime](../../../scripts/BuildRetention.psm1)
+Un cache sintetic eligibil este gol sau conține doar fișierul de rezervare de zero octeți, fără rezervare activă. Controalele vechi pot indica aceste căi în recipisele fiecărui caz. Declară rădăcinile recipiselor și ale dovezilor active, apoi salvează planul în afara lor. [Planul runtime](../../../scripts/BuildRetention.psm1)
 
 Construiește planul din recipisa de control și rădăcinile dovezilor.
 
