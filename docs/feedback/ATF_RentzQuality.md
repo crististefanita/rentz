@@ -82,10 +82,15 @@ flowchart LR
 
 The local evidence under `validation/rentz-036-comparison/repository-cohort-verified` includes the matching class hashes, JUnit logs, JaCoCo XML, execution data and negative-control verdict.
 
-**Android JVM baseline on `3ee3400`.**
+**Android JVM baseline on `3ee3400`** · JaCoCo 0.8.13
 
-The normal debug test cohort passed all 185 cases with JaCoCo 0.8.13. It reached 1,664/2,835 lines (58.69%) and 1,464/2,184 branches (67.03%) in the Android app classes. The module report is `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
+| Measure | Result |
+|---|---:|
+| Normal debug cohort | 185 passed |
+| Android app lines | 1,664/2,835 (58.69%) |
+| Android app branches | 1,464/2,184 (67.03%) |
 
-The full suite already reached both `publishIfCurrent` branches indirectly. The focused case now verifies the rejection and byte-identical projection explicitly.
+- The module report is `validation/rentz-036-comparison/android-jvm/jacoco.xml`.
+- The full suite already reached both `publishIfCurrent` branches indirectly. The focused case checks the rejection and byte-identical projection.
 
 The next JVM candidate is the busy state reported by `SessionController.publish` on GAME versus MENU when the player is forced to pass. That method reached 13 of 20 branches. Keep touch and rendering proof for the real Android panel. [Session controller](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
