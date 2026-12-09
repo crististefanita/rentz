@@ -39,7 +39,7 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 ## Revizuire comparativă cu J4, J7, J1 și J8
 
-Notele de maturitate sunt cele consemnate în comparație. Prioritatea folosește grila Rentz pentru impact, criterii rămase, fezabilitate și datorie de documentare.
+Notele de maturitate sunt cele consemnate în comparație. Prioritatea folosește grila Rentz pentru impact, criterii rămase, fezabilitate și datorie de documentare. [Calificare J4](https://github.com/crististefanita/whist/blob/8cfafc7d3979dae6c5a61628a5817c63e7b6eca3/.github/workflows/whist-components.yml) · [Arhivă J7](https://github.com/crististefanita/chess/blob/0b1fa576686427d69b933db9b7d30694e29f751a/release/0.18.2/reports/README.md) · [Recepise J1](https://github.com/crististefanita/atf_j1/blob/e88dca217fd6f9808d975b07a002b70d711eb4f4/docs/testing/ATF_Test_Evidence.md) · [Paritate J8](https://github.com/crististefanita/atf_j8/blob/e5566374b918cdc7b9474fbfd90fa929023cd4d9/artifacts/reports/README.md)
 
 | Măsură | Rentz și reper /100 | Prioritate de remediere | Verificare și criteriu |
 |---|---|---:|---|
