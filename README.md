@@ -36,21 +36,37 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 
 ## Arhitectura ATF
 
+Cele două interfețe folosesc aceleași reguli. Fiecare își păstrează propria sesiune, starea vizibilă și jurnalul salvat.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    accTitle: Ce clienți folosesc motorul jocului?
-    accDescr: Android și browserul trimit comenzile jucătorului către motorul Java comun și afișează starea rezultată prin interfețele lor.
-    APP["Android"] -->|apelează| CORE["Motor"]
-    WEB["Web"] -->|apelează| CORE
+    accTitle: De la comanda jucătorului la masă și salvare
+    accDescr: Android și Web primesc comenzi în sesiuni distincte. Aceleași reguli se aplică în ambele. Fiecare client actualizează masa și păstrează un jurnal local.
+    COMMAND["Comanda jucătorului"]
+    CORE["game-core<br/>reguli · punctaj · AI"]
+    ANDROID["Sesiune Android"]
+    WEB["Sesiune Web<br/>worker TeaVM"]
+    AND_TABLE["Masă și scor<br/>pe Android"]
+    WEB_TABLE["Masă și scor<br/>în browser"]
+    AND_SAVE["Jurnal local<br/>pe Android"]
+    WEB_SAVE["Jurnal în browser<br/>localStorage"]
+    COMMAND -->|gest nativ| ANDROID
+    COMMAND -->|acțiune în pagină| WEB
+    CORE -->|furnizează regulile Java| ANDROID
+    CORE -->|furnizează regulile compilate| WEB
+    ANDROID -->|actualizează afișarea| AND_TABLE
+    WEB -->|returnează starea vizibilă| WEB_TABLE
+    ANDROID -->|scrie salvarea| AND_SAVE
+    WEB -->|returnează salvarea| WEB_SAVE
 ```
 
 <details>
-<summary><strong>Legendă — Ce clienți folosesc motorul jocului?</strong></summary>
+<summary><strong>Legendă — comenzi, afișare și salvare</strong></summary>
 
-- **Android.** Gestionează sesiunea nativă, navigarea, profilul și persistența. Biblioteca UI comună furnizează componentele vizuale.
-- **Web.** Proiectează starea publică în interfața comună de browser și păstrează profilul local.
-- **Motor.** Deține mutările legale, punctajul și starea. Politicile AI primesc observația jucătorului aflat la mutare.
+- **Reguli comune.** Motorul decide mutările legale și punctajul. Politicile AI primesc observația jucătorului aflat la mutare.
+- **Android.** Controlerul aplică comenzile, persistă schimbările acceptate și expune sesiunea către prezentarea nativă. Repozitoriul de sesiune păstrează jurnalul pentru redeschidere. [Controlerul sesiunii](rentz-lab-app/app/src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+- **Web.** Workerul întoarce starea vizibilă și salvarea. Pagina păstrează salvarea în `localStorage` și o restaurează la reîncărcare. [Punctul de intrare Pages](atf-ui-browser/pages/src/main/java/ro/cardtable/browser/RentzPage.java)
 
 </details>
 
@@ -70,21 +86,38 @@ flowchart LR
 
 ## Verificare și livrare
 
+Traseul Android califică APK-ul de test, apoi leagă APK-ul semnat de aceeași sursă și de dovezile admise.
+
 ```mermaid
-%%{init: {"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":14,"padding":6}}}%%
-flowchart LR
-    accTitle: Ce dovezi precedă publicarea?
-    accDescr: Sursa fixată trece prin regresie offline, acceptanță Android nativă și verificările de publicare.
-    HOST["Offline"] -->|furnizează| RELEASE["Livrare"]
-    NATIVE["Nativ"] -->|atestează| RELEASE
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+stateDiagram-v2
+    accTitle: Sursa, dovezile și publicarea Android
+    accDescr: Regresia offline și acceptanța nativă furnizează dovezile pentru semnare. RAG verifică produsul semnat înaintea revizuirii și publicării. O dovadă lipsă sau neconcordantă trimite operatorul la etapa afectată.
+    state "Sursă Git fixată" as SOURCE
+    state "Regresie offline · Maven și Android JVM" as HOST
+    state "APK UI-sanity · acceptanță nativă" as NATIVE
+    state "Revizuire RAG înainte de semnare" as PREBUILD
+    state "APK semnat și SHA-256" as PRODUCT
+    state "Revizuire RAG înainte de promovare" as PROMOTION
+    state "Recuperează dovezile etapei afectate" as REPAIR
+    state "GitHub Release și descărcări verificate" as RELEASE
+    SOURCE --> HOST: fixează intrările
+    HOST --> NATIVE: admite buildul de test
+    NATIVE --> PREBUILD: predă originalele JVM și native
+    PREBUILD --> PRODUCT: admite semnarea
+    PREBUILD --> REPAIR: cere dovezi suplimentare
+    PRODUCT --> PROMOTION: adaugă recipisa buildului semnat
+    PROMOTION --> REPAIR: cere dovezi suplimentare
+    PROMOTION --> RELEASE: operatorul aprobă
 ```
 
 <details>
-<summary><strong>Legendă — Ce dovezi precedă publicarea?</strong></summary>
+<summary><strong>Legendă — sursă, dovezi și decizii de livrare</strong></summary>
 
-- **Offline.** Maven și Android JVM verifică motorul, prezentarea comună, persistența și contractele ATF.
-- **Nativ.** APK-ul de test furnizează dovezi de joc, afișare și repornire pentru buildul identificat.
-- **Livrare.** RAG verifică originalele înainte de semnare și APK-ul semnat înainte de promovare. Publicarea verifică descărcarea completă.
+- **Regresie.** XML-ul original, raportul Extent și recipisa identifică intrările verificate și selecția executată.
+- **Acceptanță nativă.** Pachetul UI-sanity verifică trei mâini complete, cu Rentz prima, și păstrează dovezile de afișare și reluare. APK-ul de produs semnat are pachet și amprentă proprii.
+- **RAG.** `readyForProductBuild` permite semnarea, iar `readyForMainPromotionReview` permite revizuirea operatorului după admiterea dovezii buildului semnat. [Ordinea calificării Android](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Publicare.** Operatorul aprobă promovarea. Publicarea consemnează separat verificarea descărcărilor.
 
 </details>
 

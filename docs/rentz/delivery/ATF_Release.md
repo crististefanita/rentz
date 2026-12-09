@@ -294,10 +294,19 @@ Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea cu
 flowchart LR
     accTitle: Finalizarea unei ediții Rentz publicate
     accDescr: Checkout-ul live urmează origin/main, depozitul extern păstrează pachetul verificat, iar dosarul portabil păstrează dovezile auditului.
-    ORIGIN["origin/main"] --> MAIN["Main live · fast-forward"]
-    MAIN --> APK["APK și checksum · depozit extern"]
-    APK --> DOSSIER["Dosar portabil · PASS"]
+    ORIGIN["origin/main"] -->|sincronizează| MAIN["Main live · fast-forward"]
+    MAIN -->|identifică| APK["APK și checksum · depozit extern"]
+    APK -->|furnizează dovezi| DOSSIER["Dosar portabil · PASS"]
 ```
+
+<details>
+<summary><strong>Legendă — sursă sincronizată și dovezi portabile</strong></summary>
+
+- **Main live.** Avansarea rapidă fixează revizia exactă a sursei publicate.
+- **Pachet publicat.** Confruntă semnatarul, metadatele Android și amprenta SHA-256 cu înregistrările ediției.
+- **Dosar portabil.** Consemnează tagul sursei și rezultatul verificării dovezilor arhivate.
+
+</details>
 
 1. Rulează fetch de la `origin` în checkout-ul live și adu ramura curată `main` la `origin/main` cu `git merge --ff-only origin/main`. Păstrează editările și staging-ul de build în spațiul de dezvoltare alocat.
 2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.

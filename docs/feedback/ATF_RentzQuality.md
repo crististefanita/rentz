@@ -78,10 +78,19 @@ Ghidul ATF-AI leagă fiecare măsurare de sursă, clasele compilate, selecția e
 flowchart LR
     accTitle: Mutarea contractului proprietarului revocat într-o probă JVM
     accDescr: JaCoCo indică ramura lipsă, testul compară proiecția salvată, iar controlul negativ verifică oracolul.
-    MEASURE["Același bytecode · ramură lipsă"] --> CASE["Publicare de la proprietar revocat"]
-    CASE --> ORACLE["Rezultat false și proiecție identică"]
-    ORACLE --> VERIFY["Remăsurare și control negativ"]
+    MEASURE["Același bytecode · ramură lipsă"] -->|selectează| CASE["Publicare de la proprietar revocat"]
+    CASE -->|verifică| ORACLE["Rezultat false și proiecție identică"]
+    ORACLE -->|validează| VERIFY["Remăsurare și control negativ"]
 ```
+
+<details>
+<summary><strong>Legendă — reper, aserțiune și remăsurare</strong></summary>
+
+- **Reper.** Aceeași clasă compilată stă la baza ambelor măsurători JaCoCo.
+- **Aserțiune.** Proprietarul revocat primește un refuz, iar proiecția salvată rămâne identică.
+- **Remăsurare.** Controlul negativ verifică dacă noul caz detectează absența gărzii.
+
+</details>
 
 | Selecție | JUnit | Ramuri în `publishIfCurrent` |
 |---|---:|---:|
