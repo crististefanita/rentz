@@ -34,3 +34,21 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 |---|---|---|
 
 | P2 | Contractele de transport și arhivă sunt adaptoare locale pentru distribuția produsului; reutilizarea printr-o bibliotecă comună nu este încă împachetată. Această lacună ține de publicare și este separată de adopția UI Card Table închisă în backlogul UI. | Prin ownerul comun, promovați un API generic cu nume de produs configurabil și oracole negative independente. Păstrați în consumator selecția versiunii, regulile Rentz și acceptanța consumatorului. |
+
+<a id="rentz-comparative-review"></a>
+
+## Revizuire comparativă cu J4, J7, J1 și J8
+
+Notele de maturitate sunt cele consemnate în comparație. Prioritatea folosește grila Rentz pentru impact, criterii rămase, fezabilitate și datorie de documentare.
+
+| Măsură | Rentz și reper /100 | Prioritate de remediere | Verificare și criteriu |
+|---|---|---:|---|
+| Dovezi portabile de release · J7 | 92 și 97 | 94 (40+28+17+9) | Dosarul recitește offline APK-ul, checksum-ul și originalele pe baza manifestului. Pentru închidere sunt necesare toate originalele și o probă nativă separată cu SHA-256 al APK-ului semnat instalat. [Procedură](../rentz/delivery/ATF_Release.md#portable-release-dossier) |
+| Calificare CI pe commit fix · J4 | 79 și 91 | 83 (34+24+18+7) | Workflow-ul folosește selecția `quick` și arhivează logul, XML-ul și recipisa. Prima rulare găzduită trebuie să publice aceste fișiere pentru SHA-ul selectat. [Workflow](../../.github/workflows/rentz-jvm-qualification.yml) |
+| Recepise pentru selecții focalizate · J1 | 92 și 96 | 76 (31+19+19+7) | Este disponibil un lansator care leagă commitul, arborele Git, selectorul și XML-urile originale. Cele două metode de punctaj selectate nominal au trecut. [Comandă și recepție](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
+| Același oracol pe ambele adaptoare · J8 | 89 și 92 | 71 (29+17+18+7) | Contractul existent verifică reluarea, istoricul, rotația alegerii și duplicatele la 3–6 locuri. Același jurnal alimentează două probe de componentă. [Metode și comenzi](../rentz/verification/ATF_ExecutableTests.md#next-hand-after-resume) |
+
+### Auditul de disponibilitate
+
+- **0.34.0.** Manifestul indică 766 de teste și trei mâini native complete, în ordinea Rentz, Levate și Whist. La audit, cele 11 originale externe lipseau de la căile declarate, iar APK-ul și checksum-ul lipseau din dosarul local. Verdictul consemnat are nevoie de originale pentru reverificare. [Manifestul ediției 0.34.0](https://github.com/crististefanita/rentz/blob/47f17e951cb5f47ed0125017ea6b368e5b0528ff/release/0.34.0/release-validation.json)
+- **0.35.0.** APK-ul și checksum-ul au fost confruntate cu manifestul. Cele două originale Android recuperate corespund după dimensiune și SHA-256. Dossierul returnează `INCOMPLETE` cu celelalte 11 chei lipsă. Proba nativă pe produsul semnat rămâne deschisă până când dispozitivul rezervat poate fi verificat din sesiunea curentă. [Indexul dovezilor Android](../rentz/adapters/README.md#native-original-recovery)

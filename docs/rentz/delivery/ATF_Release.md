@@ -243,6 +243,19 @@ Start with the edition manifest. It identifies the original component and native
 
 The [source reproduction policy](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing. If regression was interrupted, use the [recovery scheme](../verification/ATF_Qualification.md#recovering-qualification) to decide what RAG can read and when to start a new run.
 
+<a id="portable-release-dossier"></a>
+
+### Portable dossier for offline review
+
+Read the manifest at the published revision and retain its digest independently of the dossier. Collect the APK, official checksum and available originals in a fresh external directory. Supply the manifest key and original path through `-Recovered` when a recovered file lives at another location.
+
+~~~powershell
+.\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
+.\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
+~~~
+
+Verification rereads size and SHA-256. `PASS` requires all declared originals. `INCOMPLETE` lists the missing keys and exits with code 2. Retain a check on the installed signed APK as separate native evidence. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
+
 ## Publication and download
 
 Publication, confirmed access and retirement eligibility have separate results. The operator updates the catalog and README link after both downloads match the signed binary.

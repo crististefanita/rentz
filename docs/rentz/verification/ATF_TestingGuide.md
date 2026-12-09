@@ -30,3 +30,16 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.score.ScoreSettlemen
 In the focused Surefire XML, confirm both named methods ran and passed. A successful command exit alone does not identify which scenarios ran.
 
 After the collection, open `component-suite-extent.html` and compare the selected cases with `component-suite-input.json` and `result.json` in the same run. The focused Maven command produces its own Surefire results. [Component evidence](ATF_Components.md) · [Qualification](ATF_Qualification.md)
+
+<a id="focused-selection-receipt"></a>
+
+### Focused JVM selection receipt
+
+From the project root, choose a fresh external directory and the methods to verify. The launcher extracts the Git commit and keeps the Maven log, original XML and HTML reports emitted by the selection. Its `evidence/result.json` records the commit, tree, selector, outcome and SHA-256 of each file.
+
+~~~powershell
+$commit = (git rev-parse HEAD).Trim()
+.\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $evidenceRoot -SourceCommit $commit -Module rentz-lab-app/game-core -Selector 'ro.rentzlab.core.score.ScoreSettlementTest#eachSeatRequiresBothConfirmedValues'
+~~~
+
+[GitHub Actions JVM qualification](../../../.github/workflows/rentz-jvm-qualification.yml) runs the `quick` selection at the requested commit and publishes its evidence directory. This selection covers the registered JVM checks.
