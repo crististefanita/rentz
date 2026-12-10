@@ -86,16 +86,25 @@ The launcher uses a per-run Maven cache by default. To run offline, pass `-Offli
 flowchart LR
     accTitle: Android component choice in Quick
     accDescr: Quick compares two commits. Android input changes and an unknown comparison run the suite. A confirmed unaffected diff retains a skip receipt.
-    SOURCE["Source SHA and base SHA"] --> BASE{"Verified ancestor?"}
+    SOURCE["Source SHA and base SHA"] -->|verifies| BASE{"Verified ancestor?"}
     BASE -->|yes| DIFF{"Android inputs changed?"}
     BASE -->|unknown| JVM["Run Android JVM"]
     DIFF -->|yes| JVM
     DIFF -->|no| SKIP["SKIPPED receipt"]
-    JVM --> REPORT["JUnit XML and Gradle log"]
-    JVM --> COVERAGE["JaCoCo XML and HTML"]
-    REPORT --> RECEIPT["Result and file hashes"]
-    COVERAGE --> RECEIPT
+    JVM -->|writes| REPORT["JUnit XML and Gradle log"]
+    JVM -->|measures| COVERAGE["JaCoCo XML and HTML"]
+    REPORT -->|binds| RECEIPT["Result and file hashes"]
+    COVERAGE -->|binds| RECEIPT
 ```
+
+<details>
+<summary>Legend</summary>
+
+- The first decision verifies that the base is an ancestor of the tested commit.
+- The second decision limits Gradle to changes that can affect the Android suite.
+- A run keeps the original reports and hashes. A skip keeps the same source identity and the decision.
+
+</details>
 
 | Artifact | Verify together |
 | --- | --- |
