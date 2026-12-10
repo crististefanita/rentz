@@ -1,4 +1,4 @@
-# Rentz Lab 0.36.0
+# Rentz Lab 0.36.1
 
 [Download the APK](../../README.md#the-game) · [Edition notes](release-notes.md) · [Evidence index](reports/README.md)
 

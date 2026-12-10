@@ -6,14 +6,14 @@ The catalog identifies the latest qualified edition and download status. Origina
 
 ## Latest qualified edition
 
-[Rentz Lab 0.36.0](0.36.0/README.md) is the published edition. Its version, APK and evidence are tied to the source attested by the tag.
+[Rentz Lab 0.36.1](0.36.1/README.md) is the published edition. Its version, APK and evidence are tied to the source attested by the tag.
 
 | Artifact | What to verify | Link |
 |---|---|---|
-| APK and checksum | Installable binary and published SHA-256. | [GitHub Release v0.36.0](https://github.com/crististefanita/rentz/releases/tag/v0.36.0) |
-| Edition notes | Delivered change and limits of the qualified profile. | [Release notes](0.36.0/release-notes.md) |
-| Manifest | Source commit, signature, inventory, sizes and digests. | [Release manifest](0.36.0/release-validation.json) |
-| Original Extent and receipts | Component regression, native acceptance, build and verified download. | [Evidence index](0.36.0/reports/README.md) |
+| APK and checksum | Installable binary and published SHA-256. | [GitHub Release v0.36.1](https://github.com/crististefanita/rentz/releases/tag/v0.36.1) |
+| Edition notes | Delivered change and limits of the qualified profile. | [Release notes](0.36.1/release-notes.md) |
+| Manifest | Source commit, signature, inventory, sizes and digests. | [Release manifest](0.36.1/release-validation.json) |
+| Original Extent and receipts | Component regression, native acceptance, build and verified download. | [Evidence index](0.36.1/reports/README.md) |
 
 - The manifest records the original location in `qualification.evidenceRoot`. A portable dossier preserves each `qualification.evidence` path under `originals/`. The `componentExtent` and `nativeExtent` entries identify the HTML reports. [Live checkout and offline verification](../docs/rentz/delivery/ATF_Release.md#live-checkout-closeout)
 - Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the latest qualified edition. Historical tags and evidence have separate retention.

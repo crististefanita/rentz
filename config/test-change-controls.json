@@ -63,14 +63,14 @@
       "criterion": "The product keeps its package and the test build keeps its isolated suffix."
     },
     {
-      "proof": "ReleaseGovernanceTest, ReleaseCatalogCandidateVersionTest and the local RAG catalog gate.",
-      "reason": "Stage the next patch while the current public APK remains available.",
+      "proof": "Signed build, RAG promotion review and both public download receipts.",
+      "reason": "Promote the verified published 0.36.1 edition to current.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "5d6f53e017bc9fed26de05ad7e4cd72c6e9eeb3aaf94f5592cdde222477bc7e8",
-      "criterion": "Candidate 0.36.1 and code 41 agree with Gradle. Current 0.36.0 stays published."
+      "sha256": "671f34c1175dc845be1dc5f8a571bb798d97209db2c0a7245af1fde3d6850529",
+      "criterion": "The current catalog and README identify the exact 0.36.1 APK and its published source commit."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
