@@ -221,7 +221,7 @@ Release acceptance compares the four-seat rectangles across contract changes, mo
 Android shows each automatic actor before the 550 ms delay. The isolated APK log binds the frame, turn start and committed revision.
 
 - The arrival frame retains the prior totals and shows the winner and count of unplayed cards for 1.8 s from the first render. The terminal board retains played cards and empty slots, with the legible index ending at the next overlapping card.
-- The score opens from the confirmed hand. Next hand keeps a 48 dp target and at most 220 dp width. Returning to the table preserves revision and continuation.
+- The confirmed hand opens the score page. Its Next hand uses the same primary button as Start game in setup. The return to the table preserves the revision and the compact table action of up to 220 dp.
 
 [Lifecycle](../game/ATF_Lifecycle.md) · [Android proof](ATF_Android.md#livrabile-și-limite) · [Web playback admission](../../../atf-ui-browser/README.md#rentz-playback)
 

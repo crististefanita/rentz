@@ -23,14 +23,14 @@
       "criterion": "Reject producer, receipt, source inventory and per-file SHA-256 mismatches; execute from the offline quick collection without emulator. Require the exact Android and Browser inventory of the current pinned packages."
     },
     {
-      "proof": "RentzSharedPresentationTest and Android JVM Extent",
+      "proof": "Android JVM XML and the isolated red check against the published continuation adapter.",
       "reason": "Derive score action sizes from the shared Whist typography roles instead of local guessed values.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzSharedPresentationTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Android-WEB parity",
-      "sha256": "2f781d70ad118540a494c004089ed983a18e494ed9971ec1f242da9901095b0a",
-      "criterion": "Primary and secondary actions match shared COMMAND; explanations match SUPPORTING at 1x, 1.5x and 2x."
+      "sha256": "e70185babe4c002e3d9d533b5aa3797d9dc008f3355d64d05b048f2eff1fb577",
+      "criterion": "The shared roles remain readable across font scales. Setup and the score continuation call the same ScreenViews primary button overload."
     },
     {
       "proof": "Surefire results and the Rentz documentation organization Extent.",
@@ -54,33 +54,33 @@
     },
     {
       "proof": "Same-source Android qualification and Android badging.",
-      "reason": "Stage version 0.36.1 with Android version code 41.",
+      "reason": "Stage version 0.36.2 with Android version code 42.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android release",
-      "sha256": "83eb83b1b5737b738eb769834cab736bc4f0f6ab810fafd09dc8ace3c5f57bc6",
-      "criterion": "The product keeps its package and the test build keeps its isolated suffix."
+      "sha256": "8ba4d8382d5b37567a74cb209b92d5d26ec97ce358d3db848bc7b0e2af73d325",
+      "criterion": "Candidate and signed APK use version code 42, the same package and a distinct test variant."
     },
     {
       "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Promote the verified published 0.36.1 edition to current.",
+      "reason": "Stage patch 0.36.2 while the 0.36.1 product link remains available.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "671f34c1175dc845be1dc5f8a571bb798d97209db2c0a7245af1fde3d6850529",
-      "criterion": "The current catalog and README identify the exact 0.36.1 APK and its published source commit."
+      "sha256": "1bb533ab59b665c88efd1d9f9c090a797428882e60ae687755006d203281b126",
+      "criterion": "The candidate version and code match Gradle. Current 0.36.1 remains the active published catalog entry during qualification."
     },
     {
-      "proof": "Native compact consecutive-game Extent for the reviewed candidate",
+      "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
       "reason": "Keep the consecutive-game runner bound to the actual shared Rentz menu and qualify the compact Next hand affordance from rendered native bounds.",
       "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "0756137516587aa0bc997988f32f19c7294335806998775815ddf7bdb9d0dd4a",
-      "criterion": "Tap uses a finite deadline and a bounded per-call scroll budget; the Rentz menu route uses Score sheet; Next hand is centered and at most 220dp wide on both the settled score page and table, with a 48dp native hit target."
+      "sha256": "750fe72e42448780eb79282f5f809100ea1141f8f04f923d1e5b86341daf0ea3",
+      "criterion": "The native setup and score continuation have matching heights, widths and horizontal alignment. On the table the continuation keeps its separate compact layout, and selectors retain bounded gestures."
     },
     {
       "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
@@ -243,14 +243,14 @@
       "criterion": "The flow opens Realizări, records catalog/detail, page bounds and long-list scrolling through the Extent callback, navigates forward and back to the list top, then closes."
     },
     {
-      "proof": "RentzCardSpaceTest and Android JVM component Extent",
+      "proof": "Android JVM XML for table geometry and compact table continuation.",
       "reason": "Preserve shared card-slot and seat alignment while qualifying the compact Rentz continuation affordance across display profiles.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "c7d6900dfba7fb33b64880ef92b57ac4b322dfe6c2d6a2b3b408f64e8d707647",
-      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles. Below 220dp the action narrows to the available width with the same touch height, visible height and label size."
+      "sha256": "2cd6ca51a45555df009ab6dc9793a0463c9e37d917e1bf6d54b8bebbd762bc12",
+      "criterion": "The table action keeps a capped width and a 28dp visible face within a 48dp target. Seat anchors, card indices and the action width below 220dp remain covered."
     },
     {
       "proof": "LibraryAdoptionTest checks the selected Governance Kit JAR and POM.",
