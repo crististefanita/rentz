@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
     [ValidatePattern('^(?:[a-f0-9]{40})?$')][string]$BaseCommit = '',
     [string]$Sdk = $env:ANDROID_HOME,
+    [string]$MavenRepository,
     [switch]$Offline
 )
 
@@ -48,7 +49,7 @@ $errorMessage = $null
 $archiveHash = $null
 $suites = @()
 $counters = @()
-$coverage = Join-Path $evidence 'coverage'
+$coverage = Join-Path $RunRoot 'coverage'
 try {
     if ($decision -ne 'no-android-inputs-changed') {
         $status = 'FAIL'
@@ -65,6 +66,9 @@ try {
 
         $arguments = @('--no-daemon', '--console=plain', '-p', $lab,
             "-Prentz.coverageDir=$coverage", ':app:rentzAndroidJvmCoverage')
+        if ($MavenRepository) {
+            $arguments += "-Prentz.mavenRepository=$([IO.Path]::GetFullPath($MavenRepository).Replace('\', '/'))"
+        }
         if ($Offline) { $arguments += '--offline' }
         $log = Join-Path $evidence 'gradle.log'
         & (Join-Path $lab 'gradlew.bat') @arguments *> $log
@@ -97,7 +101,8 @@ try {
                 !(Select-String -LiteralPath $log -Pattern '^BUILD SUCCESSFUL\b' -Quiet)) {
             throw 'The Android JVM population or Gradle verdict could not be verified.'
         }
-        [xml]$report = Get-Content -LiteralPath (Join-Path $coverage 'jacoco.xml') -Raw
+        Copy-Item -LiteralPath $coverage -Destination $evidence -Recurse
+        [xml]$report = Get-Content -LiteralPath (Join-Path $evidence 'coverage/jacoco.xml') -Raw
         $counters = @($report.report.counter | ForEach-Object {
             [ordered]@{ type = [string]$_.type; covered = [int]$_.covered; missed = [int]$_.missed }
         })
