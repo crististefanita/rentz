@@ -16,14 +16,16 @@ A README leads to the contract that owns the behavior. Its first screen explains
 
 Use one main title, ordered headings and typed code blocks. Use short tables or `<details>` for supporting material.
 
+The main README gives readers the game links, the module map and routes to the relevant guides. Run results and original artifacts live in the evidence store or versioned release dossier. Link from the relevant guide to the record and explain which claim it supports.
+
 ### Diagrams and legends
 
-Start with one question and choose the smallest diagram that answers it. Show the responsible step, the relevant decision or hand-off and the observable result. A sentence or a table can carry a simple relationship. Use a short verb on each flowchart edge. Give the diagram an accessible title and description and place one collapsed legend directly below it.
+Start with one question. Show the steps or owners, every decision that changes the outcome, and the observable result. Choose the node count and grouping from those relationships. Use a sentence or a table for a simple lookup. Use a short verb on each flowchart edge. Give the diagram an accessible title and description and place one collapsed legend directly below it.
 
 | Question | Form | What to keep visible |
 | --- | --- | --- |
 | How do inputs become a result? | `flowchart LR` | Read input, transformation and output from left to right. Keep branches near the decision that owns them. |
-| How are checks grouped by boundary? | `flowchart TB` where the profile allows it | Use a vertical hierarchy when it gives the reader shorter labels, fewer crossings or less width. Compare both layouts before choosing. |
+| How are checks grouped by boundary? | `flowchart LR` or decision table | Keep decisions close to the evidence they use. Split independent questions when a diagram gets too wide. |
 | In which order do the participants act? | `sequenceDiagram` | Keep the participants that own steps and show the order of requests and observations. |
 | What changes after a command or refusal? | `stateDiagram-v2` with `direction LR` | Read states from left to right with conditions on the transitions. |
 

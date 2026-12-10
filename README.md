@@ -44,19 +44,23 @@ The two clients share the game rules. Each keeps its own session, visible state 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     accTitle: From player command to table and saved journal
-    accDescr: Android and Web apply shared rules in separate sessions. Each publishes its view and keeps a local journal.
+    accDescr: Android and Web apply shared rules in separate sessions. Each session updates its table and stores its own game journal.
     COMMAND["Player command"]
     CORE["Game rules"]
     ANDROID["Android session"]
     WEB["Web session"]
-    NATIVE["Screen and save"]
-    BROWSER["Page and save"]
+    NATIVE["Android table"]
+    ANDROID_SAVE["Android save"]
+    BROWSER["Browser table"]
+    WEB_SAVE["Browser save"]
     COMMAND -->|dispatches| ANDROID
     COMMAND -->|dispatches| WEB
     CORE -->|governs| ANDROID
     CORE -->|governs| WEB
-    ANDROID -->|publishes| NATIVE
-    WEB -->|publishes| BROWSER
+    ANDROID -->|updates| NATIVE
+    ANDROID -->|stores| ANDROID_SAVE
+    WEB -->|updates| BROWSER
+    WEB -->|stores| WEB_SAVE
 ```
 
 <details>
@@ -84,32 +88,35 @@ flowchart LR
 
 ## Verification and delivery
 
-The Git revision pins the source for offline regression, native qualification and the signed product. Two RAG checks qualify signing and operator review.
+Both RAG decisions refer to the same Git revision. The first opens signing and the second opens operator review.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    accTitle: From pinned source to verified release
-    accDescr: Offline and native evidence qualify signing. RAG checks the signed APK before operator review, and publication verifies the download.
+    accTitle: Decisions from pinned source to promotion review
+    accDescr: Offline checks and native acceptance feed the signing decision. The signed APK supplies the additional evidence for promotion review. A failed gate returns findings to the operator.
     SOURCE["Git revision"]
-    EVIDENCE["JVM + native"]
+    EVIDENCE["Offline + native"]
+    BUILD{"Signing allowed?"}
     PRODUCT["Signed APK"]
+    CHECK{"Review allowed?"}
     REVIEW["Operator review"]
-    RELEASE["Verified release"]
+    FIX["Findings"]
     SOURCE -->|pins| EVIDENCE
-    EVIDENCE -->|RAG admits| PRODUCT
-    PRODUCT -->|RAG admits| REVIEW
-    REVIEW -->|approves| RELEASE
+    EVIDENCE -->|feeds RAG| BUILD
+    BUILD -->|admits| PRODUCT
+    BUILD -.->|returns| FIX
+    PRODUCT -->|feeds RAG| CHECK
+    CHECK -->|admits| REVIEW
+    CHECK -.->|returns| FIX
 ```
 
 <details>
 <summary><strong>Legend — source, evidence and release decisions</strong></summary>
 
-- **Regression.** The original XML, Extent report and receipt identify the tested inputs and the executed selection.
-- **Native acceptance.** The UI-sanity package exercises three complete hands, starting with Rentz, with display and resumption evidence. The signed product has a separate package identity and digest.
-- **RAG.** `readyForProductBuild` admits signing and `readyForMainPromotionReview` admits operator review once the signed build proof is present. [Android qualification sequence](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
-- **Recovery.** If either RAG check requests more evidence, return to the affected stage and verify its original output.
-- **Publication.** An operator approves promotion. Publication records its own download evidence.
+- **Before signing.** Offline checks and native acceptance qualify the pinned source. The native run uses a separate test APK. [Android qualification sequence](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Before promotion.** The second decision includes the signed build, then an operator decides whether to promote. Publication and download verification follow separately. [Publication and download](docs/rentz/delivery/ATF_Release.md#release-publication-download)
+- **Blocked.** Follow the finding to the affected stage and verify its evidence. [Qualification and evidence recovery](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
 
 </details>
 

@@ -325,6 +325,8 @@ flowchart LR
 2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
 3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
 
+<a id="release-publication-download"></a>
+
 ## Publication and download
 
 Publication, confirmed access and retirement eligibility have separate results. The operator updates the catalog and README link after both downloads match the signed binary.
