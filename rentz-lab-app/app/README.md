@@ -40,22 +40,29 @@ La prima reluare după pornirea procesului, masa poate prezenta ultima levată c
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Starea salvată și intrarea jucătorului
-    accDescr: Motorul confirmă comenzile. Fișierul privat permite reluarea, iar jucătorul primește o vedere construită din starea permisă.
-    UI[Control nativ] -->|trimite| COMMAND[Comandă]
-    COMMAND -->|validează| CORE[Motor Rentz]
-    CORE -->|confirmă| LOG[Jurnal privat]
-    LOG -->|înlocuiește atomic| FILE[Fișier intern]
-    FILE -->|rejoacă la pornire| CORE
-    CORE -->|proiectează| VIEW[Observație proprie]
+    accTitle: Când devine vizibilă o schimbare a sesiunii Android
+    accDescr: Controlerul pregătește o sesiune candidată. Proprietarul curent o salvează înainte de afișare. La redeschidere, sesiunea se reconstruiește din checkpoint.
+    COMMAND["Comanda jucătorului"]
+    CANDIDATE["Sesiune candidată"]
+    OWNER{"Poate scrie proprietarul?"}
+    KEEP["Checkpoint anterior"]
+    SAVE["Checkpoint salvat"]
+    VIEW["Masă actualizată"]
+    RESUME["Sesiune restaurată"]
+    COMMAND -->|pregătește| CANDIDATE
+    CANDIDATE -->|transmite| OWNER
+    OWNER -->|refuză| KEEP
+    OWNER -->|scrie| SAVE
+    SAVE -->|permite afișarea| VIEW
+    SAVE -->|reia| RESUME
 ```
 
 <details>
 <summary><strong>Legendă — Starea salvată și intrarea jucătorului</strong></summary>
 
-- Fișierul privat conține seed-ul și comenzile acceptate, necesare restaurării.
-- Politica primește numai observația permisă; în build-ul debug, aceeași proiecție poate fi citită de adaptorul de acceptanță.
-- Un fișier incompatibil este păstrat, fără resetare automată.
+- **Pregătire.** Controlerul aplică intrarea legală pe o sesiune candidată și păstrează sesiunea vizibilă până la salvare. În timpul unei operații sau la o comandă invalidă, sesiunea anterioară rămâne vizibilă. [Controler](src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+- **Salvare.** Repozitoriul verifică proprietarul și scrie checkpoint-ul privat prin înlocuire atomică. La eșec, checkpoint-ul anterior se păstrează. [Repozitoriu](src/main/java/ro/rentzlab/app/lifecycle/SessionRepository.java)
+- **Reluare.** La redeschidere, aplicația reia checkpoint-ul salvat. Acceptanța nativă verifică masa vizibilă și persistența pe APK-ul testat. [Acceptanța nativă](../../docs/rentz/adapters/ATF_Android.md#livrabile-și-limite)
 
 </details>
 

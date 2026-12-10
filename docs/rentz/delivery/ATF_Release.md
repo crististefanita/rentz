@@ -36,18 +36,28 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 
 Buildul de produs pornește numai după calificarea aceleiași surse prin probe offline și prin APK-ul separat de test. Verdictul de dinaintea buildului și revizuirea promovării folosesc dovezi diferite.
 
+<a id="rag-stage-decisions"></a>
+
 ```mermaid
 flowchart LR
-    accTitle: Deciziile înainte și după buildul de produs
-    accDescr: Regresia pe sursa fixată furnizează APK-ul separat de test și dovada nativă. RAG verifică porțile înaintea semnării, apoi confruntă și recipisa buildului înaintea revizuirii operatorului.
-    SOURCE["Snapshot fixat"] -->|rulează| OFFLINE["Regresie offline"]
-    OFFLINE -->|califică sursa| NATIVE["APK de test și probă nativă"]
-    NATIVE -->|aduce dovezile| PRE{"Prebuild admis?"}
-    PRE -->|nu| HOLD["Păstrează diagnosticul"]
-    PRE -->|da| BUILD["Build de produs semnat"]
-    BUILD -->|leagă recipisa| REVIEW{"Eligibil pentru revizuire?"}
-    REVIEW -->|nu| HOLD
-    REVIEW -->|da| HUMAN["Revizuire operator"]
+    accTitle: Ce admit cele două decizii RAG
+    accDescr: Regresia offline permite buildul de test. Execuția nativă și raportul ei completează dovezile înainte de semnarea produsului. A doua evaluare RAG adaugă pachetul semnat înaintea revizuirii operatorului.
+    SOURCE["Snapshot fixat"]
+    OFFLINE["Regresie offline"]
+    NATIVE["Dovadă nativă"]
+    PRE{"Semnare admisă?"}
+    HOLD["Diagnostic"]
+    BUILD["APK de produs semnat"]
+    REVIEW{"Revizuire admisă?"}
+    HUMAN["Revizuire operator"]
+    SOURCE -->|rulează| OFFLINE
+    OFFLINE -->|admite buildul de test| NATIVE
+    NATIVE -->|intră în primul RAG| PRE
+    PRE -->|raportează constatări| HOLD
+    PRE -->|admite semnarea| BUILD
+    BUILD -->|intră în al doilea RAG| REVIEW
+    REVIEW -->|raportează constatări| HOLD
+    REVIEW -->|admite revizuirea| HUMAN
 ```
 
 <details>
@@ -92,7 +102,7 @@ Citește `report/release-rag-report.json` din directorul nou de ieșire RAG și 
 | Revizuirea promovării | `releaseWorkflow.readyForMainPromotionReview=true` după ce trece și `release-build` pentru aceeași sursă. |
 | Confirmarea publicării | Citește recipisele de publicare, descărcare și README pentru amprenta APK-ului aprobat. Porțile lor pot fi încă `NOT_RUN` în raportul dinaintea publicării. |
 
-Lansatorul afișează verdictul agregat. O rulare dinaintea publicării poate afișa `RAG-BLOCKED` când etapa cerută este pregătită. Citește câmpul din `releaseWorkflow` și stările individuale din `gates` înainte de a continua. [Evaluatorul](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
+Raportul poate avea verdictul agregat `RAG-BLOCKED` când semnarea sau revizuirea promovării este eligibilă. Citește indicatorul din `releaseWorkflow` și porțile etapei respective. Publicarea cere fluxul separat al operatorului. [Evaluatorul](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
 
 - Lansează RAG pentru release din checkout-ul fixat în câmpul `source` al recipisei de componente. Folosește aceeași rădăcină de date înregistrată `rentz_back/.imp` pentru rulările originale și un director nou de ieșire pentru fiecare evaluare. [Reconcilierea editorială](../verification/ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) are propriile intrări.
 

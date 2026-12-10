@@ -45,8 +45,16 @@ flowchart LR
 | Android JVM, 8–9 dec. 2026 | Rularea Gradle izolată a consemnat 60 de cazuri în 9 suite. Selecții separate pe host au consemnat 50 de cazuri pentru lifecycle și persistență și 30 pentru realizări, profil și clasament. Selecțiile se pot suprapune. [Selecții pe host](ATF_Android.md#observed-android-evidence) |
 | Android 0.36.0, sursa `0d681b8` | Proba nativă a încheiat Rentz, Levate și Whist la patru locuri pe API 28. RAG a validat cele 101 tranziții auditate și raportul Extent original. [Manifestul curent](../../../release/0.36.0/release-validation.json) |
 | Android 0.35.0, sursa `f75a6c3` | Manifestul publicat consemnează acceptanța nativă pentru Rentz, Levate și Whist la patru locuri pe API 28 și 101 tranziții auditate. [Manifestul publicat](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) · [Originale și SHA-256](#native-original-recovery) |
-| Web local, 9 dec. 2026, revizia `3a1202bcc26cd2dbcbc1` | Verificările păstrate pentru pachet cuprind 56 de mâini complete cu levate, 96 de cazuri Chromium pentru meniu și istoric și 19 profiluri pentru acțiunile din scor. [Rezultatele buildului local](../../../atf-ui-browser/README.md#observed-web-evidence) |
-| Pages public, 9 dec. 2026, revizia `d39c652476e5f0d2e199` | Publicarea a livrat 25 de intrări în manifest. Mâna salvată de Levate la patru locuri s-a redeschis după reîncărcare la 2/32. [Publicare](https://github.com/crististefanita/rentz/actions/runs/48189677266) · [Rezultatul reluării](../../../atf-ui-browser/README.md#observed-web-evidence) |
+
+<a id="web-evidence-records"></a>
+
+### Dovezi Web consemnate
+
+| Dovadă | Ce s-a consemnat și cum se verifică |
+| --- | --- |
+| Web local, 9 dec. 2026, revizia `3a1202bcc26cd2dbcbc1` | Rularea a consemnat 10.173 de comparații JVM, 51 de cazuri de viewport și 875 de comparații ale motorului compilat în suite distincte. Logul de build separă redarea, colectarea măsurată, cele 56 de mâini complete cu levate, 96 de cazuri Chromium pentru meniu și istoric și 19 profiluri de scor. [Protocol de build](../../../atf-ui-browser/README.md#compilare-și-verificări-locale) |
+| Pages public, 9 dec. 2026, revizia `d39c652476e5f0d2e199` | Publicare din `cfa0f1f` și o observație de disponibilitate cu HTTP 200 și 25 de intrări în manifest. [Workflow GitHub Pages](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
+| Reluare publică, 9 dec. 2026 | O partidă de Levate la patru locuri s-a redeschis după reîncărcare la mâna 2/32, cu aceeași mână proprie, aceleași cărți jucate și aceleași totaluri. [Protocol de acceptanță în browser](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) |
 
 ### Localizarea originalelor
 

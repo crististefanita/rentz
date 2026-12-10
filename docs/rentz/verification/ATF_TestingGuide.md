@@ -51,15 +51,17 @@ $cases = @(
 ```mermaid
 stateDiagram-v2
     direction LR
-    accTitle: Ce dovedește recipisa unei selecții JVM
-    accDescr: Lansatorul rulează Maven din arhiva commitului, verifică XML-ul Surefire original și consemnează dovezile în recipisă.
+    accTitle: Cum ajunge o selecție JVM la recipisă
+    accDescr: Lansatorul rulează Maven din sursa fixată. O recipisă PASS cere selecția așteptată și XML-ul original corespunzător. O încercare eșuată își păstrează recipisa de diagnostic dacă directorul de dovezi a fost creat.
     state "Sursă fixată" as GIT
-    state "Rulare Maven" as MAVEN
-    state "XML verificat" as XML
-    state "Recipisă JVM" as RECEIPT
-    GIT --> MAVEN: pregătește și rulează
-    MAVEN --> XML: verifică originalele
-    XML --> RECEIPT: consemnează rezultatul
+    state "Selecție Maven" as MAVEN
+    state "Verifică rezultate" as CHECK
+    state "Recipisă PASS" as PASS
+    state "Recipisă FAIL" as FAIL
+    GIT --> MAVEN: rulează snapshot-ul
+    MAVEN --> CHECK: citește codul și XML-ul
+    CHECK --> PASS: trec verificările
+    CHECK --> FAIL: rulare sau dovadă invalidă
 ```
 
 <details>
@@ -68,9 +70,10 @@ stateDiagram-v2
 - **Commit fixat.** Câmpurile `sourceCommit`, `sourceTree` și `sourceArchiveSha256` identifică sursa din Git folosită de Maven.
 - **XML Surefire.** Lansatorul confruntă ID-ul rulării, commitul și selectorul cu valorile din XML. Pentru `PASS` țintit, fiecare selector declarat trebuie să fi rulat, iar toate cazurile observate trebuie să aparțină selecției și să fi trecut.
 - **Recipisă JVM.** În `evidence/result.json` găsești `kind: jvm-selection`, `runId`, verdictul și amprentele jurnalului, ale XML-urilor și ale eventualelor rapoarte HTML emise.
+- **Eșec.** O rulare inițializată scrie o recipisă `FAIL` cu diagnosticul și originalele păstrate. O cerere inițială invalidă se poate opri înainte de crearea directorului de dovezi.
 
 </details>
 
 Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
 
-Workflow-ul `quick` verifică populația declarată și încarcă `evidence/`. La pull request folosește SHA-ul commitului din workflow, iar la declanșarea manuală primește SHA-ul complet pe care îl indici.
+[Workflow-ul quick](../../../.github/workflows/rentz-jvm-qualification.yml) încarcă `rentz-jvm-evidence` din directorul `evidence/` al rulării. Citește împreună `result.json`, `maven.log` și XML-urile din `junit/` pentru SHA-ul exact al sursei.

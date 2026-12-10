@@ -43,7 +43,7 @@ flowchart LR
 | Identitate și reluare | Locul este identitatea, iar numele este eticheta lui. Compară mâna, delta și totalul înainte și după restaurarea unui jurnal determinist. |
 | Ultima coloană și gesturi | Verifică limitele complete ale ultimului grup, inclusiv valorile numerice. Folosește coordonatele logice din ierarhie. Pe API 28, PNG-ul poate păstra dimensiunile fizice după ce WindowManager micșorează fereastra logică. |
 
-[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) acoperă măsurarea rândurilor și ferestrei. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) acoperă valorile confirmate și egalitățile restaurate. Recipisa păstrată a rulării Gradle filtrate consemnează 13 cazuri trecute în `RentzScoreContentTest`. [Rezultate Android păstrate](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
+[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) acoperă măsurarea rândurilor și ferestrei. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) acoperă valorile confirmate și egalitățile restaurate. [RentzScoreContentTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) verifică valorile proiectate în scor. [Rezultate Android păstrate](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 ## Contribuții și locuri
 

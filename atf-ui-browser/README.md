@@ -4,17 +4,20 @@
 
 GitHub Pages rulează Rentz într-un worker local. Shell-ul comun trimite acțiuni legate de revizie, iar adaptorul întoarce o proiecție publică și o înregistrare locală separată pentru persistență.
 
-[Indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence) · [Rezultatele păstrate pentru Web local și Pages](#observed-web-evidence)
+[Indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence) · [Alegerea dovezii Web](#observed-web-evidence)
 
 ```mermaid
 flowchart LR
     accTitle: Procesarea locală a comenzii cu revizie
-    accDescr: Shell-ul transmite cererea worker-ului. Sesiunea comună refuză reviziile depășite, iar comenzile admise trec prin motorul Rentz folosit și de Android.
+    accDescr: Workerul verifică revizia comenzii și apelează motorul. Cadrul vizibil și checkpoint-ul privat merg la consumatori diferiți.
     UI["Acțiune și revizie din shell"] -->|trimite cu ID-ul cererii| WORK["Worker și RentzPage"]
     WORK -->|apelează BrowserSession| CURRENT{"Revizie actuală?"}
     CURRENT -->|nu| STALE["409 și recitirea stării"]
     CURRENT -->|da| ENGINE["GameSession"]
-    ENGINE -->|proiectează rezultatul| RESULT["Cadru public și checkpoint local"]
+    ENGINE -->|oferă starea| REPLY["Răspuns worker"]
+    REPLY -->|proiectează| RESULT["Cadru vizibil"]
+    REPLY -->|returnează| CHECKPOINT["Checkpoint privat"]
+    CHECKPOINT -->|salvează| PROFILE["Profil local"]
 ```
 
 <details>
@@ -22,7 +25,7 @@ flowchart LR
 
 - **Transport** — `localTransport` asociază răspunsul worker-ului cu ID-ul cererii. Când Web Locks este disponibil, îl folosește pentru cheia profilului local.
 - **Comandă** — `BrowserSession` verifică revizia pentru modificări. Shell-ul recitește starea la `409` sau `500` și raportează o intrare invalidă la `400`.
-- **Proiecție** — shell-ul primește mâna jucătorului și observațiile publice. Jurnalul privat este un câmp separat al răspunsului worker-ului, folosit pentru persistența locală.
+- **Proiecție.** Pagina salvează checkpoint-ul privat prin transportul local. Cadrul vizibil cuprinde mâna jucătorului și observațiile publice.
 
 </details>
 
@@ -223,7 +226,7 @@ flowchart LR
 
 </details>
 
-Logul Pages păstrat pentru `3a1202bcc26cd2dbcbc1` consemnează 16 cazuri de redare, 24 de cazuri de colectare măsurată, 56 de mâini complete cu levate și 356 de colectări. Mai consemnează două verificări ale răspunsurilor de transport, 96 de cazuri Chromium pentru meniu și istoric și 19 profiluri pentru acțiunile din scor. Cifrele descriu buildul local. [Builderul Pages](Build-RentzPages.ps1) · [Rezultate păstrate](#observed-web-evidence)
+[Builderul Pages](Build-RentzPages.ps1) · [Alegerea dovezii Web](#observed-web-evidence)
 
 ### Acceptanța WEB prin browser MCP
 
@@ -289,7 +292,7 @@ $local = Join-Path $env:RENTZ_WORK_ROOT 'browser-local'
 
 <a id="observed-web-evidence"></a>
 
-## Rezultate WEB păstrate
+## Dovezi pentru afirmațiile despre Web
 
 Controalele motorului compilat și din Chromium, recipisa resurselor publicate și reluarea publică răspund unor întrebări diferite. Alege dovada potrivită afirmației.
 
@@ -311,11 +314,7 @@ flowchart LR
 
 </details>
 
-| Dovadă consemnată | Rezultat | Domeniu |
-|---|---|---|
-| Build local din sursa live, 9 dec. 2026 | Revizia `3a1202bcc26cd2dbcbc1`, 10.173 de comparații JVM, 51 de cazuri de viewport, 875 de comparații ale motorului compilat | Adaptor și pachet compilat, inclusiv 56 de mâini de levate încheiate, 96 de cazuri Chromium pentru meniu și istoric și 19 profile pentru acțiunile de scor. Numărătorile aparțin unor suite distincte. |
-| Publicare Pages, 9 dec. 2026 | Revizia `d39c652476e5f0d2e199` cu 25 de intrări în manifest și HTTP 200 | Pachet publicat din commitul `cfa0f1f`. [Workflow GitHub Pages](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
-| Reluare publică, 9 dec. 2026 | Mâna 2/32, Levate, aceeași mână proprie, aceleași cărți depuse și totaluri | O partidă existentă la patru locuri, redeschisă prin UI-ul public înainte și după reîncărcare. |
+[Rezultatele Web consemnate și căile către originale](../docs/rentz/adapters/README.md#web-evidence-records)
 
 ## Surse
 

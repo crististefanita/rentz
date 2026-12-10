@@ -86,6 +86,8 @@ Pentru migrarea în loc, indicați chiar registrul v1 existent. Păstrați refer
 
 Comenzile pornesc din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, cache-uri pregătite și SDK pentru Android JVM. Un selector gol ori fără țintă, XML lipsă, suite goale și skip-uri refuză calificarea; HTML-ul narativ nu înlocuiește inventarul probelor.
 
+Pentru o rulare JVM țintită, folosește [recipisa selecției](../docs/rentz/verification/ATF_TestingGuide.md#focused-selection-receipt). Pentru o colecție înregistrată, folosește [contractul dovezilor de componentă](../docs/rentz/verification/ATF_Components.md#execuție) ca să confrunți XML-ul, raportul original și recipisa rulării.
+
 ## Accesul la dependențe
 
 Componentele și arena rezervă exclusiv cache-ul Maven comun pe durata utilizării. Bootstrap-ul nu poate rescrie JAR-uri încă deschise de un proces Java; concurența este refuzată înaintea execuției, iar rezervarea se eliberează și la eroare.
