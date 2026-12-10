@@ -201,7 +201,7 @@ Acceptanța de release compară dreptunghiurile mesei de patru locuri înainte �
 Android afișează fiecare actor automat înaintea întârzierii de 550 ms. Logul APK-ului izolat leagă cadrul, pornirea turei și revizia salvată.
 
 - Cadrul sosirii păstrează totalurile anterioare și arată timp de 1,8 s de la prima randare câștigătorul și numărul cărților neplasate. Tabla terminală păstrează cărțile depuse și sloturile libere, iar indicele lizibil se oprește la următoarea carte suprapusă.
-- Mâna confirmată deschide pagina de scor. Butonul Mâna următoare folosește același stil principal ca Începe partida din configurare. Revenirea la masă păstrează revizia și butonul compact de cel mult 220 dp.
+- Mâna confirmată deschide pagina de scor. Butonul Mâna următoare folosește același buton principal ca Începe partida din configurare. Apare după sumar și înainte de Detalii de punctaj, astfel încât încape întreg pe profilul compact calificat. Revenirea la masă păstrează revizia și butonul compact de cel mult 220 dp.
 
 [Ciclul de viață](../game/ATF_Lifecycle.md) · [Proba Android](ATF_Android.md#livrabile-și-limite) · [Admiterea redării WEB](../../../atf-ui-browser/README.md#rentz-playback)
 

@@ -32,16 +32,16 @@ public final class RentzHandScoreScreen {
         content.addView(new RentzSettlementTable(views.activity(), row, names, copy), views.matchWrap());
         views.addText(content, RentzScoreContent.legend(copy), 12, ScreenViews.PINE, false, 6, 8);
         page.addView(content, views.matchWrap());
+        if (next != null) {
+            views.addButton(page, copy.text("Next hand", "Mâna următoare"),
+                    "hand-score-next", canContinue, next, true);
+        }
         var details = views.scoreActionButton(copy.text("Scoring details", "Detalii de punctaj"),
                 "hand-score-details", true, () -> new AlertDialog.Builder(views.activity())
                         .setTitle(copy.text("Scoring details", "Detalii de punctaj"))
                         .setView(new RentzHandDetails(views.activity(), row, names, copy, null, standings))
                         .setPositiveButton(copy.text("Close", "Închide"), null).show(), false);
         page.addView(details, views.matchWrap());
-        if (next != null) {
-            views.addButton(page, copy.text("Next hand", "Mâna următoare"),
-                    "hand-score-next", canContinue, next, true);
-        }
         var actions = new LinearLayout(views.activity());
         actions.setOrientation(LinearLayout.VERTICAL);
         addAction(actions, copy.history(), history);

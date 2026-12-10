@@ -23,14 +23,14 @@
       "criterion": "Reject producer, receipt, source inventory and per-file SHA-256 mismatches; execute from the offline quick collection without emulator. Require the exact Android and Browser inventory of the current pinned packages."
     },
     {
-      "proof": "Android JVM XML and the isolated red check against the published continuation adapter.",
-      "reason": "Derive score action sizes from the shared Whist typography roles instead of local guessed values.",
+      "proof": "Android JVM XML and the native comparison at 720x1280 with font scale 1.5.",
+      "reason": "Keep the shared primary action visible on the compact score page before secondary links.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzSharedPresentationTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Card Table Android-WEB parity",
-      "sha256": "e70185babe4c002e3d9d533b5aa3797d9dc008f3355d64d05b048f2eff1fb577",
-      "criterion": "The shared roles remain readable across font scales. Setup and the score continuation call the same ScreenViews primary button overload."
+      "sha256": "f1bc21b63ce180c9f86e5f9dc259467b6c32c85bb840d1906ebef3578a766ac9",
+      "criterion": "Setup and score use the same primary button overload, and continuation precedes scoring details."
     },
     {
       "proof": "Surefire results and the Rentz documentation organization Extent.",
