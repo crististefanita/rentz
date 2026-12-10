@@ -54,8 +54,10 @@ public final class RentzSharedPresentationTest {
 
         audit.equal("Setup uses the shared primary button with default metrics", true,
                 Pattern.compile(startBinding, Pattern.DOTALL).matcher(setup).find());
-        audit.equal("Continuation uses the same primary button with default metrics", true,
-                Pattern.compile(continuationBinding).matcher(score).find());
+        var continuation = Pattern.compile(continuationBinding).matcher(score);
+        audit.equal("Continuation uses the same primary button with default metrics", true, continuation.find());
+        int details = score.indexOf("page.addView(details, views.matchWrap());", continuation.end());
+        audit.equal("Primary score action comes before the secondary details row", true, details >= 0);
     }
 
     @Test public void everyTrickUsesTheUnchangedSharedFaceAndTheMeasuredCenter() {
