@@ -43,7 +43,7 @@ flowchart LR
 | Evidence | What it supports |
 | --- | --- |
 | Android JVM, 8–9 Dec 2026 | The isolated Gradle run recorded 60 cases in 9 suites. Separate host selections recorded 50 lifecycle and persistence cases and 30 achievements, profile and ranking cases. The populations may overlap. [Host selections](ATF_Android.md#observed-android-evidence) |
-| Android 0.36.0, source `0d681b8` | The native run completed Rentz, Tricks and Whist at four seats on API 28. RAG accepted the 101 audited transitions and the original Extent. [Current manifest](../../../release/0.36.0/release-validation.json) |
+| Android 0.36.0, source `0d681b8` | The native run completed Rentz, Tricks and Whist at four seats on API 28. RAG accepted the 101 audited transitions and the original Extent. [Edition manifest](https://github.com/crististefanita/rentz/blob/bdbc483dd7e7b7d4ee34ad6c1b7b10b6cbc08dfa/release/0.36.0/release-validation.json) |
 | Android 0.35.0, source `f75a6c3` | The published manifest records native acceptance for Rentz, Tricks and Whist at four seats on API 28 and 101 audited transitions. [Published manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) · [Originals and SHA-256](#native-original-recovery) |
 
 <a id="web-evidence-records"></a>
