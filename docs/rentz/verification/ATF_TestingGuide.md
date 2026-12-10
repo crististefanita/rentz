@@ -78,7 +78,24 @@ The launcher uses a per-run Maven cache by default. To run offline, pass `-Offli
 
 ### Android impact in hosted Quick
 
-For a pull request, compare its base SHA with the tested merge commit. For dispatch, supply the tested commit as source and a verified ancestor as base. An unavailable or unverified ancestor runs the full Android JVM suite. Changes to Android sources, core, dependencies or the Quick launcher run the suite. A diff limited to Markdown or unrelated inputs records SKIPPED.
+- Pull request. Compare the PR base SHA with the tested merge commit.
+- Manual run. Supply the tested source SHA and a verified ancestor.
+- Android inputs include app and core sources, Gradle and dependency files, plus the Quick launcher and workflow. Markdown changes are editorial.
+
+```mermaid
+flowchart LR
+    accTitle: Android component choice in Quick
+    accDescr: Quick compares two commits. Android input changes and an unknown comparison run the suite. A confirmed unaffected diff retains a skip receipt.
+    SOURCE["Source SHA and base SHA"] --> BASE{"Verified ancestor?"}
+    BASE -->|yes| DIFF{"Android inputs changed?"}
+    BASE -->|unknown| JVM["Run Android JVM"]
+    DIFF -->|yes| JVM
+    DIFF -->|no| SKIP["SKIPPED receipt"]
+    JVM --> REPORT["JUnit XML and Gradle log"]
+    JVM --> COVERAGE["JaCoCo XML and HTML"]
+    REPORT --> RECEIPT["Result and file hashes"]
+    COVERAGE --> RECEIPT
+```
 
 | Artifact | Verify together |
 | --- | --- |
