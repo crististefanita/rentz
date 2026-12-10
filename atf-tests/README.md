@@ -88,6 +88,8 @@ The [Rentz testing strategy](../docs/rentz/verification/ATF_TestingStrategy.md) 
 
 Run these commands from the project root in PowerShell 7 with JDK 21, Maven and prepared caches. Android JVM checks also require the Android SDK. The XML inventory identifies the executions behind the narrative HTML, and qualification rejects empty or unmatched selectors, missing XML, empty suites and skipped cases.
 
+For a focused JVM run, use the [selection receipt](../docs/rentz/verification/ATF_TestingGuide.md#focused-selection-receipt). For a registered collection, use the [component evidence contract](../docs/rentz/verification/ATF_Components.md#execuție) to reconcile the XML, original report and run receipt.
+
 ## Dependency access
 
 Components and the arena hold an exclusive lease on the shared Maven cache while using it. The launcher refuses concurrent access before execution. It releases the lease on failure so a later bootstrap can safely write JARs.

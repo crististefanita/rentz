@@ -4,17 +4,20 @@
 
 GitHub Pages runs Rentz in a local worker. The shared shell sends revision-bound actions; the adapter returns a public projection and a separate local persistence record.
 
-[Adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence) · [Retained local and Pages results](#observed-web-evidence)
+[Adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence) · [Choose Web evidence](#observed-web-evidence)
 
 ```mermaid
 flowchart LR
     accTitle: Processing a revision-bound page command locally
-    accDescr: The shell sends an action to the worker. The shared session rejects stale revisions, and accepted commands run through the same Rentz engine used by Android.
+    accDescr: The worker checks the command revision and runs the engine. The visible frame and the private checkpoint have separate consumers.
     UI["Shell action and revision"] -->|posts with request ID| WORK["Worker and RentzPage"]
     WORK -->|calls BrowserSession| CURRENT{"Revision current?"}
     CURRENT -->|no| STALE["409 and state refresh"]
     CURRENT -->|yes| ENGINE["GameSession"]
-    ENGINE -->|projects outcome| RESULT["Public frame and local checkpoint"]
+    ENGINE -->|supplies state| REPLY["Worker reply"]
+    REPLY -->|projects| RESULT["Public frame"]
+    REPLY -->|returns| CHECKPOINT["Private checkpoint"]
+    CHECKPOINT -->|stores| PROFILE["Local profile"]
 ```
 
 <details>
@@ -22,7 +25,7 @@ flowchart LR
 
 - **Transport** — `localTransport` correlates worker replies by request ID. It uses Web Locks for the local profile key when available.
 - **Command** — `BrowserSession` checks the revision for mutations. The shell asks for fresh state on `409` or `500`, and reports invalid input on `400`.
-- **Projection** — the shell receives the human hand and public observations. The private command journal is a separate worker field used for local persistence.
+- **Projection.** The page stores the private checkpoint through its local transport. The visible frame contains the human hand and public observations.
 
 </details>
 
@@ -225,7 +228,7 @@ flowchart LR
 
 </details>
 
-The retained Pages log for `3a1202bcc26cd2dbcbc1` recorded 16 playback cases, 24 measured collection cases, 56 complete trick hands and 356 collections. It also recorded two transport reply checks, 96 Chromium menu and history cases, and 19 score-action profiles. These counts describe the local build. [Pages builder](Build-RentzPages.ps1) · [Retained results](#observed-web-evidence)
+[Pages builder](Build-RentzPages.ps1) · [Choosing Web evidence](#observed-web-evidence)
 
 <a id="acceptanța-web-prin-browser-mcp"></a>
 
@@ -293,7 +296,7 @@ The [main README](../README.md) links to the public game. Keep anonymous checks 
 
 <a id="observed-web-evidence"></a>
 
-## Retained Web results
+## Evidence for browser claims
 
 The build's compiled-engine and Chromium checks, the deployed asset receipt and a public restart answer different questions. Select the evidence by the claim being made.
 
@@ -315,11 +318,7 @@ flowchart LR
 
 </details>
 
-| Recorded evidence | Result | Scope |
-|---|---|---|
-| Live-source local build, 9 Dec 2026 | Revision `3a1202bcc26cd2dbcbc1`, 10,173 JVM comparisons, 51 viewport cases, 875 compiled-engine comparisons | Compiled adapter and package checks, including 56 completed trick hands, 96 Chromium menu/history cases and 19 score-action profiles. Counts belong to separate suites. |
-| Public Pages deployment, 9 Dec 2026 | Revision `d39c652476e5f0d2e199` with 25 manifest entries and HTTP 200 | Published package from commit `cfa0f1f`. [GitHub Pages workflow](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
-| Public saved-game resume, 9 Dec 2026 | Hand 2/32, Tricks, same own hand, played cards and running totals | One existing four-seat game reopened through the public UI before and after reload. |
+[Recorded Web results and original artifact locations](../docs/rentz/adapters/README.md#web-evidence-records)
 
 ## Sources
 

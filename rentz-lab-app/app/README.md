@@ -44,22 +44,29 @@ The [lifecycle contract](../../docs/rentz/game/ATF_Lifecycle.md) explains checkp
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Saved state and player input
-    accDescr: The engine confirms commands. The private file supports replay, while the player receives a view built from the permitted state.
-    UI[Native control] -->|sends| COMMAND[Command]
-    COMMAND -->|validates| CORE[Rentz engine]
-    CORE -->|confirms| LOG[Private log]
-    LOG -->|atomically replaces| FILE[Internal file]
-    FILE -->|replays at startup| CORE
-    CORE -->|projects| VIEW[Player observation]
+    accTitle: What makes an Android session change visible
+    accDescr: The controller prepares a candidate. The current repository owner must commit it before the table can expose the new session. The checkpoint restores the session on open.
+    COMMAND["Player command"]
+    CANDIDATE["Candidate session"]
+    OWNER{"Can the owner commit?"}
+    KEEP["Prior checkpoint"]
+    SAVE["Session checkpoint"]
+    VIEW["Updated table"]
+    RESUME["Restored session"]
+    COMMAND -->|prepares| CANDIDATE
+    CANDIDATE -->|submits| OWNER
+    OWNER -->|refuses| KEEP
+    OWNER -->|writes| SAVE
+    SAVE -->|admits view| VIEW
+    SAVE -->|replays| RESUME
 ```
 
 <details>
 <summary><strong>Legend — Saved state and player input</strong></summary>
 
-- The private file contains the seed and accepted commands required to restore the game.
-- The policy receives only the permitted observation. In a debug build, the acceptance adapter can read the same projection.
-- An incompatible file is retained for diagnosis. Restoration stops before any reset.
+- **Prepare.** The controller applies legal input to a candidate and keeps the visible session until it commits. Busy or invalid input leaves the prior session in place. [Controller](src/main/java/ro/rentzlab/app/lifecycle/SessionController.java)
+- **Commit.** The repository checks ownership and writes the private checkpoint through atomic replacement. Failure preserves the prior checkpoint. [Repository](src/main/java/ro/rentzlab/app/lifecycle/SessionRepository.java)
+- **Resume.** Opening the app replays the saved checkpoint. The device acceptance checks the visible table and persistence on the tested APK. [Native acceptance](../../docs/rentz/adapters/ATF_Android.md#livrabile-și-limite)
 
 </details>
 

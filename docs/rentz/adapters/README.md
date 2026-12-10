@@ -45,8 +45,16 @@ flowchart LR
 | Android JVM, 8–9 Dec 2026 | The isolated Gradle run recorded 60 cases in 9 suites. Separate host selections recorded 50 lifecycle and persistence cases and 30 achievements, profile and ranking cases. The populations may overlap. [Host selections](ATF_Android.md#observed-android-evidence) |
 | Android 0.36.0, source `0d681b8` | The native run completed Rentz, Tricks and Whist at four seats on API 28. RAG accepted the 101 audited transitions and the original Extent. [Current manifest](../../../release/0.36.0/release-validation.json) |
 | Android 0.35.0, source `f75a6c3` | The published manifest records native acceptance for Rentz, Tricks and Whist at four seats on API 28 and 101 audited transitions. [Published manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) · [Originals and SHA-256](#native-original-recovery) |
-| Local Web, 9 Dec 2026, revision `3a1202bcc26cd2dbcbc1` | The retained package checks include 56 completed trick hands, 96 Chromium menu and history cases, and 19 score-action profiles. [Local build results](../../../atf-ui-browser/README.md#observed-web-evidence) |
-| Public Pages, 9 Dec 2026, revision `d39c652476e5f0d2e199` | The deployment delivered 25 manifest entries. The saved four-seat Tricks hand reopened after reload at 2/32. [Deployment](https://github.com/crististefanita/rentz/actions/runs/48189677266) · [Resume result](../../../atf-ui-browser/README.md#observed-web-evidence) |
+
+<a id="web-evidence-records"></a>
+
+### Recorded Web evidence
+
+| Evidence | Recorded scope and verification route |
+| --- | --- |
+| Local Web, 9 Dec 2026, revision `3a1202bcc26cd2dbcbc1` | This run recorded 10,173 JVM comparisons, 51 viewport cases and 875 compiled-engine comparisons in separate suites. Use the build log to distinguish playback, measured collection, 56 complete trick hands, 96 Chromium menu/history cases and 19 score-action profiles. [Build protocol](../../../atf-ui-browser/README.md#compilare-și-verificări-locale) |
+| Public Pages, 9 Dec 2026, revision `d39c652476e5f0d2e199` | Deployment from `cfa0f1f` and an availability observation of HTTP 200 with 25 manifest entries. [GitHub Pages workflow](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
+| Public resume, 9 Dec 2026 | One four-seat Tricks game reopened at hand 2/32 after reload, with the same own hand, played cards and running totals. [Browser acceptance protocol](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) |
 
 ### Locate the originals
 

@@ -51,15 +51,17 @@ $cases = @(
 ```mermaid
 stateDiagram-v2
     direction LR
-    accTitle: What a focused JVM receipt proves
-    accDescr: The launcher runs Maven from an archived commit, checks the original Surefire XML and records its evidence in the receipt.
-    state "Source pinned" as GIT
-    state "Maven run" as MAVEN
-    state "XML checked" as XML
-    state "JVM receipt" as RECEIPT
-    GIT --> MAVEN: stage and run
-    MAVEN --> XML: check originals
-    XML --> RECEIPT: record result
+    accTitle: How a focused JVM run earns its receipt
+    accDescr: The launcher runs Maven from a pinned source. A passing receipt requires the expected selection and matching original XML. A failed attempt retains a diagnostic receipt once the evidence directory exists.
+    state "Pinned source" as GIT
+    state "Maven selection" as MAVEN
+    state "Check results" as CHECK
+    state "PASS receipt" as PASS
+    state "FAIL receipt" as FAIL
+    GIT --> MAVEN: runs snapshot
+    MAVEN --> CHECK: read exit and XML
+    CHECK --> PASS: all checks pass
+    CHECK --> FAIL: run or proof fails
 ```
 
 <details>
@@ -68,9 +70,10 @@ stateDiagram-v2
 - **Pinned commit.** `sourceCommit`, `sourceTree` and `sourceArchiveSha256` identify the Git snapshot used by Maven.
 - **Surefire XML.** The launcher checks the run stamp, commit and selector against the XML. Focused `PASS` requires evidence that every declared selector ran and that all observed cases belong to the selection and passed.
 - **JVM receipt.** `evidence/result.json` records `kind: jvm-selection`, `runId`, the result and file hashes for the log, XML and any HTML reports emitted.
+- **Failure.** An initialized run writes a `FAIL` receipt with the diagnostic and any retained originals. An invalid preflight request can stop before the evidence directory is created.
 
 </details>
 
 The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
 
-The `quick` workflow checks the registered population and uploads `evidence/`. The pull request trigger uses the workflow's commit SHA, and manual dispatch takes the full SHA you provide.
+The [quick workflow](../../../.github/workflows/rentz-jvm-qualification.yml) uploads `rentz-jvm-evidence` from the run’s `evidence/` directory. Read `result.json`, `maven.log` and the XML in `junit/` together for the exact source SHA.

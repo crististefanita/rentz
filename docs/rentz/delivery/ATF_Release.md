@@ -38,18 +38,28 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 
 The product build starts only after offline checks and the separate test APK qualify the same source. The prebuild verdict and promotion review use different evidence.
 
+<a id="rag-stage-decisions"></a>
+
 ```mermaid
 flowchart LR
-    accTitle: Decisions before and after the product build
-    accDescr: Regression on the pinned source supplies the separate test APK and native evidence. RAG checks the gates before signing and adds the build receipt before operator review.
-    SOURCE["Pinned snapshot"] -->|runs| OFFLINE["Offline regression"]
-    OFFLINE -->|qualifies source| NATIVE["Test APK and native run"]
-    NATIVE -->|supplies evidence| PRE{"Prebuild admitted?"}
-    PRE -->|no| HOLD["Retain diagnosis"]
-    PRE -->|yes| BUILD["Signed product build"]
-    BUILD -->|binds receipt| REVIEW{"Eligible for review?"}
-    REVIEW -->|no| HOLD
-    REVIEW -->|yes| HUMAN["Operator review"]
+    accTitle: What the two RAG decisions admit
+    accDescr: Offline regression admits the test build. Native execution and its report extend that evidence before product signing. A second RAG evaluation adds the signed package before operator review.
+    SOURCE["Pinned snapshot"]
+    OFFLINE["Offline regression"]
+    NATIVE["Native proof"]
+    PRE{"Signing allowed?"}
+    HOLD["Investigate"]
+    BUILD["Signed product APK"]
+    REVIEW{"Review allowed?"}
+    HUMAN["Operator review"]
+    SOURCE -->|runs| OFFLINE
+    OFFLINE -->|admits test build| NATIVE
+    NATIVE -->|feeds first RAG| PRE
+    PRE -->|returns findings| HOLD
+    PRE -->|admits signing| BUILD
+    BUILD -->|feeds second RAG| REVIEW
+    REVIEW -->|returns findings| HOLD
+    REVIEW -->|admits review| HUMAN
 ```
 
 <details>
@@ -96,7 +106,7 @@ Read `report/release-rag-report.json` in the fresh RAG output directory. Review 
 | Review promotion | `releaseWorkflow.readyForMainPromotionReview=true` after `release-build` also passes for the same source. |
 | Verify publication | Read the publication, download and README receipts for the approved APK digest. Their gates can still be `NOT_RUN` in the pre-publication report. |
 
-The launcher prints the aggregate result. A pre-publication run can print `RAG-BLOCKED` while the requested stage is ready. Read its `releaseWorkflow` flag and individual `gates` before proceeding. [Evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
+The report can have an aggregate `RAG-BLOCKED` while signing or promotion review is eligible. Read the corresponding `releaseWorkflow` flag and the individual gates for that stage. Publication requires the separate operator workflow. [Evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java)
 
 - Invoke release RAG from the pinned checkout recorded as `source` in the component receipt. Use the same registered `rentz_back/.imp` data root for the original runs and a fresh output directory for each evaluation. The [editorial reconciliation](../verification/ATF_Qualification.md#reconcilierea-unei-revizii-editoriale) path has its own inputs.
 

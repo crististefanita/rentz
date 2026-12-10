@@ -43,7 +43,7 @@ flowchart LR
 | Identity and replay | Use the seat as identity and the name as its label. With a deterministic journal, compare the hand, delta and total before and after restore. |
 | Last column and gesture | Check the full bounds of the last group, including the numeric values. Use logical hierarchy coordinates. On API 28 the PNG can retain its physical dimensions after WindowManager reduces the logical window. |
 
-[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) covers row and viewport measurement. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) covers confirmed values and restored ties. The retained filtered Gradle receipt records 13 passing `RentzScoreContentTest` cases. [Retained Android results](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
+[HistoryGridMetricsTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/HistoryGridMetricsTest.java) covers row and viewport measurement. [RentzHistoryReplayTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzHistoryReplayTest.java) covers confirmed values and restored ties. [RentzScoreContentTest](../../../../../../../test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) checks the projected score values. [Retained Android results](../../../../../../../../../../docs/rentz/adapters/ATF_Android.md#observed-android-evidence)
 
 ## Contributions and places
 
