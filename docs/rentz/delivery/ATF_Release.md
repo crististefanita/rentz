@@ -26,8 +26,14 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 
 ## Versiunea candidatului și staging
 
+| Schimbare | Exemplu de la 0.36.0 | Regula catalogului |
+| --- | --- | --- |
+| Întreținere compatibilă | 0.36.1 | Păstrează majorul și minorul. Crește patch-ul cu unu. |
+| Linie nouă de livrare | 0.37.0 | Păstrează majorul, avansează minorul și pune patch-ul la zero. Minorii nepublicați pot fi omiși. |
+| Ruptură de compatibilitate | 1.0.0 | Crește majorul cu unu și pune minorul și patch-ul la zero. |
+
 - `release/index.json` separă `currentVersion` de `candidate.version` și `candidate.versionCode`; pregătirea candidatului nu schimbă linkul produsului.
-- O schimbare care cere release, inclusiv o refactorizare, avansează minorul. Catalogul permite omiterea minorilor care nu au fost publicați. O ruptură de compatibilitate justifică următorul major. `versionCode` crește și corespunde valorilor Gradle.
+- Alege următoarea versiune din tabel. `versionCode` crește și corespunde valorilor Gradle.
 - Candidatele și rezultatele se pregătesc în workspace-ul Rentz alocat, în afara checkout-ului. Rapoartele și APK-urile rămân sub rădăcina de date configurată prin `RENTZ_DATA_ROOT`, niciodată în TEMP arbitrar.
 - Runner-ele folosesc workspace-uri externe înregistrate `components-<id>`, cu descriptor pentru proprietar, tip, ID și `sourceRoot`; RAG acceptă stagingul Android JVM numai când toate valorile corespund politicii și candidatului fixat.
 - Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.

@@ -76,4 +76,11 @@ stateDiagram-v2
 
 Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
 
-[Workflow-ul quick](../../../.github/workflows/rentz-jvm-qualification.yml) încarcă `rentz-jvm-evidence` din directorul `evidence/` al rulării. Citește împreună `result.json`, `maven.log` și XML-urile din `junit/` pentru SHA-ul exact al sursei.
+### Impactul Android în Quick CI
+
+Pentru un pull request, compară SHA-ul de bază cu commitul de integrare testat. Pentru o rulare manuală, indică SHA-ul testat și un strămoș verificabil. Dacă baza lipsește ori nu poate fi verificată, rulează întreaga suită Android JVM. Schimbările din sursa Android, nucleu, dependențe sau lansator pornesc suita. Schimbările exclusiv Markdown ori din afara acestor intrări primesc verdictul SKIPPED.
+
+| Artefact | Ce verifici împreună |
+| --- | --- |
+| rentz-jvm-evidence | Recipisa Maven, logul și XML-urile Surefire originale. |
+| rentz-android-jvm-evidence | Decizia Android și SHA-urile sursei și bazei. O execuție adaugă logul Gradle, XML-urile JUnit, rapoartele JaCoCo XML și HTML și amprentele fișierelor. O omitere păstrează decizia. |

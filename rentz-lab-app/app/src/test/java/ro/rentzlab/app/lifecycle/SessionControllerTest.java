@@ -74,6 +74,28 @@ public class SessionControllerTest {
             f.controller.close();f.delivery.all();assertEquals(0,f.events.ready);assertEquals(0,f.events.failed);
         }
     }
+    @Test public void activeWorkerFailureKeepsTheSavedGameAndReportsTheOriginalError() throws Exception {
+        var failure = new IOException("injected turn failure");
+        try (var fixture = new LifecycleFixture(session -> {
+            session.apply(LifecycleFixture.REVEAL);
+            throw failure;
+        })) {
+            var checkpoint = fixture.storage.saved;
+            assertTrue(fixture.controller.resume());
+            fixture.worker.next();
+            assertTrue(fixture.controller.isBusy());
+
+            fixture.delivery.all();
+
+            assertEquals(checkpoint, fixture.storage.saved);
+            assertFalse(fixture.controller.session().view().revealed());
+            assertFalse(fixture.controller.isBusy());
+            assertEquals(0, fixture.events.ready);
+            assertEquals(1, fixture.events.failed);
+            assertSame(failure, fixture.events.error);
+        }
+    }
+
     @Test public void delayedFailureIsDiscardedAfterPause() throws Exception {
         try(var f=new LifecycleFixture(s->{throw new IllegalStateException("calculation failed");})){
             f.controller.resume();f.worker.next();f.controller.deactivate();f.delivery.all();

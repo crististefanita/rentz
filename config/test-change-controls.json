@@ -43,34 +43,34 @@
       "criterion": "The quick selector resolves the real JUnit governance class and introduces no platform probe."
     },
     {
-      "proof": "Workspace inventory classified both entry points. Quick receipt a532655a-2864-4185-a2cd-9841a663c9aa and complete, tampered and repaired offline dossier controls.",
-      "reason": "Keep the delivery infrastructure guide at its owner path and register the two evidence producers.",
+      "proof": "Workspace governance and the Quick CI decision and component receipts.",
+      "reason": "Register the Android Quick evidence producer.",
       "path": "config/infrastructure-workspaces.json",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "0b84845e75ffef24381e348cb543848eabf22bb00e23178dd1e8480d411fd04c",
-      "criterion": "The existing workspace policy resolves the guide and admits both producers without changing source boundaries. The quick selection runs on its pinned commit, and dossier replay rejects altered originals."
+      "owner": "Rentz JVM qualification",
+      "sha256": "549bbdc84f5d8b80dbfdc6b4cb39f05d4a790460923d16b432f1b4aae98604d0",
+      "criterion": "The launcher pins the source and writes outside the tracked checkout."
     },
     {
-      "proof": "ReleaseGovernanceTest and the same-source Android build and RAG qualification.",
-      "reason": "Identify the staged 0.36.0 candidate at version code 40.",
+      "proof": "Same-source Android qualification and Android badging.",
+      "reason": "Stage version 0.36.1 with Android version code 41.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android release",
-      "sha256": "6e2acd3ce378bf1b22d17789649bcd686ab4338430ac90ab071e7b3ce8be6092",
-      "criterion": "The product keeps the public application ID and unsuffixed version name. The separately isolated UI test build remains distinct."
+      "sha256": "83eb83b1b5737b738eb769834cab736bc4f0f6ab810fafd09dc8ace3c5f57bc6",
+      "criterion": "The product keeps its package and the test build keeps its isolated suffix."
     },
     {
-      "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Promote the verified published 0.36.0 edition to current.",
+      "proof": "ReleaseGovernanceTest, ReleaseCatalogCandidateVersionTest and the local RAG catalog gate.",
+      "reason": "Stage the next patch while the current public APK remains available.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "62205c1d9a8f6448720aa39f6251a16d4a43685b4b65f134e3495c40360a26e8",
-      "criterion": "The current catalog and README identify the exact 0.36.0 APK and its published source commit."
+      "sha256": "5d6f53e017bc9fed26de05ad7e4cd72c6e9eeb3aaf94f5592cdde222477bc7e8",
+      "criterion": "Candidate 0.36.1 and code 41 agree with Gradle. Current 0.36.0 stays published."
     },
     {
       "proof": "Native compact consecutive-game Extent for the reviewed candidate",
@@ -681,14 +681,14 @@
       "sha256": "4922826c4f6c8641f0d046a42900d7859b0fef06f3a423d0e95481160affb89b"
     },
     {
-      "proof": "Android Gradle JVM red/green Extent, focused JUnit and JaCoCo. Removing the delegated-decision or forced-pass condition in isolated copies fails the corresponding case.",
-      "reason": "Cover achievement notice ownership and the published busy state for delegated decisions and forced passes.",
+      "proof": "Android JUnit XML and JaCoCo report for SessionController.",
+      "reason": "Cover achievement notice ownership, published busy state and worker failure while its owner is active.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "1a9c19e1959b628fc5e3df022eab5e073e0ca4c3a590b0c3e9ee8877027c1f5f",
-      "criterion": "Mutating the input cannot alter a published achievement notice, and both its list and preview reject mutation. The first manual hand includes both the first completion unlock and 1/3 contract progress in the score notice. With a human decision available, auto-play exposes a busy GAME projection and leaves MENU idle. A forced pass exposes a busy GAME projection before work starts. Publication preserves the checkpoint and schedules no work."
+      "owner": "Rentz Android lifecycle",
+      "sha256": "eff887c6eae95c6e0527577e500fd8644738e9ad4cc59c1becc5f55664185eb7",
+      "criterion": "A delegated decision on GAME and a forced pass publish the appropriate busy state. Notice payloads remain immutable. On worker failure the original exception is delivered once, saved state is preserved and the controller clears busy state."
     },
     {
       "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance. Focused JUnit and JaCoCo before and after the regression. Removing the guard in an isolated copy breaks the new test.",
@@ -959,6 +959,16 @@
       "owner": "Rentz Android JVM",
       "sha256": "d567ec1c00545281e9596306def1c8a641fb42a8236442333307c590a7565e92",
       "criterion": "The same no-op and installed-sink/reset assertions remain in the component layer. The lifecycle package returns to eight declared files."
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/ReleaseCatalogCandidateVersionTest.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Cover adjacent maintenance patches in the established release ordering.",
+      "proof": "ReleaseCatalogCandidateVersionTest XML and component Extent.",
+      "criterion": "Accept the adjacent patch and reject a skipped patch, while preserving minor and major cases.",
+      "sha256": "b9cf3b1ec6e7d3c429649c89f90a17d0607b6f8c86b0f4335113db0bc086a4bf"
     }
   ]
 }

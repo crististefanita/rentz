@@ -54,7 +54,7 @@ public final class ReleaseCatalog {
         if(!index.path("candidate").isMissingNode()){
             JsonNode candidate=index.path("candidate");buildVersion=candidate.path("version").asText();buildVersionCode=number(candidate,"versionCode");
             require(candidate.isObject()&&candidate.size()==2&&buildVersion.matches("(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)"),"RELEASE-CANDIDATE-SCHEMA");
-            require(isMinorOrMajorStep(version,buildVersion)&&buildVersionCode>number(identity,"versionCode"),"RELEASE-CANDIDATE-VERSION-POLICY");
+            require(isCandidateVersionStep(version,buildVersion)&&buildVersionCode>number(identity,"versionCode"),"RELEASE-CANDIDATE-VERSION-POLICY");
         }
         String gradle=Files.readString(root.resolve("rentz-lab-app/app/build.gradle"));
         require(gradle.contains("versionName '"+buildVersion+"'") && buildVersionCode==declared(gradle,"versionCode")
@@ -238,8 +238,8 @@ public final class ReleaseCatalog {
         String version = receipt.path("version").asText();
         require(receipt.isObject() && receipt.size() == 8
                         && version.matches("(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)")
-                        && isMinorOrMajorStep(currentVersion, version)
-                        && (version.equals(candidateVersion) || isMinorOrMajorStep(version, candidateVersion))
+                        && isCandidateVersionStep(currentVersion, version)
+                        && (version.equals(candidateVersion) || isCandidateVersionStep(version, candidateVersion))
                         && receipt.path("sourceCommit").asText().matches("[a-f0-9]{40}")
                         && receipt.path("apkSha256").asText().matches("[a-f0-9]{64}")
                         && number(receipt, "releaseId") > 0 && number(receipt, "assetId") > 0
@@ -333,11 +333,18 @@ public final class ReleaseCatalog {
     private static long declared(String text,String name) throws IOException {
         var found=Pattern.compile("\\b"+name+"\\s+(\\d+)\\b").matcher(text);require(found.find(),"RELEASE-GRADLE-FIELD: "+name);return Long.parseLong(found.group(1));
     }
-    static boolean isMinorOrMajorStep(String current,String candidate){
-        String[] from=current.split("\\."),to=candidate.split("\\.");
-        try{int major=Integer.parseInt(from[0]),minor=Integer.parseInt(from[1]);int nextMajor=Integer.parseInt(to[0]),nextMinor=Integer.parseInt(to[1]),patch=Integer.parseInt(to[2]);
-            return patch==0&&((nextMajor==major&&nextMinor>minor)||(nextMajor==major+1&&nextMinor==0));
-        }catch(RuntimeException invalid){return false;}
+    static boolean isCandidateVersionStep(String current, String candidate) {
+        if (!ReleasePaths.isReleaseVersion(current) || !ReleasePaths.isReleaseVersion(candidate)) return false;
+        String[] from = current.split("\\."), to = candidate.split("\\.");
+        try {
+            int major = Integer.parseInt(from[0]), minor = Integer.parseInt(from[1]), patch = Integer.parseInt(from[2]);
+            int nextMajor = Integer.parseInt(to[0]), nextMinor = Integer.parseInt(to[1]), nextPatch = Integer.parseInt(to[2]);
+            if (nextMajor == major && nextMinor == minor) return nextPatch - patch == 1;
+            return nextPatch == 0 && ((nextMajor == major && nextMinor > minor)
+                    || (nextMajor - major == 1 && nextMinor == 0));
+        } catch (NumberFormatException invalid) {
+            return false;
+        }
     }
     private static void require(boolean valid,String code) throws IOException { if(!valid)throw new IOException(code); }
     private ReleaseCatalog(){ }

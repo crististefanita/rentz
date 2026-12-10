@@ -6,22 +6,23 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
 class ReleaseCatalogCandidateVersionTest {
-    @Test void acceptsNewMinorCandidatesAndTheNextMajorBoundary() {
+    @Test void acceptsTheNextPatchNewMinorCandidatesAndTheNextMajorBoundary() {
         assertAll(
-                () -> assertTrue(ReleaseCatalog.isMinorOrMajorStep("0.3.0", "0.4.0")),
-                () -> assertTrue(ReleaseCatalog.isMinorOrMajorStep("0.3.0", "0.5.0")),
-                () -> assertTrue(ReleaseCatalog.isMinorOrMajorStep("1.2.8", "1.3.0")),
-                () -> assertTrue(ReleaseCatalog.isMinorOrMajorStep("0.9.7", "1.0.0")),
-                () -> assertTrue(ReleaseCatalog.isMinorOrMajorStep("1.8.4", "2.0.0")));
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("0.3.0", "0.3.1")),
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("0.3.0", "0.4.0")),
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("0.3.0", "0.5.0")),
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("1.2.8", "1.3.0")),
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("0.9.7", "1.0.0")),
+                () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("1.8.4", "2.0.0")));
     }
 
-    @Test void rejectsPatchStepsSkippedMajorsAndNonForwardCandidates() {
+    @Test void rejectsSkippedPatchesSkippedMajorsAndNonForwardCandidates() {
         assertAll(
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("0.3.0", "0.3.1")),
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("1.2.0", "1.4.1")),
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("1.2.0", "3.0.0")),
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("1.2.0", "1.2.0")),
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("1.2.0", "1.1.0")),
-                () -> assertFalse(ReleaseCatalog.isMinorOrMajorStep("invalid", "1.0.0")));
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("0.3.0", "0.3.2")),
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("1.2.0", "1.4.1")),
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("1.2.0", "3.0.0")),
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("1.2.0", "1.2.0")),
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("1.2.0", "1.1.0")),
+                () -> assertFalse(ReleaseCatalog.isCandidateVersionStep("invalid", "1.0.0")));
     }
 }
