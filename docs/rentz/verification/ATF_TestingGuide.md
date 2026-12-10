@@ -86,16 +86,25 @@ Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru of
 flowchart LR
     accTitle: Decizia pentru componentele Android în Quick
     accDescr: Quick compară două commituri. Schimbarea intrărilor Android sau o comparație incertă pornește suita. Un diff fără impact confirmat păstrează o recipisă de omitere.
-    SOURCE["SHA-ul sursei și al bazei"] --> BASE{"Strămoș verificat?"}
+    SOURCE["SHA-ul sursei și al bazei"] -->|verifică| BASE{"Strămoș verificat?"}
     BASE -->|da| DIFF{"Intrări Android schimbate?"}
     BASE -->|incert| JVM["Rulează Android JVM"]
     DIFF -->|da| JVM
     DIFF -->|nu| SKIP["Recipisă SKIPPED"]
-    JVM --> REPORT["XML JUnit și log Gradle"]
-    JVM --> COVERAGE["JaCoCo XML și HTML"]
-    REPORT --> RECEIPT["Rezultat și amprente"]
-    COVERAGE --> RECEIPT
+    JVM -->|scrie| REPORT["XML JUnit și log Gradle"]
+    JVM -->|măsoară| COVERAGE["JaCoCo XML și HTML"]
+    REPORT -->|leagă| RECEIPT["Rezultat și amprente"]
+    COVERAGE -->|leagă| RECEIPT
 ```
+
+<details>
+<summary>Legendă</summary>
+
+- Prima decizie verifică dacă baza este un strămoș al commitului testat.
+- A doua decizie limitează Gradle la schimbările care pot afecta suita Android.
+- O execuție păstrează rapoartele și amprentele. O omitere păstrează aceeași identitate a sursei și decizia.
+
+</details>
 
 | Artefact | Ce verifici împreună |
 | --- | --- |
