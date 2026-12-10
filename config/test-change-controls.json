@@ -323,14 +323,14 @@
       "criterion": "An unknown or unproven native step still fails the independent fixture."
     },
     {
-      "proof": "ReleaseGovernanceTest and the full offline infrastructure Extent.",
-      "reason": "Allow the release gate to find the single game section in either the English main guide or its Romanian mirror.",
+      "proof": "ReleaseCatalogCandidateVersionTest and ReleaseGovernanceTest.",
+      "reason": "Admit the next maintenance patch in the release catalog and preview rules.",
       "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz release documentation governance",
-      "sha256": "aae4f1f9ef6cfd2ea3c64221ed317ca6c7fd577ce9c00a5105ec8ca5446d1470",
-      "criterion": "RAG accepts exactly one localized game section and still enforces the exact APK, browser, documentation links, and no extra release links."
+      "owner": "Rentz release catalog",
+      "sha256": "e6c72e33c9852f2a8fd3fddfdfc349d96f40cebc143c9c62fb1298ea02a0b0eb",
+      "criterion": "Approve a consecutive patch, preserve the forward minor and next major rules, and verify a higher Android versionCode."
     },
     {
       "proof": "Android component Extent for local Rentz rankings.",
@@ -969,6 +969,16 @@
       "proof": "ReleaseCatalogCandidateVersionTest XML and component Extent.",
       "criterion": "Accept the adjacent patch and reject a skipped patch, while preserving minor and major cases.",
       "sha256": "b9cf3b1ec6e7d3c429649c89f90a17d0607b6f8c86b0f4335113db0bc086a4bf"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
+      "expires": "2026-12-29",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Describe the accepted patch path in the RAG catalog gate.",
+      "proof": "Release gate diagnostics and same-source RAG qualification.",
+      "criterion": "The gate reports patch, minor and major policy alongside the Android versionCode check.",
+      "sha256": "abd6d57db9b9b159e499df23b52f648db50705f75d1dbde36b0a05b8c2c0cde8"
     }
   ]
 }
