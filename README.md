@@ -31,7 +31,7 @@ Valorile rezumă declarațiile actuale de build. POM-urile, fișierele Gradle ș
 
 ## Jocul
 
-- [Descarcă Rentz APK 0.36.1](https://github.com/crististefanita/rentz/releases/download/v0.36.1/RentzLab-0.36.1.apk)
+- [Descarcă Rentz APK 0.36.2](https://github.com/crististefanita/rentz/releases/download/v0.36.2/RentzLab-0.36.2.apk)
 - [Joacă Rentz online](https://crististefanita.github.io/rentz/)
 
 ## Harta modulelor
@@ -137,7 +137,7 @@ flowchart LR
 
 - [Harta documentației Rentz](docs/README.md)
 - [Evaluarea offline a jucătorilor AI](docs/rentz/game/ATF_Learning.md)
-- [Documentația ediției Rentz Lab 0.36.1](release/0.36.1/README.md)
+- [Documentația ediției Rentz Lab 0.36.2](release/0.36.2/README.md)
 - [Catalogul edițiilor](release/README.md)
 - [Feedback activ](docs/feedback/README.md)
 

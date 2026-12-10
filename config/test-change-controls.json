@@ -64,13 +64,13 @@
     },
     {
       "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Stage patch 0.36.2 while the 0.36.1 product link remains available.",
+      "reason": "Promote the verified published 0.36.2 edition to current.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "1bb533ab59b665c88efd1d9f9c090a797428882e60ae687755006d203281b126",
-      "criterion": "The candidate version and code match Gradle. Current 0.36.1 remains the active published catalog entry during qualification."
+      "sha256": "0c3b3d54eda5fcb9bc7b935475154541812034e889947c6a8d3e2b092f376695",
+      "criterion": "The current catalog and README identify the exact 0.36.2 APK and its published source commit."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
