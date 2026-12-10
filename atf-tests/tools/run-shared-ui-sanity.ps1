@@ -111,6 +111,7 @@ if(-not $HelpAwardsOnly){
     if($copiedLedgerHash-ne$sharedDevelopmentLedgerSha256Before-or$sharedLedgerAfterCopy-ne$sharedDevelopmentLedgerSha256Before){throw 'Shared learning ledger changed while the isolated test copy was created.'}
     $isolatedDevelopmentLedgerSha256Before=$copiedLedgerHash
 }
+$script:setupPrimaryBounds=$null
 $leasePath='C:\work\whist_back\android-ui-lease.json';$leaseId=[guid]::NewGuid().ToString('N')
 $remoteJournal="/data/local/tmp/rentz-history-$leaseId.json";$journalPushed=$false
 $owned=$false;$installed=$false;$released=$false;$failure='';$extentPath='';$ordinal=0;$initialActivity=''
@@ -643,12 +644,13 @@ function RentzSequenceChecks($nodes,$state){
 function RentzScoreContinuationChecks($nodes){
     $next=@($nodes|Where-Object{$_.description-ceq'Next hand'-and$_.enabled-eq'true'-and$_.clickable-eq'true'})
     Check 'The completed Rentz score exposes one enabled Next hand action' 1 $next.Count
-    if($next.Count-eq1){
-        $box=Bounds $next[0];$scale=[double]$effectiveDisplay.density/160
-        [int]$logicalWidth,[int]$logicalHeight=$logicalProfile.Split('x')
-        Check 'Score-page Next hand preserves a 48dp touch target' ([int][Math]::Round(48*$scale)) ($box[3]-$box[1])
-        Check 'Score-page Next hand is capped at 220dp width' $true (($box[2]-$box[0])-le[int][Math]::Round(220*$scale))
-        Check 'Score-page Next hand is centered in the viewport' $true ([Math]::Abs(($box[0]+$box[2])-$logicalWidth)-le2)
+    Check 'Start game bounds were captured on the same display profile' 4 @($script:setupPrimaryBounds).Count
+    if($next.Count-eq1-and$script:setupPrimaryBounds.Count-eq4){
+        $box=Bounds $next[0]
+        $start=$script:setupPrimaryBounds
+        Check 'Score Next hand has the Start game height' ($start[3]-$start[1]) ($box[3]-$box[1])
+        Check 'Score Next hand has the Start game width' ($start[2]-$start[0]) ($box[2]-$box[0])
+        Check 'Score Next hand aligns with the Start game row' $start[0] $box[0]
     }
 }
 function CardLabel($card){
@@ -1018,7 +1020,7 @@ function RunConsecutiveSubgames($state,[string]$journalFile){
             if($null-ne$dismiss){TapNode $dismiss 'Close achievement progress'}
         }
         if($contract-eq'RENTZ'){
-            Observe "Subgame $deal Rentz score action stays compact" {param($captured)
+            Observe "Subgame $deal Rentz score action matches setup" {param($captured)
                 Check 'The completed Rentz hand score is visible before continuation' 1 @($captured|Where-Object text -CEQ 'Hand score').Count
                 RentzScoreContinuationChecks $captured
             } -UntilText 'Hand score'
@@ -1281,7 +1283,13 @@ try{
         Check 'No fabricated result before a game' $true ((Text $nodes).Contains('No completed hands yet'))
     } -UntilText 'No completed hands yet'
     Tap 'Close';Tap 'New game';Tap 'Opponents';Tap 'Normal'
-    Observe 'Separate Rentz setup without page scrolling' {param($nodes) $t=Text $nodes;Check 'Real opponent selection' $true ($t.Contains('Normal'));Check 'Start action' $true ($t.Contains('Start game'))}
+    Observe 'Separate Rentz setup without page scrolling' {
+        param($nodes)
+        Check 'Real opponent selection' $true ((Text $nodes).Contains('Normal'))
+        $start=@($nodes|Where-Object{$_.description-ceq'Start game'-and$_.enabled-eq'true'-and$_.clickable-eq'true'})
+        Check 'One enabled Start game action' 1 $start.Count
+        if($start.Count-eq1){$script:setupPrimaryBounds=Bounds $start[0]}
+    }
     $back=[Diagnostics.Stopwatch]::StartNew();Adb @('shell','input','keyevent','KEYCODE_BACK') 'legacy-back'|Out-Null;$back.Stop()
     $actions.Add([pscustomobject]@{operation='Android back key';control='Setup navigation';elapsedMillis=$back.ElapsedMilliseconds})
     Tap 'New game'

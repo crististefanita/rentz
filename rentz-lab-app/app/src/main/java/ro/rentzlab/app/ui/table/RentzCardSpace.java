@@ -13,21 +13,19 @@ public final class RentzCardSpace {
     static final int CHOICE_HEIGHT_DP = 48;
     static final int CHOICE_MARGIN_DP = 3;
     static final int NEXT_HAND_MAX_WIDTH_DP = 220;
-    static final int NEXT_HAND_TOP_MARGIN_DP = 4;
     static final int NEXT_HAND_BACKGROUND_INSET_DP = 10;
     static final int NEXT_HAND_LABEL_SP = 12;
     enum SequenceTextAlignment { CENTERED_UNPLAYED_SLOT, CARD_INDEX }
     /** Portable adapter policy; both renderers consume the library's unchanged card slots. */
     public record Profile(TableGeometry.CenterSpec center, int handClearance,
                           PlayedCardMetrics.Layout playedCards) { }
-    public record NextHandAction(int widthDp, int touchHeightDp, int topMarginDp, int visualInsetDp, int labelSp) {
+    public record NextHandAction(int widthDp, int touchHeightDp, int visualInsetDp, int labelSp) {
         int visualHeightDp() { return touchHeightDp - 2 * visualInsetDp; }
     }
 
     public static NextHandAction nextHandAction(int availableWidthDp) {
         if (availableWidthDp < 1) throw new IllegalArgumentException("Next-hand action needs a positive table width");
         return new NextHandAction(Math.min(NEXT_HAND_MAX_WIDTH_DP, availableWidthDp), CHOICE_HEIGHT_DP,
-                NEXT_HAND_TOP_MARGIN_DP,
                 NEXT_HAND_BACKGROUND_INSET_DP, NEXT_HAND_LABEL_SP);
     }
 

@@ -1,5 +1,10 @@
 package ro.rentzlab.app.ui.table;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Pattern;
 import org.junit.Rule;
 import org.junit.Test;
 import ro.cardtable.ui.table.PlayedCardMetrics;
@@ -35,6 +40,22 @@ public final class RentzSharedPresentationTest {
         }
         audit.equal("Dense numeric cells retain their size", 13, ro.cardtable.ui.score.ScoreTypography.VALUE.sp());
         audit.equal("Generic quiet dialogs retain their size", 14, ro.cardtable.ui.score.ScoreTypography.QUIET.sp());
+    }
+
+    @Test public void setupAndHandScoreUseTheSameSharedPrimaryButton() throws IOException {
+        var screens = Path.of(System.getProperty("rentz.uiRepository")).resolveSibling("app")
+                .resolve("src/main/java/ro/rentzlab/app/ui/screens");
+        var setup = new String(Files.readAllBytes(screens.resolve("RentzMenus.java")), StandardCharsets.UTF_8);
+        var score = new String(Files.readAllBytes(screens.resolve("RentzHandScoreScreen.java")), StandardCharsets.UTF_8);
+        var primary = "views\\.addButton\\s*\\(\\s*page\\s*,\\s*copy\\.text\\([^)]*\\)\\s*,\\s*";
+        var defaultStyle = "\\s*,\\s*true\\s*\\)\\s*;";
+        var startBinding = primary + "\"btn_start_game\"\\s*,\\s*true\\s*,\\s*\\(\\)\\s*->\\s*\\{.*?\\}" + defaultStyle;
+        var continuationBinding = primary + "\"hand-score-next\"\\s*,\\s*canContinue\\s*,\\s*next" + defaultStyle;
+
+        audit.equal("Setup uses the shared primary button with default metrics", true,
+                Pattern.compile(startBinding, Pattern.DOTALL).matcher(setup).find());
+        audit.equal("Continuation uses the same primary button with default metrics", true,
+                Pattern.compile(continuationBinding).matcher(score).find());
     }
 
     @Test public void everyTrickUsesTheUnchangedSharedFaceAndTheMeasuredCenter() {
