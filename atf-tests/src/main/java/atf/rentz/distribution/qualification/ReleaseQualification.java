@@ -135,7 +135,7 @@ public final class ReleaseQualification {
 
     private static void attachLocalCatalog(Path root, ArrayNode gates) {
         ObjectNode catalog = gate(gates, "local-catalog");
-        catalog.put("expected", "The published edition and its APK/checksum verify locally; the next minor or major candidate has a higher Android versionCode.");
+        catalog.put("expected", "The published edition and its APK/checksum verify locally; the next patch, minor or major candidate has a higher Android versionCode.");
         try {
             ReleaseCatalog.Edition edition = ReleaseCatalog.verify(root, false);
             if (!edition.state().equals("PUBLISHED") || edition.target() == null)

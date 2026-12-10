@@ -28,8 +28,14 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 
 ## Candidate version and staging
 
+| Change | Example from 0.36.0 | Catalog rule |
+| --- | --- | --- |
+| Compatible maintenance | 0.36.1 | Keep major and minor, increment the patch by one. |
+| New delivery line | 0.37.0 | Keep major, advance minor and reset patch to zero. Unused minor numbers are allowed. |
+| Compatibility break | 1.0.0 | Increment major by one and reset minor and patch to zero. |
+
 - `release/index.json` separates `currentVersion` from `candidate.version` and `candidate.versionCode`. Preparing a candidate preserves the product link.
-- A release-worthy change, including a refactor, increments the minor version. The catalog permits unused minor versions. A compatibility break warrants the next major version. Increment `versionCode` and match Gradle.
+- Choose the next version using the table below. Increment `versionCode` and match Gradle.
 - Prepare candidates and results in the allocated Rentz workspace outside the checkout. Reports and APKs reside under the data root configured through `RENTZ_DATA_ROOT`.
 - Runners use registered external `components-<id>` workspaces with descriptors for owner, type, ID and `sourceRoot`. RAG accepts Android JVM staging only when every value matches the policy and pinned candidate.
 - Promotion to `main` preserves the commit, manifest, reports, APK and checksum. Changed bytes require new qualification.

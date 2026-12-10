@@ -21,7 +21,7 @@ See the [detailed matrix by module and test level](ATF_TestMatrix.md) for execut
 | If you need to verify | Use | Open first |
 | --- | --- | --- |
 | A scoring rule and its negative case | The focused example below | `evidence/result.json` |
-| The registered JVM population | The `quick` job in [GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) | `rentz-jvm-evidence` workflow artifact |
+| The registered Maven JVM selection | The `quick` job in [GitHub Actions](../../../.github/workflows/rentz-jvm-qualification.yml) | `rentz-jvm-evidence` workflow artifact |
 | The full offline regression collection | The component launcher with `regression` | `result.json` in the component run |
 
 Use the component launcher from the project root for full local regression. For release qualification, use [attested source](ATF_Qualification.md#reproducerea-sursei-atestate).
@@ -76,4 +76,11 @@ stateDiagram-v2
 
 The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
 
-The [quick workflow](../../../.github/workflows/rentz-jvm-qualification.yml) uploads `rentz-jvm-evidence` from the run’s `evidence/` directory. Read `result.json`, `maven.log` and the XML in `junit/` together for the exact source SHA.
+### Android impact in hosted Quick
+
+For a pull request, compare its base SHA with the tested merge commit. For dispatch, supply the tested commit as source and a verified ancestor as base. An unavailable or unverified ancestor runs the full Android JVM suite. Changes to Android sources, core, dependencies or the Quick launcher run the suite. A diff limited to Markdown or unrelated inputs records SKIPPED.
+
+| Artifact | Verify together |
+| --- | --- |
+| rentz-jvm-evidence | Maven receipt, log and original Surefire XML. |
+| rentz-android-jvm-evidence | Android decision and source/base SHAs. A run adds the Gradle log, JUnit XML and JaCoCo XML/HTML plus their hashes. A skip retains the decision alone. |

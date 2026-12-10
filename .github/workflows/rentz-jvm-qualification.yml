@@ -8,6 +8,10 @@ on:
         description: Full commit SHA from this repository
         required: true
         type: string
+      base:
+        description: Compared ancestor SHA to evaluate Android impact
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -38,4 +42,33 @@ jobs:
         with:
           name: rentz-jvm-evidence
           path: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}\evidence
+          if-no-files-found: error
+
+  android-components:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Evaluate Android impact and run the affected component suite
+        shell: pwsh
+        env:
+          REQUESTED_SOURCE: ${{ inputs.source || github.sha }}
+          BASE_SOURCE: ${{ inputs.base || github.event.pull_request.base.sha }}
+          ANDROID_RUN_ROOT: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if ($env:REQUESTED_SOURCE -cne $env:GITHUB_SHA) { throw 'Dispatch from the requested commit.' }
+          .\scripts\run-rentz-android-quick.ps1 -RunRoot $env:ANDROID_RUN_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
+      - name: Retain the Android decision or component evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rentz-android-jvm-evidence
+          path: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}\evidence
           if-no-files-found: error
