@@ -78,7 +78,24 @@ Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru of
 
 ### Impactul Android în Quick CI
 
-Pentru un pull request, compară SHA-ul de bază cu commitul de integrare testat. Pentru o rulare manuală, indică SHA-ul testat și un strămoș verificabil. Dacă baza lipsește ori nu poate fi verificată, rulează întreaga suită Android JVM. Schimbările din sursa Android, nucleu, dependențe sau lansator pornesc suita. Schimbările exclusiv Markdown ori din afara acestor intrări primesc verdictul SKIPPED.
+- Pull request. Compară SHA-ul de bază cu commitul de integrare testat.
+- Rulare manuală. Indică SHA-ul sursei testate și un strămoș verificabil.
+- Intrările Android includ sursa aplicației și a nucleului, fișierele Gradle și de dependențe, plus lansatorul și workflow-ul Quick. Schimbările Markdown sunt editoriale.
+
+```mermaid
+flowchart LR
+    accTitle: Decizia pentru componentele Android în Quick
+    accDescr: Quick compară două commituri. Schimbarea intrărilor Android sau o comparație incertă pornește suita. Un diff fără impact confirmat păstrează o recipisă de omitere.
+    SOURCE["SHA-ul sursei și al bazei"] --> BASE{"Strămoș verificat?"}
+    BASE -->|da| DIFF{"Intrări Android schimbate?"}
+    BASE -->|incert| JVM["Rulează Android JVM"]
+    DIFF -->|da| JVM
+    DIFF -->|nu| SKIP["Recipisă SKIPPED"]
+    JVM --> REPORT["XML JUnit și log Gradle"]
+    JVM --> COVERAGE["JaCoCo XML și HTML"]
+    REPORT --> RECEIPT["Rezultat și amprente"]
+    COVERAGE --> RECEIPT
+```
 
 | Artefact | Ce verifici împreună |
 | --- | --- |
