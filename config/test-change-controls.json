@@ -249,8 +249,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "WEB–APK Rentz card presentation",
-      "sha256": "d5e02dbec046eee649bb7e542ab5abe0bdee9188e253068d7cb3ef3f3f7e849b",
-      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles."
+      "sha256": "c7d6900dfba7fb33b64880ef92b57ac4b322dfe6c2d6a2b3b408f64e8d707647",
+      "criterion": "Empty sequence markers remain centered; shared seat anchors and card indices stay stable; Next hand is width-capped, renders a slim 28dp face inside the 48dp hit target and lifts the score-page action by a tested 4dp margin, and fits score and table views across 3–6 seats and qualified profiles. Below 220dp the action narrows to the available width with the same touch height, visible height and label size."
     },
     {
       "proof": "LibraryAdoptionTest checks the selected Governance Kit JAR and POM.",

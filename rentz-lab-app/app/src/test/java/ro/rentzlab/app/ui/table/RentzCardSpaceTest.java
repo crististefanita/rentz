@@ -81,6 +81,19 @@ public final class RentzCardSpaceTest {
         assertThrows(IllegalArgumentException.class, () -> RentzCardSpace.nextHandAction(0));
     }
 
+    @Test public void nextHandActionNarrowsBelowTheWidthCapAndKeepsItsTouchTarget() {
+        assertEquals(220, RentzCardSpace.nextHandAction(221).widthDp());
+        assertEquals(220, RentzCardSpace.nextHandAction(220).widthDp());
+
+        for (int availableWidthDp : new int[]{219, 196}) {
+            var action = RentzCardSpace.nextHandAction(availableWidthDp);
+            assertEquals("The action fits the narrower content width", availableWidthDp, action.widthDp());
+            assertEquals("The full height still receives touches", 48, action.touchHeightDp());
+            assertEquals("The visible face keeps its compact height", 28, action.visualHeightDp());
+            assertEquals("Narrowing keeps the same text size", 12, action.labelSp());
+        }
+    }
+
     @Test public void scorePageNextHandUsesTheSameNarrowCenteredActionPolicy() {
         for (var window : List.of(COMPACT, TALL, LARGE_TEXT, SHORT, SHARED_COMPACT,
                 SHARED_COMPACT_LARGE_TEXT, SHARED_TALL_LARGE_TEXT, SHARED_TABLET)) {
