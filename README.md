@@ -44,19 +44,23 @@ Cele două interfețe folosesc aceleași reguli. Fiecare își păstrează propr
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     accTitle: De la comanda jucătorului la masă și jurnal
-    accDescr: Android și Web aplică regulile comune în sesiuni separate. Fiecare afișează starea și păstrează un jurnal local.
+    accDescr: Android și Web aplică regulile comune în sesiuni separate. Fiecare sesiune actualizează masa și păstrează propriul jurnal de joc.
     COMMAND["Comandă jucător"]
     CORE["Reguli de joc"]
     ANDROID["Sesiune Android"]
     WEB["Sesiune Web"]
-    NATIVE["Ecran și salvare"]
-    BROWSER["Pagină și salvare"]
+    NATIVE["Masă Android"]
+    ANDROID_SAVE["Salvare Android"]
+    BROWSER["Masă Web"]
+    WEB_SAVE["Salvare Web"]
     COMMAND -->|trimite| ANDROID
     COMMAND -->|trimite| WEB
     CORE -->|guvernează| ANDROID
     CORE -->|guvernează| WEB
-    ANDROID -->|publică| NATIVE
-    WEB -->|publică| BROWSER
+    ANDROID -->|actualizează| NATIVE
+    ANDROID -->|salvează| ANDROID_SAVE
+    WEB -->|actualizează| BROWSER
+    WEB -->|salvează| WEB_SAVE
 ```
 
 <details>
@@ -84,32 +88,35 @@ flowchart LR
 
 ## Verificare și livrare
 
-Revizia Git fixează sursa pentru regresia offline, calificarea nativă și APK-ul de produs. Două verificări RAG califică semnarea și revizuirea operatorului.
+Ambele decizii RAG se raportează la aceeași revizie Git. Prima permite semnarea, iar a doua permite revizuirea de către operator.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    accTitle: De la revizia sursei la ediția verificată
-    accDescr: Dovezile offline și native califică semnarea. RAG verifică APK-ul semnat înaintea revizuirii operatorului, iar publicarea verifică descărcarea.
+    accTitle: Deciziile de la sursa fixată la revizuirea promovării
+    accDescr: Verificările offline și acceptanța nativă susțin decizia de semnare. APK-ul semnat adaugă dovada pentru revizuirea promovării. O poartă blocată întoarce constatările către operator.
     SOURCE["Revizie Git"]
-    EVIDENCE["JVM + nativ"]
+    EVIDENCE["Offline + nativ"]
+    BUILD{"Semnare admisă?"}
     PRODUCT["APK semnat"]
+    CHECK{"Revizuire admisă?"}
     REVIEW["Revizuire operator"]
-    RELEASE["Ediție verificată"]
+    FIX["Constatări"]
     SOURCE -->|fixează| EVIDENCE
-    EVIDENCE -->|RAG admite| PRODUCT
-    PRODUCT -->|RAG admite| REVIEW
-    REVIEW -->|aprobă| RELEASE
+    EVIDENCE -->|intră în RAG| BUILD
+    BUILD -->|admite| PRODUCT
+    BUILD -.->|raportează| FIX
+    PRODUCT -->|intră în RAG| CHECK
+    CHECK -->|admite| REVIEW
+    CHECK -.->|raportează| FIX
 ```
 
 <details>
 <summary><strong>Legendă — sursă, dovezi și decizii de livrare</strong></summary>
 
-- **Regresie.** XML-ul original, raportul Extent și recipisa identifică intrările verificate și selecția executată.
-- **Acceptanță nativă.** Pachetul UI-sanity verifică trei mâini complete, cu Rentz prima, și păstrează dovezile de afișare și reluare. APK-ul de produs semnat are pachet și amprentă proprii.
-- **RAG.** `readyForProductBuild` permite semnarea, iar `readyForMainPromotionReview` permite revizuirea operatorului după admiterea dovezii buildului semnat. [Ordinea calificării Android](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
-- **Recuperare.** Dacă o verificare RAG cere dovezi suplimentare, revino la etapa afectată și verifică rezultatul original.
-- **Publicare.** Operatorul aprobă promovarea. Publicarea consemnează separat verificarea descărcărilor.
+- **Înainte de semnare.** Verificările offline și acceptanța nativă califică sursa fixată. Proba nativă folosește un APK de test separat. [Ordinea calificării Android](docs/rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente)
+- **Înainte de promovare.** A doua decizie include buildul semnat, apoi operatorul decide promovarea. Publicarea și verificarea descărcării au loc separat. [Publicare și descărcare](docs/rentz/delivery/ATF_Release.md#release-publication-download)
+- **Blocaj.** Urmărește constatarea până la etapa afectată și verifică dovada ei. [Calificare și recuperarea dovezilor](docs/rentz/verification/ATF_Qualification.md#recovering-qualification)
 
 </details>
 

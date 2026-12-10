@@ -320,6 +320,8 @@ flowchart LR
 2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.
 3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
 
+<a id="release-publication-download"></a>
+
 ## Publicare și descărcare
 
 Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate. Operatorul actualizează catalogul și linkul din README după ce ambele descărcări sunt confruntate cu binarul semnat.

@@ -16,14 +16,16 @@ Un README orientează cititorul către contractul care deține comportamentul. P
 
 Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate. Păstrează detaliile secundare în tabele scurte sau în `<details>`.
 
+README-ul principal oferă linkurile de joc, harta modulelor și accesul la ghiduri. Rezultatele rulărilor și artefactele originale se păstrează în depozitul de dovezi sau în dosarul ediției. Ghidul relevant trimite la înregistrare și explică ce afirmație poate susține.
+
 ### Diagrame și legende
 
-Pornește de la o singură întrebare și alege cea mai mică diagramă care răspunde la ea. Arată pasul și responsabilul, decizia sau transferul relevant, apoi rezultatul observabil. O propoziție sau un tabel poate explica o relație simplă. Folosește un verb scurt pe fiecare muchie a fluxului. Dă diagramei un titlu și o descriere accesibile și pune imediat dedesubt o singură legendă pliabilă.
+Pornește de la o singură întrebare. Arată pașii sau responsabilii, fiecare decizie care schimbă rezultatul și ce poți observa la final. Alege numărul de noduri și gruparea după aceste relații. Pentru o căutare simplă, folosește o propoziție sau un tabel. Folosește un verb scurt pe fiecare muchie a fluxului. Dă diagramei un titlu și o descriere accesibile și pune imediat dedesubt o singură legendă pliabilă.
 
 | Întrebare | Formă | Ce rămâne vizibil |
 | --- | --- | --- |
 | Cum devin intrările un rezultat? | `flowchart LR` | Citește de la stânga la dreapta intrarea, transformarea și ieșirea. Păstrează ramurile lângă decizia de care aparțin. |
-| Cum sunt grupate verificările pe granițe? | `flowchart TB` unde profilul îl acceptă | Folosește o ierarhie verticală dacă obții etichete mai scurte, mai puține încrucișări sau o lățime mai mică. Compară ambele orientări înainte de alegere. |
+| Cum sunt grupate verificările pe granițe? | `flowchart LR` sau tabel de decizie | Așază deciziile lângă dovezile folosite. Separă întrebările independente când diagrama devine prea lată. |
 | În ce ordine acționează participanții? | `sequenceDiagram` | Păstrează participanții responsabili de pași și arată ordinea cererilor și a observațiilor. |
 | Ce se schimbă după o comandă sau un refuz? | `stateDiagram-v2` cu `direction LR` | Citește stările de la stânga la dreapta, cu condițiile pe tranziții. |
 
