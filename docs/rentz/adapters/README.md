@@ -43,7 +43,7 @@ flowchart LR
 | Dovadă | Ce susține |
 | --- | --- |
 | Android JVM, 8–9 dec. 2026 | Rularea Gradle izolată a consemnat 60 de cazuri în 9 suite. Selecții separate pe host au consemnat 50 de cazuri pentru lifecycle și persistență și 30 pentru realizări, profil și clasament. Selecțiile se pot suprapune. [Selecții pe host](ATF_Android.md#observed-android-evidence) |
-| Android 0.36.0, sursa `0d681b8` | Proba nativă a încheiat Rentz, Levate și Whist la patru locuri pe API 28. RAG a validat cele 101 tranziții auditate și raportul Extent original. [Manifestul ediției](https://github.com/crististefanita/rentz/blob/0946b6dd85a04b6be6f56e23efbdea0975496b33/release/0.36.0/release-validation.json) |
+| Android 0.36.0, sursa `0d681b8` | Proba nativă a încheiat Rentz, Levate și Whist la patru locuri pe API 28. RAG a validat cele 101 tranziții auditate și raportul Extent original. [Manifestul ediției](https://github.com/crististefanita/rentz/blob/bdbc483dd7e7b7d4ee34ad6c1b7b10b6cbc08dfa/release/0.36.0/release-validation.json) |
 | Android 0.35.0, sursa `f75a6c3` | Manifestul publicat consemnează acceptanța nativă pentru Rentz, Levate și Whist la patru locuri pe API 28 și 101 tranziții auditate. [Manifestul publicat](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) · [Originale și SHA-256](#native-original-recovery) |
 
 <a id="web-evidence-records"></a>
