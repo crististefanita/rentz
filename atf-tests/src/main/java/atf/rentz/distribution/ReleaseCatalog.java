@@ -71,7 +71,6 @@ public final class ReleaseCatalog {
                         "RELEASE-BINARY-IN-DOCUMENTATION");
             }
         }
-+
         String guide=Files.readString(root.resolve("README.md"));
         String downloadRepository=repository;
         JsonNode readmePreview = index.path("readmePreview");

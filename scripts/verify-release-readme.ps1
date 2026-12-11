@@ -217,7 +217,7 @@ function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [stri
                 (Get-CatalogReportBlobHash $ProjectRoot $object) -cne $claim[0].receiptSha256) {
             throw "The $key HTML differs from the qualified Extent on $Branch."
         }
-        [ordered]@{branch=$Branch; commit=$Commit; gate=$report.gate; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
+        [ordered]@{branch=$Branch; commit=$Commit; version=$Version; gate=$report.gate; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
     }
 }
 
@@ -333,8 +333,44 @@ $catalogReports = @(if (!$Restricted) {
     $roHead = ($companion[0] -split '\s+')[0]
     git -C $project fetch --no-tags origin $roHead | Out-Host
     if ($LASTEXITCODE) { throw 'Could not fetch the Romanian release catalog commit.' }
-    Confirm-CatalogReports $rag.gates $source $version $digest $project 'main' $head
-    Confirm-CatalogReports $rag.gates $source $version $digest $project 'main_RO' $roHead
+    $previous = $rag.candidate.lastPublishedVersion
+    $previousSource = $rag.candidate.lastPublishedSourceCommit
+    $baseline = @($rag.gates | Where-Object id -CEQ 'local-catalog')[0]
+    if ($previous -cnotmatch '^\d+\.\d+\.\d+$' -or $previous -ceq $version -or
+            $previousSource -cnotmatch '^[a-f0-9]{40}$') {
+        throw 'Public closeout requires the qualified predecessor.'
+    }
+    $manifestObject = $source + ":release/$previous/release-validation.json"
+    if ((Get-CatalogReportBlobHash $project $manifestObject) -cne $baseline.manifestSha256) {
+        throw 'The predecessor manifest differs from the original local catalog gate.'
+    }
+    $previousJson = (git -C $project show $manifestObject) -join [char]10
+    if ($LASTEXITCODE) { throw 'The qualified predecessor manifest is unavailable.' }
+    $previousManifest = $previousJson | ConvertFrom-Json
+    $archivedClaims = @(foreach ($report in @(
+        @{key='componentExtent'; gate='component-extent-report'; file='component-suite-extent.html'},
+        @{key='nativeExtent'; gate='native-ui-report'; file='android-extent.html'})) {
+        $original = $previousManifest.qualification.evidence.($report.key)
+        [pscustomobject]@{
+            id=$report.gate; status=$previousManifest.qualification.status
+            artifactSourceCommit=$previousSource; receipt=$report.file
+            artifactBytes=$original.bytes; receiptSha256=$original.sha256
+        }
+    })
+    $roCatalogJson = (git -C $project show ($roHead+':release/index.json')) -join [char]10
+    if ($LASTEXITCODE) { throw 'The Romanian release index is unavailable.' }
+    $roCatalog = $roCatalogJson | ConvertFrom-Json
+    foreach ($edition in @(
+        @{branch='main'; commit=$head; index=$catalog},
+        @{branch='main_RO'; commit=$roHead; index=$roCatalog})) {
+        $versions = @($edition.index.versions)
+        if ($edition.index.currentVersion -cne $version -or $versions.Count -ne 2 -or
+                $versions[0] -cne $version -or $versions[1] -cne $previous -or $edition.index.candidate) {
+            throw "Expected the current and previous published editions on $($edition.branch)."
+        }
+        Confirm-CatalogReports $rag.gates $source $version $digest $project $edition.branch $edition.commit
+        Confirm-CatalogReports $archivedClaims $previousSource $previous $baseline.artifactSha256 $project $edition.branch $edition.commit
+    }
 })
 
 $null = New-Item -ItemType Directory -Path $RunRoot

@@ -397,7 +397,7 @@ flowchart LR
 
 - **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
 - **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
-- **README** — The verifier checks the download evidence and compares the size and SHA-256 of both Extent files on each remote branch with the RAG gates. The public `readme-publication` receipt records four results in `catalogReports`.
+- **README** — The verifier checks the download evidence and compares both Extents per edition on each remote branch with the qualified originals. The public `readme-publication` receipt records eight results in `catalogReports`.
 - **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
 </details>
