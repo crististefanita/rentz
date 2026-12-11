@@ -142,6 +142,8 @@ The native verifier derives the execution verdict from the receipt. Extent valid
 - Diagnostics write `release-rag-failure-extent.html` alongside JSON. Extent ties the verdict to the original component receipt and report hashes.
 - Build only from the source pinned by the regression receipt. [Open RAG criteria](../../feedback/ATF_Release_RAG.md)
 
+- The RAG phases reread source-bound receipts and Extents. APK assembly invokes Gradle separately, including the two JVM test tasks and the UI evidence export when requested. [Measured repetition and reuse criteria](../../feedback/ATF_Release_RAG.md#test-execution-audit)
+
 - **Concurrent cache.** Use `-MavenRepository <dedicated-cache>` under `infrastructure/cache` when another process might load the same JARs. Preserve other owners' processes and record replacement failures.
 - **Isolation.** Stage the build outside the source. Git keeps the current and previous published catalogs with their manifests and verified Extents. `candidate` stays separate until the downloads pass. `local-catalog` checks the current APK and checksum under `distribution/incoming/<version>` and the retained reports against their manifest.
 - **History.** Preserve original evidence paths and source tags. Keep both stable editions when retiring older GitHub Releases. [Evidence retention](ATF_Retention.md#published-evidence-pair)
