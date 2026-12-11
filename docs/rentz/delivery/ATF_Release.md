@@ -36,7 +36,7 @@ The current catalog and RAG gates qualify the Android APK. An iOS delivery would
 
 - `release/index.json` separates `currentVersion` from `candidate.version` and `candidate.versionCode`. Preparing a candidate preserves the product link.
 - Choose the next version using the table below. Increment `versionCode` and match Gradle.
-- Prepare candidates and results in the allocated Rentz workspace outside the checkout. Reports and APKs reside under the data root configured through `RENTZ_DATA_ROOT`.
+- Prepare candidates and results in the allocated Rentz workspace outside the checkout. Original run evidence and APKs reside under the data root configured through `RENTZ_DATA_ROOT`.
 - Runners use registered external `components-<id>` workspaces with descriptors for owner, type, ID and `sourceRoot`. RAG accepts Android JVM staging only when every value matches the policy and pinned candidate.
 - Promotion to `main` preserves the commit, manifest, reports, APK and checksum. Changed bytes require new qualification.
 - After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
@@ -368,6 +368,8 @@ flowchart LR
 2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
 3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
 4. Retain the qualifying JUnit XML and the Maven and Gradle logs in `execution/` next to the dossier originals. Compare the XML with the regression receipts and retain a size and SHA-256 inventory at the live data root.
+
+5. Place the two qualified Extent HTML files under `release/<version>/reports/` in the published catalog. Add direct links to the report index. Bind each path in `qualification.catalogReports` to the corresponding original evidence key and record its size and SHA-256 in `integrity.files`. After synchronization, verify both files with the inventory and the same RAG report hashes before closing delivery.
 
 <a id="release-publication-download"></a>
 
