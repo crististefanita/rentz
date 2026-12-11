@@ -71,6 +71,7 @@
     "scripts/run-release-rag.ps1",
     "scripts/verify-release-readme.ps1",
     "scripts/build-rentz-android.ps1",
+    "scripts/run-rentz-signed-smoke.ps1",
     "scripts/AtfMavenCache.psm1",
     "scripts/TestCollections.psm1",
     "scripts/test-rentz-android-jvm.ps1",
