@@ -51,13 +51,13 @@ Catalogul urmează structura Whist cu ediția curentă și cea precedentă. Veri
 flowchart LR
     accTitle: Rotația celor două dosare Rentz publicate
     accDescr: Publicarea urmează verificării descărcărilor semnate. Ediția nouă devine curentă, iar cea curentă devine precedentă. Verificați ambele dosare înainte de a evalua retragerea edițiilor mai vechi.
-    CANDIDATE["Candidat calificat"] --> DOWNLOAD{"Ambele descărcări corespund?"}
+    CANDIDATE["Candidat calificat"] -->|verifică descărcările| DOWNLOAD{"Ambele descărcări corespund?"}
     DOWNLOAD -->|nu| HOLD["Păstrează perechea existentă"]
     DOWNLOAD -->|da| CATALOG["Publică edițiile curentă și precedentă"]
-    CATALOG --> CURRENT["APK nou semnat și originale"]
-    CATALOG --> PREVIOUS["APK precedent și originale"]
-    CURRENT --> VERIFY{"Ambele dosare trec offline?"}
-    PREVIOUS --> VERIFY
+    CATALOG -->|înregistrează| CURRENT["APK nou semnat și originale"]
+    CATALOG -->|păstrează| PREVIOUS["APK precedent și originale"]
+    CURRENT -->|furnizează dovada| VERIFY{"Ambele dosare trec offline?"}
+    PREVIOUS -->|furnizează dovada| VERIFY
     VERIFY -->|nu| RECOVER["Recuperează dovezile lipsă"]
     VERIFY -->|da| DONE["Consemnează închiderea"]
 ```

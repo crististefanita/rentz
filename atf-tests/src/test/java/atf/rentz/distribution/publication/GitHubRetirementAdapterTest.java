@@ -36,17 +36,17 @@ class GitHubRetirementAdapterTest {
             String path = exchange.getRequestURI().getPath().substring("/repos/example/rentz".length());
             requests.add(exchange.getRequestMethod() + " " + path);
             if (exchange.getRequestMethod().equals("DELETE")) {
-                archivedBeforeDelete.set(Files.isRegularFile(output.resolve("release-28.json")) && OWNER.equals(channel.owner));
+                archivedBeforeDelete.set(Files.isRegularFile(output.resolve("release-27.json")) && OWNER.equals(channel.owner));
                 removed.set(true); exchange.sendResponseHeaders(204, -1); exchange.close(); return;
             }
             Object body = switch(path) {
                 case "" -> Map.of("full_name","example/rentz","private",false,"visibility","public","permissions",Map.of("push",true));
                 case "/branches/main" -> Map.of("commit",Map.of("sha",MAIN));
-                case "/git/ref/tags/v0.29.0", "/git/ref/tags/v0.28.0" -> Map.of("ref", "refs/tags/" + path.substring(path.lastIndexOf('/')+1), "object",Map.of("type","commit","sha",SOURCE));
+                case "/git/ref/tags/v0.29.0", "/git/ref/tags/v0.28.0", "/git/ref/tags/v0.27.0" -> Map.of("ref", "refs/tags/" + path.substring(path.lastIndexOf('/')+1), "object",Map.of("type","commit","sha",SOURCE));
                 case "/releases/latest" -> release(29);
-                case "/releases" -> removed.get() ? List.of(release(29)) : List.of(release(28),release(29));
-                case "/releases/28" -> release(28);
-                case "/releases/28/assets" -> List.of();
+                case "/releases" -> removed.get() ? List.of(release(28),release(29)) : List.of(release(27),release(28),release(29));
+                case "/releases/27" -> release(27);
+                case "/releases/27/assets" -> List.of();
                 case "/contents/README.md" -> {
                     byte[] readme = ("# Rentz\n\n## Jocul\n\n- [APK]("+PLAN.apkUrl()+")\n- [Online](https://crististefanita.github.io/rentz/)\n\n## Documentație\n").getBytes(StandardCharsets.UTF_8);
                     yield Map.of("encoding","base64","size",readme.length,"content",Base64.getEncoder().encodeToString(readme));
@@ -61,12 +61,13 @@ class GitHubRetirementAdapterTest {
             var endpoint = java.net.URI.create("http://127.0.0.1:"+server.getAddress().getPort()+"/");
             var github = new GitHubPublication(output,"offline_mock",endpoint,endpoint,ignored->{throw new IOException("No publication requested");});
             var adapter = new GitHubRetirement(github,channel,output,PLAN);
-            assertEquals(List.of(28L),ReleaseRetirement.retire(PLAN,adapter),"Only the old stable record is removed");
+            assertEquals(List.of(27L),ReleaseRetirement.retire(PLAN,adapter),"Only the edition beyond the retained pair is removed");
             assertTrue(archivedBeforeDelete.get(),"Durable metadata and channel ownership precede DELETE");
-            var archive = json.readTree(output.resolve("release-28.json").toFile());
+            var archive = json.readTree(output.resolve("release-27.json").toFile());
             assertEquals(SOURCE,archive.path("preservedTagSource").asText(),"Source tag is archived and never deleted");
-            assertEquals(28,archive.path("release").path("id").asInt(),"Metadata identifies the removed edition");
-            assertEquals(List.of("DELETE /releases/28"),requests.stream().filter(row->row.startsWith("DELETE")).toList(),"No tag writes or deletion retries");
+            assertEquals(27,archive.path("release").path("id").asInt(),"Metadata identifies the removed edition");
+            assertEquals(List.of("DELETE /releases/27"),requests.stream().filter(row->row.startsWith("DELETE")).toList(),"No tag writes or deletion retries");
+            assertFalse(Files.exists(output.resolve("release-28.json")), "The previous edition is kept");
             assertEquals(null,channel.owner,"Confirmed response releases only the acquired channel");
         } finally { server.stop(0); }
     }
