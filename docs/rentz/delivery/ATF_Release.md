@@ -392,7 +392,7 @@ flowchart LR
 
 - **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
 - **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
-- **README** — Verificatorul controlează dovezile descărcării și compară dimensiunea și SHA-256 pentru ambele Extent din fiecare ramură remote cu valorile din RAG. Recipisa publică `readme-publication` consemnează patru rezultate în `catalogReports`.
+- **README** — Verificatorul controlează dovezile descărcării și compară ambele Extent ale fiecărei ediții din ambele ramuri cu originalele calificate. Recipisa publică `readme-publication` consemnează opt rezultate în `catalogReports`.
 - **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
 </details>

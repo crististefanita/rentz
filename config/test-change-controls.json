@@ -329,7 +329,7 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "915c5078a81fbeb93b1e10f824538c602f303be0ecf2a9fb21d869ae11a57e44",
+      "sha256": "caf7a72ac6a85246942a77d1ed4bebe30609a280ca898992482011f3bfc50973",
       "criterion": "Reject a reversed or oversized catalog and any retained report or integrity mismatch."
     },
     {
@@ -364,13 +364,13 @@
     },
     {
       "proof": "test-qualified-runtime.ps1 controls.json and readme-publication.json catalogReports",
-      "reason": "Require the published EN and RO catalogs to carry both original Extent reports before public RAG closeout.",
+      "reason": "Verify the original Extents for the current and previous published editions on both Git branches.",
       "path": "scripts/verify-release-readme.ps1",
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Release README publication gate",
-      "sha256": "777855423db4e3dc6e17736a12f90702d11f9b85c1df9efdcba1215836e3c93d",
-      "criterion": "Both remote commits must link and contain the qualified HTML bytes for both reports. Compare the report inventory and Git blob SHA-256 with the RAG gates and record four observations."
+      "sha256": "43b9a79d70035647c8664c5b56b214ed2dac27c6f77d991f778ff27f36e250dc",
+      "criterion": "Use the same-source RAG gates and the predecessor manifest pinned by local-catalog. Require both expected versions and eight matching Git blobs."
     },
     {
       "path": "config/documentation-policy.json",
