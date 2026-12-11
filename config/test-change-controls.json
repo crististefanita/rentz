@@ -64,13 +64,13 @@
     },
     {
       "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Stage patch 0.36.3 alongside the published 0.36.2 product.",
+      "reason": "Record the verified publication and the installed signed APK smoke.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "bd7ad7f58a034d513ab3cd2ca8d39188d56e7fcc3c0827fee6cf26520de4455c",
-      "criterion": "Candidate 0.36.3 matches Gradle. Current 0.36.2 remains the published catalog entry during qualification."
+      "sha256": "fbb5c20cce9229b309fa5aa992b7c7f42daf7e4c6eb45d31d2725b6929c7f766",
+      "criterion": "Current 0.36.3 links to the verified signed product and its evidence."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
