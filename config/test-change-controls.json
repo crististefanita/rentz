@@ -103,14 +103,14 @@
       "criterion": "Find-RentzVisibleControl continues in the current direction until the control, an unchanged scroll edge, the deadline, or the declared finite gesture budget is reached; it does not reverse after a fixed three gestures."
     },
     {
-      "proof": "test-qualified-runtime.ps1 controls.json and component-suite-extent.html",
-      "reason": "Keep the offline README publication policy synchronized with the current English and Romanian headings and exact APK-then-browser link contract.",
+      "proof": "test-qualified-runtime.ps1 controls.json",
+      "reason": "Exercise the original Extent catalog contract with offline Git fixtures.",
       "path": "atf-tests/tools/test-qualified-runtime.ps1",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "94d50e6d5b62713fbb3f69aec6448878e383f5d49a95d72d85e7cd040ed56fcb",
-      "criterion": "Both The game and Jocul fixtures pass; duplicate or missing localized headings, extra prose or links, wrong order, stale APKs and misplaced release-documentation links are rejected without emulator or network access."
+      "sha256": "703074b9c9899584ceab4931b8d2834374e14179cfd7d6099a228c0d09efc402",
+      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected."
     },
     {
       "proof": "DocumentationContractTest and DocumentationControlsTest",
@@ -363,14 +363,14 @@
       "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused. The confirmed detail retains its original contributions after input mutation and rejects writes through the accessor."
     },
     {
-      "proof": "test-qualified-runtime.ps1 controls.json and release-readme fixtures",
-      "reason": "Verify the pushed README policy recognizes both published languages while retaining exact channel, link-order and release-documentation constraints.",
+      "proof": "test-qualified-runtime.ps1 controls.json and readme-publication.json catalogReports",
+      "reason": "Require the published EN and RO catalogs to carry both original Extent reports before public RAG closeout.",
       "path": "scripts/verify-release-readme.ps1",
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Release README publication gate",
-      "sha256": "7a79f640777ec0c807121d79c31d867cb79a018b037e2daebac0304b4952bf29",
-      "criterion": "The verifier accepts exactly one The game or Jocul section with the qualified APK then browser links; release documentation remains outside, and duplicates, redirects, stale/suffixed APK links or extra README copy are rejected."
+      "sha256": "5ed0a2bce5762003fee4412a5722626e6ad4e0f1e8fe197d5bd44926c3a77942",
+      "criterion": "Both remote commits must link and contain the qualified HTML bytes for both reports. Compare the report inventory and Git blob SHA-256 with the RAG gates and record four observations."
     },
     {
       "path": "config/documentation-policy.json",

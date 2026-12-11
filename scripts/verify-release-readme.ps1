@@ -145,6 +145,81 @@ function Confirm-RetirementReports($Gates,[string]$Source,[string]$ComponentExte
     }
 }
 
+function Get-CatalogReportBlobHash([string]$ProjectRoot, [string]$Object) {
+    $info = [Diagnostics.ProcessStartInfo]::new('git')
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    foreach ($arg in @('-C', $ProjectRoot, 'cat-file', 'blob', $Object)) {
+        $info.ArgumentList.Add($arg)
+    }
+
+    $process = [Diagnostics.Process]::Start($info)
+    if (!$process) { throw "Could not open Git report blob: $Object" }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stderr = $process.StandardError.ReadToEndAsync()
+        $digest = $sha.ComputeHashAsync($process.StandardOutput.BaseStream)
+        if (!$digest.Wait(30000) -or !$process.WaitForExit(5000) -or !$stderr.Wait(5000)) {
+            throw "Timed out reading Git report blob: $Object"
+        }
+        if ($process.ExitCode) { throw "Could not read Git report blob: $Object" }
+        return [Convert]::ToHexString($digest.Result).ToLowerInvariant()
+    } finally {
+        if (!$process.HasExited) { $process.Kill(); $null = $process.WaitForExit(5000) }
+        $sha.Dispose()
+        $process.Dispose()
+    }
+}
+
+function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [string]$ApkSha256,
+        [string]$ProjectRoot, [string]$Branch, [string]$Commit) {
+    $folder = "release/$Version"
+    $json = (git -C $ProjectRoot show "${Commit}:$folder/release-validation.json") -join [char]10
+    if ($LASTEXITCODE) { throw "The published manifest is missing from $Branch." }
+    $manifest = $json | ConvertFrom-Json
+    if ($manifest.publication.state -cne 'PUBLISHED' -or $manifest.qualification.status -cne 'PASS' -or
+            $manifest.release.versionName -cne $Version -or $manifest.release.sourceCommit -cne $Source -or
+            $manifest.publication.sourceCommit -cne $Source -or $manifest.release.sha256 -cne $ApkSha256) {
+        throw "The published manifest differs from the qualified release on $Branch."
+    }
+
+    $index = (git -C $ProjectRoot show "${Commit}:$folder/reports/README.md") -join [char]10
+    if ($LASTEXITCODE) { throw "The published report index is missing from $Branch." }
+    $required = [ordered]@{
+        componentExtent = @{gate='component-extent-report'; file='component-suite-extent.html'}
+        nativeExtent = @{gate='native-ui-report'; file='android-extent.html'}
+    }
+    $copies = $manifest.qualification.catalogReports
+    if (@($copies.PSObject.Properties.Name).Count -ne $required.Count) {
+        throw "Both catalog Extent reports must be declared on $Branch."
+    }
+
+    foreach ($key in $required.Keys) {
+        $report = $required[$key]
+        $path = "reports/$($report.file)"
+        $claim = @($Gates | Where-Object id -CEQ $report.gate)
+        $original = $manifest.qualification.evidence.$key
+        $entry = @($manifest.integrity.files | Where-Object path -CEQ $path)
+        if ($copies.$key -cne $path -or !$index.Contains("]($($report.file))") -or $entry.Count -ne 1 -or
+                $claim.Count -ne 1 -or $claim[0].status -cne 'PASS' -or $claim[0].artifactSourceCommit -cne $Source -or
+                $claim[0].receipt -cne $report.file -or $claim[0].receiptSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+                $claim[0].artifactBytes -le 0 -or $claim[0].artifactBytes -gt 128MB -or
+                $original.sha256 -cne $claim[0].receiptSha256 -or $original.bytes -ne $claim[0].artifactBytes -or
+                $entry[0].sha256 -cne $claim[0].receiptSha256 -or $entry[0].bytes -ne $claim[0].artifactBytes) {
+            throw "The $key route or inventory differs from the qualified Extent on $Branch."
+        }
+
+        $object = "${Commit}:$folder/$path"
+        $bytes = git -C $ProjectRoot cat-file -s $object
+        if ($LASTEXITCODE -or $bytes -cnotmatch '^[0-9]+$' -or [long]$bytes -ne $claim[0].artifactBytes -or
+                (Get-CatalogReportBlobHash $ProjectRoot $object) -cne $claim[0].receiptSha256) {
+            throw "The $key HTML differs from the qualified Extent on $Branch."
+        }
+        [ordered]@{branch=$Branch; commit=$Commit; gate=$report.gate; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
+    }
+}
+
 $rag = Get-Content -LiteralPath $RagReport -Raw | ConvertFrom-Json
 $source = $rag.candidate.sourceCommit
 $version = $rag.candidate.candidateVersion
@@ -204,7 +279,8 @@ if($Restricted){
     }
 }
 
-$remote = git -C $project ls-remote --symref origin HEAD "refs/tags/$tag" "refs/tags/$tag^{}"
+$catalogRefs = if (!$Restricted) { @('refs/heads/main','refs/heads/main_RO') }
+$remote = git -C $project ls-remote --symref origin HEAD "refs/tags/$tag" "refs/tags/$tag^{}" @catalogRefs
 if($LASTEXITCODE){throw 'Could not inspect the remote default branch and release tag.'}
 $headLine = @($remote | Where-Object {$_ -match '^[a-f0-9]{40}\s+HEAD$'})
 $tagLines = @($remote | Where-Object {$_ -match ('^[a-f0-9]{40}\s+refs/tags/'+[regex]::Escape($tag)+'(?:\^\{\})?$')})
@@ -247,6 +323,19 @@ if($Restricted){
     throw 'The pushed release catalog does not identify the verified APK version.'
 }
 
+$catalogReports = @(if (!$Restricted) {
+    $main = @($remote | Where-Object { $_ -cmatch '^([a-f0-9]{40})\s+refs/heads/main$' })
+    $companion = @($remote | Where-Object { $_ -cmatch '^([a-f0-9]{40})\s+refs/heads/main_RO$' })
+    if ($main.Count -ne 1 -or ($main[0] -split '\s+')[0] -cne $head -or $companion.Count -ne 1) {
+        throw 'Public closeout requires the default main branch and the Romanian release branch.'
+    }
+    $roHead = ($companion[0] -split '\s+')[0]
+    git -C $project fetch --no-tags origin $roHead | Out-Host
+    if ($LASTEXITCODE) { throw 'Could not fetch the Romanian release catalog commit.' }
+    Confirm-CatalogReports $rag.gates $source $version $digest $project 'main' $head
+    Confirm-CatalogReports $rag.gates $source $version $digest $project 'main_RO' $roHead
+})
+
 $null = New-Item -ItemType Directory -Path $RunRoot
 $report = Join-Path $RunRoot 'readme-publication.json'
 $latestEligible = Confirm-RetirementChannel ([bool]$Restricted) $catalog $proof $github $version $tag $head $repository
@@ -267,6 +356,7 @@ $retirementAllowed = $latestEligible -and $extentEvidence.Count -eq 2 -and
     channel = $(if($Restricted){'authenticated-only'}else{'public'})
     authenticatedDownload = 'PASS'
     anonymousDownload = $(if(!$Restricted){'PASS'}elseif($proof.authenticated.provider -ceq 'GitHub'){'DENIED'}else{'NOT_APPLICABLE'})
+    catalogReports = $catalogReports
     retirement = [ordered]@{
         allowed = [bool]$retirementAllowed
         latestTag = $(if($retirementAllowed){$tag}else{$null})

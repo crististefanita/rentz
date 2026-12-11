@@ -369,7 +369,7 @@ flowchart LR
 3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
 4. Retain the qualifying JUnit XML and the Maven and Gradle logs in `execution/` next to the dossier originals. Compare the XML with the regression receipts and retain a size and SHA-256 inventory at the live data root.
 
-5. Place the two qualified Extent HTML files under `release/<version>/reports/` in the published catalog. Add direct links to the report index. Bind each path in `qualification.catalogReports` to the corresponding original evidence key and record its size and SHA-256 in `integrity.files`. After synchronization, verify both files with the inventory and the same RAG report hashes before closing delivery.
+5. Publish both qualified Extent HTML files under `release/<version>/reports/` in both editions. Add direct links to the report index and bind each path to its original evidence key in `qualification.catalogReports`. Record size and SHA-256 in `integrity.files`. After pushing both branches, run the publication closeout against the same RAG report.
 
 <a id="release-publication-download"></a>
 
@@ -394,7 +394,7 @@ flowchart LR
 
 - **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
 - **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
-- **README** — `verify-release-readme.ps1` rereads the README at the remote commit and checks the link and catalog against download evidence. A passing `readme-publication` receipt can still have `retirement.allowed=false`.
+- **README** — The verifier checks the download evidence and reads both Extent blobs from each remote branch. It compares their size and SHA-256 with the qualified RAG gates. The public `readme-publication` receipt records four results under `catalogReports`. A passing receipt can still have `retirement.allowed=false`.
 - **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
 </details>
