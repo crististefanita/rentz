@@ -651,6 +651,88 @@ Case 'Pushed README requires one clean game section for each distribution channe
         }
     }
 }
+Case 'Public closeout requires both original Extent blobs and their catalog links' {
+    $scriptPath = Join-Path $project 'scripts/verify-release-readme.ps1'
+    $tokens = $null
+    $errors = $null
+    $ast = [Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)
+    Require (-not $errors) 'README verifier does not parse'
+    foreach ($name in @('Get-CatalogReportBlobHash','Confirm-CatalogReports')) {
+        $definition = $ast.Find({ param($node)
+            $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq $name
+        }, $true)
+        Require ($null -ne $definition) "The catalog verifier is missing $name"
+        . ([scriptblock]::Create($definition.Extent.Text))
+    }
+
+    $source = 'a' * 40
+    $apk = 'b' * 64
+    $version = '0.36.3'
+    $repo = Join-Path $fixture 'published-catalog-reports'
+    $folder = Join-Path $repo "release/$version"
+    $null = New-Item -ItemType Directory -Path "$folder/reports" -Force
+    git -C $repo init -q
+    Require ($LASTEXITCODE -eq 0) 'Could not create the catalog fixture repository'
+    $index = "$folder/reports/README.md"
+    $links = "[Component](component-suite-extent.html)" + [char]10 + "[Android](android-extent.html)"
+    [IO.File]::WriteAllText($index,$links)
+    $component = "$folder/reports/component-suite-extent.html"
+    $native = "$folder/reports/android-extent.html"
+    $nativeHtml = '<html>native pass</html>'
+    [IO.File]::WriteAllText($component,'<html>component</html>')
+    [IO.File]::WriteAllText($native,$nativeHtml)
+    $componentEntry = @{path='reports/component-suite-extent.html';sha256=(Hash $component);bytes=(Get-Item $component).Length}
+    $nativeEntry = @{path='reports/android-extent.html';sha256=(Hash $native);bytes=(Get-Item $native).Length}
+    $manifestPath = "$folder/release-validation.json"
+    $manifest = @{
+        release=@{versionName=$version;sourceCommit=$source;sha256=$apk}
+        publication=@{state='PUBLISHED';sourceCommit=$source}
+        qualification=@{
+            status='PASS'
+            catalogReports=@{componentExtent=$componentEntry.path;nativeExtent=$nativeEntry.path}
+            evidence=@{componentExtent=$componentEntry.Clone();nativeExtent=$nativeEntry.Clone()}
+        }
+        integrity=@{files=@($componentEntry,$nativeEntry)}
+    }
+    Json $manifestPath $manifest
+    $claims = @(
+        @{id='component-extent-report';status='PASS';artifactSourceCommit=$source;receipt='component-suite-extent.html';receiptSha256=$componentEntry.sha256;artifactBytes=$componentEntry.bytes}
+        @{id='native-ui-report';status='PASS';artifactSourceCommit=$source;receipt='android-extent.html';receiptSha256=$nativeEntry.sha256;artifactBytes=$nativeEntry.bytes}
+    )
+    function Save-CatalogFixture([string]$Message) {
+        git -C $repo add -A
+        Require ($LASTEXITCODE -eq 0) 'Could not stage the catalog fixture'
+        git -C $repo -c user.name='Catalog fixture' -c user.email='catalog@example.invalid' commit -qm $Message
+        Require ($LASTEXITCODE -eq 0) 'Could not commit the catalog fixture'
+        git -C $repo rev-parse HEAD
+    }
+    function Require-CatalogRejection([string]$Commit,[string]$Reason) {
+        $failure = $null
+        try { $null = @(Confirm-CatalogReports $claims $source $version $apk $repo 'main_RO' $Commit) }
+        catch { $failure = $_.Exception.Message }
+        Require ($failure -ceq $Reason) "Unexpected catalog result: $failure"
+    }
+
+    $head = Save-CatalogFixture 'Record the qualified reports'
+    $verified = @(Confirm-CatalogReports $claims $source $version $apk $repo 'main' $head)
+    Require ($verified.Count -eq 2 -and $verified[0].sha256 -ceq $componentEntry.sha256 -and
+        $verified[1].sha256 -ceq $nativeEntry.sha256 -and $verified[1].commit -ceq $head) 'Expected exact closeout digests'
+    $claims[1].artifactSourceCommit = 'c' * 40
+    Require-CatalogRejection $head 'The nativeExtent route or inventory differs from the qualified Extent on main_RO.'
+    $claims[1].artifactSourceCommit = $source
+
+    [IO.File]::WriteAllText($index,'[Component](component-suite-extent.html)')
+    Require-CatalogRejection (Save-CatalogFixture 'Remove the Android link') 'The nativeExtent route or inventory differs from the qualified Extent on main_RO.'
+    [IO.File]::WriteAllText($index,$links)
+    $manifest.qualification.Remove('catalogReports')
+    Json $manifestPath $manifest
+    Require-CatalogRejection (Save-CatalogFixture 'Omit report declarations') 'Both catalog Extent reports must be declared on main_RO.'
+    $manifest.qualification.catalogReports = @{componentExtent=$componentEntry.path;nativeExtent=$nativeEntry.path}
+    Json $manifestPath $manifest
+    [IO.File]::WriteAllText($native,'<html>native fail</html>')
+    Require ((Get-Item $native).Length -eq $nativeEntry.bytes) 'Tampered HTML must preserve the original length'
+    Require-CatalogRejection (Save-CatalogFixture 'Replace same-length Android HTML') 'The nativeExtent HTML differs from the qualified Extent on main_RO.'
+}
 Case 'Retirement reopens both qualified Extent files and rejects missing or foreign evidence' {
     $scriptPath = Join-Path $project 'scripts/verify-release-readme.ps1'
     $tokens = $null

@@ -364,7 +364,7 @@ flowchart LR
 3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
 4. Arhivează XML-urile JUnit și logurile Maven și Gradle ale rulării calificate în `execution/`, alături de originalele dosarului. Compară XML-urile cu recipisele de regresie și păstrează inventarul de dimensiuni și SHA-256 în rădăcina de date live.
 
-5. Așază cele două rapoarte Extent HTML calificate în `release/<versiune>/reports/` din catalogul publicat. Leagă-le direct din indexul rapoartelor. În `qualification.catalogReports`, asociază calea fiecărui raport cu cheia dovezii originale. Înregistrează dimensiunea și SHA-256 în `integrity.files`. După sincronizare, verifică ambele fișiere cu inventarul și cu amprentele din același RAG înainte de a închide livrarea.
+5. Publică ambele rapoarte Extent HTML calificate în `release/<versiune>/reports/` în ambele ediții. Adaugă linkuri directe în index și asociază fiecare cale cu cheia dovezii originale în `qualification.catalogReports`. Înregistrează dimensiunea și SHA-256 în `integrity.files`. După push pe ambele ramuri, rulează închiderea publicării cu același raport RAG.
 
 <a id="release-publication-download"></a>
 
@@ -389,7 +389,7 @@ flowchart LR
 
 - **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
 - **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
-- **README** — `verify-release-readme.ps1` recitește README-ul din commitul remote și confruntă linkul și catalogul cu dovezile descărcării. Un receipt `readme-publication` cu `PASS` poate avea `retirement.allowed=false`.
+- **README** — Verificatorul controlează dovezile descărcării și citește ambele fișiere Extent din fiecare ramură remote. Compară dimensiunea și SHA-256 cu valorile din porțile RAG. Recipisa publică `readme-publication` consemnează patru rezultate în `catalogReports`. O recipisă cu PASS poate avea `retirement.allowed=false`.
 - **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
 </details>
