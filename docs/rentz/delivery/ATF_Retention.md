@@ -37,9 +37,41 @@ flowchart LR
 | `infrastructure/signing` | Recovery copy of the canonical key in `.atf-signing` | Verify another recoverable copy first. |
 | `learning` | Exposure register and curated learning corpus | Verify the import and retain seed exposures. |
 | `validation` | Original release evidence, relevant red/green proofs and migration inventory | Apply the explicit audit policy. |
-| `distribution` | Current edition bytes and download receipts | Verify the successor and recovery from GitHub first. |
+| `distribution` | Signed APKs and portable dossiers for the current and previous published editions | Move an older dossier only under the audit policy after verifying both retained dossiers. |
 | `infrastructure/workspaces` | Uncommitted source or runtime still referenced by evidence | Save the work and inventory dependencies first. |
 | `infrastructure/cache` | Regenerable dependencies | Release leases and confirm reconstruction from the declared libraries. |
+
+<a id="published-evidence-pair"></a>
+
+## Published evidence pair
+
+The catalog follows the same current and previous edition structure as Whist. Verify both portable dossiers before closing a publication. The release tag pins the qualified source of each edition.
+
+```mermaid
+flowchart LR
+    accTitle: Rotation of the two published Rentz dossiers
+    accDescr: Publish only after matching the signed downloads. The new edition becomes current and the former current edition becomes previous. Verify both dossiers before considering older editions for retirement.
+    CANDIDATE["Qualified candidate"] --> DOWNLOAD{"Both downloads match?"}
+    DOWNLOAD -->|no| HOLD["Keep the existing pair"]
+    DOWNLOAD -->|yes| CATALOG["Publish current and previous"]
+    CATALOG --> CURRENT["New signed APK and originals"]
+    CATALOG --> PREVIOUS["Former current APK and originals"]
+    CURRENT --> VERIFY{"Both dossiers verify offline?"}
+    PREVIOUS --> VERIFY
+    VERIFY -->|no| RECOVER["Recover the missing evidence"]
+    VERIFY -->|yes| DONE["Record closeout"]
+```
+
+<details>
+<summary><strong>Legend — What moves with the published pair</strong></summary>
+
+- **Catalog** — `release/index.json` orders the published versions from newest to oldest. The candidate uses a separate field until publication.
+- **Evidence** — Keep each edition's original Extents with its manifest, signed APK, checksum, XML and logs. Verify a dossier using the digest from the published catalog.
+- **Rotation** — An older edition can leave the active catalog under the retention policy. Its source tag and original audit evidence stay available.
+
+</details>
+
+[Portable dossier verification](ATF_Release.md#portable-release-dossier)
 
 ## Moving and cleaning data
 

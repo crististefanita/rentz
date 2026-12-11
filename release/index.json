@@ -5,5 +5,9 @@
   "browserUrl": "https://crististefanita.github.io/rentz/",
   "versions": [
     "0.36.3"
-  ]
+  ],
+  "candidate": {
+    "version": "0.36.4",
+    "versionCode": 44
+  }
 }

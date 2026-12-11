@@ -44,8 +44,7 @@ public final class ReleaseCatalog {
         String version=index.path("currentVersion").asText(),repository=index.path("repository").asText();
         require(repository.matches("[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*"),"RELEASE-REPOSITORY");
         require(version.matches("(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)"),"RELEASE-VERSION");
-        require(index.path("schemaVersion").asInt()==1 && index.path("versions").isArray()
-                && index.path("versions").size()==1 && index.path("versions").get(0).asText().equals(version),"RELEASE-INDEX");
+        List<String> versions = retainedVersions(index, version);
         Path folder=root.resolve("release/"+version);JsonNode manifest=read(folder.resolve("release-validation.json"));
         require(!Files.isSymbolicLink(folder) && folder.toRealPath().startsWith(root.toRealPath()),"RELEASE-PHYSICAL-PATH");
         JsonNode identity=manifest.path("release");
@@ -65,16 +64,14 @@ public final class ReleaseCatalog {
         require(identity.path("apkName").asText().equals("RentzLab-"+version+".apk"),"RELEASE-FILENAME");
         for(String name:List.of("README.md","reports/README.md","release-notes.md"))
             require(Files.isRegularFile(folder.resolve(name)),"RELEASE-DOCUMENT: "+name);
-        try(var children=Files.list(root.resolve("release"))) {
-            require(children.filter(Files::isDirectory).map(p->p.getFileName().toString()).toList().equals(List.of(version)),"RELEASE-POPULATION");
-        }
+        verifyRetainedCatalog(root, versions, state, number(identity, "versionCode"));
         if (dataRoot != null && !dataRoot.isBlank()) {
             try (var paths = Files.walk(root.resolve("release"))) {
                 require(paths.noneMatch(path -> path.getFileName().toString().matches("(?i).*\\.apk(?:\\.sha256)?")),
                         "RELEASE-BINARY-IN-DOCUMENTATION");
             }
         }
-        require(Files.readString(root.resolve("release/README.md")).contains("("+version+"/README.md)"),"RELEASE-CATALOG-LINK");
++
         String guide=Files.readString(root.resolve("README.md"));
         String downloadRepository=repository;
         JsonNode readmePreview = index.path("readmePreview");
@@ -116,6 +113,56 @@ public final class ReleaseCatalog {
                 && manifest.path("publication").path("sourceCommit").asText().matches("[a-f0-9]{40}"),"RELEASE-PUBLISHED-IDENTITY");
         return new Edition(folder,manifest,target,state);
     }
+    static List<String> retainedVersions(JsonNode index, String current) throws IOException {
+        var retained = index.path("versions");
+        require(index.path("schemaVersion").asInt() == 1 && retained.isArray()
+                && retained.size() >= 1 && retained.size() <= 2
+                && current.equals(retained.get(0).asText()), "RELEASE-INDEX");
+        if (retained.size() == 1) return List.of(current);
+        String previous = retained.get(1).asText();
+        require(isCandidateVersionStep(previous, current), "RELEASE-RETAINED-ORDER");
+        return List.of(current, previous);
+    }
+
+    private static void verifyRetainedCatalog(Path root, List<String> versions, String state, long currentCode)
+            throws IOException {
+        Path release = root.resolve("release");
+        try (var children = Files.list(release)) {
+            var directories = children.filter(Files::isDirectory).map(p -> p.getFileName().toString()).toList();
+            require(new HashSet<>(directories).equals(new HashSet<>(versions)), "RELEASE-POPULATION");
+        }
+        String guide = Files.readString(release.resolve("README.md"));
+        for (String version : versions)
+            require(guide.contains("(" + version + "/README.md)"), "RELEASE-CATALOG-LINK");
+        if (versions.size() != 2) return;
+
+        String previous = versions.get(1);
+        Path folder = release.resolve(previous);
+        require(!Files.isSymbolicLink(folder) && Files.isRegularFile(folder.resolve("release-validation.json"),
+                java.nio.file.LinkOption.NOFOLLOW_LINKS), "RELEASE-RETAINED-PATH");
+        var manifest = read(folder.resolve("release-validation.json"));
+        var releaseIdentity = manifest.path("release");
+        var publication = manifest.path("publication");
+        var qualification = manifest.path("qualification");
+        String source = releaseIdentity.path("sourceCommit").asText();
+        String apk = "RentzLab-" + previous + ".apk";
+        require(state.equals("PUBLISHED") && publication.path("state").asText().equals("PUBLISHED")
+                && publication.path("channel").asText().equals("public")
+                && releaseIdentity.path("versionName").asText().equals(previous)
+                && releaseIdentity.path("applicationId").asText().equals("ro.rentzlab.app")
+                && releaseIdentity.path("apkName").asText().equals(apk)
+                && number(releaseIdentity, "versionCode") < currentCode
+                && source.matches("[a-f0-9]{40}") && publication.path("sourceCommit").asText().equals(source)
+                && qualification.path("status").asText().equals("PASS"), "RELEASE-RETAINED-IDENTITY");
+        require(qualification.path("catalogReports").path("componentExtent").asText().equals("reports/component-suite-extent.html")
+                && qualification.path("catalogReports").path("nativeExtent").asText().equals("reports/android-extent.html"),
+                "RELEASE-RETAINED-REPORTS");
+        for (String file : List.of("README.md", "release-notes.md", "reports/README.md",
+                "reports/component-suite-extent.html", "reports/android-extent.html"))
+            require(Files.isRegularFile(folder.resolve(file)), "RELEASE-RETAINED-DOCUMENT: " + file);
+        verifyPayload(folder, null, apk, manifest);
+    }
+
     private static String verifyRestrictedReceipt(Path root,String repository,String version,JsonNode identity,
                                                    JsonNode publication) throws IOException {
         String name="restricted-"+version+".json";
@@ -305,6 +352,7 @@ public final class ReleaseCatalog {
         for(JsonNode row:manifest.path("integrity").path("files")) {
             String path=ReleasePaths.relative(row.path("path").asText());
             require(expected.add(path) && !path.equals("release-validation.json"),"RELEASE-PAYLOAD-ENTRY");
+            if (isBinary(path, apkName) && binaries == null) continue;
             Path file=isBinary(path, apkName) ? binaries.resolve(path) : folder.resolve(path);
             require(Files.isRegularFile(file) && !Files.isSymbolicLink(file) && Files.size(file)==number(row,"bytes")
                     && ApkPayload.hash(file).equals(row.path("sha256").asText()),"RELEASE-PAYLOAD-HASH: "+path);
@@ -316,7 +364,7 @@ public final class ReleaseCatalog {
                 if(!name.equals("release-validation.json"))actual.add(name);
             }
         }
-        if (!binaries.equals(folder)) {
+        if (binaries == null || !binaries.equals(folder)) {
             actual.add(apkName);
             actual.add(apkName + ".sha256");
         }

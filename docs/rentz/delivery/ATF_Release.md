@@ -143,8 +143,8 @@ The native verifier derives the execution verdict from the receipt. Extent valid
 - Build only from the source pinned by the regression receipt. [Open RAG criteria](../../feedback/ATF_Release_RAG.md)
 
 - **Concurrent cache.** Use `-MavenRepository <dedicated-cache>` under `infrastructure/cache` when another process might load the same JARs. Preserve other owners' processes and record replacement failures.
-- **Isolation.** Release tools register staging outside source and Windows TEMP. Keep APK, reports and original proof in the external store. Publish the active edition's documents and manifest under `release/<version>`. The catalog retains one published edition with the candidate in its own index field. `local-catalog` rejects APKs or checksums under `release` and verifies the binary under external `distribution/incoming/<version>`. Update the index and README links after verifying the download.
-- **History.** Retain original evidence paths and source tags. Verify the new edition before retiring an older GitHub Release. [Post-cleanup check](ATF_Infrastructure.md#verificare-după-curățare)
+- **Isolation.** Stage the build outside the source. Git keeps the current and previous published catalogs with their manifests and verified Extents. `candidate` stays separate until the downloads pass. `local-catalog` checks the current APK and checksum under `distribution/incoming/<version>` and the retained reports against their manifest.
+- **History.** Preserve original evidence paths and source tags. Keep both stable editions when retiring older GitHub Releases. [Evidence retention](ATF_Retention.md#published-evidence-pair)
 - **Pinned commit.** Prepare DRAFT in a Rentz worktree allocated by the release tools. Regression rejects a dirty worktree and rechecks commit, population and hashes at completion.
 - **Android inputs.** The Release build obtains its source from the regression receipt. It reconciles the complete Android JVM inventory, including Gradle configuration, resources and UI library. `-UiSanityOnly` builds the isolated test package from that snapshot. The native runner produces its own Extent report.
 - **Tests.** Retain full Maven and Android JVM populations with zero failures, errors or skips. Governance tests and negative download controls run offline before publication.
@@ -197,7 +197,7 @@ The native gate requires fingerprints for transport, oracle and preservation, pl
 
 ## Retire public editions
 
-Retirement is an explicit post-publication operation. It requires both original qualification and current channel verification.
+Retirement runs after publication and channel verification. The newest stable edition and its immediate predecessor remain available.
 
 ```mermaid
 flowchart LR
@@ -252,7 +252,7 @@ Start with the edition manifest. It identifies the original component and native
 
 | File | Role |
 |---|---|
-| `release/index.json` | Current version and repository. The source retains only the active edition's dossier. |
+| `release/index.json` | Current version, repository and a newest-first list of up to two published editions. |
 | `release-validation.json` | Binary identity, state, qualification and hash inventory. |
 | README and release notes | Download and confirmed capabilities, with a link to reports for test detail. |
 | reports/README | Scope, provenance, overlaps and boundaries of each selection. |

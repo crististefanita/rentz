@@ -362,6 +362,8 @@ stateDiagram-v2
 <a id="rulare-și-dovezi"></a>
 ## Execution and evidence
 
+Archive each published release by its own source tag and run. The current and previous dossiers preserve XML, logs, original Extents and the signed APK with its checksum. [Published evidence pair](../delivery/ATF_Retention.md#published-evidence-pair)
+
 | Scope | Entry point and evidence |
 | --- | --- |
 | One rule or Android JVM transition | The [executable map](ATF_ExecutableTests.md) links the cases and exact selector. <br> **Evidence.** Read the runner XML to confirm the selected methods ran and passed. |

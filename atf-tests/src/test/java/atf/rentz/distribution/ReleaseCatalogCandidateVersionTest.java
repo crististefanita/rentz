@@ -1,6 +1,9 @@
 package atf.rentz.distribution;
 
 import atf.testkit.AtfComponentTest;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,6 +17,20 @@ class ReleaseCatalogCandidateVersionTest {
                 () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("1.2.8", "1.3.0")),
                 () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("0.9.7", "1.0.0")),
                 () -> assertTrue(ReleaseCatalog.isCandidateVersionStep("1.8.4", "2.0.0")));
+    }
+
+    @Test void retainedPairStartsWithCurrentAndKeepsCandidateSeparate() throws Exception {
+        var json = new ObjectMapper();
+        var catalog = json.readTree("""
+                {"schemaVersion":1,"versions":["0.36.10","0.36.9"],"candidate":{"version":"0.36.11","versionCode":51}}
+                """);
+        assertEquals(List.of("0.36.10", "0.36.9"), ReleaseCatalog.retainedVersions(catalog, "0.36.10"));
+        for (String invalid : List.of("[]", "[\"0.36.9\",\"0.36.10\"]", "[\"0.36.10\",\"0.36.10\"]",
+                "[\"0.36.10\",\"0.36.8\"]", "[\"0.36.10\",\"0.36.9\",\"0.36.8\"]")) {
+            var changed = json.createObjectNode().put("schemaVersion", 1);
+            changed.set("versions", json.readTree(invalid));
+            assertThrows(IOException.class, () -> ReleaseCatalog.retainedVersions(changed, "0.36.10"), invalid);
+        }
     }
 
     @Test void rejectsSkippedPatchesSkippedMajorsAndNonForwardCandidates() {

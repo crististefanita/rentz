@@ -37,18 +37,21 @@ public final class ReleaseRetirement {
             var older = current.editions().stream().filter(row -> !row.draft() && !row.prerelease()
                     && numeric(row.tag()) && compare(row.tag(), plan.tag()) < 0)
                     .sorted((a, b) -> compare(a.tag(), b.tag())).toList();
-            for (var edition : older) {
+            if (older.size() < 2) return List.of();
+            var retained = older.getLast();
+            for (var edition : older.subList(0, older.size() - 1)) {
                 lease.check();
                 var before = remote.observe(plan); validate(plan, before);
-                require(before.editions().contains(edition), "EDITION-DRIFT");
+                require(before.editions().contains(retained) && before.editions().contains(edition), "EDITION-DRIFT");
                 remote.archive(edition);
                 lease.check();
                 var archived = remote.observe(plan); validate(plan, archived);
-                require(archived.editions().contains(edition), "EDITION-DRIFT");
+                require(archived.editions().contains(retained) && archived.editions().contains(edition), "EDITION-DRIFT");
                 IOException uncertain = null;
                 try { remote.deleteRelease(edition.id()); } catch (IOException lost) { uncertain = lost; }
                 // Never repeat DELETE after an uncertain response. Inspect the authoritative inventory.
                 lease.check(); var after = remote.observe(plan); validate(plan, after);
+                require(after.editions().contains(retained), "EDITION-DRIFT");
                 if (after.editions().stream().anyMatch(row -> row.id() == edition.id())) {
                     if (uncertain != null) throw uncertain;
                     throw new IOException("RETIREMENT-DELETE-NOT-CONFIRMED");

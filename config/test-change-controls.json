@@ -54,23 +54,23 @@
     },
     {
       "proof": "Same-source Android qualification and Android badging.",
-      "reason": "Stage version 0.36.3 with Android version code 43.",
+      "reason": "Stage version 0.36.4 with Android version code 44.",
       "path": "rentz-lab-app/app/build.gradle",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz Android release",
-      "sha256": "0a6671915e0e488a6b2e30457efc71a31fc1aab2e52bf210c09b573c6dd31f9c",
+      "sha256": "3535ce0774ed02f4c2e3a376ba05168fa41114fc3e13662368ad23123f9cbb23",
       "criterion": "Qualified and installed APKs share the same version name, code, package and SHA-256."
     },
     {
       "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Record the verified publication and the installed signed APK smoke.",
+      "reason": "Stage the adjacent maintenance candidate and retain the published baseline.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "fbb5c20cce9229b309fa5aa992b7c7f42daf7e4c6eb45d31d2725b6929c7f766",
-      "criterion": "Current 0.36.3 links to the verified signed product and its evidence."
+      "sha256": "699c1ae5bc59733b979e5aebe995a4b2008aa4b7d0aebe284b4f61e95972a741",
+      "criterion": "The newest-first list holds up to two published releases and the candidate remains separate."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
@@ -324,13 +324,13 @@
     },
     {
       "proof": "ReleaseCatalogCandidateVersionTest and ReleaseGovernanceTest.",
-      "reason": "Admit the next maintenance patch in the release catalog and preview rules.",
+      "reason": "Validate the current and previous published evidence catalogs independently.",
       "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java",
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "e6c72e33c9852f2a8fd3fddfdfc349d96f40cebc143c9c62fb1298ea02a0b0eb",
-      "criterion": "Approve a consecutive patch, preserve the forward minor and next major rules, and verify a higher Android versionCode."
+      "sha256": "915c5078a81fbeb93b1e10f824538c602f303be0ecf2a9fb21d869ae11a57e44",
+      "criterion": "Reject a reversed or oversized catalog and any retained report or integrity mismatch."
     },
     {
       "proof": "Android component Extent for local Rentz rankings.",
@@ -965,10 +965,10 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "reason": "Cover adjacent maintenance patches in the established release ordering.",
+      "reason": "Cover the retained pair and preserve candidate version policy.",
       "proof": "ReleaseCatalogCandidateVersionTest XML and component Extent.",
-      "criterion": "Accept the adjacent patch and reject a skipped patch, while preserving minor and major cases.",
-      "sha256": "b9cf3b1ec6e7d3c429649c89f90a17d0607b6f8c86b0f4335113db0bc086a4bf"
+      "criterion": "Accept distinct newest-first editions and reject empty, reversed, duplicate, skipped or oversized retention.",
+      "sha256": "4ff46609e9ed579f74608fa0098b856548db349b86bc22f546f7a47d2d23b46e"
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
@@ -979,6 +979,26 @@
       "proof": "Release gate diagnostics and same-source RAG qualification.",
       "criterion": "The gate reports patch, minor and major policy alongside the Android versionCode check.",
       "sha256": "abd6d57db9b9b159e499df23b52f648db50705f75d1dbde36b0a05b8c2c0cde8"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/retirement/ReleaseRetirement.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Protect the immediately preceding stable GitHub Release from retirement.",
+      "proof": "ReleaseRetirementTest XML and component Extent.",
+      "criterion": "Both stable releases survive; archive and confirm removal only for older entries under the channel lease.",
+      "sha256": "bdad933b13741b6b24f054e5066737d55b043402c031c6b9a84f1e7a0439e2fb"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/ReleaseRetirementTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Exercise two-edition retention through the mock release channel.",
+      "proof": "ReleaseRetirementTest XML and component Extent.",
+      "criterion": "Latest and previous survive; exact-fit inventory produces no writes and uncertain deletes are reconciled.",
+      "sha256": "bb9ce0c852d0f4c913389180dc8892b9f777bdee126c7dc25aef4f934802dd76"
     }
   ]
 }
