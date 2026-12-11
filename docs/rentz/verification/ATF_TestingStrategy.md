@@ -353,6 +353,8 @@ stateDiagram-v2
 
 ## Rulare și dovezi
 
+Arhivați fiecare ediție publicată cu tagul de sursă și execuția ei. Dosarele edițiilor curentă și precedentă păstrează XML-urile, logurile, rapoartele Extent originale și APK-ul semnat cu checksum. [Perechea de dovezi publicate](../delivery/ATF_Retention.md#published-evidence-pair)
+
 | Scop | Punct de intrare și dovezi |
 | --- | --- |
 | O regulă sau o tranziție pe Android JVM | [Harta executabilă](ATF_ExecutableTests.md) indică probele și selectorul exact. <br> **Dovezi.** Citește XML-ul runnerului și confirmă că metodele selectate au rulat și au trecut. |

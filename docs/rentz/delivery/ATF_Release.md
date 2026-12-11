@@ -138,8 +138,8 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - Buildul folosește numai sursa fixată din receipt-ul regresiei. [Criteriile RAG rămase](../../feedback/ATF_Release_RAG.md)
 
 - **Cache concurent:** folosiți `-MavenRepository <cache-dedicat>` la calificare când alte procese pot încărca aceleași JAR-uri; calea rămâne în `infrastructure/cache`. Nu opriți procesele altui proprietar și nu transformați eroarea de înlocuire într-un rezultat verde.
-- **Izolare:** staging-ul este workspace-ul temporar înregistrat de uneltele de release Rentz, în afara sursei și a TEMP-ului Windows. APK-ul, rapoartele și dovada originală rămân în depozitul extern. În `release/<versiune>` se publică documentele ediției, manifestul și copiile verificate ale celor două rapoarte Extent. Catalogul păstrează o singură ediție publicată, iar candidatul are un câmp separat în index. Poarta `local-catalog` refuză orice APK sau checksum găsit sub `release` și verifică binarul în `distribution/incoming/<versiune>` din rădăcina de date. Actualizați indexul și linkurile din README numai după descărcarea verificată.
-- **Istoric:** Păstrați la căile originale dovezile citite de RAG și tagurile de sursă. Retragerea unei intrări GitHub Release urmează verificarea ediției noi. [Verificarea după curățare](ATF_Infrastructure.md#verificare-după-curățare)
+- **Izolare.** Staging-ul rămâne în afara sursei. Git păstrează cataloagele edițiilor curentă și precedentă cu manifestele și fișierele Extent verificate. `candidate` rămâne separat până trec descărcările. `local-catalog` verifică APK-ul curent și checksum-ul din `distribution/incoming/<versiune>` și rapoartele păstrate după manifest.
+- **Istoric.** Păstrați căile dovezilor originale și tagurile de sursă. Păstrați ambele ediții stabile la retragerea intrărilor GitHub Release mai vechi. [Retenția dovezilor](ATF_Retention.md#published-evidence-pair)
 - **Commit fixat:** pregătiți candidatul DRAFT într-un worktree Rentz dintr-un workspace alocat de uneltele de release. Regresia refuză un worktree modificat și verifică din nou commit-ul, populația și hash-urile la final.
 - **Intrări Android:** build-ul Release preia automat sursa din receipt-ul regresiei. Confruntă întregul inventar Android JVM, inclusiv configurația Gradle, resursele și biblioteca UI. `-UiSanityOnly` construiește pachetul de test izolat din același snapshot. Runnerul nativ produce propriul raport Extent.
 - **Teste:** se păstrează populațiile Maven și Android JVM, fără FAIL, erori sau skip-uri; o selecție scurtă nu se redenumește regresie. Testele de guvernanță și controalele negative ale descărcării se execută offline înainte de publicare.
@@ -192,7 +192,7 @@ Poarta nativă cere amprentele transportului, oracolului și conservării, precu
 
 ## Retragerea edițiilor publice
 
-Retragerea este o operație explicită după publicare. Un raport local ori un link funcțional, luat separat, nu autorizează ștergerea.
+Retragerea urmează publicării și verificării canalului. Ediția stabilă curentă și predecesoarea ei rămân disponibile.
 
 ```mermaid
 flowchart LR
@@ -247,7 +247,7 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 
 | Fișier | Rol |
 |---|---|
-| release/index.json | Versiunea curentă și repository-ul; sursa păstrează numai dosarul ediției active. |
+| `release/index.json` | Versiunea curentă, repository-ul și lista a cel mult două ediții publicate, de la nouă la veche. |
 | release-validation.json | Identitatea binarului, starea, calificarea și inventarul hash-urilor. |
 | README și release-notes | Descărcare și capabilități confirmate; testele se explică prin legătura către reports. |
 | reports/README | Scopul fiecărei selecții, proveniența, suprapunerile și limitele ei. |

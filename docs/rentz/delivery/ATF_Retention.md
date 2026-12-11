@@ -37,9 +37,41 @@ flowchart LR
 | `infrastructure/signing` | Copie de recuperare a cheii canonice din `.atf-signing` | După verificarea unei alte copii recuperabile. |
 | `learning` | Registru de expunere și corpus selectat pentru învățare | După import verificat; semințele expuse nu se uită. |
 | `validation` | Dovezi originale ale livrării, probe relevante roșu/verde și inventarul migrării | După politica explicită de audit, nu ca intermediare. |
-| `distribution` | Octeții ediției curente și receipt-urile descărcării | După verificarea succesorului și a recuperării din GitHub. |
+| `distribution` | APK-uri semnate și dosare portabile pentru edițiile curentă și precedentă | Mutarea unui dosar mai vechi urmează politica de audit, după verificarea perechii păstrate. |
 | `infrastructure/workspaces` | Surse necomise sau runtime încă referit de o dovadă | După salvarea lucrului și inventarierea dependențelor. |
 | `infrastructure/cache` | Dependențe regenerabile | După eliberarea rezervărilor; se poate reface din bibliotecile declarate. |
+
+<a id="published-evidence-pair"></a>
+
+## Perechea de ediții publicate
+
+Catalogul urmează structura Whist cu ediția curentă și cea precedentă. Verificați ambele dosare portabile înainte de închiderea publicării. Tagul fiecărei ediții fixează sursa calificată.
+
+```mermaid
+flowchart LR
+    accTitle: Rotația celor două dosare Rentz publicate
+    accDescr: Publicarea urmează verificării descărcărilor semnate. Ediția nouă devine curentă, iar cea curentă devine precedentă. Verificați ambele dosare înainte de a evalua retragerea edițiilor mai vechi.
+    CANDIDATE["Candidat calificat"] --> DOWNLOAD{"Ambele descărcări corespund?"}
+    DOWNLOAD -->|nu| HOLD["Păstrează perechea existentă"]
+    DOWNLOAD -->|da| CATALOG["Publică edițiile curentă și precedentă"]
+    CATALOG --> CURRENT["APK nou semnat și originale"]
+    CATALOG --> PREVIOUS["APK precedent și originale"]
+    CURRENT --> VERIFY{"Ambele dosare trec offline?"}
+    PREVIOUS --> VERIFY
+    VERIFY -->|nu| RECOVER["Recuperează dovezile lipsă"]
+    VERIFY -->|da| DONE["Consemnează închiderea"]
+```
+
+<details>
+<summary><strong>Legendă — Ce păstrează perechea publicată</strong></summary>
+
+- **Catalog** — `release/index.json` ordonează versiunile publicate de la nouă la veche. Candidatul ocupă un câmp separat până la publicare.
+- **Dovezi** — Păstrați rapoartele Extent originale lângă manifest, APK, checksum, XML și loguri. Verificați dosarul cu amprenta manifestului publicat.
+- **Rotație** — O ediție mai veche poate ieși din catalogul activ conform politicii de retenție. Tagul de sursă și dovezile originale de audit rămân disponibile.
+
+</details>
+
+[Verificarea dosarului portabil](ATF_Release.md#portable-release-dossier)
 
 ## Mutare și curățare
 

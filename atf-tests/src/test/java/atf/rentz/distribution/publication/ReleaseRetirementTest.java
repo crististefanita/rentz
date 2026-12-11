@@ -22,13 +22,13 @@ class ReleaseRetirementTest {
     static final ReleaseRetirement.Plan PLAN = new ReleaseRetirement.Plan("example/rentz", "0.29.0", SHA, MAIN,
             29, "https://github.com/example/rentz/releases/download/v0.29.0/RentzLab-0.29.0.apk");
 
-    @Test void onlyOlderStableEditionsAreArchivedThenRemovedWhileTagsStayOutsideTheWritePort() throws Exception {
+    @Test void keepsCurrentAndPreviousStableEditionsAndArchivesTheRest() throws Exception {
         var remote = new Channel();
-        assertEquals(List.of(9L, 28L), ReleaseRetirement.retire(PLAN, remote), "Numeric versions, not lexical ordering");
-        assertEquals(List.of("archive:9", "delete:9", "archive:28", "delete:28"), remote.writes, "Audit precedes each deletion");
+        assertEquals(List.of(9L), ReleaseRetirement.retire(PLAN, remote), "Numeric versions, not lexical ordering");
+        assertEquals(List.of("archive:9", "delete:9"), remote.writes, "Audit precedes each deletion");
         assertTrue(remote.closed, "Promotion lease released after the last verification");
-        assertEquals(List.of("v0.29.0", "v0.30.0", "snapshot"), remote.editions.stream().map(ReleaseRetirement.Edition::tag).toList(),
-                "Latest, drafts and non-version records remain available");
+        assertEquals(List.of("v0.28.0", "v0.29.0", "v0.30.0", "snapshot"), remote.editions.stream().map(ReleaseRetirement.Edition::tag).toList(),
+                "Latest, predecessor, drafts and non-version records remain available");
     }
     @ParameterizedTest @ValueSource(strings={"permission", "main", "tag", "latest", "readme", "duplicate"})
     void invalidOrStaleAuthorityCannotDeleteAnyEdition(String defect) {
@@ -50,8 +50,14 @@ class ReleaseRetirementTest {
     }
     @Test void anUncertainDeleteResponseIsReconciledByReadingWithoutRepeatingDelete() throws Exception {
         var remote = new Channel(); remote.responseLost = true;
-        assertEquals(List.of(9L, 28L), ReleaseRetirement.retire(PLAN, remote), "Confirmed absence resolves response uncertainty");
-        assertEquals(2L, remote.writes.stream().filter(x -> x.startsWith("delete:")).count(), "One DELETE per old edition");
+        assertEquals(List.of(9L), ReleaseRetirement.retire(PLAN, remote), "Confirmed absence resolves response uncertainty");
+        assertEquals(1L, remote.writes.stream().filter(x -> x.startsWith("delete:")).count(), "One DELETE per old edition");
+    }
+    @Test void noRetirementIsNeededWhenBothStableEditionsFit() throws Exception {
+        var remote = new Channel();
+        remote.editions.removeIf(edition -> edition.id() == 9);
+        assertEquals(List.of(), ReleaseRetirement.retire(PLAN, remote), "The current and previous edition fit");
+        assertEquals(List.of(), remote.writes, "No archive or DELETE for retained editions");
     }
     @ParameterizedTest @ValueSource(ints={204, 403, 500})
     void githubDeleteHasOneBoundedRequestAndRequiresAnEmpty204(int status) throws Exception {
