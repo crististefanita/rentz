@@ -43,14 +43,14 @@
       "criterion": "The quick selector resolves the real JUnit governance class and introduces no platform probe."
     },
     {
-      "proof": "Workspace governance and the Quick CI decision and component receipts.",
-      "reason": "Register the Android Quick evidence producer.",
+      "proof": "Workspace governance and the installed APK smoke receipt.",
+      "reason": "Register the signed APK smoke evidence producer.",
       "path": "config/infrastructure-workspaces.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz JVM qualification",
-      "sha256": "549bbdc84f5d8b80dbfdc6b4cb39f05d4a790460923d16b432f1b4aae98604d0",
-      "criterion": "The launcher pins the source and writes outside the tracked checkout."
+      "sha256": "8ce4d3c2f25db853d5dc5f25df63a8d2cb995ecf95243ed3579f525b4e84812a",
+      "criterion": "The new producer retains original observations within the declared artifact root."
     },
     {
       "proof": "Same-source Android qualification and Android badging.",
