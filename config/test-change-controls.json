@@ -64,13 +64,13 @@
     },
     {
       "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Stage the adjacent maintenance candidate and retain the published baseline.",
+      "reason": "Record the verified publication and the installed signed APK smoke.",
       "path": "release/index.json",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz release catalog",
-      "sha256": "699c1ae5bc59733b979e5aebe995a4b2008aa4b7d0aebe284b4f61e95972a741",
-      "criterion": "The newest-first list holds up to two published releases and the candidate remains separate."
+      "sha256": "19db7fa9f7c16383f8f87f60e9e133ec9c14b5eac8358441f5699aecb8013395",
+      "criterion": "Current 0.36.4 links to the verified signed product and its evidence."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
