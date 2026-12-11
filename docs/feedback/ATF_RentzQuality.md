@@ -99,6 +99,20 @@ The public `HandResult` constructor exercises the settlement breakdown. `PublicP
 - **Negative controls** — A wrapping subtotal and a blind last contract each fail their target case in an isolated copy.
 - **Evidence** — The external `validation/rentz-ledger-coverage-0365` directory retains JUnit XML, logs, receipts, and both JaCoCo reports. The hosted baseline run has separate Maven and Android JVM evidence. [Quick CI baseline](https://github.com/crististefanita/rentz/actions/runs/48870305793)
 
+### Bring the shared score projection into Quick
+
+The same projection supplies Android and Web. Its isolated JVM suite now checks old results without a breakdown, malformed finishing order, and absent confirmed totals in `quick`. The adapter journeys still verify history after restart, localization and rendered layout. [Projection suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java)
+
+| JaCoCo 0.8.13 · branches | Before | After |
+| --- | ---: | ---: |
+| `ScoreSettlement.project` | 16/18 | 18/18 |
+| `ScoreSettlement.isCompleteSeatOrder` | 7/10 | 10/10 |
+| `game-core` | 1,021/1,181 | 1,026/1,181 |
+
+- **Proof** — Baseline `3086cfc` ran 205 engine cases. With the projection suite changes, 209 ran against the same 55 production class files. The receipts and reports are under `validation/rentz-shift-left-3086cfc`.
+- **Next ledger seam** — `DealEnding.fromJournal` covers 0/4 engine branches in the baseline. Its version mapping and unknown-version refusal can run in core; Android owns missing JSON fields and replay of legacy checkpoints. [Version mapping](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Legacy replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
+- **Android impact** — Two new files under `game-core/src/test` triggered all 191 app Android JVM cases. The Gradle log has `:game-core:jar` and `:app:testDebugUnitTest`, and application coverage repeats 1,474/2,184 branches. A narrower selector should route pure engine test edits to `game-core` Maven and Gradle while retaining the app suite for production and app inputs. [Quick CI on `3086cfc`](https://github.com/crististefanita/rentz/actions/runs/48874856599)
+
 ### Shift-left backed by JaCoCo
 
 The ATF-AI coverage guide ties every measurement to its source, class files, executed cohort and native verdict. The Rentz recheck applies that model to `SessionRepositoryTest` on the production bytecode retained from 0.36.0. [ATF-AI coverage guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)

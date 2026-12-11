@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
-      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
-      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
+      "reason": "Run the platform-neutral score projection in quick alongside settlement and public-ledger checks.",
+      "criterion": "Keep existing score projections, cover malformed finish order and missing historical fields, and retain adapter tests.",
+      "proof": "ScoreSettlementTest in the quick XML, Gradle JUnit XML and JaCoCo before and after with identical production classes.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "333677ca155dae10a586fa1b1410d5dd3a015c918515974e78cd3894d79f8012"
+      "sha256": "9310d614de9e5e2c6222dbca6d6db24510ab3a67450181635c8a6b57247a1e3e"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1119,6 +1119,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "35ec43014e76c0f11e152c7ec51f1752be3c97ab6fd42cb190174b57c22522af"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Run the platform-neutral score projection in quick alongside settlement and public-ledger checks.",
+      "criterion": "Keep existing score projections, cover malformed finish order and missing historical fields, and retain adapter tests.",
+      "proof": "ScoreSettlementTest in the quick XML, Gradle JUnit XML and JaCoCo before and after with identical production classes.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "1e93e9f38fbdd3150d9baf3ca46495606f691979f2d69583d820b31334d97344"
     }
   ]
 }
