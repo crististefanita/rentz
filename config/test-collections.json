@@ -10,6 +10,7 @@
         "RentzSettlementTest",
         "ScoreProfileUnitTest",
         "DealSeedUnitTest",
+        "DealEndingUnitTest",
         "HandScoringUnitTest",
         "PublicProgressUnitTest",
         "ScoreSettlementTest",

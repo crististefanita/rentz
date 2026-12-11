@@ -56,6 +56,7 @@ The `learning` collection checks policies and arena protocol. The `quick` and `r
 |---|---|
 | [Scoring profile](src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Deal seed](src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java) | Unit cases for award tables, exact score limits, trick inputs and aliases of the same deal state. |
 | [Settlement breakdown](src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java) · [Public ledger](src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java) | Unit cases for the finishing order, score categories, cumulative history and the last available contract. |
+| [Journal rules identity](src/test/java/ro/rentzlab/core/deal/DealEndingUnitTest.java) | Unit cases for the recorded deal ending, its canonical version and refusal of an unknown identity. |
 | [Shared score projection](src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java) | Unit cases for confirmed score rows and seat order when an older result has no breakdown or the finishing order is invalid. |
 | [Rules](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Deck, tricks, choice, blind choice and simulated games. |
 | [Sequences](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Turn boundaries, completion and public memory. |

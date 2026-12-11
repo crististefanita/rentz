@@ -80,6 +80,20 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 - APK assembly requires `regression`, including Android JVM. A focused result retains its original scope.
 - The arena and native adapter require their compiled class descriptor and qualified component. Each can run independently of unrelated narrative scenarios.
 
+<a id="quick-jvm-impact"></a>
+### Quick JVM impact and evidence
+
+Hosted [Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) runs the pinned Maven selection. The Gradle job compares the same candidate with a verified Git ancestor and records each affected path. [Impact selector](../../../scripts/RentzAndroidQuickPlan.psm1)
+
+| Change | Gradle task | Original evidence |
+| --- | --- | --- |
+| Engine test source or fixture | `:game-core:test` | `engine-junit/` and `gradle.log` |
+| App, engine production, build inputs or an unavailable base | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` and `coverage/` |
+| Both engine tests and app inputs | Both tasks in one invocation | Both XML folders, one log and app coverage |
+| Only documentation or unrelated paths | `SKIPPED` | `result.json` |
+
+The Gradle receipt identifies the source, base, tasks and test counts by module. Its inventory includes SHA-256 for each original. Release qualification uses the separate [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1).
+
 <a id="reproducerea-sursei-atestate"></a>
 
 ## Reproduce the attested source
