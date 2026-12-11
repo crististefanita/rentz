@@ -1,0 +1,15 @@
+# Execuția testelor
+
+## Pe scurt
+
+Alege ghidul care răspunde la întrebarea despre test, rulare sau dovezi. [Indexul de verificare](../../rentz/verification/README.md) cuprinde toate ghidurile Rentz din acest domeniu.
+
+| Ce am nevoie să aflu? | Ghid responsabil | Ce obțin |
+|---|---|---|
+| Ce nivel și runner acoperă schimbarea? | [Matricea modul × nivel de testare](../../rentz/verification/ATF_TestMatrix.md#module-level-matrix) | Runnerul și dovada așteptată pentru fiecare nivel. |
+| Cum selectez și rulez o probă punctuală? | [Ghidul de testare](../../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) · [Cazuri executabile](../../rentz/verification/ATF_ExecutableTests.md) | Selectorii, verificările și recipisa cazurilor executate. |
+| Ce probă acoperă comportamentul pe platformă? | [Acceptanța Android](../../rentz/adapters/ATF_Android.md) · [Verificarea Web locală](../../../atf-ui-browser/README.md#compilare-și-verificări-locale) | Verificările pe dispozitiv și rulările în browser pentru comportamentul afectat. |
+| Cum calific o colecție offline? | [Calificarea consumatorului](../../rentz/verification/ATF_Qualification.md#colecții-și-populații) | Populația declarată, intrările înghețate și rezultatele originale de confruntat. |
+| Cum reiau după o întrerupere? | [Recuperarea calificării](../../rentz/verification/ATF_Qualification.md#recovering-qualification) | Pașii pentru păstrarea rulării parțiale și reluarea de la dovada potrivită. |
+
+[Indexul documentației](../../README.md)
