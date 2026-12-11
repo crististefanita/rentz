@@ -149,12 +149,17 @@ class ReleaseGovernanceTest {
         Path root=ReleaseCatalog.root(),fixture=temporary.resolve("unavailable");
         var index=ReleaseCatalog.read(root.resolve("release/index.json"));
         String version=index.required("currentVersion").asText(),repository=index.required("repository").asText();
-        Path original=root.resolve("release/"+version),copy=fixture.resolve("release/"+version);
-        try(var files=Files.walk(original)) {
-            for(Path file:files.filter(Files::isRegularFile).toList()) {
-                Path target=copy.resolve(original.relativize(file));Files.createDirectories(target.getParent());Files.copy(file,target);
+        for (var retained : index.required("versions")) {
+            Path original = root.resolve("release").resolve(retained.asText());
+            try (var files = Files.walk(original)) {
+                for (Path file : files.filter(Files::isRegularFile).toList()) {
+                    Path target = fixture.resolve(root.relativize(file));
+                    Files.createDirectories(target.getParent());
+                    Files.copy(file, target);
+                }
             }
         }
+        Path copy = fixture.resolve("release").resolve(version);
         Files.copy(root.resolve("release/index.json"),fixture.resolve("release/index.json"));
         Files.copy(root.resolve("release/README.md"),fixture.resolve("release/README.md"));
         Path gradle=fixture.resolve("rentz-lab-app/app/build.gradle");Files.createDirectories(gradle.getParent());Files.copy(root.resolve("rentz-lab-app/app/build.gradle"),gradle);

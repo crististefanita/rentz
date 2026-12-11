@@ -77,7 +77,7 @@ flowchart LR
 
 [Evaluatorul de calificare](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Builderul Android](../../../scripts/build-rentz-android.ps1)
 
-[Revizuirea asistată propusă în LangGraph](../verification/ATF_Qualification.md#langgraph-evidence-review) descrie deciziile operatorului după o întrerupere.
+Buildul semnat compară intrările efective ale fiecărui task cu execuția originală. XML-urile aplicației provin din regresia Android JVM, iar cele pentru game-core din UI sanity. Când intrările diferă sau dovada originală lipsește, taskul rulează din nou. [Admiterea Gradle și pilotul LangGraph](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 ## Ordinea calificării Android curente
 

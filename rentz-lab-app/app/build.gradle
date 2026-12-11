@@ -4,7 +4,7 @@ android {
     namespace 'ro.rentzlab.app'
     compileSdk 36
     defaultConfig {
-        applicationId 'ro.rentzlab.app'; minSdk 26; targetSdk 36; versionCode 44; versionName '0.36.4'
+        applicationId 'ro.rentzlab.app'; minSdk 26; targetSdk 36; versionCode 45; versionName '0.36.5'
         buildConfigField 'long', 'NATIVE_ACCEPTANCE_SEED', '0L'
     }
     buildFeatures { buildConfig true }

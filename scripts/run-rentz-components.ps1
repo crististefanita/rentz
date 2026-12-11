@@ -123,7 +123,7 @@ if($exit-eq0-and-not$populationFailure-and@($results|Where-Object module -EQ 'at
 $androidRun='';$androidFailure=''
 if($exit-eq0-and-not$populationFailure-and-not$runtimeQualificationFailure-and$plan.androidJvm){
     $androidRun=Join-Path $RunRoot 'android-jvm'
-    try{& (Join-Path $PSScriptRoot 'test-rentz-android-jvm.ps1') -SourceRoot $stage -RunRoot $androidRun -JavaHome $JavaHome -MavenRepository $repository *> "$RunRoot/android-jvm.log";if($LASTEXITCODE-ne0){throw 'Android JVM stage failed'}}catch{$androidFailure=$_.Exception.Message}
+    try{& (Join-Path $PSScriptRoot 'test-rentz-android-jvm.ps1') -SourceRoot $stage -RunRoot $androidRun -SourceCommit $sourceCommit -JavaHome $JavaHome -MavenRepository $repository *> "$RunRoot/android-jvm.log";if($LASTEXITCODE-ne0){throw 'Android JVM stage failed'}}catch{$androidFailure=$_.Exception.Message}
 }
 $drift=@(foreach($row in $manifest){if(-not(Test-Path -LiteralPath (Join-Path $source $row.path))-or(Get-FileHash -LiteralPath (Join-Path $source $row.path) -Algorithm SHA256).Hash -ne $row.sha256){$row.path}})
 $afterPaths=@(foreach($part in $parts){

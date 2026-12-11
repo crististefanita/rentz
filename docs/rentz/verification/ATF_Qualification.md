@@ -240,44 +240,54 @@ flowchart LR
 
 <a id="langgraph-evidence-review"></a>
 
-#### Propunere LangGraph pentru revizuirea dovezilor
+#### Pilotul LangGraph pentru revizuirea dovezilor
 
-Pilotul LangGraph propus ar ghida recuperarea pornind de la o recipisă finală de `regression`. Traseul curent folosește lansatorul de componente pentru execuție și evaluatorul RAG pentru decizii. Pilotul ar salva starea revizuirii și ar reda controlul operatorului.
+Pilotul LangGraph inspectează dovezile Gradle după ce poarta RAG `release-build` trece. Salvează un checkpoint legat de commit, APK, recipisa semnată și manifestul Gradle. PowerShell selectează taskurile, iar RAG decide calificarea.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    accTitle: Revizuirea propusă a unei recipise de regresie
-    accDescr: Revizuirea propune un pas când originalele coincid, așteaptă dacă lipsește un original și se blochează la diferențe. Reluarea verifică din nou aceeași rulare.
-    state "Revizuiește dovezile" as READ
-    state "Așteaptă originalul" as PAUSE
-    state "Intrări confirmate" as OUTCOME
-    state "Diferență consemnată" as BLOCKED
-    [*] --> READ
-    READ --> PAUSE: original lipsă
-    PAUSE --> READ: același fir și verificarea amprentei
-    READ --> BLOCKED: amprentă diferită
-    READ --> OUTCOME: originale verificate
+flowchart LR
+    accTitle: Pilotul LangGraph pentru revizuirea dovezilor
+    accDescr: Pilotul fixează identitatea candidatului, verifică ambele taskuri și înregistrează verdictul. Reluarea verifică dovezile recuperate.
+    RAG["RAG PASS și recipisa buildului semnat"] -->|SHA-256| INSPECT["Verifică deciziile taskurilor și originalele"]
+    INSPECT -->|XML · log · JSON| CLASSIFY{"Clasifică verificările"}
+    CLASSIFY -->|coincid| PASS["Dovezile coincid"]
+    CLASSIFY -->|lipsește| WAIT["Recuperează originalul păstrat"]
+    CLASSIFY -->|diferă| INVALID["Investighează diferența"]
+    PASS -->|consemnează| CHECKPOINT["Scrie un checkpoint nou"]
+    WAIT -->|amână| CHECKPOINT
+    INVALID -->|consemnează| CHECKPOINT
+    CHECKPOINT -.->|același candidat verificat| INSPECT
 ```
 
 <details>
-<summary><strong>Legendă — Ce rămâne legat de revizuire</strong></summary>
+<summary><strong>Legendă — Cum citești verdictul pilotului</strong></summary>
 
-- **Rulare fixată.** Checkpointul leagă `thread_id` de directorul extern al rulării, `sourceCommit`, `collection.name` și SHA-256 al fișierului final `result.json`. Recipisa leagă deja prin amprente manifestul sursei, intrarea suitei și raportul Extent, când sunt disponibile.
-- **Amprente.** Compară mai întâi amprentele fișierelor prezente la care trimite recipisa.
-- **Cere originalul.** Un nod separat cu `interrupt()` cere originalul lipsă. LangGraph repornește nodul pe același `thread_id`, așa că înainte de întrerupere nodul doar citește date, iar pasul următor verifică din nou dovezile.
-- **Recomandare.** Păstrează referințele la dovezi, pasul propus și decizia operatorului. Dacă o amprentă diferă, revizuirea se blochează, iar o execuție nouă are propriul director, propria recipisă și propriul fir de revizuire.
+- **Candidat** — Checkpoint-ul leagă recipisa buildului semnat și manifestul Gradle de APK și commitul sursă.
+
+| Verdict | Acțiune |
+| --- | --- |
+| `RECEIPTS_MATCHED` | Deciziile taskurilor, logul buildului și amprentele XML coincid. Pentru taskurile reutilizate coincid și dovezile producătorului original. |
+| `WAITING_EVIDENCE` | Recuperează octeții originali folosind numele fișierelor consemnate. Reia cu checkpoint-ul anterior și un fișier nou pentru rezultat. |
+| `INVALID_EVIDENCE` | Investighează fișierul sau recipisa modificată. Checkpoint-ul păstrează constatările. |
+| Recipisă indisponibilă | Aplică recuperarea lansatorului descrisă mai sus și pornește pilotul după calificare. |
 
 </details>
 
-| Situație | Comportamentul așteptat al pilotului |
-| --- | --- |
-| Lipsește `result.json` final | Aplică procedura de recuperare de mai sus și păstrează rularea parțială. Deschide revizuirea după apariția unei recipise finale. |
-| Originalul sosește după pauză | Reia același `thread_id` și verifică fișierul față de amprenta din recipisa fixată. |
-| O amprentă diferă | Consemnează fișierul și amprentele așteptată și observată. Revizuirea rămâne blocată. |
-| Toate originalele referite coincid | Pentru o recipisă `FAIL`, recomandă diagnosticarea. Pentru o recipisă `PASS`, operatorul poate cere verdictele RAG pe porți. |
+Setează `$attempt` la directorul extern al calificării care conține `rag-signed`, `signed` și rulările producătoare. Rulează comenzile din rădăcina depozitului.
 
-[Întreruperi LangGraph](https://docs.langchain.com/oss/javascript/langgraph/interrupts) · [Persistență LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
+```powershell
+$pilot = 'atf-tests/tools/langgraph-evidence'
+npm ci --prefix $pilot --ignore-scripts
+$rag = Join-Path $attempt 'rag-signed/report/release-rag-report.json'
+$signed = Join-Path $attempt 'signed'
+$first = Join-Path $attempt 'gradle-review.json'
+node "$pilot/pilot.mjs" $rag $signed $first
+node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
+```
+
+La reluare, checkpoint-ul înregistrează și SHA-256 al checkpoint-ului anterior. Scripturile folosesc Node.js 20 sau mai nou și dependențele fixate în lockfile.
+
+[Implementarea pilotului](../../../atf-tests/tools/langgraph-evidence/pilot.mjs) · [Pilotul din Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph)
 
 [Restaurarea dispozitivului Android](../adapters/ATF_Android.md) · [Reluarea publicării GitHub](../delivery/ATF_Release.md#reluarea-publicării-github)
 

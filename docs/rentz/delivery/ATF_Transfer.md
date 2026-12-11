@@ -42,7 +42,7 @@ flowchart LR
 
 </details>
 
-[Manifest Android](../../../rentz-lab-app/app/src/main/AndroidManifest.xml) · [Contractul checkpoint-ului](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) · [Retenția dovezilor](ATF_Retention.md) · [Propunerea LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
+[Manifest Android](../../../rentz-lab-app/app/src/main/AndroidManifest.xml) · [Contractul checkpoint-ului](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) · [Retenția dovezilor](ATF_Retention.md) · [Pilotul LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 ### Încărcarea unui fixture de istoric izolat
 

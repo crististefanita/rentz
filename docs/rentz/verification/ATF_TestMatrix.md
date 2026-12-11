@@ -4,7 +4,7 @@
 
 Folosește matricea pentru a alege runnerul potrivit graniței modificate și pentru a găsi dovada pe care o verifici după rulare.
 
-[Niveluri de testare](#module-level-matrix) · [Runnere și dovezi](#runners-and-evidence) · [Propunerea de revizuire LangGraph](#langgraph-review) · [Guvernanța documentației](#documentation-governance)
+[Niveluri de testare](#module-level-matrix) · [Runnere și dovezi](#runners-and-evidence) · [LangGraph](#langgraph-review) · [Guvernanța documentației](#documentation-governance)
 
 <a id="module-level-matrix"></a>
 
@@ -78,9 +78,9 @@ Găsești selecțiile exacte de metode în [harta testelor executabile](ATF_Exec
 
 <a id="langgraph-review"></a>
 
-## Propunere LangGraph pentru revizuirea dovezilor
+## Pilotul LangGraph pentru revizuirea dovezilor
 
-Revizuirea propusă pornește de la recipisa finală de regresie, inclusiv una cu verdict negativ. O întrerupere înainte de recipisa finală se tratează prin procedura de recuperare a launcherului. PowerShell execută testele, iar RAG decide calificarea. [Contractul de reluare](ATF_Qualification.md#langgraph-evidence-review)
+Pilotul verifică recipisa Gradle din buildul semnat și XML-urile originale după calificarea RAG. Checkpoint-ul înregistrează candidatul și fișierele care coincid, lipsesc sau diferă. [Pornește și reia pilotul](ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%

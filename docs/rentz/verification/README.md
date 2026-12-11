@@ -13,6 +13,7 @@ Alege proba după comportamentul afectat. Ghidurile leagă contractul, selecția
 | Rulezi cazul identificat și proba sa negativă | [Harta dovezilor executabile](ATF_ExecutableTests.md) |
 | Verifici datele de test, oracolul independent și limitele dovezii | [Contractele componentelor](ATF_Components.md) |
 | Confrunți inventarul, recepția și identitatea sursei | [Calificarea offline](ATF_Qualification.md) · [Reluarea după o întrerupere](ATF_Qualification.md#recovering-qualification) |
+| Verifici reutilizarea testelor Gradle din buildul semnat și reiei inspecția dovezilor | [Pilotul LangGraph și recipisele](ATF_Qualification.md#langgraph-evidence-review) |
 | Confirmi că un ghid descrie implementarea curentă | [Standardul documentației](ATF_Documentation.md) |
 | Urmărești o afirmație despre o platformă până la cod și domeniul verificat | [Indexul dovezilor Android și Web](../adapters/README.md#rag-evidence) |
 

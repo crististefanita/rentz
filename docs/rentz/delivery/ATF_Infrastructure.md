@@ -87,7 +87,7 @@ flowchart LR
 
 </details>
 
-[Calificare și recuperarea dovezilor](../verification/ATF_Qualification.md#recovering-qualification) · [Propunerea LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
+[Calificare și recuperarea dovezilor](../verification/ATF_Qualification.md#recovering-qualification) · [Pilotul LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 **Exemplu arhivat.** Pentru rularea din 8 decembrie 2026 pe commitul `e36f6c3`, pornește de la `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` din depozitul extern de dovezi. Urmărește referințele către rezultatele originale, inclusiv încercările folosite la reluare.
 

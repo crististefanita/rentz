@@ -18,13 +18,13 @@ Reactorul Maven a rulat, la rândul lui, 153 de cazuri game-core, cu etichete de
 - **Țintă de reutilizare** — buildul semnat execută **344 de cazuri** prezente în populațiile Gradle anterioare.
 - **Durată** — cele 5m 42s din logul Gradle acoperă tot buildul semnat, inclusiv compilarea, lint-ul și împachetarea. Măsurați separat durata taskurilor de test înainte de a raporta o economie. [Selecția taskurilor de build](../../scripts/build-rentz-android.ps1)
 
-### Admiterea propusă pentru împachetarea semnată
+### Admiterea pentru împachetarea semnată
 
-Whist decide pentru fiecare grup de componente și păstrează Extent-ul, recipisa și amprenta sursei originale. Rentz poate începe cu un pas mai restrâns pentru același candidat. [Reutilizarea dovezilor în Whist](https://github.com/crististefanita/whist/blob/07fb324f81ccda594ead21cd3c489cd7ea22331f/docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
+Whist decide pentru fiecare grup de componente și păstrează Extent-ul, recipisa și amprenta sursei originale. Candidatul 0.36.5 aplică același principiu pentru două taskuri Gradle din același commit. [Reutilizarea dovezilor în Whist](https://github.com/crististefanita/whist/blob/07fb324f81ccda594ead21cd3c489cd7ea22331f/docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
 
 ```mermaid
 flowchart LR
-    accTitle: Decizia propusă de reutilizare la împachetarea semnată
+    accTitle: Decizia de reutilizare la împachetarea semnată
     accDescr: Compară taskul Gradle cerut cu execuția sa originală. Refolosește rezultatul când intrările relevante și dovezile coincid. În caz contrar, execută taskul și înregistrează amprentele rezultatului.
     TASK["Task Gradle cerut"] -->|identifică| INPUTS["Surse, unelte și dependențe"]
     ORIGINAL["XML, log și recipisă originale"] -->|atestă| MATCH{"Coincid intrările și dovezile?"}
@@ -45,7 +45,7 @@ flowchart LR
 
 </details>
 
-Fluxul curent continuă să ruleze ambele taskuri în build. Reutilizarea cere probe independente de admitere și de refuz, apoi o comparație măsurată pe același candidat APK. [Fluxul de livrare](../rentz/delivery/ATF_Release.md)
+Versiunea 0.36.4 a rulat din nou ambele taskuri. Pentru candidatul 0.36.5 măsoară rezultatul din logul buildului semnat, XML-urile păstrate și poarta RAG release-build. [Fluxul de livrare](../rentz/delivery/ATF_Release.md)
 
 ### Verificare găzduită a catalogului publicat
 
