@@ -1,14 +1,10 @@
 {
   "schemaVersion": 1,
   "repository": "crististefanita/rentz",
-  "currentVersion": "0.36.4",
+  "currentVersion": "0.36.5",
   "browserUrl": "https://crististefanita.github.io/rentz/",
   "versions": [
-    "0.36.4",
-    "0.36.3"
-  ],
-  "candidate": {
-    "version": "0.36.5",
-    "versionCode": 45
-  }
+    "0.36.5",
+    "0.36.4"
+  ]
 }

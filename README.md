@@ -31,7 +31,7 @@ These values summarize the current build declarations. The linked POMs, Gradle f
 
 ## The game
 
-- [Download Rentz APK 0.36.4](https://github.com/crististefanita/rentz/releases/download/v0.36.4/RentzLab-0.36.4.apk)
+- [Download Rentz APK 0.36.5](https://github.com/crististefanita/rentz/releases/download/v0.36.5/RentzLab-0.36.5.apk)
 - [Play Rentz online](https://crististefanita.github.io/rentz/)
 
 ## Module map
@@ -137,7 +137,7 @@ flowchart LR
 
 - [Rentz documentation map](docs/README.md)
 - [Offline evaluation of AI players](docs/rentz/game/ATF_Learning.md)
-- [Rentz Lab 0.36.4 edition documentation](release/0.36.4/README.md)
+- [Rentz Lab 0.36.5 edition documentation](release/0.36.5/README.md)
 - [Edition catalog](release/README.md)
 - [Active feedback](docs/feedback/README.md)
 

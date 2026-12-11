@@ -1,6 +1,6 @@
-# Rentz Lab 0.36.3
+# Rentz Lab 0.36.5
 
-[Download the APK](https://github.com/crististefanita/rentz/releases/tag/v0.36.3) · [Edition notes](release-notes.md) · [Evidence index](reports/README.md)
+[Download the APK](../../README.md#the-game) · [Edition notes](release-notes.md) · [Evidence index](reports/README.md)
 
 The signed APK and both verified downloads match the source identified by the release tag.
 
