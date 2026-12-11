@@ -1,6 +1,6 @@
-# Rentz Lab 0.36.3
+# Rentz Lab 0.36.5
 
-[Descarcă APK-ul](https://github.com/crististefanita/rentz/releases/tag/v0.36.3) · [Notele ediției](release-notes.md) · [Indexul dovezilor](reports/README.md)
+[Descarcă APK-ul](../../README.md#jocul) · [Notele ediției](release-notes.md) · [Indexul dovezilor](reports/README.md)
 
 APK-ul semnat și ambele descărcări verificate corespund sursei identificate de tagul ediției.
 
