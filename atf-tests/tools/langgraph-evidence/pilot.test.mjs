@@ -52,7 +52,7 @@ async function fixture(t) {
   const gradleTestEvidenceSha256 = await write(join(signed, 'gradle-test-evidence.json'),
     { sourceCommit: source, sourceFingerprint: fingerprint, logSha256, tasks });
   const receiptSha256 = await write(join(signed, 'build-qualification.json'),
-    { sourceCommit: source, productApkSha256: apk, gradleTestEvidenceSha256 });
+    { sourceCommit: source, productApkSha256: apk.toUpperCase(), gradleTestEvidenceSha256 });
   const report = join(root, 'rag.json');
   await write(report, { candidate: { sourceCommit: source },
     gates: [{ id: 'release-build', status: 'PASS', receiptSha256, artifactSha256: apk }] });

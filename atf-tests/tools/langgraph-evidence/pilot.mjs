@@ -142,9 +142,11 @@ export async function review(reportPath, signedDirectory, checkpointPath, priorP
   ]);
   const gate = rag.body.gates?.find(entry => entry.id === 'release-build');
   const source = rag.body.candidate?.sourceCommit;
+  const buildApk = build.body.productApkSha256;
   if (!commit.test(source) || source !== build.body.sourceCommit || source !== seal.body.sourceCommit ||
       gate?.status !== 'PASS' || gate.receiptSha256 !== build.sha256 ||
-      gate.artifactSha256 !== build.body.productApkSha256 || build.body.gradleTestEvidenceSha256 !== seal.sha256) {
+      typeof buildApk !== 'string' || !sha.test(gate.artifactSha256) || gate.artifactSha256 !== buildApk.toLowerCase() ||
+      build.body.gradleTestEvidenceSha256 !== seal.sha256) {
     throw new Error('The build seal is not bound to the RAG candidate.');
   }
   const binding = { source, build: build.sha256, seal: seal.sha256, apk: gate.artifactSha256 };
