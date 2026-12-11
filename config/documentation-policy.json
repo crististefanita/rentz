@@ -6,6 +6,7 @@
   ],
   "activeFiles": [
     "docs/README.md",
+    "docs/testing/execution/README.md",
     "docs/governance/Shared_Governance.md",
     "docs/governance/README.md",
     "docs/governance/ATF_Test_Changes_Baseline.md"
