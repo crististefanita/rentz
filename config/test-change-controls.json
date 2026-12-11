@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
+      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
+      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a63fe7d468a00dc5e8b892e223e81b2ef9a783532a278d37f03f89d69fe07d6c"
+      "sha256": "333677ca155dae10a586fa1b1410d5dd3a015c918515974e78cd3894d79f8012"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1099,6 +1099,26 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "b1d2cbc2a8ff00111d0a5afb66c68b5cb67b4be8b71b5d335d3e00d7b8c2d9bd"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
+      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
+      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "2bcd961745f5be5df51cb0b1ee7b83d1b3749829b059a80c683727897daa7719"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
+      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
+      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "35ec43014e76c0f11e152c7ec51f1752be3c97ab6fd42cb190174b57c22522af"
     }
   ]
 }

@@ -22,7 +22,7 @@ U înseamnă unitar, C componentă, I integrare, iar E2E desemnează parcursul c
 <details>
 <summary><strong>Ce verifică fiecare modul</strong></summary>
 
-- **game-core.** Testele unitare verifică izolat profilurile de punctaj și seed-urile distribuției. Componentele exercită mutări, tranziții legale și punctaje confirmate. Maven și Gradle descoperă ambele niveluri.
+- **game-core.** Testele unitare verifică izolat profilurile de punctaj, seed-urile distribuției, detaliile decontării și refacerea registrului public. Componentele exercită mutări, tranziții legale și punctaje confirmate. Maven și Gradle descoperă ambele niveluri.
 - **atf-tests.** Verificări izolate, contractele regulilor și adaptoarelor, arena offline, reconcilierea dovezilor și guvernanță.
 - **Android.** Sesiune, jurnal și proiecții UI pe gazdă. Gesturi, geometrie, punctaj și repornire pe APK-ul instalat.
 - **Web.** Adaptorul și jurnalul comun pe JVM, motorul compilat și adaptorul prin Node, apoi un parcurs într-un browser real.

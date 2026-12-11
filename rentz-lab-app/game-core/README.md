@@ -55,6 +55,7 @@ Selecția `learning` confruntă politicile și protocolul arenei. Colecțiile `q
 | Familie | Verificare |
 |---|---|
 | [Profil de punctaj](src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Seed de distribuție](src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java) | Cazuri unitare pentru tabelele de premii, limitele exacte ale scorului, cărțile din levată și aliasurile aceleiași distribuții. |
+| [Detaliile decontării](src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java) · [Registrul public](src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java) | Cazuri unitare pentru ordinea de sosire, categoriile de punctaj, istoricul cumulativ și ultimul contract disponibil. |
 | [Reguli](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Pachet, levate, alegere, blind și partide virtuale. |
 | [Secvențe](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Frontiere ale turei, închidere și memorie publică. |
 | [Scor](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Capturator, contribuții și fonduri recalculate independent, sosiri și resetare. |

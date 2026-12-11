@@ -84,6 +84,21 @@ Rentz câștigă trei puncte pentru dosarul 0.36.0 complet, verificarea fișiere
 - **Controale negative** — În copii izolate, acceptarea unui premiu nenul pentru ultimul loc face să eșueze testul nou de punctaj. Păstrarea biților superiori ai seed-ului face să eșueze ambele cazuri de alias.
 - **Dovezi** — Directorul extern `validation/rentz-unit-coverage-0365` păstrează XML-urile JUnit, logurile, ambele rapoarte JaCoCo, amprentele claselor și controalele eșuate. Chess folosește aceeași comparație a identității claselor pentru persistență. [Revizuirea acoperirii în Chess](https://github.com/crististefanita/chess/blob/3725e81b10b79ff399456662c17d7307f1cbd566/atf-tests/README.md#persistence-coverage)
 
+### Acoperirea decontării și a registrului public
+
+Constructorul public `HandResult` verifică detaliile decontării. `PublicProgress.restore` verifică programul contractelor și fondul de puncte pe înregistrări controlate. Ambele suite intră în `quick` și `regression`. [Teste de decontare](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java) · [Teste pentru registru](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java)
+
+| JaCoCo 0.8.13 · ramuri | Înainte | După |
+| --- | ---: | ---: |
+| `HandScoring.verify` | 18/28 | 28/28 |
+| Predicatul de limită a locului din `verify` | 2/4 | 4/4 |
+| `PublicProgress.restore` | 37/46 | 46/46 |
+| `game-core` | 1.000/1.181 | 1.021/1.181 |
+
+- **Comparație** — Reperul `f21740c` a rulat 180 de cazuri ale motorului. Noua selecție a rulat 205 cu același SHA-256 pentru fiecare dintre cele 55 de fișiere de clasă de producție.
+- **Controale negative** — Un subtotal care depășește intervalul și un ultim contract ales pe nevăzute fac să eșueze câte un caz țintit în copii izolate.
+- **Dovezi** — Directorul extern `validation/rentz-ledger-coverage-0365` păstrează XML-urile JUnit, logurile, recipisele și ambele rapoarte JaCoCo. Rularea de referință de pe GitHub are dovezi separate pentru Maven și Android JVM. [Quick CI de referință](https://github.com/crististefanita/rentz/actions/runs/48870305793)
+
 ### Shift-left măsurat cu JaCoCo
 
 Ghidul ATF-AI leagă fiecare măsurare de sursă, clasele compilate, selecția executată și verdictul original. În Rentz am aplicat metoda pentru `SessionRepositoryTest`, pe bytecode-ul de producție păstrat din 0.36.0. [Ghidul de acoperire ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)
