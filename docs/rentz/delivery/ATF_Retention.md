@@ -48,18 +48,26 @@ flowchart LR
 Catalogul urmează structura Whist cu ediția curentă și cea precedentă. Verificați ambele dosare portabile înainte de închiderea publicării. Tagul fiecărei ediții fixează sursa calificată.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Rotația celor două dosare Rentz publicate
     accDescr: Publicarea urmează verificării descărcărilor semnate. Ediția nouă devine curentă, iar cea curentă devine precedentă. Verificați ambele dosare înainte de a evalua retragerea edițiilor mai vechi.
-    CANDIDATE["Candidat calificat"] -->|verifică descărcările| DOWNLOAD{"Ambele descărcări corespund?"}
-    DOWNLOAD -->|nu| HOLD["Păstrează perechea existentă"]
-    DOWNLOAD -->|da| CATALOG["Publică edițiile curentă și precedentă"]
-    CATALOG -->|înregistrează| CURRENT["APK nou semnat și originale"]
-    CATALOG -->|păstrează| PREVIOUS["APK precedent și originale"]
-    CURRENT -->|furnizează dovada| VERIFY{"Ambele dosare trec offline?"}
-    PREVIOUS -->|furnizează dovada| VERIFY
-    VERIFY -->|nu| RECOVER["Recuperează dovezile lipsă"]
-    VERIFY -->|da| DONE["Consemnează închiderea"]
+    DOWNLOAD{"Descărcări valide?"}
+    HOLD["Păstrează perechea"]
+    CATALOG["Două ediții"]
+    CURRENT["Ediție nouă"]
+    PREVIOUS["Ediția precedentă"]
+    VERIFY{"Ambele trec?"}
+    RECOVER["Recuperează dovezi"]
+    DONE["Închidere"]
+    DOWNLOAD -->|eșuează| HOLD
+    DOWNLOAD -->|admite| CATALOG
+    CATALOG -->|promovează| CURRENT
+    CATALOG -->|păstrează| PREVIOUS
+    CURRENT -->|alimentează| VERIFY
+    PREVIOUS -->|alimentează| VERIFY
+    VERIFY -->|blochează| RECOVER
+    VERIFY -->|confirmă| DONE
 ```
 
 <details>

@@ -7,17 +7,27 @@ GitHub Pages rulează Rentz într-un worker local. Shell-ul comun trimite acțiu
 [Indexul dovezilor pentru adaptoare](../docs/rentz/adapters/README.md#rag-evidence) · [Alegerea dovezii Web](#observed-web-evidence)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Procesarea locală a comenzii cu revizie
     accDescr: Workerul verifică revizia comenzii și apelează motorul. Cadrul vizibil și checkpoint-ul privat merg la consumatori diferiți.
-    UI["Acțiune și revizie din shell"] -->|trimite cu ID-ul cererii| WORK["Worker și RentzPage"]
-    WORK -->|apelează BrowserSession| CURRENT{"Revizie actuală?"}
-    CURRENT -->|nu| STALE["409 și recitirea stării"]
-    CURRENT -->|da| ENGINE["GameSession"]
-    ENGINE -->|oferă starea| REPLY["Răspuns worker"]
-    REPLY -->|proiectează| RESULT["Cadru vizibil"]
-    REPLY -->|returnează| CHECKPOINT["Checkpoint privat"]
-    CHECKPOINT -->|salvează| PROFILE["Profil local"]
+    UI["Shell"]
+    WORK["Worker"]
+    CURRENT{"Revizie?"}
+    STALE["409 · recitește"]
+    ENGINE["GameSession"]
+    REPLY["Răspuns"]
+    RESULT["Cadru public"]
+    CHECKPOINT["Checkpoint"]
+    PROFILE["Profil local"]
+    UI -->|trimite ID| WORK
+    WORK -->|verifică| CURRENT
+    CURRENT -->|veche| STALE
+    CURRENT -->|apelează| ENGINE
+    ENGINE -->|oferă| REPLY
+    REPLY -->|proiectează| RESULT
+    REPLY -->|returnează| CHECKPOINT
+    CHECKPOINT -->|salvează| PROFILE
 ```
 
 <details>

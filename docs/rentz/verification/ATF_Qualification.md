@@ -220,20 +220,26 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 Pornește de la `result.json` în directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) evaluează recipisele de regresie încheiate. La o execuție parțială, păstrează originalele înainte de reluare.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Recuperarea dovezilor după o întrerupere
     accDescr: Fără recipisa finală se reia colecția într-un director nou. Cu recipisă finală, deciziile se bazează pe originalele confruntate de RAG.
-    RECEIPT{"Recipisă finală?"} -->|lipsește| NEW["Rulare nouă"]
-    RECEIPT -->|există| VERIFY{"Dovezi coerente?"}
-    VERIFY -->|nu| ORIGINAL["Caută originalele"]
-    VERIFY -->|da| RAG["Verdicte pe porți"]
+    RECEIPT{"result.json?"}
+    NEW["Rulare nouă"]
+    VERIFY{"RAG admite?"}
+    ORIGINAL["Caută originalele"]
+    RAG["Verdicte"]
+    RECEIPT -->|lipsește| NEW
+    RECEIPT -->|există| VERIFY
+    VERIFY -->|blochează| ORIGINAL
+    VERIFY -->|admite| RAG
 ```
 
 <details>
 <summary><strong>Legendă — Ce faci cu încercarea existentă</strong></summary>
 
 - **Rulare nouă.** Păstrează jurnalele și XML-urile parțiale. Reia aceeași colecție din sursa fixată, într-un director nou, astfel încât primele rezultate să rămână atribuibile încercării lor.
-- **Caută originalele.** Leagă recipisa, manifestul sursei și Extent de aceeași rulare. Înregistrează câmpul care diferă înainte de a cere rezultatul evaluatorului.
+- **Caută originalele.** Urmărește diagnosticul RAG până la recipisa, manifestul sursei sau Extent-ul aceleiași rulări. Reevaluează după recuperarea originalului.
 - **Verdicte pe porți** — folosește o recipisă `FAIL` pentru diagnostic și verifică identitatea și populația înainte de a folosi un `PASS`. Califică orice remediere ca sursă nouă.
 
 </details>
@@ -245,18 +251,19 @@ flowchart LR
 Pilotul LangGraph inspectează dovezile Gradle după ce poarta RAG `release-build` trece. Salvează un checkpoint legat de commit, APK, recipisa semnată și manifestul Gradle. PowerShell selectează taskurile, iar RAG decide calificarea.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Pilotul LangGraph pentru revizuirea dovezilor
     accDescr: Pilotul fixează identitatea candidatului, verifică ambele taskuri și înregistrează verdictul. Reluarea verifică dovezile recuperate.
-    RAG["RAG PASS și recipisa buildului semnat"] -->|SHA-256| INSPECT["Verifică deciziile taskurilor și originalele"]
-    INSPECT -->|XML · log · JSON| CLASSIFY{"Clasifică verificările"}
-    CLASSIFY -->|coincid| PASS["Dovezile coincid"]
-    CLASSIFY -->|lipsește| WAIT["Recuperează originalul păstrat"]
-    CLASSIFY -->|diferă| INVALID["Investighează diferența"]
-    PASS -->|consemnează| CHECKPOINT["Scrie un checkpoint nou"]
-    WAIT -->|amână| CHECKPOINT
-    INVALID -->|consemnează| CHECKPOINT
-    CHECKPOINT -.->|același candidat verificat| INSPECT
+    RAG["RAG + recipisă"]
+    PRIOR["Checkpoint anterior"]
+    INSPECT["XML · log · JSON"]
+    VERDICT["Verdict"]
+    CHECKPOINT["Checkpoint"]
+    RAG -->|leagă| INSPECT
+    PRIOR -.->|reia| INSPECT
+    INSPECT -->|clasifică| VERDICT
+    VERDICT -->|salvează| CHECKPOINT
 ```
 
 <details>

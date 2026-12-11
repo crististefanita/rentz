@@ -303,19 +303,20 @@ La schimbarea generatorului, definiți întâi echivalența distribuirilor și t
 O distribuire văzută pe dispozitiv devine expunere de dezvoltare. Marcajul din registrul comun ține evaluarea rezervată în așteptare până la asocierea și înregistrarea jurnalului original.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"sequence":{"mirrorActors":false,"actorMargin":35,"width":120,"height":34,"messageMargin":14,"diagramMarginX":8,"diagramMarginY":8,"boxMargin":7,"actorFontSize":15,"messageFontSize":14}}}%%
 sequenceDiagram
     accTitle: De la rezervarea nativă la expunerea înregistrată
     accDescr: Lansatorul rezervă tokenul înaintea distribuirii și leagă amprenta jurnalului. Registrul scrie expunerea înainte să elibereze marcajul.
     participant RUN as Lansator nativ
-    participant REG as Registru comun
+    participant REG as Registru
     participant LOG as Jurnal original
-    RUN->>REG: Rezervă tokenul înaintea distribuirii
+    RUN->>REG: Rezervă înaintea distribuirii
     RUN->>LOG: Păstrează captura
-    RUN->>REG: Asociază SHA-256 cu tokenul
-    RUN->>REG: Cere finalizarea din jurnal
-    REG->>LOG: Recitește seed, jucători și amprentă
+    RUN->>REG: Asociază SHA-256
+    RUN->>REG: Cere finalizarea
+    REG->>LOG: Verifică seed, locuri și hash
     alt Captură confirmată
-        REG-->>RUN: Scrie expunerea și eliberează marcajul
+        REG-->>RUN: Scrie și eliberează
     else Captură neconfirmată
         REG-->>RUN: Refuză și păstrează marcajul
     end

@@ -45,25 +45,24 @@ Buildul de produs pornește numai după calificarea aceleiași surse prin probe 
 <a id="rag-stage-decisions"></a>
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Ce admit cele două decizii RAG
     accDescr: Regresia offline permite buildul de test. Execuția nativă și raportul ei completează dovezile înainte de semnarea produsului. A doua evaluare RAG adaugă pachetul semnat înaintea revizuirii operatorului.
-    SOURCE["Snapshot fixat"]
-    OFFLINE["Regresie offline"]
-    NATIVE["Dovadă nativă"]
-    PRE{"Semnare admisă?"}
+    OFFLINE["Offline"]
+    NATIVE["Probă nativă"]
+    PRE{"RAG prebuild"}
+    BUILD["APK semnat"]
+    REVIEW{"RAG final"}
+    HUMAN["Revizie"]
     HOLD["Diagnostic"]
-    BUILD["APK de produs semnat"]
-    REVIEW{"Revizuire admisă?"}
-    HUMAN["Revizuire operator"]
-    SOURCE -->|rulează| OFFLINE
-    OFFLINE -->|admite buildul de test| NATIVE
-    NATIVE -->|intră în primul RAG| PRE
-    PRE -->|raportează constatări| HOLD
-    PRE -->|admite semnarea| BUILD
-    BUILD -->|intră în al doilea RAG| REVIEW
-    REVIEW -->|raportează constatări| HOLD
-    REVIEW -->|admite revizuirea| HUMAN
+    OFFLINE -->|admite UI| NATIVE
+    NATIVE -->|alimentează| PRE
+    PRE -->|permite| BUILD
+    PRE -->|blochează| HOLD
+    BUILD -->|alimentează| REVIEW
+    REVIEW -->|admite| HUMAN
+    REVIEW -->|blochează| HOLD
 ```
 
 <details>
@@ -197,16 +196,25 @@ Poarta nativă cere amprentele transportului, oracolului și conservării, precu
 Retragerea urmează publicării și verificării canalului. Ediția stabilă curentă și predecesoarea ei rămân disponibile.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Retragerea condiționată a unei ediții vechi
     accDescr: După admiterea dovezilor, retragerea verifică autoritatea sub rezervare și arhivează metadatele. Numai absența din inventar confirmă ștergerea release-ului.
-    EVIDENCE["Dovezi originale și README"] -->|revalidează sub rezervare| AUTH{"Autoritate confirmată?"}
-    AUTH -->|nu| STOP["Oprește retragerea"]
-    AUTH -->|da| ARCHIVE["Arhivează ediția veche"]
-    ARCHIVE -->|după recitire| DELETE["Șterge înregistrarea Release"]
-    DELETE -->|recitește inventarul| ABSENT{"Ediția a dispărut?"}
-    ABSENT -->|da| DONE["Confirmă retragerea"]
-    ABSENT -->|nu sau necunoscut| KEEP["Oprește și păstrează rezervarea"]
+    EVIDENCE["Originale + README"]
+    AUTH{"Autoritate?"}
+    STOP["Oprește"]
+    ARCHIVE["Metadate"]
+    DELETE["Retrage ediția"]
+    ABSENT{"Absentă?"}
+    DONE["Confirmată"]
+    KEEP["Păstrează rezervarea"]
+    EVIDENCE -->|reverifică| AUTH
+    AUTH -->|refuză| STOP
+    AUTH -->|arhivează| ARCHIVE
+    ARCHIVE -->|apoi retrage| DELETE
+    DELETE -->|recitește| ABSENT
+    ABSENT -->|da| DONE
+    ABSENT -->|neconfirmat| KEEP
 ```
 
 <details>
@@ -375,18 +383,26 @@ flowchart LR
 Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate. Operatorul actualizează catalogul și linkul din README după ce ambele descărcări sunt confruntate cu binarul semnat.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: De la release-ul publicat la eligibilitatea retragerii
     accDescr: Ambele descărcări trebuie să corespundă APK-ului semnat. După push, închiderea poate emite recipisa dacă ambele cataloage corespund rapoartelor calificate.
-    RELEASE["Release publicat"] -->|verifică accesul| PROOF{"Ambele descărcări trec?"}
-    PROOF -->|nu| HOLD["Păstrează diagnosticul"]
-    PROOF -->|da| README["Actualizează catalogul și README"]
-    README -->|verifică după push| EXTENT{"Ambele cataloage corespund RAG?"}
-    EXTENT -->|nu| HOLD
-    EXTENT -->|da| RECEIPT["Recipisă de închidere"]
-    RECEIPT -->|verifică eligibilitatea| GATE{"Retragere admisă?"}
-    GATE -->|nu| KEEP["Păstrează edițiile"]
-    GATE -->|da| RETIRE["Poate porni retragerea"]
+    PROOF{"Descărcări valide?"}
+    HOLD["Diagnostic"]
+    README["Publică indexul"]
+    EXTENT{"Extent-uri identice?"}
+    RECEIPT["Recipisă finală"]
+    GATE{"Retragere?"}
+    KEEP["Păstrează edițiile"]
+    RETIRE["Eligibilă"]
+    PROOF -->|eșuează| HOLD
+    PROOF -->|admite| README
+    README -->|verifică| EXTENT
+    EXTENT -->|diferă| HOLD
+    EXTENT -->|confirmă| RECEIPT
+    RECEIPT -->|evaluează| GATE
+    GATE -->|refuză| KEEP
+    GATE -->|admite| RETIRE
 ```
 
 <details>
@@ -418,16 +434,25 @@ Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul G
 Jurnalul fixează identitatea încercării, iar inventarul remote stabilește starea curentă. După o întrerupere, recitirea precedă orice scriere nouă.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Reconcilierea jurnalului cu release-ul și artefactele
     accDescr: Identitatea și inventarul sunt verificate înainte de creare sau upload. Draftul verificat reutilizează artefactele exacte, iar o ediție publicată se recitește fără o nouă promovare.
-    INPUT["Jurnal și inventar remote"] -->|confruntă| ID{"Identitate coerentă?"}
-    ID -->|nu| STOP["Oprește cu diagnostic"]
-    ID -->|da| STATE{"Deja publicat?"}
-    STATE -->|da| REUSE["Recitește ediția"]
-    STATE -->|nu| DRAFT["Reconciliază draftul"]
-    DRAFT -->|reutilizează octeții| ASSETS["Încarcă doar ce lipsește"]
-    ASSETS -->|confirmă două fișiere| PROMOTE["Verifică promovarea"]
+    INPUT["Jurnal + GitHub"]
+    ID{"Identitate?"}
+    STOP["Diagnostic"]
+    STATE{"Publicat?"}
+    REUSE["Recitește ediția"]
+    DRAFT["Draft"]
+    ASSETS["APK + SHA-256"]
+    PROMOTE["Confirmă publicarea"]
+    INPUT -->|compară| ID
+    ID -->|diferă| STOP
+    ID -->|coincide| STATE
+    STATE -->|da| REUSE
+    STATE -->|nu| DRAFT
+    DRAFT -->|completează| ASSETS
+    ASSETS -->|admite| PROMOTE
 ```
 
 <details>
