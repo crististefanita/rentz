@@ -310,6 +310,33 @@ Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încr
 
 Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea curentă citind fișierele de pe disc. Pentru un original recuperat, colectează într-un dosar nou și transmite cheia din manifest și calea fișierului prin `-Recovered`. [Utilitarul de audit](../../../scripts/Test-RentzReleaseDossier.ps1)
 
+<a id="installed-signed-apk-smoke"></a>
+
+### Smoke pe APK-ul semnat instalat
+
+Rulează [proba APK-ului semnat](../../../scripts/run-rentz-signed-smoke.ps1) cu `-BuildQualification` din buildul de producție și cu un `-RunRoot` nou. Folosește emulatorul de test API 28 pornit, sub rezervarea comună. Pachetul Rentz de producție și înregistrarea lui reținută trebuie să lipsească înaintea instalării.
+
+~~~mermaid
+flowchart LR
+    accTitle: Proba APK-ului Rentz de producție instalat
+    accDescr: Buildul semnat exact se instalează sub rezervare, se observă pe ecran și se elimină după verificarea identității.
+    BUILD["APK semnat calificat"] -->|verifică certificatul| ADMIT["Instalare temporară"]
+    ADMIT -->|citește SHA-256 din base.apk| ID["Identitate instalată"]
+    ID -->|deschide Partidă nouă| SETUP["Configurare și Începe partida"]
+    SETUP -->|captează PNG și ierarhia| RECORD["Observații originale"]
+    RECORD -->|restaurează pachetele și activitatea| RECEIPT["Recipisa probei"]
+~~~
+
+<details>
+<summary><strong>Legendă — Intrări și dovezi observate</strong></summary>
+
+- **Identitate instalată.** Compară versiunea, pachetul și SHA-256 citite de pe APK-ul instalat cu buildul calificat și certificatul său.
+- **Comportament observat.** Capturează meniul și configurarea. Deschide Partidă nouă și verifică acțiunea activă Începe partida.
+- **Restaurare.** Elimină doar instalarea ale cărei octeți corespund acestei rulări. Restaurează inventarul pachetelor și activitatea din prim-plan înainte de eliberare.
+- **Originale arhivate.** Păstrează recipisa, capturile, ierarhiile și verificarea semnăturii împreună cu revizia sursei. Fluxul nativ separat cu trei jocuri își păstrează APK-ul izolat și raportul Extent.
+
+</details>
+
 <a id="live-checkout-closeout"></a>
 
 ### Închiderea livrării în checkout-ul live
@@ -335,6 +362,7 @@ flowchart LR
 1. Rulează fetch de la `origin` în checkout-ul live și adu ramura curată `main` la `origin/main` cu `git merge --ff-only origin/main`. Păstrează editările și staging-ul de build în spațiul de dezvoltare alocat.
 2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.
 3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
+4. Arhivează XML-urile JUnit și logurile Maven și Gradle ale rulării calificate în `execution/`, alături de originalele dosarului. Compară XML-urile cu recipisele de regresie și păstrează inventarul de dimensiuni și SHA-256 în rădăcina de date live.
 
 <a id="release-publication-download"></a>
 
