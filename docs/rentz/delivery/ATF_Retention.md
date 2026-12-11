@@ -51,13 +51,13 @@ The catalog follows the same current and previous edition structure as Whist. Ve
 flowchart LR
     accTitle: Rotation of the two published Rentz dossiers
     accDescr: Publish only after matching the signed downloads. The new edition becomes current and the former current edition becomes previous. Verify both dossiers before considering older editions for retirement.
-    CANDIDATE["Qualified candidate"] --> DOWNLOAD{"Both downloads match?"}
+    CANDIDATE["Qualified candidate"] -->|checks downloads| DOWNLOAD{"Both downloads match?"}
     DOWNLOAD -->|no| HOLD["Keep the existing pair"]
     DOWNLOAD -->|yes| CATALOG["Publish current and previous"]
-    CATALOG --> CURRENT["New signed APK and originals"]
-    CATALOG --> PREVIOUS["Former current APK and originals"]
-    CURRENT --> VERIFY{"Both dossiers verify offline?"}
-    PREVIOUS --> VERIFY
+    CATALOG -->|records| CURRENT["New signed APK and originals"]
+    CATALOG -->|retains| PREVIOUS["Former current APK and originals"]
+    CURRENT -->|supplies proof| VERIFY{"Both dossiers verify offline?"}
+    PREVIOUS -->|supplies proof| VERIFY
     VERIFY -->|no| RECOVER["Recover the missing evidence"]
     VERIFY -->|yes| DONE["Record closeout"]
 ```

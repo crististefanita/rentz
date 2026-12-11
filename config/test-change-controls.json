@@ -999,6 +999,16 @@
       "proof": "ReleaseRetirementTest XML and component Extent.",
       "criterion": "Latest and previous survive; exact-fit inventory produces no writes and uncertain deletes are reconciled.",
       "sha256": "bb9ce0c852d0f4c913389180dc8892b9f777bdee126c7dc25aef4f934802dd76"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/GitHubRetirementAdapterTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Qualify the two-release retention rule through the GitHub adapter.",
+      "proof": "GitHubRetirementAdapterTest XML and component Extent.",
+      "criterion": "Only the third stable edition is archived and deleted. The previous edition and all tags are preserved.",
+      "sha256": "a3fadcd98081c82d13a69cbe52918e4131d7dc618f4a7f994c9b3b4abba794d1"
     }
   ]
 }
