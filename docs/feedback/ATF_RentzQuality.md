@@ -70,6 +70,20 @@ Rentz gains three points for recovering the full 0.36.0 dossier, verifying its f
 - **Recuperare 0.34.0.** APK-ul și checksum-ul recuperate din copia arhivată a catalogului public corespund manifestului. Verificarea portabilă returnează `INCOMPLETE` cu toate cele 11 chei ale originalelor lipsă.
 - **0.35.0.** APK-ul și checksum-ul au fost confruntate cu manifestul. Cele două originale Android recuperate corespund după dimensiune și SHA-256. Dosarul returnează `INCOMPLETE` cu celelalte 11 chei lipsă. Proba nativă rămâne deschisă și se leagă de SHA-256 al APK-ului semnat instalat. [Indexul dovezilor Android](../rentz/adapters/README.md#native-original-recovery)
 
+### Engine unit coverage
+
+**P2 · Engine contracts.** The scoring suite isolates award tables, exact numeric limits and invalid tricks. The seed suite checks that aliases of the same generator state are refused while replay retains the original seed labels. Both suites enter `quick` and `regression`. [Scoring tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Seed tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java)
+
+| JaCoCo 0.8.13 · branches | Before | With unit cases |
+| --- | ---: | ---: |
+| `ScoreProfile` | 60/83 | 82/83 |
+| `DealSeed` | 0/6 | 6/6 |
+| `game-core` | 972/1,181 | 1,000/1,181 |
+
+- **Comparison** — On source `2d19386`, all 55 production class files kept the same SHA-256. Maven passed 153 cases before and 180 after.
+- **Negative controls** — On isolated copies, allowing a nonzero last-place award fails the new scoring test. Preserving high seed bits fails both alias cases.
+- **Evidence** — The external `validation/rentz-unit-coverage-0365` directory retains JUnit XML, logs, both JaCoCo reports, the class hashes and the failed controls. The Chess persistence review uses the same class-identity comparison. [Chess coverage review](https://github.com/crististefanita/chess/blob/3725e81b10b79ff399456662c17d7307f1cbd566/atf-tests/README.md#persistence-coverage)
+
 ### Shift-left backed by JaCoCo
 
 The ATF-AI coverage guide ties every measurement to its source, class files, executed cohort and native verdict. The Rentz recheck applies that model to `SessionRepositoryTest` on the production bytecode retained from 0.36.0. [ATF-AI coverage guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)

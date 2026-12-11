@@ -12,7 +12,7 @@ Use the matrix to choose a runner for the boundary you changed and find the evid
 
 | Module | U | C | I | E2E |
 | --- | :---: | :---: | :---: | :---: |
-| [game-core](../../../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
+| [game-core](../../../rentz-lab-app/game-core/README.md) | M / G | M / G | — | — |
 | [atf-tests](../../../atf-tests/README.md) | M | M | M | — |
 | [Android](../../../rentz-lab-app/app/README.md) | — | G | — | A |
 | [Web](../../../atf-ui-browser/README.md) | — | W | W | B |
@@ -22,7 +22,7 @@ U means unit, C component, I integration and E2E end to end. An em dash marks a 
 <details>
 <summary><strong>What each module verifies</strong></summary>
 
-- **game-core.** Engine rules, legal moves and confirmed scores. Maven and Gradle discover the same component sources.
+- **game-core.** Unit tests check scoring profiles and deal seeds in isolation. Components exercise moves, legal transitions and confirmed scores. Maven and Gradle discover both test layers.
 - **atf-tests.** Isolated checks, rule and adapter contracts, the offline arena, evidence reconciliation and governance.
 - **Android.** Session, journal and UI projections on the host. Gestures, geometry, scoring and restart on the installed APK.
 - **Web.** Adapter and shared journal on the JVM, compiled engine and adapter through Node, then a journey in a real browser.
@@ -30,7 +30,7 @@ U means unit, C component, I integration and E2E end to end. An em dash marks a 
 </details>
 
 
-Both `game-core` and the Android app declare build-specific component layers. Host JVM checks are classified by what they exercise, including when a Gradle task is named `testDebugUnitTest`. Web `W` uses the real compiled engine for integration and a controlled environment for component checks. [Testing strategy](ATF_TestingStrategy.md) · [Source inventory](../../../config/java-source-layout.json)
+`game-core` declares unit and component layers, and the Android app declares a component layer. Host JVM checks are classified by what they exercise, including when a Gradle task is named `testDebugUnitTest`. Web `W` uses the real compiled engine for integration and a controlled environment for component checks. [Testing strategy](ATF_TestingStrategy.md) · [Source inventory](../../../config/java-source-layout.json)
 
 <a id="runners-and-evidence"></a>
 

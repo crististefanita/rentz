@@ -10,7 +10,8 @@ import java.util.Set;
 public final class TestLayers {
     static final Set<String> LAYERS = Set.of("atf.testkit.AtfUnitTest", "atf.testkit.AtfComponentTest",
             "atf.testkit.AtfIntegrationTest", "atf.testkit.AtfE2eTest",
-            "ro.rentzlab.testing.RentzComponentLayer", "ro.rentzlab.app.testing.AndroidComponentLayer");
+            "ro.rentzlab.testing.RentzUnitLayer", "ro.rentzlab.testing.RentzComponentLayer",
+            "ro.rentzlab.app.testing.AndroidComponentLayer");
     public record ReportSuite(String binaryName, boolean hasCases) { }
     public record Inspection(String name, boolean executable, List<String> layers, List<ReportSuite> suites) { }
     private TestLayers() { }

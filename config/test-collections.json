@@ -8,6 +8,8 @@
         "RentzBoundaryTest",
         "RentzSequenceTest",
         "RentzSettlementTest",
+        "ScoreProfileUnitTest",
+        "DealSeedUnitTest",
         "RentzRuleComponentTest",
         "Library*Test",
         "PortableUiBuildTest",

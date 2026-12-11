@@ -48,10 +48,13 @@ Run from the project root using PowerShell 7, JDK 21, Maven and the prepared cac
 .\scripts\run-rentz-components.ps1 -Collection learning
 ~~~
 
-[Infrastructure](../../docs/rentz/delivery/ATF_Infrastructure.md) creates a registered copy and retains results externally. The `learning` collection checks policies and arena protocol. The `regression` collection adds other components and needs the SDK for the app's Android JVM phase.
+[Infrastructure](../../docs/rentz/delivery/ATF_Infrastructure.md) creates a registered copy and retains results externally.
+
+The `learning` collection checks policies and arena protocol. The `quick` and `regression` collections include the engine unit suites. `regression` needs the SDK for the app's Android JVM phase.
 
 | Family | Verification |
 |---|---|
+| [Scoring profile](src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Deal seed](src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java) | Unit cases for award tables, exact score limits, trick inputs and aliases of the same deal state. |
 | [Rules](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Deck, tricks, choice, blind choice and simulated games. |
 | [Sequences](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Turn boundaries, completion and public memory. |
 | [Scoring](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Captor, independently recalculated contributions and pools, finishes and reset. |

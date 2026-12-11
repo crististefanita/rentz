@@ -13,7 +13,7 @@ Choose the smallest test boundary that exposes the changed behavior. Extend the 
 
 | Level | Contract and entry point |
 | --- | --- |
-| Unit | An isolated calculation or decision on controlled input. <br> Use the JVM suite of the owner. The [game engine](../../../rentz-lab-app/game-core/README.md) declares its public rule tests as components. |
+| Unit | An isolated calculation or decision on controlled input. <br> Use the JVM suite of the owner. The [game engine](../../../rentz-lab-app/game-core/README.md) checks scoring profiles and deal seeds with isolated unit cases. |
 | Component | A public boundary, such as a legal command, state projection, codec or renderer adapter, with controlled inputs and a visible result. <br> Use the [regression collection](ATF_Qualification.md#colecții-și-populații) for Maven and Android JVM, or the JVM component selection for the [Web adapter](../../../atf-ui-browser/README.md). |
 | Integration | Real collaborators or a packaging boundary, such as replay through the engine, reconciliation of reports or the compiled Web bundle. <br> Use the [offline arena](../game/ATF_Learning.md), [qualification](ATF_Qualification.md) or the [Web build checks](../../../atf-ui-browser/README.md#compilare-și-verificări-locale). |
 | E2E | A user action and its visible outcome on an identified APK or built page. <br> For Android, use the [release path](../delivery/ATF_Release.md#ordinea-calificării-android-curente) or a [focused device check](../adapters/ATF_Android.md). For Web, use the [real browser journey](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp). |
