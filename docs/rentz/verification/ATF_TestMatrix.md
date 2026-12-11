@@ -22,7 +22,7 @@ U means unit, C component, I integration and E2E end to end. An em dash marks a 
 <details>
 <summary><strong>What each module verifies</strong></summary>
 
-- **game-core.** Unit tests check scoring profiles and deal seeds in isolation. Components exercise moves, legal transitions and confirmed scores. Maven and Gradle discover both test layers.
+- **game-core.** Unit tests check scoring profiles, deal seeds, settlement breakdowns and public-ledger restoration in isolation. Components exercise moves, legal transitions and confirmed scores. Maven and Gradle discover both test layers.
 - **atf-tests.** Isolated checks, rule and adapter contracts, the offline arena, evidence reconciliation and governance.
 - **Android.** Session, journal and UI projections on the host. Gestures, geometry, scoring and restart on the installed APK.
 - **Web.** Adapter and shared journal on the JVM, compiled engine and adapter through Node, then a journey in a real browser.

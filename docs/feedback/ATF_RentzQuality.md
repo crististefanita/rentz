@@ -84,6 +84,21 @@ Rentz gains three points for recovering the full 0.36.0 dossier, verifying its f
 - **Negative controls** — On isolated copies, allowing a nonzero last-place award fails the new scoring test. Preserving high seed bits fails both alias cases.
 - **Evidence** — The external `validation/rentz-unit-coverage-0365` directory retains JUnit XML, logs, both JaCoCo reports, the class hashes and the failed controls. The Chess persistence review uses the same class-identity comparison. [Chess coverage review](https://github.com/crististefanita/chess/blob/3725e81b10b79ff399456662c17d7307f1cbd566/atf-tests/README.md#persistence-coverage)
 
+### Settlement and public-ledger coverage
+
+The public `HandResult` constructor exercises the settlement breakdown. `PublicProgress.restore` checks the schedule and score fund on constructed ledger rows. Both suites run in `quick` and `regression`. [Settlement tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java) · [Ledger tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java)
+
+| JaCoCo 0.8.13 · branches | Before | After |
+| --- | ---: | ---: |
+| `HandScoring.verify` | 18/28 | 28/28 |
+| Seat-limit predicate inside `verify` | 2/4 | 4/4 |
+| `PublicProgress.restore` | 37/46 | 46/46 |
+| `game-core` | 1,000/1,181 | 1,021/1,181 |
+
+- **Comparison** — Baseline `f21740c` ran 180 engine cases. The new cohort ran 205 with the same SHA-256 for all 55 production class files.
+- **Negative controls** — A wrapping subtotal and a blind last contract each fail their target case in an isolated copy.
+- **Evidence** — The external `validation/rentz-ledger-coverage-0365` directory retains JUnit XML, logs, receipts, and both JaCoCo reports. The hosted baseline run has separate Maven and Android JVM evidence. [Quick CI baseline](https://github.com/crististefanita/rentz/actions/runs/48870305793)
+
 ### Shift-left backed by JaCoCo
 
 The ATF-AI coverage guide ties every measurement to its source, class files, executed cohort and native verdict. The Rentz recheck applies that model to `SessionRepositoryTest` on the production bytecode retained from 0.36.0. [ATF-AI coverage guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)
