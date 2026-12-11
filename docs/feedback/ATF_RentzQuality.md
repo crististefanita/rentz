@@ -99,6 +99,20 @@ Constructorul public `HandResult` verifică detaliile decontării. `PublicProgre
 - **Controale negative** — Un subtotal care depășește intervalul și un ultim contract ales pe nevăzute fac să eșueze câte un caz țintit în copii izolate.
 - **Dovezi** — Directorul extern `validation/rentz-ledger-coverage-0365` păstrează XML-urile JUnit, logurile, recipisele și ambele rapoarte JaCoCo. Rularea de referință de pe GitHub are dovezi separate pentru Maven și Android JVM. [Quick CI de referință](https://github.com/crististefanita/rentz/actions/runs/48870305793)
 
+### Proiecția comună a scorului în Quick
+
+Aceeași proiecție alimentează Android și Web. Suita JVM izolată confruntă în `quick` rezultatele vechi fără detalii, ordinea de sosire invalidă și totalurile confirmate care lipsesc. Probele adaptoarelor continuă să verifice istoricul după repornire, localizarea și aspectul randat. [Suita proiecției](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java)
+
+| JaCoCo 0.8.13 · ramuri | Înainte | După |
+| --- | ---: | ---: |
+| `ScoreSettlement.project` | 16/18 | 18/18 |
+| `ScoreSettlement.isCompleteSeatOrder` | 7/10 | 10/10 |
+| `game-core` | 1.021/1.181 | 1.026/1.181 |
+
+- **Dovadă** — Reperul `3086cfc` a rulat 205 cazuri ale motorului. Cu schimbările din suita proiecției au rulat 209 pe aceleași 55 de fișiere de clasă de producție. Recipisele și rapoartele sunt în `validation/rentz-shift-left-3086cfc`.
+- **Următoarea graniță din jurnal** — `DealEnding.fromJournal` are 0/4 ramuri acoperite în motor. Asocierea versiunilor și refuzul versiunilor necunoscute pot rula în motor, iar Android verifică lipsa câmpurilor JSON și redarea checkpoint-urilor vechi. [Asocierea versiunilor](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Redarea checkpoint-urilor vechi](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
+- **Impact Android** — Două fișiere noi din `game-core/src/test` au declanșat toate cele 191 de cazuri JVM ale aplicației. Logul Gradle arată `:game-core:jar` și `:app:testDebugUnitTest`, iar acoperirea aplicației rămâne la 1.474/2.184 ramuri. Un selector mai precis poate direcționa editările exclusive ale testelor motorului către Maven și Gradle pentru `game-core` și păstra suita aplicației pentru intrările de producție și ale aplicației. [Quick CI pe `3086cfc`](https://github.com/crististefanita/rentz/actions/runs/48874856599)
+
 ### Shift-left măsurat cu JaCoCo
 
 Ghidul ATF-AI leagă fiecare măsurare de sursă, clasele compilate, selecția executată și verdictul original. În Rentz am aplicat metoda pentru `SessionRepositoryTest`, pe bytecode-ul de producție păstrat din 0.36.0. [Ghidul de acoperire ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)

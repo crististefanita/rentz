@@ -3,12 +3,18 @@ package ro.rentzlab.core.score;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import ro.rentzlab.core.Contract;
 import ro.rentzlab.core.HandScoring;
+import ro.rentzlab.testing.RentzUnitLayer;
 
-@ro.rentzlab.testing.RentzComponentLayer
+@RentzUnitLayer
 final class ScoreSettlementTest {
     @Test void rentzRowsFollowFinishOrderAndPreserveSeatLedgerAndContributions() {
         var contribution = new HandScoring.Contribution(Contract.RENTZ, 1, 10);
@@ -33,11 +39,31 @@ final class ScoreSettlementTest {
                 ScoreSettlement.project(Contract.QUEENS, List.of(-5, 0, 5), List.of(15, 20, 25), scoring));
     }
 
-    @Test void malformedRentzFinishOrderFallsBackToSeatOrderInsteadOfDroppingAPlayer() {
-        var scoring = new HandScoring(List.of(List.of(), List.of(), List.of()), List.of(2, 2, 1));
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("malformedOrders")
+    void malformedRentzFinishOrderFallsBackToSeatOrderInsteadOfDroppingAPlayer(String label, List<Integer> order) {
+        var scoring = new HandScoring(List.of(List.of(), List.of(), List.of()), order);
         var rows = ScoreSettlement.project(Contract.RENTZ, List.of(0, 10, 5), List.of(0, 10, 5), scoring);
         assertEquals(List.of(0, 1, 2), rows.stream().map(ScoreSettlement.PlayerLine::seat).toList());
         assertEquals(List.of(0, 0, 0), rows.stream().map(ScoreSettlement.PlayerLine::finishPlace).toList());
+    }
+
+    private static Stream<Arguments> malformedOrders() {
+        return Stream.of(
+                Arguments.of("missing seat", List.of(2, 0)),
+                Arguments.of("duplicate seat", List.of(2, 2, 1)),
+                Arguments.of("negative seat", List.of(2, -1, 1)),
+                Arguments.of("seat at the table size", List.of(2, 3, 1)));
+    }
+
+    @Test void legacySettlementWithoutBreakdownKeepsConfirmedScoresInSeatOrder() {
+        var scoring = new HandScoring(List.of(), List.of());
+
+        assertEquals(List.of(
+                new ScoreSettlement.PlayerLine(0, 0, 0, 20, List.of()),
+                new ScoreSettlement.PlayerLine(1, 0, 10, 30, List.of()),
+                new ScoreSettlement.PlayerLine(2, 0, 5, 15, List.of())),
+                ScoreSettlement.project(Contract.RENTZ, List.of(0, 10, 5), List.of(20, 30, 15), scoring));
     }
 
     @Test void eachSeatRequiresBothConfirmedValues() {
@@ -45,6 +71,8 @@ final class ScoreSettlementTest {
         assertThrows(IllegalArgumentException.class,
                 () -> ScoreSettlement.project(Contract.RENTZ, List.of(0, 1), List.of(1), scoring));
         assertThrows(IllegalArgumentException.class,
-                () -> ScoreSettlement.project(Contract.RENTZ, java.util.Arrays.asList(0, null), List.of(1, 2), scoring));
+                () -> ScoreSettlement.project(Contract.RENTZ, Arrays.asList(0, null), List.of(1, 2), scoring));
+        assertThrows(IllegalArgumentException.class,
+                () -> ScoreSettlement.project(Contract.RENTZ, List.of(0, 1), Arrays.asList(1, null), scoring));
     }
 }

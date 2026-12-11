@@ -12,6 +12,7 @@
         "DealSeedUnitTest",
         "HandScoringUnitTest",
         "PublicProgressUnitTest",
+        "ScoreSettlementTest",
         "RentzRuleComponentTest",
         "Library*Test",
         "PortableUiBuildTest",
