@@ -315,6 +315,33 @@ Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest 
 
 Collection writes `result.json`. `-Verify` recomputes and prints the current status from disk. To include a recovered original, collect into a new dossier and pass its manifest key and file path in `-Recovered`. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
 
+<a id="installed-signed-apk-smoke"></a>
+
+### Installed signed APK smoke
+
+Run [the signed APK smoke](../../../scripts/run-rentz-signed-smoke.ps1) with `-BuildQualification` from the production build and a fresh `-RunRoot`. Use the live API 28 test emulator under the shared reservation. The Rentz production package and its retained package record must be absent before installation.
+
+~~~mermaid
+flowchart LR
+    accTitle: Smoke of the installed Rentz production APK
+    accDescr: The exact signed build is installed under a reservation, observed on screen and removed after its identity is verified.
+    BUILD["Qualified signed APK"] -->|verifies certificate| ADMIT["Temporary installation"]
+    ADMIT -->|reads base.apk SHA-256| ID["Installed identity"]
+    ID -->|opens New game| SETUP["Setup and Start game"]
+    SETUP -->|captures PNG and hierarchy| RECORD["Original observations"]
+    RECORD -->|restores package and foreground| RECEIPT["Smoke receipt"]
+~~~
+
+<details>
+<summary><strong>Legend — Inputs and observed evidence</strong></summary>
+
+- **Installed identity.** Compare the version, package and SHA-256 read from the installed APK with the qualified build and its certificate.
+- **Observed behavior.** Capture the home and setup screens. Open New game and require an enabled Start game action.
+- **Restoration.** Remove only the installation with matching bytes from this run. Restore the package inventory and foreground before releasing the reservation.
+- **Archived originals.** Keep the receipt, captures, hierarchies and signature verification with the source commit. The separate native three-game flow retains its isolated APK and Extent report.
+
+</details>
+
 <a id="live-checkout-closeout"></a>
 
 ### Live checkout closeout
@@ -340,6 +367,7 @@ flowchart LR
 1. Fetch `origin` from the live checkout and fast-forward a clean `main` to `origin/main` with `git merge --ff-only origin/main`. Keep edits and build staging in the allocated development workspace.
 2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
 3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
+4. Retain the qualifying JUnit XML and the Maven and Gradle logs in `execution/` next to the dossier originals. Compare the XML with the regression receipts and retain a size and SHA-256 inventory at the live data root.
 
 <a id="release-publication-download"></a>
 
