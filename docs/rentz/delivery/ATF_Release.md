@@ -375,11 +375,14 @@ Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate
 ```mermaid
 flowchart LR
     accTitle: De la release-ul publicat la eligibilitatea retragerii
-    accDescr: Un release publicat este verificat cu și fără autentificare. După actualizarea catalogului, README-ul remote și rapoartele originale decid dacă retragerea poate începe.
+    accDescr: Ambele descărcări trebuie să corespundă APK-ului semnat. După push, închiderea poate emite recipisa dacă ambele cataloage corespund rapoartelor calificate.
     RELEASE["Release publicat"] -->|verifică accesul| PROOF{"Ambele descărcări trec?"}
     PROOF -->|nu| HOLD["Păstrează diagnosticul"]
     PROOF -->|da| README["Actualizează catalogul și README"]
-    README -->|verifică după push| GATE{"Retragere admisă?"}
+    README -->|verifică după push| EXTENT{"Ambele cataloage corespund RAG?"}
+    EXTENT -->|nu| HOLD
+    EXTENT -->|da| RECEIPT["Recipisă de închidere"]
+    RECEIPT -->|verifică eligibilitatea| GATE{"Retragere admisă?"}
     GATE -->|nu| KEEP["Păstrează edițiile"]
     GATE -->|da| RETIRE["Poate porni retragerea"]
 ```
@@ -389,7 +392,7 @@ flowchart LR
 
 - **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
 - **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
-- **README** — Verificatorul controlează dovezile descărcării și citește ambele fișiere Extent din fiecare ramură remote. Compară dimensiunea și SHA-256 cu valorile din porțile RAG. Recipisa publică `readme-publication` consemnează patru rezultate în `catalogReports`. O recipisă cu PASS poate avea `retirement.allowed=false`.
+- **README** — Verificatorul controlează dovezile descărcării și compară dimensiunea și SHA-256 pentru ambele Extent din fiecare ramură remote cu valorile din RAG. Recipisa publică `readme-publication` consemnează patru rezultate în `catalogReports`.
 - **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
 </details>

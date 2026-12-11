@@ -109,7 +109,7 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "703074b9c9899584ceab4931b8d2834374e14179cfd7d6099a228c0d09efc402",
+      "sha256": "8d9aa3bc3ebf479f549be19f75cf2d20fd62f0420cae6d97c5789c115919f4ca",
       "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected."
     },
     {
@@ -369,7 +369,7 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Release README publication gate",
-      "sha256": "5ed0a2bce5762003fee4412a5722626e6ad4e0f1e8fe197d5bd44926c3a77942",
+      "sha256": "777855423db4e3dc6e17736a12f90702d11f9b85c1df9efdcba1215836e3c93d",
       "criterion": "Both remote commits must link and contain the qualified HTML bytes for both reports. Compare the report inventory and Git blob SHA-256 with the RAG gates and record four observations."
     },
     {
