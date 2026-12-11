@@ -37,7 +37,8 @@ class TestLayerGovernanceTest {
             executable++;
             boolean allowed = type.layers().size() == 1;
             if (allowed && relative.startsWith("rentz-lab-app/game-core/")) {
-                allowed = type.layers().getFirst().equals("ro.rentzlab.testing.RentzComponentLayer");
+                allowed = java.util.Set.of("ro.rentzlab.testing.RentzUnitLayer", "ro.rentzlab.testing.RentzComponentLayer")
+                        .contains(type.layers().getFirst());
             } else if (allowed && relative.startsWith("rentz-lab-app/app/")) {
                 allowed = type.layers().getFirst().equals("ro.rentzlab.app.testing.AndroidComponentLayer");
             } else if (allowed) {

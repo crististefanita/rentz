@@ -70,6 +70,20 @@ Rentz câștigă trei puncte pentru dosarul 0.36.0 complet, verificarea fișiere
 - **Recuperare 0.34.0.** APK-ul și checksum-ul recuperate din copia arhivată a catalogului public corespund manifestului. Verificarea portabilă returnează `INCOMPLETE` cu toate cele 11 chei ale originalelor lipsă.
 - **0.35.0.** APK-ul și checksum-ul au fost confruntate cu manifestul. Cele două originale Android recuperate corespund după dimensiune și SHA-256. Dosarul returnează `INCOMPLETE` cu celelalte 11 chei lipsă. Proba nativă rămâne deschisă și se leagă de SHA-256 al APK-ului semnat instalat. [Indexul dovezilor Android](../rentz/adapters/README.md#native-original-recovery)
 
+### Acoperirea unitară a motorului
+
+**P2 · Contractele motorului.** Suita de punctaj verifică izolat tabelele de premii, limitele numerice exacte și levatele invalide. Suita de seed-uri confruntă refuzul aliasurilor aceluiași generator și păstrarea seed-urilor originale pentru replay. Ambele suite intră în `quick` și `regression`. [Teste de punctaj](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Teste pentru seed-uri](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java)
+
+| JaCoCo 0.8.13 · ramuri | Înainte | Cu probele unitare |
+| --- | ---: | ---: |
+| `ScoreProfile` | 60/83 | 82/83 |
+| `DealSeed` | 0/6 | 6/6 |
+| `game-core` | 972/1.181 | 1.000/1.181 |
+
+- **Comparație** — Pe sursa `2d19386`, toate cele 55 de fișiere de clasă de producție au același SHA-256. Maven a trecut cu 153 de cazuri înainte și 180 după.
+- **Controale negative** — În copii izolate, acceptarea unui premiu nenul pentru ultimul loc face să eșueze testul nou de punctaj. Păstrarea biților superiori ai seed-ului face să eșueze ambele cazuri de alias.
+- **Dovezi** — Directorul extern `validation/rentz-unit-coverage-0365` păstrează XML-urile JUnit, logurile, ambele rapoarte JaCoCo, amprentele claselor și controalele eșuate. Chess folosește aceeași comparație a identității claselor pentru persistență. [Revizuirea acoperirii în Chess](https://github.com/crististefanita/chess/blob/3725e81b10b79ff399456662c17d7307f1cbd566/atf-tests/README.md#persistence-coverage)
+
 ### Shift-left măsurat cu JaCoCo
 
 Ghidul ATF-AI leagă fiecare măsurare de sursă, clasele compilate, selecția executată și verdictul original. În Rentz am aplicat metoda pentru `SessionRepositoryTest`, pe bytecode-ul de producție păstrat din 0.36.0. [Ghidul de acoperire ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)

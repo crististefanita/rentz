@@ -33,14 +33,14 @@
       "criterion": "Setup and score use the same primary button overload, and continuation precedes scoring details."
     },
     {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Run the document organization control in the offline quick collection.",
       "path": "config/test-collections.json",
-      "expires": "2026-12-29",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "af2523acbdf1beae29122431e3c3863128a4de5d11ed97f408d5a50664ca4554",
-      "criterion": "The quick selector resolves the real JUnit governance class and introduces no platform probe."
+      "sha256": "a63fe7d468a00dc5e8b892e223e81b2ef9a783532a278d37f03f89d69fe07d6c"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -434,13 +434,13 @@
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "52283173fa11a94ca437c4e66f4e1feda16ff6438f122cc96a26a0a8721f8795"
+      "sha256": "644ca8f978e0c69eab8aa2bafbcd5c4fdb6ddd2d80615a8722596b647f6cfabe"
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java",
@@ -632,13 +632,13 @@
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Empty source inputs, escaped roots and overlaps retain their upstream exception types and exact diagnostic codes before a repaired source is admitted.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "ca327c5ae009e057bc2eadf5aec03b05baad5691751603f28eef3ca2bd75c6c0"
+      "sha256": "cefa4010962c92a641df5e40b7c7efd41872869cebcdd62a0f304d2f8fc50cfd"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/reporting/ReportNarrativeGovernanceTest.java",
@@ -1069,6 +1069,36 @@
       "owner": "Rentz Android release evidence",
       "sha256": "8db5dc106cad908c15f42fdc066a66e153200f18ec938b65e3c9ae350cc72334",
       "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "e5f83353c47c8eaec2641a051ede468bc16326602b98799919831c3827f12de5"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "08a1242e63d4387e2e7054eaf5ab8d87e511cd0c0d71cf047a8ce23367f75090"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/testing/RentzUnitLayer.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
+      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
+      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b1d2cbc2a8ff00111d0a5afb66c68b5cb67b4be8b71b5d335d3e00d7b8c2d9bd"
     }
   ]
 }

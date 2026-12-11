@@ -12,7 +12,7 @@ Folosește matricea pentru a alege runnerul potrivit graniței modificate și pe
 
 | Modul | U | C | I | E2E |
 | --- | :---: | :---: | :---: | :---: |
-| [game-core](../../../rentz-lab-app/game-core/README.md) | — | M / G | — | — |
+| [game-core](../../../rentz-lab-app/game-core/README.md) | M / G | M / G | — | — |
 | [atf-tests](../../../atf-tests/README.md) | M | M | M | — |
 | [Android](../../../rentz-lab-app/app/README.md) | — | G | — | A |
 | [Web](../../../atf-ui-browser/README.md) | — | W | W | B |
@@ -22,7 +22,7 @@ U înseamnă unitar, C componentă, I integrare, iar E2E desemnează parcursul c
 <details>
 <summary><strong>Ce verifică fiecare modul</strong></summary>
 
-- **game-core.** Reguli, mutări legale și punctaje confirmate prin motor. Maven și Gradle descoperă aceleași surse de componentă.
+- **game-core.** Testele unitare verifică izolat profilurile de punctaj și seed-urile distribuției. Componentele exercită mutări, tranziții legale și punctaje confirmate. Maven și Gradle descoperă ambele niveluri.
 - **atf-tests.** Verificări izolate, contractele regulilor și adaptoarelor, arena offline, reconcilierea dovezilor și guvernanță.
 - **Android.** Sesiune, jurnal și proiecții UI pe gazdă. Gesturi, geometrie, punctaj și repornire pe APK-ul instalat.
 - **Web.** Adaptorul și jurnalul comun pe JVM, motorul compilat și adaptorul prin Node, apoi un parcurs într-un browser real.
@@ -30,7 +30,7 @@ U înseamnă unitar, C componentă, I integrare, iar E2E desemnează parcursul c
 </details>
 
 
-Atât `game-core`, cât și aplicația Android declară niveluri de componentă specifice buildului. Verificările JVM pe gazdă se clasifică după ce exercită, inclusiv atunci când taskul Gradle se numește `testDebugUnitTest`. Web `W` folosește motorul compilat real pentru integrare și un mediu controlat pentru componente. [Strategia de testare](ATF_TestingStrategy.md) · [Inventarul surselor](../../../config/java-source-layout.json)
+`game-core` declară niveluri de unitate și de componentă, iar aplicația Android declară un nivel de componentă. Verificările JVM pe gazdă se clasifică după ce exercită, inclusiv atunci când taskul Gradle se numește `testDebugUnitTest`. Web `W` folosește motorul compilat real pentru integrare și un mediu controlat pentru componente. [Strategia de testare](ATF_TestingStrategy.md) · [Inventarul surselor](../../../config/java-source-layout.json)
 
 <a id="runners-and-evidence"></a>
 

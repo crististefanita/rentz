@@ -48,10 +48,13 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 .\scripts\run-rentz-components.ps1 -Collection learning
 ```
 
-[Infrastructura](../../docs/rentz/delivery/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern. Selecția `learning` confruntă politicile și protocolul arenei; `regression` adaugă restul componentelor și cere SDK Android pentru etapa JVM a aplicației.
+[Infrastructura](../../docs/rentz/delivery/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern.
+
+Selecția `learning` confruntă politicile și protocolul arenei. Colecțiile `quick` și `regression` includ suitele unitare ale motorului. `regression` cere SDK Android pentru etapa JVM a aplicației.
 
 | Familie | Verificare |
 |---|---|
+| [Profil de punctaj](src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java) · [Seed de distribuție](src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java) | Cazuri unitare pentru tabelele de premii, limitele exacte ale scorului, cărțile din levată și aliasurile aceleiași distribuții. |
 | [Reguli](src/test/java/ro/rentzlab/core/RentzRulesTest.java) | Pachet, levate, alegere, blind și partide virtuale. |
 | [Secvențe](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Frontiere ale turei, închidere și memorie publică. |
 | [Scor](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Capturator, contribuții și fonduri recalculate independent, sosiri și resetare. |
