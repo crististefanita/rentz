@@ -79,7 +79,7 @@ flowchart LR
 
 [Qualification evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Android builder](../../../scripts/build-rentz-android.ps1)
 
-The [proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review) covers operator decisions after interruption.
+Signed packaging compares the effective task inputs with the original executions. App XML comes from Android JVM regression, and game-core XML comes from UI sanity. A task runs again when its inputs differ or its original evidence is unavailable. [Gradle admission and LangGraph pilot](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 <a id="ordinea-calificării-android-curente"></a>
 

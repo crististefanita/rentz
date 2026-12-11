@@ -3,14 +3,14 @@
   "base": "450eab5553f66fe1921b6dcbb9a02c6cac7b6824",
   "controls": [
     {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Find the live release guide in delivery without changing the registered edition.",
+      "proof": "ReleaseGovernanceTest availability positive control and four negative receipt mutations.",
+      "reason": "Build the unavailable-edition fixture from the complete retained catalog.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "4a2fa73d3ff3fbf7c3569a433e4b6939fef59c35da13d117b43dea28e53a565b",
-      "criterion": "The current edition links resolve and negative publication and route checks retain the same verdicts."
+      "owner": "Rentz Android release evidence",
+      "sha256": "a0fbaaa5fa4e9b731d5f0e64fed7c3b95264f09ec79a39689a765ce854ba570f",
+      "criterion": "Both retained editions survive setup and the original receipt mutations still fail at the availability gate."
     },
     {
       "proof": "PortableUiBuildTest and component-suite-extent.html",
@@ -43,34 +43,34 @@
       "criterion": "The quick selector resolves the real JUnit governance class and introduces no platform probe."
     },
     {
-      "proof": "Workspace governance and the installed APK smoke receipt.",
-      "reason": "Register the signed APK smoke evidence producer.",
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
       "path": "config/infrastructure-workspaces.json",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz JVM qualification",
-      "sha256": "8ce4d3c2f25db853d5dc5f25df63a8d2cb995ecf95243ed3579f525b4e84812a",
-      "criterion": "The new producer retains original observations within the declared artifact root."
+      "owner": "Rentz Android release evidence",
+      "sha256": "c9274220e873693e0aa9a529acdda786ad34fbcdf0a5ba3d82e005e047a50dc1",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
     },
     {
-      "proof": "Same-source Android qualification and Android badging.",
-      "reason": "Stage version 0.36.4 with Android version code 44.",
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Give the signed qualification candidate a distinct version and Android versionCode.",
       "path": "rentz-lab-app/app/build.gradle",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz Android release",
-      "sha256": "3535ce0774ed02f4c2e3a376ba05168fa41114fc3e13662368ad23123f9cbb23",
-      "criterion": "Qualified and installed APKs share the same version name, code, package and SHA-256."
+      "owner": "Rentz Android release evidence",
+      "sha256": "04e28e3df7e22499bb4ddcac907a6401ec894e956eb9cb082af697c87d2b20f7",
+      "criterion": "Candidate 0.36.5 versionCode 45 matches Gradle and the release catalog. Published editions retain their current metadata and evidence."
     },
     {
-      "proof": "Signed build, RAG promotion review and both public download receipts.",
-      "reason": "Record the verified publication and the installed signed APK smoke.",
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Give the signed qualification candidate a distinct version and Android versionCode.",
       "path": "release/index.json",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "sha256": "19db7fa9f7c16383f8f87f60e9e133ec9c14b5eac8358441f5699aecb8013395",
-      "criterion": "Current 0.36.4 links to the verified signed product and its evidence."
+      "owner": "Rentz Android release evidence",
+      "sha256": "c1cb17a6631680e3e1f8e2e0f98d6d073359832f8c2cfa6a066da599a7e2ae1a",
+      "criterion": "Candidate 0.36.5 versionCode 45 matches Gradle and the release catalog. Published editions retain their current metadata and evidence."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
@@ -183,24 +183,24 @@
       "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes."
     },
     {
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz shared governance adoption",
-      "sha256": "c46fe8ee6b20ef226ad69a22acd791cecb355c4305c98ae89c8600bc7a340eb1",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
+      "owner": "Rentz Android release evidence",
+      "sha256": "0aeb03590c085db83b19d708c4158b81ce2a64fb1c7de02a94bad0047690de93",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
     },
     {
-      "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire inactive Whist verification paths and retain Git provenance for the historical material.",
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
       "path": "scripts/run-rentz-components.ps1",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz workspace governance",
-      "sha256": "496da13bda1673e534c03b38a97c649f968495b649ab8b60983b520688afbf08",
-      "criterion": "Keep the historical document index in the docs snapshot without copying retired Whist executable sources."
+      "owner": "Rentz Android release evidence",
+      "sha256": "9accb49abb79d7cf076ee362c9d25e34578fafdc00066ad41e4b45e995825d50",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
     },
     {
       "proof": "LibraryAdoptionTest and the J0 source-input digest verification",
@@ -971,14 +971,14 @@
       "sha256": "4ff46609e9ed579f74608fa0098b856548db349b86bc22f546f7a47d2d23b46e"
     },
     {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
       "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
-      "expires": "2026-12-29",
+      "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Describe the accepted patch path in the RAG catalog gate.",
-      "proof": "Release gate diagnostics and same-source RAG qualification.",
-      "criterion": "The gate reports patch, minor and major policy alongside the Android versionCode check.",
-      "sha256": "abd6d57db9b9b159e499df23b52f648db50705f75d1dbde36b0a05b8c2c0cde8"
+      "owner": "Rentz Android release evidence",
+      "sha256": "89fbfcb2c3939b43c563fe4691100cca340bbd50f62b058c28f32d3609388a3b",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/distribution/retirement/ReleaseRetirement.java",
@@ -1009,6 +1009,66 @@
       "proof": "GitHubRetirementAdapterTest XML and component Extent.",
       "criterion": "Only the third stable edition is archived and deleted. The previous edition and all tags are preserved.",
       "sha256": "a3fadcd98081c82d13a69cbe52918e4131d7dc618f4a7f994c9b3b4abba794d1"
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "scripts/build-rentz-android.ps1",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "7086f1208b7c071bb695f8818390286e385a62516afd5052d8a45b83e0e2b112",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "scripts/test-rentz-android-jvm.ps1",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "61fce181f3797d3995fdc25cee3ebd6726f3d6274d7fe8d6578c99fab62aab98",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/evidence/AndroidGradleEvidence.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "eb2ebd44e77c8fc33bd5b70fb23d7a312a0d981a105d8975dc43f96295fe35d4",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/evidence/AndroidGradleEvidenceTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "55d6ef8178a6f6cd531336159d60895bbd37c891c22bcb93520465f2095e72c9",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "rentz-lab-app/gradle/test-evidence.init.gradle",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "e25a00bf17cb50427b9b12f9d43c50e82b2ebd5a20ff2c2b2f2b3459eae6cca6",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+    },
+    {
+      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
+      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
+      "path": "scripts/RentzGradleEvidence.psm1",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android release evidence",
+      "sha256": "8db5dc106cad908c15f42fdc066a66e153200f18ec938b65e3c9ae350cc72334",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
     }
   ]
 }

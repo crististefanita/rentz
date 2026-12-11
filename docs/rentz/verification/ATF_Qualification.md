@@ -250,44 +250,54 @@ flowchart LR
 
 <a id="langgraph-evidence-review"></a>
 
-#### Proposed LangGraph evidence review
+#### LangGraph evidence review pilot
 
-This proposed LangGraph pilot would guide recovery from a completed `regression` receipt. The current path uses the component launcher for execution and the RAG evaluator for decisions. The pilot would checkpoint the review and return control to the operator.
+The LangGraph pilot inspects the signed Gradle evidence after the RAG `release-build` gate passes. It records a checkpoint tied to the source commit, APK, signed receipt and Gradle seal. PowerShell selects the tasks and RAG decides qualification.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    accTitle: Proposed review of a regression receipt
-    accDescr: The review offers advice when original evidence matches, pauses for a missing original and blocks a mismatch. Resumption rechecks the same run.
-    state "Review evidence" as READ
-    state "Wait for original" as PAUSE
-    state "Inputs match" as OUTCOME
-    state "Mismatch recorded" as BLOCKED
-    [*] --> READ
-    READ --> PAUSE: missing original
-    PAUSE --> READ: same thread and digest check
-    READ --> BLOCKED: digest differs
-    READ --> OUTCOME: verified originals
+flowchart LR
+    accTitle: LangGraph evidence review pilot
+    accDescr: The pilot binds the signed candidate, checks both tasks and records its verdict. Resume from a retained checkpoint to recheck recovered evidence.
+    RAG["RAG PASS and signed receipt"] -->|SHA-256| INSPECT["Inspect task decisions and original evidence"]
+    INSPECT -->|XML · log · JSON| CLASSIFY{"Classify receipt checks"}
+    CLASSIFY -->|matched| PASS["Evidence matched"]
+    CLASSIFY -->|missing| WAIT["Restore the retained original"]
+    CLASSIFY -->|invalid| INVALID["Investigate the mismatch"]
+    PASS -->|records| CHECKPOINT["Write a fresh checkpoint"]
+    WAIT -->|defers| CHECKPOINT
+    INVALID -->|records| CHECKPOINT
+    CHECKPOINT -.->|verified candidate binding| INSPECT
 ```
 
 <details>
-<summary><strong>Legend — What stays bound to the review</strong></summary>
+<summary><strong>Legend — Reading the pilot verdict</strong></summary>
 
-- **Pinned run.** The checkpoint binds `thread_id` to the external run directory, `sourceCommit`, `collection.name` and SHA-256 of its final `result.json`. The receipt already binds the source manifest, suite input and Extent report through their digests when available.
-- **Hashes.** First compare the hashes of present files referenced by the receipt.
-- **Ask operator.** A separate `interrupt()` node requests the missing original. LangGraph restarts that node on the same `thread_id`, so code before the interrupt only reads data and the next step rechecks the evidence.
-- **Record advice.** Save the evidence references, proposed next step and operator decision. A digest mismatch blocks the review, and any new execution gets its own directory, receipt and review thread.
+- **Candidate** — The checkpoint ties the signed receipt and its Gradle stamp to the APK and source commit.
+
+| Verdict | Action |
+| --- | --- |
+| `RECEIPTS_MATCHED` | The recorded task decisions, build log and XML hashes match. Reused tasks also match their original producer evidence. |
+| `WAITING_EVIDENCE` | Use the recorded file names to recover the original bytes. Resume with the prior checkpoint and a fresh output file. |
+| `INVALID_EVIDENCE` | Investigate the changed bytes or receipt. The checkpoint preserves the findings. |
+| Receipt unavailable | Use the launcher recovery above and start the pilot after qualification. |
 
 </details>
 
-| Scenario | Expected pilot behavior |
-| --- | --- |
-| Final `result.json` absent | Use the recovery procedure above and preserve the partial run. Start a review once a final receipt exists. |
-| Original arrives after the pause | Resume the same `thread_id` and validate its bytes against the digest in the pinned receipt. |
-| A bound digest differs | Record the affected file and the expected and observed hashes. Keep the review blocked. |
-| All referenced originals match | For a `FAIL` receipt, advise diagnosis. For a `PASS` receipt, the operator can request the RAG gate verdicts. |
+Set `$attempt` to the external qualification directory containing `rag-signed`, `signed` and the producer runs. Run these commands from the repository root.
 
-[LangGraph interrupts](https://docs.langchain.com/oss/javascript/langgraph/interrupts) · [LangGraph persistence](https://docs.langchain.com/oss/javascript/langgraph/persistence)
+```powershell
+$pilot = 'atf-tests/tools/langgraph-evidence'
+npm ci --prefix $pilot --ignore-scripts
+$rag = Join-Path $attempt 'rag-signed/report/release-rag-report.json'
+$signed = Join-Path $attempt 'signed'
+$first = Join-Path $attempt 'gradle-review.json'
+node "$pilot/pilot.mjs" $rag $signed $first
+node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
+```
+
+The checkpoint records the prior checkpoint SHA-256 on replay. The scripts use Node.js 20 or later and the locked dependency tree.
+
+[Pilot implementation](../../../atf-tests/tools/langgraph-evidence/pilot.mjs) · [Chess pilot](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph)
 
 [Restore the Android device](../adapters/ATF_Android.md) · [Resume GitHub publication](../delivery/ATF_Release.md#reluarea-publicării-github)
 

@@ -89,7 +89,7 @@ flowchart LR
 
 </details>
 
-[Qualification and evidence recovery](../verification/ATF_Qualification.md#recovering-qualification) · [Proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review)
+[Qualification and evidence recovery](../verification/ATF_Qualification.md#recovering-qualification) · [LangGraph evidence review pilot](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 **Archived example.** For the 8 December 2026 run on commit `e36f6c3`, start from `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` in the external evidence store. Follow its references to the original results, including the attempts used for recovery.
 

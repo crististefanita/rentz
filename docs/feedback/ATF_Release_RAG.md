@@ -18,13 +18,13 @@ The Maven reactor also ran 153 game-core cases. Its exact XML invocation labels 
 - **Reuse target** — the signed build executes **344 cases** already present in the earlier Gradle populations.
 - **Timing** — Gradle reported 5m 42s for the entire signed build, which includes compilation, lint and packaging. Measure test-task time separately before claiming a saving. [Build task selection](../../scripts/build-rentz-android.ps1)
 
-### Proposed admission for signed packaging
+### Admission for signed packaging
 
-Whist resolves one decision per component group and retains the original Extent, receipt and source fingerprint. Rentz can start with one narrower boundary inside the same candidate. [Whist evidence reuse](https://github.com/crististefanita/whist/blob/07fb324f81ccda594ead21cd3c489cd7ea22331f/docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
+Whist resolves one decision per component group and retains the original Extent, receipt and source fingerprint. The 0.36.5 candidate applies the same principle to two Gradle tasks within the same source commit. [Whist evidence reuse](https://github.com/crististefanita/whist/blob/07fb324f81ccda594ead21cd3c489cd7ea22331f/docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
 
 ```mermaid
 flowchart LR
-    accTitle: Proposed reuse decision for signed packaging
+    accTitle: Reuse decision for signed packaging
     accDescr: Compare the requested Gradle task with its original execution. Reuse an original only when the relevant inputs and evidence agree. Otherwise execute the task and seal its result.
     TASK["Requested Gradle task"] -->|describes| INPUTS["Sources, toolchain and dependencies"]
     ORIGINAL["Original XML, log and receipt"] -->|proves| MATCH{"Inputs and evidence agree?"}
@@ -45,7 +45,7 @@ flowchart LR
 
 </details>
 
-The current release path continues to run both test tasks during packaging. A reuse change needs independent positive and negative admission controls and a measured comparison on the same APK candidate. [Release workflow](../rentz/delivery/ATF_Release.md)
+Version 0.36.4 ran both tasks again. For the 0.36.5 candidate, measure the result using the signed build log, retained XML and the RAG release-build gate. [Release workflow](../rentz/delivery/ATF_Release.md)
 
 ### Hosted check on the published catalog
 

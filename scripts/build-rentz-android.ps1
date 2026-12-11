@@ -85,6 +85,16 @@ if($manifest.Count-ne$qualified.Count){throw 'Android build input population dif
 ConvertTo-Json -InputObject $manifest -Depth 4|Set-Content -LiteralPath (Join-Path $RunRoot 'source-identity.json') -Encoding utf8NoBOM
 ('sdk.dir='+$Sdk.Replace('\','/'))|Set-Content -LiteralPath (Join-Path $stage 'local.properties') -Encoding ascii
 Import-Module (Join-Path $PSScriptRoot 'AtfMavenCache.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'RentzGradleEvidence.psm1') -Force
+$fingerprint=Get-RentzGradleSourceFingerprint $manifest
+$originals=@{}
+if ($Configuration -ceq 'Release' -and !$buildUi) {
+    $app=Get-RentzOriginalGradleTask $component.androidJvm 'result.json' 'app' $sourceCommit $fingerprint $root
+    $core=Get-RentzOriginalGradleTask $UiBuildRun 'ui-sanity-build-qualification.json' 'game-core' $sourceCommit $fingerprint $root
+    if ($app) { $originals.app=$app }
+    if ($core) { $originals['game-core']=$core }
+}
+$plan=New-RentzGradleEvidencePlan $RunRoot $fingerprint $originals
 $cacheLease=Enter-AtfJ5CacheLease -Repository $component.repository
 $savedJava=$env:JAVA_HOME;$savedOptions=$env:JAVA_TOOL_OPTIONS;$savedStore=$env:RENTZ_STORE_FILE;$savedPassword=$env:RENTZ_STORE_PASSWORD;$exit=1
 try{
@@ -101,16 +111,17 @@ try{
     $tasks=@(':game-core:test',':app:testDebugUnitTest')
     if(-not$UiSanityOnly){$tasks+=(':app:assemble'+$Configuration)}
     if($buildUi){$tasks+=@("-Prentz.uiEvidence=$RunRoot/assertions",':app:lintDebug',':app:assembleUiSanity')}
-    & (Join-Path $stage 'gradlew.bat') -p $stage --offline --no-daemon ("-Prentz.mavenRepository="+$component.repository.Replace('\','/')) @tasks *> (Join-Path $RunRoot 'build.log')
+    & (Join-Path $stage 'gradlew.bat') -p $stage --offline --no-daemon --console=plain -I (Join-Path $stage 'gradle/test-evidence.init.gradle') "-Prentz.gradleEvidencePlan=$plan" ("-Prentz.mavenRepository="+$component.repository.Replace('\','/')) @tasks *> (Join-Path $RunRoot 'build.log')
     $exit=$LASTEXITCODE
 }finally{$env:JAVA_HOME=$savedJava;$env:JAVA_TOOL_OPTIONS=$savedOptions;$env:RENTZ_STORE_FILE=$savedStore;$env:RENTZ_STORE_PASSWORD=$savedPassword;$secure=$null;$cacheLease.Dispose()}
-$results=@(foreach($module in @('game-core','app')){
-    foreach($file in Get-ChildItem -LiteralPath (Join-Path $stage "$module/build/test-results") -Filter 'TEST-*.xml' -Recurse -ErrorAction SilentlyContinue){
-        $destination=Join-Path $RunRoot ("tests/$module/"+$file.Name);New-Item -ItemType Directory -Force -Path (Split-Path $destination)|Out-Null;Copy-Item -LiteralPath $file.FullName -Destination $destination
-        [xml]$xml=Get-Content -Raw -LiteralPath $file.FullName
-        [pscustomobject]@{module=$module;name=$xml.testsuite.name;tests=[int]$xml.testsuite.tests;failures=[int]$xml.testsuite.failures;errors=[int]$xml.testsuite.errors;skipped=[int]$xml.testsuite.skipped}
-    }
-})
+$proof=$null
+$results=@()
+if ($exit -eq 0) {
+    $proof=Save-RentzGradleTestEvidence $RunRoot $stage 'build.log' $sourceCommit $fingerprint @('game-core','app') $originals
+    $results=$proof.tests
+} else {
+    foreach ($module in @('game-core','app')) { Copy-RentzGradleXml $stage $RunRoot $module }
+}
 $drift=@(foreach($row in $manifest){if((Get-FileHash -LiteralPath (Join-Path $lab $row.path) -Algorithm SHA256).Hash-ne$row.sha256){$row.path}})
 $after=@(Get-ChildItem -LiteralPath $lab -Recurse -File|Where-Object{[IO.Path]::GetRelativePath($lab,$_.FullName)-notmatch'(^|[\\/])(build|target|\.gradle|\.git)([\\/]|$)'-and$_.Name-ne'local.properties'}|ForEach-Object{[IO.Path]::GetRelativePath($lab,$_.FullName).Replace('\','/')})
 $population=@(Compare-Object @($manifest.path|Sort-Object) @($after|Sort-Object))
@@ -205,14 +216,14 @@ if(-not$UiSanityOnly){
     uiSanityApplicationId=$uiApplicationId;uiSanityCertificate=$uiCertificate;newAuditedCases=$uiAuditedCases
     reportingLibrary=$reportingLibrary.name;reportingLibrarySha256=$reportingLibrary.sha256
     signing=$(if($Configuration-eq'Release'){'Dedicated Rentz release identity; external DPAPI credential'}else{'Local Android debug certificate; not an original-app release'})
-    tests=$results;drift=$drift;populationChanges=$population
+    gradleTestEvidenceSha256=$proof.sha256;tests=$results;drift=$drift;populationChanges=$population
 }|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $RunRoot 'build-qualification.json') -Encoding utf8NoBOM
 }
 if($buildUi){
     [ordered]@{
         status=$(if($passed){'PASS'}else{'FAIL'});uiSanity=$true;sourceCommit=$sourceCommit
         applicationId=$uiApplicationId;apk=$uiApk;apkSha256=$uiApkHash;apkBytes=$uiApkBytes;versionName=$version.versionName
-        newAuditedCases=$uiAuditedCases;builderSha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        gradleTestEvidenceSha256=$proof.sha256;newAuditedCases=$uiAuditedCases;builderSha256=(Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
         sourceManifest=(Join-Path $RunRoot 'source-identity.json');sourceManifestSha256=(Get-FileHash -LiteralPath (Join-Path $RunRoot 'source-identity.json') -Algorithm SHA256).Hash.ToLowerInvariant()
         componentRun=$ComponentRun;reportingLibrary=$reportingLibrary.name
         reportingLibrarySha256=$reportingLibrary.sha256

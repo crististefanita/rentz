@@ -44,7 +44,7 @@ flowchart LR
 
 </details>
 
-[Android manifest](../../../rentz-lab-app/app/src/main/AndroidManifest.xml) · [Checkpoint contract](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) · [Evidence retention](ATF_Retention.md) · [Proposed LangGraph evidence review](../verification/ATF_Qualification.md#langgraph-evidence-review)
+[Android manifest](../../../rentz-lab-app/app/src/main/AndroidManifest.xml) · [Checkpoint contract](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) · [Evidence retention](ATF_Retention.md) · [LangGraph evidence review pilot](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 ### Loading an isolated history fixture
 

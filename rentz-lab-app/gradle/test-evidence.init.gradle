@@ -1,0 +1,103 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import java.nio.file.Files
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+import org.gradle.api.tasks.testing.Test
+
+// This init script runs only in the release evidence launchers. Gradle builds the
+// test inputs normally, so the decision sees the effective classpath before execution.
+def locations = [':app:testDebugUnitTest': 'app', ':game-core:test': 'game-core']
+
+String hash(byte[] bytes) {
+    MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+}
+
+String fileHash(File file) {
+    def digest = MessageDigest.getInstance('SHA-256')
+    file.withInputStream { input ->
+        byte[] buffer = new byte[65536]
+        for (int count = input.read(buffer); count >= 0; count = input.read(buffer)) {
+            digest.update(buffer, 0, count)
+        }
+    }
+    digest.digest().encodeHex().toString()
+}
+
+def scopedPath = { File workspace, String value ->
+    value.replace('\\', '/').replace(workspace.absolutePath.replace('\\', '/'), '<android-source>')
+}
+
+def content = { File file, File workspace ->
+    if (file.directory) {
+        def entries = []
+        Files.walk(file.toPath()).withCloseable { paths ->
+            paths.filter { Files.isRegularFile(it) }.forEach { path ->
+                entries.add([path: file.toPath().relativize(path).toString().replace('\\', '/'),
+                             sha256: fileHash(path.toFile())])
+            }
+        }
+        return [type: 'directory', files: entries.sort { it.path }]
+    }
+    if (!file.file) return [type: 'absent']
+    if (file.name.endsWith('.jar') && file.toPath().startsWith(workspace.toPath())) {
+        // Locally assembled JARs can differ by ZIP timestamps. The JVM reads their entries.
+        return new ZipFile(file).withCloseable { jar ->
+            def entries = jar.entries().findAll { !it.directory }.collect { entry ->
+                [path: entry.name, sha256: jar.getInputStream(entry).withCloseable { hash(it.bytes) }]
+            }
+            if (entries.collect { it.path }.toSet().size() != entries.size()) {
+                throw new GradleException("Duplicate entries in test classpath JAR: " + file.name)
+            }
+            [type: 'jar', files: entries.sort { it.path }]
+        }
+    }
+    [type: 'file', sha256: fileHash(file)]
+}
+
+gradle.beforeProject { project ->
+    def planFile = project.providers.gradleProperty('rentz.gradleEvidencePlan').orNull
+    if (!planFile) return
+    project.tasks.withType(Test).configureEach { Test test ->
+        def module = locations[test.path]
+        if (!module) return
+        test.outputs.upToDateWhen { false }
+        test.outputs.doNotCacheIf('Original test evidence is sealed by this run') { true }
+        test.onlyIf('Matching original Gradle test evidence') {
+            def plan = new JsonSlurper().parse(new File(planFile), 'UTF-8')
+            File workspace = test.project.rootDir.canonicalFile
+            def launcher = test.javaLauncher.get()
+            File jdk = launcher.metadata.installationPath.asFile
+            def logical = { File file -> scopedPath(workspace, file.absolutePath) }
+            def classInputs = { files ->
+                files.collect { file -> [path: logical(file), content: content(file, workspace)] }
+            }
+            def runtime = ['release', 'bin/java.exe', 'bin/javac.exe', 'bin/jvm.dll', 'bin/server/jvm.dll', 'lib/modules']
+                .collectEntries { name -> [(name): content(new File(jdk, name), workspace)] }
+            def properties = new TreeMap<String, String>()
+            test.systemProperties.each { name, value -> properties.put(name, scopedPath(workspace, value.toString())) }
+            def fingerprint = [
+                task: test.path, source: plan.sourceFingerprint, java: runtime,
+                gradle: gradle.gradleVersion,
+                gradleLib: gradle.gradleHomeDir.toPath().resolve('lib').toFile().listFiles()
+                    .findAll { it.file }.sort { it.name }.collect { [name: it.name, sha256: fileHash(it)] },
+                environment: ['LANG', 'LC_ALL', 'TZ', 'JDK_JAVA_OPTIONS', 'JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS']
+                    .collectEntries { name -> [(name): scopedPath(workspace, System.getenv(name) ?: '')] },
+                jvm: test.allJvmArgs.collect { scopedPath(workspace, it) }, properties: properties,
+                includePatterns: test.filter.includePatterns.sort(), excludePatterns: test.filter.excludePatterns.sort(),
+                includes: test.includes.sort(), excludes: test.excludes.sort(),
+                minHeap: test.minHeapSize, maxHeap: test.maxHeapSize, assertions: test.enableAssertions,
+                classpath: classInputs(test.classpath.files), testClasses: classInputs(test.testClassesDirs.files)
+            ]
+            String inputsSha256 = hash(JsonOutput.toJson(fingerprint).getBytes('UTF-8'))
+            def previous = plan.reuse[module]
+            boolean reuse = previous != null && previous.inputsSha256 == inputsSha256
+            def decision = [schemaVersion: 1, task: test.path, inputsSha256: inputsSha256,
+                            decision: reuse ? 'REUSED' : 'EXECUTED',
+                            reason: reuse ? 'exact-task-inputs' : previous ? 'task-inputs-changed' : 'no-admitted-original']
+            new File(new File(planFile).parentFile, module + '.json').setText(JsonOutput.toJson(decision), 'UTF-8')
+            if (reuse) logger.lifecycle("Rentz retained original XML for " + test.path)
+            !reuse
+        }
+    }
+}

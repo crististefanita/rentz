@@ -5,6 +5,7 @@ import atf.rentz.distribution.ReleaseCatalog;
 import atf.rentz.distribution.ReleasePaths;
 import atf.rentz.distribution.ReleaseReadinessRag.GitIdentity;
 import atf.rentz.distribution.evidence.AndroidSourceEvidence;
+import atf.rentz.distribution.evidence.AndroidGradleEvidence;
 import atf.rentz.distribution.evidence.ComponentSuiteEvidence;
 import atf.rentz.distribution.evidence.NativeUiEvidence;
 import com.fasterxml.jackson.core.JsonParser;
@@ -55,7 +56,7 @@ public final class ReleaseQualification {
         gate(gates, "release-retirement").put("expected", "The latest qualified release must download from the pushed README with an authorized account before prior releases are retired. Preserve source tags and audit evidence.");
         attachLocalCatalog(root, gates);
         if (runs.component() != null) attachComponentReceipt(root, git, gates, runs.component(), "regression");
-        if (runs.productBuild() != null) attachReleaseBuildReceipt(root, git, gates, runs.component(), runs.productBuild());
+        if (runs.productBuild() != null) attachReleaseBuildReceipt(root, git, gates, runs.component(), runs.productBuild(), runs.uiBuild());
         if (runs.nativeUi() != null) NativeUiEvidence.attach(root, git.commit(), version, gate(gates, "native-ui"),
                 gate(gates, "native-ui-report"), runs.component(), runs.uiBuild(), runs.nativeUi());
 
@@ -347,7 +348,7 @@ public final class ReleaseQualification {
         return html.length;
     }
 
-    private static void attachReleaseBuildReceipt(Path root, GitIdentity git, ArrayNode gates, Path componentRun, Path suppliedRun) {
+    private static void attachReleaseBuildReceipt(Path root, GitIdentity git, ArrayNode gates, Path componentRun, Path suppliedRun, Path uiBuildRun) {
         ObjectNode buildGate = gate(gates, "release-build");
         if (componentRun == null) { buildGate.put("status", "BLOCKED"); buildGate.put("actual", "A component regression receipt is required to bind the APK build."); return; }
         Path run = null; JsonNode receipt = null; String receiptHash = "";
@@ -395,6 +396,12 @@ public final class ReleaseQualification {
             for (JsonNode test : receipt.path("tests")) {
                 if (exactCount(test.path("tests")) < 1 || failureCount(test) != 0 || exactCount(test.path("errors")) != 0
                         || exactCount(test.path("skipped")) != 0) throw new IOException("RAG-BUILD-TESTS");
+            }
+            if (Files.isRegularFile(root.resolve("rentz-lab-app/gradle/test-evidence.init.gradle"))
+                    || receipt.has("gradleTestEvidenceSha256")) {
+                int reused = AndroidGradleEvidence.verify(root, run, receipt, component, uiBuildRun);
+                buildGate.put("reusedGradleTests", reused);
+                buildGate.put("gradleTestEvidenceSha256", receipt.path("gradleTestEvidenceSha256").asText());
             }
             if (!receipt.path("productCertificate").isArray() || receipt.path("productCertificate").isEmpty()
                     || !receipt.path("productCertificate").toString().matches("(?is).*certificate SHA-256 digest: ?[a-f0-9]{64}.*"))

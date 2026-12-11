@@ -4,7 +4,7 @@
 
 Use the matrix to choose a runner for the boundary you changed and find the evidence to read after it runs.
 
-[Test levels](#module-level-matrix) · [Runners and evidence](#runners-and-evidence) · [LangGraph review proposal](#langgraph-review) · [Documentation governance](#documentation-governance)
+[Test levels](#module-level-matrix) · [Runners and evidence](#runners-and-evidence) · [LangGraph](#langgraph-review) · [Documentation governance](#documentation-governance)
 
 <a id="module-level-matrix"></a>
 
@@ -78,9 +78,9 @@ Find exact method selectors in the [executable test map](ATF_ExecutableTests.md)
 
 <a id="langgraph-review"></a>
 
-## Proposed LangGraph evidence review
+## LangGraph evidence review pilot
 
-The proposed review starts from a final regression receipt, including a failure receipt. An interruption before the final receipt follows launcher recovery. PowerShell owns execution, and RAG owns qualification. [Recovery contract](ATF_Qualification.md#langgraph-evidence-review)
+The pilot checks the signed Gradle receipt and its original XML after RAG qualifies the build. Its checkpoint records the candidate and the files that matched, were missing or differed. [Run and resume the pilot](ATF_Qualification.md#langgraph-evidence-review)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%

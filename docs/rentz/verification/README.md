@@ -13,6 +13,7 @@ Choose a check by the behavior that changed. The guides connect the contract, th
 | Run a named case and its negative neighbor | [Executable evidence](ATF_ExecutableTests.md) |
 | Inspect the fixture, independent oracle and evidence limits | [Component contracts](ATF_Components.md) |
 | Verify the declared inventory, receipt and source identity | [Offline qualification](ATF_Qualification.md) · [Recover after an interruption](ATF_Qualification.md#recovering-qualification) |
+| Check whether signed packaging reused Gradle results and resume an evidence review | [LangGraph pilot and receipts](ATF_Qualification.md#langgraph-evidence-review) |
 | Check that a guide describes the live implementation | [Documentation standard](ATF_Documentation.md) |
 | Trace a platform claim to its code and recorded scope | [Android and Web evidence index](../adapters/README.md#rag-evidence) |
 
