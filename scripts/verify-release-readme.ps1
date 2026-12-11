@@ -146,7 +146,8 @@ function Confirm-RetirementReports($Gates,[string]$Source,[string]$ComponentExte
 }
 
 function Get-CatalogReportBlobHash([string]$ProjectRoot, [string]$Object) {
-    $info = [Diagnostics.ProcessStartInfo]::new('git')
+    $git = (Get-Command git -CommandType Application | Select-Object -First 1).Source
+    $info = [Diagnostics.ProcessStartInfo]::new($git)
     $info.UseShellExecute = $false
     $info.RedirectStandardOutput = $true
     $info.RedirectStandardError = $true
@@ -159,12 +160,12 @@ function Get-CatalogReportBlobHash([string]$ProjectRoot, [string]$Object) {
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
         $stderr = $process.StandardError.ReadToEndAsync()
-        $digest = $sha.ComputeHashAsync($process.StandardOutput.BaseStream)
-        if (!$digest.Wait(30000) -or !$process.WaitForExit(5000) -or !$stderr.Wait(5000)) {
+        $digest = $sha.ComputeHash($process.StandardOutput.BaseStream)
+        if (!$process.WaitForExit(5000) -or !$stderr.Wait(5000)) {
             throw "Timed out reading Git report blob: $Object"
         }
         if ($process.ExitCode) { throw "Could not read Git report blob: $Object" }
-        return [Convert]::ToHexString($digest.Result).ToLowerInvariant()
+        return [Convert]::ToHexString($digest).ToLowerInvariant()
     } finally {
         if (!$process.HasExited) { $process.Kill(); $null = $process.WaitForExit(5000) }
         $sha.Dispose()

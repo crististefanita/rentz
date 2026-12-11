@@ -678,7 +678,8 @@ Case 'Public closeout requires both original Extent blobs and their catalog link
     [IO.File]::WriteAllText($index,$links)
     $component = "$folder/reports/component-suite-extent.html"
     $native = "$folder/reports/android-extent.html"
-    $nativeHtml = '<html>native pass</html>'
+    $nativePrefix = '<html>' + ('<img src="data:image/png;base64,ZW1iZWRkZWQ=">' * 4096)
+    $nativeHtml = $nativePrefix + 'native pass</html>'
     [IO.File]::WriteAllText($component,'<html>component</html>')
     [IO.File]::WriteAllText($native,$nativeHtml)
     $componentEntry = @{path='reports/component-suite-extent.html';sha256=(Hash $component);bytes=(Get-Item $component).Length}
@@ -729,7 +730,7 @@ Case 'Public closeout requires both original Extent blobs and their catalog link
     Require-CatalogRejection (Save-CatalogFixture 'Omit report declarations') 'Both catalog Extent reports must be declared on main_RO.'
     $manifest.qualification.catalogReports = @{componentExtent=$componentEntry.path;nativeExtent=$nativeEntry.path}
     Json $manifestPath $manifest
-    [IO.File]::WriteAllText($native,'<html>native fail</html>')
+    [IO.File]::WriteAllText($native,$nativePrefix + 'native fail</html>')
     Require ((Get-Item $native).Length -eq $nativeEntry.bytes) 'Tampered HTML must preserve the original length'
     Require-CatalogRejection (Save-CatalogFixture 'Replace same-length Android HTML') 'The nativeExtent HTML differs from the qualified Extent on main_RO.'
 }

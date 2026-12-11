@@ -380,11 +380,14 @@ Publication, confirmed access and retirement eligibility have separate results. 
 ```mermaid
 flowchart LR
     accTitle: From published release to retirement eligibility
-    accDescr: A published release is verified both with and without authentication. After catalog updates, the remote README and original reports determine whether retirement can start.
+    accDescr: Both downloads must match the signed APK. After push, both catalogs must match the qualified reports before closeout can issue a receipt.
     RELEASE["Published release"] -->|checks access| PROOF{"Both downloads pass?"}
     PROOF -->|no| HOLD["Retain diagnosis"]
     PROOF -->|yes| README["Update catalog and README"]
-    README -->|checks after push| GATE{"Retirement admitted?"}
+    README -->|checks after push| EXTENT{"Both catalogs match RAG?"}
+    EXTENT -->|no| HOLD
+    EXTENT -->|yes| RECEIPT["Closeout receipt"]
+    RECEIPT -->|checks retirement criteria| GATE{"Retirement admitted?"}
     GATE -->|no| KEEP["Retain editions"]
     GATE -->|yes| RETIRE["Retirement may start"]
 ```
@@ -394,7 +397,7 @@ flowchart LR
 
 - **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
 - **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
-- **README** — The verifier checks the download evidence and reads both Extent blobs from each remote branch. It compares their size and SHA-256 with the qualified RAG gates. The public `readme-publication` receipt records four results under `catalogReports`. A passing receipt can still have `retirement.allowed=false`.
+- **README** — The verifier checks the download evidence and compares the size and SHA-256 of both Extent files on each remote branch with the RAG gates. The public `readme-publication` receipt records four results in `catalogReports`.
 - **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
 </details>
