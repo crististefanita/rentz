@@ -76,6 +76,20 @@ Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven,
 - Asamblarea APK cere calificarea `regression`, inclusiv Android JVM; o colecție focalizată nu devine acceptanță integrală prin redenumirea rezultatului.
 - Arena și adaptorul nativ cer descriptorul clasei compilate și componenta lor calificată; nu depind de existența unui scenariu narativ fără legătură.
 
+<a id="quick-jvm-impact"></a>
+### Impactul Quick JVM și dovezile
+
+[Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) de pe GitHub rulează selecția Maven fixată. Sarcina Gradle compară același candidat cu un strămoș Git verificat și consemnează fiecare cale afectată. [Selectorul de impact](../../../scripts/RentzAndroidQuickPlan.psm1)
+
+| Schimbare | Sarcină Gradle | Dovezi originale |
+| --- | --- | --- |
+| Test sau fixture al motorului | `:game-core:test` | `engine-junit/` și `gradle.log` |
+| Aplicație, motor de producție, intrări de build sau bază indisponibilă | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` și `coverage/` |
+| Teste ale motorului și intrări ale aplicației | Ambele sarcini în aceeași invocare | Ambele dosare XML, un log și acoperirea aplicației |
+| Doar documentație sau căi fără impact | `SKIPPED` | `result.json` |
+
+Recipisa Gradle identifică sursa, baza, sarcinile și numărul de teste pe modul. Inventarul include SHA-256 pentru fiecare original. Calificarea release-ului folosește [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1).
+
 ## Reproducerea sursei atestate
 
 [Atributele Git](../../../.gitattributes) dezactivează conversia text pentru intrările din repository. Același tag livrează aceiași octeți indiferent de `core.autocrlf`. Manifestul `source-identity.json` și porțile RAG confruntă fișierele efective prin SHA-256. [Proba cu două worktree-uri](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)

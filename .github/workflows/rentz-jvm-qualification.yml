@@ -64,6 +64,7 @@ jobs:
           ANDROID_RUN_ROOT: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           if ($env:REQUESTED_SOURCE -cne $env:GITHUB_SHA) { throw 'Dispatch from the requested commit.' }
+          .\atf-tests\tools\test-rentz-android-quick-plan.ps1
           .\scripts\run-rentz-android-quick.ps1 -RunRoot $env:ANDROID_RUN_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
       - name: Retain the Android decision or component evidence
         if: always()
