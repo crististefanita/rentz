@@ -15,25 +15,22 @@ Run each PowerShell command from the project root with cached dependencies. Mave
 | Shared Web–Android journals | [Score and history](#web-android-score-history) · [Rentz finish](#rentz-finish-journal) · [Trick-taking contracts](#trick-contract-journals) · [Next hand after resuming](#next-hand-after-resume) |
 
 ```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
-sequenceDiagram
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
+flowchart LR
     accTitle: From a selected case to its original evidence
     accDescr: Run the named case against the public API. The assertion follows either a confirmed transition or a refusal, and the runner records the original outcome.
-    participant R as Runner
-    participant C as Test case
-    participant P as Public API
-    participant E as Original result
-    R->>C: Select the named method
-    C->>P: Apply the command
-    alt Command accepted
-        P-->>C: Return the confirmed transition
-        C->>C: Compare the expected outcome
-    else Command refused
-        P-->>C: Return the refusal and current state
-        C->>C: Compare the state with the baseline
-    end
-    C-->>R: Return the case verdict
-    R->>E: Record method and verdict
+    CASE["Selected case"]
+    API["Public API"]
+    ACCEPTED["Transition"]
+    REFUSED["Refusal + state"]
+    ASSERT["Assertion"]
+    ORIGINAL["Original result"]
+    CASE -->|applies| API
+    API -->|accepts| ACCEPTED
+    API -->|refuses| REFUSED
+    ACCEPTED -->|compares| ASSERT
+    REFUSED -->|compares| ASSERT
+    ASSERT -->|records| ORIGINAL
 ```
 
 <details>

@@ -230,20 +230,26 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) evaluates completed regression receipts. For a partial execution, preserve the originals before retrying.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Recovering evidence after an interruption
     accDescr: Without a final receipt, rerun the collection in a fresh directory. With a final receipt, decisions use the originals checked by RAG.
-    RECEIPT{"Final receipt?"} -->|missing| NEW["New run"]
-    RECEIPT -->|present| VERIFY{"Matching evidence?"}
-    VERIFY -->|no| ORIGINAL["Find originals"]
-    VERIFY -->|yes| RAG["Gate verdicts"]
+    RECEIPT{"result.json?"}
+    NEW["New run"]
+    VERIFY{"RAG admits?"}
+    ORIGINAL["Find originals"]
+    RAG["Gate verdicts"]
+    RECEIPT -->|missing| NEW
+    RECEIPT -->|exists| VERIFY
+    VERIFY -->|blocks| ORIGINAL
+    VERIFY -->|admits| RAG
 ```
 
 <details>
 <summary><strong>Legend — What to do with the existing attempt</strong></summary>
 
 - **New run.** Preserve logs and partial XML. Rerun the same collection from pinned source in a fresh directory so the first results remain attributable to their attempt.
-- **Find originals.** Bind the receipt, source manifest and Extent to the same run. Record which field differs before requesting the evaluator's result.
+- **Find originals.** Follow the RAG finding to the receipt, source manifest or Extent from the same run. Reevaluate after recovering the original.
 - **Gate verdicts** — use a `FAIL` receipt for diagnosis and confirm identity and population before using a `PASS`. Qualify any repair as new source.
 
 </details>
@@ -255,18 +261,19 @@ flowchart LR
 The LangGraph pilot inspects the signed Gradle evidence after the RAG `release-build` gate passes. It records a checkpoint tied to the source commit, APK, signed receipt and Gradle seal. PowerShell selects the tasks and RAG decides qualification.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: LangGraph evidence review pilot
     accDescr: The pilot binds the signed candidate, checks both tasks and records its verdict. Resume from a retained checkpoint to recheck recovered evidence.
-    RAG["RAG PASS and signed receipt"] -->|SHA-256| INSPECT["Inspect task decisions and original evidence"]
-    INSPECT -->|XML · log · JSON| CLASSIFY{"Classify receipt checks"}
-    CLASSIFY -->|matched| PASS["Evidence matched"]
-    CLASSIFY -->|missing| WAIT["Restore the retained original"]
-    CLASSIFY -->|invalid| INVALID["Investigate the mismatch"]
-    PASS -->|records| CHECKPOINT["Write a fresh checkpoint"]
-    WAIT -->|defers| CHECKPOINT
-    INVALID -->|records| CHECKPOINT
-    CHECKPOINT -.->|verified candidate binding| INSPECT
+    RAG["RAG + receipt"]
+    PRIOR["Prior checkpoint"]
+    INSPECT["XML · log · JSON"]
+    VERDICT["Verdict"]
+    CHECKPOINT["Checkpoint"]
+    RAG -->|binds| INSPECT
+    PRIOR -.->|replays| INSPECT
+    INSPECT -->|classifies| VERDICT
+    VERDICT -->|records| CHECKPOINT
 ```
 
 <details>

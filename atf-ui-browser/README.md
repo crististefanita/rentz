@@ -7,17 +7,27 @@ GitHub Pages runs Rentz in a local worker. The shared shell sends revision-bound
 [Adapter evidence index](../docs/rentz/adapters/README.md#rag-evidence) · [Choose Web evidence](#observed-web-evidence)
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Processing a revision-bound page command locally
     accDescr: The worker checks the command revision and runs the engine. The visible frame and the private checkpoint have separate consumers.
-    UI["Shell action and revision"] -->|posts with request ID| WORK["Worker and RentzPage"]
-    WORK -->|calls BrowserSession| CURRENT{"Revision current?"}
-    CURRENT -->|no| STALE["409 and state refresh"]
-    CURRENT -->|yes| ENGINE["GameSession"]
-    ENGINE -->|supplies state| REPLY["Worker reply"]
-    REPLY -->|projects| RESULT["Public frame"]
-    REPLY -->|returns| CHECKPOINT["Private checkpoint"]
-    CHECKPOINT -->|stores| PROFILE["Local profile"]
+    UI["Shell"]
+    WORK["Worker"]
+    CURRENT{"Revision?"}
+    STALE["409 · refresh"]
+    ENGINE["GameSession"]
+    REPLY["Reply"]
+    RESULT["Public frame"]
+    CHECKPOINT["Checkpoint"]
+    PROFILE["Local profile"]
+    UI -->|posts ID| WORK
+    WORK -->|checks| CURRENT
+    CURRENT -->|stale| STALE
+    CURRENT -->|runs| ENGINE
+    ENGINE -->|supplies| REPLY
+    REPLY -->|projects| RESULT
+    REPLY -->|returns| CHECKPOINT
+    CHECKPOINT -->|stores| PROFILE
 ```
 
 <details>

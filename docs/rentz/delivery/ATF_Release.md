@@ -47,25 +47,24 @@ The product build starts only after offline checks and the separate test APK qua
 <a id="rag-stage-decisions"></a>
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: What the two RAG decisions admit
     accDescr: Offline regression admits the test build. Native execution and its report extend that evidence before product signing. A second RAG evaluation adds the signed package before operator review.
-    SOURCE["Pinned snapshot"]
-    OFFLINE["Offline regression"]
+    OFFLINE["Offline"]
     NATIVE["Native proof"]
-    PRE{"Signing allowed?"}
-    HOLD["Investigate"]
-    BUILD["Signed product APK"]
-    REVIEW{"Review allowed?"}
+    PRE{"RAG prebuild"}
+    BUILD["Signed APK"]
+    REVIEW{"Final RAG"}
     HUMAN["Operator review"]
-    SOURCE -->|runs| OFFLINE
-    OFFLINE -->|admits test build| NATIVE
-    NATIVE -->|feeds first RAG| PRE
-    PRE -->|returns findings| HOLD
-    PRE -->|admits signing| BUILD
-    BUILD -->|feeds second RAG| REVIEW
-    REVIEW -->|returns findings| HOLD
-    REVIEW -->|admits review| HUMAN
+    HOLD["Diagnosis"]
+    OFFLINE -->|admits UI| NATIVE
+    NATIVE -->|feeds| PRE
+    PRE -->|permits| BUILD
+    PRE -->|blocks| HOLD
+    BUILD -->|feeds| REVIEW
+    REVIEW -->|admits| HUMAN
+    REVIEW -->|blocks| HOLD
 ```
 
 <details>
@@ -202,16 +201,25 @@ The native gate requires fingerprints for transport, oracle and preservation, pl
 Retirement runs after publication and channel verification. The newest stable edition and its immediate predecessor remain available.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Conditional retirement of an older release
     accDescr: After evidence admission, retirement checks authority under the lease and archives metadata. Only absence from inventory confirms release deletion.
-    EVIDENCE["Original evidence and README"] -->|revalidates under lease| AUTH{"Authority confirmed?"}
-    AUTH -->|no| STOP["Stop retirement"]
-    AUTH -->|yes| ARCHIVE["Archive older release"]
-    ARCHIVE -->|after rereading| DELETE["Delete release record"]
-    DELETE -->|rereads inventory| ABSENT{"Release absent?"}
-    ABSENT -->|yes| DONE["Confirm retirement"]
-    ABSENT -->|no or unknown| KEEP["Stop and retain lease"]
+    EVIDENCE["Originals + README"]
+    AUTH{"Authority?"}
+    STOP["Stop"]
+    ARCHIVE["Metadata"]
+    DELETE["Remove release"]
+    ABSENT{"Gone?"}
+    DONE["Confirmed"]
+    KEEP["Keep lease"]
+    EVIDENCE -->|rechecks| AUTH
+    AUTH -->|refuses| STOP
+    AUTH -->|archives| ARCHIVE
+    ARCHIVE -->|then removes| DELETE
+    DELETE -->|rereads| ABSENT
+    ABSENT -->|yes| DONE
+    ABSENT -->|unconfirmed| KEEP
 ```
 
 <details>
@@ -380,18 +388,26 @@ flowchart LR
 Publication, confirmed access and retirement eligibility have separate results. The operator updates the catalog and README link after both downloads match the signed binary.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: From published release to retirement eligibility
     accDescr: Both downloads must match the signed APK. After push, both catalogs must match the qualified reports before closeout can issue a receipt.
-    RELEASE["Published release"] -->|checks access| PROOF{"Both downloads pass?"}
-    PROOF -->|no| HOLD["Retain diagnosis"]
-    PROOF -->|yes| README["Update catalog and README"]
-    README -->|checks after push| EXTENT{"Both catalogs match RAG?"}
-    EXTENT -->|no| HOLD
-    EXTENT -->|yes| RECEIPT["Closeout receipt"]
-    RECEIPT -->|checks retirement criteria| GATE{"Retirement admitted?"}
-    GATE -->|no| KEEP["Retain editions"]
-    GATE -->|yes| RETIRE["Retirement may start"]
+    PROOF{"Downloads match?"}
+    HOLD["Diagnosis"]
+    README["Publish catalog"]
+    EXTENT{"Extents match?"}
+    RECEIPT["Closeout receipt"]
+    GATE{"Retire?"}
+    KEEP["Keep editions"]
+    RETIRE["Eligible"]
+    PROOF -->|fails| HOLD
+    PROOF -->|admits| README
+    README -->|verifies| EXTENT
+    EXTENT -->|differs| HOLD
+    EXTENT -->|confirms| RECEIPT
+    RECEIPT -->|evaluates| GATE
+    GATE -->|refuses| KEEP
+    GATE -->|admits| RETIRE
 ```
 
 <details>
@@ -425,16 +441,25 @@ From the qualified checkout, use Git credentials for the tag and the [GitHub Rel
 The journal pins the attempt identity, and remote inventory determines the current state. After an interruption, reread the remote state before another write.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Reconciling the journal with the release and assets
     accDescr: Identity and inventory are checked before creation or upload. A verified draft reuses exact assets, and an existing release is reread without another promotion.
-    INPUT["Journal and remote inventory"] -->|compares| ID{"Matching identity?"}
-    ID -->|no| STOP["Stop with diagnosis"]
-    ID -->|yes| STATE{"Already published?"}
-    STATE -->|yes| REUSE["Reread release"]
-    STATE -->|no| DRAFT["Reconcile draft"]
-    DRAFT -->|reuses exact bytes| ASSETS["Upload only missing assets"]
-    ASSETS -->|confirms two files| PROMOTE["Verify promotion"]
+    INPUT["Journal + GitHub"]
+    ID{"Identity?"}
+    STOP["Diagnosis"]
+    STATE{"Published?"}
+    REUSE["Reread release"]
+    DRAFT["Draft"]
+    ASSETS["APK + SHA-256"]
+    PROMOTE["Confirm release"]
+    INPUT -->|compares| ID
+    ID -->|differs| STOP
+    ID -->|matches| STATE
+    STATE -->|yes| REUSE
+    STATE -->|no| DRAFT
+    DRAFT -->|fills gaps| ASSETS
+    ASSETS -->|admits| PROMOTE
 ```
 
 <details>

@@ -309,19 +309,20 @@ Define deal equivalence and history handling before changing the generator.
 A deal seen on a device becomes a development exposure. The marker in the shared register holds fresh evaluation until the original journal has been bound and recorded.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"sequence":{"mirrorActors":false,"actorMargin":35,"width":120,"height":34,"messageMargin":14,"diagramMarginX":8,"diagramMarginY":8,"boxMargin":7,"actorFontSize":15,"messageFontSize":14}}}%%
 sequenceDiagram
     accTitle: From native reservation to recorded exposure
     accDescr: The launcher reserves a token before dealing and binds the journal digest. The registry records exposure before releasing the marker.
-    participant RUN as Native launcher
-    participant REG as Shared registry
+    participant RUN as Native runner
+    participant REG as Registry
     participant LOG as Original journal
-    RUN->>REG: Reserve token before dealing
+    RUN->>REG: Reserve before dealing
     RUN->>LOG: Preserve capture
-    RUN->>REG: Bind SHA-256 to token
-    RUN->>REG: Request completion from journal
-    REG->>LOG: Reread seed, players and digest
+    RUN->>REG: Bind SHA-256
+    RUN->>REG: Request completion
+    REG->>LOG: Check seed, seats and hash
     alt Capture confirmed
-        REG-->>RUN: Record exposure and release marker
+        REG-->>RUN: Record and release
     else Capture unconfirmed
         REG-->>RUN: Refuse and retain marker
     end

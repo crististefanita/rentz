@@ -48,18 +48,26 @@ flowchart LR
 The catalog follows the same current and previous edition structure as Whist. Verify both portable dossiers before closing a publication. The release tag pins the qualified source of each edition.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Rotation of the two published Rentz dossiers
     accDescr: Publish only after matching the signed downloads. The new edition becomes current and the former current edition becomes previous. Verify both dossiers before considering older editions for retirement.
-    CANDIDATE["Qualified candidate"] -->|checks downloads| DOWNLOAD{"Both downloads match?"}
-    DOWNLOAD -->|no| HOLD["Keep the existing pair"]
-    DOWNLOAD -->|yes| CATALOG["Publish current and previous"]
-    CATALOG -->|records| CURRENT["New signed APK and originals"]
-    CATALOG -->|retains| PREVIOUS["Former current APK and originals"]
-    CURRENT -->|supplies proof| VERIFY{"Both dossiers verify offline?"}
-    PREVIOUS -->|supplies proof| VERIFY
-    VERIFY -->|no| RECOVER["Recover the missing evidence"]
-    VERIFY -->|yes| DONE["Record closeout"]
+    DOWNLOAD{"Downloads match?"}
+    HOLD["Keep pair"]
+    CATALOG["Two editions"]
+    CURRENT["New current"]
+    PREVIOUS["Previous edition"]
+    VERIFY{"Both verify?"}
+    RECOVER["Recover evidence"]
+    DONE["Closeout"]
+    DOWNLOAD -->|fails| HOLD
+    DOWNLOAD -->|admits| CATALOG
+    CATALOG -->|promotes| CURRENT
+    CATALOG -->|retains| PREVIOUS
+    CURRENT -->|supplies| VERIFY
+    PREVIOUS -->|supplies| VERIFY
+    VERIFY -->|blocks| RECOVER
+    VERIFY -->|confirms| DONE
 ```
 
 <details>
