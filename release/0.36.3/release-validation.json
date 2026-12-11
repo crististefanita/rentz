@@ -186,6 +186,10 @@
         "bytes": 2412633,
         "sha256": "63fa6ccd4ed2c14ea2b753b2384fbec0823a367c39f97dc35e081a91b4470740"
       }
+    },
+    "catalogReports": {
+      "componentExtent": "reports/component-suite-extent.html",
+      "nativeExtent": "reports/android-extent.html"
     }
   },
   "integrity": {
@@ -197,8 +201,8 @@
       },
       {
         "path": "reports/README.md",
-        "bytes": 1285,
-        "sha256": "93a79632e67e7ba4b01714277b1f005b43ba9c99c7fddba62fa4fa9f5f1ed5bf"
+        "bytes": 1477,
+        "sha256": "72af06211c076f9cd99f231908210b2c567aae1c92e9992e828491fc05623050"
       },
       {
         "path": "release-notes.md",
@@ -214,6 +218,16 @@
         "path": "RentzLab-0.36.3.apk.sha256",
         "bytes": 86,
         "sha256": "78f7ede83992a5e40266f2855de76c3e434ba2be229505de8fcbe66dadb2b03f"
+      },
+      {
+        "path": "reports/component-suite-extent.html",
+        "bytes": 9079357,
+        "sha256": "be609fdd2b4c5eb8b7a3e10a11cecc2189cd4e7eb859372618f2715bac1ede09"
+      },
+      {
+        "path": "reports/android-extent.html",
+        "bytes": 13785661,
+        "sha256": "1c946b336d9430235cff1faf808572e62ff4db8ede74e79d51143b73ab8d97d8"
       }
     ]
   }

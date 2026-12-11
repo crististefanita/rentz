@@ -34,7 +34,7 @@ Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventual
 
 - `release/index.json` separă `currentVersion` de `candidate.version` și `candidate.versionCode`; pregătirea candidatului nu schimbă linkul produsului.
 - Alege următoarea versiune din tabel. `versionCode` crește și corespunde valorilor Gradle.
-- Candidatele și rezultatele se pregătesc în workspace-ul Rentz alocat, în afara checkout-ului. Rapoartele și APK-urile rămân sub rădăcina de date configurată prin `RENTZ_DATA_ROOT`, niciodată în TEMP arbitrar.
+- Candidatele și rezultatele se pregătesc în workspace-ul Rentz alocat, în afara checkout-ului. Dovezile originale ale rulărilor și APK-urile rămân sub rădăcina de date configurată prin `RENTZ_DATA_ROOT`, niciodată în TEMP arbitrar.
 - Runner-ele folosesc workspace-uri externe înregistrate `components-<id>`, cu descriptor pentru proprietar, tip, ID și `sourceRoot`; RAG acceptă stagingul Android JVM numai când toate valorile corespund politicii și candidatului fixat.
 - Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
@@ -138,7 +138,7 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - Buildul folosește numai sursa fixată din receipt-ul regresiei. [Criteriile RAG rămase](../../feedback/ATF_Release_RAG.md)
 
 - **Cache concurent:** folosiți `-MavenRepository <cache-dedicat>` la calificare când alte procese pot încărca aceleași JAR-uri; calea rămâne în `infrastructure/cache`. Nu opriți procesele altui proprietar și nu transformați eroarea de înlocuire într-un rezultat verde.
-- **Izolare:** staging-ul este workspace-ul temporar înregistrat de uneltele de release Rentz, în afara sursei și a TEMP-ului Windows. APK-ul, rapoartele și dovada originală rămân în depozitul extern. În `release/<versiune>` se publică documentele și manifestul ediției curente. Catalogul păstrează o singură ediție publicată, iar candidatul are un câmp separat în index. Poarta `local-catalog` refuză orice APK sau checksum găsit sub `release` și verifică binarul în `distribution/incoming/<versiune>` din rădăcina de date. Actualizați indexul și linkurile din README numai după descărcarea verificată.
+- **Izolare:** staging-ul este workspace-ul temporar înregistrat de uneltele de release Rentz, în afara sursei și a TEMP-ului Windows. APK-ul, rapoartele și dovada originală rămân în depozitul extern. În `release/<versiune>` se publică documentele ediției, manifestul și copiile verificate ale celor două rapoarte Extent. Catalogul păstrează o singură ediție publicată, iar candidatul are un câmp separat în index. Poarta `local-catalog` refuză orice APK sau checksum găsit sub `release` și verifică binarul în `distribution/incoming/<versiune>` din rădăcina de date. Actualizați indexul și linkurile din README numai după descărcarea verificată.
 - **Istoric:** Păstrați la căile originale dovezile citite de RAG și tagurile de sursă. Retragerea unei intrări GitHub Release urmează verificarea ediției noi. [Verificarea după curățare](ATF_Infrastructure.md#verificare-după-curățare)
 - **Commit fixat:** pregătiți candidatul DRAFT într-un worktree Rentz dintr-un workspace alocat de uneltele de release. Regresia refuză un worktree modificat și verifică din nou commit-ul, populația și hash-urile la final.
 - **Intrări Android:** build-ul Release preia automat sursa din receipt-ul regresiei. Confruntă întregul inventar Android JVM, inclusiv configurația Gradle, resursele și biblioteca UI. `-UiSanityOnly` construiește pachetul de test izolat din același snapshot. Runnerul nativ produce propriul raport Extent.
@@ -363,6 +363,8 @@ flowchart LR
 2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.
 3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
 4. Arhivează XML-urile JUnit și logurile Maven și Gradle ale rulării calificate în `execution/`, alături de originalele dosarului. Compară XML-urile cu recipisele de regresie și păstrează inventarul de dimensiuni și SHA-256 în rădăcina de date live.
+
+5. Așază cele două rapoarte Extent HTML calificate în `release/<versiune>/reports/` din catalogul publicat. Leagă-le direct din indexul rapoartelor. În `qualification.catalogReports`, asociază calea fiecărui raport cu cheia dovezii originale. Înregistrează dimensiunea și SHA-256 în `integrity.files`. După sincronizare, verifică ambele fișiere cu inventarul și cu amprentele din același RAG înainte de a închide livrarea.
 
 <a id="release-publication-download"></a>
 
