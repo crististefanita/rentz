@@ -192,6 +192,8 @@ flowchart LR
 | Runner și mediu | Runner Windows cu eticheta `rentz-release`, cu Java, Maven, SDK, cache-uri, rezervarea Android și identitatea DPAPI existente. Configurează mediul `rentz-release` în repository-ul apelant. |
 | Sursă | `RENTZ_RELEASE_SOURCE_ROOT` conține calea absolută către worktree-ul curat și înregistrat al candidatului. SHA-ul și versiunea din catalogul de staging trebuie să corespundă cererii. |
 
+Pregătește `C:\work\whist_back` pentru rezervarea comună Android înainte de calificare. Runnerul nativ deschide acolo `android-ui-lease.json`. Dacă rezervarea aparține altei rulări, așteaptă eliberarea dispozitivului de către proprietar.
+
 În workflow-ul privat, înlocuiește cei trei substituenți cu SHA-ul workflow-ului revizuit, SHA-ul candidatului și versiunea din staging. Runnerul de semnare aparține apelantului privat. [Izolarea runnerului](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Accesul workflow-ului la runner](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 
 ```yaml
@@ -219,7 +221,7 @@ Consultă `evidence/result.json` pentru verdict, ultima etapă și inventarul SH
 
 | Verdict | Pas următor |
 | --- | --- |
-| `BLOCKED` | Urmărește `stage` și `failure` până la diagnosticul original. |
+| `BLOCKED` | Urmărește `stage` și `failure` până la diagnosticul original. Pentru `INFRA-UNREGISTERED-SCRIPT`, verifică producătorii indicați în [registrul de infrastructură](../../../config/infrastructure-workspaces.json) înaintea unei rulări noi. |
 | `READY_FOR_MAIN_PROMOTION_REVIEW` | Revizuiește candidatul semnat și [ZIP-ul de execuție](#execution-proof-catalog). |
 
 ### Urmărește dovezile înainte de promovare
@@ -228,7 +230,7 @@ Consultă `evidence/result.json` pentru verdict, ultima etapă și inventarul SH
 | --- | --- | --- |
 | Recepțiile Maven și Android JVM | Regresia declarată s-a executat pentru sursa fixată. Dacă Maven eșuează și Android JVM rămâne nerulat, rezultatul agregat rămâne blocat. | Confruntă inventarul suitei și XML-ul sau Extent original cu manifestul sursei. [Calificare offline](../verification/ATF_Qualification.md) |
 | Recepția nativă și Extent de la APK-ul UI de test | Mâinile selectate, reluarea și geometria s-au verificat în varianta de test și profilul de afișaj declarate. | Leagă calificarea buildului UI și dovada restaurării de același candidat și aceeași rulare. [Acceptanța Android](../adapters/ATF_Android.md) |
-| APK-ul semnat pentru distribuție | Candidatul calificat a produs octeții declarați. | Urmează tagul și ediția până la descărcarea integrală, apoi confruntă dimensiunea, hash-ul și identitatea semnatarului. |
+| APK-ul semnat și recipisa probei de instalare | Buildul calificat, APK-ul instalat și APK-ul exportat au aceeași amprentă. | Confruntă APK-ul, fișierul `.sha256` și `evidence/smoke/result.json`. Verifică semnatarul înainte de promovare. Verifică exemplarul public la [închiderea publicării](#release-publication-download). |
 
 ## Conservarea sesiunii Android
 
