@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check.",
+      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "9f9ae6d7497c44da94be49bf330991c66699aeab7a60d77a94f33ee0c53afb60"
+      "sha256": "48913188f01428386e22010b83b51f91b1483b23621105b8eb928d9ad472c685"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -223,14 +223,14 @@
       "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
     },
     {
-      "proof": "DocumentationControlsTest with positive and negative diagram fixtures",
-      "reason": "Recognize the canonical localized module-map headings and verify the state diagram orientation policy.",
+      "proof": "DocumentationControlsTest with positive and negative diagram fixtures. DocumentationControlsTest.governanceCommandsUseTypedFencesInsideNamedDisclosuresClosedByDefault.",
+      "reason": "Recognize the canonical localized module-map headings and verify the state diagram orientation policy. Exercise the Rentz command-disclosure adapter with the real J0 library.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "d24d6f5927771e155703182a7450e50064175431095d2454d97e6a3efff5ea2b",
-      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic."
+      "sha256": "bf47962d9eb568ac49386bbc707a76837cda574e6789c383872ca99427454ce2",
+      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic. A named disclosure passes; visible commands, open attributes, generic summaries and missing closing tags fail."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -554,13 +554,13 @@
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
-      "reason": "Apply the Rentz left-to-right state diagram policy using the pinned Governance Kit Markdown and Mermaid projections.",
-      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive.",
-      "proof": "DocumentationDiagramGovernanceTest and DocumentationControlsTest",
+      "reason": "Apply the Rentz left-to-right state diagram policy using the pinned Governance Kit Markdown and Mermaid projections. Reuse the pinned Governance Kit to check closed command disclosures in governance guides.",
+      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive. Runnable shell examples require a meaningful summary and a balanced, closed disclosure.",
+      "proof": "DocumentationDiagramGovernanceTest and DocumentationControlsTest. DocumentationStyleGovernanceTest and DocumentationControlsTest command fixtures.",
       "owner": "Rentz executable documentation",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "1b4fcc36537f9ae202fc17a088caf1f36bacf5fd89f0d8c526b18b3ba85e10ac"
+      "sha256": "ee916e3728475051ce4b5d4215902148cf5df76b47b43f03130420fb94d8c193"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",

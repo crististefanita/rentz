@@ -61,6 +61,10 @@ Citește împreună codul de diagnostic și intrarea respinsă. Folosește cazul
 
 ## Rapoarte și execuție
 
+Pune comenzile de rulat într-un bloc `<details>` închis implicit. Numește acțiunea în `<summary>` și lasă câte o linie goală înainte și după blocul de cod marcat cu limbajul său, de exemplu `powershell` sau `bash`. Lasă la vedere decizia și legătura către dovadă.
+
+Quick CI verifică exemplele de shell din `docs/governance/` prin `DocumentationStyleGovernanceTest`. [Căutarea unui control](ATF_Test_Changes_Baseline.md#control-lookup) arată formatul.
+
 Extent provine din aceeași distribuție Reporting folosită de producător. Rentz adaugă narațiunea scenariilor și comparațiile auditabile prin adaptorul local de publicare. Inventarul surselor, XML-ul nativ și recipisele colecției rămân dovezi separate.
 
 <details>

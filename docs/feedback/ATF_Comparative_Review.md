@@ -7,7 +7,7 @@ Notele de la 1 la 100 evaluează maturitatea verificărilor. Tabelul folosește 
 | Proiect și revizie | Doc 15% | Teste 20% | CI și RAG 20% | Livrare 20% | Reutilizare 15% | Guvernanță 10% | Notă ponderată |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Whist J4 · `969fd83` | 95 | 94 | 91 | 95 | 98 | 97 | **94,7** |
-| Rentz J5 · `439f9c2` | 92 | 94 | 92 | 93 | 86 | 94 | **91,9** |
+| Rentz · `439f9c2` | 92 | 94 | 92 | 93 | 86 | 94 | **91,9** |
 | Chess J7 · `1f681be` | 94 | 97 | 97 | 97 | 89 | 96 | **95,3** |
 | ATF J1 · `59b84a6` | 92 | 91 | 77 | 91 | 92 | 96 | **89,0** |
 | ATF AI · `b020657` | 96 | 98 | 81 | 90 | 91 | 98 | **91,7** |

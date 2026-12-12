@@ -34,7 +34,12 @@ flowchart LR
 | Revizuiește octeții | Verifică responsabilul, criteriul, termenul și SHA-256 pentru fiecare adăugare sau modificare protejată. | [Validatorul executabil](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) |
 | Consemnează dovada | Rulează cazul țintit, apoi califică sursa înghețată cu selecția cerută de schimbare. | [Execuția testelor](../testing/execution/README.md) · [Calificarea](../rentz/verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) |
 
+<a id="control-lookup"></a>
+
 ## Caută un control
+
+<details>
+<summary><strong>Caută un control cu PowerShell</strong></summary>
 
 Rulează din rădăcina proiectului. Comanda afișează baza activă din registru și revizuirea pentru o cale exactă.
 
@@ -46,6 +51,8 @@ $matches = @($register.controls | Where-Object path -CEQ $path)
 if ($matches.Count -ne 1) { throw 'Expected one control for the exact path.' }
 $matches[0] | ConvertTo-Json
 ```
+
+</details>
 
 ## Schema JSON
 

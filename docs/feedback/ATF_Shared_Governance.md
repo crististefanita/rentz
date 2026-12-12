@@ -50,6 +50,18 @@ SHA-256 al recipisei externe de acceptanță nativă `d2af37ec6789f4e6d1e59dd156
 
 Adaptorul actual al ierarhiei păstrează comportamentele. O potrivire simplificată a adnotărilor nu este un înlocuitor acceptabil. [Harta responsabilităților](../governance/Shared_Governance.md) înregistrează mecanismele deja comune și limita de compatibilitate rămasă.
 
+## Comenzi pliate în biblioteca de guvernanță
+
+Rentz combină `ReadabilityRules.inspect` cu `MarkdownChecks.disclosures`. Prima regulă identifică comenzile de shell și verifică eticheta. A doua detectează un `<details>` rămas fără tag de închidere, pe care prima regulă îl acceptă dacă rulează singură.
+
+**Propunere pentru J0.** Oferă o singură verificare pentru comenzile pliate, cu limbaje shell și criterii pentru etichetă configurabile. Astfel, fiecare ATF își poate alege ghidurile și reutiliza aceleași verificări.
+
+- Acceptă comanda într-un bloc complet, cu etichetă care descrie acțiunea.
+- Respinge aceeași comandă dacă lipsește `</details>` sau apare `open="false"`.
+- Acceptă exemplele vizibile JSON și Mermaid.
+
+Vezi [testele Rentz](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java).
+
 ## Disciplina dovezilor
 
 - Calificați sursa exactă a consumatorului, octeții bibliotecilor selectate și selectorul nativ complet.
