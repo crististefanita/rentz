@@ -6,5 +6,9 @@
   "versions": [
     "0.36.5",
     "0.36.4"
-  ]
+  ],
+  "candidate": {
+    "version": "0.36.6",
+    "versionCode": 46
+  }
 }

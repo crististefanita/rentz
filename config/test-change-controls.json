@@ -46,11 +46,11 @@
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
       "reason": "Register the Quick evidence review alongside the launched evidence producers.",
-      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope.",
+      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier.",
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "eaca41f0cf20320739ea298d9b265870674702b1c1fff71f4726fb8cc65a85cc"
+      "sha256": "045f01adabbe8bb1e972e794dea574b1969cabfaa5eee725c5d42812f74ed337"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -59,8 +59,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android release evidence",
-      "sha256": "04e28e3df7e22499bb4ddcac907a6401ec894e956eb9cb082af697c87d2b20f7",
-      "criterion": "Candidate 0.36.5 versionCode 45 matches Gradle and the release catalog. Published editions retain their current metadata and evidence."
+      "sha256": "a917ae0183c316007580f51a0b5959e709aa70f0d7a598b29d00a3c3c0928215",
+      "criterion": "Candidate 0.36.6 versionCode 46 matches Gradle and the release catalog. Published editions retain their current metadata and evidence."
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -69,8 +69,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android release evidence",
-      "sha256": "324f923a080a8cbaaa8efc472c501bb57c44f5c8f557b0e92c302e555d430752",
-      "criterion": "Current 0.36.5 links to the verified signed product and its evidence."
+      "sha256": "33ff915c3375e126ba9121984e6b30931349d79370f98fc1f0fc1e9fba3a4439",
+      "criterion": "Declare candidate 0.36.6 versionCode 46 while preserving published 0.36.5, its evidence and retention."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
@@ -109,8 +109,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "8d9aa3bc3ebf479f549be19f75cf2d20fd62f0420cae6d97c5789c115919f4ca",
-      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected."
+      "sha256": "c45d2a0c3057d7c4a4c05ed84da5f8cea71b9ee60b0f7dc76007a4a8cf0d12e9",
+      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected. The missing catalog declarations control expects the current Extent and ZIP verifier diagnostic."
     },
     {
       "proof": "DocumentationContractTest and DocumentationControlsTest",
