@@ -125,7 +125,7 @@ flowchart LR
 
 **Citirea recipiselor**
 
-1. **Deschide arhivele.** `rentz-jvm-evidence` conține XML-urile Maven și `maven.log`. `rentz-android-jvm-evidence` conține decizia Gradle și originalele ei.
+1. **Deschide rezumatele joburilor.** În **Android and engine impact**, vezi de ce Quick a selectat sau a omis Gradle. **Original receipt and evidence** deschide arhiva jobului.
 2. **Confruntă revizia și selecția.** Compară `sourceCommit` și `sourceTree`. Citește `baseCommit`, `affectedPaths`, `gradleTasks` și `testCounts` din recipisa Gradle.
 3. **Verifică rularea.** Confruntă numărul de cazuri din XML și verdictul din log cu recipisele. Compară fiecare fișier din `files` cu SHA-256 din inventar.
 
