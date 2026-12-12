@@ -168,6 +168,33 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 - Un rezultat original eșuat sau o diferență executabilă blochează compoziția. Arhivele dinaintea receipt-ului pe suite rămân dovezi istorice. Pentru o calificare nouă, rulează colecția pe sursa fixată.
 - Această dovadă acoperă echivalența intrărilor offline și guvernanța documentelor. Pentru APK, Android nativ și promovare rămân aplicabile porțile pe commit exact. [Procesul de release](../delivery/ATF_Release.md)
 
+<a id="engine-editorial-reuse"></a>
+
+### Reutilizarea colecției JVM a motorului după un diff editorial
+
+[Lansatorul motorului](../../../scripts/run-rentz-engine-evidence.ps1) rulează `:game-core:test` din revizia Git fixată. Pentru reutilizare după o revizie de documentație, transmite recipisa originală și SHA-256-ul ei.
+
+| Poartă | Decizie |
+| --- | --- |
+| Sursă | Sursa anterioară este strămoș, diff-ul schimbă exclusiv Markdown sub `docs/`, iar arborele proiectului Android coincide. |
+| Dovezi | Rularea anterioară a executat taskul. Recipisa, sigiliul Gradle, decizia, logul și XML-urile corespund digesturilor. |
+| Gradle | Gradle compară intrările efective, inclusiv clasele, resursele, dependențele și toolchain-ul. Intrările identice păstrează XML-ul original. O diferență pornește taskul. |
+
+~~~powershell
+./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $base -RunRoot $original -Offline
+$receipt = Join-Path $original 'engine-qualification.json'
+$digest = (Get-FileHash -LiteralPath $receipt).Hash.ToLowerInvariant()
+./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $head -RunRoot $review `
+  -PreviousRun $original -PreviousReceiptSha256 $digest -Offline
+~~~
+
+- **Stocare.** Păstrează ambele directoare sub rădăcina de date înregistrată.
+- **Recipisă.** Verifică cele două commituri, căile schimbate, decizia și timpii de pregătire, admitere, Gradle și sigilare.
+- **Originale.** Logul curent arată verdictul taskului. La reutilizare, `previous/` păstrează logul, recipisa și XML-urile originale verificate.
+
+Recipisa califică populația JVM a motorului. Promovarea APK-ului cere în continuare [regresia completă și porțile native](../delivery/ATF_Release.md).
+
+
 ## Legăturile manifestelor către teste
 
 [Catalogul regulilor](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) leagă fiecare regulă de implementare și de o declarație de test eligibilă. Referința metodei are forma clasei și a numelui ei; metoda trebuie să fie declarată direct, fără supraîncărcare ambiguă, în clasa și pachetul așteptate.

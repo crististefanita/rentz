@@ -97,6 +97,7 @@ class TestChangeGovernanceTest {
                 || path.equals(".github/workflows/rentz-jvm-qualification.yml")
                 || path.equals(".github/workflows/rentz-apk-qualification.yml") || path.equals("scripts/run-rentz-apk-qualification.ps1")
                 || path.equals("scripts/run-rentz-android-quick.ps1")
+                || path.equals("scripts/run-rentz-engine-evidence.ps1")
                 || path.equals("scripts/RentzAndroidQuickPlan.psm1")
                 || path.equals("atf-tests/tools/test-rentz-android-quick-plan.ps1")
                 || path.equals("scripts/RentzGradleEvidence.psm1")
@@ -169,6 +170,7 @@ class TestChangeGovernanceTest {
     @Test void releaseArtifactsReportingAndWorkspaceBoundariesAreProtected() {
         assertTrue(protectedPath("scripts/InfrastructureWorkspaces.psm1"));
         assertTrue(protectedPath("scripts/build-rentz-android.ps1"));
+        assertTrue(protectedPath("scripts/run-rentz-engine-evidence.ps1"));
         assertTrue(protectedPath("atf-tests/tools/run-shared-ui-sanity.ps1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzAndroid.psm1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzSandbox.psm1"));
