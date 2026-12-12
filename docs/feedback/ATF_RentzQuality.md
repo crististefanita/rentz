@@ -113,6 +113,18 @@ The same projection supplies Android and Web. Its isolated JVM suite now checks 
 - **Journal identity** — `DealEndingUnitTest` verifies V1–V4, canonical version output and unknown-version rejection in Quick. On the same 55 production class files, JaCoCo measures `DealEnding.fromJournal` at 0/4 → 4/4 branches and `game-core` at 1,026/1,181 → 1,030/1,181. Android verifies missing JSON fields and replays legacy checkpoints. [Unit tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealEndingUnitTest.java) · [Legacy replay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
 - **Android impact** — The ScoreSettlement test-only push ran all 191 app cases under the earlier selector. The new selector admits `:game-core:test` for engine test files and retains app qualification for app and production inputs. Original comparison and routing receipts are under `validation/rentz-android-selector-31319e1`. [Hosted baseline](https://github.com/crististefanita/rentz/actions/runs/48880954031) · [Task and evidence map](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)
 
+### Policy settings limits in the engine
+
+The 19 unit cases check budget bounds, finite weights and required choices. The AI game component checks legal actions, finite estimates and the original table state. [Unit suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) · [AI game component](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java)
+
+| JaCoCo 0.8.13 · branches | Before | After |
+| --- | ---: | ---: |
+| `PolicySettings` | 17/28 | 28/28 |
+| `game-core` | 1,030/1,181 | 1,041/1,181 |
+
+- **Measurement.** The engine ran 214 cases at baseline `d6c9248` and 233 after, with identical hashes for the 55 production class files. Coverage held in all 126 measured methods.
+- **Hosted route.** The comparison included two engine test files. Gradle ran `:game-core:test` with 233 cases and the receipt counted zero app cases. [Original run and artifacts](https://github.com/crististefanita/rentz/actions/runs/48957232255)
+
 ### Shift-left backed by JaCoCo
 
 The ATF-AI coverage guide ties every measurement to its source, class files, executed cohort and native verdict. The Rentz recheck applies that model to `SessionRepositoryTest` on the production bytecode retained from 0.36.0. [ATF-AI coverage guide](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)

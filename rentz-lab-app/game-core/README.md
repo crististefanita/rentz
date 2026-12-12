@@ -50,7 +50,7 @@ Run from the project root using PowerShell 7, JDK 21, Maven and the prepared cac
 
 [Infrastructure](../../docs/rentz/delivery/ATF_Infrastructure.md) creates a registered copy and retains results externally.
 
-The `learning` collection checks policies and arena protocol. The `quick` and `regression` collections include the engine unit suites. `regression` needs the SDK for the app's Android JVM phase.
+The `learning` collection checks policies and arena protocol. Maven `quick` runs the declared selection of engine units. `regression` runs every engine unit suite and needs the SDK for the app’s Android JVM phase.
 
 | Family | Verification |
 |---|---|
@@ -62,6 +62,7 @@ The `learning` collection checks policies and arena protocol. The `quick` and `r
 | [Sequences](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Turn boundaries, completion and public memory. |
 | [Scoring](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Captor, independently recalculated contributions and pools, finishes and reset. |
 | [Boundaries](src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) | Controlled deals and rejection without mutation. |
+| [Policy settings](src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) | Unit cases for legal budget endpoints and rejected weights or missing choices. Runs in Maven regression and in hosted Quick Gradle when engine tests change. |
 | [Players](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Tactical rules, feasible worlds and stable decisions for the same observation. |
 | [Hard refinement](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Publicly provable targets, uncertainty, local cost and budget across complete alternatives. |
 
