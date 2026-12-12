@@ -80,36 +80,7 @@ Găsești selecțiile exacte de metode în [harta testelor executabile](ATF_Exec
 
 ## Pilotul LangGraph pentru revizuirea dovezilor
 
-Pilotul verifică recipisa Gradle din buildul semnat și XML-urile originale după calificarea RAG. Checkpoint-ul înregistrează candidatul și fișierele care coincid, lipsesc sau diferă. [Pornește și reia pilotul](ATF_Qualification.md#langgraph-evidence-review)
-
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
-stateDiagram-v2
-    direction LR
-    accTitle: Revizuire propusă pentru originale conforme, lipsă sau diferite
-    accDescr: Revizuirea propusă fixează recipisa finală. Așteaptă originalele lipsă, se blochează la o amprentă diferită și prezintă operatorului dovezile verificate.
-    state "Recipisă finală" as RECEIPT
-    state "Verifică amprente" as CHECK
-    state "Cere originalul lipsă" as WAIT
-    state "Înregistrează diferența" as BLOCK
-    state "Propune următorul pas" as ADVICE
-    state "Decizia operatorului" as OPERATOR
-    RECEIPT --> CHECK: fixează identitatea rulării
-    CHECK --> WAIT: original lipsă
-    WAIT --> CHECK: aceeași rulare
-    CHECK --> BLOCK: amprentă diferită
-    CHECK --> ADVICE: originale conforme
-    ADVICE --> OPERATOR: consemnează decizia
-```
-
-<details>
-<summary><strong>Legendă — De la rulare la recomandare</strong></summary>
-
-- **Rulare.** Pornește de la commit, colecție și ID-ul rulării.
-- **Probe.** Consemnează fișierele originale prezente și amprentele lor.
-- **Pas următor.** Operatorul poate consulta logurile, localiza originalele sau consulta RAG cu dovezile confirmate.
-
-</details>
+După ce poarta RAG `release-build` trece, pilotul verifică dovezile Gradle pentru taskurile executate sau reutilizate și scrie un checkpoint consultativ. [Ghidul de calificare](ATF_Qualification.md#langgraph-evidence-review) descrie schema, verdictele și pașii de reluare.
 
 <a id="documentation-governance"></a>
 

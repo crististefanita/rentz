@@ -11,19 +11,22 @@ Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplica�
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Intrările jucătorului și ale oracolului
-    accDescr: Jucătorul propune o mutare din observația sa. Motorul o validează, iar oracolul independent verifică rezultatul.
-    OBS["Vedere proprie"] -->|alimentează| POLICY["Jucător"]
-    ENGINE["Stare de joc"] -->|furnizează| ORACLE["Oracol"]
+    accTitle: De la observația actorului la verificarea tranziției
+    accDescr: Motorul proiectează observația permisă politicii și aplică mutările legale. Auditul offline confruntă observațiile de dinainte și de după mutare.
+    ENGINE["Meci complet"] -->|proiectează vederea actorului| OBS["Mână proprie · fapte publice"]
+    OBS -->|alimentează| POLICY["Politica jucătorului"]
+    POLICY -->|propune cartea| APPLY["Validează și joacă"]
+    APPLY -->|înregistrează rezultatul| AFTER["Observație rezultată"]
+    OBS -.->|furnizează starea anterioară| ORACLE["Audit offline"]
+    AFTER -->|furnizează starea ulterioară| ORACLE
 ```
 
 <details>
-<summary><strong>Legendă — Intrările jucătorului și ale oracolului</strong></summary>
+<summary><strong>Legendă — Observația politicii și verificarea independentă</strong></summary>
 
-- Motorul deține distribuirea completă.
-- Politica primește numai mâna actorului și faptele publice; oracolul poate folosi informație suplimentară fără a o transmite politicii.
-
-- Profilul de punctaj configurează motorul. Politica propune o comandă din vederea proprie, iar motorul o validează înainte să o aplice.
+- **Observație.** `RentzMatch.observe` furnizează mâna vizibilă a actorului și faptele publice. `RentzMatch` deține distribuirea completă.
+- **Tranziție.** Politica propune cartea, iar motorul decide legalitatea, aplică mutarea și calculează punctajul conform profilului ales.
+- **Audit.** În arena offline, `OfflineGameAudit.card` confruntă observațiile actorului înainte și după cartea aleasă. Auditul evaluează tranziția independent de recomandarea politicii.
 
 </details>
 

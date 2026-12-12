@@ -171,7 +171,7 @@ flowchart LR
     REQUEST["Declanșare"] -->|fixează| SOURCE["SHA + versiune"]
     SOURCE -->|pornește| RUNNER["Runner Windows"]
     RUNNER -->|exportă| APK["APK + checksum"]
-    RUNNER -->|păstrează| EVIDENCE["Dovezi originale"]
+    RUNNER -->|păstrează| EVIDENCE["Recipise · Extent · ZIP"]
     APK -->|furnizează| REVIEW["Revizia operatorului"]
     EVIDENCE -->|susține| REVIEW
 ```
@@ -180,8 +180,9 @@ flowchart LR
 <summary><strong>Legendă — Runner, dovezi și promovare</strong></summary>
 
 - **Runner.** Regresie, APK izolat și trei mâini native → RAG prebuild și semnare → RAG final și proba instalării.
-- **Dovezi.** Actions reține XML-urile, logurile și recipisele selectate, ambele rapoarte Extent originale și checksum-ul APK-ului. Directorul înregistrat al rulării păstrează toate originalele.
+- **Dovezi.** Artefactul de calificare păstrează XML-urile, logurile și recipisele selectate, ambele rapoarte Extent originale și, la succes, ZIP-ul de execuție. Artefactul candidatului conține APK-ul și checksum-ul.
 - **Promovare.** Candidatul semnat ajunge la revizia operatorului. [Publicarea și descărcarea](#release-publication-download) descriu pașii separați pentru release și catalog.
+- **Notă de diagnostic.** Pentru o etapă lentă sau întreruptă, consultă `stages[].startMs` și `stages[].elapsedMs` în `evidence/result.json`. Recipisa păstrează durata totală separat, în `elapsedMs`.
 
 </details>
 
@@ -214,13 +215,12 @@ Pentru o rulare locală, folosește PowerShell din același worktree înregistra
 
 </details>
 
-Recipisa `evidence/result.json` leagă verdictul, timpii etapelor și inventarul SHA-256.
+Consultă `evidence/result.json` pentru verdict, ultima etapă și inventarul SHA-256.
 
-| Câmp | Cum îl citești |
+| Verdict | Pas următor |
 | --- | --- |
-| `stages` | Numele etapei, momentul pornirii și durata în milisecunde, plus starea. |
-| `BLOCKED` | Prima etapă eșuată și diagnosticul original pe care runnerul l-a putut colecta. |
-| `READY_FOR_MAIN_PROMOTION_REVIEW` | Candidatul și [ZIP-ul de execuție](#execution-proof-catalog) pot fi revizuite. |
+| `BLOCKED` | Urmărește `stage` și `failure` până la diagnosticul original. |
+| `READY_FOR_MAIN_PROMOTION_REVIEW` | Revizuiește candidatul semnat și [ZIP-ul de execuție](#execution-proof-catalog). |
 
 ### Urmărește dovezile înainte de promovare
 
@@ -459,30 +459,34 @@ flowchart LR
 
 ### Închiderea livrării în checkout-ul live
 
+Catalogul public, checkout-ul live și dosarul portabil păstrează dovezile aceleiași ediții.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Finalizarea unei ediții Rentz publicate
-    accDescr: Checkout-ul live urmează origin/main, depozitul extern păstrează pachetul verificat, iar dosarul portabil păstrează dovezile auditului.
-    ORIGIN["origin/main"] -->|sincronizează| MAIN["Main live · fast-forward"]
-    MAIN -->|identifică| APK["APK și checksum · depozit extern"]
-    APK -->|furnizează dovezi| DOSSIER["Dosar portabil · PASS"]
+    accDescr: Închiderea verifică originalele păstrate în Git în ambele ediții. Checkout-ul live urmează ramura main, iar dosarul portabil păstrează APK-ul verificat și dovezile originale.
+    CATALOG["Catalog · main / main_RO"] -->|fixează rapoarte| REPORTS["Extent originale · ZIP de execuție"]
+    REPORTS -->|verifică în Git| CLOSEOUT["Închiderea publicării"]
+    CATALOG -->|identifică ediția| APK["APK publicat + checksum"]
+    CATALOG -->|sincronizează main| LIVE["Checkout live"]
+    APK -->|confirmă octeții semnați| DOSSIER["Dosar portabil"]
+    LIVE -->|furnizează manifestul| DOSSIER
 ```
 
 <details>
 <summary><strong>Legendă — sursă sincronizată și dovezi portabile</strong></summary>
 
-- **Main live.** Avansarea rapidă fixează revizia exactă a sursei publicate.
-- **Pachet publicat.** Confruntă semnatarul, metadatele Android și amprenta SHA-256 cu înregistrările ediției.
-- **Dosar portabil.** Consemnează tagul sursei și rezultatul verificării dovezilor arhivate.
+- **Catalog.** Ambele ramuri păstrează rapoartele Extent originale și ZIP-ul de execuție când ediția îl declară. [Închiderea publicării](#release-publication-download) confruntă copiile din Git.
+- **Checkout live.** Sincronizează cu `origin/main` prin fast-forward și folosește manifestul ediției la verificarea semnatarului, a metadatelor Android și a amprentei SHA-256.
+- **Dosar portabil.** Păstrează tagul sursei, amprenta manifestului și rezultatul verificării originalelor arhivate.
 
 </details>
 
 1. Rulează fetch de la `origin` în checkout-ul live și adu ramura curată `main` la `origin/main` cu `git merge --ff-only origin/main`. Păstrează editările și staging-ul de build în spațiul de dezvoltare alocat.
 2. Află rădăcina de date a checkout-ului live cu `Get-AtfDataRoot`. Păstrează perechea publicată în `distribution/incoming/<version>`. Compară dimensiunea și amprenta SHA-256 a APK-ului, precum și checksum-ul oficial, cu manifestul. Folosește `apksigner verify --verbose --print-certs` și `aapt dump badging` pentru certificatul de semnare, pachet, versiune și indicatorii de release.
 3. Colectează dosarul portabil în `distribution/dossiers/<version>`. Verifică-l folosind amprenta manifestului din catalogul publicat. Notează commitul sincronizat pe main, tagul sursei și verdictul dosarului. [Comenzile pentru dosarul portabil](#portable-release-dossier)
-4. Arhivează XML-urile JUnit și logurile Maven și Gradle ale rulării calificate în `execution/`, alături de originalele dosarului. Compară XML-urile cu recipisele de regresie și păstrează inventarul de dimensiuni și SHA-256 în rădăcina de date live.
-
-5. Publică ambele rapoarte Extent HTML calificate în `release/<versiune>/reports/` în ambele ediții. Adaugă linkuri directe în index și asociază fiecare cale cu cheia dovezii originale în `qualification.catalogReports`. Înregistrează dimensiunea și SHA-256 în `integrity.files`. După push pe ambele ramuri, rulează închiderea publicării cu același raport RAG.
+4. Verifică [ZIP-ul de execuție din catalog](#execution-proof-catalog) când apare în manifest. Pentru o ediție anterioară cu dovezile de execuție păstrate extern, confruntă XML-urile și logurile originale cu inventarul arhivat.
 
 <a id="release-publication-download"></a>
 
@@ -494,20 +498,20 @@ Publicarea, confirmarea accesului și dreptul de retragere au rezultate separate
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: De la release-ul publicat la eligibilitatea retragerii
-    accDescr: Ambele descărcări trebuie să corespundă APK-ului semnat. După push, închiderea poate emite recipisa dacă ambele cataloage corespund rapoartelor calificate.
+    accDescr: Ambele descărcări trebuie să corespundă APK-ului semnat. După push, închiderea verifică rapoartele Extent originale și fiecare ZIP de execuție declarat, în ambele ramuri ale catalogului.
     PROOF{"Descărcări valide?"}
     HOLD["Diagnostic"]
     README["Publică indexul"]
-    EXTENT{"Extent-uri identice?"}
+    REPORTS{"Dovezile coincid?"}
     RECEIPT["Recipisă finală"]
     GATE{"Retragere?"}
     KEEP["Păstrează edițiile"]
     RETIRE["Eligibilă"]
     PROOF -->|eșuează| HOLD
     PROOF -->|admite| README
-    README -->|verifică| EXTENT
-    EXTENT -->|diferă| HOLD
-    EXTENT -->|confirmă| RECEIPT
+    README -->|verifică| REPORTS
+    REPORTS -->|diferă| HOLD
+    REPORTS -->|confirmă| RECEIPT
     RECEIPT -->|evaluează| GATE
     GATE -->|refuză| KEEP
     GATE -->|admite| RETIRE
@@ -518,7 +522,8 @@ flowchart LR
 
 - **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
 - **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
-- **README** — Verificatorul controlează dovezile descărcării și compară ambele Extent ale fiecărei ediții din ambele ramuri cu originalele calificate. Recipisa publică `readme-publication` consemnează opt rezultate în `catalogReports`.
+- **Catalog.** Publică cele două Extent originale calificate în `release/<versiune>/reports/` pe fiecare ramură. Adaugă linkurile în indexul de rapoarte, căile în `qualification.catalogReports`, iar dimensiunile și amprentele în `integrity.files`.
+- **Închidere.** După push, folosește același raport RAG. Verificatorul confruntă fișierele din ambele ediții păstrate, inclusiv fiecare [ZIP de execuție](#execution-proof-catalog) declarat, și consemnează verificările în `catalogReports`.
 - **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
 </details>

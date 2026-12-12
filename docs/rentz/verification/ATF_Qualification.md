@@ -294,11 +294,11 @@ O rulare de regresie produce trei verdicte distincte. Un raport Extent valid poa
 flowchart LR
     accTitle: Identitatea sursei și cele trei verdicte offline
     accDescr: O identitate invalidă blochează toate cele trei porți. Pentru o dovadă admisă, RAG citește separat raportul, verdictul Maven și recipisa Android JVM.
-    RUN["Dovezi originale"] -->|verifică| ID{"Identitate validă?"}
-    ID -->|nu| BLOCK["Porți blocate"]
-    ID -->|da| REPORT["Dovada Extent"]
-    REPORT -->|reconciliază| MAVEN["Verdict Maven"]
-    REPORT -->|leagă recipisa| GRADLE["Verdict Android JVM"]
+    RUN["Dovezi originale"] -->|verifică sursa și raportul| ID{"Dosar admis?"}
+    ID -->|dosar invalid| BLOCK["Trei porți blocate"]
+    ID -->|admite HTML și XML| REPORT["Dovadă Extent"]
+    ID -->|evaluează cazurile originale| MAVEN["Verdict Maven"]
+    ID -->|verifică recipisa taskului| GRADLE["Verdict Android JVM"]
 ```
 
 <details>
@@ -362,39 +362,39 @@ flowchart LR
 
 #### Pilotul LangGraph pentru revizuirea dovezilor
 
-Pilotul LangGraph inspectează dovezile Gradle după ce poarta RAG `release-build` trece. Salvează un checkpoint legat de commit, APK, recipisa semnată și manifestul Gradle. PowerShell selectează taskurile, iar RAG decide calificarea.
+Pilotul LangGraph verifică dovezile Gradle după ce poarta RAG `release-build` trece. Scrie un checkpoint consultativ. PowerShell selectează taskurile, RAG decide calificarea, iar operatorul revizuiește promovarea.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: Pilotul LangGraph pentru revizuirea dovezilor
-    accDescr: Pilotul fixează identitatea candidatului, verifică ambele taskuri și înregistrează verdictul. Reluarea verifică dovezile recuperate.
-    RAG["RAG + recipisă"]
-    PRIOR["Checkpoint anterior"]
-    INSPECT["XML · log · JSON"]
-    VERDICT["Verdict"]
-    CHECKPOINT["Checkpoint"]
-    RAG -->|leagă| INSPECT
-    PRIOR -.->|reia| INSPECT
-    INSPECT -->|clasifică| VERDICT
-    VERDICT -->|salvează| CHECKPOINT
+    accDescr: Lansatorul verifică identitatea candidatului. LangGraph inspectează ambele taskuri și clasifică dovezile într-un checkpoint consultativ. Reluarea verifică aceeași identitate.
+    RAG["RAG · build · sigiliu Gradle"] -->|verifică identitatea| BIND{"Același candidat?"}
+    PRIOR["Checkpoint anterior"] -.->|verifică reluarea| BIND
+    BIND -->|admite| INSPECT["Inspectează dovezile taskurilor"]
+    BIND -->|respinge| ERROR["Eroare de intrare"]
+    INSPECT -->|observă XML și loguri| CLASSIFY["Clasifică recipisele"]
+    INSPECT -.->|refuză originea incompatibilă| ERROR
+    CLASSIFY -->|consemnează verdictul| CHECKPOINT["Checkpoint consultativ"]
 ```
 
 <details>
 <summary><strong>Legendă — Cum citești verdictul pilotului</strong></summary>
 
-- **Candidat** — Checkpoint-ul leagă recipisa buildului semnat și manifestul Gradle de APK și commitul sursă.
+- **Admisie.** Lansatorul leagă amprenta APK-ului, commitul sursă, recipisa buildului semnat și sigiliul Gradle înainte să pornească graful. Reluarea cere aceeași identitate și un fișier nou pentru rezultat.
+- **Dovezi.** Graful inspectează deciziile celor două taskuri Gradle, logurile și XML-urile. Taskurile reutilizate trimit și la recipisele și XML-urile producătorului original.
+- **Căile producătorilor.** Păstrează originalele la căile fixate în dosarul manual, `regression/android-jvm` și `ui-sanity`. Pilotul respinge originea unui task game-core reutilizat din `ui-build` în Actions.
 
 | Verdict | Acțiune |
 | --- | --- |
 | `RECEIPTS_MATCHED` | Deciziile taskurilor, logul buildului și amprentele XML coincid. Pentru taskurile reutilizate coincid și dovezile producătorului original. |
 | `WAITING_EVIDENCE` | Recuperează octeții originali folosind numele fișierelor consemnate. Reia cu checkpoint-ul anterior și un fișier nou pentru rezultat. |
 | `INVALID_EVIDENCE` | Investighează fișierul sau recipisa modificată. Checkpoint-ul păstrează constatările. |
-| Recipisă indisponibilă | Aplică recuperarea lansatorului descrisă mai sus și pornește pilotul după calificare. |
+| Eroare de intrare | Lipsa recipiselor de identitate, alt candidat sau o cale incompatibilă a producătorului opresc execuția. Recuperează intrările calificate înainte să reiei pilotul. |
 
 </details>
 
-Setează `$attempt` la directorul extern al calificării care conține `rag-signed`, `signed` și rulările producătoare. Rulează comenzile din rădăcina depozitului.
+Folosește dosarul manual extern care conține `rag-signed`, `signed` și rulările producătoare originale. Din rădăcina depozitului, setează `$attempt` la acel dosar.
 
 <details>
 <summary><strong>Rulează pilotul LangGraph pentru revizuirea dovezilor</strong></summary>
