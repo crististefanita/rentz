@@ -1,8 +1,9 @@
-package ro.rentzlab.core;
+package ro.rentzlab.core.card;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import ro.rentzlab.core.Card;
 import ro.rentzlab.core.Card.Suit;
 import ro.rentzlab.testing.RentzUnitLayer;
 

@@ -1281,14 +1281,14 @@
       "sha256": "2469931adecdda0fe619d14f91977b9c0601cbf6ff071124fc63850d133b7a4a"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/CardUnitTest.java",
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/card/CardUnitTest.java",
       "owner": "Rentz engine test governance",
       "reason": "Exercise the card labels and input limits in the engine.",
       "criterion": "Recognize numeric and all face labels and reject ranks and player counts outside the declared ranges.",
       "proof": "CardUnitTest, original Maven XML and JaCoCo branch coverage on identical Card bytecode.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "e3173b8b71d3eeaa5f990673e56f4c63b293adf97f3284b53a5cc651a4574858"
+      "sha256": "0d2c01fbdda661632da207ed0d6b410275952e8ad0ef56d080813933ec0d2286"
     }
   ]
 }

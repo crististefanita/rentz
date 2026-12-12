@@ -214,7 +214,13 @@ Pentru o rulare locală, folosește PowerShell din același worktree înregistra
 
 </details>
 
-Citește verdictul, duratele și inventarul SHA-256 în `evidence/result.json`. Fiecare rând din `stages` consemnează etapa, momentul pornirii în milisecunde de la începutul calificării, durata și starea. `BLOCKED` marchează prima etapă eșuată și păstrează diagnosticul original pe care runnerul l-a putut colecta. `READY_FOR_MAIN_PROMOTION_REVIEW` include identitatea ZIP-ului pregătit pentru catalog. [ZIP de execuție](#execution-proof-catalog)
+Recipisa `evidence/result.json` leagă verdictul, timpii etapelor și inventarul SHA-256.
+
+| Câmp | Cum îl citești |
+| --- | --- |
+| `stages` | Numele etapei, momentul pornirii și durata în milisecunde, plus starea. |
+| `BLOCKED` | Prima etapă eșuată și diagnosticul original pe care runnerul l-a putut colecta. |
+| `READY_FOR_MAIN_PROMOTION_REVIEW` | Candidatul și [ZIP-ul de execuție](#execution-proof-catalog) pot fi revizuite. |
 
 ### Urmărește dovezile înainte de promovare
 
