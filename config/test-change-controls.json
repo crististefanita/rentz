@@ -46,11 +46,11 @@
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
       "reason": "Register the Quick evidence review alongside the launched evidence producers.",
-      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope.",
+      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier.",
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "eaca41f0cf20320739ea298d9b265870674702b1c1fff71f4726fb8cc65a85cc"
+      "sha256": "a7bdfe270b2398692e95604c7f70102ac34d8a4272a5266699e149eb6e26bd8c"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
