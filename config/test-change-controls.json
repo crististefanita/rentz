@@ -64,13 +64,13 @@
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Record the verified publication and the installed signed APK smoke.",
+      "reason": "Record the verified publication and both retained editions.",
       "path": "release/index.json",
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android release evidence",
-      "sha256": "33ff915c3375e126ba9121984e6b30931349d79370f98fc1f0fc1e9fba3a4439",
-      "criterion": "Declare candidate 0.36.6 versionCode 46 while preserving published 0.36.5, its evidence and retention."
+      "sha256": "53f3172da27b63400df41fc5cd7abfc8b2863978cdc5c8e58b4c6663eb29e0a0",
+      "criterion": "Current 0.36.6 identifies the signed APK and three original catalog reports. Retained 0.36.5 keeps its independently verified evidence."
     },
     {
       "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
