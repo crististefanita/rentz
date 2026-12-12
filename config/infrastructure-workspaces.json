@@ -68,6 +68,7 @@
     "scripts/run-rentz-jvm-evidence.ps1",
     "scripts/run-rentz-android-quick.ps1",
     "scripts/write-rentz-quick-summary.ps1",
+    "scripts/review-rentz-quick-evidence.ps1",
     "scripts/run-rentz-engine-evidence.ps1",
     "scripts/RentzAndroidQuickPlan.psm1",
     "scripts/run-rentz-apk-qualification.ps1",

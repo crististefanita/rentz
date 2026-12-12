@@ -135,6 +135,18 @@ flowchart LR
 
 APK qualification uses the separate [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1). The [LangGraph pilot](#langgraph-evidence-review) reads signed evidence after the RAG `release-build` gate passes.
 
+### Read the Quick review
+
+The advisory job downloads both original Quick artifacts and recomputes Android impact from the requested Git comparison. It verifies source and tree, receipt hashes, XML populations and log verdicts.
+
+| Receipt status | Meaning |
+| --- | --- |
+| `RECEIPTS_MATCHED` | Both original artifacts agree on the source. The Gradle decision and native XML populations match the selected tasks. |
+| `NEEDS_REVIEW` | Read the diagnostic for the missing or different source, receipt, log or XML. |
+
+The EN/RO workflow retains `verdict.json`, `diagnostics.txt` and `exit-code.txt` in the same edition-check artifact. Read the actual edition SHAs in the verdict.
+
+
 <a id="reproducerea-sursei-atestate"></a>
 
 ## Reproduce the attested source
