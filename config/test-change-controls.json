@@ -1179,6 +1179,26 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "d2a24efc0f17b1823f51c20ee4739de18f5bfe847020f48d2e69933fadb48ecf"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify independent policy limits as unit cases and preserve the AI game component.",
+      "criterion": "Keep the legal action, immutability and estimate assertions. Exercise each rejected setting and accepted endpoint in the unit suite.",
+      "proof": "Original Maven and Gradle JUnit XML, the JaCoCo branch comparison and the engine-only GitHub Quick receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "10ff17613f3027b4f39861dc72162779441329055fab6db8a66d127dcb83551d"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify independent policy limits as unit cases and preserve the AI game component.",
+      "criterion": "Keep the legal action, immutability and estimate assertions. Exercise each rejected setting and accepted endpoint in the unit suite.",
+      "proof": "Original Maven and Gradle JUnit XML, the JaCoCo branch comparison and the engine-only GitHub Quick receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "64dca1a2df8724de18feab4c5a9dc509f5b09b56da878ce8ed2b63820d2f8a84"
     }
   ]
 }
