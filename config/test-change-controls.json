@@ -50,7 +50,7 @@
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a7bdfe270b2398692e95604c7f70102ac34d8a4272a5266699e149eb6e26bd8c"
+      "sha256": "045f01adabbe8bb1e972e794dea574b1969cabfaa5eee725c5d42812f74ed337"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -109,8 +109,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Android UI qualification",
-      "sha256": "8d9aa3bc3ebf479f549be19f75cf2d20fd62f0420cae6d97c5789c115919f4ca",
-      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected."
+      "sha256": "c45d2a0c3057d7c4a4c05ed84da5f8cea71b9ee60b0f7dc76007a4a8cf0d12e9",
+      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected. The missing catalog declarations control expects the current Extent and ZIP verifier diagnostic."
     },
     {
       "proof": "DocumentationContractTest and DocumentationControlsTest",
