@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection.",
+      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "48913188f01428386e22010b83b51f91b1483b23621105b8eb928d9ad472c685"
+      "sha256": "90c92d62c597845835713fb3f2e1c9cb1f889c4ff7d7d959369f602e1c55caec"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -184,13 +184,13 @@
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Protect the Quick evidence review and the hosted documentation verdict.",
-      "criterion": "The exact workflow and script paths require current controls and reviewed SHA-256 values.",
-      "proof": "Actual Git comparison in TestChangeGovernanceTest and pinned launcher verification.",
+      "owner": "Rentz governance",
+      "reason": "Protect the execution archive producer and verifier.",
+      "criterion": "The exact scripts are reviewed by the same test and qualification change controls.",
+      "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "e45e9e916b0a559f50e2642079725af1cbbaa7d50c3df1ac1b047ba364c0668c"
+      "sha256": "a7f661fcaf47b5dff8393d05a476ef8da0d1883c97f884bc1bb27f6f0d21ad43"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -363,14 +363,14 @@
       "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused. The confirmed detail retains its original contributions after input mutation and rejects writes through the accessor."
     },
     {
-      "proof": "test-qualified-runtime.ps1 controls.json and readme-publication.json catalogReports",
-      "reason": "Verify the original Extents for the current and previous published editions on both Git branches.",
+      "proof": "Catalog blob controls for the previous contract, the required ZIP and a changed ZIP.",
+      "reason": "Close publication against the original execution archive.",
       "path": "scripts/verify-release-readme.ps1",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Release README publication gate",
-      "sha256": "43b9a79d70035647c8664c5b56b214ed2dac27c6f77d991f778ff27f36e250dc",
-      "criterion": "Use the same-source RAG gates and the predecessor manifest pinned by local-catalog. Require both expected versions and eight matching Git blobs."
+      "owner": "Rentz Android release evidence",
+      "sha256": "d1c218b98033521865c1a85a36ffc0871b27cf2e5e0f83f32bccb78533b42926",
+      "criterion": "Check the catalog link, size and digest against the receipt and each declared Git blob, alongside both original Extent reports."
     },
     {
       "path": "config/documentation-policy.json",
@@ -1212,13 +1212,13 @@
     },
     {
       "path": "scripts/run-rentz-apk-qualification.ps1",
-      "owner": "Rentz Android release evidence",
-      "reason": "Record the APK qualifying pipeline and bind the workflow to existing source and evidence controls.",
-      "criterion": "A manual private caller uses the reviewed source. Block the signed export after failed qualification and retain original evidence with SHA-256.",
-      "proof": "Release workflow schema, infrastructure policy, governance validation and isolated success and blocked-stage fixture runs.",
+      "owner": "Rentz APK qualification",
+      "reason": "Retain the original execution ZIP and measure each qualification stage.",
+      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations.",
+      "proof": "Qualification success and failure controls, execution inventory and original 0.36.5 JUnit XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "ed7f5166e1dbe58771d5cd81018d12fb08844342e916eaba5b65a6e263e9d18e"
+      "sha256": "438e68c90d58339b3b2e220906efa07a138031670d6fab0e78c460600ce2255f"
     },
     {
       "path": "scripts/run-rentz-engine-evidence.ps1",
@@ -1259,6 +1259,36 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "6ca6a9a6f26af999fa1d9f55dd69b90952b3cdc3e26469db00751ad8ec1b3c5b"
+    },
+    {
+      "path": "scripts/RentzExecutionArchive.psm1",
+      "owner": "Rentz APK qualification",
+      "reason": "Package and check original test and build evidence.",
+      "criterion": "Match the manifest source, per-entry SHA-256, exact archive population and JUnit totals.",
+      "proof": "Original 0.36.5 archive round trip and changed-member refusal.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "74c58261fe86dae55f92c4d2e36692ad9ec44aa176fd744f7a6b2411b49a3cf1"
+    },
+    {
+      "path": "scripts/Test-RentzExecutionArchive.ps1",
+      "owner": "Rentz APK qualification",
+      "reason": "Make the catalog archive independently verifiable.",
+      "criterion": "A clean clone can reconcile the declared ZIP and the internal inventory without the data root.",
+      "proof": "Catalog fixture with 106 original XML files and hash mismatch control.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "2469931adecdda0fe619d14f91977b9c0601cbf6ff071124fc63850d133b7a4a"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/CardUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Exercise the card labels and input limits in the engine.",
+      "criterion": "Recognize numeric and all face labels and reject ranks and player counts outside the declared ranges.",
+      "proof": "CardUnitTest, original Maven XML and JaCoCo branch coverage on identical Card bytecode.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "e3173b8b71d3eeaa5f990673e56f4c63b293adf97f3284b53a5cc651a4574858"
     }
   ]
 }

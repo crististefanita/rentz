@@ -5,6 +5,7 @@
     "quick": {
       "maven": [
         "RentzRulesTest",
+        "CardUnitTest",
         "RentzBoundaryTest",
         "RentzSequenceTest",
         "RentzSettlementTest",

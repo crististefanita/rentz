@@ -219,7 +219,7 @@ For a local run, use PowerShell in the same registered candidate worktree. Set `
 
 </details>
 
-Read `evidence/result.json` for the stage and the SHA-256 inventory. `READY_FOR_MAIN_PROMOTION_REVIEW` makes the package available for review. `BLOCKED` records the failure stage and the full runner directory holds the original diagnostics.
+Read `evidence/result.json` for the outcome, stage durations and SHA-256 inventory. Each `stages` row names the stage, its start offset in milliseconds, its elapsed time and its status. `BLOCKED` marks the first failed stage and keeps the original diagnostics the runner could collect. `READY_FOR_MAIN_PROMOTION_REVIEW` includes the execution ZIP identity for the catalog. [Execution ZIP](#execution-proof-catalog)
 
 ### Follow the evidence before promotion
 
@@ -350,6 +350,30 @@ Start with the edition manifest. It identifies the original component and native
 The [source reproduction policy](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) preserves Git bytes for attested inputs. Compare the Git inventory with workspace bytes before pushing. If regression was interrupted, use the [recovery scheme](../verification/ATF_Qualification.md#recovering-qualification) to decide what RAG can read and when to start a new run.
 
 <a id="portable-release-dossier"></a>
+
+<a id="execution-proof-catalog"></a>
+
+### Catalog execution ZIP
+
+| Step | Evidence |
+| --- | --- |
+| Export | `evidence/RentzLab-<version>-execution.zip` retains the passing Maven and Android JVM XML, the four build and test logs, and the original component and Gradle receipts. |
+| Record | Copy the verified ZIP into the edition directory at the path in `executionArchive.path`. Use that path in `qualification.catalogReports.executionArchive`, link it from the report index, and record its size and SHA-256 in `integrity.files` and `qualification.evidence.executionArchive`. The `evidence` entry uses the path to the original under the dossier evidence root. |
+| Verify | Run the catalog verifier with the edition manifest. It opens the ZIP in place, reconciles each member with its inventory, and compares the passing XML totals with the edition. |
+| Close | Pass the original `evidence/result.json` as `-ApkQualification` to the [README verifier](../../../scripts/verify-release-readme.ps1). It checks the ZIP against the receipt and both pushed catalog copies. A retained edition with an execution ZIP keeps it alongside its Extent reports. |
+
+<details>
+<summary><strong>Verify the execution ZIP from a clean clone</strong></summary>
+
+Set `$manifest` to the catalog manifest of an edition that declares an execution ZIP.
+
+```powershell
+pwsh -File scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
+```
+
+</details>
+
+The portable dossier holds the complete qualification and installation evidence. The two GitHub Release assets are the APK and its checksum.
 
 ### Portable dossier for offline review
 

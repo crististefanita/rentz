@@ -8,6 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'RentzExecutionArchive.psm1') -Force
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 Assert-AtfArtifactPath -Path $RunRoot -ProjectRoot $project
 if (Test-Path -LiteralPath $RunRoot) { throw 'Use a fresh APK qualification directory.' }
@@ -21,10 +22,28 @@ $native = Join-Path $RunRoot 'native'
 $build = Join-Path $RunRoot 'signed-build'
 $rag = Join-Path $RunRoot 'rag'
 $smoke = Join-Path $RunRoot 'smoke'
-$stage = 'identity'
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$stages = [Collections.Generic.List[object]]::new()
 $ready = $false
 $failure = ''
 $apkSha256 = ''
+$executionArchive = $null
+
+function Complete-QualificationStage([string]$Status) {
+    $current = $stages[$stages.Count - 1]
+    $current.elapsedMs = $clock.ElapsedMilliseconds - $current.startMs
+    $current.status = $Status
+}
+
+function Start-QualificationStage([string]$Name) {
+    if ($stages.Count) { Complete-QualificationStage 'PASS' }
+    $stages.Add([ordered]@{
+        stage = $Name
+        startMs = $clock.ElapsedMilliseconds
+        elapsedMs = $null
+        status = 'RUNNING'
+    })
+}
 
 function Read-RunJson([string]$RelativePath) {
     $file = Join-Path $RunRoot $RelativePath
@@ -50,6 +69,7 @@ function Save-XmlPopulation([string]$RelativePath) {
 }
 
 try {
+    Start-QualificationStage 'identity'
     if ((Get-AtfReleaseSourceCommit -SourceRoot $project -ProjectRoot $project) -cne $SourceCommit) {
         throw 'The registered release worktree differs from the requested source.'
     }
@@ -58,7 +78,7 @@ try {
         throw 'The requested version must be the staged candidate in release/index.json.'
     }
 
-    $stage = 'regression'
+    Start-QualificationStage 'regression'
     & (Join-Path $PSScriptRoot 'run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
     $component = Read-RunJson 'regression/result.json'
     if ($component.status -cne 'PASS' -or $component.sourceCommit -cne $SourceCommit -or
@@ -71,26 +91,28 @@ try {
     }
     Save-Original 'regression/android-jvm/result.json'
     Save-Original 'regression/android-jvm/gradle.log'
+    Save-Original 'regression/android-jvm/gradle-test-evidence.json'
     foreach ($module in @('atf-tests', 'rentz-lab-app-game-core', 'android-jvm')) {
         Save-XmlPopulation "regression/$module"
     }
 
-    $stage = 'ui-build'
+    Start-QualificationStage 'ui-build'
     & (Join-Path $PSScriptRoot 'build-rentz-android.ps1') -UiSanityOnly -ComponentRun $regression -RunRoot $ui | Out-Null
     $uiReceipt = Read-RunJson 'ui-build/ui-sanity-build-qualification.json'
     if ($uiReceipt.status -cne 'PASS' -or $uiReceipt.sourceCommit -cne $SourceCommit -or $uiReceipt.versionName -cne $Version) {
         throw 'The isolated UI APK does not identify the staged candidate.'
     }
     Save-Original 'ui-build/ui-sanity-build-qualification.json'
+    Save-Original 'ui-build/build.log'
 
-    $stage = 'native'
+    Start-QualificationStage 'native'
     $uiQualification = Join-Path $ui 'ui-sanity-build-qualification.json'
     & (Join-Path $project 'atf-tests/tools/run-shared-ui-sanity.ps1') -BuildQualification $uiQualification `
         -ComponentRun $regression -ConsecutiveSubgames -CompactConsecutive -RunRoot $native | Out-Null
     Save-Original 'native/result.json'
     Save-Original 'native/android-extent.html'
 
-    $stage = 'prebuild-and-sign'
+    Start-QualificationStage 'prebuild-and-sign'
     # The release builder evaluates the native RAG gate itself before opening the signing identity.
     & (Join-Path $PSScriptRoot 'build-rentz-android.ps1') -Configuration Release -ComponentRun $regression `
         -UiBuildRun $ui -NativeUiRun $native -RunRoot $build | Out-Null
@@ -102,12 +124,12 @@ try {
             $prebuild.releaseWorkflow.sourceCommit -cne $SourceCommit) {
         throw 'The prebuild verdict or signed APK receipt differs from the reviewed candidate.'
     }
-    foreach ($name in @('build-qualification.json', 'build.log', 'apk-signature.txt',
+    foreach ($name in @('build-qualification.json', 'build.log', 'apk-signature.txt', 'gradle-test-evidence.json',
             'rag-prebuild/report/release-rag-report.json')) {
         Save-Original "signed-build/$name"
     }
 
-    $stage = 'release-build-rag'
+    Start-QualificationStage 'release-build-rag'
     & (Join-Path $PSScriptRoot 'run-release-rag.ps1') -Question 'gate:release-build Rentz APK' `
         -ComponentRun $regression -UiBuildRun $ui -NativeUiRun $native -BuildRun $build -RunRoot $rag | Out-Null
     $review = Read-RunJson 'rag/report/release-rag-report.json'
@@ -117,7 +139,7 @@ try {
         throw 'RAG did not admit the signed candidate for promotion review.'
     }
 
-    $stage = 'installed-smoke'
+    Start-QualificationStage 'installed-smoke'
     & (Join-Path $PSScriptRoot 'run-rentz-signed-smoke.ps1') `
         -BuildQualification (Join-Path $build 'build-qualification.json') -RunRoot $smoke | Out-Null
     $installed = Read-RunJson 'smoke/result.json'
@@ -128,7 +150,14 @@ try {
     }
     foreach ($name in @('result.json', 'apksigner.log', 'home.png', 'setup.png')) { Save-Original "smoke/$name" }
 
-    $stage = 'export'
+    Start-QualificationStage 'export'
+    $android = Read-RunJson 'regression/android-jvm/result.json'
+    $archiveInputs = @{
+        Evidence = $evidence; Version = $Version; SourceCommit = $SourceCommit
+        MavenTests = ($component.results | Measure-Object -Property tests -Sum).Sum
+        AndroidJvmTests = ($android.tests | Measure-Object -Property tests -Sum).Sum
+    }
+    $executionArchive = New-RentzExecutionArchive @archiveInputs
     $name = "RentzLab-$Version.apk"
     $apk = Join-Path $build $name
     Assert-AtfPhysicalPath -Path $apk
@@ -143,8 +172,12 @@ try {
     Copy-Item -LiteralPath $apk -Destination $destination
     if ((Get-FileHash -LiteralPath $destination).Hash -ine $apkSha256) { throw 'The exported APK digest differs.' }
     "$apkSha256  $name" | Set-Content -LiteralPath "$destination.sha256" -Encoding ascii
+    Complete-QualificationStage 'PASS'
+    $clock.Stop()
     $ready = $true
 } catch {
+    Complete-QualificationStage 'FAIL'
+    $clock.Stop()
     $failure = $_.Exception.Message
     foreach ($path in @('regression/result.json', 'regression/maven.log', 'regression/android-jvm/gradle.log',
             'native/result.json', 'signed-build/rag-prebuild/report/release-rag-report.json',
@@ -167,7 +200,8 @@ try {
     [ordered]@{
         schemaVersion = 1; kind = 'apk-qualification'; sourceCommit = $SourceCommit; version = $Version
         status = $(if ($ready) { 'READY_FOR_MAIN_PROMOTION_REVIEW' } else { 'BLOCKED' })
-        stage = $stage; failure = $failure; apkSha256 = $apkSha256; files = $files
+        stage = $stages[$stages.Count - 1].stage; failure = $failure; apkSha256 = $apkSha256
+        elapsedMs = $clock.ElapsedMilliseconds; stages = $stages; executionArchive = $executionArchive; files = $files
     } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8NoBOM
 }
 Write-Output (Join-Path $evidence 'result.json')

@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$RunRoot,
     [switch]$Restricted,
     [string]$ComponentExtent = '',
-    [string]$NativeExtent = ''
+    [string]$NativeExtent = '',
+    [string]$ApkQualification = ''
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
@@ -174,7 +175,7 @@ function Get-CatalogReportBlobHash([string]$ProjectRoot, [string]$Object) {
 }
 
 function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [string]$ApkSha256,
-        [string]$ProjectRoot, [string]$Branch, [string]$Commit) {
+        [string]$ProjectRoot, [string]$Branch, [string]$Commit, $ExecutionArchive = $null) {
     $folder = "release/$Version"
     $json = (git -C $ProjectRoot show "${Commit}:$folder/release-validation.json") -join [char]10
     if ($LASTEXITCODE) { throw "The published manifest is missing from $Branch." }
@@ -192,8 +193,9 @@ function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [stri
         nativeExtent = @{gate='native-ui-report'; file='android-extent.html'}
     }
     $copies = $manifest.qualification.catalogReports
-    if (@($copies.PSObject.Properties.Name).Count -ne $required.Count) {
-        throw "Both catalog Extent reports must be declared on $Branch."
+    $reportCount = if ($ExecutionArchive -or $copies.executionArchive) { 3 } else { 2 }
+    if (@($copies.PSObject.Properties.Name).Count -ne $reportCount) {
+        throw "The catalog report declarations are incomplete on $Branch."
     }
 
     foreach ($key in $required.Keys) {
@@ -219,6 +221,27 @@ function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [stri
         }
         [ordered]@{branch=$Branch; commit=$Commit; version=$Version; gate=$report.gate; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
     }
+
+    if ($reportCount -eq 3) {
+        $file = "RentzLab-$Version-execution.zip"
+        $path = "reports/$file"
+        $original = $manifest.qualification.evidence.executionArchive
+        $entry = @($manifest.integrity.files | Where-Object path -CEQ $path)
+        if ($copies.executionArchive -cne $path -or !$index.Contains("]($file)") -or $entry.Count -ne 1 -or
+                $original.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $original.bytes -le 0 -or
+                $entry[0].sha256 -cne $original.sha256 -or $entry[0].bytes -ne $original.bytes -or
+                ($ExecutionArchive -and ($ExecutionArchive.sha256 -cne $original.sha256 -or
+                    $ExecutionArchive.bytes -ne $original.bytes))) {
+            throw "The execution ZIP route or digest differs from the original on $Branch."
+        }
+        $object = "$($Commit):$folder/$path"
+        $bytes = git -C $ProjectRoot cat-file -s $object
+        if ($LASTEXITCODE -or $bytes -cnotmatch '^[0-9]+$' -or [long]$bytes -ne $original.bytes -or
+                (Get-CatalogReportBlobHash $ProjectRoot $object) -cne $original.sha256) {
+            throw "The execution ZIP differs from the original on $Branch."
+        }
+        [ordered]@{branch=$Branch; commit=$Commit; version=$Version; gate='execution-archive'; path="$folder/$path"; bytes=[long]$bytes; sha256=$original.sha256}
+    }
 }
 
 $rag = Get-Content -LiteralPath $RagReport -Raw | ConvertFrom-Json
@@ -229,6 +252,20 @@ if($rag.releaseWorkflow.readyForMainPromotionReview -ne $true -or
     $source -cnotmatch '^[a-f0-9]{40}$' -or $version -cnotmatch '^\d+\.\d+\.\d+$' -or
     $digest -cnotmatch '^[a-f0-9]{64}$'){
     throw 'A qualified candidate, source commit and APK digest are required.'
+}
+$executionArchive = $null
+if ($ApkQualification) {
+    Assert-AtfArtifactPath -Path $ApkQualification -ProjectRoot $project
+    Assert-AtfPhysicalPath -Path $ApkQualification
+    $qualification = Get-Content -Raw -LiteralPath $ApkQualification | ConvertFrom-Json
+    $executionArchive = $qualification.executionArchive
+    if ($qualification.kind -cne 'apk-qualification' -or
+            $qualification.status -cne 'READY_FOR_MAIN_PROMOTION_REVIEW' -or
+            $qualification.sourceCommit -cne $source -or $qualification.version -cne $version -or
+            $qualification.apkSha256 -cne $digest -or $executionArchive.path -cne "reports/RentzLab-$version-execution.zip" -or
+            $executionArchive.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $executionArchive.bytes -le 0) {
+        throw 'The APK qualification receipt does not identify this release and its execution ZIP.'
+    }
 }
 $requiredGates = @('offline-regression','component-extent-report','android-jvm','native-ui','native-ui-report','release-build','local-catalog')
 foreach($gate in $requiredGates){
@@ -368,8 +405,11 @@ $catalogReports = @(if (!$Restricted) {
                 $versions[0] -cne $version -or $versions[1] -cne $previous -or $edition.index.candidate) {
             throw "Expected the current and previous published editions on $($edition.branch)."
         }
-        Confirm-CatalogReports $rag.gates $source $version $digest $project $edition.branch $edition.commit
-        Confirm-CatalogReports $archivedClaims $previousSource $previous $baseline.artifactSha256 $project $edition.branch $edition.commit
+        Confirm-CatalogReports $rag.gates $source $version $digest $project $edition.branch $edition.commit $executionArchive
+        $previousArchive = if ($previousManifest.qualification.catalogReports.executionArchive) {
+            $previousManifest.qualification.evidence.executionArchive
+        }
+        Confirm-CatalogReports $archivedClaims $previousSource $previous $baseline.artifactSha256 $project $edition.branch $edition.commit $previousArchive
     }
 })
 
