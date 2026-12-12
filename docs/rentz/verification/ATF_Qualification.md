@@ -131,6 +131,18 @@ flowchart LR
 
 Calificarea APK folosește [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1). [Pilotul LangGraph](#langgraph-evidence-review) citește dovezile semnate după trecerea porții RAG `release-build`.
 
+### Citirea revizuirii Quick
+
+Jobul consultativ descarcă ambele artefacte Quick originale și recalculează impactul Android din comparația Git cerută. Verifică sursa și arborele, digesturile recipiselor, populațiile XML și verdictele din loguri.
+
+| Starea recipisei | Semnificație |
+| --- | --- |
+| `RECEIPTS_MATCHED` | Ambele artefacte originale indică aceeași sursă. Decizia Gradle și populațiile XML native corespund taskurilor selectate. |
+| `NEEDS_REVIEW` | Diagnosticul indică sursa, recipisa, logul ori XML-ul lipsă sau diferit. |
+
+Workflow-ul EN/RO păstrează `verdict.json`, `diagnostics.txt` și `exit-code.txt` în același artefact de verificare a edițiilor. Verdictul conține SHA-urile edițiilor verificate.
+
+
 ## Reproducerea sursei atestate
 
 [Atributele Git](../../../.gitattributes) dezactivează conversia text pentru intrările din repository. Același tag livrează aceiași octeți indiferent de `core.autocrlf`. Manifestul `source-identity.json` și porțile RAG confruntă fișierele efective prin SHA-256. [Proba cu două worktree-uri](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)

@@ -89,3 +89,42 @@ jobs:
           ANDROID_RUN_ROOT: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
           EVIDENCE_URL: ${{ steps.evidence.outputs.artifact-url }}
         run: .\scripts\write-rentz-quick-summary.ps1 -RunRoot $env:ANDROID_RUN_ROOT -ArtifactUrl $env:EVIDENCE_URL
+
+  quick-review:
+    needs: [quick, android-components]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        id: source
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Open the original Maven artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: rentz-jvm-evidence
+          path: ${{ runner.temp }}/rentz-quick-review/maven
+      - name: Open the original Android artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: rentz-android-jvm-evidence
+          path: ${{ runner.temp }}/rentz-quick-review/android
+      - name: Reconcile Quick receipts with the source diff
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        shell: pwsh
+        env:
+          REQUESTED_SOURCE: ${{ inputs.source || github.sha }}
+          BASE_SOURCE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        run: |
+          $review = Join-Path $env:RUNNER_TEMP 'rentz-quick-review'
+          $receipt = Join-Path $review 'review.json'
+          ./scripts/review-rentz-quick-evidence.ps1 -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE) `
+            -MavenEvidence (Join-Path $review 'maven') -AndroidEvidence (Join-Path $review 'android') -ReviewFile $receipt
+      - name: Retain the advisory Quick review
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rentz-quick-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rentz-quick-review/review.json
+          if-no-files-found: error

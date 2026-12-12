@@ -1,0 +1,165 @@
+#requires -Version 7.0
+
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$MavenEvidence,
+    [Parameter(Mandatory)][string]$AndroidEvidence,
+    [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
+    [ValidatePattern('^(?:[a-f0-9]{40})?$')][string]$BaseCommit = '',
+    [Parameter(Mandatory)][string]$ReviewFile
+)
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'RentzAndroidQuickPlan.psm1') -Force
+
+$ReviewFile = [IO.Path]::GetFullPath($ReviewFile)
+foreach ($directory in $MavenEvidence, $AndroidEvidence) {
+    $relative = [IO.Path]::GetRelativePath([IO.Path]::GetFullPath($directory), $ReviewFile)
+    if (![IO.Path]::IsPathRooted($relative) -and $relative -notmatch '^\.\.(?:[/\\]|$)') {
+        throw 'Write the review outside the original evidence directories.'
+    }
+}
+Assert-AtfPhysicalPath -Path $ReviewFile
+if (Test-Path -LiteralPath $ReviewFile) { throw 'Use a fresh Quick review file.' }
+$null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ReviewFile)
+
+function Read-QuickEvidence([string]$Directory, [string]$Kind) {
+    $location = [IO.Path]::GetFullPath($Directory)
+    Assert-AtfPhysicalPath -Path $location
+    $path = Join-Path $location 'result.json'
+    Assert-AtfPhysicalPath -Path $path
+    $bytes = [IO.File]::ReadAllBytes($path)
+    $receipt = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+    if ($receipt.schemaVersion -ne 1 -or $receipt.kind -cne $Kind -or
+            $receipt.sourceCommit -cne $SourceCommit -or $receipt.sourceTree -cne $tree) {
+        throw "The $Kind receipt identifies a different source."
+    }
+    $entries = @(Get-ChildItem -LiteralPath $location -Force -Recurse)
+    if (@($entries | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) {
+        throw "The $Kind evidence contains a reparse point."
+    }
+    $files = [Collections.Generic.Dictionary[string, object]]::new([StringComparer]::Ordinal)
+    foreach ($entry in $entries | Where-Object { !$_.PSIsContainer }) {
+        $name = [IO.Path]::GetRelativePath($location, $entry.FullName).Replace('\', '/')
+        if ($name -cne 'result.json') { $files.Add($name, $entry) }
+    }
+    if ($files.Count -ne @($receipt.files).Count) { throw "The $Kind file inventory differs." }
+
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($record in $receipt.files) {
+        if (!$seen.Add($record.path) -or !$files.ContainsKey($record.path)) {
+            throw "The $Kind file inventory contains an unknown or duplicate path."
+        }
+        $file = $files[$record.path]
+        if ($file.Length -ne $record.bytes -or (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant() -cne $record.sha256) {
+            throw "The $Kind artifact bytes differ from the receipt."
+        }
+    }
+    [pscustomobject]@{
+        receipt = $receipt; files = $files
+        sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+    }
+}
+
+function Read-QuickXml($Evidence, [string]$Pattern) {
+    $settings = [Xml.XmlReaderSettings]::new()
+    $settings.DtdProcessing = [Xml.DtdProcessing]::Prohibit
+    foreach ($name in $Evidence.files.Keys | Where-Object { $_ -cmatch $Pattern } | Sort-Object -CaseSensitive) {
+        $file = $Evidence.files[$name]
+        $reader = [Xml.XmlReader]::Create($file.FullName, $settings)
+        try { $xml = [Xml.XmlDocument]::new(); $xml.Load($reader) }
+        finally { $reader.Dispose() }
+        $suite = $xml.DocumentElement
+        $count = [int]$suite.GetAttribute('tests')
+        if ($suite.LocalName -cne 'testsuite' -or $file.Name -cne "TEST-$($suite.GetAttribute('name')).xml" -or
+                $count -lt 1 -or $suite.SelectNodes('testcase').Count -ne $count -or
+                $suite.SelectNodes('testcase/failure|testcase/error|testcase/skipped').Count -or
+                @(@('failures', 'errors', 'skipped') | Where-Object { $suite.GetAttribute($_) -cne '0' }).Count) {
+            throw 'Quick contains an incomplete or failing JUnit suite.'
+        }
+        [pscustomobject]@{ tests = $count; suite = $suite }
+    }
+}
+
+$review = [ordered]@{
+    schemaVersion = 1; kind = 'quick-evidence-review'; authority = 'advisory'
+    status = 'NEEDS_REVIEW'; sourceCommit = $SourceCommit; baseCommit = $BaseCommit
+}
+
+try {
+    $tree = git -C $root rev-parse --verify "$SourceCommit^{tree}"
+    if ($LASTEXITCODE -or $tree -cnotmatch '^[a-f0-9]{40}$') { throw 'The Quick source tree is unavailable.' }
+    $plan = Get-RentzAndroidQuickPlan
+    if ($BaseCommit -and $BaseCommit -cne $SourceCommit) {
+        git -C $root merge-base --is-ancestor $BaseCommit $SourceCommit 2>$null
+        if (!$LASTEXITCODE) {
+            $paths = git -C $root diff --no-renames --name-only -z $BaseCommit $SourceCommit --
+            if ($LASTEXITCODE) { throw 'The Quick source diff is unavailable.' }
+            $changed = @(($paths -join "`n") -split "`0" | Where-Object { $_ })
+            $plan = Get-RentzAndroidQuickPlan -Paths $changed -BaseVerified
+        }
+    }
+    $review.sourceTree = $tree
+    $review.plan = $plan
+
+    $maven = Read-QuickEvidence $MavenEvidence 'jvm-selection'
+    $android = Read-QuickEvidence $AndroidEvidence 'android-jvm-quick'
+    $m = $maven.receipt
+    $a = $android.receipt
+    if ($m.status -cne 'PASS' -or $m.mavenExitCode -ne 0 -or $m.module -cne 'atf-tests' -or !$m.runId -or
+            !@($m.selectors).Count -or !$maven.files.ContainsKey('maven.log') -or
+            !(Select-String -LiteralPath $maven.files['maven.log'].FullName -Pattern '^\[INFO\]\s+BUILD SUCCESS\s*$' -Quiet)) {
+        throw 'The Maven Quick selection has no passing receipt and log.'
+    }
+    $mavenXml = @(Read-QuickXml $maven '^junit/[^/]+/TEST-[^/]+\.xml$')
+    foreach ($record in $mavenXml) {
+        $expected = @{ 'atf.evidence.source' = $SourceCommit; 'atf.evidence.runId' = $m.runId; test = ($m.selectors -join ',') }
+        foreach ($stamp in $expected.GetEnumerator()) {
+            $property = @($record.suite.SelectNodes('properties/property') | Where-Object { $_.GetAttribute('name') -ceq $stamp.Key })
+            if ($property.Count -ne 1 -or $property[0].GetAttribute('value') -cne $stamp.Value) { throw 'A Maven XML run stamp differs.' }
+        }
+    }
+    if (!$mavenXml.Count -or ($mavenXml | Measure-Object tests -Sum).Sum -ne $m.tests) {
+        throw 'Maven XML and receipt totals disagree.'
+    }
+
+    $tasks = @(
+        if ($plan.runAndroid) { ':app:rentzAndroidJvmCoverage' }
+        if ($plan.runEngine) { ':game-core:test' }
+    )
+    if ([string]$a.baseCommit -cne $BaseCommit -or $a.decision -cne $plan.decision -or
+            ($a.affectedPaths -join "`0") -cne ($plan.affectedPaths -join "`0") -or
+            ($a.gradleTasks -join "`0") -cne ($tasks -join "`0")) {
+        throw 'The Android receipt differs from the recomputed impact plan.'
+    }
+    if ($tasks.Count) {
+        if ($a.status -cne 'PASS' -or $a.gradleExitCode -ne 0 -or !$android.files.ContainsKey('gradle.log') -or
+                !(Select-String -LiteralPath $android.files['gradle.log'].FullName -Pattern '^BUILD SUCCESSFUL(?: |$)' -Quiet)) {
+            throw 'The selected Gradle tasks have no passing receipt and log.'
+        }
+    } elseif ($a.status -cne 'SKIPPED' -or $android.files.Count) {
+        throw 'An unaffected Android diff requires a receipt-only verdict.'
+    }
+    $appXml = @(Read-QuickXml $android '^junit/TEST-[^/]+\.xml$')
+    $engineXml = @(Read-QuickXml $android '^engine-junit/TEST-[^/]+\.xml$')
+    $appTests = [int](($appXml | Measure-Object tests -Sum).Sum)
+    $engineTests = [int](($engineXml | Measure-Object tests -Sum).Sum)
+    if ([bool]$appTests -ne $plan.runAndroid -or [bool]$engineTests -ne $plan.runEngine -or
+            $null -eq $a.testCounts.android -or $null -eq $a.testCounts.engine -or $null -eq $a.tests -or
+            $appTests -ne $a.testCounts.android -or $engineTests -ne $a.testCounts.engine -or ($appTests + $engineTests) -ne $a.tests) {
+        throw 'Gradle XML counts disagree with the receipt or selected population.'
+    }
+
+    $review.maven = [ordered]@{ receiptSha256 = $maven.sha256; selectors = $m.selectors; xml = $mavenXml.Count; tests = $m.tests }
+    $review.android = [ordered]@{
+        receiptSha256 = $android.sha256; decision = $a.decision; tasks = $tasks; appTests = $appTests; engineTests = $engineTests
+    }
+    $review.status = 'RECEIPTS_MATCHED'
+} catch {
+    $review.diagnostic = $_.Exception.Message
+    throw
+} finally {
+    $review | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath $ReviewFile -Encoding utf8NoBOM
+}

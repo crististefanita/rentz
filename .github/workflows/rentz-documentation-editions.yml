@@ -26,4 +26,21 @@ jobs:
       - name: Test the comparator
         run: node --test atf-tests/tools/documentation-editions.test.mjs
       - name: Check both published editions
-        run: node atf-tests/tools/documentation-editions.mjs check origin/main origin/main_RO
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/rentz-documentation-editions"
+          mkdir -p "$evidence"
+          status=0
+          node atf-tests/tools/documentation-editions.mjs check origin/main origin/main_RO \
+            > "$evidence/verdict.json" 2> "$evidence/diagnostics.txt" || status=$?
+          printf '%s\n' "$status" > "$evidence/exit-code.txt"
+          cat "$evidence/verdict.json"
+          cat "$evidence/diagnostics.txt" >&2
+          exit "$status"
+      - name: Retain the exact edition verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rentz-documentation-editions-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rentz-documentation-editions/
+          if-no-files-found: error
