@@ -148,6 +148,59 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - **Produs:** acceptanța nativă cu trei jocuri consecutive complete este obligatorie pentru fiecare APK candidat, inclusiv pentru refactorizări. Include Rentz și două contracte distincte, are rezervare proprie, registru de expuneri izolat și Extent auditat; registrul comun de învățare rămâne nemodificat. Lipsa ei nu devine PASS.
 - **Date:** primul APK semnat are o identitate de cheie separată de prototipurile Debug. Nu dezinstalați automat un prototip cu date pentru a forța instalarea release-ului; migrarea datelor este o operație distinctă.
 
+<a id="github-actions-apk-qualification"></a>
+### Calificarea APK în Actions
+
+[Workflow-ul reutilizabil](../../../.github/workflows/rentz-apk-qualification.yml) cheamă lansatoarele existente pe un runner Windows pregătit. Intrarea identifică SHA-ul revizuit și versiunea din staging.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Calificarea APK dintr-un workflow privat
+    accDescr: Declanșarea manuală fixează candidatul. Runnerul execută regresia, proba nativă, semnarea, RAG și verificarea instalării, apoi predă dosarul operatorului.
+    REQUEST["Declanșare"] -->|fixează| SOURCE["SHA + versiune"]
+    SOURCE -->|pornește| RUNNER["Runner Windows"]
+    RUNNER -->|exportă| APK["APK + checksum"]
+    RUNNER -->|păstrează| EVIDENCE["Dovezi originale"]
+    APK -->|furnizează| REVIEW["Revizia operatorului"]
+    EVIDENCE -->|susține| REVIEW
+```
+
+<details>
+<summary><strong>Legendă — Runner, dovezi și promovare</strong></summary>
+
+- **Runner.** Regresie, APK izolat și trei mâini native → RAG prebuild și semnare → RAG final și proba instalării.
+- **Dovezi.** Actions reține XML-urile, logurile și recipisele selectate, ambele rapoarte Extent originale și checksum-ul APK-ului. Directorul înregistrat al rulării păstrează toate originalele.
+- **Promovare.** Candidatul semnat ajunge la revizia operatorului. [Publicarea și descărcarea](#release-publication-download) descriu pașii separați pentru release și catalog.
+
+</details>
+
+| Intrare pregătită | Valoare cerută |
+| --- | --- |
+| Repository apelant | Declanșare manuală dintr-un repository privat de operare al aceluiași owner. Accesul aparține operatorilor release-ului. |
+| Runner și mediu | Runner Windows cu eticheta `rentz-release`, cu Java, Maven, SDK, cache-uri, rezervarea Android și identitatea DPAPI existente. Configurează mediul `rentz-release` în repository-ul apelant. |
+| Sursă | `RENTZ_RELEASE_SOURCE_ROOT` conține calea absolută către worktree-ul curat și înregistrat al candidatului. SHA-ul și versiunea din catalogul de staging trebuie să corespundă cererii. |
+
+În workflow-ul privat, înlocuiește cei trei substituenți cu SHA-ul workflow-ului revizuit, SHA-ul candidatului și versiunea din staging. Runnerul de semnare aparține apelantului privat. [Izolarea runnerului](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Accesul workflow-ului la runner](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
+
+```yaml
+on: workflow_dispatch
+jobs:
+  qualify:
+    uses: crististefanita/rentz/.github/workflows/rentz-apk-qualification.yml@RENTZ_WORKFLOW_SHA
+    with:
+      source: REVIEWED_CANDIDATE_SHA
+      version: 'CANDIDATE_VERSION'
+```
+
+Pentru o rulare locală, folosește PowerShell din același worktree înregistrat. Alege pentru `$run` un director nou sub rădăcina de date înregistrată.
+
+```powershell
+.\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
+```
+
+Citește etapa și inventarul SHA-256 din `evidence/result.json`. `READY_FOR_MAIN_PROMOTION_REVIEW` pune pachetul la dispoziția operatorului. `BLOCKED` consemnează etapa oprită, iar directorul complet al runnerului păstrează diagnosticul original.
+
 ### Urmărește dovezile înainte de promovare
 
 | Ce ai | Ce dovedește | Ce verifici după |

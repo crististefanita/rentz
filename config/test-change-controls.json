@@ -43,14 +43,14 @@
       "sha256": "9f9ae6d7497c44da94be49bf330991c66699aeab7a60d77a94f33ee0c53afb60"
     },
     {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
       "path": "config/infrastructure-workspaces.json",
+      "owner": "Rentz Android release evidence",
+      "reason": "Register APK orchestration and the Android Quick selector alongside the existing Gradle evidence inputs.",
+      "criterion": "All producer inputs are registered. Signed packaging still admits only verified same-candidate Gradle task evidence.",
+      "proof": "Infrastructure policy check, isolated APK orchestration, original Gradle XML and signed-build RAG evidence.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "c9274220e873693e0aa9a529acdda786ad34fbcdf0a5ba3d82e005e047a50dc1",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+      "sha256": "0f76b339ab531e04e39ab0b368702c90f2718fab9b770046119e543a9e157f36"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
+      "reason": "Apply the protected-byte review to the APK workflow and qualification launcher.",
+      "criterion": "The exact workflow and script paths require current controls and reviewed SHA-256 values.",
+      "proof": "TestChangeGovernanceTest against the actual candidate and release orchestration fixtures.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a2f6dd6137d4309ac4e76132cc949a33a5d40ca64357d89542b6b83cdeedccd3"
+      "sha256": "6a62a47020a5bb202905ce0fb7de567a73888ae3e9be069b0286dc7dd3f1a07f"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1199,6 +1199,26 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "64dca1a2df8724de18feab4c5a9dc509f5b09b56da878ce8ed2b63820d2f8a84"
+    },
+    {
+      "path": ".github/workflows/rentz-apk-qualification.yml",
+      "owner": "Rentz Android release evidence",
+      "reason": "Record the APK qualifying pipeline and bind the workflow to existing source and evidence controls.",
+      "criterion": "A manual private caller uses the reviewed source. Block the signed export after failed qualification and retain original evidence with SHA-256.",
+      "proof": "Release workflow schema, infrastructure policy, governance validation and isolated success and blocked-stage fixture runs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "11d01003a6bfe70b7dc3fc2ce92fd1b938a08d43c93064597d10d202fffae16d"
+    },
+    {
+      "path": "scripts/run-rentz-apk-qualification.ps1",
+      "owner": "Rentz Android release evidence",
+      "reason": "Record the APK qualifying pipeline and bind the workflow to existing source and evidence controls.",
+      "criterion": "A manual private caller uses the reviewed source. Block the signed export after failed qualification and retain original evidence with SHA-256.",
+      "proof": "Release workflow schema, infrastructure policy, governance validation and isolated success and blocked-stage fixture runs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "ed7f5166e1dbe58771d5cd81018d12fb08844342e916eaba5b65a6e263e9d18e"
     }
   ]
 }

@@ -1,0 +1,81 @@
+name: Rentz APK qualification
+
+on:
+  workflow_call:
+    inputs:
+      source:
+        description: Full SHA of the reviewed candidate in the registered release worktree
+        required: true
+        type: string
+      version:
+        description: Version staged in the candidate catalog
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  caller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PRIVATE_CALLER: ${{ github.event.repository.private }}
+      CALLER_OWNER: ${{ github.repository_owner }}
+      CALLER_EVENT: ${{ github.event_name }}
+    steps:
+      - name: Require a manual run from the private release repository
+        run: |
+          test "$PRIVATE_CALLER" = true &&
+          test "$CALLER_OWNER" = crististefanita &&
+          test "$CALLER_EVENT" = workflow_dispatch
+
+  qualify:
+    needs: caller
+    runs-on: [self-hosted, Windows, X64, rentz-release]
+    environment: rentz-release
+    concurrency:
+      group: rentz-apk-qualification
+      cancel-in-progress: false
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Qualify the pinned candidate through signed APK smoke
+        id: qualification
+        env:
+          SOURCE_ROOT: ${{ vars.RENTZ_RELEASE_SOURCE_ROOT }}
+          SOURCE_SHA: ${{ inputs.source }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$env:SOURCE_ROOT -or $env:SOURCE_SHA -cnotmatch '^[a-f0-9]{40}$') {
+            throw 'Configure the registered release worktree and supply the reviewed source SHA.'
+          }
+          $root = (Resolve-Path -LiteralPath $env:SOURCE_ROOT).Path
+          $actual = git -C $root rev-parse --verify HEAD
+          if ($LASTEXITCODE -or $actual -cne $env:SOURCE_SHA) { throw 'The staged source SHA differs.' }
+          $changes = git -C $root status --porcelain=v1 --untracked-files=all
+          if ($LASTEXITCODE -or $changes) { throw 'The reviewed candidate worktree must be clean.' }
+          Import-Module (Join-Path $root 'scripts/InfrastructureWorkspaces.psm1') -Force
+          $run = Join-Path (Get-AtfDataRoot -ProjectRoot $root) "validation/actions-apk-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          "evidence=$(Join-Path $run 'evidence')" >> $env:GITHUB_OUTPUT
+          "candidate=$(Join-Path $run 'candidate')" >> $env:GITHUB_OUTPUT
+          & (Join-Path $root 'scripts/run-rentz-apk-qualification.ps1') -SourceCommit $env:SOURCE_SHA -Version $env:VERSION -RunRoot $run
+          exit 0
+
+      - name: Retain original qualification evidence
+        if: ${{ always() && steps.qualification.outputs.evidence != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rentz-apk-qualification-evidence
+          path: ${{ steps.qualification.outputs.evidence }}
+          if-no-files-found: warn
+
+      - name: Retain the signed candidate for promotion review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rentz-signed-candidate
+          path: ${{ steps.qualification.outputs.candidate }}
+          if-no-files-found: error
