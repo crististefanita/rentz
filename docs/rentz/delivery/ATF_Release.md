@@ -214,7 +214,7 @@ Pentru o rulare locală, folosește PowerShell din același worktree înregistra
 
 </details>
 
-Citește etapa și inventarul SHA-256 din `evidence/result.json`. `READY_FOR_MAIN_PROMOTION_REVIEW` pune pachetul la dispoziția operatorului. `BLOCKED` consemnează etapa oprită, iar directorul complet al runnerului păstrează diagnosticul original.
+Citește verdictul, duratele și inventarul SHA-256 în `evidence/result.json`. Fiecare rând din `stages` consemnează etapa, momentul pornirii în milisecunde de la începutul calificării, durata și starea. `BLOCKED` marchează prima etapă eșuată și păstrează diagnosticul original pe care runnerul l-a putut colecta. `READY_FOR_MAIN_PROMOTION_REVIEW` include identitatea ZIP-ului pregătit pentru catalog. [ZIP de execuție](#execution-proof-catalog)
 
 ### Urmărește dovezile înainte de promovare
 
@@ -345,6 +345,30 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 [Politica de reproducere a sursei](../verification/ATF_Qualification.md#reproducerea-sursei-atestate) păstrează octeții Git pentru toate intrările atestate. Înainte de push se confruntă inventarul din Git cu octeții din workspace. Dacă regresia a fost întreruptă, [schema de reluare](../verification/ATF_Qualification.md#recovering-qualification) arată ce poate citi RAG și când este nevoie de o rulare nouă.
 
 <a id="portable-release-dossier"></a>
+
+<a id="execution-proof-catalog"></a>
+
+### ZIP-ul de execuție din catalog
+
+| Pas | Dovadă |
+| --- | --- |
+| Export | `evidence/RentzLab-<versiune>-execution.zip` păstrează XML-urile Maven și Android JVM reușite, cele patru loguri de test și build și recipisele originale de componentă și Gradle. |
+| Înregistrare | Copiază ZIP-ul verificat în directorul ediției, la calea din `executionArchive.path`. Declară calea în `qualification.catalogReports.executionArchive`, pune linkul în indexul de rapoarte și consemnează mărimea și SHA-256 în `integrity.files` și `qualification.evidence.executionArchive`. Intrarea din `evidence` folosește calea către original, relativă la rădăcina dovezilor din dosar. |
+| Verificare | Rulează verificatorul cu manifestul ediției. Deschide ZIP-ul direct, verifică membrii după inventar și compară totalurile XML-urilor reușite cu cele ale ediției. |
+| Închidere | Transmite `evidence/result.json` original cu `-ApkQualification` către [verificatorul README](../../../scripts/verify-release-readme.ps1). Acesta confruntă ZIP-ul cu recipisa și cu ambele copii publicate ale catalogului. O ediție arhivată păstrează ZIP-ul lângă rapoartele Extent. |
+
+<details>
+<summary><strong>Verifică ZIP-ul de execuție dintr-o clonă curată</strong></summary>
+
+Setează `$manifest` la calea manifestului unei ediții care declară un ZIP de execuție.
+
+```powershell
+pwsh -File scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
+```
+
+</details>
+
+Dosarul portabil păstrează dovada completă de calificare și instalare. Cele două asseturi GitHub Release sunt APK-ul și checksum-ul său.
 
 ### Dosar portabil pentru audit offline
 
