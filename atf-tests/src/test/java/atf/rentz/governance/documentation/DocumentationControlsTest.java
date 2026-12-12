@@ -84,6 +84,34 @@ class DocumentationControlsTest {
         assertFalse(finding.fix().isBlank());
     }
 
+    @Test void governanceCommandsUseTypedFencesInsideNamedDisclosuresClosedByDefault() throws Exception {
+        Path guide = Files.createDirectories(root.resolve("docs/governance")).resolve("Controls.md");
+        String header = "# Test controls\n\n## Look up a control\n\n";
+        String command = "~~~powershell\n$register = Get-Content -Raw 'config/test-change-controls.json'\n~~~\n";
+        String folded = "<details>\n<summary><strong>Run the PowerShell lookup</strong></summary>\n\n"
+                + command + "\n</details>\n";
+        var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        Files.writeString(guide, header + folded + "\n" + command.replace("powershell", "text"));
+        DocumentationStyleGovernanceTest.validate(guide, root, violations);
+        assertEquals(List.of(), violations);
+
+        for (String visible : List.of(command, folded.replace("<details>", "<details open=\"false\">"),
+                folded.replace("Run the PowerShell lookup", "More details"))) {
+            Files.writeString(guide, header + visible);
+            violations.clear();
+            DocumentationStyleGovernanceTest.validate(guide, root, violations);
+            var finding = violations.stream().filter(issue -> issue.code().equals("DOC-COMMAND-DISCLOSURE"))
+                    .findFirst().orElseThrow(() -> new AssertionError(violations + "\n" + visible));
+            assertEquals(root.relativize(guide), finding.file());
+            assertTrue(finding.line() > 4);
+        }
+
+        Files.writeString(guide, header + folded.replace("</details>\n", ""));
+        violations.clear();
+        DocumentationStyleGovernanceTest.validate(guide, root, violations);
+        assertTrue(violations.stream().anyMatch(issue -> issue.code().equals("DOC-DISCLOSURE")), violations::toString);
+    }
+
     @Test void aReferencedOwnerMustResolveInsideTheCheckout() throws Exception {
         Files.writeString(root.resolve("owner.md"), "## Stable heading\n");
         String guide = "# Contract\n\n## Pe scurt\n\n[Contract][owner]\n\n";

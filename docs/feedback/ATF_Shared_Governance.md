@@ -50,6 +50,18 @@ SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766
 
 The current hierarchy adapter keeps these behaviors. A smaller annotation matcher is not an acceptable replacement. The [ownership map](../governance/Shared_Governance.md) records the mechanisms already shared and the remaining compatibility boundary.
 
+## Command disclosures in the Governance Kit
+
+Rentz combines `ReadabilityRules.inspect` with `MarkdownChecks.disclosures`. The first identifies shell commands and checks their summary. The second catches an opening `<details>` with no closing tag, which the first check alone accepts.
+
+**Proposal for J0.** Expose one command-disclosure check with a configurable shell-language set and summary profile. Each ATF can then choose its own guide inventory and reuse the same checks.
+
+- Accept the snippet in a complete disclosure with a meaningful summary.
+- Reject the same snippet when `</details>` is missing or `open="false"` is present.
+- Accept visible JSON and Mermaid examples.
+
+See [the Rentz controls](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java).
+
 ## Evidence discipline
 
 - Qualify the exact consumer source, selected library bytes and complete native selector.

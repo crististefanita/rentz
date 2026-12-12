@@ -34,7 +34,12 @@ flowchart LR
 | Review exact bytes | Check the owner, criterion, expiry and SHA-256 of every protected addition or edit. | [Executable validator](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) |
 | Record evidence | Run the focused case, then qualify the frozen source with the collection required by the change. | [Test execution](../testing/execution/README.md) · [Qualification](../rentz/verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) |
 
+<a id="control-lookup"></a>
+
 ## Look up a control
+
+<details>
+<summary><strong>Look up a control with PowerShell</strong></summary>
 
 Run this from the project root. The command displays the register’s active baseline and the review for one exact path.
 
@@ -46,6 +51,8 @@ $matches = @($register.controls | Where-Object path -CEQ $path)
 if ($matches.Count -ne 1) { throw 'Expected one control for the exact path.' }
 $matches[0] | ConvertTo-Json
 ```
+
+</details>
 
 ## JSON schema
 

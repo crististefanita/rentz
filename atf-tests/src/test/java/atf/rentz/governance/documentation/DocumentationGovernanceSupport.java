@@ -3,6 +3,8 @@ package atf.rentz.governance.documentation;
 import atf.governance.documentation.DocumentationGovernance;
 import atf.governance.documentation.DocumentationProfile;
 import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.readability.ReadabilityRules;
+import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,12 +13,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Shared discovery and diagnostic vocabulary for documentation governance tests. */
 public final class DocumentationGovernanceSupport {
     private static final DocumentationProfile GUIDE_PROFILE = profile("en", List.of("At a glance", "Pe scurt"));
+    private static final ReadabilityRules.Profile GOVERNANCE_COMMANDS = new ReadabilityRules.Profile(
+            3, 100, 45, Set.of("bash", "sh", "shell", "zsh", "fish", "powershell", "pwsh", "ps1", "cmd", "bat", "batch"),
+            Pattern.compile("^\\s*[^#\\s]"), 2, Pattern.compile("(?i)(?:more (?:details|commands)|mai multe detalii)"),
+            "Governance guide overview");
 
     private DocumentationGovernanceSupport() {
     }
@@ -69,6 +77,20 @@ public final class DocumentationGovernanceSupport {
         }
         if (rule == DocumentationGovernance.Rule.DIAGRAM) {
             validateStateOrientations(path, root, lines, violations);
+        }
+        if (rule == DocumentationGovernance.Rule.STYLE && path.toAbsolutePath().normalize()
+                .startsWith(root.toAbsolutePath().normalize().resolve("docs/governance"))) {
+            validateGovernanceCommands(path, root, lines, violations);
+        }
+    }
+
+    private static void validateGovernanceCommands(Path path, Path root, List<String> lines, List<Violation> violations) {
+        var findings = new ArrayList<>(MarkdownChecks.disclosures(MarkdownSource.parse(String.join("\n", lines))));
+        findings.addAll(ReadabilityRules.inspect(lines, GOVERNANCE_COMMANDS, false, false));
+        for (var finding : findings) {
+            violations.add(violation(finding.code(), root, path, finding.line(), finding.observed(),
+                    "governance guides put runnable shell examples in named disclosures closed by default",
+                    finding.hint()));
         }
     }
 

@@ -61,6 +61,10 @@ Read the diagnostic code and the rejected input together. Use the neighboring va
 
 ## Reports and execution
 
+Use a closed `<details>` block for runnable commands. Name the task in `<summary>` and leave a blank line before and after the language-tagged fence, such as `powershell` or `bash`. Keep the decision and the link to its evidence visible.
+
+Quick CI checks shell examples in `docs/governance/` through `DocumentationStyleGovernanceTest`. The [control lookup](ATF_Test_Changes_Baseline.md#control-lookup) shows the format.
+
 Extent comes from the same Reporting distribution used by the producer. Rentz adds its scenario narration and audited comparisons through its local publication adapter. Source inventory, native XML and collection receipts remain separate evidence.
 
 <details>
