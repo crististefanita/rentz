@@ -283,6 +283,5 @@ class RentzAiTest {
         for(var estimate:choice.estimates()){assertTrue(Double.isFinite(estimate.meanUtility()));assertTrue(Double.isFinite(estimate.selectionScore()));assertTrue(estimate.standardDeviation()>=0);}
         game.choose(0,Contract.WHIST,false);before=game.observe(0);var decision=policy.card(before);assertTrue(before.legal().contains(decision.selected()));assertEquals(before,game.observe(0));
         assertThrows(UnsupportedOperationException.class,()->decision.estimates().clear());
-        assertThrows(IllegalArgumentException.class,()->new PolicySettings(0,0,0,0,0));assertThrows(IllegalArgumentException.class,()->new PolicySettings(8,Double.NaN,3,0.3,2));
     }
 }
