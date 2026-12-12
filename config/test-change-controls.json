@@ -45,12 +45,12 @@
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
-      "reason": "Register the engine JVM evidence launcher with the Android producers.",
+      "reason": "Register the engine JVM evidence launcher and the Quick summary writer.",
       "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope.",
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "15642747211efac1120774e4215fdd8860023bda55b9b1983d8df64521a14254"
+      "sha256": "9705585bab372c7dbe5903b77f4842175d584c15b446772ddd263ab591d4664c"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz engine test governance",
-      "reason": "Protect APK workflow, qualification and editorial engine evidence inputs.",
+      "reason": "Protect APK workflow, editorial engine evidence and the Quick summary writer.",
       "criterion": "The exact workflow and script paths require current controls and reviewed SHA-256 values.",
       "proof": "Actual Git comparison in TestChangeGovernanceTest and pinned launcher verification.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "9d442db769c426e7d1154470f319b613ba94f241da5c92afe2865dbd94e099d7"
+      "sha256": "d363b5dfdaf9dde110b4302884c0697f0fe57e5520a4498ca6c8e316f59a7db5"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1143,12 +1143,12 @@
     {
       "path": ".github/workflows/rentz-jvm-qualification.yml",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
+      "reason": "Display the decision and original evidence produced by each Quick job.",
+      "criterion": "Use the uploaded artifact URL and retain a receipt bound to the compared source.",
+      "proof": "Hosted upload and summary steps, original archive hashes and the exact Android decision.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "00f519f5c719f077b350227cbb2249c2196a6f6c487aa2f153d78b2af964df31"
+      "sha256": "791d8cb303c70fa5e957d213d0ef9cb780f34d922c22ae925ca2d8d697e77e19"
     },
     {
       "path": "scripts/RentzAndroidQuickPlan.psm1",
@@ -1229,6 +1229,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "37b8bc19e2b21ed24d3a7a90afb88e10e6fd50002601e2bc5d48f1ea41435f20"
+    },
+    {
+      "path": "scripts/write-rentz-quick-summary.ps1",
+      "owner": "Rentz Quick qualification",
+      "reason": "Explain the Android decision in Quick from its original receipt.",
+      "criterion": "Show a human explanation for every supported route and link only the uploaded GitHub artifact.",
+      "proof": "Original hosted Android archives and the renderer probes for supported, failed and invalid receipts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "f8ade10c5bb119a99c74eeefef5b9efe58257919ae58af6166e58bf17fde0aab"
     }
   ]
 }

@@ -98,6 +98,7 @@ class TestChangeGovernanceTest {
                 || path.equals(".github/workflows/rentz-apk-qualification.yml") || path.equals("scripts/run-rentz-apk-qualification.ps1")
                 || path.equals("scripts/run-rentz-android-quick.ps1")
                 || path.equals("scripts/run-rentz-engine-evidence.ps1")
+                || path.equals("scripts/write-rentz-quick-summary.ps1")
                 || path.equals("scripts/RentzAndroidQuickPlan.psm1")
                 || path.equals("atf-tests/tools/test-rentz-android-quick-plan.ps1")
                 || path.equals("scripts/RentzGradleEvidence.psm1")

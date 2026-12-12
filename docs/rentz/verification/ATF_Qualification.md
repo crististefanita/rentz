@@ -129,7 +129,7 @@ flowchart LR
 
 **Read the receipts**
 
-1. **Open the archives.** `rentz-jvm-evidence` contains Maven XML and `maven.log`. `rentz-android-jvm-evidence` contains the Gradle decision and its originals.
+1. **Open the job summaries.** Under **Android and engine impact**, read why Quick selected or skipped Gradle. **Original receipt and evidence** opens the archive for that job.
 2. **Match the revision and selection.** Compare `sourceCommit` and `sourceTree`. Read `baseCommit`, `affectedPaths`, `gradleTasks` and `testCounts` in the Gradle receipt.
 3. **Check the run.** Match the XML counts and log verdicts to the receipts. Compare each file listed in `files` with its SHA-256.
 
