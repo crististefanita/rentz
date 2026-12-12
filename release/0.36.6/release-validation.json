@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "versionName": "0.36.6",
+    "versionCode": 46,
+    "applicationId": "ro.rentzlab.app",
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "apkName": "RentzLab-0.36.6.apk",
+    "apkBytes": 970198,
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "certificateSha256": "81957593fdc2af3c4d9809c8dd46eb8ac26fc7de78402a364e3c98a568e74829",
+    "debuggable": false,
+    "reportingLibrary": "atf-reporting-1.0.0-j27",
+    "reportingLibrarySha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e"
+  },
+  "publication": {
+    "state": "PUBLISHED",
+    "channel": "public",
+    "provider": "GitHub",
+    "releaseRepository": "crististefanita/rentz",
+    "sourceCommit": "4dc520892198d150f86f3d3b5a8fb3c7e5ac5db3",
+    "sourceTag": "v0.36.6",
+    "releaseId": 479878648,
+    "assetId": 871979840,
+    "checksumAssetId": 871979980,
+    "link": "https://github.com/crististefanita/rentz/releases/download/v0.36.6/RentzLab-0.36.6.apk",
+    "authenticatedDownload": "PASS",
+    "anonymousDownload": "PASS",
+    "latestTag": "v0.36.6",
+    "checksumSha256": "42a8535b61ae163bbc40fd665cd65f1fee09f950f7f0b5617130ce373fa3b7a9"
+  },
+  "publicDownload": {
+    "url": "https://github.com/crististefanita/rentz/releases/download/v0.36.6/RentzLab-0.36.6.apk",
+    "httpStatus": 200,
+    "bytes": 970198,
+    "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+    "verifiedUtc": "2026-12-12T22:10:43.900708400Z"
+  },
+  "qualification": {
+    "status": "PASS",
+    "scope": "Maven and Android JVM, native three-game acceptance, installed signed APK smoke, and verified public distribution.",
+    "tests": 932,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "maven": 77,
+      "mavenTests": 741,
+      "androidJvm": 36,
+      "androidJvmTests": 191
+    },
+    "nativeAcceptance": {
+      "status": "PASS",
+      "deviceProfile": "Android API 28, compact 720x1280, density 360, font scale 1.5",
+      "games": [
+        "RENTZ",
+        "TRICKS",
+        "WHIST"
+      ],
+      "completedDeals": 3,
+      "seats": 4,
+      "independentAuditedTransitions": 101,
+      "inlineBase64Screenshots": 36,
+      "dataAndDisplayRestored": true,
+      "reservationReleased": true
+    },
+    "signedApkSmoke": {
+      "status": "PASS",
+      "api": 28,
+      "installedApkSha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac",
+      "behavior": "New game opens setup with one enabled Start game action",
+      "packageInventoryRestored": true,
+      "reservationReleased": true
+    },
+    "evidenceRoot": "C:/work/3/rentz/release-work-0363/rentz_back/.imp",
+    "evidence": {
+      "componentExtent": {
+        "path": "validation/rentz-0366-resumed/evidence/regression/component-suite-extent.html",
+        "bytes": 9848782,
+        "sha256": "67d7dca0313134fca72621c7db6a083496f4b605054c0c9874e101d6f1e822e2"
+      },
+      "componentReceipt": {
+        "path": "validation/rentz-0366-resumed/evidence/regression/result.json",
+        "bytes": 43815,
+        "sha256": "6aa6664cf24052c27b5f11c205c309bc1a24abb738cd6b2151cff5cc18bc7156"
+      },
+      "androidJvmReceipt": {
+        "path": "validation/rentz-0366-resumed/evidence/regression/android-jvm/result.json",
+        "bytes": 13216,
+        "sha256": "12e54739bf5059b83b68964fadfa60cdaf82156957f7af1f698bb600093b6c74"
+      },
+      "nativeExtent": {
+        "path": "validation/rentz-0366-resumed/evidence/native/android-extent.html",
+        "bytes": 13194378,
+        "sha256": "0dfb63a3b3b3419b36c605e18a97dde441baf9ebfbdbc8beb93f65099975a9fb"
+      },
+      "nativeReceipt": {
+        "path": "validation/rentz-0366-resumed/evidence/native/result.json",
+        "bytes": 126350,
+        "sha256": "7975e77fa9d93881df7c806b4831868b45f3695e44f7a559e0ad830cf7a0d0f8"
+      },
+      "nativeDevelopmentLedger": {
+        "path": "validation/rentz-0366-resumed/native/learning-exposure.json",
+        "bytes": 438,
+        "sha256": "107e429dedf91b860a5c38ec2b951d5f38ce70e75ced245d3ff4fc0b4228f373"
+      },
+      "uiSanityBuild": {
+        "path": "validation/rentz-0366-resumed/evidence/ui-build/ui-sanity-build-qualification.json",
+        "bytes": 1565,
+        "sha256": "05fed9efb1af786e64a733dca5a53fb8f29d5b59b514b81f05626faf0f003517"
+      },
+      "productBuild": {
+        "path": "validation/rentz-0366-resumed/evidence/signed-build/build-qualification.json",
+        "bytes": 21017,
+        "sha256": "96412ef1dacc3ffdbd1a254f1751b85e7dfde73313282f4b0a38d43a22759c2e"
+      },
+      "gradleReuseAudit": {
+        "path": "validation/rentz-0366-resumed/gradle-reuse-audit.json",
+        "bytes": 734,
+        "sha256": "1f69fa25ec47da65ddf5b8d3897ef17dbf72828b650e84085038c6ceb009870c"
+      },
+      "qualificationReceipt": {
+        "path": "validation/rentz-0366-resumed/evidence/result.json",
+        "bytes": 31639,
+        "sha256": "6273e9a6094e15e5157701dd3115de461cb2737bac4753ef345cd857172318bb"
+      },
+      "independentVerification": {
+        "path": "validation/rentz-0366-resumed/independent-verification.json",
+        "bytes": 1355,
+        "sha256": "ae67aa7c0e2be30fc6d43e168dc02e310e7b50f1e2fe967d8de3b450c0c72297"
+      },
+      "executionArchive": {
+        "path": "validation/rentz-0366-resumed/evidence/RentzLab-0.36.6-execution.zip",
+        "bytes": 314849,
+        "sha256": "27dee8d3941b52fd8f10d2e553cf55d4721c693435598af15992227deed19275"
+      },
+      "signedSmokeReceipt": {
+        "path": "validation/rentz-0366-resumed/evidence/smoke/result.json",
+        "bytes": 3577,
+        "sha256": "30ff720fab8e179e49c129a8a8da25b703b2dcef7d1a6e1063c7d58acab95ac6"
+      },
+      "signedSmokeHome": {
+        "path": "validation/rentz-0366-resumed/evidence/smoke/home.png",
+        "bytes": 92558,
+        "sha256": "7c737a3cc31dde76a8bee5f4a997811e7a4b54a7976947b647eccedfad583a1b"
+      },
+      "signedSmokeSetup": {
+        "path": "validation/rentz-0366-resumed/evidence/smoke/setup.png",
+        "bytes": 88254,
+        "sha256": "91a7342b9b8457961e36deef57b4f07d13ed5dad51b5695ddc2ea21535d19dc5"
+      },
+      "signedSmokeHomeHierarchy": {
+        "path": "validation/rentz-0366-resumed/smoke/home-hierarchy.txt",
+        "bytes": 6103,
+        "sha256": "09b0343730b01b9e8aa10722e5c11ecf170fd7d4464ca2b971f6387ecebf9e38"
+      },
+      "signedSmokeSetupHierarchy": {
+        "path": "validation/rentz-0366-resumed/smoke/setup-hierarchy.txt",
+        "bytes": 7753,
+        "sha256": "c16fe335ee5df3be0b6387f481e32a681f85dcb152bac423763cf6b0d8ea6f52"
+      },
+      "signedSmokeSignature": {
+        "path": "validation/rentz-0366-resumed/evidence/smoke/apksigner.log",
+        "bytes": 978,
+        "sha256": "e53406c5a6550072fbb6714b7bc1db7a0dd1e70244ff9d477726930c444015f7"
+      },
+      "ragReport": {
+        "path": "validation/rentz-0366-resumed/evidence/rag/report/release-rag-report.json",
+        "bytes": 17305,
+        "sha256": "8e20bc8c749d1f4fa2526b492b84b654addfd3ae4cde5ac25c30ead1438920ae"
+      },
+      "publicationReceipt": {
+        "path": "validation/rentz-0366-publication/publish-run/publication-resume/publication-resume.json",
+        "bytes": 2135,
+        "sha256": "d171fe255360f990d46496d310f952abaca4cf9ae59ac18aa102ce3fd8fbc411"
+      },
+      "publicationExtent": {
+        "path": "validation/rentz-0366-publication/publish-run/publication-resume/publication-resume-extent.html",
+        "bytes": 2412085,
+        "sha256": "42a48c6057d5847ee4dc80a5cb9aa0b8bfcb4f48886ad2addbde047f039c4527"
+      },
+      "githubRelease": {
+        "path": "validation/rentz-0366-publication/publish-run/publication-resume/distribution/github-release.json",
+        "bytes": 1035,
+        "sha256": "7b24ae7deb4dbe59d0cc3e97dced775215d53a6ce62f1866332d2e0da9dc9f3c"
+      },
+      "anonymousDownload": {
+        "path": "validation/rentz-0366-publication/publish-run/publication-resume/distribution/public-download.json",
+        "bytes": 785,
+        "sha256": "3c79efd6e197f73b58f6d4025051810b19272728a5bd1062263b68ec9ea07d58"
+      },
+      "downloadExtent": {
+        "path": "validation/rentz-0366-publication/publish-run/publication-resume/distribution/download-extent.html",
+        "bytes": 2412632,
+        "sha256": "3d7822fd15abc27825dd26e467cd0b84b766dca0102def5ff6251884a1a8fd61"
+      }
+    },
+    "catalogReports": {
+      "componentExtent": "reports/component-suite-extent.html",
+      "nativeExtent": "reports/android-extent.html",
+      "executionArchive": "reports/RentzLab-0.36.6-execution.zip"
+    }
+  },
+  "integrity": {
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 357,
+        "sha256": "43343519b7c21399a9f20c942ebe857c16b1444cd485feed1c955a61ff90b8a9"
+      },
+      {
+        "path": "release-notes.md",
+        "bytes": 457,
+        "sha256": "3975d4a0dec158f660b3cafe7fb9b5dd9ed6bb66695b0a25534c1f16cb46817d"
+      },
+      {
+        "path": "reports/README.md",
+        "bytes": 936,
+        "sha256": "5c486b0760af2626a549747fcff1c6f026b4025964116f9dce430d1909407118"
+      },
+      {
+        "path": "reports/component-suite-extent.html",
+        "bytes": 9848782,
+        "sha256": "67d7dca0313134fca72621c7db6a083496f4b605054c0c9874e101d6f1e822e2"
+      },
+      {
+        "path": "reports/android-extent.html",
+        "bytes": 13194378,
+        "sha256": "0dfb63a3b3b3419b36c605e18a97dde441baf9ebfbdbc8beb93f65099975a9fb"
+      },
+      {
+        "path": "reports/RentzLab-0.36.6-execution.zip",
+        "bytes": 314849,
+        "sha256": "27dee8d3941b52fd8f10d2e553cf55d4721c693435598af15992227deed19275"
+      },
+      {
+        "path": "RentzLab-0.36.6.apk",
+        "bytes": 970198,
+        "sha256": "1f02770e65e8a18032f5e0e00c790bab391c2e5e16c4051c78ff4163f3a3e6ac"
+      },
+      {
+        "path": "RentzLab-0.36.6.apk.sha256",
+        "bytes": 87,
+        "sha256": "42a8535b61ae163bbc40fd665cd65f1fee09f950f7f0b5617130ce373fa3b7a9"
+      }
+    ]
+  }
+}
