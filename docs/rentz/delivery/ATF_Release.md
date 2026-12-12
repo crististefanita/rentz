@@ -219,7 +219,13 @@ For a local run, use PowerShell in the same registered candidate worktree. Set `
 
 </details>
 
-Read `evidence/result.json` for the outcome, stage durations and SHA-256 inventory. Each `stages` row names the stage, its start offset in milliseconds, its elapsed time and its status. `BLOCKED` marks the first failed stage and keeps the original diagnostics the runner could collect. `READY_FOR_MAIN_PROMOTION_REVIEW` includes the execution ZIP identity for the catalog. [Execution ZIP](#execution-proof-catalog)
+The `evidence/result.json` receipt binds the outcome, stage timings and SHA-256 inventory.
+
+| Field | How to read it |
+| --- | --- |
+| `stages` | Stage name, start offset and duration in milliseconds, and status. |
+| `BLOCKED` | The first failed stage and the original diagnostics the runner could collect. |
+| `READY_FOR_MAIN_PROMOTION_REVIEW` | The candidate and the [execution ZIP](#execution-proof-catalog) are ready for review. |
 
 ### Follow the evidence before promotion
 
