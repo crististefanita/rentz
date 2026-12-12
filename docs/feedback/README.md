@@ -6,7 +6,7 @@
 
 - [Interfața Rentz](ATF_Rentz_UI_ToDo.md) urmărește diferențele rămase de interacțiune, geometrie și scor, cu probe de componentă și acceptanță nativă selectivă. [Biblioteca grafică](../../rentz-lab-app/ui-library/README.md) și adaptoarele Rentz au verificări separate.
 - [Integritate și calitate](ATF_RentzQuality.md) deține criteriile strategice și documentare încă deschise. Validarea, lifecycle-ul, guvernanța sursei și [calificarea consumatorului](../rentz/verification/ATF_Qualification.md) au contracte și probe proprii; calificarea nativă rămâne separată.
-- [Feedback-ul RAG](ATF_Release_RAG.md) urmărește calificarea permisiunilor pe canalul GitHub. [Ghidul de release](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) deține porțile Android.
+- [Feedback-ul RAG](ATF_Release_RAG.md) urmărește prima calificare APK din apelantul privat Actions și permisiunile pe canalul GitHub. [Ghidul de release](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) deține porțile Android.
 - [Extinderea realizărilor](ATF_Rentz_Achievements_ToDo.md) urmărește obiectivele candidate, sincronizarea și probele de accesibilitate rămase. [Integrarea actuală](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 ## ToDo-uri active: prioritate /100
@@ -22,7 +22,7 @@ Scorul este prioritatea de remediere, nu nota calității sau procentul de acope
 |---:|---|---:|---|
 | 1 | **P1 · Acceptanță nativă a mesei, turei și scorului** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Rămân mâna cu o carte sau fără cărți pe fereastră scundă, pasul forțat, reluarea după pauză și egalitățile. Verificați și rangurile din evantai și etichetele actorului la text mărit. |
 | 2 | **P1 · Regulile și valorile versiunii originale** · [registrul regulilor](ATF_Rentz.md) | 84 (36+26+14+8) | Confirmați independent preset-ul, valorile neetichetate și frontierele execuției originale; declarațiile din instrucțiuni nu țin loc de rulare verificată. |
-| 3 | **P1 · Revizie RAG pe diff fixat** · [auditul comparativ](ATF_Comparative_Review.md#următoarele-schimbări-în-rentz) | 83 (34+24+18+7) | Reconciliază XML-ul, logul și recipisa Quick cu planul de impact. Păstrează cele două revizii și un rezultat conservator dacă baza lipsește. |
+| 3 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Păstrează dovezile native și de semnare pentru SHA-ul candidatului și verifică ZIP-ul de execuție din catalogul publicat. |
 | 4 | **P1 · Bifa Automat și ritmul delegării** · [criteriile turei](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | JVM verifică alegerea unică și anularea deciziei programate. Rămân de confirmat pe APK ritmul unui cadru per mutare, cadrul actorului și anularea la navigare. |
 | 5 | **P1 · Pornirea aplicației de referință** · [registrul regulilor](ATF_Rentz.md) | 74 (31+28+9+6) | Investigația ecranului WebView negru încă cere cauză și probă reproductibilă de pornire funcțională. |
 | 6 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Baza locală există; rămân importul/sincronizarea profilului, proveniența, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă a catalogului. |

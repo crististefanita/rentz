@@ -1,26 +1,71 @@
+[CmdletBinding(DefaultParameterSetName = 'Release')]
 param(
     [Parameter(Mandatory)][string]$Question,
-    [Parameter(Mandatory)][string]$ComponentRun,
+    [Parameter(Mandatory, ParameterSetName = 'Release')][string]$ComponentRun,
     [Parameter(Mandatory)][string]$RunRoot,
+    [Parameter(ParameterSetName = 'Release')]
     [string]$DocumentationRun='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$BuildRun='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$NativeUiRun='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$UiBuildRun='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$PublicationEvidence='',
+    [Parameter(ParameterSetName = 'Release')]
     [switch]$RestrictedPublication,
+    [Parameter(ParameterSetName = 'Release')]
     [switch]$ResumeRestrictedPublication,
+    [Parameter(ParameterSetName = 'Release')]
     [switch]$ResumePublicPublication,
+    [Parameter(ParameterSetName = 'Release')]
     [string]$PublicationJournal='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$PublicationChecksum='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$PromotionTestRepository='',
+    [Parameter(ParameterSetName = 'Release')]
     [switch]$RetireSupersededReleases,
+    [Parameter(ParameterSetName = 'Release')]
     [string]$OriginalQualification='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$ReadmeVerification='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$OriginalComponentExtent='',
+    [Parameter(ParameterSetName = 'Release')]
     [string]$OriginalNativeExtent='',
-    [string]$Java='C:\tools\Java21\jdk-21.0.12.1+1\bin\java.exe'
+    [Parameter(ParameterSetName = 'Release')]
+    [string]$Java='C:\tools\Java21\jdk-21.0.12.1+1\bin\java.exe',
+    [Parameter(Mandatory, ParameterSetName = 'QuickEngine')][string]$QuickMavenEvidence,
+    [Parameter(Mandatory, ParameterSetName = 'QuickEngine')][string]$QuickAndroidEvidence,
+    [Parameter(Mandatory, ParameterSetName = 'QuickEngine')][ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
+    [Parameter(Mandatory, ParameterSetName = 'QuickEngine')][ValidatePattern('^[a-f0-9]{40}$')][string]$BaseCommit
 )
 $ErrorActionPreference='Stop'
+if ($PSCmdlet.ParameterSetName -ceq 'QuickEngine') {
+    if ($Question -cne 'gate:quick-engine-review') { throw 'Quick evidence requires gate:quick-engine-review.' }
+    $project = Split-Path -Parent $PSScriptRoot
+    Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+    $QuickMavenEvidence = (Resolve-Path -LiteralPath $QuickMavenEvidence).ProviderPath
+    $QuickAndroidEvidence = (Resolve-Path -LiteralPath $QuickAndroidEvidence).ProviderPath
+    $RunRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RunRoot)
+    foreach ($path in $QuickMavenEvidence, $QuickAndroidEvidence, $RunRoot) {
+        Assert-AtfArtifactPath -Path $path -ProjectRoot $project
+    }
+    if (Test-Path -LiteralPath $RunRoot) { throw 'Use a fresh external Quick RAG run directory.' }
+    $reviewPath = Join-Path $RunRoot 'report/quick-engine-review.json'
+    $inputs = @{
+        MavenEvidence = $QuickMavenEvidence; AndroidEvidence = $QuickAndroidEvidence
+        SourceCommit = $SourceCommit; BaseCommit = $BaseCommit; ReviewFile = $reviewPath
+        EngineRag = $true
+    }
+    & (Join-Path $PSScriptRoot 'review-rentz-quick-evidence.ps1') @inputs
+    Write-Output $reviewPath
+    return
+}
+if ($Question -ceq 'gate:quick-engine-review') { throw 'The Quick RAG review requires both original Quick artifacts and a pinned source pair.' }
+
 function Invoke-RentzAuthenticated([scriptblock]$Operation) {
     $previousToken=$env:GH_TOKEN;$previousPrompt=$env:GIT_TERMINAL_PROMPT;$previousInteractive=$env:GCM_INTERACTIVE
     try{

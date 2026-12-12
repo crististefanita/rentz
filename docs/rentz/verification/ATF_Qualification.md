@@ -148,6 +148,47 @@ Jobul consultativ descarcă ambele artefacte Quick originale și recalculează i
 Workflow-ul EN/RO păstrează `verdict.json`, `diagnostics.txt` și `exit-code.txt` în același artefact de verificare a edițiilor. Verdictul conține SHA-urile edițiilor verificate.
 
 
+<a id="quick-engine-rag-review"></a>
+
+### Folosește dovezile Quick în RAG pentru un test de motor
+
+Folosește artefactele Maven și Gradle originale din [aceeași rulare Quick](#quick-jvm-impact). Pilotul admite un singur test Java adăugat, modificat sau mutat în motor, cu o bază Git verificată și un plan Gradle limitat la motor.
+
+```mermaid
+flowchart LR
+    accTitle: Revizia RAG consultativă a unei schimbări în testele motorului
+    accDescr: Perechea de revizii identifică testul schimbat. Pilotul confruntă ambele artefacte Quick, apoi păstrează originalele și recipisa consultativă.
+    DIFF["Bază + SHA testat"] -->|selectează| SCOPE{"O singură suită de motor?"}
+    QUICK["Maven + Gradle originale"] -->|furnizează XML și loguri| CHECK["Confruntă recipisele"]
+    SCOPE -->|admite| CHECK
+    SCOPE -->|respinge| HOLD["Necesită revizuire"]
+    CHECK -->|coincid| BUNDLE["Dosar consultativ"]
+    CHECK -->|diferă| HOLD
+```
+
+<details>
+<summary><strong>Legendă — Arie, verdict și originale</strong></summary>
+
+- **Arie.** Baza trebuie să fie strămoș Git. Revizia confruntă politica de impact și lista de selectori Maven cu arborele Git testat.
+- **Dovadă.** Fiecare runner trebuie să conțină XML-ul original al suitei schimbate. Planul Gradle selectează `:game-core:test` și consemnează zero cazuri ale aplicației.
+- **Rezultat.** `report/quick-engine-review.json` leagă perechea de revizii, selecția, aria și amprentele recipiselor originale. `report/originals/` păstrează XML-urile, logurile și recipisele.
+- **Autoritate.** Revizia citește rezultatele existente și întoarce `RECEIPTS_MATCHED` sau `NEEDS_REVIEW`. Calificarea APK trece prin regresia completă și porțile de livrare.
+
+</details>
+
+<details>
+<summary><strong>Confruntă o rulare Quick din rădăcina de date înregistrată</strong></summary>
+
+Folosește SHA-ul testat și baza din recipisa Gradle. Setează `$maven` și `$gradle` la artefactele originale extrase, iar `$reviewRun` la un director nou din rădăcina de date înregistrată.
+
+```powershell
+.\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
+```
+
+</details>
+
+[Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Confruntarea dovezilor](../../../scripts/review-rentz-quick-evidence.ps1)
+
 ## Reproducerea sursei atestate
 
 [Atributele Git](../../../.gitattributes) dezactivează conversia text pentru intrările din repository. Același tag livrează aceiași octeți indiferent de `core.autocrlf`. Manifestul `source-identity.json` și porțile RAG confruntă fișierele efective prin SHA-256. [Proba cu două worktree-uri](../../../atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java)

@@ -82,7 +82,7 @@ Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru of
 - Rulare manuală. Indică SHA-ul sursei testate și un strămoș verificabil.
 - Intrările Android includ sursa aplicației și a nucleului, fișierele Gradle și de dependențe, plus lansatorul și workflow-ul Quick. Schimbările Markdown sunt editoriale.
 
-La închiderea catalogului, folosiți ca bază sursa calificată pentru release și ca sursă testată commitul catalogului publicat. Păstrați împreună logurile joburilor și ZIP-urile artefactelor. Comparați amprentele ZIP, inventarul recipisei și marcajele commitului și execuției din XML. [Rularea verificată pe catalog](../../feedback/ATF_Release_RAG.md#test-execution-audit)
+La închiderea catalogului, folosiți ca bază sursa calificată pentru release și ca sursă testată commitul catalogului publicat. Păstrați împreună logurile joburilor și ZIP-urile artefactelor. Comparați amprentele ZIP, inventarul recipisei și marcajele commitului și execuției din XML. [Dovezile Quick și citirea recipiselor](ATF_Qualification.md#quick-jvm-impact)
 
 ```mermaid
 flowchart LR

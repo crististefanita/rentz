@@ -146,7 +146,7 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 - Diagnosticul scrie `release-rag-failure-extent.html` alături de raportul JSON. Extent leagă verdictul de hash-urile receipt-ului și raportului de componentă originale.
 - Buildul folosește numai sursa fixată din receipt-ul regresiei. [Criteriile RAG rămase](../../feedback/ATF_Release_RAG.md)
 
-- Fazele RAG recitesc recipise și Extent legate de sursă. Asamblarea APK-ului apelează separat Gradle, inclusiv cele două taskuri JVM și exportul dovezilor UI când este cerut. [Rerulări măsurate și criterii de reutilizare](../../feedback/ATF_Release_RAG.md#test-execution-audit)
+- Fazele RAG recitesc recipise și rapoarte Extent legate de sursă. La împachetare, Gradle admite un rezultat original numai când intrările și dovezile coincid. [Admiterea Gradle](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
 - **Cache concurent:** folosiți `-MavenRepository <cache-dedicat>` la calificare când alte procese pot încărca aceleași JAR-uri; calea rămâne în `infrastructure/cache`. Nu opriți procesele altui proprietar și nu transformați eroarea de înlocuire într-un rezultat verde.
 - **Izolare.** Staging-ul rămâne în afara sursei. Git păstrează cataloagele edițiilor curentă și precedentă cu manifestele și fișierele Extent verificate. `candidate` rămâne separat până trec descărcările. `local-catalog` verifică APK-ul curent și checksum-ul din `distribution/incoming/<versiune>` și rapoartele păstrate după manifest.
