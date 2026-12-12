@@ -79,16 +79,57 @@ Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven,
 <a id="quick-jvm-impact"></a>
 ### Impactul Quick JVM și dovezile
 
-[Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) de pe GitHub rulează selecția Maven fixată. Sarcina Gradle compară același candidat cu un strămoș Git verificat și consemnează fiecare cale afectată. [Selectorul de impact](../../../scripts/RentzAndroidQuickPlan.psm1)
+[Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) fixează același commit pentru ambele joburi. Maven rulează selecția declarată `quick`, iar Gradle folosește [selectorul de impact](../../../scripts/RentzAndroidQuickPlan.psm1) pentru a alege suita care trebuie rulată.
 
-| Schimbare | Sarcină Gradle | Dovezi originale |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Traseele Quick CI și dovezile lor
+    accDescr: Rularea pornește de la un commit fixat. Maven execută Quick, iar Gradle alege motorul, aplicația, ambele suite sau doar recipisa. Fiecare job publică propria arhivă de dovezi.
+    SHA["Commit SHA"]
+    MAVEN["Maven · quick"]
+    IMPACT{"Impact Gradle"}
+    CORE["Motor JVM"]
+    APP["Aplicație JVM + JaCoCo"]
+    BOTH["Motor + aplicație"]
+    SKIP["SKIPPED"]
+    MZIP["ZIP Maven"]
+    GZIP["ZIP Gradle"]
+    SHA -->|fixează| MAVEN
+    SHA -->|identifică| IMPACT
+    MAVEN -->|publică| MZIP
+    IMPACT -->|alege testele| CORE
+    IMPACT -->|cere aplicația| APP
+    IMPACT -->|rulează ambele| BOTH
+    IMPACT -->|omite rularea| SKIP
+    CORE -->|păstrează XML| GZIP
+    APP -->|păstrează JaCoCo| GZIP
+    BOTH -->|arhivează| GZIP
+    SKIP -->|notează decizia| GZIP
+```
+
+<details>
+<summary><strong>Legendă — Traseele Gradle și fișierele originale</strong></summary>
+
+- La redenumire, fiecare cale este verificată după setul ei de surse.
+- JaCoCo din arhiva Gradle măsoară clasele aplicației. Fișierele motorului conțin rezultatele originale JVM.
+
+| Schimbare | Sarcină Gradle | Originale alături de `result.json` |
 | --- | --- | --- |
-| Test sau fixture al motorului | `:game-core:test` | `engine-junit/` și `gradle.log` |
-| Aplicație, motor de producție, intrări de build sau bază indisponibilă | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` și `coverage/` |
+| Doar teste ale motorului sau fixture-urile lor | `:game-core:test` | `engine-junit/` și `gradle.log` |
+| Aplicație, motor de producție, intrări de build sau bază Git neverificabilă | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` și `coverage/` |
 | Teste ale motorului și intrări ale aplicației | Ambele sarcini în aceeași invocare | Ambele dosare XML, un log și acoperirea aplicației |
-| Doar documentație sau căi fără impact | `SKIPPED` | `result.json` |
+| Nicio cale afectată, cu bază Git verificată | `SKIPPED` | Recipisa consemnează decizia și zero teste |
 
-Recipisa Gradle identifică sursa, baza, sarcinile și numărul de teste pe modul. Inventarul include SHA-256 pentru fiecare original. Calificarea release-ului folosește [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1).
+</details>
+
+**Citirea recipiselor**
+
+1. **Deschide arhivele.** `rentz-jvm-evidence` conține XML-urile Maven și `maven.log`. `rentz-android-jvm-evidence` conține decizia Gradle și originalele ei.
+2. **Confruntă revizia și selecția.** Compară `sourceCommit` și `sourceTree`. Citește `baseCommit`, `affectedPaths`, `gradleTasks` și `testCounts` din recipisa Gradle.
+3. **Verifică rularea.** Confruntă numărul de cazuri din XML și verdictul din log cu recipisele. Compară fiecare fișier din `files` cu SHA-256 din inventar.
+
+Calificarea APK folosește [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1). [Pilotul LangGraph](#langgraph-evidence-review) citește dovezile semnate după trecerea porții RAG `release-build`.
 
 ## Reproducerea sursei atestate
 

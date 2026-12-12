@@ -44,7 +44,7 @@ U înseamnă unitar, C componentă, I integrare, iar E2E desemnează parcursul c
 | **A** · [Android](../adapters/ATF_Android.md) | Identitatea APK-ului, recipisa rulării pe dispozitiv, capturile originale și comparațiile. |
 | **B** · [Browser](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Identitatea buildului sau a paginii, observațiile și capturile originale din parcursul în browser. |
 
-Taskurile Gradle sunt `:game-core:test` pentru motor și `:app:testDebugUnitTest` pentru aplicație.
+Taskurile Gradle sunt `:game-core:test` pentru motor și `:app:testDebugUnitTest` pentru aplicație. [Impactul și recipisele Quick CI](ATF_Qualification.md#quick-jvm-impact)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
