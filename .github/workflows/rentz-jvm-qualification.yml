@@ -38,11 +38,19 @@ jobs:
           .\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $env:QUALIFICATION_ROOT -SourceCommit $env:REQUESTED_SOURCE
       - name: Retain the native reports and execution receipt
         if: always()
+        id: evidence
         uses: actions/upload-artifact@v4
         with:
           name: rentz-jvm-evidence
           path: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}\evidence
           if-no-files-found: error
+      - name: Summarize JVM evidence
+        if: always() && steps.evidence.outcome == 'success'
+        shell: pwsh
+        env:
+          QUALIFICATION_ROOT: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
+          EVIDENCE_URL: ${{ steps.evidence.outputs.artifact-url }}
+        run: .\scripts\write-rentz-quick-summary.ps1 -RunRoot $env:QUALIFICATION_ROOT -ArtifactUrl $env:EVIDENCE_URL
 
   android-components:
     runs-on: windows-latest
@@ -68,8 +76,16 @@ jobs:
           .\scripts\run-rentz-android-quick.ps1 -RunRoot $env:ANDROID_RUN_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
       - name: Retain the Android decision or component evidence
         if: always()
+        id: evidence
         uses: actions/upload-artifact@v4
         with:
           name: rentz-android-jvm-evidence
           path: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}\evidence
           if-no-files-found: error
+      - name: Summarize Android evidence
+        if: always() && steps.evidence.outcome == 'success'
+        shell: pwsh
+        env:
+          ANDROID_RUN_ROOT: C:\rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
+          EVIDENCE_URL: ${{ steps.evidence.outputs.artifact-url }}
+        run: .\scripts\write-rentz-quick-summary.ps1 -RunRoot $env:ANDROID_RUN_ROOT -ArtifactUrl $env:EVIDENCE_URL
