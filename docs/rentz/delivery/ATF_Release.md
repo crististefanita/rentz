@@ -197,6 +197,8 @@ flowchart LR
 | Runner and environment | Windows runner labelled `rentz-release`, with the existing Java, Maven, SDK, caches, Android reservation and DPAPI signing identity. Configure the `rentz-release` environment in the caller repository. |
 | Source | `RENTZ_RELEASE_SOURCE_ROOT` holds the absolute path of the clean, registered candidate worktree. The SHA and staged catalog version must match the request. |
 
+Provision `C:\work\whist_back` for the shared Android reservation before running qualification. The native runner opens `android-ui-lease.json` there. If acquisition reports a different owner, wait for that owner to release the device.
+
 In the private caller, replace the three placeholders with the reviewed workflow SHA, candidate SHA and staged version. The signing host belongs to the private caller. [Runner isolation](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Reusable workflow runner access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 
 ```yaml
@@ -224,7 +226,7 @@ Read `evidence/result.json` for the verdict, last stage and SHA-256 inventory.
 
 | Verdict | Next step |
 | --- | --- |
-| `BLOCKED` | Follow `stage` and `failure` to the original diagnostics. |
+| `BLOCKED` | Follow `stage` and `failure` to the original diagnostics. For `INFRA-UNREGISTERED-SCRIPT`, reconcile the named producers with the [infrastructure registry](../../../config/infrastructure-workspaces.json) before starting a fresh run. |
 | `READY_FOR_MAIN_PROMOTION_REVIEW` | Review the signed candidate and its [execution ZIP](#execution-proof-catalog). |
 
 ### Follow the evidence before promotion
@@ -233,7 +235,7 @@ Read `evidence/result.json` for the verdict, last stage and SHA-256 inventory.
 | --- | --- | --- |
 | Maven and Android JVM receipts | The declared regression ran against the pinned source. A skipped Android JVM after Maven failed leaves the aggregate blocked. | Compare the suite inventory and the original XML or Extent against the source manifest. [Offline qualification](../verification/ATF_Qualification.md) |
 | The native receipt and Extent from the UI sanity APK | The selected hands, resume and geometry ran in the named test variant and display profile. | Match the UI build qualification and restoration receipt to the same candidate and run. [Android acceptance](../adapters/ATF_Android.md) |
-| The signed distribution APK | The qualified candidate produced the specified bytes. | Follow the tag and release entry to the complete download, then compare size, hash, and signing identity. |
+| The signed distribution APK and installed smoke receipt | The qualified build, the installed APK and the exported APK have the same digest. | Compare the APK, the `.sha256` file and `evidence/smoke/result.json`. Verify the signer before promotion. Check the public copy in the [publication closeout](#release-publication-download). |
 
 ## Preserve the Android session
 
