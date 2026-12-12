@@ -727,7 +727,7 @@ Case 'Public closeout requires both original Extent blobs and their catalog link
     [IO.File]::WriteAllText($index,$links)
     $manifest.qualification.Remove('catalogReports')
     Json $manifestPath $manifest
-    Require-CatalogRejection (Save-CatalogFixture 'Omit report declarations') 'Both catalog Extent reports must be declared on main_RO.'
+    Require-CatalogRejection (Save-CatalogFixture 'Omit report declarations') 'The catalog report declarations are incomplete on main_RO.'
     $manifest.qualification.catalogReports = @{componentExtent=$componentEntry.path;nativeExtent=$nativeEntry.path}
     Json $manifestPath $manifest
     [IO.File]::WriteAllText($native,$nativePrefix + 'native fail</html>')
