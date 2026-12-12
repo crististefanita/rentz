@@ -44,7 +44,7 @@ U means unit, C component, I integration and E2E end to end. An em dash marks a 
 | **A** · [Android](../adapters/ATF_Android.md) | APK identity, device execution receipt, original captures and comparisons. |
 | **B** · [Browser](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) | Build or page identity, observations and original captures from the browser journey. |
 
-Gradle tasks are `:game-core:test` for the engine and `:app:testDebugUnitTest` for the app.
+Gradle tasks are `:game-core:test` for the engine and `:app:testDebugUnitTest` for the app. [Quick CI impact and receipts](ATF_Qualification.md#quick-jvm-impact)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%

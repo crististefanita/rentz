@@ -83,16 +83,57 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 <a id="quick-jvm-impact"></a>
 ### Quick JVM impact and evidence
 
-Hosted [Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) runs the pinned Maven selection. The Gradle job compares the same candidate with a verified Git ancestor and records each affected path. [Impact selector](../../../scripts/RentzAndroidQuickPlan.psm1)
+[Quick CI](../../../.github/workflows/rentz-jvm-qualification.yml) pins both jobs to the same commit. Maven runs the declared `quick` selection, and Gradle uses the [impact selector](../../../scripts/RentzAndroidQuickPlan.psm1) to choose which suite needs to run.
 
-| Change | Gradle task | Original evidence |
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
+flowchart LR
+    accTitle: Quick CI test routes and evidence
+    accDescr: Every run starts with a pinned commit. Maven runs Quick, while Gradle selects engine, application, both or receipt only. Each job uploads its own evidence archive.
+    SHA["Commit SHA"]
+    MAVEN["Maven · quick"]
+    IMPACT{"Gradle impact"}
+    CORE["Engine JVM"]
+    APP["App JVM + JaCoCo"]
+    BOTH["Engine + app"]
+    SKIP["SKIPPED"]
+    MZIP["Maven ZIP"]
+    GZIP["Gradle ZIP"]
+    SHA -->|pins| MAVEN
+    SHA -->|identifies| IMPACT
+    MAVEN -->|uploads| MZIP
+    IMPACT -->|runs engine tests| CORE
+    IMPACT -->|requires app| APP
+    IMPACT -->|runs both| BOTH
+    IMPACT -->|skips execution| SKIP
+    CORE -->|keeps XML| GZIP
+    APP -->|keeps coverage| GZIP
+    BOTH -->|keeps both suites| GZIP
+    SKIP -->|records decision| GZIP
+```
+
+<details>
+<summary><strong>Legend — Gradle routes and original files</strong></summary>
+
+- Each side of a rename is checked against its own source set.
+- JaCoCo in the Gradle ZIP measures the application classes. The engine ZIP entries record the original JVM results.
+
+| Change | Gradle task | Originals alongside `result.json` |
 | --- | --- | --- |
-| Engine test source or fixture | `:game-core:test` | `engine-junit/` and `gradle.log` |
-| App, engine production, build inputs or an unavailable base | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` and `coverage/` |
-| Both engine tests and app inputs | Both tasks in one invocation | Both XML folders, one log and app coverage |
-| Only documentation or unrelated paths | `SKIPPED` | `result.json` |
+| Engine tests or their fixtures only | `:game-core:test` | `engine-junit/` and `gradle.log` |
+| App, engine production, build inputs or an unavailable Git ancestor | `:app:rentzAndroidJvmCoverage` | `junit/`, `gradle.log` and `coverage/` |
+| Engine tests and app inputs | Both tasks in one invocation | Both XML folders, one log and app coverage |
+| No affected paths with a verified Git ancestor | `SKIPPED` | The receipt records the decision and zero tests |
 
-The Gradle receipt identifies the source, base, tasks and test counts by module. Its inventory includes SHA-256 for each original. Release qualification uses the separate [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1).
+</details>
+
+**Read the receipts**
+
+1. **Open the archives.** `rentz-jvm-evidence` contains Maven XML and `maven.log`. `rentz-android-jvm-evidence` contains the Gradle decision and its originals.
+2. **Match the revision and selection.** Compare `sourceCommit` and `sourceTree`. Read `baseCommit`, `affectedPaths`, `gradleTasks` and `testCounts` in the Gradle receipt.
+3. **Check the run.** Match the XML counts and log verdicts to the receipts. Compare each file listed in `files` with its SHA-256.
+
+APK qualification uses the separate [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1). The [LangGraph pilot](#langgraph-evidence-review) reads signed evidence after the RAG `release-build` gate passes.
 
 <a id="reproducerea-sursei-atestate"></a>
 

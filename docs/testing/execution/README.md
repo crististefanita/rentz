@@ -11,6 +11,7 @@ Choose the guide that owns your test, run or evidence. The [verification index](
 | Which test level and runner cover the change? | [Module × test level](../../rentz/verification/ATF_TestMatrix.md#module-level-matrix) | The runner and evidence expected for each layer. |
 | How do I select and run a focused check? | [Testing guide](../../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) · [Executable cases](../../rentz/verification/ATF_ExecutableTests.md) | Selectors, assertions and the receipt for the cases that ran. |
 | Which proof covers the platform behavior? | [Android acceptance](../../rentz/adapters/ATF_Android.md) · [Local Web verification](../../../atf-ui-browser/README.md#compilare-și-verificări-locale) | Device checks and browser runs for the affected behavior. |
+| What did Quick CI run on GitHub? | [Quick JVM routes and evidence](../../rentz/verification/ATF_Qualification.md#quick-jvm-impact) | The Gradle decision, Maven and Gradle archives, and receipt checks. |
 | What qualifies an offline collection? | [Consumer qualification](../../rentz/verification/ATF_Qualification.md#colecții-și-populații) | The declared population, frozen inputs and original results to compare. |
 | How do I resume after an interruption? | [Qualification recovery](../../rentz/verification/ATF_Qualification.md#recovering-qualification) | How to retain the partial run and resume from the right evidence. |
 
