@@ -176,6 +176,33 @@ Run the second command from the editorial worktree. Use the same artifact store 
 - A failed original run or an executable change blocks composition. Archives that predate per-suite receipts retain their historical scope. A new qualification runs its collection on the pinned source.
 - This evidence covers equivalent offline inputs and documentation governance. APK, native Android and promotion each require their exact-commit gate. [Release process](../delivery/ATF_Release.md)
 
+<a id="engine-editorial-reuse"></a>
+
+### Reuse the engine JVM collection after an editorial diff
+
+The [engine launcher](../../../scripts/run-rentz-engine-evidence.ps1) runs `:game-core:test` from the pinned Git snapshot. Supply an original receipt and its SHA-256 to request reuse across a documentation revision.
+
+| Gate | Decision |
+| --- | --- |
+| Source | The previous source is an ancestor, the diff changes only Markdown under `docs/` and the Android project tree agrees. |
+| Evidence | The previous run actually executed the task. Its receipt, Gradle seal, task record, log and all XML must match their digests. |
+| Gradle | Gradle compares effective inputs, including classes, resources, dependencies and the toolchain. Matching inputs preserve the original XML. A mismatch runs the task. |
+
+~~~powershell
+./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $base -RunRoot $original -Offline
+$receipt = Join-Path $original 'engine-qualification.json'
+$digest = (Get-FileHash -LiteralPath $receipt).Hash.ToLowerInvariant()
+./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $head -RunRoot $review `
+  -PreviousRun $original -PreviousReceiptSha256 $digest -Offline
+~~~
+
+- **Storage.** Keep both run directories under the registered data root.
+- **Receipt.** Read the two commits, changed paths, decision and timings for snapshot, admission, Gradle and sealing.
+- **Originals.** The current log reports the task verdict. For reuse, `previous/` retains the verified original log, receipt and XML.
+
+The receipt qualifies the engine JVM population. APK release promotion still requires the [full regression and native gates](../delivery/ATF_Release.md).
+
+
 <a id="legăturile-manifestelor-către-teste"></a>
 
 ## Bind manifests to tests

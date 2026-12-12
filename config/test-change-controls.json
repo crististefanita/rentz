@@ -45,12 +45,12 @@
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
-      "reason": "Register APK orchestration and the Android Quick selector alongside the existing Gradle evidence inputs.",
-      "criterion": "All producer inputs are registered. Signed packaging still admits only verified same-candidate Gradle task evidence.",
-      "proof": "Infrastructure policy check, isolated APK orchestration, original Gradle XML and signed-build RAG evidence.",
+      "reason": "Register the engine JVM evidence launcher with the Android producers.",
+      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope.",
+      "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "0f76b339ab531e04e39ab0b368702c90f2718fab9b770046119e543a9e157f36"
+      "sha256": "15642747211efac1120774e4215fdd8860023bda55b9b1983d8df64521a14254"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz engine test governance",
-      "reason": "Apply the protected-byte review to the APK workflow and qualification launcher.",
+      "reason": "Protect APK workflow, qualification and editorial engine evidence inputs.",
       "criterion": "The exact workflow and script paths require current controls and reviewed SHA-256 values.",
-      "proof": "TestChangeGovernanceTest against the actual candidate and release orchestration fixtures.",
+      "proof": "Actual Git comparison in TestChangeGovernanceTest and pinned launcher verification.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "6a62a47020a5bb202905ce0fb7de567a73888ae3e9be069b0286dc7dd3f1a07f"
+      "sha256": "9d442db769c426e7d1154470f319b613ba94f241da5c92afe2865dbd94e099d7"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1219,6 +1219,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "ed7f5166e1dbe58771d5cd81018d12fb08844342e916eaba5b65a6e263e9d18e"
+    },
+    {
+      "path": "scripts/run-rentz-engine-evidence.ps1",
+      "owner": "Rentz Android release evidence",
+      "reason": "Prove the reuse boundary for the isolated game-core JVM task across editorial revisions.",
+      "criterion": "Verify a pinned original and the effective Gradle inputs. A changed input or original requires a new execution.",
+      "proof": "Offline Gradle baseline, pinned editorial reuse, changed engine resource and tampered original XML controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "37b8bc19e2b21ed24d3a7a90afb88e10e6fd50002601e2bc5d48f1ea41435f20"
     }
   ]
 }
