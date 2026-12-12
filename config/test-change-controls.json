@@ -229,8 +229,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "bf47962d9eb568ac49386bbc707a76837cda574e6789c383872ca99427454ce2",
-      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic. A named disclosure passes; visible commands, open attributes, generic summaries and missing closing tags fail."
+      "sha256": "f1505cf3a1605cb3289dbb46d32b4eb683f33b1d07b2bb15d5b6c5c271e559b0",
+      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic. A named disclosure passes; visible commands, open attributes, generic summaries and missing closing tags fail. Run the same command-disclosure rule on the release and qualification guides."
     },
     {
       "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
@@ -555,12 +555,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
       "reason": "Apply the Rentz left-to-right state diagram policy using the pinned Governance Kit Markdown and Mermaid projections. Reuse the pinned Governance Kit to check closed command disclosures in governance guides.",
-      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive. Runnable shell examples require a meaningful summary and a balanced, closed disclosure.",
+      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive. Runnable shell examples require a meaningful summary and a balanced, closed disclosure. Run the same command-disclosure rule on the release and qualification guides.",
       "proof": "DocumentationDiagramGovernanceTest and DocumentationControlsTest. DocumentationStyleGovernanceTest and DocumentationControlsTest command fixtures.",
       "owner": "Rentz executable documentation",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "ee916e3728475051ce4b5d4215902148cf5df76b47b43f03130420fb94d8c193"
+      "sha256": "405af4f56eb585468b6389091d158c781aa43312924aad038de7fbe364f3d4bd"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",

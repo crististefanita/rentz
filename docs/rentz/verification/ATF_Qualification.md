@@ -67,9 +67,14 @@ The [PowerShell selector](../../../scripts/TestCollections.psm1) reads the [coll
 | `infrastructure` | Adoption, sources, documentation and publishing adapter. <br> Selected Maven gates and PowerShell controls. |
 | `android-jvm` | Coordination, codec and persistence without a device. <br> Binary bootstrap and application Gradle tests. APK assembly has a separate gate. |
 
+<details>
+<summary><strong>Run the regression collection</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression
 ```
+
+</details>
 
 Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches. [Infrastructure](../delivery/ATF_Infrastructure.md) allocates staging and external output paths. The [Android JVM launcher](../../../scripts/test-rentz-android-jvm.ps1) receives the frozen source.
 
@@ -155,10 +160,15 @@ The EN/RO workflow retains `verdict.json`, `diagnostics.txt` and `exit-code.txt`
 
 For a tag that predates this policy, start with the original manifest and verify the receipt hash. Create two isolated worktrees from the tag.
 
+<details>
+<summary><strong>Compare checkout settings against the release tag</strong></summary>
+
 ```powershell
 git -c core.autocrlf=false worktree add --detach $rawWorktree $tag
 git -c core.autocrlf=true worktree add --detach $convertedWorktree $tag
 ```
+
+</details>
 
 - For each path, use the copy whose hash matches the manifest. Recheck the entire inventory in the verification worktree.
 - If neither copy matches, use the original snapshot. Keep qualification open while an exact copy is unavailable. The tag and original evidence remain authoritative.
@@ -169,10 +179,15 @@ git -c core.autocrlf=true worktree add --detach $convertedWorktree $tag
 
 Keep the clean checkout and `regression` run that produced the original evidence. Run `infrastructure` on the editorial commit in a second registered worktree. The composer requires the documentation controls and verifies each receipt against its own source.
 
+<details>
+<summary><strong>Verify the editorial reconciliation</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection infrastructure -SourceRoot $candidate -RunRoot $documentationRun
 .\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
 ```
+
+</details>
 
 Run the second command from the editorial worktree. Use the same artifact store and separate run directories.
 
@@ -200,6 +215,9 @@ The [engine launcher](../../../scripts/run-rentz-engine-evidence.ps1) runs `:gam
 | Evidence | The previous run actually executed the task. Its receipt, Gradle seal, task record, log and all XML must match their digests. |
 | Gradle | Gradle compares effective inputs, including classes, resources, dependencies and the toolchain. Matching inputs preserve the original XML. A mismatch runs the task. |
 
+<details>
+<summary><strong>Verify reuse of the original engine JVM evidence</strong></summary>
+
 ~~~powershell
 ./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $base -RunRoot $original -Offline
 $receipt = Join-Path $original 'engine-qualification.json'
@@ -207,6 +225,8 @@ $digest = (Get-FileHash -LiteralPath $receipt).Hash.ToLowerInvariant()
 ./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $head -RunRoot $review `
   -PreviousRun $original -PreviousReceiptSha256 $digest -Offline
 ~~~
+
+</details>
 
 - **Storage.** Keep both run directories under the registered data root.
 - **Receipt.** Read the two commits, changed paths, decision and timings for snapshot, admission, Gradle and sealing.
@@ -386,6 +406,9 @@ flowchart LR
 
 Set `$attempt` to the external qualification directory containing `rag-signed`, `signed` and the producer runs. Run these commands from the repository root.
 
+<details>
+<summary><strong>Run the LangGraph evidence review pilot</strong></summary>
+
 ```powershell
 $pilot = 'atf-tests/tools/langgraph-evidence'
 npm ci --prefix $pilot --ignore-scripts
@@ -395,6 +418,8 @@ $first = Join-Path $attempt 'gradle-review.json'
 node "$pilot/pilot.mjs" $rag $signed $first
 node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
 ```
+
+</details>
 
 The checkpoint records the prior checkpoint SHA-256 on replay. The scripts use Node.js 20 or later and the locked dependency tree.
 

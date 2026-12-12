@@ -89,6 +89,9 @@ Signed packaging compares the effective task inputs with the original executions
 
 Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK and prepared caches. The variables below identify registered worktrees and external run directories.
 
+<details>
+<summary><strong>Run regression and prepare native UI evidence</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
 .\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
@@ -96,12 +99,19 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 .\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
+</details>
+
 After `readyForProductBuild=true`, use the provisioned signing identity to build the product. The builder receives both acceptance dossiers and recalculates the verdict against the qualified source before Android staging and signing.
+
+<details>
+<summary><strong>Build and qualify the signed APK</strong></summary>
 
 ```powershell
 .\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
 .\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
+
+</details>
 
 Read `report/release-rag-report.json` in the fresh RAG output directory. Review the fields that open the next stage.
 
@@ -200,9 +210,14 @@ jobs:
 
 For a local run, use PowerShell in the same registered candidate worktree. Set `$run` to a fresh directory under the registered data root.
 
+<details>
+<summary><strong>Run APK qualification locally</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
 ```
+
+</details>
 
 Read `evidence/result.json` for the stage and the SHA-256 inventory. `READY_FOR_MAIN_PROMOTION_REVIEW` makes the package available for review. `BLOCKED` records the failure stage and the full runner directory holds the original diagnostics.
 
@@ -287,6 +302,9 @@ flowchart LR
 
 - **Two evidence sources.** Current regression qualifies the retirement tools. Original qualification pins product version, commit, APK and both original reports. Each retains its original source.
 
+<details>
+<summary><strong>Qualify retirement of superseded editions</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
@@ -294,6 +312,8 @@ flowchart LR
   -PublicationEvidence $originalDownloads `
   -OriginalComponentExtent $componentExtent -OriginalNativeExtent $nativeExtent
 ```
+
+</details>
 
 - **Inputs.** Variables point to original external evidence in the ATF inventory. README verification rereads both Extent reports and declares eligibility.
 - **Outputs.** The command produces `release-retirement.json`, `release-retirement-extent.html`, fresh downloads and archived metadata.
@@ -365,10 +385,15 @@ stateDiagram-v2
 
 Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest and `$apk` to the downloaded APK. Set `$originals` to the evidence root declared by the release and `$dossier` to a new directory outside the checkout.
 
+<details>
+<summary><strong>Build and verify the portable dossier</strong></summary>
+
 ~~~powershell
 .\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
+
+</details>
 
 | Outcome | Meaning |
 | --- | --- |
@@ -485,11 +510,16 @@ For direct eligibility verification, supply the original files with `-ComponentE
 
 From the qualified checkout, use Git credentials for the tag and the [GitHub Releases API](https://docs.github.com/en/rest/releases/releases). The launcher uses `GH_TOKEN`, `GITHUB_TOKEN` or the existing Git credential in process memory. Retain the same journal under `.imp` across attempts and use a new directory for each RAG run.
 
+<details>
+<summary><strong>Resume publication using the original journal</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
+
+</details>
 
 The journal pins the attempt identity, and remote inventory determines the current state. After an interruption, reread the remote state before another write.
 
@@ -564,11 +594,16 @@ Before conditional recovery, confirm the prior owner has stopped and reconcile t
 2. Delete the reference conditionally against that confirmed SHA.
 3. Resume version verification from the operator's own journal.
 
+<details>
+<summary><strong>Release the reservation for the confirmed SHA</strong></summary>
+
 ```powershell
 $ref = 'refs/tags/atf-rentz-promotion-lock'
 git ls-remote --refs $channel $ref
 git push "--force-with-lease=${ref}:$ownerSha" $channel ":${ref}"
 ```
+
+</details>
 
 `$channel` is the Git URL of the distribution channel. `$ownerSha` is the confirmed SHA of the completed operation. [Git reference update condition](https://git-scm.com/docs/git-push) · [Coordination checks](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePromotionCoordinationTest.java)
 
@@ -584,10 +619,15 @@ Use an empty private test repository with no releases and three distinct GitHub 
 | `RENTZ_PROMOTION_WRITER_B` | Second read/write account |
 | `RENTZ_PROMOTION_READER` | Read-only account |
 
+<details>
+<summary><strong>Qualify permissions in the test repository</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
+
+</details>
 
 - **Identity.** The API confirms distinct user IDs and one private repository ID. Git uses the credential for the current role, scoped to the test URL.
 - **Rights.** The Git write service rejects the reader and the lease stays free. Writers acquire it in turn. A foreign SHA leaves current ownership intact.
@@ -638,10 +678,15 @@ The production APK and the test APK bind to the same commit, with different pack
 
 After publication, run from the project root with JDK 21 and the descriptor from passing components.
 
+<details>
+<summary><strong>Verify the public APK download</strong></summary>
+
 ```powershell
 $runtime = Get-Content -Raw (Join-Path $componentRun 'native-runtime.json') | ConvertFrom-Json
 & java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path $newExternalDirectory
 ```
+
+</details>
 
 - The process reads its token from `GH_TOKEN` or `GITHUB_TOKEN`. Keep it out of arguments and reports.
 - The entry requires PUBLISHED and a verified current identity. It makes six actual comparisons. Errors produce a FAIL diagnostic without falling back to an older version.
