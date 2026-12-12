@@ -304,11 +304,11 @@ A regression run yields three separate verdicts. A valid Extent report can docum
 flowchart LR
     accTitle: Source identity and the three offline verdicts
     accDescr: Invalid identity blocks all three gates. For admitted evidence, RAG reads the report, Maven verdict and Android JVM receipt separately.
-    RUN["Original evidence"] -->|checks| ID{"Valid identity?"}
-    ID -->|no| BLOCK["Blocked gates"]
-    ID -->|yes| REPORT["Extent evidence"]
-    REPORT -->|reconciles| MAVEN["Maven verdict"]
-    REPORT -->|binds receipt| GRADLE["Android JVM verdict"]
+    RUN["Original evidence"] -->|checks source and report| ID{"Bundle admitted?"}
+    ID -->|invalid bundle| BLOCK["Three blocked gates"]
+    ID -->|admits HTML and XML| REPORT["Extent evidence"]
+    ID -->|evaluates original cases| MAVEN["Maven verdict"]
+    ID -->|checks task receipt| GRADLE["Android JVM verdict"]
 ```
 
 <details>
@@ -372,39 +372,39 @@ flowchart LR
 
 #### LangGraph evidence review pilot
 
-The LangGraph pilot inspects the signed Gradle evidence after the RAG `release-build` gate passes. It records a checkpoint tied to the source commit, APK, signed receipt and Gradle seal. PowerShell selects the tasks and RAG decides qualification.
+The LangGraph pilot reviews the signed Gradle evidence after RAG passes `release-build`. It writes an advisory checkpoint. PowerShell selects the tasks, RAG decides qualification, and the operator reviews promotion.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: LangGraph evidence review pilot
-    accDescr: The pilot binds the signed candidate, checks both tasks and records its verdict. Resume from a retained checkpoint to recheck recovered evidence.
-    RAG["RAG + receipt"]
-    PRIOR["Prior checkpoint"]
-    INSPECT["XML · log · JSON"]
-    VERDICT["Verdict"]
-    CHECKPOINT["Checkpoint"]
-    RAG -->|binds| INSPECT
-    PRIOR -.->|replays| INSPECT
-    INSPECT -->|classifies| VERDICT
-    VERDICT -->|records| CHECKPOINT
+    accDescr: The launcher verifies the candidate binding. LangGraph inspects both tasks and classifies their evidence for an advisory checkpoint. Replaying a checkpoint checks the same binding.
+    RAG["RAG · build · Gradle seal"] -->|checks binding| BIND{"Same candidate?"}
+    PRIOR["Prior checkpoint"] -.->|checks resume| BIND
+    BIND -->|admits| INSPECT["Inspect task evidence"]
+    BIND -->|rejects| ERROR["Input error"]
+    INSPECT -->|observes XML and logs| CLASSIFY["Classify receipts"]
+    INSPECT -.->|rejects unsupported origin| ERROR
+    CLASSIFY -->|records verdict| CHECKPOINT["Advisory checkpoint"]
 ```
 
 <details>
 <summary><strong>Legend — Reading the pilot verdict</strong></summary>
 
-- **Candidate** — The checkpoint ties the signed receipt and its Gradle stamp to the APK and source commit.
+- **Admission.** The launcher binds the APK digest, source commit, signed receipt and Gradle seal before running the graph. Replay requires the same binding and a fresh output.
+- **Evidence.** The graph inspects the two Gradle task decisions, logs and XML. Reused tasks also point to the original producer receipts and XML.
+- **Producer directories.** Keep the originals at the manual dossier’s sealed paths, `regression/android-jvm` and `ui-sanity`. The pilot rejects a reused game-core origin under the Actions runner’s `ui-build` path.
 
 | Verdict | Action |
 | --- | --- |
 | `RECEIPTS_MATCHED` | The recorded task decisions, build log and XML hashes match. Reused tasks also match their original producer evidence. |
 | `WAITING_EVIDENCE` | Use the recorded file names to recover the original bytes. Resume with the prior checkpoint and a fresh output file. |
 | `INVALID_EVIDENCE` | Investigate the changed bytes or receipt. The checkpoint preserves the findings. |
-| Receipt unavailable | Use the launcher recovery above and start the pilot after qualification. |
+| Input error | Missing binding receipts, a different candidate or an unsupported producer path stop the invocation. Recover the qualifying inputs before running the pilot again. |
 
 </details>
 
-Set `$attempt` to the external qualification directory containing `rag-signed`, `signed` and the producer runs. Run these commands from the repository root.
+Use the manual external dossier containing `rag-signed`, `signed` and the original producer runs. From the repository root, set `$attempt` to that dossier.
 
 <details>
 <summary><strong>Run the LangGraph evidence review pilot</strong></summary>

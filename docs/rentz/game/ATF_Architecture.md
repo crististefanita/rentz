@@ -11,19 +11,22 @@ The Java engine is independent of Android, HTML reporting and the original appli
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
 flowchart LR
-    accTitle: Player and oracle inputs
-    accDescr: The player proposes a move from its observation. The engine validates the move and the independent oracle verifies the outcome.
-    OBS["Own view"] -->|feeds| POLICY["Player"]
-    ENGINE["Game state"] -->|supplies| ORACLE["Oracle"]
+    accTitle: From the acting player's observation to an audited transition
+    accDescr: The engine projects a limited view for the policy and applies legal commands. The offline audit compares observations taken before and after the move.
+    ENGINE["Complete match"] -->|projects actor view| OBS["Own hand · public facts"]
+    OBS -->|feeds| POLICY["Player policy"]
+    POLICY -->|proposes card| APPLY["Validate and play"]
+    APPLY -->|records outcome| AFTER["Resulting observation"]
+    OBS -.->|supplies before state| ORACLE["Offline audit"]
+    AFTER -->|supplies after state| ORACLE
 ```
 
 <details>
-<summary><strong>Legend — Player and oracle inputs</strong></summary>
+<summary><strong>Legend — Policy view and independent check</strong></summary>
 
-- The engine owns the complete deal.
-- The policy receives only the acting player's hand and public facts. The oracle can use additional information independently of that policy.
-
-- The score profile configures the engine. A policy proposes a command from its own view and the engine validates it before applying it.
+- **Observation.** `RentzMatch.observe` supplies the actor’s visible hand and public facts. `RentzMatch` owns the complete deal.
+- **Transition.** The policy proposes the card, and the engine owns legality, application and scoring under the selected profile.
+- **Audit.** In the offline arena, `OfflineGameAudit.card` compares the acting player’s observations before and after the selected card. The audit evaluates the transition independently of the policy's recommendation.
 
 </details>
 

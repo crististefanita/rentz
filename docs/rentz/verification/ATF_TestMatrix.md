@@ -80,36 +80,7 @@ Find exact method selectors in the [executable test map](ATF_ExecutableTests.md)
 
 ## LangGraph evidence review pilot
 
-The pilot checks the signed Gradle receipt and its original XML after RAG qualifies the build. Its checkpoint records the candidate and the files that matched, were missing or differed. [Run and resume the pilot](ATF_Qualification.md#langgraph-evidence-review)
-
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6},"sequence":{"mirrorActors":false,"messageMargin":24}}}%%
-stateDiagram-v2
-    direction LR
-    accTitle: Proposed review of matching, missing or different originals
-    accDescr: The proposed review pins the final receipt. It pauses for missing originals, blocks on a digest mismatch and presents verified evidence to the operator.
-    state "Final receipt" as RECEIPT
-    state "Check digests" as CHECK
-    state "Ask for missing original" as WAIT
-    state "Record mismatch" as BLOCK
-    state "Propose a next step" as ADVICE
-    state "Operator decision" as OPERATOR
-    RECEIPT --> CHECK: pins run identity
-    CHECK --> WAIT: original missing
-    WAIT --> CHECK: same run
-    CHECK --> BLOCK: digest differs
-    CHECK --> ADVICE: originals match
-    ADVICE --> OPERATOR: records decision
-```
-
-<details>
-<summary><strong>Legend — From a run to a recommendation</strong></summary>
-
-- **Run.** Start from the commit, collection and run ID.
-- **Evidence.** Record the original files that are present and their digests.
-- **Next step.** The operator can inspect logs, locate originals or consult RAG with matching evidence.
-
-</details>
+After RAG passes the `release-build` gate, the pilot checks executed and reused Gradle evidence and writes an advisory checkpoint. The [qualification guide](ATF_Qualification.md#langgraph-evidence-review) owns the review diagram, verdicts and recovery steps.
 
 <a id="documentation-governance"></a>
 

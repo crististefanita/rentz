@@ -176,7 +176,7 @@ flowchart LR
     REQUEST["Dispatch"] -->|pins| SOURCE["SHA + version"]
     SOURCE -->|starts| RUNNER["Windows runner"]
     RUNNER -->|exports| APK["APK + checksum"]
-    RUNNER -->|retains| EVIDENCE["Original evidence"]
+    RUNNER -->|retains| EVIDENCE["Receipts · Extent · ZIP"]
     APK -->|supplies| REVIEW["Operator review"]
     EVIDENCE -->|supports| REVIEW
 ```
@@ -185,8 +185,9 @@ flowchart LR
 <summary><strong>Legend — Runner, evidence and promotion</strong></summary>
 
 - **Runner.** Regression, isolated APK and three native hands → prebuild RAG and signing → final RAG and installed smoke.
-- **Evidence.** Actions retains the selected XML, logs, receipts, both original Extent reports and the candidate APK checksum. The registered run directory holds the full originals.
+- **Evidence.** The evidence artifact retains selected XML, logs and receipts, both original Extent reports and, on success, the execution ZIP. The signed candidate artifact carries the APK and its checksum.
 - **Promotion.** The signed candidate is available for operator review. [Publication and download](#release-publication-download) has the separate release and catalog steps.
+- **Timing note.** Use `stages[].startMs` and `stages[].elapsedMs` in `evidence/result.json` when diagnosing a slow or interrupted stage. The receipt contains a separate overall `elapsedMs`.
 
 </details>
 
@@ -219,13 +220,12 @@ For a local run, use PowerShell in the same registered candidate worktree. Set `
 
 </details>
 
-The `evidence/result.json` receipt binds the outcome, stage timings and SHA-256 inventory.
+Read `evidence/result.json` for the verdict, last stage and SHA-256 inventory.
 
-| Field | How to read it |
+| Verdict | Next step |
 | --- | --- |
-| `stages` | Stage name, start offset and duration in milliseconds, and status. |
-| `BLOCKED` | The first failed stage and the original diagnostics the runner could collect. |
-| `READY_FOR_MAIN_PROMOTION_REVIEW` | The candidate and the [execution ZIP](#execution-proof-catalog) are ready for review. |
+| `BLOCKED` | Follow `stage` and `failure` to the original diagnostics. |
+| `READY_FOR_MAIN_PROMOTION_REVIEW` | Review the signed candidate and its [execution ZIP](#execution-proof-catalog). |
 
 ### Follow the evidence before promotion
 
@@ -464,30 +464,34 @@ flowchart LR
 
 ### Live checkout closeout
 
+The public catalog, the live checkout and the portable dossier each carry evidence for the same edition.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Finalizing a published Rentz edition
-    accDescr: The live checkout follows origin/main, the external store holds the verified package, and the portable dossier preserves the audit.
-    ORIGIN["origin/main"] -->|synchronizes| MAIN["Live main · fast-forward"]
-    MAIN -->|identifies| APK["APK and checksum · external store"]
-    APK -->|supplies evidence| DOSSIER["Portable dossier · PASS"]
+    accDescr: Closeout checks Git copies of original reports in both editions. The live checkout follows main and the portable dossier retains the verified APK and original evidence.
+    CATALOG["Catalog · main / main_RO"] -->|pins reports| REPORTS["Original Extent · execution ZIP"]
+    REPORTS -->|checks Git copies| CLOSEOUT["Publication closeout"]
+    CATALOG -->|identifies edition| APK["Published APK + checksum"]
+    CATALOG -->|syncs main| LIVE["Live checkout"]
+    APK -->|verifies signed bytes| DOSSIER["Portable dossier"]
+    LIVE -->|supplies manifest| DOSSIER
 ```
 
 <details>
 <summary><strong>Legend — synchronized source and portable evidence</strong></summary>
 
-- **Live main.** A fast-forward records the exact published source revision.
-- **Published package.** Verify the signer, Android metadata and SHA-256 against the release records.
-- **Portable dossier.** Record the source tag and the verification result for the archived evidence.
+- **Catalog.** Both branches carry the original Extent reports and the execution ZIP when the edition declares it. The [publication closeout](#release-publication-download) checks those Git copies.
+- **Live checkout.** Fast-forward to `origin/main` and use its edition manifest to verify the signer, Android metadata and SHA-256.
+- **Portable dossier.** Keep the source tag, the manifest digest and the verification result for the archived originals.
 
 </details>
 
 1. Fetch `origin` from the live checkout and fast-forward a clean `main` to `origin/main` with `git merge --ff-only origin/main`. Keep edits and build staging in the allocated development workspace.
 2. Resolve the live checkout’s data root with `Get-AtfDataRoot`. Store the published pair under `distribution/incoming/<version>`. Compare the APK size and SHA-256 and the official checksum with the manifest. Use `apksigner verify --verbose --print-certs` and `aapt dump badging` to check the signer, package, version and release flags.
 3. Collect the portable dossier under `distribution/dossiers/<version>`. Verify it using the manifest digest from the published catalog. Record the synchronized main commit, the source tag and the dossier verdict. [Portable dossier commands](#portable-release-dossier)
-4. Retain the qualifying JUnit XML and the Maven and Gradle logs in `execution/` next to the dossier originals. Compare the XML with the regression receipts and retain a size and SHA-256 inventory at the live data root.
-
-5. Publish both qualified Extent HTML files under `release/<version>/reports/` in both editions. Add direct links to the report index and bind each path to its original evidence key in `qualification.catalogReports`. Record size and SHA-256 in `integrity.files`. After pushing both branches, run the publication closeout against the same RAG report.
+4. Verify the [catalog execution ZIP](#execution-proof-catalog) when the manifest declares it. For an older edition with execution evidence stored externally, verify the original XML and logs against the archived inventory.
 
 <a id="release-publication-download"></a>
 
@@ -499,20 +503,20 @@ Publication, confirmed access and retirement eligibility have separate results. 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
 flowchart LR
     accTitle: From published release to retirement eligibility
-    accDescr: Both downloads must match the signed APK. After push, both catalogs must match the qualified reports before closeout can issue a receipt.
+    accDescr: Both downloads must match the signed APK. After push, closeout checks the original Extent reports and every declared execution ZIP on both catalog branches.
     PROOF{"Downloads match?"}
     HOLD["Diagnosis"]
     README["Publish catalog"]
-    EXTENT{"Extents match?"}
+    REPORTS{"Catalog evidence matches?"}
     RECEIPT["Closeout receipt"]
     GATE{"Retire?"}
     KEEP["Keep editions"]
     RETIRE["Eligible"]
     PROOF -->|fails| HOLD
     PROOF -->|admits| README
-    README -->|verifies| EXTENT
-    EXTENT -->|differs| HOLD
-    EXTENT -->|confirms| RECEIPT
+    README -->|verifies| REPORTS
+    REPORTS -->|differs| HOLD
+    REPORTS -->|confirms| RECEIPT
     RECEIPT -->|evaluates| GATE
     GATE -->|refuses| KEEP
     GATE -->|admits| RETIRE
@@ -523,7 +527,8 @@ flowchart LR
 
 - **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
 - **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
-- **README** — The verifier checks the download evidence and compares both Extents per edition on each remote branch with the qualified originals. The public `readme-publication` receipt records eight results in `catalogReports`.
+- **Catalog.** Publish both qualified Extent originals in `release/<version>/reports/` on each branch. Link them from the report index and bind their paths in `qualification.catalogReports` and their sizes and hashes in `integrity.files`.
+- **Closeout.** After push, use the same RAG report. The verifier checks the remote files for both retained editions, including each declared [execution ZIP](#execution-proof-catalog), and records each check in `catalogReports`.
 - **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
 </details>
