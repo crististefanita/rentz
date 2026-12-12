@@ -1,5 +1,6 @@
 package atf.rentz.distribution.publication;
 
+import atf.rentz.distribution.ReleaseCatalog;
 import atf.rentz.distribution.retirement.ReleaseRetirement;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Base64;
-import java.util.regex.Pattern;
 
 /** The GitHub adapter shares the publication channel; it has no source-tag deletion operation. */
 final class GitHubRetirement implements ReleaseRetirement.Remote {
@@ -57,19 +57,11 @@ final class GitHubRetirement implements ReleaseRetirement.Remote {
         return readmeLink(new String(bytes, StandardCharsets.UTF_8), plan.apkUrl());
     }
     static String readmeLink(String readme, String expected) throws IOException {
-        String text = readme.replace("\r\n", "\n");
-        var sections = Pattern.compile("(?ms)^## Jocul[ \\t]*(?:\\n|\\z)(.*?)(?=^## |\\z)").matcher(text);
-        if (!sections.find()) throw new IOException("RETIREMENT-README");
-        var lines = sections.group(1).lines().map(String::strip).filter(line -> !line.isEmpty()).toList();
-        if (sections.find() || lines.size() != 2) throw new IOException("RETIREMENT-README");
-        var apk = Pattern.compile("^- \\[[^\\[\\]]+\\]\\(([^()\\s]+)\\)$").matcher(lines.getFirst());
-        if (!apk.matches() || !apk.group(1).equals(expected)
-                || !lines.getLast().matches("- \\[[^\\[\\]]+\\]\\(https://crististefanita\\.github\\.io/rentz/\\)"))
-            throw new IOException("RETIREMENT-README");
-        var downloads = Pattern.compile("\\]\\(([^)\\s]*(?:/releases/(?:download|tag)/|\\.apk)[^)\\s]*)\\)").matcher(text);
-        int count = 0;
-        while (downloads.find()) { if (!downloads.group(1).equals(expected)) throw new IOException("RETIREMENT-README"); count++; }
-        if (count != 1) throw new IOException("RETIREMENT-README");
+        try {
+            ReleaseCatalog.verifyActiveGuide(readme, "release/README.md", expected, "https://crististefanita.github.io/rentz/");
+        } catch (IOException invalid) {
+            throw new IOException("RETIREMENT-README", invalid);
+        }
         return expected;
     }
     @Override public ReleaseRetirement.Lease reserve(ReleaseRetirement.Plan expected) throws IOException {
