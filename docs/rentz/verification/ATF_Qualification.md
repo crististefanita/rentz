@@ -152,6 +152,47 @@ The advisory job downloads both original Quick artifacts and recomputes Android 
 The EN/RO workflow retains `verdict.json`, `diagnostics.txt` and `exit-code.txt` in the same edition-check artifact. Read the actual edition SHAs in the verdict.
 
 
+<a id="quick-engine-rag-review"></a>
+
+### Use Quick evidence in RAG for one engine test change
+
+Use the original Maven and Gradle artifacts from the same [Quick run](#quick-jvm-impact). The pilot accepts one Java test added, edited or moved in the engine, with a verified Git ancestor and an engine-only Gradle plan.
+
+```mermaid
+flowchart LR
+    accTitle: Advisory RAG review of an engine test change
+    accDescr: The source pair identifies the changed test. The pilot reconciles both Quick artifacts before retaining the original files and an advisory receipt.
+    DIFF["Base + tested SHA"] -->|selects| SCOPE{"One engine test suite?"}
+    QUICK["Original Maven + Gradle"] -->|supplies XML and logs| CHECK["Reconcile receipts"]
+    SCOPE -->|admits| CHECK
+    SCOPE -->|refuses| HOLD["Needs review"]
+    CHECK -->|matches| BUNDLE["Advisory bundle"]
+    CHECK -->|differs| HOLD
+```
+
+<details>
+<summary><strong>Legend — Scope, verdict and originals</strong></summary>
+
+- **Scope.** The base must be an ancestor. The review matches the loaded impact policy and Maven selector list to the tested Git tree.
+- **Proof.** Each runner must contain the changed suite’s original XML. The Gradle plan selects `:game-core:test` and records zero app cases.
+- **Output.** `report/quick-engine-review.json` binds the source pair, selection, scope and original receipts by SHA-256. `report/originals/` keeps the XML, logs and receipts.
+- **Authority.** The review reads existing results and returns `RECEIPTS_MATCHED` or `NEEDS_REVIEW`. APK qualification continues through the full regression and release gates.
+
+</details>
+
+<details>
+<summary><strong>Reconcile a Quick run from the registered data root</strong></summary>
+
+Use the tested SHA and base from the Gradle receipt. Set `$maven` and `$gradle` to the extracted original artifacts and `$reviewRun` to a fresh directory in the registered data root.
+
+```powershell
+.\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
+```
+
+</details>
+
+[RAG launcher](../../../scripts/run-release-rag.ps1) · [Evidence reconciliation](../../../scripts/review-rentz-quick-evidence.ps1)
+
 <a id="reproducerea-sursei-atestate"></a>
 
 ## Reproduce the attested source

@@ -2,55 +2,20 @@
 
 <a id="test-execution-audit"></a>
 
-## Repeated tests in release qualification
+## Open release checks
 
-**P1 · Android packaging.** The 0.36.4 evidence identifies the same 190 Android source inputs by path and SHA-256 in regression, UI sanity and the signed build. The Gradle XML agrees on the executed app cases across all three runs and on the game-core cases across both builds. [Qualified source](https://github.com/crististefanita/rentz/commit/ab5810cb88cd44be76064388f36181f30968b745) · [Release evidence index](https://github.com/crististefanita/rentz/blob/24fe92223485bd355413f90a5da11569f803ceaa/release/0.36.4/reports/README.md)
+<a id="first-private-apk-qualification"></a>
 
-| Stage | Executed cases | Purpose |
-| --- | ---: | --- |
-| Android JVM regression | 191 app | Establish the original component verdict and XML. |
-| UI sanity build | 191 app + 153 game-core | The app run uses `rentz.uiEvidence` to produce the inspection data and history fixture for native acceptance. |
-| Signed build | 191 app + 153 game-core | The launcher requests both Gradle test tasks again. This build also runs the Release checks, assembles and verifies the signed APK. |
-| RAG prebuild, signed review and publication | Three reads of the same offline originals | All three RAG reports bind the same component Extent and per-suite receipt by SHA-256. |
+### Qualify the first staged APK in the private Actions caller
 
-The Maven reactor also ran 153 game-core cases. Its exact XML invocation labels differ from Gradle's. Matching totals alone cannot establish equivalence across the two runners.
+**P1 · Release operator.** Run the [APK qualification workflow](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification) for the next eligible candidate. The original signed Gradle reuse rules and [execution ZIP audit](../rentz/delivery/ATF_Release.md#execution-proof-catalog) have their own procedures.
 
-- **Reuse target** — the signed build executes **344 cases** already present in the earlier Gradle populations.
-- **Timing** — Gradle reported 5m 42s for the entire signed build, which includes compilation, lint and packaging. Measure test-task time separately before claiming a saving. [Build task selection](../../scripts/build-rentz-android.ps1)
+| Close the item when | Original evidence |
+| --- | --- |
+| One qualified source binds regression, native acceptance, signing and installed smoke. | APK qualification receipt, both original Extent reports and the candidate checksum. |
+| Both branches declare the linked execution ZIP for that edition. | Catalog digest, the clean-clone ZIP verdict and the publication closeout receipt. |
 
-### Admission for signed packaging
-
-Whist resolves one decision per component group and retains the original Extent, receipt and source fingerprint. The 0.36.5 candidate applies the same principle to two Gradle tasks within the same source commit. [Whist evidence reuse](https://github.com/crististefanita/whist/blob/07fb324f81ccda594ead21cd3c489cd7ea22331f/docs/testing/execution/ATF_ReleaseEvidence.md#re-use-of-component-evidence)
-
-```mermaid
-flowchart LR
-    accTitle: Reuse decision for signed packaging
-    accDescr: Compare the requested Gradle task with its original execution. Reuse an original only when the relevant inputs and evidence agree. Otherwise execute the task and seal its result.
-    TASK["Requested Gradle task"] -->|describes| INPUTS["Sources, toolchain and dependencies"]
-    ORIGINAL["Original XML, log and receipt"] -->|proves| MATCH{"Inputs and evidence agree?"}
-    INPUTS -->|compares| MATCH
-    MATCH -->|yes| KEEP["Reference the original"]
-    MATCH -->|no or unknown| RUN["Execute the task"]
-    KEEP -->|admits| PACK["Assemble and verify signature"]
-    RUN -->|seals| PACK
-    PACK -->|qualifies| SMOKE["Installed smoke and RAG closeout"]
-```
-
-<details>
-<summary><strong>Legend — What a reusable result must prove</strong></summary>
-
-- **App** — The first candidate is the plain debug JVM run from regression. The UI-sanity execution keeps its own fixtures and assertions.
-- **Game core** — Evaluate the Gradle result from UI sanity against the same Gradle task in signed packaging. Seal its original XML, log and receipt first.
-- **Fallback** — Execute when inputs, tools, dependencies, case inventory or original hashes cannot be verified. A source change reopens the corresponding scope.
-
-</details>
-
-Version 0.36.4 ran both tasks again. For the 0.36.5 candidate, measure the result using the signed build log, retained XML and the RAG release-build gate. [Release workflow](../rentz/delivery/ATF_Release.md)
-
-### Hosted check on the published catalog
-
-Quick on `24fe922` passed **127 tests** across **12 Surefire XML files**. The Android job compared the qualified source tag with the published catalog and recorded `SKIPPED` with `no-android-inputs-changed`. Both ZIP digests matched GitHub's upload log and the receipt hashes matched the extracted files. [Quick CI run and artifacts](https://github.com/crististefanita/rentz/actions/runs/48799434709)
-
+The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the tests-only route.
 
 <a id="calificarea-permisiunilor-pe-canalul-github"></a>
 

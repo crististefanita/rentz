@@ -1253,12 +1253,12 @@
     {
       "path": "scripts/review-rentz-quick-evidence.ps1",
       "owner": "Rentz Quick qualification",
-      "reason": "Retain the original verification result for audit.",
-      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence.",
-      "proof": "Positive and negative receipt checks, original XML and both edition fingerprints.",
+      "reason": "Retain the original verification result for audit. Verify and retain the original Quick receipts for the RAG engine review.",
+      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence. Match the pinned impact policy and selectors, require XML for the changed suite in both runners and retain the originals at checked hashes.",
+      "proof": "Positive and negative receipt checks, original XML and both edition fingerprints. Replay of Quick run 49010132852 plus controls for a changed selector or original XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "6ca6a9a6f26af999fa1d9f55dd69b90952b3cdc3e26469db00751ad8ec1b3c5b"
+      "sha256": "b12536b18c69f96783fb2e79d02fdbb81355d221bea093d29c4064fef1cd27c1"
     },
     {
       "path": "scripts/RentzExecutionArchive.psm1",
@@ -1289,6 +1289,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "0d2c01fbdda661632da207ed0d6b410275952e8ad0ef56d080813933ec0d2286"
+    },
+    {
+      "path": "scripts/run-release-rag.ps1",
+      "owner": "Rentz qualification",
+      "reason": "Connect the original Quick JVM evidence to an advisory RAG route for one engine test suite.",
+      "criterion": "A verified base and both original artifacts produce a bounded advisory bundle. APK qualification and publication still require their existing parameters and receipts.",
+      "proof": "Replay of Quick run 49010132852 plus controls for an unavailable base and an app-impact plan.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "df3ac39a8dca0d27139653beff77ef56a7ff6ff08569ac34351065be83c89e27"
     }
   ]
 }

@@ -6,7 +6,8 @@ param(
     [Parameter(Mandatory)][string]$AndroidEvidence,
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
     [ValidatePattern('^(?:[a-f0-9]{40})?$')][string]$BaseCommit = '',
-    [Parameter(Mandatory)][string]$ReviewFile
+    [Parameter(Mandatory)][string]$ReviewFile,
+    [switch]$EngineRag
 )
 
 $ErrorActionPreference = 'Stop'
@@ -58,7 +59,7 @@ function Read-QuickEvidence([string]$Directory, [string]$Kind) {
         }
     }
     [pscustomobject]@{
-        receipt = $receipt; files = $files
+        receipt = $receipt; files = $files; receiptPath = $path
         sha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
     }
 }
@@ -79,13 +80,34 @@ function Read-QuickXml($Evidence, [string]$Pattern) {
                 @(@('failures', 'errors', 'skipped') | Where-Object { $suite.GetAttribute($_) -cne '0' }).Count) {
             throw 'Quick contains an incomplete or failing JUnit suite.'
         }
-        [pscustomobject]@{ tests = $count; suite = $suite }
+        [pscustomobject]@{ tests = $count; suite = $suite; path = $name }
     }
+}
+
+function Save-QuickOriginals($Evidence, [string]$Destination) {
+    $null = New-Item -ItemType Directory -Path $Destination
+    Assert-AtfPhysicalPath -Path $Evidence.receiptPath
+    [IO.File]::Copy($Evidence.receiptPath, (Join-Path $Destination 'result.json'))
+    foreach ($record in $Evidence.receipt.files) {
+        $source = $Evidence.files[$record.path].FullName
+        Assert-AtfPhysicalPath -Path $source
+        $target = Join-Path $Destination $record.path
+        $null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target)
+        Assert-AtfPhysicalPath -Path $target
+        [IO.File]::Copy($source, $target)
+    }
+    $retained = Read-QuickEvidence $Destination $Evidence.receipt.kind
+    if ($retained.sha256 -cne $Evidence.sha256) { throw 'The retained Quick receipt differs from the original.' }
 }
 
 $review = [ordered]@{
     schemaVersion = 1; kind = 'quick-evidence-review'; authority = 'advisory'
     status = 'NEEDS_REVIEW'; sourceCommit = $SourceCommit; baseCommit = $BaseCommit
+}
+if ($EngineRag) {
+    $review.kind = 'quick-engine-rag-review'
+    $review.question = 'gate:quick-engine-review'
+    $review.reviewerSha256 = (Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()
 }
 
 try {
@@ -103,6 +125,30 @@ try {
     }
     $review.sourceTree = $tree
     $review.plan = $plan
+    if ($EngineRag) {
+        if ($plan.decision -cne 'engine-test-inputs-changed') {
+            throw 'Quick RAG requires a verified base and an engine-test-only JVM plan.'
+        }
+        $pinnedPlanner = git -C $root rev-parse --verify "$($SourceCommit):scripts/RentzAndroidQuickPlan.psm1"
+        if ($LASTEXITCODE) { throw 'The impact policy at the pinned source is unavailable.' }
+        $loadedPlanner = git -C $root hash-object -- (Join-Path $PSScriptRoot 'RentzAndroidQuickPlan.psm1')
+        if ($LASTEXITCODE -or $pinnedPlanner -cne $loadedPlanner) {
+            throw 'The loaded impact policy differs from the pinned source.'
+        }
+        $review.impactPolicyBlob = $pinnedPlanner
+        $prefix = 'rentz-lab-app/game-core/src/test/java/'
+        $suitePaths = @($plan.affectedPaths)
+        if (@($suitePaths | Where-Object { $_ -cnotmatch ('^' + [regex]::Escape($prefix) + '(?:[\w$]+/)+[\w$]+Test\.java$') }).Count) {
+            throw 'Quick RAG accepts a single Java test suite change.'
+        }
+        $delta = @(git -C $root -c core.quotePath=false diff --find-renames --name-status $BaseCommit $SourceCommit -- @suitePaths)
+        if ($LASTEXITCODE -or $delta.Count -ne 1 -or $delta[0] -cnotmatch '^(?:A|M|R\d+)\t') {
+            throw 'Quick RAG accepts one added, modified or renamed test suite.'
+        }
+        $suitePath = $delta[0].Split([char]9)[-1]
+        $suiteName = $suitePath.Substring($prefix.Length, $suitePath.Length - $prefix.Length - '.java'.Length).Replace('/', '.')
+        $review.changedSuite = [ordered]@{ path = $suitePath; name = $suiteName }
+    }
 
     $maven = Read-QuickEvidence $MavenEvidence 'jvm-selection'
     $android = Read-QuickEvidence $AndroidEvidence 'android-jvm-quick'
@@ -112,6 +158,14 @@ try {
             !@($m.selectors).Count -or !$maven.files.ContainsKey('maven.log') -or
             !(Select-String -LiteralPath $maven.files['maven.log'].FullName -Pattern '^\[INFO\]\s+BUILD SUCCESS\s*$' -Quiet)) {
         throw 'The Maven Quick selection has no passing receipt and log.'
+    }
+    if ($EngineRag) {
+        $registry = git -C $root show "$($SourceCommit):config/test-collections.json"
+        if ($LASTEXITCODE) { throw 'The pinned Quick selector registry is unavailable.' }
+        $selectors = (($registry -join [char]10) | ConvertFrom-Json).collections.quick.maven
+        if (!@($selectors).Count -or ($selectors -join ',') -cne ($m.selectors -join ',')) {
+            throw 'Maven selectors differ from the Quick registry at the pinned source.'
+        }
     }
     $mavenXml = @(Read-QuickXml $maven '^junit/[^/]+/TEST-[^/]+\.xml$')
     foreach ($record in $mavenXml) {
@@ -155,6 +209,21 @@ try {
     $review.maven = [ordered]@{ receiptSha256 = $maven.sha256; selectors = $m.selectors; xml = $mavenXml.Count; tests = $m.tests }
     $review.android = [ordered]@{
         receiptSha256 = $android.sha256; decision = $a.decision; tasks = $tasks; appTests = $appTests; engineTests = $engineTests
+    }
+    if ($EngineRag) {
+        $mavenSuite = @($mavenXml | Where-Object { $_.suite.GetAttribute('name') -ceq $suiteName })
+        $engineSuite = @($engineXml | Where-Object { $_.suite.GetAttribute('name') -ceq $suiteName })
+        if ($mavenSuite.Count -ne 1 -or $engineSuite.Count -ne 1) {
+            throw 'The changed suite must have one original XML in each JVM runner.'
+        }
+        $originals = Join-Path (Split-Path -Parent $ReviewFile) 'originals'
+        $null = New-Item -ItemType Directory -Path $originals
+        Save-QuickOriginals $maven (Join-Path $originals 'maven')
+        Save-QuickOriginals $android (Join-Path $originals 'engine')
+        $review.maven.originals = 'originals/maven'
+        $review.android.originals = 'originals/engine'
+        $review.changedSuite.maven = [ordered]@{ xml = "originals/maven/$($mavenSuite[0].path)"; tests = $mavenSuite[0].tests }
+        $review.changedSuite.engine = [ordered]@{ xml = "originals/engine/$($engineSuite[0].path)"; tests = $engineSuite[0].tests }
     }
     $review.status = 'RECEIPTS_MATCHED'
 } catch {

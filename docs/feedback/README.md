@@ -8,7 +8,7 @@ The [Rentz register](ATF_Rentz.md) tracks open rule, modeling and integration ga
 
 - [Rentz UI feedback](ATF_Rentz_UI_ToDo.md) tracks remaining differences in interaction, geometry and scoring through component checks and targeted native evidence. The [graphics library](../../rentz-lab-app/ui-library/README.md) and Rentz adapters have separate checks.
 - [Integrity and quality](ATF_RentzQuality.md) owns outstanding strategy and documentation criteria. Validation, lifecycle, source governance and [consumer qualification](../rentz/verification/ATF_Qualification.md) each have an owner and evidence. Native qualification records the real platform.
-- [RAG feedback](ATF_Release_RAG.md) tracks permission qualification on the GitHub channel. The [release guide](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) owns Android gates.
+- [RAG feedback](ATF_Release_RAG.md) tracks the first APK qualification from the private Actions caller and the GitHub channel permissions. The [release guide](../rentz/delivery/ATF_Release.md#ordinea-calificării-android-curente) owns Android gates.
 - [Achievement expansion](ATF_Rentz_Achievements_ToDo.md) tracks candidate goals, synchronization and outstanding accessibility evidence. [Current integration](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
 
 <a id="todo-uri-active-prioritate-100"></a>
@@ -25,7 +25,7 @@ The table scores remediation priority by adding impact (40), unmet criteria (30)
 |---:|---|---:|---|
 | 1 | **P1 · Native table, turn and score acceptance** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 84 (39+23+14+8) | Observe a one-card or empty hand in a short window, forced pass, resumption after pause and ties. Check ranks in the fan and actor labels with enlarged text. |
 | 2 | **P1 · Original-version rules and values** · [rule register](ATF_Rentz.md) | 84 (36+26+14+8) | Independently confirm the preset, unlabeled values and execution boundaries. Claims in the instructions require their own original-run evidence. |
-| 3 | **P1 · Review the pinned diff with RAG** · [comparative audit](ATF_Comparative_Review.md#next-changes-in-rentz) | 83 (34+24+18+7) | Reconcile the existing Quick XML, log and receipt with the selected impact plan. Retain the source pair and a conservative result when the base is unavailable. |
+| 3 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Retain the signed and native evidence for the staged SHA and verify its execution ZIP from the published catalog. |
 | 4 | **P1 · Auto play and delegation timing** · [turn criteria](ATF_Rentz_UI_ToDo.md#p1--bifa-automat-și-ritmul-turei) | 81 (33+25+15+8) | The JVM verifies a single choice and cancellation of a scheduled decision. On the APK, confirm one frame per move, the actor frame and cancellation during navigation. |
 | 5 | **P1 · Starting the reference application** · [rule register](ATF_Rentz.md) | 74 (31+28+9+6) | Determine why the WebView starts black and capture a reproducible working startup. |
 | 6 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | The local foundation exists. Outstanding work includes profile import/sync, provenance, migration of thresholds and time zones, enlarged text and assistive catalog navigation. |

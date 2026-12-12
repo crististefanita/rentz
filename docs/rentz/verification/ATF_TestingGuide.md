@@ -82,7 +82,7 @@ The launcher uses a per-run Maven cache by default. To run offline, pass `-Offli
 - Manual run. Supply the tested source SHA and a verified ancestor.
 - Android inputs include app and core sources, Gradle and dependency files, plus the Quick launcher and workflow. Markdown changes are editorial.
 
-For a catalog closeout, use the qualified release source as the comparison base and the published catalog commit as the tested source. Keep the hosted job logs and artifact ZIPs together. Compare the ZIP digests, receipt file inventory and the commit and run stamps in the XML. [Verified catalog run](../../feedback/ATF_Release_RAG.md#test-execution-audit)
+For a catalog closeout, use the qualified release source as the comparison base and the published catalog commit as the tested source. Keep the hosted job logs and artifact ZIPs together. Compare the ZIP digests, receipt file inventory and the commit and run stamps in the XML. [Quick outputs and receipt review](ATF_Qualification.md#quick-jvm-impact)
 
 ```mermaid
 flowchart LR
