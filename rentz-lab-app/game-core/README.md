@@ -50,7 +50,7 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 
 [Infrastructura](../../docs/rentz/delivery/ATF_Infrastructure.md) creează copia înregistrată și păstrează rezultatele extern.
 
-Selecția `learning` confruntă politicile și protocolul arenei. Colecțiile `quick` și `regression` includ suitele unitare ale motorului. `regression` cere SDK Android pentru etapa JVM a aplicației.
+Selecția `learning` confruntă politicile și protocolul arenei. Maven `quick` rulează selecția declarată de teste unitare ale motorului. `regression` rulează toate suitele unitare ale motorului și cere SDK Android pentru etapa JVM a aplicației.
 
 | Familie | Verificare |
 |---|---|
@@ -62,6 +62,7 @@ Selecția `learning` confruntă politicile și protocolul arenei. Colecțiile `q
 | [Secvențe](src/test/java/ro/rentzlab/core/RentzSequenceTest.java) | Frontiere ale turei, închidere și memorie publică. |
 | [Scor](src/test/java/ro/rentzlab/core/RentzSettlementTest.java) | Capturator, contribuții și fonduri recalculate independent, sosiri și resetare. |
 | [Frontiere](src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) | Distribuiri controlate și refuzuri fără mutație. |
+| [Setări de strategie](src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) | Cazuri unitare pentru limitele acceptate ale bugetului și refuzul coeficienților sau al opțiunilor lipsă. Rulează în regresia Maven și prin Gradle în Quick CI când se schimbă testele motorului. |
 | [Jucători](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Reguli tactice, lumi fezabile și aceeași decizie pentru aceeași observație. |
 | [Rafinarea Hard](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Ținte demonstrate public, incertitudine păstrată, cost local și buget fără prefix parțial de alternative. |
 

@@ -113,6 +113,18 @@ Aceeași proiecție alimentează Android și Web. Suita JVM izolată confruntă 
 - **Identitatea jurnalului** — `DealEndingUnitTest` verifică în Quick versiunile V1–V4, scrierea versiunii canonice și refuzul unei versiuni necunoscute. Pe aceleași 55 de fișiere de clasă de producție, JaCoCo arată 0/4 → 4/4 ramuri la `DealEnding.fromJournal` și 1.026/1.181 → 1.030/1.181 la `game-core`. Android verifică lipsa câmpurilor JSON și redă checkpoint-urile vechi. [Teste unitare](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealEndingUnitTest.java) · [Redarea checkpoint-urilor vechi](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/GameSessionTest.java)
 - **Impact Android** — Publicarea testului ScoreSettlement a rulat toate cele 191 de cazuri ale aplicației cu selectorul vechi. Selectorul nou folosește `:game-core:test` pentru fișierele testelor motorului și păstrează calificarea aplicației pentru intrările acesteia și codul de producție. Comparația și recipisele traseelor sunt în `validation/rentz-android-selector-31319e1`. [Rularea de referință](https://github.com/crististefanita/rentz/actions/runs/48880954031) · [Harta sarcinilor și a dovezilor](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)
 
+### Limitele setărilor de strategie în motor
+
+Cele 19 cazuri unitare verifică limitele bugetului, validitatea coeficienților și opțiunile obligatorii. Componenta AI de joc verifică acțiunile legale, estimările finite și starea inițială a mesei. [Suita unitară](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) · [Componenta AI de joc](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java)
+
+| JaCoCo 0.8.13 · ramuri | Înainte | După |
+| --- | ---: | ---: |
+| `PolicySettings` | 17/28 | 28/28 |
+| `game-core` | 1.030/1.181 | 1.041/1.181 |
+
+- **Măsurare.** Motorul a rulat 214 cazuri la reperul `d6c9248` și 233 după, cu aceleași amprente pentru cele 55 de fișiere de clasă de producție. Acoperirea s-a păstrat în toate cele 126 de metode măsurate.
+- **Traseul pe GitHub.** Comparația a inclus două fișiere de test ale motorului. Gradle a rulat 233 de cazuri prin `:game-core:test`, iar recipisa a consemnat zero cazuri ale aplicației. [Rularea și artefactele originale](https://github.com/crististefanita/rentz/actions/runs/48957232255)
+
 ### Shift-left măsurat cu JaCoCo
 
 Ghidul ATF-AI leagă fiecare măsurare de sursă, clasele compilate, selecția executată și verdictul original. În Rentz am aplicat metoda pentru `SessionRepositoryTest`, pe bytecode-ul de producție păstrat din 0.36.0. [Ghidul de acoperire ATF-AI](https://github.com/crististefanita/ATF_AI/blob/edff91b9d9f643280ebdcf37a819def1eb5607fe/docs/quality/Test_Coverage.md)
