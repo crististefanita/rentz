@@ -112,6 +112,26 @@ class DocumentationControlsTest {
         assertTrue(violations.stream().anyMatch(issue -> issue.code().equals("DOC-DISCLOSURE")), violations::toString);
     }
 
+    @Test void releaseAndQualificationGuidesUseTheSameCommandRule() throws Exception {
+        String command = "~~~powershell\n.\\scripts\\run-release-rag.ps1\n~~~\n";
+        String folded = "<details>\n<summary>Run release qualification</summary>\n\n"
+                + command + "\n</details>\n";
+        for (String relative : List.of("docs/rentz/delivery/ATF_Release.md",
+                "docs/rentz/verification/ATF_Qualification.md")) {
+            Path guide = root.resolve(relative);
+            Files.createDirectories(guide.getParent());
+            var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
+            Files.writeString(guide, command);
+            DocumentationStyleGovernanceTest.validate(guide, root, violations);
+            assertEquals(List.of("DOC-COMMAND-DISCLOSURE"),
+                    violations.stream().map(DocumentationGovernanceSupport.Violation::code).toList());
+            Files.writeString(guide, folded);
+            violations.clear();
+            DocumentationStyleGovernanceTest.validate(guide, root, violations);
+            assertEquals(List.of(), violations);
+        }
+    }
+
     @Test void aReferencedOwnerMustResolveInsideTheCheckout() throws Exception {
         Files.writeString(root.resolve("owner.md"), "## Stable heading\n");
         String guide = "# Contract\n\n## Pe scurt\n\n[Contract][owner]\n\n";

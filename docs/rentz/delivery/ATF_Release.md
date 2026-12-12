@@ -85,6 +85,9 @@ Buildul semnat compară intrările efective ale fiecărui task cu execuția orig
 
 Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite:
 
+<details>
+<summary><strong>Rulează regresia și pregătește dovezile UI native</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
 .\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
@@ -92,12 +95,19 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și 
 .\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
+</details>
+
 După verdictul `readyForProductBuild=true`, construiți produsul cu identitatea de semnare provisionată. Builderul primește cele două dosare de acceptanță și recalculează verdictul pe sursa calificată înainte de staging Android și semnare.
+
+<details>
+<summary><strong>Construiește și califică APK-ul semnat</strong></summary>
 
 ```powershell
 .\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
 .\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
+
+</details>
 
 Citește `report/release-rag-report.json` din directorul nou de ieșire RAG și verifică câmpurile care deschid etapa următoare.
 
@@ -195,9 +205,14 @@ jobs:
 
 Pentru o rulare locală, folosește PowerShell din același worktree înregistrat. Alege pentru `$run` un director nou sub rădăcina de date înregistrată.
 
+<details>
+<summary><strong>Rulează local calificarea APK-ului</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
 ```
+
+</details>
 
 Citește etapa și inventarul SHA-256 din `evidence/result.json`. `READY_FOR_MAIN_PROMOTION_REVIEW` pune pachetul la dispoziția operatorului. `BLOCKED` consemnează etapa oprită, iar directorul complet al runnerului păstrează diagnosticul original.
 
@@ -282,6 +297,9 @@ flowchart LR
 
 - **Două surse de dovadă.** Regresia curentă califică uneltele care execută retragerea. Calificarea originală fixează versiunea, commitul produsului, APK-ul și cele două rapoarte originale. Niciuna nu este rescrisă pentru a o adapta la HEAD.
 
+<details>
+<summary><strong>Califică retragerea edițiilor înlocuite</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
@@ -289,6 +307,8 @@ flowchart LR
   -PublicationEvidence $originalDownloads `
   -OriginalComponentExtent $componentExtent -OriginalNativeExtent $nativeExtent
 ```
+
+</details>
 
 - **Intrări:** variabilele indică dovezi originale păstrate extern, în inventarul ATF. Verificarea README recitește ambele Extent și declară eligibilitatea.
 - **Ieșiri:** comanda produce `release-retirement.json`, `release-retirement-extent.html`, descărcări noi și metadata arhivate.
@@ -360,10 +380,15 @@ stateDiagram-v2
 
 Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încredere și `$apk` la APK-ul descărcat. Setează `$originals` la rădăcina declarată a dovezilor și `$dossier` la un director nou din afara checkoutului.
 
+<details>
+<summary><strong>Construiește și verifică dosarul portabil</strong></summary>
+
 ~~~powershell
 .\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
 .\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
+
+</details>
 
 | Rezultat | Semnificație |
 | --- | --- |
@@ -478,11 +503,16 @@ Pentru verificarea directă a eligibilității, transmite `-ComponentExtent` și
 
 Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul GitHub Releases](https://docs.github.com/en/rest/releases/releases). Lansatorul folosește `GH_TOKEN`, `GITHUB_TOKEN` sau acreditarea Git existentă, păstrată numai în memoria procesului. Păstrați același jurnal în `.imp` între încercări și un director nou pentru fiecare rulare RAG.
 
+<details>
+<summary><strong>Reia publicarea cu jurnalul original</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
+
+</details>
 
 Jurnalul fixează identitatea încercării, iar inventarul remote stabilește starea curentă. După o întrerupere, recitirea precedă orice scriere nouă.
 
@@ -557,11 +587,16 @@ Pentru recuperare, confirmă oprirea proprietarului anterior și confruntă rezu
 2. Ștergeți referința condiționat folosind SHA-ul confirmat.
 3. Reluați verificarea versiunii din jurnalul propriu.
 
+<details>
+<summary><strong>Eliberează rezervarea pentru SHA-ul confirmat</strong></summary>
+
 ```powershell
 $ref = 'refs/tags/atf-rentz-promotion-lock'
 git ls-remote --refs $channel $ref
 git push "--force-with-lease=${ref}:$ownerSha" $channel ":${ref}"
 ```
+
+</details>
 
 `$channel` este URL-ul Git al canalului de distribuție, iar `$ownerSha` este SHA-ul confirmat pentru operația închisă. [Condiția Git pentru actualizarea referinței](https://git-scm.com/docs/git-push) · [Probe de coordonare](../../../atf-tests/src/test/java/atf/rentz/distribution/publication/ReleasePromotionCoordinationTest.java)
 
@@ -575,10 +610,15 @@ Folosiți un repository privat de test fără ediții și trei conturi GitHub di
 | `RENTZ_PROMOTION_WRITER_B` | Al doilea cont cu citire și scriere |
 | `RENTZ_PROMOTION_READER` | Contul cu citire |
 
+<details>
+<summary><strong>Califică permisiunile în repository-ul de test</strong></summary>
+
 ```powershell
 .\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
+
+</details>
 
 - **Identitate.** API-ul confirmă ID-uri de utilizator distincte și același ID de repository privat. Comenzile Git folosesc credențiala rolului curent, limitată la URL-ul de test.
 - **Drepturi.** Cititorul primește refuz de la serviciul Git de scriere și rezervarea rămâne liberă. Operatorii o obțin pe rând, iar un SHA străin păstrează rezervarea curentă.
@@ -627,10 +667,15 @@ APK-ul de produs și APK-ul de test au același commit, cu pachete, semnături �
 
 Din rădăcina proiectului, după publicare, cu JDK 21 și descriptorul componentelor trecute:
 
+<details>
+<summary><strong>Verifică descărcarea publică a APK-ului</strong></summary>
+
 ```powershell
 $runtime = Get-Content -Raw (Join-Path $componentRun 'native-runtime.json') | ConvertFrom-Json
 & java -cp $runtime.classpath atf.rentz.distribution.ReleaseDownloadAcceptance (Get-Location).Path $newExternalDirectory
 ```
+
+</details>
 
 - Tokenul se citește din `GH_TOKEN` sau `GITHUB_TOKEN`; nu se transmite ca argument și nu intră în rapoarte.
 - Intrarea cere starea PUBLISHED și identitatea curentă verificată; produce șase comparații efective și diagnostic FAIL la eroare, fără fallback la o versiune anterioară.

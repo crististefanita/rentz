@@ -63,9 +63,14 @@ Livrarea se compară cu perechea publicată și dovada producătorului, apoi pri
 | `infrastructure` | Adopție, surse, documentație și adaptorul de publicare. <br> Selecția Maven a porților și controalele PowerShell. |
 | `android-jvm` | Coordonare, codec și persistență fără dispozitiv. <br> Bootstrap binar și teste Gradle ale aplicației; fără asamblare APK. |
 
+<details>
+<summary><strong>Rulează colecția de regresie</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression
 ```
+
+</details>
 
 Comanda pornește din rădăcina proiectului în PowerShell 7, cu JDK 21, Maven, SDK Android și cache-urile pregătite. [Infrastructura](../delivery/ATF_Infrastructure.md) alocă staging-ul și ieșirile externe; [lansatorul Android JVM](../../../scripts/test-rentz-android-jvm.ps1) primește sursa înghețată, nu o altă versiune live.
 
@@ -149,10 +154,15 @@ Workflow-ul EN/RO păstrează `verdict.json`, `diagnostics.txt` și `exit-code.t
 
 Pentru un tag anterior acestei politici, porniți de la manifestul original și confirmați SHA-256 din receipt. Creați două worktree-uri izolate ale tagului.
 
+<details>
+<summary><strong>Compară setările de checkout pe tagul ediției</strong></summary>
+
 ```powershell
 git -c core.autocrlf=false worktree add --detach $rawWorktree $tag
 git -c core.autocrlf=true worktree add --detach $convertedWorktree $tag
 ```
+
+</details>
 
 - Folosiți pentru fiecare cale copia al cărei hash coincide cu manifestul. Reconfruntați inventarul complet în worktree-ul de recitire.
 - Dacă o cale rămâne fără o copie exactă, folosiți snapshotul original sau păstrați calificarea blocată. Tagul și dovezile originale rămân sursele de adevăr.
@@ -161,10 +171,15 @@ git -c core.autocrlf=true worktree add --detach $convertedWorktree $tag
 
 Păstrați checkout-ul curat și rularea `regression` care au produs dovada originală. Dintr-un al doilea worktree înregistrat, pe commitul editorial, rulați colecția `infrastructure`. Compositorul cere controalele de documentație și verifică fiecare receipt împotriva sursei sale.
 
+<details>
+<summary><strong>Verifică reconcilierea editorială</strong></summary>
+
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection infrastructure -SourceRoot $candidate -RunRoot $documentationRun
 .\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
 ```
+
+</details>
 
 Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit de artefacte și directoare de rulare distincte.
 
@@ -192,6 +207,9 @@ Apelați a doua comandă din worktree-ul editorial. Folosiți același depozit d
 | Dovezi | Rularea anterioară a executat taskul. Recipisa, sigiliul Gradle, decizia, logul și XML-urile corespund digesturilor. |
 | Gradle | Gradle compară intrările efective, inclusiv clasele, resursele, dependențele și toolchain-ul. Intrările identice păstrează XML-ul original. O diferență pornește taskul. |
 
+<details>
+<summary><strong>Verifică reutilizarea dovezilor JVM originale ale motorului</strong></summary>
+
 ~~~powershell
 ./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $base -RunRoot $original -Offline
 $receipt = Join-Path $original 'engine-qualification.json'
@@ -199,6 +217,8 @@ $digest = (Get-FileHash -LiteralPath $receipt).Hash.ToLowerInvariant()
 ./scripts/run-rentz-engine-evidence.ps1 -SourceCommit $head -RunRoot $review `
   -PreviousRun $original -PreviousReceiptSha256 $digest -Offline
 ~~~
+
+</details>
 
 - **Stocare.** Păstrează ambele directoare sub rădăcina de date înregistrată.
 - **Recipisă.** Verifică cele două commituri, căile schimbate, decizia și timpii de pregătire, admitere, Gradle și sigilare.
@@ -376,6 +396,9 @@ flowchart LR
 
 Setează `$attempt` la directorul extern al calificării care conține `rag-signed`, `signed` și rulările producătoare. Rulează comenzile din rădăcina depozitului.
 
+<details>
+<summary><strong>Rulează pilotul LangGraph pentru revizuirea dovezilor</strong></summary>
+
 ```powershell
 $pilot = 'atf-tests/tools/langgraph-evidence'
 npm ci --prefix $pilot --ignore-scripts
@@ -385,6 +408,8 @@ $first = Join-Path $attempt 'gradle-review.json'
 node "$pilot/pilot.mjs" $rag $signed $first
 node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
 ```
+
+</details>
 
 La reluare, checkpoint-ul înregistrează și SHA-256 al checkpoint-ului anterior. Scripturile folosesc Node.js 20 sau mai nou și dependențele fixate în lockfile.
 

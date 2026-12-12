@@ -21,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Shared discovery and diagnostic vocabulary for documentation governance tests. */
 public final class DocumentationGovernanceSupport {
     private static final DocumentationProfile GUIDE_PROFILE = profile("en", List.of("At a glance", "Pe scurt"));
+    private static final Set<Path> RELEASE_COMMAND_GUIDES = Set.of(
+            Path.of("rentz/delivery/ATF_Release.md"), Path.of("rentz/verification/ATF_Qualification.md"));
     private static final ReadabilityRules.Profile GOVERNANCE_COMMANDS = new ReadabilityRules.Profile(
             3, 100, 45, Set.of("bash", "sh", "shell", "zsh", "fish", "powershell", "pwsh", "ps1", "cmd", "bat", "batch"),
             Pattern.compile("^\\s*[^#\\s]"), 2, Pattern.compile("(?i)(?:more (?:details|commands)|mai multe detalii)"),
@@ -78,10 +80,17 @@ public final class DocumentationGovernanceSupport {
         if (rule == DocumentationGovernance.Rule.DIAGRAM) {
             validateStateOrientations(path, root, lines, violations);
         }
-        if (rule == DocumentationGovernance.Rule.STYLE && path.toAbsolutePath().normalize()
-                .startsWith(root.toAbsolutePath().normalize().resolve("docs/governance"))) {
+        if (rule == DocumentationGovernance.Rule.STYLE && requiresCommandDisclosures(path, root)) {
             validateGovernanceCommands(path, root, lines, violations);
         }
+    }
+
+    private static boolean requiresCommandDisclosures(Path path, Path root) {
+        Path docs = root.toAbsolutePath().normalize().resolve("docs");
+        Path document = path.toAbsolutePath().normalize();
+        if (!document.startsWith(docs)) return false;
+        Path relative = docs.relativize(document);
+        return relative.startsWith("governance") || RELEASE_COMMAND_GUIDES.contains(relative);
     }
 
     private static void validateGovernanceCommands(Path path, Path root, List<String> lines, List<Violation> violations) {
@@ -89,7 +98,7 @@ public final class DocumentationGovernanceSupport {
         findings.addAll(ReadabilityRules.inspect(lines, GOVERNANCE_COMMANDS, false, false));
         for (var finding : findings) {
             violations.add(violation(finding.code(), root, path, finding.line(), finding.observed(),
-                    "governance guides put runnable shell examples in named disclosures closed by default",
+                    "selected governance and release guides put shell examples in named disclosures closed by default",
                     finding.hint()));
         }
     }
