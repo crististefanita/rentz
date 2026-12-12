@@ -153,6 +153,59 @@ The native verifier derives the execution verdict from the receipt. Extent valid
 - **Product.** Every APK candidate, including refactors, requires three consecutive complete native hands. The path includes Rentz and two distinct contracts, its own lease, an isolated exposure registry and audited Extent. The shared learning registry is preserved.
 - **Data.** The first signed APK has its own key identity, separate from Debug prototypes. Migrating a prototype's data requires an explicit operation.
 
+<a id="github-actions-apk-qualification"></a>
+### Run APK qualification in Actions
+
+The [reusable workflow](../../../.github/workflows/rentz-apk-qualification.yml) invokes the same release launchers on a provisioned Windows runner. Its input identifies the reviewed SHA and the staged version.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: APK qualification from a private Actions workflow
+    accDescr: A manual request pins the candidate. A dedicated runner runs regression, native acceptance, signing, RAG and installed smoke. The retained package goes to operator review.
+    REQUEST["Dispatch"] -->|pins| SOURCE["SHA + version"]
+    SOURCE -->|starts| RUNNER["Windows runner"]
+    RUNNER -->|exports| APK["APK + checksum"]
+    RUNNER -->|retains| EVIDENCE["Original evidence"]
+    APK -->|supplies| REVIEW["Operator review"]
+    EVIDENCE -->|supports| REVIEW
+```
+
+<details>
+<summary><strong>Legend — Runner, evidence and promotion</strong></summary>
+
+- **Runner.** Regression, isolated APK and three native hands → prebuild RAG and signing → final RAG and installed smoke.
+- **Evidence.** Actions retains the selected XML, logs, receipts, both original Extent reports and the candidate APK checksum. The registered run directory holds the full originals.
+- **Promotion.** The signed candidate is available for operator review. [Publication and download](#release-publication-download) has the separate release and catalog steps.
+
+</details>
+
+| Provisioned input | Required value |
+| --- | --- |
+| Private caller | Manual dispatch from a private release repository under the same owner. Access belongs to release operators. |
+| Runner and environment | Windows runner labelled `rentz-release`, with the existing Java, Maven, SDK, caches, Android reservation and DPAPI signing identity. Configure the `rentz-release` environment in the caller repository. |
+| Source | `RENTZ_RELEASE_SOURCE_ROOT` holds the absolute path of the clean, registered candidate worktree. The SHA and staged catalog version must match the request. |
+
+In the private caller, replace the three placeholders with the reviewed workflow SHA, candidate SHA and staged version. The signing host belongs to the private caller. [Runner isolation](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Reusable workflow runner access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
+
+```yaml
+on: workflow_dispatch
+jobs:
+  qualify:
+    uses: crististefanita/rentz/.github/workflows/rentz-apk-qualification.yml@RENTZ_WORKFLOW_SHA
+    with:
+      source: REVIEWED_CANDIDATE_SHA
+      version: 'CANDIDATE_VERSION'
+```
+
+For a local run, use PowerShell in the same registered candidate worktree. Set `$run` to a fresh directory under the registered data root.
+
+```powershell
+.\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
+```
+
+Read `evidence/result.json` for the stage and the SHA-256 inventory. `READY_FOR_MAIN_PROMOTION_REVIEW` makes the package available for review. `BLOCKED` records the failure stage and the full runner directory holds the original diagnostics.
+
 ### Follow the evidence before promotion
 
 | What you have | What it proves | What to check next |

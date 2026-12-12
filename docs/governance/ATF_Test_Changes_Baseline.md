@@ -2,16 +2,61 @@
 
 ## At a glance
 
-Test changes for Rentz rules, application adapters and release qualification stay with this project. J0 maintains the [shared libraries](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) and [their test controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+Use the [Rentz JSON register](../../config/test-change-controls.json) to review protected test and qualification changes. J0 owns the shared library and its tests. [J0 governance library](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) · [J0 test register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
-The [Rentz executable register](../../config/test-change-controls.json) binds the Git base to the test path, owner, hash, expiry and required proof.
+## Review a change
 
-## Reviewing a change
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Review of a protected Rentz test change
+    accDescr: The baseline defines the diff. The path selects its JSON control, and the focused run supplies the original evidence for review.
+    BASE["Base SHA"] -->|defines| DIFF["Git diff"]
+    DIFF -->|finds by path| RECORD["JSON control"]
+    DIFF -->|selects| CHECK["Focused check"]
+    CHECK -->|retains| EVIDENCE["XML · log · receipt"]
+    RECORD -->|sets criterion| REVIEW["Review"]
+    EVIDENCE -->|supports| REVIEW
+```
 
-- Identify the owner, invariant and exact path of each changed test.
-- Bind the diff to an immutable Git base and to native test evidence from TMP.
-- Keep the oracle and negative proof with the local policy owner.
+<details>
+<summary><strong>Legend — Diff, review and evidence</strong></summary>
 
-Compare the recorded digest with the protected file and the proof with the exact selected case. The [qualification guide](../rentz/verification/ATF_Qualification.md) explains how to retain evidence for this review.
+- **Base.** `base` is the recorded Git ancestor. The check reads committed and working changes, plus new files and ignored test sources or POMs.
+- **Control.** Each protected path needs exactly one row. Git treats a rename as deletion plus addition.
+- **Proof.** Run the smallest case that demonstrates the contract. Retain the original results outside the checkout and record the selected case in the review.
 
-[Governance](README.md) · [Local checks](../../atf-tests/README.md).
+</details>
+
+| Step | What to check | Source |
+| --- | --- | --- |
+| Read the diff | Compare the candidate with the recorded ancestor and identify every protected path. | [Git comparison](../../atf-tests/src/test/java/atf/rentz/governance/changes/GitTestChanges.java) |
+| Review exact bytes | Check the owner, criterion, expiry and SHA-256 of every protected addition or edit. | [Executable validator](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) |
+| Record evidence | Run the focused case, then qualify the frozen source with the collection required by the change. | [Test execution](../testing/execution/README.md) · [Qualification](../rentz/verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) |
+
+## Look up a control
+
+Run this from the project root. The command displays the register’s active baseline and the review for one exact path.
+
+```powershell
+$register = Get-Content -LiteralPath 'config/test-change-controls.json' -Raw | ConvertFrom-Json
+$register.base
+$path = 'rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java'
+$matches = @($register.controls | Where-Object path -CEQ $path)
+if ($matches.Count -ne 1) { throw 'Expected one control for the exact path.' }
+$matches[0] | ConvertTo-Json
+```
+
+## JSON schema
+
+| Field | Meaning |
+| --- | --- |
+| `base` | Full SHA of the reviewed ancestor, shared by the register. |
+| `path`, `owner` | Exact repository-relative path and its owner. |
+| `reason`, `criterion`, `proof` | Why it changed, the behavior checked and where to find the original evidence. |
+| `sha256`, `expires` | Digest of the reviewed file bytes and last review date. |
+| `allowDelete` | Explicit deletion permission for that path. |
+
+For shift-left changes, compare the expectations before and after the move. Keep device behavior such as gestures, rendering and process restore covered by the [Android acceptance guide](../rentz/adapters/ATF_Android.md).
+
+[Governance index](README.md) · [Chess register model](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
