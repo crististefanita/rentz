@@ -184,7 +184,9 @@ Dublarea se aplică fiecărui jucător o singură dată, inclusiv premiilor de s
 | Secvențe | Terminarea înaintea adversarilor, în limitele continuărilor legale și ale efectelor de rang. Culoarea cerută de o levată nu există aici. |
 | Inferență | Cărți proprii, mutări publice, pas la frontiera respectivă, dimensiuni, puncte și sosiri. Nu mâini adverse ori ordinea viitoare a pachetului. |
 
-Manifestul YAML consemnează responsabilul regulilor și legăturile cu testele. Profilul de punctaj stabilește punctele. [Jucătorii Normal/Hard](ATF_Learning.md) au mecanisme și bugete distincte, cu un reper păstrat pentru comparație. Calificarea se separă pe sub-joc, poziție și număr de jucători; câștigul agregat nu dovedește înțelegerea tuturor regulilor.
+Manifestul YAML consemnează responsabilul regulilor și legăturile cu testele. Profilul de punctaj stabilește punctele.
+
+[Jucătorii Normal/Hard](ATF_Learning.md) au mecanisme și bugete distincte, cu un reper păstrat pentru comparație. Calificarea se separă pe sub-joc, poziție și număr de jucători; câștigul agregat nu dovedește înțelegerea tuturor regulilor.
 
 ## Conservare și limite
 
