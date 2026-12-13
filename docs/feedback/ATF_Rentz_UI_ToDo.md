@@ -56,11 +56,11 @@ Contractul implementat aparține [integrării WEB–APK](../rentz/adapters/ATF_U
 
 - Pe un APK identificat, confirmați titlul și tabelul fără bold, separatoare continue între grupurile de jucători, 3–6 locuri și font mărit.
 - Verificați gestul din coloana fixă, revenirea din detaliile unei mâini și păstrarea poziției; comparațiile JVM nu certifică rasterul Android.
-- Confirmați focusul și tastatura pentru Nume deschis în timpul jocului; dialogul suspendă livrarea AI și reia același checkpoint la închidere. Politica Unicode rămâne în U02/U03.
+- Confirmați focusul și tastatura pentru Nume deschis în timpul jocului; dialogul suspendă livrarea AI și reia același checkpoint la închidere. [Politica Unicode verificată](#name-dialog-policy)
 
 | ID | Criteriu rămas |
 |---|---|
-| U02, U03 | Calificați rutele negative la font mărit: anularea, resetarea numelui, refuzul de salvare și confirmarea înlocuirii sesiunii. Aliniați filtrul UTF-16 al dialogului comun cu politica Rentz în puncte de cod. |
+| U02, U03 | Calificați rutele negative la font mărit: anularea, resetarea numelui, refuzul de salvare și confirmarea înlocuirii sesiunii. |
 | Istoric | Porniți tragerea de pe coloana fixă, inclusiv după fling. Confirmați deplasarea rândurilor la tragere și deschiderea exact a unui detaliu la atingere. |
 | U09 | Widgeturile `ScoreTableView` și `ScoreHistoryView` sunt comune. Rentz furnizează `Δ`/`Σ` în istoric și `Δ:`/`Σ:` la rezultat, identitățile mâinilor și callback-ul detaliilor. Pe Android rămân drag/fling pornit din coloana fixă, sincronizarea antetului și restaurarea poziției. Testele JVM cu porturi de scroll nu închid aceste criterii native. |
 
@@ -73,3 +73,17 @@ Pagina de punctaj folosește tabelul neutru Jucător/Δ:/Σ:, cu contribuțiile 
 ## Acceptanța acțiunilor mărite
 
 Păstrați separat acceptanța raster a APK-ului: etichete complete și derulare până la ultima acțiune, în RO/EN cu text mărit. Componentele califică rolurile și callback-urile comune, iar pixelii Android cer observația unui APK identificat.
+
+<a id="name-dialog-policy"></a>
+
+## Verified name policy
+
+The pinned Whist AAR accepts a Rentz input filter. The filter counts Unicode code points after trimming and NFC normalization. Save uses the same canonical form and checks the permitted characters. [Adapter](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/profile/RentzNameDialog.java) · [AAR provenance](../../rentz-lab-app/ui-library/provenance.json)
+
+| Component case | Verified behavior |
+| --- | --- |
+| Typing | Ten supplementary letters fit. The eleventh is refused as a whole. |
+| Paste and selection | A valid replacement fits. An over-limit paste preserves the selection. |
+| Normalization and save | Ten decomposed letters fit when their NFC form has ten code points. Invalid characters and blank names are refused when saved. |
+
+[Original test cases](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/RentzNameInputComponentTest.java) · [Quick evidence procedure](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)

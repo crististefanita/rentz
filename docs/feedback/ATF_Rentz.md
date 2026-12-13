@@ -17,7 +17,6 @@
 | Priority | Owner and observed gap | Evidence to close |
 | --- | --- | --- |
 | P1 | Reference app. Startup can show a black WebView on the inspected Android configuration. | Identify the runtime and cause with focused checks. Retain a usable startup screen and readable instructions before qualifying the rules. |
-| P2 | Persistence. The rules version is explicit. Legacy compatibility covers validated command replay. | Qualify representative migrations and refusal of incompatible sessions while preserving the original file. Record version identity and migration rules when a profile, score or option changes. |
 
 <a id="platforma-ios"></a>
 ## iOS platform
@@ -34,3 +33,19 @@
 - [Reusable governance and Kit adoption](README.md#contract-generic-pentru-guvernanță)
 - [Evidence retention](../rentz/delivery/ATF_Infrastructure.md#retenția-cache-urilor-și-a-fixture-urilor)
 - [Presentation and scoring](ATF_Rentz_UI_ToDo.md)
+
+<a id="session-compatibility"></a>
+
+## Verified session compatibility
+
+The Android file uses checkpoint schema 1. Rentz replays the journal under its recorded rules and score profile. The file is rewritten atomically on the next successful checkpoint.
+
+| Input | Compatibility rule |
+| --- | --- |
+| Missing rules, V1 or V2 | Keep legacy hand endings and the **LABORATORY_V1** awards. The next write records V2 explicitly. |
+| V3 | Keep completion on capture of the scoring cards and **LABORATORY_V1**. |
+| V4 | Keep the unique-last-place rule and **LABORATORY_V2** awards. |
+| Optional fields | An omitted sequence opener uses **ACTIVE_MIDDLE** and an omitted roster is derived from the seed. Explicit **JACK**, roster, command origin and the matching profile's achievement marks survive save and resume. Missing achievement progress starts empty. |
+| Unsupported identity | An unsupported schema, rules, score profile, policy or sequence opener refuses both the load and the first write. The original file stays byte-for-byte intact. |
+
+The five-seat checkpoint cases assert hand points and cumulative totals across continuation. For a change to the format, scoring or profile options, record the affected identities and migration rules and extend the fixture matrix. [Original file-backed cases](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java) · [Quick evidence procedure](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)

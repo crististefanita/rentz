@@ -22,6 +22,8 @@ The owner registers hold each acceptance criterion. The table below groups curre
 | Resume native acceptance offline | The launcher reuses the pinned regression and UI build. [Resume controls](ATF_Release_RAG.md#android-native-resume) · [Qualified implementation](https://github.com/crististefanita/rentz/commit/bdaf101138ee891fd4892ec03c4d834e40eebab2) | **16 → 15.** The offline implementation row closed. The device run remains in the first private APK qualification. |
 | Check the launcher registry in Quick | The hosted review verified the registry and both retained editions. [Registry criterion and receipt](ATF_Release_RAG.md#apk-launcher-preflight) | **15 → 15.** The criterion closed in the release register. |
 | Reuse verified Maven JAR/POM pairs | Hosted Quick installed six pairs in a fresh cache. Local controls verified six reuses in a warm cache and only one reinstall after corruption. [Cache criterion and receipts](ATF_Release_RAG.md#offline-library-bootstrap) | **15 → 15.** The criterion closed in the release register. |
+| Name policy in the shared dialog | The pinned Whist filter accepts ten normalized code points. Three Android component cases cover typing, paste and save validation. [Criterion and original test cases](ATF_Rentz_UI_ToDo.md#name-dialog-policy) | **15 → 14.** The filter criterion closed. Native focus and the enlarged-text routes remain under UI acceptance. |
+| Session compatibility and score migration | Three file-backed Android component cases verify scored replay, atomic save and refusal without overwriting the original. [Version rules and original test cases](ATF_Rentz.md#session-compatibility) | **14 → 13.** The compatibility criterion closed for the supported checkpoint identities. |
 
 For a closure, record the accepted criterion and its original evidence. Update the priority table when the work remaining in a row changes.
 
@@ -30,7 +32,7 @@ For a closure, record the accepted criterion and its original evidence. Update t
 
 ## Open priorities and pending criteria
 
-The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
+The table has **13 open priorities**. The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
@@ -44,11 +46,9 @@ The priority score adds impact /40, unmet criteria /30, feasibility /20 and docu
 | 8 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Full offline continuation exists. Promotion requires independent comparison on fresh sets, a documented sampler and transport of the public ledger in integration. |
 | 9 | **P2 · Native menu and history acceptance** · [U10–U11](ATF_Rentz_UI_ToDo.md#u10u11--acceptanța-nativă-a-meniului-și-istoricului) | 78 (30+23+17+8) | Confirm regular-weight text, separators, Name dialog focus and fixed-header drag/fling. A tap opens a single detail. Returning restores the scroll position. |
 | 10 | **P2 · Rule variants and configurable schedules** · [rule register](ATF_Rentz.md) | 77 (26+25+18+8) | Define contracts and cases for Totals Plus and disabled subgames before implementing either variant. |
-| 11 | **P2 · Name policy in the shared dialog** · [UI backlog](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | The J4 owner must align its UTF-16 filter with the consumer's character policy while preserving Rentz validation. |
-| 12 | **P2 · Session compatibility and score migration** · [rule register](ATF_Rentz.md) | 67 (23+20+16+8) | Migrate older sessions and new profile options without losing or reinterpreting data. |
-| 13 | **P2 · Typed test inheritance** · [shared governance contract](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Qualify a reusable inheritance API against Rentz's existing Jupiter cases before moving this remaining local adapter. |
-| 14 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
-| 15 | **P3 · Test Kit example portability** · [Test Kit adoption](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verify IntelliJ import from the isolated cache. An automated test already compiles the example and checks its verdict against the published JAR. |
+| 11 | **P2 · Typed test inheritance** · [shared governance contract](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Qualify a reusable inheritance API against Rentz's existing Jupiter cases before moving this remaining local adapter. |
+| 12 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
+| 13 | **P3 · Test Kit example portability** · [Test Kit adoption](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verify IntelliJ import from the isolated cache. An automated test already compiles the example and checks its verdict against the published JAR. |
 
 <details>
 <summary><strong>Score legend and closure</strong></summary>
