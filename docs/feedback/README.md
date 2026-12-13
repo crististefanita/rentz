@@ -45,9 +45,9 @@ The table has **5 open priorities**. The priority score adds impact /40, unmet c
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
 | 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Retain the signed and native evidence for the staged SHA and verify its execution ZIP from the published catalog. Exercise the [native resume procedure](../rentz/delivery/ATF_Release.md#resume-native-acceptance) on the runner before device operations. |
-| 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | The local foundation exists. Outstanding work includes profile import/sync, provenance, migration of thresholds and time zones, enlarged text and assistive catalog navigation. |
+| 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
 | 3 | **P1 · iOS support and qualification** · [iOS criteria](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decide whether iOS is in scope. Approval would require a native target, build, tests and independent evidence. |
-| 4 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Full offline continuation exists. Promotion requires independent comparison on fresh sets, a documented sampler and transport of the public ledger in integration. |
+| 4 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compare on fresh deals, document the sampler and verify the selected policy in the signed APK. |
 | 5 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
 
 <details>

@@ -84,6 +84,15 @@ flowchart LR
 
 </details>
 
+| Recorded origin | Effect on local eligibility |
+| --- | --- |
+| `MANUAL` | A human card counts toward manual play. |
+| `DELEGATED` | The assisted hand can earn assisted progress. A delegated human choice or card disqualifies manual evidence. |
+| `AUTOMATIC` | An opponent turn or a forced pass can coexist with manual evidence. A forced pass earns no manual card credit. |
+| `UNKNOWN` | Old commands without an origin restore as unknown. They supply no evidence of manual play. |
+
+[Provenance and replay component](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementPilotTest.java) · [Forced-pass and match provenance component](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java)
+
 The 18 gameplay rules are generated from YAML, six per difficulty. The catalog binds stable IDs, modes, metrics, thresholds and localized text, and build-time validation rejects invalid declarations. The Training catalog retains 500 Easy, 200 Medium and 100 Hard objectives. [Executable rules](../../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Command recorder](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/achievements/AchievementHand.java)
 
 ## Crediting distinct evidence

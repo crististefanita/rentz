@@ -149,10 +149,22 @@ flowchart LR
 <summary><strong>Legend — Two files with different authority</strong></summary>
 
 - **Checkpoint** — `session.json` holds the private seed, accepted commands and optional achievement progress. The session and updated progress share one replacement.
-- **Debug projection** — `actor-view.json` has the human seat's cards, public history and scores. The audit reconstructs completed hands from the private log and compares them with UI history.
+- **Debug projection** — `actor-view.json` publishes the visible hand, current revision and [settled public ledger](#actor-public-ledger). The audit replays the private checkpoint independently.
 - **Failure** — the default writer requires `ATOMIC_MOVE` and cleans only its own staging file. Debug publication errors are diagnosed separately from checkpoint writes.
 
 </details>
+
+<a id="actor-public-ledger"></a>
+
+### Settled public ledger
+
+| Field | Meaning |
+| --- | --- |
+| `view.completedHands` | Ordered settled hands, starting empty. Each row has `number`, `chooser`, `contract`, `blind`, `points` and `totals`. |
+| `view.chooser` in an open hand | Combine the current chooser with the rows to verify rotation and rebuild cumulative points through `PublicProgress.restore`. |
+| Private checkpoint | `session.json` retains the seed and accepted command stream for replay. Restoring it regenerates the same public projection. |
+
+The [Android component](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) checks a blind and a visible hand, rebuilds cumulative points from the exported rows and compares the projection after checkpoint replay.
 
 [Application and storage](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/RentzApplication.java) · [File adapter tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/FileSessionStorageTest.java)
 

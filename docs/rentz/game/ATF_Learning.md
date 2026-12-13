@@ -418,7 +418,7 @@ Admission verifies the structure and consistency of declared pairs. Provenance, 
 | Stage | Criterion before extending scope |
 |---|---|
 | Engine and policies | Passing components, permitted observation, bounded cost and validated offline games. |
-| Local application | The Android adapter uses the default factory and `RentzPlayer` interface. The full candidate remains offline. The debug codec does not yet carry `completedHands` to an external player. Promotion needs separate integration and qualification. |
+| Local application | Android uses the current default through `RentzPlayer`. Its [debug projection](ATF_Lifecycle.md#actor-public-ledger) carries the settled public ledger. Qualify any selected candidate on the signed APK before promotion. |
 | E2E | Start and play scenarios through the interface under an exclusive lease. Preserve data and display, retain native captures and compare scores with the oracle. |
 
 Offline games and injected results keep their own execution identities. The [transfer guide](../delivery/ATF_Transfer.md) records reusable lessons. [Components](../verification/ATF_Components.md) and [feedback](../../feedback/ATF_Rentz.md) own checks and active gaps.

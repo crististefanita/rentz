@@ -2,19 +2,19 @@
 
 ## Pe scurt
 
-Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de mentenanță ale adaptoarelor. [Regulile și fidelitatea](ATF_Rentz.md) și [prezentarea tablei și scorului](ATF_Rentz_UI_ToDo.md) au criterii proprii.
+Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de mentenanță ale adaptoarelor. [Regulile și modelul](ATF_Rentz.md) și [prezentarea tablei și scorului](ATF_Rentz_UI_ToDo.md) au criterii proprii.
 
 <a id="q08-forța-ai-se-măsoară-la-obiectivul-declarat"></a>
 
 ## Q08 · AI strength is measured on the declared objective
 
-**P2 · Engine AI and Android integration.** Promotion to the product default requires independent improvement on the declared objective and admission of the codec used by the app. [Evaluation contract](../rentz/game/ATF_Learning.md) · [Admission component](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
+**P2 · Engine AI and Android integration.** Promotion to the product default requires independent improvement on the declared objective and native qualification of the signed APK with the selected policy. [Evaluation contract](../rentz/game/ATF_Learning.md) · [Admission component](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
 
 - Compare a longer horizon with the fixed reference on fresh deals. Lock the candidate before exposing the batch. Keep a measured regression in the experimental profiles.
 - Describe the sampled distribution and the opponent families. Separate variation between hypothetical deals from continuation errors. Reduce a loss to a focused regression once the expected decision has an independent justification. [Direct JVM evidence](#q08-deterministic-checks)
 - Pin the live void-suit tactic and its switch before evaluation. Compare candidate and reference on the same deals and seat rotations, grouped by contract and table size. Record points, win credit, cost and the paired interval by seed. The full profile needs its own evaluation. [Tactical branch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/TacticalPolicy.java)
 - Evaluate the contextual profile separately from the candidate with public proof. Use the paired comparison to decide whether to retain a local tactic.
-- Carry the complete public ledger across the Android boundary. Align the codec, policy identity and APK before native qualification.
+- Qualify the selected candidate on the signed APK. Bind its policy identity to the native evidence.
 
 <a id="q08-deterministic-checks"></a>
 
@@ -59,12 +59,6 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 | P3 | Jurnalul comun acoperă trecerea din joc la decontare și reluare prin ambele adaptoare. Alegerea contractului și pasul forțat au încă probe separate. | Refolosiți formatul jurnalului pentru un exemplu scurt numai dacă apare o divergență între adaptoare la aceste tranziții. Asigurați o singură așteptare per stare publică. |
 
 [Harta testelor executabile](../rentz/verification/ATF_ExecutableTests.md) verifică metodele și comenzile JVM pentru mutările mesei, punctaj, Automat și tranzițiile sesiunii.
-
-<a id="atlas-execution-index"></a>
-
-### Atlas execution index
-
-Atlas has one execution path across editions. The published index links directly to the owning guides. The edition check rejects a missing entry anchor, a missing route and a destination removed from both editions. [Execution index](../testing/execution/README.md#overview)
 
 <a id="public-replay-coverage"></a>
 
