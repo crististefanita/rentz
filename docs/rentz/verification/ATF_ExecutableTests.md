@@ -47,6 +47,8 @@ flowchart LR
 - **Positive.** [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · The chooser leads each base contract at tables of three to six players.
 - **Negative.** [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · After the cards are revealed, the game rejects a blind choice and preserves the observed state.
 
+- **Command admission.** [Unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java) exercise an invalid opening seat, a different player choosing, and a second choice after play starts. The refusal preserves every seat observation.
+
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test
 ~~~
@@ -57,8 +59,16 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#ch
 - **Positive.** [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · After an ace leaves no playable card, passing advances the turn and preserves the board and score.
 - **Negative.** [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · When a card is playable, the game rejects a pass and preserves the observed state.
 
+- **Command admission.** [Unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java) check turn ownership, phase and contract. A forced pass records the board size and advances the actor without moving cards.
+
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test
+~~~
+
+Use one unit selector for both command boundaries.
+
+~~~powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=RentzCommandUnitTest' test
 ~~~
 
 <a id="closing-trick"></a>

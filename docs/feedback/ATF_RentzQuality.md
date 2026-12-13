@@ -65,6 +65,23 @@ The unit cases replay the first trick and a forced Rentz pass in two fixed deals
 
 The 55 compiled production classes matched by SHA-256.
 
+<a id="command-admission-coverage"></a>
+
+### Contract choice and forced pass in the engine
+
+- The configured first chooser opens the hand. A wrong actor or a repeated choice leaves every seat observation intact. [Contract choice](../rentz/verification/ATF_ExecutableTests.md#contract-choice)
+- A legal forced pass records the actor and board size, preserves hand sizes and points, and advances the turn. Quick also exercises refusals by phase, contract and actor. [Forced pass](../rentz/verification/ATF_ExecutableTests.md#forced-pass)
+
+| JaCoCo and JUnit | Before | With unit cases |
+| --- | ---: | ---: |
+| First chooser in the constructor | 4/6 | 6/6 |
+| `RentzMatch.choose` | 10/12 | 12/12 |
+| `RentzMatch.pass` | 6/8 | 8/8 |
+| Engine branches | 1088/1181 | 1094/1181 |
+| Passing engine cases | 285 | 293 |
+
+The same 55 production class files were compared by SHA-256.
+
 ## Distribuția APK
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |

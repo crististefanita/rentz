@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler and utility unit suites in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility and objective checks while retaining every previous selector.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility and command admission unit suites in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility, objective and command admission checks while retaining every previous selector.",
       "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "19dca04cb4cecdb608edf348bfb3a06fd6959c101e5bb43c9fe0557578a928f6"
+      "sha256": "ae724ed855d44ee3bbc7a1ed3a954dd49bfd266e2a86b2b64e4bf7beca0a3a4a"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -1409,6 +1409,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "50e250cd30fdbd6e46b8242433d347d799ad3622a8a47bb57c78b28baa22d361"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Qualify contract choice and forced pass at their normal engine entry points.",
+      "criterion": "Reject invalid opening seats, wrong actors and wrong phases without changing observed state. For a legal pass, retain cards and scores, record the board size and advance once.",
+      "proof": "RentzCommandUnitTest XML, before and after JaCoCo, and isolated chooser and turn authority controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b9d53525d0425725c7e48344c3c838d28f2ec9a13e8889c81b3ccc0f8aaad094"
     }
   ]
 }

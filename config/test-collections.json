@@ -18,6 +18,7 @@
         "DecisionEvaluatorUnitTest",
         "KnowledgeSamplerUnitTest",
         "MatchUtilityUnitTest",
+        "RentzCommandUnitTest",
         "LastTricksWinProofUnitTest",
         "ScoreSettlementTest",
         "RentzRuleComponentTest",
