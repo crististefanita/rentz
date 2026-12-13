@@ -12,8 +12,6 @@ A Rentz Lab release identifies the signed Android APK, its build source, the gat
 | PREPARED | Offline regression and native acceptance passed for the pinned candidate. The dossier binds the test build and original receipts to that source and verifies the signed distribution APK. |
 | PUBLISHED | The tag identifies the qualified sources. The published release entry and the complete downloaded APK match the declared channel and signed artifact. |
 
-<a id="calificarea-ios"></a>
-
 Review a candidate in this order.
 
 1. Identify the source and APK that entered qualification.
@@ -22,9 +20,24 @@ Review a candidate in this order.
 
 Use [qualification recovery](../verification/ATF_Qualification.md#recovering-qualification) when a run ends without a usable receipt.
 
-## iOS qualification
+<a id="calificarea-ios"></a>
 
-The current catalog and RAG gates qualify the Android APK. An iOS delivery would require a native target, its own signed artifact and explicit qualification and distribution gates. [Extension criteria](../../feedback/ATF_Rentz.md#platforma-ios)
+## Delivery scope
+
+| Platform | Delivery and verification |
+| --- | --- |
+| Android | [Signed APK catalog](../../../release/README.md), with the RAG dossier and installed APK checks. |
+| Web | [GitHub Pages workflow](../../../.github/workflows/rentz-pages.yml), with its browser build and qualification. |
+| Native iOS | Very low priority. Start a native delivery only after a separate product decision. |
+
+<details>
+<summary><strong>Admission of a future native iOS release</strong></summary>
+
+- **Components.** Run the same rule, scoring, Normal and Hard, configuration and resume vectors on the chosen iOS target. Exercise persistence and adapter lifecycle separately.
+- **Device.** Pin the Xcode and iOS versions and qualify the declared matrix. On a physical iPhone, verify installation, a match, saving and resumption.
+- **Distribution.** Identify the signed iOS artifact and channel receipts. Verify that an iOS candidate supplied with Android evidence alone reports missing iOS proof.
+
+</details>
 
 ## Candidate version and staging
 

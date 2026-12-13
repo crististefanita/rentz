@@ -32,6 +32,7 @@ The owner registers hold each acceptance criterion. The table below groups curre
 | Typed test inheritance | The Jupiter oracle qualified the generic resolver used by the Rentz inventory. [API and cases](ATF_Shared_Governance.md#remaining-reuse-boundary) | **8 → 7.** The reusable API is qualified in Rentz. |
 | Rentz Lab rules and scoring | Product scope decision. [Rule contract](../rentz/game/ATF_RuleSources.md) | **7 → 6.** The product uses its own rules and score profiles. The comparison criterion was withdrawn. |
 | Native acceptance scope | Product scope decision. [Android acceptance](../rentz/adapters/ATF_Android.md) | **6 → 5.** Device acceptance covers the Rentz Lab APK. The external startup criterion was withdrawn. |
+| Current delivery scope | Product decision. [Android, Web and future iOS](../rentz/delivery/ATF_Release.md#calificarea-ios) | **5 → 4.** Android and Web are active. Native iOS moved to very low priority. |
 
 For a closure, record the accepted criterion and its original evidence. Update the priority table when the work remaining in a row changes. Publish the reviewed editions and verify the live checkout against origin/main.
 
@@ -40,15 +41,14 @@ For a closure, record the accepted criterion and its original evidence. Update t
 
 ## Open priorities and pending criteria
 
-The table has **5 open priorities**. The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
+The table has **4 open priorities**. The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
 | 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The [public APK evidence](../../release/README.md) is verified. Complete the private run on `rentz-release`, then bind its signed APK, native originals and execution ZIP to publication. |
 | 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
-| 3 | **P1 · iOS support and qualification** · [iOS criteria](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decide whether iOS is in scope. Approval would require a native target, build, tests and independent evidence. |
-| 4 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compare on fresh deals, document the sampler and verify the selected policy in the signed APK. |
-| 5 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
+| 3 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compare on fresh deals, document the sampler and verify the selected policy in the signed APK. |
+| 4 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
 
 <details>
 <summary><strong>Score legend and closure</strong></summary>
@@ -58,6 +58,10 @@ The table has **5 open priorities**. The priority score adds impact /40, unmet c
 - Close a test criterion with its original receipt. Record a scope withdrawal as a product decision.
 
 </details>
+
+### Very low priority
+
+- **Native iOS.** Revisit when a separate product decision puts it on the delivery plan. [Admission criteria](../rentz/delivery/ATF_Release.md#calificarea-ios)
 
 <a id="închidere-și-transfer"></a>
 

@@ -32,15 +32,6 @@
 
 Totals Plus becomes available after scoring and completion have been qualified. Exposing portfolios in Android or Web requires setup and journal support before device acceptance. [Rule sources](../rentz/game/ATF_RuleSources.md)
 
-<a id="platforma-ios"></a>
-## iOS platform
-
-**P1 · Rentz product.** A separate iOS delivery starts with a product scope decision. [Current qualification](../rentz/delivery/ATF_Release.md#calificarea-ios)
-
-- **Components.** Run the same rule, score, Normal and Hard, configuration and resume vectors on the chosen iOS engine. Exercise persistence and adapter lifecycle separately.
-- **Native acceptance.** Pin the Xcode and iOS versions and qualify the declared matrix. On a physical iPhone, verify installation, a match, saving and resumption.
-- **Distribution.** Identify the artifact, signer and iOS channel receipts. Provide Android-only evidence to a candidate that declares iOS and verify that the gate identifies the missing iOS proof.
-
 <a id="contracte-înrudite"></a>
 ## Related contracts
 
