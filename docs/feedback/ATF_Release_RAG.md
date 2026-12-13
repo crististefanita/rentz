@@ -8,7 +8,9 @@
 
 ### Califică primul APK din apelantul privat Actions
 
-**P1 · Operator de livrare.** Rulează [workflow-ul de calificare APK](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification) pentru următorul candidat eligibil. Regulile de reutilizare Gradle și [auditul ZIP-ului de execuție](../rentz/delivery/ATF_Release.md#execution-proof-catalog) au proceduri proprii.
+**P1 · În așteptarea unui runner.** Candidatul 0.36.7 este în staging. Apelantul privat are workflow-ul fixat și în prezent are zero runneri înregistrați. [Procedura Actions](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
+
+Controlul găzduit verifică declanșarea, formatul commitului și versiunea înainte de a aloca lucrul pe Windows. Actualizează referința către workflow-ul revizuit în apelant înaintea primei calificări. [Controlul apelantului](../../.github/workflows/rentz-apk-qualification.yml)
 
 | Închide punctul când | Dovada originală |
 | --- | --- |
@@ -16,9 +18,7 @@
 | Ambele ramuri declară și leagă ZIP-ul de execuție al ediției. | Amprenta din catalog, verdictul ZIP din clonă curată și recipisa de închidere a publicării. |
 | Pilotul revizuiește dosarul semnat original al rulării private. | Recipisa reviziei și referințele către raportul de instalare, dovada semnăturii și XML-urile originale. |
 
-[Dosarul Android publicat](../../release/README.md) păstrează APK-ul semnat și originalele calificării manuale. Punctul se închide cu recipisele de execuție și publicare ale apelantului privat din Actions.
-
-[Revizia Quick în RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) descrie traseul pentru schimbările limitate la teste.
+[Dosarul Android publicat](../../release/README.md) păstrează ultimul APK semnat și originalele calificării manuale.
 
 ## Verificări de dovezi integrate
 

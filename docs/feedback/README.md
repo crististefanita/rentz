@@ -19,6 +19,7 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 | --- | --- | --- |
 | Domeniul livrării curente | Decizie de produs. [Android, Web și opțiunea iOS](../rentz/delivery/ATF_Release.md#calificarea-ios) | **5 → 4.** Android și Web sunt active. iOS nativ trece la prioritate foarte mică. |
 | Politica Hard livrată | Comparația la patru locuri, proba samplerului și identitatea APK-ului semnat sunt verificate. [Decizia și originalele](../rentz/game/ATF_Learning.md#signed-0366-policy) | **4 → 3.** Comparația s-a închis cu decizia de a opri promovarea. |
+| Apelant APK și progres local | [Controlul intrărilor înainte de jobul Windows](ATF_Release_RAG.md#first-private-apk-qualification) · [Reguli comune de reluare pentru Android și Web](../rentz/adapters/ATF_AchievementsProfile.md#local-progress-admission) | **3 → 3.** Rămân proba pe dispozitiv, transferul profilului și accesibilitatea. |
 
 La închidere, consemnați criteriul acceptat și dovada originală. Actualizați tabelul când se schimbă ce mai rămâne de făcut într-un rând. Publicați edițiile verificate și confirmați sincronizarea copiei live cu origin/main.
 
@@ -30,7 +31,7 @@ Tabelul are **3 priorități deschise**. Scorul de prioritate adună impactul /4
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
-| 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | [Dovezile APK-ului public](../../release/README.md) sunt verificate. Califică o ediție pe runnerul privat `rentz-release` și leagă APK-ul semnat, rapoartele native și ZIP-ul acelei rulări de publicare. |
+| 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Candidatul din staging așteaptă un runner `rentz-release` online. Califică și publică APK-ul semnat cu originalele native și ZIP-ul de execuție. |
 | 2 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Califică importul și sincronizarea profilului, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă. |
 | 3 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
 

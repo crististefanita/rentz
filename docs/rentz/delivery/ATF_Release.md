@@ -207,6 +207,7 @@ flowchart LR
 | Intrare pregătită | Valoare cerută |
 | --- | --- |
 | Repository apelant | Declanșare manuală dintr-un repository privat de operare al aceluiași owner. Accesul aparține operatorilor release-ului. |
+| Control găzduit al intrărilor | Verifică declanșarea privată manuală, SHA-ul complet cu litere mici și versiunea numerică `major.minor.patch` înainte de alocarea Windows. Windows verifică apoi worktree-ul din staging. [Controlul apelantului](../../../.github/workflows/rentz-apk-qualification.yml) |
 | Runner și mediu | Runner Windows cu eticheta `rentz-release`, cu Java, Maven, SDK, cache-uri, rezervarea Android și identitatea DPAPI existente. Configurează mediul `rentz-release` în repository-ul apelant. |
 | Sursă | `RENTZ_RELEASE_SOURCE_ROOT` conține calea absolută către worktree-ul curat și înregistrat al candidatului. SHA-ul și versiunea din catalogul de staging trebuie să corespundă cererii. |
 

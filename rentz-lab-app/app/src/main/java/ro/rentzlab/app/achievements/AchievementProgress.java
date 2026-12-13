@@ -1,12 +1,16 @@
 package ro.rentzlab.app.achievements;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import ro.rentzlab.app.profile.LocalProfile;
+import ro.rentzlab.core.Contract;
 import ro.rentzlab.core.deal.DealSeed;
 
 public record AchievementProgress(LocalProfile profile, Map<String, List<Mark>> marks) {
@@ -23,6 +27,41 @@ public record AchievementProgress(LocalProfile profile, Map<String, List<Mark>> 
 
     public static AchievementProgress empty(LocalProfile profile) {
         return new AchievementProgress(profile, Map.of());
+    }
+
+    public static AchievementProgress restore(LocalProfile profile, Map<String, List<Mark>> marks) {
+        int known = 0;
+        for (var badge : AchievementCatalog.all()) {
+            var rows = marks.get(badge.id());
+            if (rows == null) continue;
+            if (rows.size() > badge.goal()) throw new IllegalArgumentException("Achievement goal exceeded");
+            var keys = new HashSet<String>();
+            LocalDate lastDay = null;
+            for (var mark : rows) {
+                if (!validKey(badge.unit(), mark.key()) || !keys.add(mark.key())) {
+                    throw new IllegalArgumentException("Invalid or repeated achievement evidence");
+                }
+                if (badge.unit() == AchievementCatalog.Unit.DAY) {
+                    var day = mark.at().atZone(profile.zone()).toLocalDate();
+                    if (lastDay != null && !day.isAfter(lastDay)) {
+                        throw new IllegalArgumentException("Repeated or reversed achievement day");
+                    }
+                    lastDay = day;
+                }
+            }
+            known++;
+        }
+        if (known != marks.size()) throw new IllegalArgumentException("Unknown achievement identifier");
+        return new AchievementProgress(profile, marks);
+    }
+
+    private static boolean validKey(AchievementCatalog.Unit unit, String key) {
+        return switch (unit) {
+            case CONTRACT -> Arrays.stream(Contract.values()).anyMatch(contract -> contract.name().equals(key));
+            case TABLE -> key.matches("[3-6]");
+            case HAND -> key.matches("[3-6]:[0-9]{1,15}:[1-9][0-9]?");
+            case MATCH, DAY -> key.matches("[3-6]:[0-9]{1,15}");
+        };
     }
 
     public int count(AchievementCatalog.Badge badge) { return marks.getOrDefault(badge.id(), List.of()).size(); }

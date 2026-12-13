@@ -120,7 +120,7 @@ public final class RentzBrowserProfile implements BrowserExperience {
             var mark = new AchievementProgress.Mark(decode(fields[1]), Instant.ofEpochMilli(Long.parseLong(fields[2])));
             marks.computeIfAbsent(id, ignored -> new ArrayList<>()).add(mark);
         }
-        return new AchievementProgress(profile, marks);
+        return AchievementProgress.restore(profile, marks);
     }
 
     private void writeProgress(AchievementProgress value) {

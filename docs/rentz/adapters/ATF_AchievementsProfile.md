@@ -150,7 +150,16 @@ flowchart LR
 
 </details>
 
-Pe Android, decoderul validează marcajele, UUID-ul și fusul profilului. Repository-ul încarcă marcajele pentru aceeași identitate sau inițializează progresul gol. [Admiterea checkpoint-ului](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) arată ce se întâmplă cu intrările invalide și cu jurnalele vechi.
+<a id="local-progress-admission"></a>
+
+| Reluarea progresului local | Regula de admitere |
+| --- | --- |
+| Profil | Fiecare adaptor citește formatul existent, UUID-ul și fusul salvat. Android aplică marcajele doar profilului local cu aceeași identitate. |
+| Marcaje | Validatorul comun verifică ID-ul realizării, pragul, cheia dovezii și duplicatele. |
+| Zile | Marcajele zilnice cer partide diferite și date strict crescătoare în fusul salvat. |
+| Refuz | Progresul invalid este refuzat la citire. Citirea păstrează valoarea originală din stocare. |
+
+[Teste pentru checkpoint Android](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · [Teste de reluare Web](../../../atf-ui-browser/tests/ro/rentzlab/browser/RentzBrowserComponentTest.java) · [Admiterea checkpoint-ului](../game/ATF_Lifecycle.md#citirea-checkpoint-ului)
 
 ## Explorarea obiectivelor
 

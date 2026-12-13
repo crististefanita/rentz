@@ -80,6 +80,6 @@ Vezi [testele Rentz](../../atf-tests/src/test/java/atf/rentz/governance/document
 | Responsabil | Starea traducerii |
 | --- | --- |
 | Feedback de model Rentz | [Registrul regulilor și modelului](ATF_Rentz.md) este disponibil în ambele ediții. Ancorele românești inițiale sunt valabile și în ediția engleză. |
-| Feedback Rentz | Mai trebuie completate edițiile EN pentru [interfață](ATF_Rentz_UI_ToDo.md) și [realizări](ATF_Rentz_Achievements_ToDo.md). Criteriile de componentă și native rămân în feedbackul responsabil. |
+| Feedback Rentz | Mai trebuie completată ediția EN a [registrului de interfață](ATF_Rentz_UI_ToDo.md). |
 | Ghidurile bibliotecilor comune | [Responsabilitatea și proveniența bibliotecilor](../governance/Shared_Governance.md) urmăresc materialul comun și producătorul său. |
 | Dovezi publicate | Documentele fiecărei ediții păstrează limba și octeții dovezilor publicate. [Retenție](../rentz/delivery/ATF_Retention.md#published-evidence-pair) |

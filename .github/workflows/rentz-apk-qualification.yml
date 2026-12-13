@@ -23,12 +23,20 @@ jobs:
       PRIVATE_CALLER: ${{ github.event.repository.private }}
       CALLER_OWNER: ${{ github.repository_owner }}
       CALLER_EVENT: ${{ github.event_name }}
+      SOURCE_SHA: ${{ inputs.source }}
+      VERSION: ${{ inputs.version }}
     steps:
-      - name: Require a manual run from the private release repository
+      - name: Validate the private call and staged candidate inputs
+        shell: bash
         run: |
-          test "$PRIVATE_CALLER" = true &&
-          test "$CALLER_OWNER" = crististefanita &&
-          test "$CALLER_EVENT" = workflow_dispatch
+          if [[ "$PRIVATE_CALLER" != true || "$CALLER_OWNER" != crististefanita || "$CALLER_EVENT" != workflow_dispatch ]]; then
+            echo '::error::Manually dispatch from a private release repository owned by crististefanita.'
+            exit 1
+          fi
+          if [[ ! "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ || ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo '::error::Supply the full lowercase candidate SHA and staged version (major.minor.patch).'
+            exit 1
+          fi
 
   qualify:
     needs: caller
