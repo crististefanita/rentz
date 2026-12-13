@@ -11,6 +11,7 @@ public final class RuleProfiles {
     private RuleProfiles() { }
     public static ScoreProfile read(Path file) throws IOException {
         JsonNode root=YamlDocuments.read(file);
+        if (root == null || !root.isObject()) throw new IllegalArgumentException("Score profile object required");
         int version = integer(root, "schemaVersion");
         var fields = new HashSet<>(Set.of("schemaVersion", "profile", "status", "penaltyMagnitudes", "rewards"));
         if (version == 1) fields.add("referencePresetParity");
