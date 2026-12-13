@@ -6,36 +6,9 @@ Registrul urmărește admiterea politicilor AI, comportamentul adaptoarelor și 
 
 <a id="q08-forța-ai-se-măsoară-la-obiectivul-declarat"></a>
 
-## Q08 · Admiterea unei politici AI
+## Dovezile evaluării AI
 
-Fixează candidatul și protocolul înainte de expunerea distribuirilor noi. [Ghidul evaluării pereche](../rentz/game/ATF_Learning.md#paired-evaluation-evidence) definește populația, obiectivele și dovezile care se pot reproduce.
-
-```mermaid
-flowchart LR
-    accTitle: De la candidatul AI la APK-ul semnat
-    accDescr: Evaluarea pereche compară politicile fixate pe distribuiri rezervate. Rezultatul eligibil trece la calificarea Android. Rezultatul neconcludent sau slab păstrează reperul activ.
-    POLICY["Candidat și reper fixate"] -->|aceleași distribuiri și locuri| PAIRS["Partide pereche"]
-    PAIRS -->|recalculează indicatorii| DECIDE{"Obiectiv și credit de victorie atinse?"}
-    DECIDE -->|nu| KEEP["Păstrează reperul"]
-    DECIDE -->|da| APK["Califică APK-ul semnat"]
-```
-
-<details>
-<summary><strong>Legendă</strong></summary>
-
-- **Protocol.** Fixează profilul de punctaj, obiectivul, bugetul și lotul. Include familiile de adversari Normal și Hard de referință.
-- **Decizie.** Recalculează limita inferioară a intervalului pentru obiectiv, pe distribuiri. Compară creditul de victorie în fiecare familie obligatorie.
-- **APK.** Leagă identitatea politicii de buildul semnat și de dovezile native înainte de a o activa implicit.
-
-</details>
-
-| Criteriu deschis | Dovadă cerută |
-| --- | --- |
-| Calibrarea eșantionării | Consemnează distribuția eșantionată, lumile fezabile, familiile de adversari și costul simulării. Raportează pe contract și număr de locuri când aceste dimensiuni contează. |
-| Compararea candidatului | Compară pe aceleași distribuiri și rotații ale locurilor. Păstrează punctele pereche, creditul de victorie și intervalul pentru obiectivul declarat. |
-| Admiterea nativă | Verifică politica selectată în APK-ul semnat. Leagă buildul și verdictul nativ de aceeași sursă. |
-
-Setările Android implicite se află în [fișierul politicii](../../config/rentz-policy.yaml). [Registrul public](../rentz/game/ATF_Lifecycle.md#actor-public-ledger) exportat de Android are probă de reluare. Eligibilitatea candidatului se decide prin [contractul de admitere](../rentz/game/ATF_Learning.md#admiterea-rezultatelor-reluate).
+[Evaluarea și decizia 0.36.6](../rentz/game/ATF_Learning.md#signed-0366-policy) leagă rezultatele pereche și verificarea samplerului de APK-ul semnat. Urmează [contractul de admitere](../rentz/game/ATF_Learning.md#paired-evaluation-evidence) pentru un candidat viitor.
 
 <a id="public-replay-coverage"></a>
 

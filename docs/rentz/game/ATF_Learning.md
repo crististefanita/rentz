@@ -61,7 +61,25 @@ flowchart LR
 | Dimensiunea mâinii | Limitează capacitatea fiecărui loc. | Nu identifică rangurile singură. |
 | Istoric public al mâinilor | Reface totalurile, rotația și sub-jocurile rămase fiecărui alegător. | Nu reconstruiește cărțile reale adverse sau seed-ul real. |
 
-`KnowledgeSampler` validează jurnalul public înainte de a potrivi cărțile necunoscute cu locurile disponibile în ordine aleatorizată. `DecisionEvaluator` reface apoi jocul pentru distribuirea propusă, folosind același jurnal. Uniformitatea, calibrarea probabilităților și modelele adversarilor se evaluează separat în arenă.
+`KnowledgeSampler` validează jurnalul public, amestecă separat cărțile necunoscute și locurile vacante, apoi le potrivește, refăcând atribuiri când e necesar. `DecisionEvaluator` reia fiecare atribuire prin jurnalul public. Căutarea folosește aceste atribuiri ca distribuiri ipotetice.
+
+<a id="sampler-calibration"></a>
+
+### Comparație cu atribuirile exacte
+
+| Verificare | Observație |
+| --- | --- |
+| Populație | Câte o poziție din finalul mâinii pentru fiecare dintre cele opt contracte, la fiecare dimensiune de masă de la trei la șase locuri. |
+| Fezabilitate | Toate cele 4.096 de extrageri din fiecare poziție au aparținut mulțimii exacte permise de jocul public. În cele 32 de mulțimi a apărut fiecare atribuire fezabilă. |
+| Frecvențe | Cea mai mare distanță de variație totală față de ponderi egale a fost 0,100206, într-o poziție de Regele de cupă cu șase locuri și 108 atribuiri fezabile. |
+
+<details>
+<summary><strong>Legendă — Cum citim frecvențele</strong></summary>
+
+- **Mulțimea exactă** — enumeră toate atribuirile din finalul unei mâini cu cel mult șase cărți necunoscute. Urmează prima acțiune legală din mâini inițiale explicite până la prima poziție cu mai multe atribuiri.
+- **Variație totală** — înjumătățește suma diferențelor absolute dintre frecvențele observate și ponderile egale. Probabilitățile adversarilor și pozițiile tipice cer calibrare proprie.
+
+</details>
 
 Profilul de victorie încearcă și enumerarea la cel mult șase cărți necunoscute.
 
@@ -290,6 +308,34 @@ Folosește jurnalul reținut pentru a extrage starea publică a unei decizii. Re
 [Arena](../../../atf-tests/src/main/java/atf/rentz/OfflineArena.java) · [Testele agregării](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
 
 [Calificarea livrării și revizia LangGraph propusă](../verification/ATF_Qualification.md#recovering-qualification) tratează dovezile de release.
+
+<a id="signed-0366-policy"></a>
+
+### Hard în APK-ul semnat 0.36.6
+
+Politica a ratat pragul de admitere offline. Evaluarea se încheie cu decizia de a păstra ediția publicată și de a opri promovarea pe baza acestor rezultate.
+
+Arena a folosit 16 distribuiri noi la patru locuri, toate cele patru rotații și două familii de adversari. Fiecare partidă a candidatului a avut pereche cu reperul Hard, pe aceeași distribuire, în același loc și împotriva acelorași adversari.
+
+| Familie de adversari | Perechi | Credit candidat | Credit reper | Limită inferioară |
+| --- | ---: | ---: | ---: | ---: |
+| `NORMAL` | 64 | 0,6563 | 0,6094 | -0,0156 |
+| `HARD_REFERENCE` | 64 | 0,2969 | 0,2500 | -0,0625 |
+
+Limita este unilaterală, la 97,5% pentru fiecare familie. Promovarea cere o limită strict pozitivă a creditului de victorie în ambele familii.
+
+APK-ul semnat leagă proba de setările livrate `MATCH_WIN_PROVEN` și `PUBLIC_VOID_AWARE`, cu opt lumi și 65.536 de tranziții. Recipisa smoke arhivată pentru Android API 28 identifică același APK prin SHA-256. O schimbare de motor sau de politică cere admitere proprie.
+
+[Dovezile originale ale arenei și samplerului](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [APK-ul publicat](../../../release/README.md)
+
+<details>
+<summary><strong>Conținut și reutilizare</strong></summary>
+
+Arhiva păstrează protocolul, scorurile pereche, jurnalele selectate, logurile, XML-urile originale, recipisa smoke pentru APK-ul semnat și extrasul din bytecode. Stările generatorului din lot au fost expuse. Folosește-le pentru reproducere și rezervă un lot nou pentru o altă admitere.
+
+Logul refuzului și `admission.json` sunt originale. `closeout.json` consemnează reluarea independentă a verdictului și verificarea runtime-ului, după ce lansatorul vechi a omis recipisa de execuție. [Lansatorul corectat](../../../atf-tests/tools/run-arena.ps1) păstrează `execution.json` când Java refuză promovarea.
+
+</details>
 
 ### Identitatea distribuirii și expunerea
 

@@ -260,9 +260,14 @@ flowchart LR
     PIN -->|blochează| REVIEW["Inspectează originalul"]
 ```
 
-- **Sursă.** Același SHA și aceeași versiune pregătită. Recipisa originală și fișierele admise ale regresiei și buildului UI sunt copiate în dosarul nou.
-- **Dispozitiv.** După admitere, preflight eliberează rezervarea scurtă. Acceptanța nativă obține propria rezervare. Dacă există ieșire nativă, verificați restaurarea înaintea unei calificări noi.
-- **Continuare.** Lansatorul ajunge la RAG și semnare după trecerea noii acceptanțe native. Revizia de promovare rămâne obligatorie.
+<details>
+<summary><strong>Legendă — Intrările necesare pentru reluare</strong></summary>
+
+- **Sursă** — păstrează commitul de livrare și versiunea pregătită. Copiază recipisa originală și fișierele admise ale regresiei și buildului UI în dosarul nou de dovezi.
+- **Dispozitiv** — preflight închide rezervarea sa înainte ca acceptanța nativă să preia alta. Dacă proba inițială a lăsat rezultate native, verifică restaurarea.
+- **Continuare** — acceptanța nativă reușită deschide RAG și semnarea. Promovarea are propria revizie.
+
+</details>
 
 <details>
 <summary><strong>Comandă — Reia calificarea într-un director nou</strong></summary>

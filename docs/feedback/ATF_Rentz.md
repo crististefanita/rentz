@@ -1,11 +1,5 @@
 # Lacunele active ale modelului Rentz
 
-## Reguli și jucători
-
-| Prioritate | Responsabil și diferență | Criteriu de închidere |
-|---|---|---|
-| P2 | AI. Alegerea Normal folosește reperul simplu, iar continuarea Hard presupune adversari tactici și distribuiri fezabile. | [Criteriile strategice](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) urmăresc calibrarea distribuirilor, alegerea sub-jocului, jocul cărții și admiterea codec-ului Android. |
-
 <a id="qualified-match-schedule"></a>
 
 ## Programul configurabil al motorului
