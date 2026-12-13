@@ -10,7 +10,7 @@ The owner registers hold each acceptance criterion. The table below groups curre
 | --- | --- |
 | Rules and model | [Original game, rules and integration](ATF_Rentz.md) |
 | Interface and player profile | [UI acceptance](ATF_Rentz_UI_ToDo.md) · [Achievements](ATF_Rentz_Achievements_ToDo.md) |
-| Quality and delivery | [Engine and verification](ATF_RentzQuality.md) · [RAG and APK](ATF_Release_RAG.md) · [Comparative review](ATF_Comparative_Review.md) |
+| Quality and delivery | [Engine and verification](ATF_RentzQuality.md) · [RAG and APK](ATF_Release_RAG.md) · [Quality requirements](ATF_Comparative_Review.md) |
 | Shared governance | [Adoption and remaining translation work](ATF_Shared_Governance.md) |
 
 <a id="verified-progress"></a>
@@ -28,6 +28,8 @@ The owner registers hold each acceptance criterion. The table below groups curre
 | Test Kit example portability | IntelliJ IDEA 2024.3.7.1 imported the standalone consumer from the isolated Maven repository. The test verified the accepted verdict and the original JUnit failure with the published Kit. [Offline import and reproduction](../../lib/README.TestKit.md#offline-intellij-import) | **12 → 11.** The import criterion closed. |
 | Native table, turn and score | Android API 28 verified the compact table and confirmed score at 3, 5 and 6 seats. [Acceptance](ATF_Rentz_UI_ToDo.md#compact-native-table) | **11 → 10.** U01, U04, U05, R02, U07, S01 and S04 closed for the native profile. |
 | Native AutoPlay timing and cancellation | The original journal and frame trace confirmed delegation, navigation, system pause and reset at the next hand. [Acceptance](ATF_Rentz_UI_ToDo.md#android-autoplay-timing) | **10 → 9.** The APK criterion closed. Web playback stop stays in UI feedback. |
+| Variant contract and configurable schedule | The engine verified smaller portfolios and public continuation at 3–6 seats. [Contract and cases](ATF_Rentz.md#qualified-match-schedule) | **9 → 8.** The engine contract is qualified. Product selection and Totals Plus scoring have separate admission criteria. |
+| Typed test inheritance | The Jupiter oracle qualified the generic resolver used by the Rentz inventory. [API and cases](ATF_Shared_Governance.md#remaining-reuse-boundary) | **8 → 7.** The reusable API is qualified in Rentz. |
 
 For a closure, record the accepted criterion and its original evidence. Update the priority table when the work remaining in a row changes. Publish the reviewed editions and verify the live checkout against origin/main.
 
@@ -36,7 +38,7 @@ For a closure, record the accepted criterion and its original evidence. Update t
 
 ## Open priorities and pending criteria
 
-The table has **9 open priorities**. The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
+The table has **7 open priorities**. The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
@@ -46,9 +48,7 @@ The table has **9 open priorities**. The priority score adds impact /40, unmet c
 | 4 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | The local foundation exists. Outstanding work includes profile import/sync, provenance, migration of thresholds and time zones, enlarged text and assistive catalog navigation. |
 | 5 | **P1 · iOS support and qualification** · [iOS criteria](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decide whether iOS is in scope. Approval would require a native target, build, tests and independent evidence. |
 | 6 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Full offline continuation exists. Promotion requires independent comparison on fresh sets, a documented sampler and transport of the public ledger in integration. |
-| 7 | **P2 · Rule variants and configurable schedules** · [rule register](ATF_Rentz.md) | 77 (26+25+18+8) | Define contracts and cases for Totals Plus and disabled subgames before implementing either variant. |
-| 8 | **P2 · Typed test inheritance** · [shared governance contract](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Qualify a reusable inheritance API against Rentz's existing Jupiter cases before moving this remaining local adapter. |
-| 9 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
+| 7 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
 
 <details>
 <summary><strong>Score legend and closure</strong></summary>
@@ -78,7 +78,7 @@ The producer owns the library, native tests and packaging. Include its version, 
 
 ## Shared governance contract
 
-The remaining typed inheritance API must preserve the existing Jupiter oracle. [Acceptance criteria](ATF_Shared_Governance.md#remaining-reuse-boundary) · [Ownership](../governance/Shared_Governance.md)
+The typed inheritance API passed the existing Jupiter oracle. [Acceptance criteria](ATF_Shared_Governance.md#remaining-reuse-boundary) · [Ownership](../governance/Shared_Governance.md)
 
 <a id="inventar-executabil-și-runtime-comun"></a>
 

@@ -14,6 +14,7 @@
 | --- | --- |
 | One qualified source binds regression, native acceptance, signing and installed smoke. | APK qualification receipt, both original Extent reports and the candidate checksum. |
 | Both branches declare the linked execution ZIP for that edition. | Catalog digest, the clean-clone ZIP verdict and the publication closeout receipt. |
+| The advisory pilot reviews the original signed dossier from the private run. | Review receipt linking the installation report, signature proof and original XML. |
 
 The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the tests-only route.
 

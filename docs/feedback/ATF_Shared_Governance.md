@@ -44,13 +44,15 @@ SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766
 
 <a id="remaining-reuse-boundary"></a>
 
-## Remaining reusable boundary
+## Qualified typed inheritance
 
-| Priority /100 | Maturity /100 | Concrete next step |
-|---:|---:|---|
-| 61 | 78 | Design a common typed inheritance API only after it can preserve generic override identity, interface defaults, nested report suites, `@Inherited` composition and the existing Jupiter differential oracle. |
+| Layer | Responsibility |
+| --- | --- |
+| Java API | Resolves signature identity, visibility and class precedence over interface defaults. |
+| Rentz adapter | Binds generic parameters and annotation policy to the source inventory, including nested suites. |
+| Jupiter oracle | Compares the real discovery verdict and annotations for defaults, transitive inheritance, visibility and composition with <code>@Inherited</code>. |
 
-The current hierarchy adapter keeps these behaviors. A smaller annotation matcher is not an acceptable replacement. The [ownership map](../governance/Shared_Governance.md) records the mechanisms already shared and the remaining compatibility boundary.
+The Rentz inventory uses the API. A future move to a shared binary uses the same consumer oracle. [Java API](../../atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java) · [Jupiter cases](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java)
 
 ## Command disclosures in the Governance Kit
 

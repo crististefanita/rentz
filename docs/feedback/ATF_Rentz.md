@@ -8,8 +8,31 @@
 | --- | --- | --- |
 | P1 | Rules. The catalog retains observed magnitudes. The association with Classic or Traditional and the remaining values still need confirmation. | Retain a capture naming the preset and each value, including the Whist award and labelled finishing places for each table size. Compare independent observations and verify doubling per contract. [Rule provenance](../rentz/game/ATF_RuleSources.md) |
 | P1 | Rules. The APK instructions specify the deck, tricks without trumps, capture of the 10♣ and the restriction on the last blind choice. | On an identified reference APK, observe the first chooser, early closure for Queens and Diamonds, players who have finished and the final place in sequences. Record the observed execution beside the existing resource evidence. [First chooser in the engine](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
-| P2 | Rules. Totals Plus and enabling individual contracts need product rules and support. | Derive the number of hands from the validated selection. Verify that every seat plays exactly the enabled contracts. [Opening and resumption](../rentz/game/ATF_Rules.md#pregătirea-mesei) |
 | P2 | AI. Normal contract selection uses the baseline. Hard continues against tactical opponents over feasible deals. | [Strategy criteria](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) cover sampling calibration, contract and card decisions, and admission of the Android codec. |
+
+<a id="qualified-match-schedule"></a>
+
+## Configurable engine schedule
+
+| Input | Verified contract |
+| --- | --- |
+| Valid portfolio | Every seat chooses each enabled contract once. An empty portfolio is refused. |
+| Match at 3–6 seats | The match length is the number of seats multiplied by the number of enabled contracts. Every seat makes its last choice after seeing the cards. |
+| Public continuation | The engine restores the portfolio and confirmed totals. A ledger that uses an excluded contract is refused. |
+| Current format | Android and Web setup and journals use the standard portfolio of eight contracts. |
+
+[Engine API](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/MatchSchedule.java) · [Portfolio tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java)
+
+### Admitting a scoring variant
+
+| Case | Required evidence for Totals Plus |
+| --- | --- |
+| Identity and choice | An example with the option enabled and disabled, with its own journal identity. |
+| Trick points | A reference sample with named categories and values. Include a case where one card contributes to two categories. |
+| Ending and blind choice | Compare visible and blind scoring, the last trick and the full score fund under the observed completion rule. |
+| Save and resume | Confirm the variant identity and totals after restoration. Preserve journals for the eight standard contracts. |
+
+Totals Plus becomes available after scoring and completion have been qualified. Exposing portfolios in Android or Web requires setup and journal support before device acceptance. [Rule sources](../rentz/game/ATF_RuleSources.md)
 
 <a id="integrare-și-infrastructură"></a>
 ## Integration and infrastructure
