@@ -30,7 +30,7 @@ public final class PolicyInputs {
         var settings=new PolicySettings(hard.required("worlds").intValue(),number(hard,"riskWeight"),number(hard,"ownChainWeight"),number(hard,"releaseWeight"),number(hard,"skipThreatWeight"),objective,tactic,limit);
         var rules=root.required("rules");if(!rules.isArray()||rules.isEmpty())throw new IllegalArgumentException("Code-bound strategy rules required");
         var ids=new HashSet<String>();var claims=new ArrayList<RuleCatalog.Claim>();
-        for(var rule:rules){fields(rule,Set.of("id","condition","implementation","verification"));String id=rule.required("id").asText();if(!id.matches("[A-Z][A-Z_]+")||!ids.add(id)||!rule.required("condition").isTextual()||rule.required("condition").textValue().isBlank())throw new IllegalArgumentException("Rule identity or condition");claims.add(new RuleCatalog.Claim(id,"LAB_VARIANT_REQUIRES_REFERENCE_CONFIRMATION","LAB_CONTRACT",rule.required("implementation").asText(),rule.required("verification").asText()));}
+        for(var rule:rules){fields(rule,Set.of("id","condition","implementation","verification"));String id=rule.required("id").asText();if(!id.matches("[A-Z][A-Z_]+")||!ids.add(id)||!rule.required("condition").isTextual()||rule.required("condition").textValue().isBlank())throw new IllegalArgumentException("Rule identity or condition");claims.add(new RuleCatalog.Claim(id,"LAB_RULE_IMPLEMENTED",rule.required("implementation").asText(),rule.required("verification").asText()));}
         RuleCatalog.verifyBindings(project,claims);return settings;
     }
     private static double number(JsonNode root,String name){var value=root.required(name);if(!value.isNumber())throw new IllegalArgumentException("Numeric policy weight required");return value.doubleValue();}

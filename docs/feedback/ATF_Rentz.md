@@ -2,12 +2,10 @@
 # Open Rentz model gaps
 
 <a id="reguli-și-fidelitate"></a>
-## Rules and fidelity
+## Rules and players
 
 | Priority | Owner and observed gap | Evidence to close |
 | --- | --- | --- |
-| P1 | Rules. The catalog retains observed magnitudes. The association with Classic or Traditional and the remaining values still need confirmation. | Retain a capture naming the preset and each value, including the Whist award and labelled finishing places for each table size. Compare independent observations and verify doubling per contract. [Rule provenance](../rentz/game/ATF_RuleSources.md) |
-| P1 | Rules. The APK instructions specify the deck, tricks without trumps, capture of the 10♣ and the restriction on the last blind choice. | On an identified reference APK, observe the first chooser, early closure for Queens and Diamonds, players who have finished and the final place in sequences. Record the observed execution beside the existing resource evidence. [First chooser in the engine](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
 | P2 | AI. Normal contract selection uses the baseline. Hard continues against tactical opponents over feasible deals. | [Strategy criteria](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) cover sampling calibration, contract and card decisions, and admission of the Android codec. |
 
 <a id="qualified-match-schedule"></a>
@@ -28,18 +26,11 @@
 | Case | Required evidence for Totals Plus |
 | --- | --- |
 | Identity and choice | An example with the option enabled and disabled, with its own journal identity. |
-| Trick points | A reference sample with named categories and values. Include a case where one card contributes to two categories. |
-| Ending and blind choice | Compare visible and blind scoring, the last trick and the full score fund under the observed completion rule. |
+| Trick points | A Rentz Lab scoring fixture with named categories and values. Include a case where one card contributes to two categories. |
+| Ending and blind choice | Compare visible and blind scoring, the last trick and the full score fund under the declared completion rule. |
 | Save and resume | Confirm the variant identity and totals after restoration. Preserve journals for the eight standard contracts. |
 
 Totals Plus becomes available after scoring and completion have been qualified. Exposing portfolios in Android or Web requires setup and journal support before device acceptance. [Rule sources](../rentz/game/ATF_RuleSources.md)
-
-<a id="integrare-și-infrastructură"></a>
-## Integration and infrastructure
-
-| Priority | Owner and observed gap | Evidence to close |
-| --- | --- | --- |
-| P1 | Reference app. Startup can show a black WebView on the inspected Android configuration. | Identify the runtime and cause with focused checks. Retain a usable startup screen and readable instructions before qualifying the rules. |
 
 <a id="platforma-ios"></a>
 ## iOS platform

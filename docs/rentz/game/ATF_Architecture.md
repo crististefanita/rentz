@@ -6,7 +6,7 @@ The engine applies legal commands and owns the resulting state. Policies decide 
 
 ## Boundaries
 
-The Java engine is independent of Android, HTML reporting and the original application's algorithm. ATF uses JDK 21 for testing. The model targets Java 17 and also has a standalone Gradle JVM entry point.
+The Java engine runs independently of the Android adapter and HTML reporting. ATF uses JDK 21 for testing. The engine targets Java 17 and has a standalone Gradle JVM entry point.
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
@@ -46,7 +46,7 @@ flowchart LR
 | `DecisionEvaluator`, `RolloutBudget` | The `ai.search` package evaluates an atomic shared batch within a transition cap. The work count is independent of elapsed CPU time. |
 | `TargetTactics` | Target evidence and local cost in `ai.tactics`. The acting player's policy and opponent model have separate roles. |
 | `RuleProfiles` | Strict reading of the YAML profile in JVM infrastructure. |
-| `RuleCatalog` | Partial provenance and bindings from the manifest to current APIs and test declarations. |
+| `RuleCatalog` | Validates Rentz Lab rule ownership and links to the implementation and eligible tests. |
 | `OfflineArena`, `EvaluationRegistry` | Full CPU games, paired comparisons, data exposure and external retention. |
 | `GameSession`, `SessionJson` | Android adapter commands, a reproducible private journal and separately serialized public observations. |
 | `SavedJson` | Strict reader shared by JVM and Android. Requires a single document and exact numbers before validating shape and replaying commands. |
@@ -113,8 +113,7 @@ An admitted ledger establishes an arithmetic allocation consistent with the sche
 | Input | Consumer | Contract |
 |---|---|---|
 | [Scoring](../../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Executable typed configuration with a lab identity. A parity check compares it with the Java factory. |
-| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` and the binding audit | Status, provenance and references to implementation and components. Strategy has its own inputs. |
-| [Observations](../../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Partial numeric source information with unknowns preserved. These observations cannot create an executable profile on their own. |
+| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` and the binding audit | Rule owner, implementation status and bindings to code and JUnit cases. |
 | [Hard strategy](../../../config/rentz-hard-policy.yaml) and [contextual profile](../../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Typed objective, tactics, hypothetical deal count and transition cap. Public evidence is tracked separately from experimental heuristics. |
 
 Every input rejects duplicate keys, unknown fields and extra YAML documents. A rule change requires reconciliation of code, components and status. A binding audit establishes the reference, while correctness and actual execution each require their own evidence.

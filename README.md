@@ -80,7 +80,7 @@ flowchart LR
 | [Verification](atf-tests/README.md) | Maven module. Rentz scenarios, offline evaluation, governance, and acceptance adapters. |
 | [ATF libraries](lib/README.md) | Binary Core, Reporting, Console, Mock, Test Kit and Governance pairs, with local provenance checks. |
 | [UI library](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
-| [Reference app](rentz-reference/README.md) | Observation of the original app and provenance of the rules. |
+| [Android acceptance tooling](rentz-reference/README.md) | Device transport, UI checks and original evidence. |
 
 `config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `release` keeps the current edition catalog. [Configuration and traceability](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md)
 

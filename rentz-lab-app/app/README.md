@@ -4,7 +4,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-The native app presents the Rentz engine to three to six players, who can choose Normal or Hard opponents, see their own cards, select a subgame and review scores. It combines the shared visual library with the lab profile and Rentz rules. Fidelity to the original app has its own acceptance criteria.
+The app presents the Rentz Lab engine at tables of three to six seats. Players can choose Normal or Hard opponents, see their own cards, select a subgame and review scores. The app combines the shared visual library with the Rentz Lab rules and score profile.
 
 The [UI library](../../docs/rentz/adapters/ATF_UiIntegration.md) supplies the menu, name editor, theme, borders, layout geometry, hand and card placements in the live configuration. The [presentation guide](src/main/java/ro/rentzlab/app/ui/README.md) describes the Rentz adapters. The [feedback register](../../docs/feedback/ATF_Rentz_UI_ToDo.md) tracks differences still awaiting qualification.
 

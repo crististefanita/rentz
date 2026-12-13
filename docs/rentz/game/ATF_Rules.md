@@ -8,7 +8,7 @@ Use the Rentz profile to derive legal moves, the hand result and cumulative scor
 <a id="domeniu-și-statut"></a>
 ## Scope and status
 
-The base model has eight subgames and tables of three to six players. [Provenance](ATF_RuleSources.md) distinguishes the author's statements from the lab's interpretation. The provisional profile has not qualified as an original preset.
+Rentz Lab defines eight standard subgames for tables of three to six players. The [rule manifest and test bindings](ATF_RuleSources.md) define how each product rule is verified.
 
 | Term | Unit in the model |
 |---|---|
@@ -56,7 +56,7 @@ flowchart LR
 
 - **Available** — the phase must be `CHOOSE`, the command must come from the chooser and the contract must remain available to that seat. Rejection preserves the contract list and events.
 - **Blind** — revealing the hand or reaching the last contract disallows doubling. In the Android UI, revealing the hand opens ordinary selection.
-- **Start** — the model starts the hand with the chooser. Any original-app exception concerning the opening card requires its own confirmation.
+- **Start** — the chooser opens the hand.
 
 </details>
 
@@ -149,27 +149,19 @@ The lab profile awards 300 points to the winner. At four- to six-player tables t
 
 Choosing blind doubles the awards. Sessions with a historical profile retain its scoring after restoration.
 
-The author describes the ace, lowest-card and compulsory-pass effects. Removal of finished players and precedence of competing boundaries are explicit model interpretations. An author's statement alone does not establish how the original executable behaved.
-
 <a id="punctaj-și-siguranță-numerică"></a>
 ## Scoring and numeric safety
 
-The [typed profile](../../../config/rentz-score-profiles.yaml) declares penalties, rewards and a finish-award schedule for each table size. Its status is `LABORATORY_ONLY`. Values for the original “Classic” and “Traditional” presets remain unconfirmed.
+The [Rentz Lab score profile](../../../config/rentz-score-profiles.yaml) supplies these values and the sequence awards listed above.
 
-The [partial observations](../../../config/rentz-reference-observations.yaml) record the following values visible in official four-player screenshots.
-
-| Contribution | Displayed value | Scope |
-|---|---:|---|
-| Negative trick | −50 | The screenshot does not identify the preset. |
-| Queen | −40 | Per captured queen. |
-| Diamond | −30 | Per diamond. |
-| K♥ | −200 | Penalty for the target card. |
-| 10♣ | +200 | Reward for the target card. |
-| First Rentz finisher | +400 | The label explicitly identifies first place. |
-
-The published score sheet also shows `0, 100, 200, 400` without identifying every finishing position. Those values do not determine the Classic or Traditional preset, Whist reward per trick or awards at other table sizes.
-
-The observation catalog prevents assigning an unconfirmed preset, using partial data as a runtime profile or treating an unknown value as zero. The [provenance guide](ATF_RuleSources.md) defines the boundary between these observations and the lab profile.
+| Scoring event | Points |
+| --- | ---: |
+| Negative trick | −10 |
+| Queen captured | −25 |
+| Diamond captured | −20 |
+| King of hearts captured | −100 |
+| Whist trick won | +10 |
+| Ten of clubs captured | +100 |
 
 ```text
 Totals = −trick_penalty
@@ -189,8 +181,6 @@ Doubling applies once per player, including finish awards. Before a match, the e
 | Match totals | At hand closure. |
 | Sequence finishes and points | Publish finish order as players go out. Award points when the last place is determined. |
 
-These boundaries describe the laboratory model. The presentation of the original application has a separate evidence requirement.
-
 <a id="informație-și-obiectivul-deciziei"></a>
 ## Information and decision objectives
 
@@ -202,13 +192,13 @@ These boundaries describe the laboratory model. The presentation of the original
 | Sequences | Finish before opponents using legal continuations and rank effects. There is no led suit. |
 | Inference | Own cards, public moves, passes at their actual boundary, hand sizes, points and finish order. Opponents' hands and future deck order remain hidden. |
 
-The YAML manifest describes the rules and confidence in them, while the scoring profile supplies points. [Normal and Hard players](ATF_Learning.md) have separate strategy weights, mechanisms and budgets, with a retained reference for comparison. Qualify separately by subgame, position and player count because aggregate gains alone cannot establish mastery of every rule.
+The YAML manifest records rule ownership and test bindings. The score profile supplies points. [Normal and Hard players](ATF_Learning.md) have separate strategy weights, mechanisms and budgets, with a retained reference for comparison. Qualify separately by subgame, position and player count because aggregate gains alone cannot establish mastery of every rule.
 
 <a id="conservare-și-limite"></a>
 ## Conservation and limits
 
 The invariant is `cards in hands + cards played = active deck`. A hand that closes early retains unplayed cards. Those cards score no points automatically and do not enter the winning trick.
 
-The base profile does not implement Totals Plus, disabled subgames, redealing on request or a mandatory blind final choice. [Feedback](../../feedback/ATF_Rentz.md) tracks these differences and their evidence requirements.
+Android and Web use the standard portfolio. The engine supports smaller portfolios. Totals Plus, manual redeal and mandatory final blind choice are outside the current rules. [Variant admission](../../feedback/ATF_Rentz.md#qualified-match-schedule)
 
 [Components](../verification/ATF_Components.md) · [Sources](ATF_RuleSources.md) · [Engine](../../../rentz-lab-app/game-core/README.md) · [Transferring the mechanism](../delivery/ATF_Transfer.md#aplicare-la-holdem)

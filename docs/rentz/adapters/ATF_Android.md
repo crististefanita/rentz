@@ -8,7 +8,7 @@ Start with an identified APK and device lease. Choose the shortest journey that 
 
 ## Scope
 
-The native adapter uses the offline engine and players with the declared lab profile. The local and reference applications have separate packages, data and qualifications. Local acceptance covers the lab application, while reference presets and interface fidelity require their own evidence.
+The native adapter uses the Rentz Lab engine, offline players and declared score profile. The native runner qualifies the signed Rentz Lab APK for its selected device and journeys.
 
 ## Admission
 

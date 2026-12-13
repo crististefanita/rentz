@@ -16,7 +16,7 @@ This guide explains what Rentz adopted and what another game can reuse. Each gam
 | Isolation | A disposable checkout, cache and external results. | Rentz owns its data directory and input identities. |
 | Presentation | Coordination, accessibility and separation between the model and controls. | Each consumer verifies its own screen model and devices. |
 
-The Whist engine, the original app's algorithm and its assets remain with their owners. Scorecards, trump, bidding and sequences from another game require an explicitly defined Rentz rule before adoption.
+Adopting scorecards, trump, bidding or sequences requires an explicit Rentz Lab rule and its own test case.
 
 <a id="data-transfer-boundaries"></a>
 
@@ -40,7 +40,7 @@ flowchart LR
 
 - **Private checkpoint** — restore only through the supported schema, identity and legal replay. Seed, accepted commands and profile progress belong in this boundary.
 - **Debug projection** — use the public state and human seat view to synchronize the test. Exercise controls through the UI and read the private log separately for a replay oracle.
-- **Original capture** — keep the source and attempt identity, original path and SHA-256 with the receipt. An observation from a reference app is evidence for its own run and format.
+- **Original capture** — keep the source and attempt identity, original path and SHA-256 with the receipt.
 
 </details>
 
@@ -117,7 +117,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — What travels with the claim</strong></summary>
 
-- **Basis** — preserve the difference between author statement, observation and hypothesis. A YAML profile, rule manifest and partial-observation catalog each serve a distinct reader.
+- **Basis** — the rule manifest ties the local rule to implementation and tests. The score profile supplies numeric inputs.
 - **Checks** — resolving a manifest reference, running the test and confirming the rule's meaning are separate checks. Test Kit retains the evaluated comparison, and the new game supplies the oracle.
 - **Adapter** — verify rejected commands preserve state, use a fresh path for each capture and compare original evidence. Qualify JVM and device APIs separately.
 

@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Rentz combines trick-taking contracts with suit sequences. The engine defines each contract and its scoring profile. Fidelity to the reference app has a separate evidence path.
+Rentz Lab combines trick-taking contracts with suit sequences. Its engine defines the rules and score profile used by Android and Web.
 
 ## Guides
 

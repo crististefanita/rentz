@@ -30,7 +30,7 @@ flowchart LR
 | Source | Contract |
 |---|---|
 | [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Strict YAML parsing and an explicit lab profile identity. |
-| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Partial values and links to the implementation and eligible JUnit declarations. [Syntax analysis](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) checks the binding before execution. |
+| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Validates Rentz Lab rule ownership and the implementation and eligible JUnit declarations. [Binding audit](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) checks the source before execution. |
 | [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Requires exactly one document and rejects duplicate keys or additional documents. |
 | [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | A budget, finite weights and links from tactical rules to code and components. |
 | [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Aggregates rotations, metrics and costs independently of simulation and I/O. |
@@ -116,7 +116,7 @@ The [isolated build](../scripts/build-rentz-android.ps1) requires a passing comp
 | [Compiled test adapter](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Keeps the independent decision, audit and publication separate. [CLI components](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verify processes without ADB. |
 | `native-runtime.json` descriptor | Identifies the source, compiled class and explicit classpath from the qualified run. The launcher verifies their hashes before use. |
 | [Source governance](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Checks the [declared inventory](../config/java-source-layout.json) for mixed source sets, active-file coverage, cohesion and import boundaries. |
-| [Android protocol](../docs/rentz/adapters/ATF_Android.md) | Defines the scope of a full deal, history and replay. A full game and equivalence with the original application require their own evidence. |
+| [Android protocol](../docs/rentz/adapters/ATF_Android.md) | Maps native scenarios to evidence for a complete deal, history, restart or full match. |
 
 **Android release path.** 3 complete hands, with Rentz first.
 

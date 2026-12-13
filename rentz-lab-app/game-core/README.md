@@ -38,7 +38,7 @@ YAML rule aliases resolve via the typed public-class registry. [Source governanc
 | `DecisionEvaluator`, `RolloutBudget` | Retain only fully evaluated deals for all alternatives, stop symmetrically and use an explicit public fallback. |
 | `TargetTactics` | Publicly provable target capture and penalty of the actor's own card. The opponent continuation uses the declared legacy model. |
 
-`laboratory()` is the provisional lab profile. [Rules](../../docs/rentz/game/ATF_Rules.md) own semantics and limits. The [manifest](../../config/rentz-rules.yaml) records the confidence level of each claim.
+`laboratory()` is the Rentz Lab score profile. The [rules guide](../../docs/rentz/game/ATF_Rules.md) defines behavior and limits. The [manifest](../../config/rentz-rules.yaml) links rules to their checks.
 
 ## Verification
 

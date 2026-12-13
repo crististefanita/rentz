@@ -21,7 +21,7 @@ class RentzRuleComponentTest {
     @Test void configuredProfileHasIndependentLaboratoryIdentity() throws Exception {
         var profile=RuleProfiles.read(Path.of("../config/rentz-score-profiles.yaml"));
         assertEquals(ScoreProfile.laboratory(),profile,"Typed YAML and explicitly provisional Java profile agree");
-        assertEquals(25,profile.queenPenalty(),"Laboratory value; not a claim about reference presets");
+        assertEquals(25,profile.queenPenalty(),"Rentz Lab queen penalty");
     }
     @Test void totalsPreserveEveryOverlappingPenalty() {
         var cards=List.of(new Card(Card.Suit.DIAMONDS,12),new Card(Card.Suit.HEARTS,13),new Card(Card.Suit.CLUBS,8),new Card(Card.Suit.SPADES,7));
@@ -83,8 +83,8 @@ class RentzRuleComponentTest {
     }
     @Test void invalidYamlCannotSilentlyChangeTheRuleProfile(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
         String original=Files.readString(Path.of("../config/rentz-score-profiles.yaml"));
-        var variants=List.of(original+"unknown: true\n",original.replace("schemaVersion: 1","schemaVersion: '1'"),
-                original.replace("queen: 25","queen: -25"),original.replace("LABORATORY_ONLY","REFERENCE_VERIFIED"),"", "[]");
+        var variants=List.of(original+"unknown: true\n",original.replace("schemaVersion: 2","schemaVersion: '2'"),
+                original.replace("queen: 25","queen: -25"),original.replace("LABORATORY_ONLY","UNREVIEWED"),"", "[]");
         int index=0;
         for(String changed:variants){Path file=folder.resolve("profile-"+(index++)+".yaml");Files.writeString(file,changed);
             assertThrows(IllegalArgumentException.class,()->RuleProfiles.read(file),"Invalid fields, types and unsupported qualification are refused");}
@@ -93,60 +93,59 @@ class RentzRuleComponentTest {
         Path multiple=folder.resolve("multiple.yaml");Files.writeString(multiple,original+"\n---\nprofile: laboratory\n");
         assertThrows(IllegalArgumentException.class,()->RuleProfiles.read(multiple),"A second YAML document cannot be silently ignored");
     }
-    @Test void publisherScreenshotValuesStayPartialAndCannotBecomeANamedPreset() throws Exception {
-        Path path=Path.of("../config/rentz-reference-observations.yaml");var evidence=RuleCatalog.evidence(path);
-        assertEquals(4,evidence.players(),"Publisher images cover the four-player table");
-        var expected=Map.of("trickPenalty",50,"queenPenalty",40,"diamondPenalty",30,"kingHeartsPenalty",200,"tenClubsReward",200,"firstFinishReward",400);
-        var actual=new TreeMap<String,Integer>();evidence.readings().forEach((name,reading)->{if(reading.magnitude()!=null)actual.put(name,reading.magnitude());});
-        assertEquals(expected,actual,"Directly visible magnitudes; penalties keep their sign in the score model");
-        assertEquals("UNCONFIRMED",evidence.presetIdentity(),"Screenshot does not identify Classic or Traditional");
-        assertNull(evidence.readings().get("whistTrickReward").magnitude());
-        assertNull(evidence.readings().get("otherFinishRewards").magnitude());
-        assertEquals(List.of(0,100,200,400),evidence.unorderedFinishAwards(),"An award multiset is not a labeled finishing-order map");
-        assertThrows(IllegalArgumentException.class,()->RuleProfiles.read(path),"Partial reference observations cannot configure runtime scoring");
+    @Test void laboratoryScoreProfilePreservesLegacyValues(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
+        Path current = Path.of("../config/rentz-score-profiles.yaml");
+        String v2 = Files.readString(current).replace("\r\n", "\n");
+        Path legacy = folder.resolve("score-profile-v1.yaml");
+        Files.writeString(legacy, v2.replace("schemaVersion: 2", "schemaVersion: 1")
+                .replace("status: LABORATORY_ONLY\n", "status: LABORATORY_ONLY\nreferencePresetParity: UNCONFIRMED\n"));
+        assertEquals(ScoreProfile.laboratory(), RuleProfiles.read(current));
+        assertEquals(RuleProfiles.read(current), RuleProfiles.read(legacy),
+                "Legacy metadata has no effect on the executable values");
     }
+
     @Test void ruleManifestResolvesToLiveImplementationAndTestDeclarations() throws Exception {
-        var claims=RuleCatalog.claims(Path.of("../config/rentz-rules.yaml"));
-        assertDoesNotThrow(()->RuleCatalog.verifyBindings(Path.of(".."),claims),"Each declaration binds to a public engine API and an existing core test method");
-        var chooser=claims.stream().filter(c->c.id().equals("CHOOSER-LEADS")).findFirst().orElseThrow();
-        assertEquals("PUBLISHER_DECLARED",chooser.status(),"The publisher explicitly states who leads the deal");
-        assertEquals("PUBLISHER_DESCRIPTION",chooser.source());
-        var opening=claims.stream().filter(c->c.id().equals("SEQUENCE-OPENING-RANK")).findFirst().orElseThrow();
-        assertEquals("LAB_RULE_IMPLEMENTED_WITH_LEGACY_REPLAY",opening.status());
-        assertEquals("LAB_CONTRACT",opening.source());
-        assertEquals("SequenceOpening.rankFor",opening.implementation());
-        assertEquals("RentzRulesTest.rentzOpensFromTheUpperMiddleAtEveryTableSize",opening.verification());
-        var bad=new RuleCatalog.Claim("BROKEN","LAB_VARIANT_REQUIRES_REFERENCE_CONFIRMATION","LAB_CONTRACT","RentzMatch.nonexistentMethod",chooser.verification());
-        assertThrows(IllegalArgumentException.class,()->RuleCatalog.verifyBindings(Path.of(".."),List.of(bad)),"Renamed or missing API must fail the binding audit");
-        var badTest=new RuleCatalog.Claim("BROKEN","LAB_VARIANT_REQUIRES_REFERENCE_CONFIRMATION","LAB_CONTRACT","RentzMatch.choose","RentzBoundaryTest.nonexistentCase");
-        assertThrows(IllegalArgumentException.class,()->RuleCatalog.verifyBindings(Path.of(".."),List.of(badTest)),"Missing regression declaration must fail the audit");
+        var claims = RuleCatalog.claims(Path.of("../config/rentz-rules.yaml"));
+        assertDoesNotThrow(() -> RuleCatalog.verifyBindings(Path.of(".."), claims),
+                "Each declaration binds to a public engine API and an existing core test method");
+        var chooser = claims.stream().filter(c -> c.id().equals("CHOOSER-LEADS")).findFirst().orElseThrow();
+        assertEquals("LAB_RULE_IMPLEMENTED", chooser.status());
+        var opening = claims.stream().filter(c -> c.id().equals("SEQUENCE-OPENING-RANK")).findFirst().orElseThrow();
+        assertEquals("LAB_RULE_IMPLEMENTED_WITH_LEGACY_REPLAY", opening.status());
+        assertEquals("SequenceOpening.rankFor", opening.implementation());
+        assertEquals("RentzRulesTest.rentzOpensFromTheUpperMiddleAtEveryTableSize", opening.verification());
+        var bad = new RuleCatalog.Claim("BROKEN", "LAB_RULE_IMPLEMENTED",
+                "RentzMatch.nonexistentMethod", chooser.verification());
+        assertThrows(IllegalArgumentException.class, () -> RuleCatalog.verifyBindings(Path.of(".."), List.of(bad)));
+        var badTest = new RuleCatalog.Claim("BROKEN", "LAB_RULE_IMPLEMENTED",
+                "RentzMatch.choose", "RentzBoundaryTest.nonexistentCase");
+        assertThrows(IllegalArgumentException.class, () -> RuleCatalog.verifyBindings(Path.of(".."), List.of(badTest)));
     }
-    @Test void provenanceCannotPromoteUnknownValuesOrBrokenBindings(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
-        String observations=Files.readString(Path.of("../config/rentz-reference-observations.yaml"));
-        int number=0;
-        for(String changed:List.of(observations.replace("presetIdentity: UNCONFIRMED","presetIdentity: Classic"),
-                observations.replace("runtimeProfile: false","runtimeProfile: true"),observations.replace("magnitude: null","magnitude: 0"),
-                observations.replace("source: choice","source: unknown"),observations.replace("players: 4","players: 5"))) {
-            Path file=folder.resolve("evidence-"+(number++)+".yaml");Files.writeString(file,changed);
-            assertThrows(IllegalArgumentException.class,()->RuleCatalog.evidence(file),"Partial evidence must retain source, scope and unknown values");
-        }
-        String manifest=Files.readString(Path.of("../config/rentz-rules.yaml")).replace("\r\n","\n");
-        for(String changed:List.of(manifest.replace("status: PUBLISHER_DECLARED\n","status: VERIFIED_BY_SIMULATOR\n"),
-                manifest.replace("source: PUBLISHER_DESCRIPTION","source: LAB_CONTRACT"),manifest.replace("id: DECK-RANKS","id: TABLE-SIZE"))) {
-            Path file=folder.resolve("manifest-"+(number++)+".yaml");Files.writeString(file,changed);
-            assertThrows(IllegalArgumentException.class,()->RuleCatalog.claims(file),"Status, provenance and rule identity must remain coherent");
+
+    @Test void ruleManifestRejectsForeignOwnershipAndDuplicatedClaims(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
+        String manifest = Files.readString(Path.of("../config/rentz-rules.yaml")).replace("\r\n", "\n");
+        var mutations = List.of(
+                manifest.replace("owner: RENTZ_LAB", "owner: EXTERNAL"),
+                manifest.replace("status: LAB_RULE_IMPLEMENTED\n", "status: VERIFIED_BY_SIMULATOR\n"),
+                manifest.replace("id: DECK-RANKS", "id: TABLE-SIZE"),
+                manifest.replace("manifestRole: TRACEABILITY_NOT_RUNTIME_INTERPRETER", "manifestRole: RUNTIME_PROFILE"),
+                manifest + "externalSource: unsupported\n");
+        var file = folder.resolve("rule-manifest.yaml");
+        for (String changed : mutations) {
+            assertNotEquals(manifest, changed, "The mutation must exercise a real document change");
+            Files.writeString(file, changed);
+            assertThrows(IllegalArgumentException.class, () -> RuleCatalog.claims(file));
         }
     }
-    @Test void apkRuleDeclarationsKeepArtifactAndResourceAnchorsSeparateFromRuntimeParity(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
-        Path original=Path.of("../config/rentz-rules.yaml");var claims=RuleCatalog.claims(original);
-        var last=claims.stream().filter(c->c.id().equals("BLIND-LAST-CHOICE")).findFirst().orElseThrow();
-        assertEquals("PUBLISHER_APK_DECLARED",last.status());assertEquals("APK_RESOURCE:rules_blind",last.source());
-        assertEquals("PUBLISHER_APK_DECLARED",claims.stream().filter(c->c.id().equals("FOLLOW-SUIT-NO-TRUMP")).findFirst().orElseThrow().status());
-        String text=Files.readString(original);
-        for(String changed:List.of(text.replace("APK_RESOURCE:rules_blind","APK_RESOURCE:unknown"),text.replace("apkSha256: 622747ea8a323fd13ac6a6d2d88170ae067b753683b52ff68e2a3daa737e1518","apkSha256: invalid"),text.replace("source: APK_RESOURCE:rules_cards","source: PUBLISHER_DESCRIPTION"))){
-            Path file=folder.resolve("bad-apk-source.yaml");Files.writeString(file,changed);assertThrows(IllegalArgumentException.class,()->RuleCatalog.claims(file));
-        }
-        assertEquals("UNCONFIRMED",RuleCatalog.evidence(Path.of("../config/rentz-reference-observations.yaml")).presetIdentity(),"Instruction resources do not establish numerical preset identity");
+
+    @Test void ownedTrickRulesKeepTheMandatoryAndTerminalCasesBound() throws Exception {
+        var claims = RuleCatalog.claims(Path.of("../config/rentz-rules.yaml"));
+        var cases = Map.of("FOLLOW-SUIT-NO-TRUMP", "TrickRules.legal", "HIGHEST-LED-SUIT", "TrickRules.winner",
+                "KING-TERMINATION", "RentzMatch.play", "TEN-TERMINATION", "RentzMatch.play",
+                "BLIND-LAST-CHOICE", "RentzMatch.choose", "SEQUENCE-MANDATORY-PLAY", "RentzMatch.pass");
+        cases.forEach((id, implementation) -> assertTrue(claims.stream().anyMatch(claim -> claim.id().equals(id)
+                && claim.status().equals("LAB_RULE_IMPLEMENTED") && claim.implementation().equals(implementation)),
+                () -> "Missing local rule binding for " + id));
     }
     @Test void strategyYamlMatchesTheRuntimeBudgetWeightsAndCodeBindings(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
         Path file=Path.of("../config/rentz-policy.yaml");

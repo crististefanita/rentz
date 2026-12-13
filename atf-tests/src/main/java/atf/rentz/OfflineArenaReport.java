@@ -19,7 +19,7 @@ public final class OfflineArenaReport {
                 var matchup = policies.families().get(family.family());
                 var candidate = policies.candidate().search();
                 var control = matchup.control().search();
-                String description = "Rentz offline. Laboratory profile. Original application parity is unconfirmed."
+                String description = "Rentz Lab offline evaluation with the laboratory score profile."
                         + " Protocol " + result.protocol() + ", phase " + result.phase() + ", sources " + result.sourceIdentity()
                         + ". Executed score profile " + result.scoreProfile()
                         + ". Evaluation objective " + policies.evaluationObjective() + ". Requested policy "

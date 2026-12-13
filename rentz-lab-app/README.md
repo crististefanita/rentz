@@ -22,6 +22,6 @@ From the project root, use PowerShell 7, JDK 21, Maven and the prepared cache.
 
 The launcher allocates a registered workspace and external results, then verifies source identity and the executed population. The `quick` collection runs without the Android SDK. [Workspace and cache contract](../docs/rentz/delivery/ATF_Infrastructure.md)
 
-- The result covers the selected model and profile. [Rule provenance](../docs/rentz/game/ATF_RuleSources.md) defines the scope of comparison with the reference app.
+- The result covers the selected model and profile. [Rule governance](../docs/rentz/game/ATF_RuleSources.md) links the Rentz Lab rules to their checks.
 
 - [Android acceptance](../docs/rentz/adapters/ATF_Android.md) covers the isolated build, APK identity and native controls. [Offline evaluation](../docs/rentz/game/ATF_Learning.md) measures the players independently of installation.

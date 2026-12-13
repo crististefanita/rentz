@@ -19,7 +19,7 @@ Exercise a rule through the smallest API that exposes its effect. A virtual matc
 | Controlled boundaries | Ace with no continuation, illegal or foreign card, previously consumed choice, refusal of a blind final choice, null profile and an isolated fixed deal. | [RentzBoundaryTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) |
 | Information | Own hand, opponent hand sizes and public events that retain the actor. | [ATF contracts](../../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java) and event components. |
 | YAML profile | Typed parity, duplicate and unknown fields, wrong types and unqualified status. | `RentzRuleComponentTest` and [RuleProfiles](../../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) |
-| Provenance and traceability | Keep observations partial and unknown values distinct from zero. Require a single document and existing API and test declarations. | [RuleCatalog](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) and ATF components. |
+| Rule traceability | Require the Rentz Lab owner, a single manifest and existing API and eligible test declarations. | [Rule catalog](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) and ATF components. |
 | Policies | Penalty targets, economical winning plays, the player's own sequence, ace, compatible deals and the same decision for the same permitted observation. | [RentzAiTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) |
 | Match strategy | Distinct objectives, ties, public ledger, remaining contract portfolio and the same decision across different hidden actual deals. | [RentzMatchStrategyTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) |
 | Hard policy refinement | Local penalty, demonstrable public capture, preserved uncertainty, a separate opponent model and symmetric budget stops. | [RentzHardRefinementTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) |
@@ -123,7 +123,7 @@ The RAG reads evidence from the run's canonical directories and verifies manifes
 
 | Result | Scope | Remaining boundary |
 |---|---|---|
-| Passing component | Modeled contract within that component's scope. | The original preset, graphics, commercial features and expert playing strength each need their own evidence. |
+| Passing component | Modeled contract within that component’s scope. | UI behavior and playing strength each need their own evidence. |
 | Generated deals | Regression of engine properties. | Reserved learning data has its own identities and partitions. |
 | Manifest audit | Owning class and eligible test declaration, including negative mutations. | Execution, oracle independence and the truth of the external source need additional evidence. |
 
