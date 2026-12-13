@@ -285,9 +285,9 @@ public final class RentzMatch {
                         schedule);
         for (int seat = 0; seat < game.players; seat++) {
             game.totals[seat] = progress.totals().get(seat);
-            var schedule = EnumSet.noneOf(Contract.class);
-            schedule.addAll(progress.remaining().get(seat));
-            game.remaining.set(seat, schedule);
+            var remainingContracts = EnumSet.noneOf(Contract.class);
+            remainingContracts.addAll(progress.remaining().get(seat));
+            game.remaining.set(seat, remainingContracts);
         }
         game.history.addAll(progress.completed());
         game.handNumber = completed.size();
