@@ -16,6 +16,8 @@
 | Ambele ramuri declară și leagă ZIP-ul de execuție al ediției. | Amprenta din catalog, verdictul ZIP din clonă curată și recipisa de închidere a publicării. |
 | Pilotul revizuiește dosarul semnat original al rulării private. | Recipisa reviziei și referințele către raportul de instalare, dovada semnăturii și XML-urile originale. |
 
+[Dosarul Android publicat](../../release/README.md) păstrează APK-ul semnat și originalele calificării manuale. Punctul se închide cu recipisele de execuție și publicare ale apelantului privat din Actions.
+
 [Revizia Quick în RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) descrie traseul pentru schimbările limitate la teste.
 
 ## Verificări de dovezi integrate

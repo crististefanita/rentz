@@ -41,11 +41,11 @@ Tabelul are **5 priorități deschise**. Scorul de prioritate adună impactul /4
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
-| 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Păstrează dovezile native și de semnare pentru SHA-ul candidatului și verifică ZIP-ul de execuție din catalogul publicat. Califică [reluarea nativă](../rentz/delivery/ATF_Release.md#resume-native-acceptance) pe runner înaintea operațiilor pe dispozitiv. |
+| 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | [Dovezile APK-ului public](../../release/README.md) sunt verificate. Califică o ediție pe runnerul privat `rentz-release` și leagă APK-ul semnat, rapoartele native și ZIP-ul acelei rulări de publicare. |
 | 2 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Califică importul și sincronizarea profilului, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă. |
 | 3 | **P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
 | 4 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compară pe distribuiri noi, documentează samplerul și verifică politica selectată în APK-ul semnat. |
-| 5 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
+| 5 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
 
 <details>
 <summary><strong>Legenda scorurilor și închiderea</strong></summary>
