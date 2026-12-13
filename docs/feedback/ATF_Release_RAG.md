@@ -26,12 +26,16 @@
 - Quick citește diferențele Git ale sursei fixate. Schimbările PowerShell, ale registrului și ale manifestelor de release declanșează scanarea de infrastructură și controlul comun al declarațiilor din catalog.
 - În lipsa unei baze verificate, Quick selectează controalele. Recipisa și logul păstrează căile selectate și eventualele refuzuri. [Verificarea preliminară Quick](../rentz/verification/ATF_TestingGuide.md#quick-release-preflight)
 
+- **Dovadă găzduită.** Quick pe 4632e4b a admis registrul lansatoarelor și declarațiile rapoartelor din ambele ediții păstrate. [Recipisa reconciliată](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682558103) · [Verdictul și logul original](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682284777)
+
 <a id="offline-library-bootstrap"></a>
 
 ### Reutilizează perechile Maven verificate
 
 - Lansatorul păstrează rezervarea cache-ului până la verificarea amprentelor după Maven. Perechea instalată se reutilizează când JAR-ul și POM-ul coincid cu fișierele fixate.
 - Maven repară perechile afectate. Recipisa consemnează decizia pe bibliotecă și se păstrează alături de logul original. [Dovezile cache-ului Maven](../rentz/verification/ATF_TestingGuide.md#managed-maven-bootstrap)
+
+- **Dovadă de execuție.** Quick găzduit a instalat șase perechi într-un cache nou. Probele locale au reutilizat toate perechile din cache-ul pregătit și au reparat doar perechea alterată, cu aceleași 261 de invocări Maven. [Dovezile Maven găzduite](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682284777) · [Controalele cache-ului](../../atf-tests/tools/test-cache-lease.ps1)
 
 <a id="android-native-resume"></a>
 
