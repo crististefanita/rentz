@@ -14,7 +14,6 @@ import ro.rentzlab.ai.RentzPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.Assert.*;
 
@@ -181,12 +180,17 @@ public class SessionJsonValidationTest {
         var decoded = new ArrayList<RentzMatch.HandResult>();
         for (int index = 0; index < rows.length(); index++) {
             var row = rows.getJSONObject(index);
-            assertEquals(Set.of("number", "chooser", "contract", "blind", "points", "totals"), row.keySet());
+            assertEquals("Only the six public fields belong in a ledger row", 6, row.length());
             decoded.add(new RentzMatch.HandResult(row.getInt("number"), row.getInt("chooser"),
                     Contract.valueOf(row.getString("contract")), row.getBoolean("blind"),
                     points(row.getJSONArray("points")), points(row.getJSONArray("totals"))));
         }
         assertEquals(List.of(Contract.WHIST, Contract.TRICKS), decoded.stream().map(RentzMatch.HandResult::contract).toList());
+        var expected = session.view().completedHands();
+        assertEquals(expected.stream().map(RentzMatch.HandResult::points).toList(),
+                decoded.stream().map(RentzMatch.HandResult::points).toList());
+        assertEquals(expected.stream().map(RentzMatch.HandResult::totals).toList(),
+                decoded.stream().map(RentzMatch.HandResult::totals).toList());
         var ledger = PublicProgress.restore(view.getInt("players"), GameSession.scoringProfile(),
                 view.getInt("chooser"), decoded);
         assertEquals(session.view().totals(), ledger.totals());
@@ -195,7 +199,8 @@ public class SessionJsonValidationTest {
         assertFalse(checkpoint.has("completedHands"));
         assertFalse(checkpoint.has("view"));
         var restored = SessionJson.restore(checkpoint.toString());
-        assertTrue(view.similar(actorView(restored)));
+        assertEquals(session.view(), restored.view());
+        assertEquals(rows.toString(), actorView(restored).getJSONArray("completedHands").toString());
     }
 
     private static JSONObject actorView(GameSession session) throws JSONException {
