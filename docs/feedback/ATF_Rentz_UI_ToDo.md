@@ -102,7 +102,9 @@ Pentru contractele cu levate, păstrați matricea completă în [componente](../
 
 ## P2 · Acceptanța nativă a rezultatului compact
 
-Pagina de punctaj folosește tabelul neutru Jucător/Δ:/Σ:, cu contribuțiile la cerere. [Proba nativă compactă](#compact-native-table) acoperă scorul și accesul la „Mâna următoare” pentru 3, 5 și 6 locuri. Calificați separat deschiderea contribuțiilor și revenirea la acțiune după derulare. [Contractul și testele rapide](../rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser) păstrează separat proiecția comună și observația de platformă.
+- Tabelul comun afișează jucătorul, punctele mâinii și totalul. [Integrare și teste de componentă](../rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser)
+- Proba compactă Android acoperă scorul confirmat și accesul la **Mâna următoare** la 3, 5 și 6 locuri. [Acceptanța nativă](#compact-native-table)
+- Verificați că închiderea detaliilor de punctaj revine la acțiunea de continuare după derulare.
 
 ## Acceptanța acțiunilor mărite
 
