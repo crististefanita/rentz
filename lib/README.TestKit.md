@@ -27,6 +27,18 @@ public static void verifyState(RecordedAssertions audit, String actual) {
 
 [Proba portabilității](../atf-tests/src/test/java/atf/rentz/libraries/LibraryUsageTest.java) compilează fragmentul din ghid într-un consumator separat. Verifică valorile expected și actual, verdictul și excepția JUnit folosind JAR-ul publicat și dependențele JUnit.
 
+<a id="offline-intellij-import"></a>
+
+## Import offline în IntelliJ
+
+| Pas | Verificare |
+| --- | --- |
+| Pregătește cache-ul consumatorului | Folosește un depozit Maven separat, cu JAR-ul și POM-ul Test Kit publicate și cu dependențele consumatorului. Compară ambele amprente Kit cu [proveniența locală](../config/library-provenance.json). |
+| Aliniază JUnit | Pentru Test Kit 1.0.0-k6, consumatorul separat folosește API-ul și motorul Jupiter 5.11.0 din POM-ul publicat. Dacă proiectul alege o versiune Jupiter mai nouă, aliniază API-ul și motorul împreună. |
+| Importă și rulează | Configurează depozitul Maven local și **Work offline** în IntelliJ, apoi deschide pom.xml al consumatorului ca proiect. Verifică dacă biblioteca a fost rezolvată din acel depozit și rulează testul cu o valoare care corespunde și una care diferă. |
+
+[Setările Maven în JetBrains](https://www.jetbrains.com/help/idea/maven.html) · [POM-ul Test Kit publicat](atf-test-kit-1.0.0-k6.pom)
+
 ## Scope și integrare
 
 - Dependență `atf.api:atf-test-kit` cu versiunea `atf.testkit.version` din POM-ul proiectului. Folosiți scope test în modulele aplicației; compile este justificat numai pentru suportul main al unui modul de test. Nu includeți Kit în APK/aplicație.

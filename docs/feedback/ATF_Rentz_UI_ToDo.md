@@ -50,19 +50,22 @@ Pentru contractele cu levate, păstrați matricea completă în [componente](../
 
 ## P2 · Meniu și istoric
 
+<a id="native-menu-history"></a>
+
 ### U10–U11 · Acceptanța nativă a meniului și istoricului
 
-Contractul implementat aparține [integrării WEB–APK](../rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului). Componentele verifică planul comun, disponibilitatea, comenzile și tokenurile din AAR/JAR; probele Chromium măsoară stilul și derularea rendererului real.
+| Probă | Verificat pe Android API 28 |
+| --- | --- |
+| Meniu și nume | La text 1,5×, meniul mesei are text de grosime normală. „Numele tău” focalizează câmpul și deschide tastatura. Închiderea revine la aceeași tură și revizie a jurnalului. [Adaptorul dialogului](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/profile/RentzNameDialog.java) |
+| Tabel și gesturi | La 720×1040 și densitate 360, mesele de 3, 4, 5 și 6 locuri au reluat 24, 32, 40 și 48 de mâini. Capturile au confirmat anteturile cu text de grosime normală și separatoarele vizibile. Tragerea și fling-ul pornite din coloana fixă au deplasat rândurile sub antetul ancorat. |
+| Detalii și revenire | O atingere a deschis un singur detaliu. Revenirea a readus același rând la aceleași coordonate și a păstrat revizia jurnalului. |
 
-- Pe un APK identificat, confirmați titlul și tabelul fără bold, separatoare continue între grupurile de jucători, 3–6 locuri și font mărit.
-- Verificați gestul din coloana fixă, revenirea din detaliile unei mâini și păstrarea poziției; comparațiile JVM nu certifică rasterul Android.
-- Confirmați focusul și tastatura pentru Nume deschis în timpul jocului; dialogul suspendă livrarea AI și reia același checkpoint la închidere. [Politica Unicode verificată](#name-dialog-policy)
+[Aspectul comun și istoricul](../rentz/adapters/ATF_UiIntegration.md#meniul-și-aspectul-istoricului) · [Acceptanța Android](../rentz/adapters/ATF_Android.md#livrabile-și-limite)
 
 | ID | Criteriu rămas |
 |---|---|
 | U02, U03 | Calificați rutele negative la font mărit: anularea, resetarea numelui, refuzul de salvare și confirmarea înlocuirii sesiunii. |
-| Istoric | Porniți tragerea de pe coloana fixă, inclusiv după fling. Confirmați deplasarea rândurilor la tragere și deschiderea exact a unui detaliu la atingere. |
-| U09 | Widgeturile `ScoreTableView` și `ScoreHistoryView` sunt comune. Rentz furnizează `Δ`/`Σ` în istoric și `Δ:`/`Σ:` la rezultat, identitățile mâinilor și callback-ul detaliilor. Pe Android rămân drag/fling pornit din coloana fixă, sincronizarea antetului și restaurarea poziției. Testele JVM cu porturi de scroll nu închid aceste criterii native. |
+| U09 | Widgeturile `ScoreTableView` și `ScoreHistoryView` sunt comune. Rentz furnizează `Δ`/`Σ` în istoric și `Δ:`/`Σ:` la rezultat, identitățile mâinilor și callback-ul detaliilor. Proba U10–U11 acoperă navigarea verticală și revenirea. Urmăriți separat sincronizarea orizontală într-un profil nou de afișaj. |
 
 [Strategia de testare](../rentz/verification/ATF_TestingStrategy.md) · [Admiterea bibliotecilor](../rentz/adapters/ATF_UiIntegration.md#admiterea-bibliotecilor-de-produs)
 
