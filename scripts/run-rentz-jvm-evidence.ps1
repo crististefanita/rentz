@@ -5,6 +5,8 @@ param(
     [Parameter(Mandatory, ParameterSetName = 'Quick')]
     [Parameter(Mandatory, ParameterSetName = 'Focused')][string]$RunRoot,
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
+    [Parameter(ParameterSetName = 'Quick')]
+    [ValidatePattern('^(?:[a-f0-9]{40})?$')][string]$BaseCommit = '',
     [Parameter(Mandatory, ParameterSetName = 'Focused')]
     [ValidateSet('rentz-lab-app/game-core', 'atf-tests')][string]$Module,
     [Parameter(Mandatory, ParameterSetName = 'Focused')][string[]]$Selector,
@@ -16,6 +18,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'AtfMavenCache.psm1')
 function Assert-FocusedSelectors([string[]]$Selectors) {
     if (!$Selectors.Count -or @($Selectors | Where-Object {
             $_ -cnotmatch '^[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*Test(?:#[A-Za-z_$][A-Za-z0-9_$]*)?$'
@@ -108,7 +111,7 @@ if ($LASTEXITCODE -or $commit -cnotmatch '^[a-f0-9]{40}$' -or ($SourceCommit -an
 $tree = git -C $root rev-parse "$commit^{tree}"
 if ($LASTEXITCODE -or $tree -cnotmatch '^[a-f0-9]{40}$') { throw 'The source tree could not be pinned.' }
 
-$stage = Join-Path $RunRoot 'source'
+$stage = Join-Path $RunRoot 'source/atf_j5'
 $evidence = Join-Path $RunRoot 'evidence'
 $archive = Join-Path $RunRoot 'source.zip'
 $log = Join-Path $evidence 'maven.log'
@@ -139,6 +142,21 @@ try {
     $env:RENTZ_DATA_ROOT = $data
     Import-Module (Join-Path $stage 'scripts/TestCollections.psm1') -Force
     if (!$focused) {
+        $guard = Join-Path $stage 'scripts/RentzQuickReleaseChecks.psm1'
+        # An archived launcher with the Quick release parameter must have its registered guard.
+        $tokens = $null; $parseErrors = $null
+        $pinnedLauncher = Join-Path $stage 'scripts/run-rentz-jvm-evidence.ps1'
+        $ast = [Management.Automation.Language.Parser]::ParseFile($pinnedLauncher,[ref]$tokens,[ref]$parseErrors)
+        if ($parseErrors.Count) { throw 'The archived JVM evidence launcher could not be parsed.' }
+        if ('BaseCommit' -cin $ast.ParamBlock.Parameters.Name.VariablePath.UserPath) {
+            Import-Module $guard -Force
+            $releasePlan = Get-RentzQuickReleasePlan -Repository $root -SourceCommit $commit -BaseCommit $BaseCommit
+            $releaseInputs = @{
+                ProjectRoot=$stage; DataRoot=$data; Evidence=$evidence
+                SourceCommit=$commit; BaseCommit=$BaseCommit; Plan=$releasePlan
+            }
+            Invoke-RentzQuickReleaseChecks @releaseInputs
+        }
         $plan = Get-RentzTestPlan -ProjectRoot $stage -InventorySourceRoot $stage -Collection quick -JavaHome $env:JAVA_HOME
         $Selector = @($plan.selectors)
         $Module = 'atf-tests'
@@ -154,18 +172,26 @@ try {
         "-Drentz.report.output=$rendered/rentz-rules.html",
         "-Drentz.release.report.directory=$rendered", 'test')
     if ($Offline) { $arguments = @('-o') + $arguments }
+    Assert-AtfPhysicalPath -Path $repository
+    $null = New-Item -ItemType Directory -Force -Path $repository
     $savedJavaOptions = $env:JAVA_TOOL_OPTIONS
+    $cacheLease = Enter-AtfJ5CacheLease -Repository $repository
     Push-Location $stage
     try {
+        $bootstrap = Get-AtfJ5MavenBootstrap -ProjectRoot $stage -Lease $cacheLease
+        $arguments = @($bootstrap.arguments) + $arguments
         # The JDK reads its default temporary directory at startup, including in Surefire forks.
         $env:JAVA_TOOL_OPTIONS = ('{0} -Djava.io.tmpdir="{1}"' -f $savedJavaOptions, $data).Trim()
         & $Maven --version *> $log
         if ($LASTEXITCODE) { throw 'Maven toolchain could not be identified.' }
         & $Maven @arguments *>> $log
         $testExit = $LASTEXITCODE
+        $cacheStatus = Complete-AtfJ5MavenBootstrap -Plan $bootstrap -Lease $cacheLease -ExitCode $testExit -Receipt (Join-Path $evidence 'maven-bootstrap.json')
+        if ($cacheStatus -ceq 'CACHE_MISMATCH') { throw 'Maven did not retain the pinned JAR/POM pairs.' }
     } finally {
         $env:JAVA_TOOL_OPTIONS = $savedJavaOptions
         Pop-Location
+        $cacheLease.Dispose()
     }
 
     $modules = @('rentz-lab-app/game-core', 'atf-tests')

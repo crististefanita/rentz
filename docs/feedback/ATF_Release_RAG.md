@@ -17,34 +17,21 @@
 
 [Revizia Quick în RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) descrie traseul pentru schimbările limitate la teste.
 
+## Verificări de dovezi integrate
+
 <a id="apk-launcher-preflight"></a>
 
-### Verifică registrul lansatoarelor înainte de pregătirea ediției
+### Verifică registrul lansatoarelor înainte de Maven Quick
 
-**P1 · Infrastructură de livrare.** Verificările preliminare pentru 0.36.6 au găsit două probleme.
-
-- [Registrul de infrastructură](../../config/infrastructure-workspaces.json) include acum producătorul și verificatorul ZIP-ului de execuție.
-- Controlul de închidere verifică mesajul actual pentru declarațiile de rapoarte lipsă și cere în continuare refuzul.
-
-| Îmbunătățire | Criteriu de închidere |
-| --- | --- |
-| Rulează scanarea efectivă a registrului în Quick când se schimbă producătorii PowerShell de livrare sau registrul lor. | Quick verifică producătorul neînregistrat și cazul declarațiilor lipsă înainte de suita completă, emulator și semnare. |
-| Păstrează refuzul original și verdictul registrului. | Recipisa Quick indică diagnosticul și fișierele care au declanșat verificarea. |
+- Quick citește diferențele Git ale sursei fixate. Schimbările PowerShell, ale registrului și ale manifestelor de release declanșează scanarea de infrastructură și controlul comun al declarațiilor din catalog.
+- În lipsa unei baze verificate, Quick selectează controalele. Recipisa și logul păstrează căile selectate și eventualele refuzuri. [Verificarea preliminară Quick](../rentz/verification/ATF_TestingGuide.md#quick-release-preflight)
 
 <a id="offline-library-bootstrap"></a>
 
-### Califică reutilizarea intrărilor Maven identice
+### Reutilizează perechile Maven verificate
 
-**P2 · Regresie offline.** Logul Maven 0.36.6 arată apeluri `install-file` pentru bibliotecile locale fixate. [POM-ul rădăcină](../../pom.xml) instalează acești binari ca intrări pentru testele Rentz.
-
-| Starea cache-ului | Dovada cerută |
-| --- | --- |
-| Gol sau alterat | Instalează JAR-ul și POM-ul fixate sub rezervarea cache-ului. Verifică ambele amprente. |
-| Deja verificat | Reutilizează cele două fișiere identice. Păstrează decizia și aceeași populație de teste ale proiectului. |
-
-Verifică un cache gol, unul pregătit și unul utilizat simultan înainte de a schimba comportamentul implicit.
-
-## Verificări de dovezi integrate
+- Lansatorul păstrează rezervarea cache-ului până la verificarea amprentelor după Maven. Perechea instalată se reutilizează când JAR-ul și POM-ul coincid cu fișierele fixate.
+- Maven repară perechile afectate. Recipisa consemnează decizia pe bibliotecă și se păstrează alături de logul original. [Dovezile cache-ului Maven](../rentz/verification/ATF_TestingGuide.md#managed-maven-bootstrap)
 
 <a id="android-native-resume"></a>
 

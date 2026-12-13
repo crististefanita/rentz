@@ -87,6 +87,30 @@ Verificatorul confruntă inventarul fișierelor, marcajele rulării din XML, num
 
 Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
 
+<a id="quick-release-preflight"></a>
+
+### Verificarea preliminară a livrării în Quick
+
+| Selecția sursei | Dovada înainte de Maven |
+| --- | --- |
+| S-au schimbat producătorii PowerShell, registrul de infrastructură, workflow-ul Quick sau declarațiile edițiilor păstrate | Quick scanează arhiva sursei fixate și validează declarațiile rapoartelor cu aceeași regulă ca închiderea release-ului. |
+| Alte schimbări cu o bază verificată | Recipisa consemnează `SKIPPED` și căile selectate. |
+| Bază indisponibilă sau inutilizabilă | Quick rulează preventiv verificările. |
+
+`evidence/release-checks.json` și `evidence/release-checks.log` păstrează decizia, SHA-ul exact, căile și diagnosticele în artefactul JVM original. Un refuz oprește selecția Maven.
+
+<a id="managed-maven-bootstrap"></a>
+
+### Cache-ul gestionat al bibliotecilor Maven
+
+| JAR și POM la coordonata instalată | Acțiunea Maven |
+| --- | --- |
+| Ambele amprente coincid, iar instalarea este înregistrată local | Dezactivează execuția `install-file` pentru perechea respectivă. |
+| Un fișier lipsește, diferă sau are proveniență neverificată | Instalează perechea fixată. |
+| Altă rulare deține rezervarea | Refuză noua operație asupra cache-ului. |
+
+Rezervarea acoperă verificarea amprentelor înainte și după execuția Maven. `maven-bootstrap.json` păstrează amprentele fiecărei perechi. Quick confruntă deciziile cu `maven.log`, iar populația JUnit originală rămâne criteriul de acceptanță al recipisei.
+
 ### Impactul Android în Quick CI
 
 - Pull request. Compară SHA-ul de bază cu commitul de integrare testat.

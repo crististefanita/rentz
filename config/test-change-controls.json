@@ -46,11 +46,11 @@
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
       "reason": "Register the Quick evidence review alongside the launched evidence producers. Register the Android readiness probe as a release evidence producer.",
-      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier.",
+      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "973491ee78faf82a12ad12405370dd237f2d98bb96644cd94decb55ec31488ef"
+      "sha256": "1d0425f3cd88c2b24894b6372279a2893a6bdf04232c1c86f78a7f051a3a3cf3"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -186,11 +186,11 @@
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz governance",
       "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline. Protect the LangGraph pilot and its producer controls. Protect the Android release preflight producer.",
-      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner, the Atlas validator and the LangGraph producer controls.",
+      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner, the Atlas validator and the LangGraph producer controls. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "af8f370d35b0d091579fb247c20583b54fdc42bf77a8cd33f798ba4bb4dd9fa0"
+      "sha256": "5c1154e84065feee929beb67d7337147fddea8a612a5de8218e59cc6f6b74ab3"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -199,8 +199,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android release evidence",
-      "sha256": "9accb49abb79d7cf076ee362c9d25e34578fafdc00066ad41e4b45e995825d50",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
+      "sha256": "844345ef2c3807bc4068155cc6359d99e0779d30587b3c9420d893f525415a29",
+      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted. Preserve verified Maven cache admission and evidence for the qualified source."
     },
     {
       "proof": "LibraryAdoptionTest and the J0 source-input digest verification",
@@ -259,8 +259,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz shared governance adoption",
-      "sha256": "182a0f7131cd72487d4474c7f0e5b8118096154b8d671271ed24c968d21e7bba",
-      "criterion": "Accept the bound governance archive and reject changes to the selected pair or producer identity."
+      "sha256": "5c6e54fba4910d57b048c1f65aa83a17ecb895de983ea0a3acdce878439234c6",
+      "criterion": "Accept the bound governance archive and reject changes to the selected pair or producer identity. Preserve verified Maven cache admission and evidence for the qualified source."
     },
     {
       "proof": "Verified j27 library adoption and regression Extent.",
@@ -369,8 +369,8 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android release evidence",
-      "sha256": "d1c218b98033521865c1a85a36ffc0871b27cf2e5e0f83f32bccb78533b42926",
-      "criterion": "Check the catalog link, size and digest against the receipt and each declared Git blob, alongside both original Extent reports."
+      "sha256": "8bbce26e94f572e484156df020214c16762db3605a91f8c55cd95fcc96c35581",
+      "criterion": "Check the catalog link, size and digest against the receipt and each declared Git blob, alongside both original Extent reports. Preserve pinned Quick release checks and original evidence when the launchers or catalog change."
     },
     {
       "path": "config/documentation-policy.json",
@@ -847,8 +847,8 @@
       "expires": "2026-12-29",
       "allowDelete": false,
       "owner": "Rentz documentation governance",
-      "sha256": "765b51eb5d2bb9470bb568266c6c9046ceb5fe3ae00fac4975867f491e9c5309",
-      "criterion": "The workspace governance fixture resolves its owner and retains the original role rejections."
+      "sha256": "dcf0a77db6593b1e41393f156a07e97f9a6d4c885b3b1cd8f3b4ce491b72ecde",
+      "criterion": "The workspace governance fixture resolves its owner and retains the original role rejections. Preserve pinned Quick release checks and original evidence when the launchers or catalog change."
     },
     {
       "proof": "Surefire results and the Rentz documentation organization Extent.",
@@ -1144,11 +1144,11 @@
       "path": ".github/workflows/rentz-jvm-qualification.yml",
       "owner": "Rentz engine test governance",
       "reason": "Review both Quick artifacts against the pinned source diff.",
-      "criterion": "Use the artifacts from the same execution and verify source, verdict, hashes and native reports.",
+      "criterion": "Use the artifacts from the same execution and verify source, verdict, hashes and native reports. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "Hosted Quick review receipt and original engine, application and skipped receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "7e6ee86e02140788cb5b921cf378bc909e8986ae0b5d412c70f83969f5cdf395"
+      "sha256": "eea5ba4ad5670ff4606a257478048414dfbbf93117b5d6f80d14e65f2f236cd6"
     },
     {
       "path": "scripts/RentzAndroidQuickPlan.psm1",
@@ -1214,11 +1214,11 @@
       "path": "scripts/run-rentz-apk-qualification.ps1",
       "owner": "Rentz APK qualification",
       "reason": "Retain the original execution ZIP and measure each qualification stage. Stop on a blocked Android route before regression and retain the original preflight evidence.",
-      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
+      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations. A native retry uses the original sealed inputs and a fresh destination before touching Android. Preserve verified Maven cache admission and evidence for the qualified source.",
       "proof": "Qualification success and failure controls, execution inventory and original 0.36.5 JUnit XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b046ff69bacf3bb0b33d01a08a4e0b44ec09023bc50bd078ae2221b52bf3f9aa"
+      "sha256": "573b974e1c2c203848bef6d19f0bf9e864658bf4c1daf5967cba3fc25b34979b"
     },
     {
       "path": "scripts/run-rentz-engine-evidence.ps1",
@@ -1254,21 +1254,21 @@
       "path": "scripts/review-rentz-quick-evidence.ps1",
       "owner": "Rentz Quick qualification",
       "reason": "Retain the original verification result for audit. Verify and retain the original Quick receipts for the RAG engine review.",
-      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence. Match the pinned impact policy and selectors, require XML for the changed suite in both runners and retain the originals at checked hashes.",
+      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence. Match the pinned impact policy and selectors, require XML for the changed suite in both runners and retain the originals at checked hashes. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "Positive and negative receipt checks, original XML and both edition fingerprints. Replay of Quick run 49010132852 plus controls for a changed selector or original XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b12536b18c69f96783fb2e79d02fdbb81355d221bea093d29c4064fef1cd27c1"
+      "sha256": "a39220ec36cd714d0dc6ce71fa6e43c09414a9f1357cddcf7054c506ac6cf915"
     },
     {
       "path": "scripts/RentzExecutionArchive.psm1",
       "owner": "Rentz APK qualification",
       "reason": "Package and check original test and build evidence.",
-      "criterion": "Match the manifest source, per-entry SHA-256, exact archive population and JUnit totals.",
+      "criterion": "Match the manifest source, per-entry SHA-256, exact archive population and JUnit totals. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "Original 0.36.5 archive round trip and changed-member refusal.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "74c58261fe86dae55f92c4d2e36692ad9ec44aa176fd744f7a6b2411b49a3cf1"
+      "sha256": "0fa636032a2dd51c25ea7cba94daac1db18780a11115b647c0e32a27162b1ae8"
     },
     {
       "path": "scripts/Test-RentzExecutionArchive.ps1",
@@ -1314,11 +1314,11 @@
       "path": "scripts/run-rentz-jvm-evidence.ps1",
       "owner": "Rentz test governance",
       "reason": "Bind the focused receipt to its exact original Surefire invocations.",
-      "criterion": "The same-count substituted label and a foreign run stamp fail. Preserve the existing Quick receipt fields.",
+      "criterion": "The same-count substituted label and a foreign run stamp fail. Preserve the existing Quick receipt fields. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
       "proof": "Original focused XML, Maven log, receipt and discovery controls.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "7548ba7f18b9657c417698a1c20ac79e409ebb1f36359906021b4ab527877800"
+      "sha256": "1e6984249cd6a046117ad836b97e2895a5f755041d30450d182e60f2c43504bb"
     },
     {
       "path": "scripts/TestCollections.psm1",
@@ -1479,6 +1479,36 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "8958196741a9b5183d30ff529ef9c5d0058610418903ca8698e35594b96406ff"
+    },
+    {
+      "path": "scripts/RentzQuickReleaseChecks.psm1",
+      "owner": "Rentz release evidence",
+      "reason": "Check registered release inputs before Maven according to a pinned source comparison.",
+      "criterion": "Skip unaffected verified diffs, scan uncertain or changed inputs and retain original registry and catalog diagnostics.",
+      "proof": "Quick JVM receipt and workspace controls for a valid snapshot, undeclared producer and missing report declaration.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "0480e1456e8021ee283a1a72be320588b83d2ba19c3ab3f42885b9f6c25f8d61"
+    },
+    {
+      "path": "scripts/AtfMavenCache.psm1",
+      "owner": "Rentz release evidence",
+      "reason": "Reuse a local Maven pair under the same reservation that protects the launcher.",
+      "criterion": "Verify both pinned hashes and local provenance, install only missing or changed pairs, and retain final hashes.",
+      "proof": "Cold, warm, altered and concurrent lease controls, original Maven log and bootstrap receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "90b685ac33e2cc3bfa78baacaa5d72d7a2444e6fb891de007e07ebe3a5ad8e81"
+    },
+    {
+      "path": "atf-tests/tools/test-cache-lease.ps1",
+      "owner": "Rentz release evidence",
+      "reason": "Extend offline cache controls to Maven admission by pair.",
+      "criterion": "Refuse a second owner, qualify cold and warm plans, and isolate a changed JAR, POM or unverified origin.",
+      "proof": "Offline cache controls receipt and real Maven cold, warm and repair runs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "1f38677c4fc9b28a1056694de0da5ca08465eca681f3fc5cdc73d4dcb2960093"
     }
   ]
 }

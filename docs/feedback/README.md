@@ -46,6 +46,7 @@ Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și dat
 
 - [Originalele release-ului și dovezile instalării](../rentz/delivery/ATF_Retention.md#published-evidence-pair) · Edițiile publicate și retenția lor.
 - [Reluare nativă, preflight ADB și verificările LangGraph](ATF_Release_RAG.md#android-native-resume) · Controalele integrate în livrare.
+- [Registrul lansatoarelor în Quick](ATF_Release_RAG.md#apk-launcher-preflight) · [Reutilizarea bibliotecilor Maven](ATF_Release_RAG.md#offline-library-bootstrap)
 - [Guvernanța testelor](../governance/ATF_Test_Changes_Baseline.md) · Sursa, verificarea și dovada pentru o schimbare de test.
 
 ## Biblioteci comune

@@ -201,6 +201,76 @@ Case 'Retention inventory keeps referenced, active, linked and Git targets' {
     Require ($unknown[0].status-ceq'KEEP'-and$unknown[0].reasons-contains'inventory-incomplete') 'An unreadable inventory boundary was treated as clean'
     Require (@($targets|Where-Object {Test-Path -LiteralPath $_}).Count-eq$targets.Count) 'Inventory unexpectedly deleted a target'
 }
+
+Import-Module (Join-Path $project 'scripts/RentzQuickReleaseChecks.psm1') -Force
+
+function Setup-QuickCatalog([string]$Name) {
+    $c = Setup $Name
+    $path = Join-Path $c.project 'release/0.1.0'
+    $null = New-Item -ItemType Directory -Force -Path $path
+    '{"currentVersion":"0.1.0","versions":["0.1.0"]}' |
+        Set-Content -LiteralPath (Join-Path $c.project 'release/index.json')
+    $manifest = [ordered]@{
+        qualification = [ordered]@{
+            catalogReports = [ordered]@{
+                componentExtent='reports/component-suite-extent.html'
+                nativeExtent='reports/android-extent.html'
+                executionArchive='reports/RentzLab-0.1.0-execution.zip'
+            }
+            evidence = @{executionArchive=@{sha256=('a'*64)}}
+        }
+        integrity = @{files=@(@{path='reports/RentzLab-0.1.0-execution.zip'})}
+    }
+    $c.manifestPath = Join-Path $path 'release-validation.json'
+    $c.manifest = $manifest
+    $manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $c.manifestPath
+    $c.evidence = Join-Path $RunRoot $Name
+    $null = New-Item -ItemType Directory -Path $c.evidence
+    return $c
+}
+
+function Invoke-QuickCatalogFixture($Case,[bool]$Selected=$true) {
+    $plan = if($Selected){
+        @{decision='release-inputs-changed';affectedPaths=@('scripts/fixture.ps1');run=$true}
+    }else{
+        @{decision='no-release-inputs-changed';affectedPaths=@();run=$false}
+    }
+    try {
+        Invoke-RentzQuickReleaseChecks -ProjectRoot $Case.project -DataRoot $Case.data -Evidence $Case.evidence -SourceCommit ('b'*40) -BaseCommit ('a'*40) -Plan $plan
+    }catch{
+        $failure = $_.Exception.Message
+        Require ([bool]$failure) 'The release guard failed without a diagnostic'
+    }
+    Get-Content -Raw -LiteralPath (Join-Path $Case.evidence 'release-checks.json') | ConvertFrom-Json
+}
+Case 'Quick retains release impact and scans the actual registry' {
+    $c = Setup-QuickCatalog 'quick-registry-passing'
+    $record = Invoke-QuickCatalogFixture $c
+    Require ($record.status -ceq 'PASS' -and $record.affectedPaths[0] -ceq 'scripts/fixture.ps1' -and
+        $record.sourceCommit -ceq ('b'*40) -and $record.baseCommit -ceq ('a'*40) -and
+        $record.checkedEditions[0] -ceq 'release/0.1.0/release-validation.json') 'The registry and catalog receipt differs from the request'
+}
+Case 'Quick retains a skip or the original unregistered producer diagnostic' {
+    $c = Setup-QuickCatalog 'quick-registry-blocked'
+    $scripts = Join-Path $c.project 'scripts'
+    $null = New-Item -ItemType Directory -Path $scripts
+    '# harmless diagnostic' | Set-Content -LiteralPath (Join-Path $scripts 'fixture.ps1')
+    $record = Invoke-QuickCatalogFixture $c $false
+    Require ($record.status -ceq 'SKIPPED' -and !$record.registrySha256) 'Unchanged release inputs triggered a registry scan'
+    $record = Invoke-QuickCatalogFixture $c
+    $log = Get-Content -Raw -LiteralPath (Join-Path $c.evidence 'release-checks.log')
+    Require ($record.status -ceq 'FAIL' -and $record.findings[0].code -ceq 'INFRA-UNREGISTERED-SCRIPT' -and
+        $log -match 'INFRA-UNREGISTERED-SCRIPT.*fixture\.ps1') 'Undeclared producer or its diagnostic was lost'
+}
+Case 'Quick and closeout require the original catalog report declarations' {
+    $c = Setup-QuickCatalog 'quick-catalog-blocked'
+    $c.manifest.qualification.catalogReports.Remove('executionArchive')
+    $c.manifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $c.manifestPath
+    $record = Invoke-QuickCatalogFixture $c
+    $log = Get-Content -Raw -LiteralPath (Join-Path $c.evidence 'release-checks.log')
+    Require ($record.status -ceq 'FAIL' -and $record.diagnostic -match 'catalog report declarations are incomplete' -and
+        $log -match 'release/0.1.0/release-validation.json') 'The catalog admitted a missing ZIP declaration'
+}
 $failed=@($results|Where-Object{$_.status-ne'PASS'})
 [ordered]@{status=$(if($failed.Count){'FAIL'}else{'PASS'});tests=$results.Count;failed=$failed.Count;fixture=$fixture;results=$results}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath (Join-Path $RunRoot 'controls.json') -Encoding utf8NoBOM
 Write-Output ("Controls: {0}/{1} passed"-f($results.Count-$failed.Count),$results.Count)

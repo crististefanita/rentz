@@ -84,6 +84,10 @@ function New-RentzExecutionArchive {
         'receipts/android-gradle-evidence.json' = 'regression/android-jvm/gradle-test-evidence.json'
         'receipts/signed-gradle-evidence.json' = 'signed-build/gradle-test-evidence.json'
     }
+    $bootstrap = 'regression/maven-bootstrap.json'
+    if (Test-Path -LiteralPath (Join-Path $Evidence $bootstrap) -PathType Leaf) {
+        $inputs.Add('receipts/maven-bootstrap.json', $bootstrap)
+    }
     $groups = [ordered]@{
         'atf-tests' = 'maven/atf-tests'
         'rentz-lab-app-game-core' = 'maven/game-core'
@@ -135,4 +139,29 @@ function New-RentzExecutionArchive {
     }
 }
 
-Export-ModuleMember -Function Read-RentzExecutionArchive,New-RentzExecutionArchive
+function Get-RentzCatalogReportPaths {
+    param($Manifest, [string]$Version, [string]$Edition, [switch]$RequireArchive)
+
+    $paths = [ordered]@{
+        componentExtent = 'reports/component-suite-extent.html'
+        nativeExtent = 'reports/android-extent.html'
+    }
+    $declared = $Manifest.qualification.catalogReports
+    $archive = "reports/RentzLab-$Version-execution.zip"
+    $publishedArchive = $archive -cin @($Manifest.integrity.files.path)
+    if ($RequireArchive -or $declared.executionArchive -or $publishedArchive) {
+        $paths.executionArchive = $archive
+    }
+    $names = @($declared.PSObject.Properties.Name | Where-Object { $_ })
+    if ($names.Count -ne $paths.Count -or @($names | Where-Object { $_ -cnotin $paths.Keys }).Count) {
+        throw "The catalog report declarations are incomplete on $Edition."
+    }
+    foreach ($key in $paths.Keys) {
+        if ($declared.$key -cne $paths[$key]) {
+            throw "The $key declaration differs from the expected report route on $Edition."
+        }
+    }
+    return $paths
+}
+
+Export-ModuleMember -Function Read-RentzExecutionArchive,New-RentzExecutionArchive,Get-RentzCatalogReportPaths
