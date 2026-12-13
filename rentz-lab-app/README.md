@@ -20,8 +20,8 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 .\scripts\run-rentz-components.ps1 -Collection quick
 ```
 
-Lansatorul alocă un workspace înregistrat și rezultate externe, apoi verifică identitatea sursei și populația executată. SDK-ul Android nu este necesar acestei selecții; [infrastructura](../docs/rentz/delivery/ATF_Infrastructure.md) definește directoarele, cache-urile și contractul izolării.
+- Lansatorul alocă un workspace înregistrat și rezultate externe, apoi verifică identitatea sursei și populația executată. SDK-ul Android nu este necesar acestei selecții; [infrastructura](../docs/rentz/delivery/ATF_Infrastructure.md) definește directoarele, cache-urile și contractul izolării.
 
-Rezultatul califică modelul și profilul selectat. [Guvernanța regulilor](../docs/rentz/game/ATF_RuleSources.md) leagă regulile Rentz Lab de verificările lor.
+- Rezultatul califică modelul și profilul selectat. [Guvernanța regulilor](../docs/rentz/game/ATF_RuleSources.md) leagă regulile Rentz Lab de verificările lor.
 
-[Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. [Evaluarea offline](../docs/rentz/game/ATF_Learning.md) măsoară jucătorii separat de instalare.
+- [Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. [Evaluarea offline](../docs/rentz/game/ATF_Learning.md) măsoară jucătorii separat de instalare.
