@@ -232,6 +232,38 @@ Read `evidence/result.json` for the verdict, last stage and SHA-256 inventory.
 | `BLOCKED` | Follow `stage` and `failure` to the original diagnostics. For `INFRA-UNREGISTERED-SCRIPT`, reconcile the named producers with the [infrastructure registry](../../../config/infrastructure-workspaces.json) before starting a fresh run. |
 | `READY_FOR_MAIN_PROMOTION_REVIEW` | Review the signed candidate and its [execution ZIP](#execution-proof-catalog). |
 
+<a id="resume-native-acceptance"></a>
+
+### Resume native acceptance before device operations
+
+Use `-ResumeNativeFrom` with the interrupted qualification directory and a fresh `-RunRoot` on the same registered candidate. The original qualification receipt must show `BLOCKED` at `native`, with passing regression and UI build stages. The original `native` directory must be absent.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Resume a stopped Android qualification
+    accDescr: The launcher checks the original terminal receipt and source, verifies the regression and UI build, then rechecks Android before a fresh native attempt.
+    PRIOR["Original run"] -->|reads| PIN{"Inputs match?"}
+    PIN -->|admits| EVIDENCE["Originals and UI APK"]
+    EVIDENCE -->|checks route| ADB["ADB preflight"]
+    ADB -->|acquires lease| NATIVE["New native run"]
+    PIN -->|blocks| REVIEW["Inspect the original"]
+```
+
+- **Source.** Same SHA and staged version. The original receipt and the admitted regression and UI build files are copied into the new evidence.
+- **Device.** After admission, preflight releases the short reservation. Native acceptance obtains its own lease. If native output already exists, review restoration before starting a fresh qualification.
+- **Continuation.** The launcher reaches RAG and signing only after the new native acceptance. The normal promotion review still applies.
+
+<details>
+<summary><strong>Command — Resume qualification with a fresh run directory</strong></summary>
+
+```powershell
+./scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
+    -ResumeNativeFrom $interruptedRun -RunRoot $freshRun
+```
+
+</details>
+
 ### Follow the evidence before promotion
 
 | What you have | What it proves | What to check next |

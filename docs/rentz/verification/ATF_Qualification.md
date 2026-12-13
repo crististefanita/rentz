@@ -382,6 +382,8 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 
 ### Recover after an interruption
 
+For an APK stopped before device operations, follow [native acceptance resume](../delivery/ATF_Release.md#resume-native-acceptance).
+
 Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) evaluates completed regression receipts. For a partial execution, preserve the originals before retrying.
 
 ```mermaid

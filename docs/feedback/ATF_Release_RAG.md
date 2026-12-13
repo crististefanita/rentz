@@ -31,12 +31,6 @@ The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#qui
 | Run the actual registry scan in Quick when PowerShell release producers or their registry change. | An unregistered producer and the closeout case for missing declarations are checked before the full suite, emulator or signing starts. |
 | Keep the original refusal and the registry verdict. | The Quick receipt links the diagnostics and identifies the triggering paths. |
 
-<a id="android-native-resume"></a>
-
-### Resume an interrupted native stage
-
-A native stage stopped before device operations needs a resume path pinned to the same source, the original passing regression and UI build receipts, and their digests. The native runner still acquires the reservation for that attempt. [APK qualification](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
-
 <a id="offline-library-bootstrap"></a>
 
 ### Qualify reuse of identical Maven cache entries
@@ -51,6 +45,12 @@ A native stage stopped before device operations needs a resume path pinned to th
 Exercise cold, warm and concurrently used caches before changing the default.
 
 ## Integrated evidence checks
+
+<a id="android-native-resume"></a>
+
+### Reuse original inputs when native acceptance resumes
+
+The launcher admits the same SHA and version and the original sealed regression and UI build. The offline checks cover a fresh native attempt, foreign source, altered or missing inputs and an existing native directory. The first private Actions qualification supplies the real device evidence. [Resume procedure](../rentz/delivery/ATF_Release.md#resume-native-acceptance)
 
 <a id="android-lease-preflight"></a>
 
