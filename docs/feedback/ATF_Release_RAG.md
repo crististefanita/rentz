@@ -52,18 +52,15 @@
 
 Verifică un cache gol, unul pregătit și unul utilizat simultan înainte de a schimba comportamentul implicit.
 
+## Verificări de dovezi integrate
+
 <a id="langgraph-apk-native-origin"></a>
 
 ### Citește în LangGraph ambele căi sigilate pentru game-core
 
-**P2 · Revizia dovezilor.** Dosarul manual folosește `ui-sanity`. [Lansatorul APK](../../scripts/run-rentz-apk-qualification.ps1) folosește `ui-build`. [Pilotul consultativ](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) recunoaște acum calea dosarului manual.
+Pilotul consultativ deschide `ui-sanity` în dosarul manual și `ui-build` în Actions. Controalele offline acoperă ambele structuri, un XML înlocuit, o recipisă sigilată din altă sursă și un producător legat. Următoarea calificare APK privată furnizează dosarul Actions original pentru revizia consultativă. [Contractul pilotului](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) · [Primul APK privat](#first-private-apk-qualification)
 
-Folosește recipisele originale ale fiecărei structuri.
-
-- Controalele pozitive deschid ambele structuri cunoscute.
-- Controalele negative resping XML-ul înlocuit și recipisele din altă rulare.
-
-Verdictul de calificare aparține RAG.
+Dosarul manual original 0.36.5 a confirmat toate cele 47 de XML-uri JUnit din buildul semnat și a reprodus verdictul consultativ la reluare.
 
 ## Calificarea permisiunilor pe canalul GitHub
 

@@ -40,8 +40,7 @@ Notele de mai sus aparțin auditului fixat. Tabelul de mai jos păstrează lucr�
 
 | Prioritate | Responsabil și schimbare deschisă | Dovadă cerută |
 | --- | --- | --- |
-| P1 | **Livrare · Califică primul APK din apelantul privat Actions.** [Feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | Păstrează recipisele de acceptanță nativă și verificare a instalării, semnătura APK și ambele Extent originale. Verifică ZIP-ul de execuție dintr-o clonă curată a catalogului publicat. |
-| P2 | **Calificare · Admite originea UI-build din Actions în pilotul LangGraph.** [Contractul pilotului](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) | Revizuiește un build semnat care reutilizează game-core din producătorul UI-build înregistrat. Respinge un original străin sau modificat și verifică reluarea cu un checkpoint nou. |
+| P1 | **Livrare · Califică primul APK din apelantul privat Actions.** [Feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | Păstrează recipisele native și de instalare, semnătura APK și ambele Extent originale. Verifică ZIP-ul de execuție dintr-o clonă curată a catalogului publicat. Revizuiește dosarul Actions semnat cu pilotul consultativ. |
 
 [Revizia Quick în RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) descrie traseul delimitat pentru testele motorului. [Admiterea Gradle pentru buildul semnat](../rentz/delivery/ATF_Release.md) și [reconcilierea editorială](../rentz/verification/ATF_Qualification.md) dețin regulile lor de reutilizare.
 
@@ -51,3 +50,4 @@ Notele de mai sus aparțin auditului fixat. Tabelul de mai jos păstrează lucr�
 | --- | --- |
 | Recipise JVM țintite | Verificatorul offline confruntă XML-urile originale, logul și invocările exacte. Controalele acoperă înlocuirea unei etichete cu păstrarea totalului și recalcularea amprentelor, precum și un ID de lansare străin. [Ghidul recipiselor](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
 | Reluarea motorului și ultimele levate | Quick selectează ambele suite unitare. Ele acoperă divergențele stării publice, primul loc fără egalitate în toate distribuțiile fezabile și enumerarea sau reluarea incompletă. Componenta de continuare AI acoperă traseul extins. [Suita de reluare](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/FullMatchRolloutUnitTest.java) · [Suita ultimelor levate](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/LastTricksWinProofUnitTest.java) |
+| Căile producătorilor în LangGraph | Pilotul citește originea sigilată a game-core din `ui-sanity` în dosarul manual și `ui-build` în Actions. Probele verifică recuperarea originalului, XML-ul modificat, recipisa din altă sursă și un producător legat. [Contractul pilotului](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) |

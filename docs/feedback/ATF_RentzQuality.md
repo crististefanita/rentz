@@ -29,6 +29,21 @@ Quick verifică acum jurnalul public acceptat înainte de eșantionare și utili
 
 Comparația folosește aceleași 55 de clase compilate de producție, verificate prin SHA-256.
 
+<a id="q08-search-admission"></a>
+
+### Dovezi Q08 pentru admiterea în căutare
+
+Admiterea în căutare verifică faza, actorul și acțiunile disponibile înaintea simulării. O singură carte legală este returnată imediat, cu zero distribuiri simulate și zero tranziții. [Ghidul de evaluare](../rentz/game/ATF_Learning.md#q08-input-proofs)
+
+| JaCoCo și JUnit | Înainte | Cu probele unitare |
+| --- | ---: | ---: |
+| `SearchPolicy.choose` | 4/8 | 8/8 |
+| `SearchPolicy.card` | 21/26 | 24/26 |
+| Ramuri în motor | 1094/1181 | 1101/1181 |
+| Cazuri trecute în motor | 293 | 301 |
+
+Comparația folosește aceleași 55 de clase compilate de producție, verificate prin SHA-256.
+
 ## Analiza statică Android
 
 **P2 · Responsabil: integrarea Android și motorul de realizări.** Prioritatea se stabilește după efectul observabil și sursa semnalării. Un refuz la validarea checkpoint-ului, un rezultat modificabil și un callback ajuns la ecranul greșit cer probe independente. Semnalele din fixture-uri, listele deja imuabile și dependențele injectate se verifică în cod înainte de a deveni sarcini. [Taskul Gradle și dovezile native](../../rentz-lab-app/app/README.md)

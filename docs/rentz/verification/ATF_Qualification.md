@@ -424,7 +424,7 @@ flowchart LR
 
 - **Admisie.** Lansatorul leagă amprenta APK-ului, commitul sursă, recipisa buildului semnat și sigiliul Gradle înainte să pornească graful. Reluarea cere aceeași identitate și un fișier nou pentru rezultat.
 - **Dovezi.** Graful inspectează deciziile celor două taskuri Gradle, logurile și XML-urile. Taskurile reutilizate trimit și la recipisele și XML-urile producătorului original.
-- **Căile producătorilor.** Păstrează originalele la căile fixate în dosarul manual, `regression/android-jvm` și `ui-sanity`. Pilotul respinge originea unui task game-core reutilizat din `ui-build` în Actions.
+- **Căile producătorilor.** Sigiliul indică directorul taskului original din aceeași încercare. O cale nedeclarată sau un director legat oprește validarea intrării.
 
 | Verdict | Acțiune |
 | --- | --- |
@@ -435,7 +435,12 @@ flowchart LR
 
 </details>
 
-Folosește dosarul manual extern care conține `rag-signed`, `signed` și rulările producătoare originale. Din rădăcina depozitului, setează `$attempt` la acel dosar.
+Setează `$attempt` la directorul calificării originale. Căile raportului și ale buildului sunt relative la acest director. Exemplul folosește structura din Actions.
+
+| Calificare | Raport RAG | Build semnat | Original game-core | Original app |
+| --- | --- | --- | --- | --- |
+| Dosar manual | `rag-signed/report/release-rag-report.json` | `signed` | `ui-sanity` | `regression/android-jvm` |
+| Actions | `rag/report/release-rag-report.json` | `signed-build` | `ui-build` | `regression/android-jvm` |
 
 <details>
 <summary><strong>Rulează pilotul LangGraph pentru revizuirea dovezilor</strong></summary>
@@ -443,8 +448,8 @@ Folosește dosarul manual extern care conține `rag-signed`, `signed` și rulăr
 ```powershell
 $pilot = 'atf-tests/tools/langgraph-evidence'
 npm ci --prefix $pilot --ignore-scripts
-$rag = Join-Path $attempt 'rag-signed/report/release-rag-report.json'
-$signed = Join-Path $attempt 'signed'
+$rag = Join-Path $attempt 'rag/report/release-rag-report.json'
+$signed = Join-Path $attempt 'signed-build'
 $first = Join-Path $attempt 'gradle-review.json'
 node "$pilot/pilot.mjs" $rag $signed $first
 node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
@@ -453,6 +458,8 @@ node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.
 </details>
 
 La reluare, checkpoint-ul înregistrează și SHA-256 al checkpoint-ului anterior. Scripturile folosesc Node.js 20 sau mai nou și dependențele fixate în lockfile.
+
+Fixture-urile pilotului verifică ambele structuri și reluarea după recuperarea originalului. Ele probează și XML-ul înlocuit, recipisa de pe altă sursă și producătorul nedeclarat sau legat.
 
 [Implementarea pilotului](../../../atf-tests/tools/langgraph-evidence/pilot.mjs) · [Pilotul din Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph)
 

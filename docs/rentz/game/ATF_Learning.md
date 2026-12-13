@@ -77,6 +77,7 @@ Profilul de victorie încearcă și enumerarea la cel mult șase cărți necunos
 | --- | --- |
 | Jurnalul public și distribuirea fezabilă | Un jurnal valid păstrează pachetul activ, cărțile observatorului și lipsa culorii dedusă din joc. Ordinea invalidă, cărțile invalide și un pas care indică altă stare a tablei sunt respinse înainte de eșantionare. [Probe unitare pentru eșantionare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java) |
 | Utilitatea pentru obiectivul declarat | Un vector fix de scoruri distinge marja mâinii, punctele partidei și creditul împărțit de victorie. Diferența cu semn măsoară distanța față de cel mai bun adversar. [Probe unitare pentru utilitate](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java) |
+| Admiterea în căutare | Politica respinge o observație cu faza, actorul sau acțiunile disponibile greșite. O carte forțată este returnată cu zero simulări. [Probe unitare pentru admitere](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/SearchPolicyUnitTest.java) |
 
 Probele de componentă verifică în continuare deciziile legale și rejucarea stării publice pe mai multe distribuiri. [Eșantionare în timpul jocului](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) · [Strategia partidei](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java)
 
