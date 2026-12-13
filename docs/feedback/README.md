@@ -20,6 +20,8 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 | Reluarea offline a acceptanței native | Lansatorul refolosește regresia și buildul UI fixate. [Controalele reluării](ATF_Release_RAG.md#android-native-resume) · [Implementarea calificată](https://github.com/crististefanita/rentz/commit/bdaf101138ee891fd4892ec03c4d834e40eebab2) | **16 → 15.** S-a închis rândul pentru implementarea offline. Proba pe dispozitiv rămâne în calificarea primului APK privat. |
 | Verificarea registrului lansatoarelor în Quick | Rularea găzduită a verificat registrul și ambele ediții păstrate. [Criteriul și recipisa registrului](ATF_Release_RAG.md#apk-launcher-preflight) | **15 → 15.** Criteriul s-a închis în registrul de livrare. |
 | Reutilizarea perechilor Maven JAR/POM verificate | Quick găzduit a instalat șase perechi în cache nou. Probele locale au verificat șase reutilizări în cache pregătit și o singură reinstalare după alterare. [Criteriul și recipisele cache-ului](ATF_Release_RAG.md#offline-library-bootstrap) | **15 → 15.** Criteriul s-a închis în registrul de livrare. |
+| Politica numelui în dialogul comun | Filtrul Whist fixat acceptă zece puncte de cod după normalizare. Trei cazuri Android de componentă acoperă tastarea, lipirea și validarea la salvare. [Criteriul și cazurile originale](ATF_Rentz_UI_ToDo.md#name-dialog-policy) | **15 → 14.** S-a închis criteriul filtrului. Focusul și rutele la text mărit rămân în acceptanța UI. |
+| Compatibilitatea sesiunilor și migrarea scorului | Trei cazuri Android de componentă pe fișiere verifică reluarea cu scor, salvarea atomică și refuzul cu păstrarea originalului. [Regulile versiunilor și cazurile originale](ATF_Rentz.md#session-compatibility) | **14 → 13.** S-a închis criteriul de compatibilitate pentru identitățile de checkpoint acceptate. |
 
 La închidere, consemnați criteriul acceptat și dovada originală. Actualizați tabelul când se schimbă ce mai rămâne de făcut într-un rând.
 
@@ -27,7 +29,7 @@ La închidere, consemnați criteriul acceptat și dovada originală. Actualizaț
 
 ## Priorități deschise și criterii rămase
 
-Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
+Tabelul are **13 priorități deschise**. Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
@@ -41,11 +43,9 @@ Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și dat
 | 8 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Continuarea completă offline există; promovarea cere comparație independentă pe loturi noi, sampler documentat și transportul registrului public în integrare. |
 | 9 | **P2 · Acceptanța nativă a meniului și istoricului** · [U10–U11](ATF_Rentz_UI_ToDo.md#u10u11--acceptanța-nativă-a-meniului-și-istoricului) | 78 (30+23+17+8) | Confirmă textul fără bold, separatoarele, focusul dialogului Nume și gesturile din antetul fix. Atingerea deschide un singur detaliu. Revenirea restabilește poziția derulării. |
 | 10 | **P2 · Variante de reguli și program configurabil** · [registrul regulilor](ATF_Rentz.md) | 77 (26+25+18+8) | „Totale plus” și sub-jocuri dezactivate nu sunt implementate; definiți contracte și teste pe fiecare variantă. |
-| 11 | **P2 · Politica numelui în dialogul comun** · [backlog UI](ATF_Rentz_UI_ToDo.md) | 72 (25+22+16+9) | Proprietarul J4 trebuie să alinieze filtrul UTF-16 la politica de caractere a consumatorului, fără a schimba validarea Rentz locală. |
-| 12 | **P2 · Compatibilitatea sesiunilor și migrarea scorului** · [registrul regulilor](ATF_Rentz.md) | 67 (23+20+16+8) | Sesiunile vechi și opțiunile/profilurile noi au nevoie de migrare fără pierderea sau reinterpretarea datelor. |
-| 13 | **P2 · Moștenirea tipizată a testelor** · [contractul comun](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Calificați API-ul reutilizabil de moștenire cu aceleași cazuri Jupiter înainte de a muta adaptorul local rămas. |
-| 14 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
-| 15 | **P3 · Portabilitatea exemplului Test Kit** · [adopția Test Kit](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verificați importul IntelliJ din cache-ul izolat. Compilarea și verdictul exemplului au probă automată cu JAR-ul publicat. |
+| 11 | **P2 · Moștenirea tipizată a testelor** · [contractul comun](README.md#contract-generic-pentru-guvernanță) | 61 (20+18+15+8) | Calificați API-ul reutilizabil de moștenire cu aceleași cazuri Jupiter înainte de a muta adaptorul local rămas. |
+| 12 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
+| 13 | **P3 · Portabilitatea exemplului Test Kit** · [adopția Test Kit](../../lib/README.TestKit.md) | 48 (15+10+15+8) | Verificați importul IntelliJ din cache-ul izolat. Compilarea și verdictul exemplului au probă automată cu JAR-ul publicat. |
 
 <details>
 <summary><strong>Legenda scorurilor și închiderea</strong></summary>
