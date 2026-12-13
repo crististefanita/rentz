@@ -72,6 +72,7 @@
     "scripts/run-rentz-engine-evidence.ps1",
     "scripts/RentzAndroidQuickPlan.psm1",
     "scripts/run-rentz-apk-qualification.ps1",
+    "scripts/RentzAndroidPreflight.psm1",
     "scripts/RentzExecutionArchive.psm1",
     "scripts/Test-RentzExecutionArchive.ps1",
     "scripts/Test-RentzReleaseDossier.ps1",

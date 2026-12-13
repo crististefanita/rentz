@@ -167,11 +167,14 @@ Verificatorul nativ stabilește verdictul execuției din receipt. Validarea Exte
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: Calificarea APK dintr-un workflow privat
-    accDescr: Declanșarea manuală fixează candidatul. Runnerul execută regresia, proba nativă, semnarea, RAG și verificarea instalării, apoi predă dosarul operatorului.
+    accDescr: O declanșare manuală fixează candidatul. O probă scurtă a dispozitivului precede regresia, acceptanța nativă, semnarea, RAG și proba instalării. Pachetul păstrat ajunge la revizia operatorului.
     REQUEST["Declanșare"] -->|fixează| SOURCE["SHA + versiune"]
     SOURCE -->|pornește| RUNNER["Runner Windows"]
-    RUNNER -->|exportă| APK["APK + checksum"]
-    RUNNER -->|păstrează| EVIDENCE["Recipise · Extent · ZIP"]
+    RUNNER -->|verifică ADB| PREFLIGHT{"Ruta răspunde?"}
+    PREFLIGHT -->|admite| QUALIFY["Regresie · nativ · semnare"]
+    PREFLIGHT -->|blochează| BLOCKED["Recipisa etapei blocate"]
+    QUALIFY -->|exportă| APK["APK + checksum"]
+    QUALIFY -->|păstrează| EVIDENCE["Recipise · Extent · ZIP"]
     APK -->|furnizează| REVIEW["Revizia operatorului"]
     EVIDENCE -->|susține| REVIEW
 ```
@@ -179,7 +182,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — Runner, dovezi și promovare</strong></summary>
 
-- **Runner.** Regresie, APK izolat și trei mâini native → RAG prebuild și semnare → RAG final și proba instalării.
+- **Runner.** După identitate și verificarea rutei Android, runnerul execută regresia, APK-ul izolat și trei mâini native, apoi RAG prebuild, semnarea, RAG final și proba de instalare.
 - **Dovezi.** Artefactul de calificare păstrează XML-urile, logurile și recipisele selectate, ambele rapoarte Extent originale și, la succes, ZIP-ul de execuție. Artefactul candidatului conține APK-ul și checksum-ul.
 - **Promovare.** Candidatul semnat ajunge la revizia operatorului. [Publicarea și descărcarea](#release-publication-download) descriu pașii separați pentru release și catalog.
 - **Notă de diagnostic.** Pentru o etapă lentă sau întreruptă, consultă `stages[].startMs` și `stages[].elapsedMs` în `evidence/result.json`. Recipisa păstrează durata totală separat, în `elapsedMs`.
@@ -192,7 +195,7 @@ flowchart LR
 | Runner și mediu | Runner Windows cu eticheta `rentz-release`, cu Java, Maven, SDK, cache-uri, rezervarea Android și identitatea DPAPI existente. Configurează mediul `rentz-release` în repository-ul apelant. |
 | Sursă | `RENTZ_RELEASE_SOURCE_ROOT` conține calea absolută către worktree-ul curat și înregistrat al candidatului. SHA-ul și versiunea din catalogul de staging trebuie să corespundă cererii. |
 
-Pregătește `C:\work\whist_back` pentru rezervarea comună Android înainte de calificare. Runnerul nativ deschide acolo `android-ui-lease.json`. Dacă rezervarea aparține altei rulări, așteaptă eliberarea dispozitivului de către proprietar.
+După verificarea sursei, `android-preflight` pregătește `C:\work\whist_back` și citește `get-state` pentru seria rezervată. Lansatorul păstrează recipisa rutei și ieșirea ADB disponibilă în `evidence/android-preflight`. Acceptanța nativă își obține propria rezervare la pornire.
 
 În workflow-ul privat, înlocuiește cei trei substituenți cu SHA-ul workflow-ului revizuit, SHA-ul candidatului și versiunea din staging. Runnerul de semnare aparține apelantului privat. [Izolarea runnerului](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Accesul workflow-ului la runner](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 

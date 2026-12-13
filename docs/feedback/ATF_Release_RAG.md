@@ -31,13 +31,11 @@
 | Rulează scanarea efectivă a registrului în Quick când se schimbă producătorii PowerShell de livrare sau registrul lor. | Quick verifică producătorul neînregistrat și cazul declarațiilor lipsă înainte de suita completă, emulator și semnare. |
 | Păstrează refuzul original și verdictul registrului. | Recipisa Quick indică diagnosticul și fișierele care au declanșat verificarea. |
 
-<a id="android-lease-preflight"></a>
+<a id="android-native-resume"></a>
 
-### Verifică rezervarea comună înainte de calificarea Android
+### Reia o probă nativă întreruptă
 
-**P1 · Acceptanță Android.** La 0.36.6, regresia și buildul UI au trecut înainte ca lansatorul nativ să întâlnească directorul de rezervare lipsă. Proba reluată a folosit aceeași sursă și recipisele originale trecute.
-
-Închide punctul când un runner nou pregătește directorul declarat înainte de regresie și verifică ruta ADB. O rezervare ocupată trebuie să păstreze proprietarul și starea dispozitivului. După o oprire înaintea primei comenzi ADB, reluarea probei native trebuie să verifice sursa și amprentele recipiselor precedente. [Pregătirea runnerului](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
+Reluarea unei probe oprite înaintea operațiilor pe dispozitiv cere aceeași sursă, recipisele originale trecute pentru regresie și buildul UI și amprentele lor. Runnerul nativ obține rezervarea pentru această încercare. [Calificarea APK](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
 
 <a id="offline-library-bootstrap"></a>
 
@@ -53,6 +51,12 @@
 Verifică un cache gol, unul pregătit și unul utilizat simultan înainte de a schimba comportamentul implicit.
 
 ## Verificări de dovezi integrate
+
+<a id="android-lease-preflight"></a>
+
+### Verifică ruta Android înainte de regresie
+
+Lansatorul pregătește directorul rezervării și cere `get-state` sub o rezervare scurtă. Un dispozitiv ocupat, o rută indisponibilă sau pierderea rezervării blochează regresia și lasă o recipisă auditabilă. Probele offline verifică pregătirea directorului, proprietarul, resetarea și ordinea etapelor. [Runnerul și dovezile](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
 
 <a id="langgraph-apk-native-origin"></a>
 

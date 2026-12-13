@@ -42,6 +42,8 @@ SHA-256 al recipisei externe de acceptanță nativă `d2af37ec6789f4e6d1e59dd156
 - **Selecția pentru publicare** include șapte [verificări ale hărții](../rentz/verification/ATF_ExecutableTests.md), 32 de invocări pentru legarea regulilor și verificarea a trei legături din ediția publicată, între cele 134 de cazuri. Harta grupează opt perechi de scenarii JVM, inclusiv refuzul unei mutări ilegale, jocul automat și trecerea la mâna următoare.
 - **Legarea regulilor** deleagă sintaxa Java către `JavaSourceParser` din G6 și păstrează regulile Jupiter și JUnit 4 în Rentz. Șase verificări comparative au confirmat diagnosticele, ordinea refuzurilor și recitirea sursei după remediere.
 
+<a id="remaining-reuse-boundary"></a>
+
 ## Limita reutilizabilă rămasă
 
 | Prioritate /100 | Maturitate /100 | Pas următor concret |
@@ -71,39 +73,11 @@ Vezi [testele Rentz](../../atf-tests/src/test/java/atf/rentz/governance/document
 
 ## Acoperirea lingvistică
 
-Cele 20 de ghiduri ale migrării și harta testelor executabile au ediții în engleză și română. La revizie, 24 de ghiduri active și trei documente ale ediției aveau aceeași sursă în română pe ambele ramuri.
+[Verificarea edițiilor](../rentz/verification/ATF_Documentation.md) controlează structura și legăturile tehnice ale ghidurilor pereche. [Registrul edițiilor](../../config/documentation-editions.json) declară populația exactă revizuită.
 
-| Sursă păstrată | Documente | Acțiune următoare |
-|---|---:|---|
-| Ghiduri active de proiect | 24 | Responsabilul documentației Rentz traduce toate cele 24 de ghiduri în main și verifică titlurile, ancorele, diagramele și legăturile primite față de main_RO. Consultați [indexul documentației](../README.md). |
-| Documente ale versiunii 0.34.0 | 3 | Păstrați sursa publicată și identificați-o drept document în limba română. |
-
-<details>
-<summary><strong>Inventarul activ de traducere · 24 de ghiduri, 17.564 de cuvinte la revizie</strong></summary>
-
-- [atf-tests/src/main/java/atf/rentz/distribution/README.md](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
-- [docs/README.md](../README.md)
-- [docs/feedback/ATF_Release_RAG.md](ATF_Release_RAG.md)
-- [docs/feedback/ATF_Rentz.md](ATF_Rentz.md)
-- [docs/feedback/ATF_RentzQuality.md](ATF_RentzQuality.md)
-- [docs/feedback/ATF_Rentz_Achievements_ToDo.md](ATF_Rentz_Achievements_ToDo.md)
-- [docs/feedback/ATF_Rentz_UI_ToDo.md](ATF_Rentz_UI_ToDo.md)
-- [docs/rentz/verification/ATF_Documentation.md](../rentz/verification/ATF_Documentation.md)
-- [docs/rentz/delivery/ATF_Infrastructure.md](../rentz/delivery/ATF_Infrastructure.md)
-- [docs/rentz/delivery/ATF_Retention.md](../rentz/delivery/ATF_Retention.md)
-- [docs/rentz/game/ATF_RuleSources.md](../rentz/game/ATF_RuleSources.md)
-- [docs/rentz/adapters/ATF_UiIntegration.md](../rentz/adapters/ATF_UiIntegration.md)
-- [docs/rentz/README.md](../rentz/README.md)
-- [lib/README.Console.md](../../lib/README.Console.md)
-- [lib/README.Core.md](../../lib/README.Core.md)
-- [lib/README.Mock.md](../../lib/README.Mock.md)
-- [lib/README.Reporting.md](../../lib/README.Reporting.md)
-- [lib/README.TestKit.md](../../lib/README.TestKit.md)
-- [release/README.md](../../release/README.md)
-- [rentz-lab-app/README.md](../../rentz-lab-app/README.md)
-- [rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
-- [rentz-lab-app/game-core/README.md](../../rentz-lab-app/game-core/README.md)
-- [rentz-lab-app/ui-library/README.md](../../rentz-lab-app/ui-library/README.md)
-- [rentz-reference/README.md](../../rentz-reference/README.md)
-
-</details>
+| Responsabil | Starea traducerii |
+| --- | --- |
+| Feedback de model Rentz | [Registrul regulilor și modelului](ATF_Rentz.md) este disponibil în ambele ediții. Ancorele românești inițiale sunt valabile și în ediția engleză. |
+| Feedback Rentz | Mai trebuie completate edițiile EN pentru [calitate](ATF_RentzQuality.md), [interfață](ATF_Rentz_UI_ToDo.md) și [realizări](ATF_Rentz_Achievements_ToDo.md). Criteriile de componentă și native rămân în feedbackul responsabil. |
+| Ghidurile bibliotecilor comune | [Responsabilitatea și proveniența bibliotecilor](../governance/Shared_Governance.md) urmăresc materialul comun și producătorul său. |
+| Dovezi publicate | Documentele fiecărei ediții păstrează limba și octeții dovezilor publicate. [Retenție](../rentz/delivery/ATF_Retention.md#published-evidence-pair) |
