@@ -28,6 +28,8 @@ $ready = $false
 $failure = ''
 $apkSha256 = ''
 $executionArchive = $null
+$preflightEvidence = @('android-preflight/result.json', 'android-preflight/lease.json',
+    'android-preflight/device-state.txt', 'android-preflight/device-state.stderr.txt')
 
 function Complete-QualificationStage([string]$Status) {
     $current = $stages[$stages.Count - 1]
@@ -77,6 +79,11 @@ try {
     if ($catalog.candidate.version -cne $Version -or $catalog.candidate.versionCode -le 0 -or $catalog.currentVersion -ceq $Version) {
         throw 'The requested version must be the staged candidate in release/index.json.'
     }
+
+    Start-QualificationStage 'android-preflight'
+    Import-Module (Join-Path $PSScriptRoot 'RentzAndroidPreflight.psm1') -Force
+    Invoke-RentzAndroidPreflight -RunRoot (Join-Path $RunRoot 'android-preflight') | Out-Null
+    foreach ($path in $preflightEvidence) { Save-Original $path }
 
     Start-QualificationStage 'regression'
     & (Join-Path $PSScriptRoot 'run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
@@ -179,7 +186,7 @@ try {
     Complete-QualificationStage 'FAIL'
     $clock.Stop()
     $failure = $_.Exception.Message
-    foreach ($path in @('regression/result.json', 'regression/maven.log', 'regression/android-jvm/gradle.log',
+    foreach ($path in $preflightEvidence + @('regression/result.json', 'regression/maven.log', 'regression/android-jvm/gradle.log',
             'native/result.json', 'signed-build/rag-prebuild/report/release-rag-report.json',
             'signed-build/build.log', 'rag/report/release-rag-report.json', 'smoke/result.json')) {
         if ((Test-Path -LiteralPath (Join-Path $RunRoot $path) -PathType Leaf) -and

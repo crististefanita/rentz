@@ -31,13 +31,11 @@ The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#qui
 | Run the actual registry scan in Quick when PowerShell release producers or their registry change. | An unregistered producer and the closeout case for missing declarations are checked before the full suite, emulator or signing starts. |
 | Keep the original refusal and the registry verdict. | The Quick receipt links the diagnostics and identifies the triggering paths. |
 
-<a id="android-lease-preflight"></a>
+<a id="android-native-resume"></a>
 
-### Check the shared reservation before Android qualification
+### Resume an interrupted native stage
 
-**P1 · Android acceptance.** On the 0.36.6 runner, regression and the UI APK passed before the native launcher encountered a missing reservation directory. The resumed attempt used the same source and original passing receipts.
-
-Close when a freshly provisioned runner creates the declared reservation directory before regression and validates the ADB route. An occupied reservation must leave the existing owner and device state intact. A failure before the first ADB command should offer a native-stage resume that checks the source and previous receipt digests. [Runner preparation](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
+A native stage stopped before device operations needs a resume path pinned to the same source, the original passing regression and UI build receipts, and their digests. The native runner still acquires the reservation for that attempt. [APK qualification](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
 
 <a id="offline-library-bootstrap"></a>
 
@@ -53,6 +51,12 @@ Close when a freshly provisioned runner creates the declared reservation directo
 Exercise cold, warm and concurrently used caches before changing the default.
 
 ## Integrated evidence checks
+
+<a id="android-lease-preflight"></a>
+
+### Check the Android route before regression
+
+The launcher provisions the reservation directory and issues `get-state` under a short lease. A busy reservation, offline bridge or lost owner blocks regression and leaves an auditable receipt. The offline checks exercise provisioning, ownership, reset and the stage order. [Runner and evidence](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
 
 <a id="langgraph-apk-native-origin"></a>
 

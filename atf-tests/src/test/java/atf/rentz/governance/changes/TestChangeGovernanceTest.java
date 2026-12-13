@@ -97,6 +97,7 @@ class TestChangeGovernanceTest {
                 || path.equals("scripts/test-rentz-android-jvm.ps1")
                 || path.equals(".github/workflows/rentz-jvm-qualification.yml")
                 || path.equals(".github/workflows/rentz-apk-qualification.yml") || path.equals("scripts/run-rentz-apk-qualification.ps1")
+                || path.equals("scripts/RentzAndroidPreflight.psm1")
                 || path.equals("scripts/RentzExecutionArchive.psm1") || path.equals("scripts/Test-RentzExecutionArchive.ps1")
                 || path.equals("scripts/run-rentz-android-quick.ps1")
                 || path.equals("scripts/run-rentz-engine-evidence.ps1")
@@ -142,6 +143,7 @@ class TestChangeGovernanceTest {
     @Test void releaseRagPolicyRunnerAndRetrieverAreProtectedByExactChangeControls() {
         assertTrue(protectedPath("config/release-rag-corpus.json"));
         assertTrue(protectedPath("scripts/run-release-rag.ps1"));
+        assertTrue(protectedPath("scripts/RentzAndroidPreflight.psm1"));
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/distribution/publication/PublicationCommand.java"));
         assertTrue(protectedPath("scripts/verify-release-readme.ps1"));
         assertTrue(protectedPath("atf-ui-browser/pages/verify-rentz-ui.mjs"));

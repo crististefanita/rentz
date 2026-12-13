@@ -45,12 +45,12 @@
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz Android release evidence",
-      "reason": "Register the Quick evidence review alongside the launched evidence producers.",
+      "reason": "Register the Quick evidence review alongside the launched evidence producers. Register the Android readiness probe as a release evidence producer.",
       "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier.",
       "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "045f01adabbe8bb1e972e794dea574b1969cabfaa5eee725c5d42812f74ed337"
+      "sha256": "973491ee78faf82a12ad12405370dd237f2d98bb96644cd94decb55ec31488ef"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz governance",
-      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline. Protect the LangGraph pilot and its producer controls.",
+      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline. Protect the LangGraph pilot and its producer controls. Protect the Android release preflight producer.",
       "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner, the Atlas validator and the LangGraph producer controls.",
       "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "3dd616c738eb8c6a091b978c3d39e856db71f6044ecaefcfc74958d7da9ec4f9"
+      "sha256": "af8f370d35b0d091579fb247c20583b54fdc42bf77a8cd33f798ba4bb4dd9fa0"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1213,12 +1213,12 @@
     {
       "path": "scripts/run-rentz-apk-qualification.ps1",
       "owner": "Rentz APK qualification",
-      "reason": "Retain the original execution ZIP and measure each qualification stage.",
+      "reason": "Retain the original execution ZIP and measure each qualification stage. Stop on a blocked Android route before regression and retain the original preflight evidence.",
       "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations.",
       "proof": "Qualification success and failure controls, execution inventory and original 0.36.5 JUnit XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "438e68c90d58339b3b2e220906efa07a138031670d6fab0e78c460600ce2255f"
+      "sha256": "5a0918d4c09b9f5e66b2fe1d3775c464dbe62ee9896383c54c908b16688336b8"
     },
     {
       "path": "scripts/run-rentz-engine-evidence.ps1",
@@ -1449,6 +1449,36 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "74bee8db3a67a4fdd28eaf2e04ee3dc9a1b4388f606001e4753d666d0f1f77a2"
+    },
+    {
+      "path": "scripts/RentzAndroidPreflight.psm1",
+      "owner": "Rentz Android release evidence",
+      "reason": "Check the leased Android route before expensive regression.",
+      "criterion": "Prepare the lease directory, issue only get-state under current ownership, release the acquired lease and retain the original route result.",
+      "proof": "AndroidReservationComponentTest route, ownership, reset and blocked-launcher XML.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "bc74e09a3bb6ad25e882681c0d2c420631577501a6a0fbc7b11b4f458afb9134"
+    },
+    {
+      "path": "atf-tests/src/test/resources/android-reservation.ps1",
+      "owner": "Rentz Android release evidence",
+      "reason": "Exercise offline route and qualification entry point controls.",
+      "criterion": "Busy, offline, reset and displaced reservations block safely. The real launcher stops before regression and retains the original blocked receipt.",
+      "proof": "AndroidReservationComponentTest original XML and blocked qualification receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "45ac9e12db9f506f326f4f01a86bf0ff74e9556ddde874535f375fd7f17a43d1"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java",
+      "owner": "Rentz Android release evidence",
+      "reason": "Admit the six preflight cases into component governance.",
+      "criterion": "Keep every existing reservation and restoration case and assert the dedicated offline preflight cases independently.",
+      "proof": "Twenty AndroidReservationComponentTest entries in original JUnit XML.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "4690d06a303d5fdbf4e05f5862dce35fed53d1c73f0c40d0ab4388aa2fedccc1"
     }
   ]
 }

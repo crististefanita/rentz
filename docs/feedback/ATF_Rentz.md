@@ -1,31 +1,36 @@
-# Lacunele active ale modelului Rentz
+<a id="lacunele-active-ale-modelului-rentz"></a>
+# Open Rentz model gaps
 
-## Reguli și fidelitate
+<a id="reguli-și-fidelitate"></a>
+## Rules and fidelity
 
-| Prioritate | Responsabil și diferență | Criteriu de închidere |
-|---|---|---|
-| P1 | Domeniul: catalogul păstrează magnitudini vizibile, dar asocierea cu „Classic”/„Traditional” și câmpurile rămase nu sunt confirmate. | Captură care identifică preset-ul și fiecare valoare, inclusiv recompensa Whist și sosirile etichetate pentru fiecare masă; comparații independente și dublare pe sub-joc. [Proveniența](../rentz/game/ATF_RuleSources.md) delimitează observația numerică. |
-| P1 | Domeniul: instrucțiunile APK declară pachetul, levatele fără atu, captura 10♣ și excluderea ultimei alegeri de la pe-nevăzute; frontierele rămase și execuția originală au calificare distinctă. | Confirmați primul alegător, închiderea pentru dame/carouri, actorii terminați și ultimul loc în secvențe. Nu redeschideți ca necunoscute regulile deja ancorate în resurse; păstrați diferența dintre declarație și verificare în execuție. [First chooser in the engine](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
-| P2 | Domeniul: Totale plus și dezactivarea sub-jocurilor rămân neimplementate. | Programul derivă numărul mâinilor din selecția validată; fiecare loc consumă exact jocurile active. [Regulile de deschidere și reluare](../rentz/game/ATF_Rules.md#pregătirea-mesei) aparțin contractului de produs. |
-| P2 | AI. Alegerea Normal folosește reperul simplu, iar continuarea Hard presupune adversari tactici și distribuiri fezabile. | [Criteriile strategice](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) urmăresc calibrarea distribuirilor, alegerea sub-jocului, jocul cărții și admiterea codec-ului Android. |
+| Priority | Owner and observed gap | Evidence to close |
+| --- | --- | --- |
+| P1 | Rules. The catalog retains observed magnitudes. The association with Classic or Traditional and the remaining values still need confirmation. | Retain a capture naming the preset and each value, including the Whist award and labelled finishing places for each table size. Compare independent observations and verify doubling per contract. [Rule provenance](../rentz/game/ATF_RuleSources.md) |
+| P1 | Rules. The APK instructions specify the deck, tricks without trumps, capture of the 10♣ and the restriction on the last blind choice. | On an identified reference APK, observe the first chooser, early closure for Queens and Diamonds, players who have finished and the final place in sequences. Record the observed execution beside the existing resource evidence. [First chooser in the engine](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
+| P2 | Rules. Totals Plus and enabling individual contracts need product rules and support. | Derive the number of hands from the validated selection. Verify that every seat plays exactly the enabled contracts. [Opening and resumption](../rentz/game/ATF_Rules.md#pregătirea-mesei) |
+| P2 | AI. Normal contract selection uses the baseline. Hard continues against tactical opponents over feasible deals. | [Strategy criteria](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) cover sampling calibration, contract and card decisions, and admission of the Android codec. |
 
-## Integrare și infrastructură
+<a id="integrare-și-infrastructură"></a>
+## Integration and infrastructure
 
-| Prioritate | Responsabil și diferență | Criteriu de închidere |
-|---|---|---|
-| P1 | Referința: pornirea poate produce WebView negru pe configurația Android inspectată. | Identificați runtime-ul și cauza prin probe delimitate; un ecran utilizabil și instrucțiuni lizibile preced calificarea regulilor. Instalarea sau PID-ul procesului nu constituie succes funcțional. |
-| P2 | Persistență: versiunea regulilor este explicită; compatibilitatea veche este limitată la reluarea validată a comenzilor, fără migrarea scorului sau a opțiunilor noi. | Calificați migrări reprezentative și refuzul sesiunilor incompatibile, cu păstrarea fișierului original. Orice schimbare de profil sau candidat cere identitate și strategie explicită. |
+| Priority | Owner and observed gap | Evidence to close |
+| --- | --- | --- |
+| P1 | Reference app. Startup can show a black WebView on the inspected Android configuration. | Identify the runtime and cause with focused checks. Retain a usable startup screen and readable instructions before qualifying the rules. |
+| P2 | Persistence. The rules version is explicit. Legacy compatibility covers validated command replay. | Qualify representative migrations and refusal of incompatible sessions while preserving the original file. Record version identity and migration rules when a profile, score or option changes. |
 
-## Platforma iOS
+<a id="platforma-ios"></a>
+## iOS platform
 
-**P1 · Responsabil: produsul Rentz.** Prima decizie este includerea iOS în produs. După aprobare, criteriile de mai jos se aplică unei livrări distincte. [Calificarea curentă](../rentz/delivery/ATF_Release.md#calificarea-ios)
+**P1 · Rentz product.** A separate iOS delivery starts with a product scope decision. [Current qualification](../rentz/delivery/ATF_Release.md#calificarea-ios)
 
-- **Componente.** Rulați aceiași vectori pentru reguli, scor, Normal/Hard, configurare și reluare pe motorul iOS ales. Testați separat persistența și lifecycle-ul adaptorului.
-- **Acceptanță nativă.** Fixați versiunile Xcode și iOS folosite, verificați matricea declarată și probați pe un iPhone fizic instalarea, o partidă, salvarea și reluarea.
-- **Distribuție.** Identificați artefactul, semnarea și receiptele canalului iOS. Într-o probă negativă, prezentați APK și dovezi Android pentru o livrare care declară și iOS. Poarta viitoare trebuie să identifice dovada iOS absentă și să blocheze acea calificare.
+- **Components.** Run the same rule, score, Normal and Hard, configuration and resume vectors on the chosen iOS engine. Exercise persistence and adapter lifecycle separately.
+- **Native acceptance.** Pin the Xcode and iOS versions and qualify the declared matrix. On a physical iPhone, verify installation, a match, saving and resumption.
+- **Distribution.** Identify the artifact, signer and iOS channel receipts. Provide Android-only evidence to a candidate that declares iOS and verify that the gate identifies the missing iOS proof.
 
-## Contracte înrudite
+<a id="contracte-înrudite"></a>
+## Related contracts
 
-- [Guvernanță reutilizabilă și adopția Kit](README.md#contract-generic-pentru-guvernanță)
-- [Retenția probelor](../rentz/delivery/ATF_Infrastructure.md#retenția-cache-urilor-și-a-fixture-urilor)
-- [Prezentare și scor](ATF_Rentz_UI_ToDo.md)
+- [Reusable governance and Kit adoption](README.md#contract-generic-pentru-guvernanță)
+- [Evidence retention](../rentz/delivery/ATF_Infrastructure.md#retenția-cache-urilor-și-a-fixture-urilor)
+- [Presentation and scoring](ATF_Rentz_UI_ToDo.md)

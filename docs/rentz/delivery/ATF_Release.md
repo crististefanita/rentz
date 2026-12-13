@@ -172,11 +172,14 @@ The [reusable workflow](../../../.github/workflows/rentz-apk-qualification.yml) 
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
 flowchart LR
     accTitle: APK qualification from a private Actions workflow
-    accDescr: A manual request pins the candidate. A dedicated runner runs regression, native acceptance, signing, RAG and installed smoke. The retained package goes to operator review.
+    accDescr: A manual request pins the candidate. A short device check precedes regression, native acceptance, signing, RAG and installed smoke. The retained package goes to operator review.
     REQUEST["Dispatch"] -->|pins| SOURCE["SHA + version"]
     SOURCE -->|starts| RUNNER["Windows runner"]
-    RUNNER -->|exports| APK["APK + checksum"]
-    RUNNER -->|retains| EVIDENCE["Receipts · Extent · ZIP"]
+    RUNNER -->|checks ADB| PREFLIGHT{"Route ready?"}
+    PREFLIGHT -->|admits| QUALIFY["Regression · native · signing"]
+    PREFLIGHT -->|blocks| BLOCKED["Blocked stage receipt"]
+    QUALIFY -->|exports| APK["APK + checksum"]
+    QUALIFY -->|retains| EVIDENCE["Receipts · Extent · ZIP"]
     APK -->|supplies| REVIEW["Operator review"]
     EVIDENCE -->|supports| REVIEW
 ```
@@ -184,7 +187,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — Runner, evidence and promotion</strong></summary>
 
-- **Runner.** Regression, isolated APK and three native hands → prebuild RAG and signing → final RAG and installed smoke.
+- **Runner.** After identity and Android preflight, the runner executes regression, the isolated APK and three native hands, then prebuild RAG, signing, final RAG and installed smoke.
 - **Evidence.** The evidence artifact retains selected XML, logs and receipts, both original Extent reports and, on success, the execution ZIP. The signed candidate artifact carries the APK and its checksum.
 - **Promotion.** The signed candidate is available for operator review. [Publication and download](#release-publication-download) has the separate release and catalog steps.
 - **Timing note.** Use `stages[].startMs` and `stages[].elapsedMs` in `evidence/result.json` when diagnosing a slow or interrupted stage. The receipt contains a separate overall `elapsedMs`.
@@ -197,7 +200,7 @@ flowchart LR
 | Runner and environment | Windows runner labelled `rentz-release`, with the existing Java, Maven, SDK, caches, Android reservation and DPAPI signing identity. Configure the `rentz-release` environment in the caller repository. |
 | Source | `RENTZ_RELEASE_SOURCE_ROOT` holds the absolute path of the clean, registered candidate worktree. The SHA and staged catalog version must match the request. |
 
-Provision `C:\work\whist_back` for the shared Android reservation before running qualification. The native runner opens `android-ui-lease.json` there. If acquisition reports a different owner, wait for that owner to release the device.
+After the source check, `android-preflight` prepares `C:\work\whist_back` and reads `get-state` for the leased serial. The launcher retains the route receipt and any ADB output in `evidence/android-preflight`. Native acceptance acquires its own lease when it starts.
 
 In the private caller, replace the three placeholders with the reviewed workflow SHA, candidate SHA and staged version. The signing host belongs to the private caller. [Runner isolation](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Reusable workflow runner access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 

@@ -42,6 +42,8 @@ SHA-256 of the external native acceptance receipt `d2af37ec6789f4e6d1e59dd156766
 - **Release selection** includes seven [map checks](../rentz/verification/ATF_ExecutableTests.md), 32 rule-binding invocations and the gate for three published-edition links among 134 cases. The map pairs eight JVM scenarios, including an illegal move, automatic play and the next-hand transition.
 - **Rule binding** delegates Java syntax to G6’s `JavaSourceParser` and keeps the Jupiter and JUnit 4 rules in Rentz. Six differential checks preserved diagnostics, refusal order and source rereading after repair.
 
+<a id="remaining-reuse-boundary"></a>
+
 ## Remaining reusable boundary
 
 | Priority /100 | Maturity /100 | Concrete next step |
@@ -71,39 +73,11 @@ See [the Rentz controls](../../atf-tests/src/test/java/atf/rentz/governance/docu
 
 ## Language coverage
 
-The 20 migration guides and the executable test map have English and Romanian editions. At review, 24 active guides and three release documents shared Romanian source on both branches.
+The [edition check](../rentz/verification/ATF_Documentation.md) verifies the structure and technical links of the paired guides. The [edition record](../../config/documentation-editions.json) declares the exact reviewed population.
 
-| Unchanged source | Documents | Next action |
-|---|---:|---|
-| Active project guides | 24 | The Rentz documentation owner will translate all 24 on main and verify headings, anchors, diagrams and incoming links against main_RO. See the [documentation index](../README.md). |
-| Release 0.34.0 records | 3 | Retain the released source and identify it as a Romanian record. |
-
-<details>
-<summary><strong>Active translation inventory · 24 guides, 17,564 words at review</strong></summary>
-
-- [atf-tests/src/main/java/atf/rentz/distribution/README.md](../../atf-tests/src/main/java/atf/rentz/distribution/README.md)
-- [docs/README.md](../README.md)
-- [docs/feedback/ATF_Release_RAG.md](ATF_Release_RAG.md)
-- [docs/feedback/ATF_Rentz.md](ATF_Rentz.md)
-- [docs/feedback/ATF_RentzQuality.md](ATF_RentzQuality.md)
-- [docs/feedback/ATF_Rentz_Achievements_ToDo.md](ATF_Rentz_Achievements_ToDo.md)
-- [docs/feedback/ATF_Rentz_UI_ToDo.md](ATF_Rentz_UI_ToDo.md)
-- [docs/rentz/verification/ATF_Documentation.md](../rentz/verification/ATF_Documentation.md)
-- [docs/rentz/delivery/ATF_Infrastructure.md](../rentz/delivery/ATF_Infrastructure.md)
-- [docs/rentz/delivery/ATF_Retention.md](../rentz/delivery/ATF_Retention.md)
-- [docs/rentz/game/ATF_RuleSources.md](../rentz/game/ATF_RuleSources.md)
-- [docs/rentz/adapters/ATF_UiIntegration.md](../rentz/adapters/ATF_UiIntegration.md)
-- [docs/rentz/README.md](../rentz/README.md)
-- [lib/README.Console.md](../../lib/README.Console.md)
-- [lib/README.Core.md](../../lib/README.Core.md)
-- [lib/README.Mock.md](../../lib/README.Mock.md)
-- [lib/README.Reporting.md](../../lib/README.Reporting.md)
-- [lib/README.TestKit.md](../../lib/README.TestKit.md)
-- [release/README.md](../../release/README.md)
-- [rentz-lab-app/README.md](../../rentz-lab-app/README.md)
-- [rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/score/README.md)
-- [rentz-lab-app/game-core/README.md](../../rentz-lab-app/game-core/README.md)
-- [rentz-lab-app/ui-library/README.md](../../rentz-lab-app/ui-library/README.md)
-- [rentz-reference/README.md](../../rentz-reference/README.md)
-
-</details>
+| Owner | Current translation work |
+| --- | --- |
+| Rentz model feedback | The [rules and model register](ATF_Rentz.md) is available in both editions. Its original Romanian anchors remain valid in English. |
+| Rentz feedback | Complete English localization of [quality](ATF_RentzQuality.md), [UI](ATF_Rentz_UI_ToDo.md) and [achievements](ATF_Rentz_Achievements_ToDo.md). The component and native closure criteria stay in their owning feedback. |
+| Shared library guides | [Library ownership and provenance](../governance/Shared_Governance.md) tracks the shared material and its producer. |
+| Released evidence | Edition records retain the language and bytes of the published evidence. [Retention](../rentz/delivery/ATF_Retention.md#published-evidence-pair) |
