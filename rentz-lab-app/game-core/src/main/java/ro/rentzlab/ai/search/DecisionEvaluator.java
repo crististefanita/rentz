@@ -46,7 +46,7 @@ public final class DecisionEvaluator {
         var objective = settings.objective();
         boolean lastHandPolicy = objective == PolicySettings.Objective.MATCH_WIN_LAST_HAND;
         boolean provenWinPolicy = objective == PolicySettings.Objective.MATCH_WIN_PROVEN;
-        int remainingHands = view.players() * Contract.values().length - view.handNumber() + 1;
+        int remainingHands = view.matchHands() - view.handNumber() + 1;
         if (lastHandPolicy) {
             objective = remainingHands == 1
                     ? PolicySettings.Objective.MATCH_WIN_SHARE : PolicySettings.Objective.HAND_MARGIN;
@@ -129,7 +129,7 @@ public final class DecisionEvaluator {
 
     static RentzMatch restore(RentzMatch.Observation view, OpeningDeal world, Contract contract,
                               ScoreProfile scoring, RolloutBudget budget) {
-        var game = RentzMatch.fromOpeningDeal(world, 0, scoring, view.chooser(), view.sequenceOpening());
+        var game = RentzMatch.fromOpeningDeal(world, 0, scoring, view.chooser(), view.sequenceOpening(), view.schedule());
         budget.spend();
         game.choose(view.chooser(), contract, view.blind());
         if (view.phase() == RentzMatch.Phase.PLAY) {

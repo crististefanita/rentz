@@ -220,7 +220,7 @@ public final class MainActivity extends Activity {
 
     private void renderSettlement(long frame, RentzMatch.Observation view, RentzUiText copy, List<String> names,
             RentzScoreContent.Row row, RentzTablePresentation presentation, Runnable next) {
-        var progressSlot = new RentzHandScoreScreen(views).show(copy, row, names, view.players() * 8,
+        var progressSlot = new RentzHandScoreScreen(views).show(copy, row, names, view.matchHands(),
                 RentzScoreContent.finalStandings(view), presentation.nextHandAvailable() ? next : null, !presentation.busy(),
                 this::openHistory, () -> { showSettledTable = true; redraw(); }, () -> route("MENU"));
         var notice = controller.takeAchievementNotice(view.handNumber());
@@ -251,7 +251,7 @@ public final class MainActivity extends Activity {
             }
             menu.show();
         });
-        var header = RentzGameHeader.content(copy, view.handNumber(), view.players() * 8,
+        var header = RentzGameHeader.content(copy, view.handNumber(), view.matchHands(),
                 view.contract(), view.blind(), presentation.autoPlay(), RentzTablePresentation.playable(view.phase()),
                 presentation.toggleEnabled());
         page.addView(RentzGameHeader.build(views, copy, header, options, checked -> {

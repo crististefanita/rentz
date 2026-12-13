@@ -39,6 +39,8 @@ class InheritedTestInventoryTest {
             class ImplementedContract implements AbstractContract { public void contract() {} }
             @AtfComponentTest abstract class GenericBase<T> { @Test void generic(T value) {} }
             class GenericOverride extends GenericBase<String> { @Override void generic(String value) {} }
+            abstract class GenericMiddle<T extends CharSequence> extends GenericBase<T> {}
+            class TransitiveGenericOverride extends GenericMiddle<String> { @Override void generic(String value) {} }
             class Overload extends Base { void inherited(int number) {} }
             @AtfUnitTest class ConflictingMarker extends Base {}
             @java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
@@ -72,7 +74,7 @@ class InheritedTestInventoryTest {
         Path file = Files.writeString(sources.resolve("Cases.java"), SOURCE);
         compare(root.resolve("sources"), List.of(file), List.of("Leaf", "OverrideWithoutAnnotation", "OverrideWithAnnotation",
                 "InterfaceLeaf", "InterfaceOverride", "InterfaceViaClass", "Diamond", "ImplementedContract", "GenericOverride",
-                "Overload", "ConflictingMarker", "ComposedLeaf", "InheritedComposedLeaf", "NestedLeaf",
+                "TransitiveGenericOverride", "Overload", "ConflictingMarker", "ComposedLeaf", "InheritedComposedLeaf", "NestedLeaf",
                 "TransitiveNestedTest", "ShadowedNested", "StaticNestedHelper", "ImplicitlyStaticNestedHelper", "PlainHelper")
                 .stream().map(name -> "probe." + name).toList());
     }
