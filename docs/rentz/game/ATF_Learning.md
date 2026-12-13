@@ -61,13 +61,24 @@ flowchart LR
 | Dimensiunea mâinii | Limitează capacitatea fiecărui loc. | Nu identifică rangurile singură. |
 | Istoric public al mâinilor | Reface totalurile, rotația și sub-jocurile rămase fiecărui alegător. | Nu reconstruiește cărțile reale adverse sau seed-ul real. |
 
-`KnowledgeSampler` folosește potrivire între cărți și locuri disponibile, cu ordine aleatorizată. Distribuirile respectă restricțiile și sunt reluate pe istoricul public; uniformitatea, probabilitățile calibrate și intențiile adversarului nu sunt demonstrate de această construcție.
+`KnowledgeSampler` validează jurnalul public înainte de a potrivi cărțile necunoscute cu locurile disponibile în ordine aleatorizată. `DecisionEvaluator` reface apoi jocul pentru distribuirea propusă, folosind același jurnal. Uniformitatea, calibrarea probabilităților și modelele adversarilor se evaluează separat în arenă.
 
 Profilul de victorie încearcă și enumerarea la cel mult șase cărți necunoscute.
 
 - Construiește atribuiri distincte care respectă mărimea mâinilor și culorile excluse de jocul public.
 - Folosește setul complet dacă încape în bugetul de lumi și tranziții pentru toate alternativele. Peste oricare plafon, revine la eșantionare.
 - Limitează enumerarea la evaluarea mâinii curente, inclusiv când aceasta încheie partida.
+
+<a id="q08-input-proofs"></a>
+
+### Verificări offline pentru eșantionare și utilitate
+
+| Frontieră | Probă directă |
+| --- | --- |
+| Jurnalul public și distribuirea fezabilă | Un jurnal valid păstrează pachetul activ, cărțile observatorului și lipsa culorii dedusă din joc. Ordinea invalidă, cărțile invalide și un pas care indică altă stare a tablei sunt respinse înainte de eșantionare. [Probe unitare pentru eșantionare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java) |
+| Utilitatea pentru obiectivul declarat | Un vector fix de scoruri distinge marja mâinii, punctele partidei și creditul împărțit de victorie. Diferența cu semn măsoară distanța față de cel mai bun adversar. [Probe unitare pentru utilitate](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java) |
+
+Probele de componentă verifică în continuare deciziile legale și rejucarea stării publice pe mai multe distribuiri. [Eșantionare în timpul jocului](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) · [Strategia partidei](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java)
 
 ### Dovada de victorie din ultimele levate
 

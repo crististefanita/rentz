@@ -9,10 +9,25 @@ Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de ment
 **P2 · Responsabil: motorul AI și integrarea Android.** Promovarea candidatului la strategia implicită cere progres independent pe obiectivul declarat și admiterea codec-ului folosit de produs. [Contractul de evaluare](../rentz/game/ATF_Learning.md) · [Regresia de admitere](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
 
 - Un orizont mai lung trebuie să depășească reperul pe obiectivul declarat, pe lot nou, fără ajustare după expunere. O regresie măsurată păstrează candidatul experimental și implicitul produsului neschimbat.
-- Identificați distribuția samplerului și familia de politici adverse, apoi separați variația lumilor de eroarea continuării. O pierdere devine regresie mică după justificarea independentă a deciziei.
+- Identificați distribuția samplerului și familia de politici adverse, apoi separați variația lumilor de eroarea continuării. O pierdere devine regresie mică după justificarea independentă a deciziei. [Dovezile JVM directe](#q08-deterministic-checks)
 - Pentru tactica live de joc în lipsa culorii, fixați varianta și comutatorul înaintea lotului. Comparați reperul și candidata pe aceleași distribuiri și rotații, separat pe contracte și număr de locuri. Raportați puncte, credit de victorie, cost și intervalul pereche pe seed. Un câștig pe subsetul tactic nu validează singur profilul global. [Ramura tactică](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/TacticalPolicy.java)
 - Profilul contextual rămâne separat de candidatul cu dovadă publică. Reguli locale plauzibile sau componente verzi nu justifică păstrarea lor într-un candidat care pierde comparația pereche.
 - Integrarea Android trebuie să transporte registrul public complet și să alinieze codec-ul, identitatea politicii și APK-ul înaintea calificării native. Componentele JVM nu închid această frontieră.
+
+<a id="q08-deterministic-checks"></a>
+
+### Dovezi Q08 pentru jurnal și obiectiv
+
+Quick verifică acum jurnalul public acceptat înainte de eșantionare și utilitatea unui rezultat fix pentru fiecare obiectiv declarat. Arena evaluează calibrarea pe distribuiri noi și familii de adversari. [Ghidul de evaluare](../rentz/game/ATF_Learning.md#q08-input-proofs)
+
+| JaCoCo și JUnit | Înainte | Cu probele unitare |
+| --- | ---: | ---: |
+| Constructorul samplerului (`KnowledgeSampler`) | 44/60 | 57/60 |
+| `MatchUtility.value` | 20/28 | 28/28 |
+| Ramuri în motor | 1067/1181 | 1088/1181 |
+| Cazuri trecute în motor | 258 | 285 |
+
+Comparația folosește aceleași 55 de clase compilate de producție, verificate prin SHA-256.
 
 ## Analiza statică Android
 

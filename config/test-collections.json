@@ -16,6 +16,8 @@
         "PublicProgressUnitTest",
         "FullMatchRolloutUnitTest",
         "DecisionEvaluatorUnitTest",
+        "KnowledgeSamplerUnitTest",
+        "MatchUtilityUnitTest",
         "LastTricksWinProofUnitTest",
         "ScoreSettlementTest",
         "RentzRuleComponentTest",
