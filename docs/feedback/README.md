@@ -4,7 +4,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-The owner registers hold the acceptance criteria. This index brings together the remaining work, ordered by priority. [Rentz guides](../rentz/README.md)
+The owner registers hold each acceptance criterion. The table below groups current priorities, with several criteria in some rows. [Rentz guides](../rentz/README.md)
 
 | Area | Register |
 | --- | --- |
@@ -13,8 +13,22 @@ The owner registers hold the acceptance criteria. This index brings together the
 | Quality and delivery | [Engine and verification](ATF_RentzQuality.md) · [RAG and APK](ATF_Release_RAG.md) · [Comparative review](ATF_Comparative_Review.md) |
 | Shared governance | [Adoption and remaining translation work](ATF_Shared_Governance.md) |
 
+<a id="verified-progress"></a>
+
+## Verified progress
+
+| Completed criterion | Original evidence | Effect on the priority table |
+| --- | --- | --- |
+| Resume native acceptance offline | The launcher reuses the pinned regression and UI build. [Resume controls](ATF_Release_RAG.md#android-native-resume) · [Qualified implementation](https://github.com/crististefanita/rentz/commit/bdaf101138ee891fd4892ec03c4d834e40eebab2) | **16 → 15.** The offline implementation row closed. The device run remains in the first private APK qualification. |
+| Check the launcher registry in Quick | The hosted review verified the registry and both retained editions. [Registry criterion and receipt](ATF_Release_RAG.md#apk-launcher-preflight) | **15 → 15.** The criterion closed in the release register. |
+| Reuse verified Maven JAR/POM pairs | Hosted Quick installed six pairs in a fresh cache. Local controls verified six reuses in a warm cache and only one reinstall after corruption. [Cache criterion and receipts](ATF_Release_RAG.md#offline-library-bootstrap) | **15 → 15.** The criterion closed in the release register. |
+
+For a closure, record the accepted criterion and its original evidence. Update the priority table when the work remaining in a row changes.
+
 <a id="todo-uri-active-prioritate-100"></a>
-## Active work ranked by priority
+<a id="active-work-ranked-by-priority"></a>
+
+## Open priorities and pending criteria
 
 The priority score adds impact /40, unmet criteria /30, feasibility /20 and documentation debt /10. Scores order work within P1, P2 and P3.
 
