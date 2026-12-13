@@ -263,9 +263,14 @@ flowchart LR
     PIN -->|blocks| REVIEW["Inspect the original"]
 ```
 
-- **Source.** Same SHA and staged version. The original receipt and the admitted regression and UI build files are copied into the new evidence.
-- **Device.** After admission, preflight releases the short reservation. Native acceptance obtains its own lease. If native output already exists, review restoration before starting a fresh qualification.
-- **Continuation.** The launcher reaches RAG and signing only after the new native acceptance. The normal promotion review still applies.
+<details>
+<summary><strong>Legend — Inputs for resumption</strong></summary>
+
+- **Source** — keep the release commit and staged version. Copy the original receipt and admitted regression and UI build files into the new evidence directory.
+- **Device** — preflight releases its reservation before native acceptance acquires a new lease. Check restoration if the earlier run already produced native output.
+- **Continuation** — a passing native run opens RAG and signing. Promotion still requires its own review.
+
+</details>
 
 <details>
 <summary><strong>Command — Resume qualification with a fresh run directory</strong></summary>

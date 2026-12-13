@@ -1,13 +1,6 @@
 <a id="lacunele-active-ale-modelului-rentz"></a>
 # Open Rentz model gaps
 
-<a id="reguli-și-fidelitate"></a>
-## Rules and players
-
-| Priority | Owner and observed gap | Evidence to close |
-| --- | --- | --- |
-| P2 | AI. Normal contract selection uses the baseline. Hard continues against tactical opponents over feasible deals. | [Strategy criteria](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) cover sampling calibration, contract and card decisions, and admission of the Android codec. |
-
 <a id="qualified-match-schedule"></a>
 
 ## Configurable engine schedule

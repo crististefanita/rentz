@@ -50,8 +50,14 @@ $identity=@(foreach($entry in $entries){
 })
 New-Item -ItemType Directory -Force -Path (Split-Path $RunRoot) | Out-Null
 Assert-RentzQualifiedRuntime -Descriptor $receipt.arenaRuntime -DescriptorSha256 $receipt.arenaRuntimeSha256 -MainClass 'atf.rentz.OfflineArena' -Stage $stage|Out-Null
-& $Java -Xmx256m -XX:ActiveProcessorCount=2 -cp $classpath atf.rentz.OfflineArena $stage ([IO.Path]::GetFullPath($Protocol)) $RunRoot $Registry (Join-Path $ComponentRun 'source-identity.json') *> ($RunRoot+'.log')
-$exitCode=$LASTEXITCODE
+$savedNativeExitPreference=$PSNativeCommandUseErrorActionPreference
+try {
+    $PSNativeCommandUseErrorActionPreference=$false
+    & $Java -Xmx256m -XX:ActiveProcessorCount=2 -cp $classpath atf.rentz.OfflineArena $stage ([IO.Path]::GetFullPath($Protocol)) $RunRoot $Registry (Join-Path $ComponentRun 'source-identity.json') *> ($RunRoot+'.log')
+    $exitCode=$LASTEXITCODE
+} finally {
+    $PSNativeCommandUseErrorActionPreference=$savedNativeExitPreference
+}
 $runtimeFailure=''
 try{Assert-RentzQualifiedRuntime -Descriptor $receipt.arenaRuntime -DescriptorSha256 $receipt.arenaRuntimeSha256 -MainClass 'atf.rentz.OfflineArena' -Stage $stage|Out-Null}catch{$runtimeFailure=$_.Exception.Message}
 

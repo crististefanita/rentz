@@ -63,9 +63,27 @@ flowchart LR
 | Hand size | Constrains the capacity of each seat. | Does not identify ranks by itself. |
 | Public hand history | Reconstructs totals, rotation and subgames remaining to each chooser. | Actual opposing cards and the real deal seed remain private. |
 
-`KnowledgeSampler` validates the public journal before matching unknown cards to available seats in randomized order. `DecisionEvaluator` then replays a proposed deal against that journal. Uniformity, probability calibration and opponent models require separate arena evidence.
+`KnowledgeSampler` validates the public journal, shuffles unknown cards and seat slots, then finds a feasible assignment by reassigning slots as needed. `DecisionEvaluator` replays each assignment against the public journal. The search uses these assignments as hypothetical deals.
 
-The victory profile also tries enumeration when at most six cards remain unknown.
+<a id="sampler-calibration"></a>
+
+### A check against exact assignments
+
+| Check | Observation |
+| --- | --- |
+| Population | One late-hand position for each of the eight contracts at each table size from three to six seats. |
+| Feasibility | All 4,096 draws per position belonged to the exact set allowed by public play. Every assignment in those 32 exact sets appeared. |
+| Frequency | The largest total variation distance from equal weights was 0.100206, in a six-seat King of Hearts position with 108 feasible assignments. |
+
+<details>
+<summary><strong>Legend — How to read the frequencies</strong></summary>
+
+- **Exact set** — enumerate all assignments for a late hand with at most six unknown cards. Follow the first legal action from explicit opening hands to the first position with multiple assignments.
+- **Total variation** — take half the sum of absolute differences between observed frequencies and equal weights. Opponent probabilities and typical game positions require their own calibration.
+
+</details>
+
+During play, the victory profile tries enumeration when at most six cards remain unknown.
 
 - Build distinct assignments that respect hand sizes and suits excluded by public play.
 - Use the full enumeration when all alternatives fit within the deal and transition budgets. Otherwise fall back to sampling.
@@ -294,6 +312,34 @@ Use the retained journal to recover the decision's public state. A focused regre
 [Arena](../../../atf-tests/src/main/java/atf/rentz/OfflineArena.java) · [Aggregation tests](../../../atf-tests/src/test/java/atf/rentz/evaluation/ClusteredEvaluationTest.java)
 
 [Delivery qualification and the proposed LangGraph review](../verification/ATF_Qualification.md#recovering-qualification) cover release evidence.
+
+<a id="signed-0366-policy"></a>
+
+### Hard in signed APK 0.36.6
+
+The policy missed the offline admission threshold. The experiment is closed with a decision to leave the existing release in place and withhold promotion on this evidence.
+
+The arena used 16 fresh four-seat deals, all four seat rotations and two opponent families. Every candidate match was paired with a matched Hard reference under the same seed, seat and opponents.
+
+| Opponent family | Pairs | Candidate win credit | Reference win credit | Lower bound |
+| --- | ---: | ---: | ---: | ---: |
+| `NORMAL` | 64 | 0.6563 | 0.6094 | -0.0156 |
+| `HARD_REFERENCE` | 64 | 0.2969 | 0.2500 | -0.0625 |
+
+The reported bound is one-sided at 97.5% for each family. Promotion requires a strictly positive bound for shared win credit in both families.
+
+The signed APK binds the test to the shipped `MATCH_WIN_PROVEN` and `PUBLIC_VOID_AWARE` settings, with eight worlds and 65,536 transitions. The archived Android API 28 smoke receipt identifies the same APK by SHA-256. A changed engine or policy requires its own admission.
+
+[Original arena and sampler evidence](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [Published APK](../../../release/README.md)
+
+<details>
+<summary><strong>Contents and reuse</strong></summary>
+
+The archive includes the protocol, paired scores, selected game journals, logs, original learning XML, smoke receipt for the signed APK and the bytecode excerpt. The draw states are now exposed. Use them for reproduction and draw a fresh batch for a new admission.
+
+The refusal log and `admission.json` are original. `closeout.json` records the independent replay and runtime verification after the earlier launcher omitted its execution receipt. The corrected [arena launcher](../../../atf-tests/tools/run-arena.ps1) now keeps `execution.json` when Java refuses promotion.
+
+</details>
 
 <a id="identitatea-distribuirii-și-expunerea"></a>
 

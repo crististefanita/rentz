@@ -6,36 +6,9 @@ This register tracks policy admission, adapter behavior and the evidence require
 
 <a id="q08-forța-ai-se-măsoară-la-obiectivul-declarat"></a>
 
-## Q08 · Admit an AI policy
+## AI evaluation evidence
 
-Pin the candidate and the evaluation protocol before exposing fresh deals. The [paired evaluation guide](../rentz/game/ATF_Learning.md#paired-evaluation-evidence) defines the population, the objectives and the replayable evidence.
-
-```mermaid
-flowchart LR
-    accTitle: From an AI candidate to the signed APK
-    accDescr: Paired evaluation compares pinned policies on reserved deals. A qualifying result moves to Android evidence. An inconclusive or failing result keeps the reference active.
-    POLICY["Pinned candidate and reference"] -->|same deals and seats| PAIRS["Paired games"]
-    PAIRS -->|rebuilds metrics| DECIDE{"Objective and win credit met?"}
-    DECIDE -->|no| KEEP["Retain the reference"]
-    DECIDE -->|yes| APK["Qualify the signed APK"]
-```
-
-<details>
-<summary><strong>Legend</strong></summary>
-
-- **Protocol.** Pin the scoring profile, objective, budget and deal set. Include the Normal and Hard reference opponent families.
-- **Decision.** Recalculate the lower confidence bound for the objective by deal and compare win credit in each required family.
-- **APK.** Link the chosen policy identity to the signed build and native evidence before making it the default.
-
-</details>
-
-| Open criterion | Evidence required |
-| --- | --- |
-| Sampling calibration | Record the sampled distribution, feasible worlds, opponent families and simulation cost. Report by contract and table size when those dimensions matter. |
-| Candidate comparison | Compare on the same deals and seat rotations. Retain the paired points, win credit and interval for the declared objective. |
-| Native policy admission | Verify the selected policy in the signed APK. Link the build and native verdict to the same source. |
-
-The default Android settings are declared in the [policy file](../../config/rentz-policy.yaml). The Android [public ledger](../rentz/game/ATF_Lifecycle.md#actor-public-ledger) has a replay test. A candidate earns promotion eligibility through the [admission contract](../rentz/game/ATF_Learning.md#admit-replayed-results).
+[The 0.36.6 evaluation and decision](../rentz/game/ATF_Learning.md#signed-0366-policy) link the paired results and sampler audit to the signed APK. Follow the [admission contract](../rentz/game/ATF_Learning.md#paired-evaluation-evidence) for a future candidate.
 
 <a id="public-replay-coverage"></a>
 
