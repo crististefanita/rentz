@@ -26,12 +26,16 @@ The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#qui
 - Quick cites the pinned Git diff. PowerShell, registry and release manifest changes trigger the existing infrastructure scan and the shared catalog declaration check.
 - An unavailable base selects the checks. The receipt and log retain the selected paths and any refusal. [Quick preflight](../rentz/verification/ATF_TestingGuide.md#quick-release-preflight)
 
+- **Hosted proof.** Quick on 4632e4b admitted the launcher registry and both retained report declarations. [Reconciled receipt](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682558103) · [Original verdict and log](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682284777)
+
 <a id="offline-library-bootstrap"></a>
 
 ### Reuse verified Maven library pairs
 
 - The launcher holds the cache reservation through Maven and the final digest check. Each installed pair is reused when its JAR and POM match the pinned files.
 - Maven repairs the affected pairs. The receipt records the decision per library alongside the original run log. [Maven cache evidence](../rentz/verification/ATF_TestingGuide.md#managed-maven-bootstrap)
+
+- **Execution proof.** Hosted Quick installed six pairs in a fresh cache. Local controls reused all six in a warm cache and repaired just the altered pair, with the same 261 Maven invocations. [Hosted Maven evidence](https://github.com/crististefanita/rentz/actions/runs/49129784826/artifacts/16682284777) · [Cache controls](../../atf-tests/tools/test-cache-lease.ps1)
 
 <a id="android-native-resume"></a>
 
