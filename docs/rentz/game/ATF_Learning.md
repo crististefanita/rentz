@@ -79,6 +79,7 @@ The victory profile also tries enumeration when at most six cards remain unknown
 | --- | --- |
 | Public journal and feasible deal | An accepted journal preserves the active deck, the cards visible to the observer and the void inferred from play. Invalid event order, cards and pass frontiers fail before sampling. [Sampler unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java) |
 | Utility for a declared objective | One fixed score vector distinguishes hand margin, match points and shared win credit. A signed gap measures the distance to the best rival. [Utility unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java) |
+| Admission to search | The policy refuses an observation with the wrong phase, actor or available actions. A forced card returns with zero lookahead. [Search admission unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/SearchPolicyUnitTest.java) |
 
 The component suites still check legal decisions and public replay across multiple deals. [Sampling through play](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) · [Match strategy](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java)
 

@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility and command admission unit suites in Quick.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility, command admission and search admission unit suites in Quick.",
       "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility, objective and command admission checks while retaining every previous selector.",
       "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "ae724ed855d44ee3bbc7a1ed3a954dd49bfd266e2a86b2b64e4bf7beca0a3a4a"
+      "sha256": "b3d0490ab1b6aa9c64d30a41292df71f9ee658fb10595463d54440989406d31c"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz governance",
-      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline.",
-      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner and the Atlas validator.",
+      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline. Protect the LangGraph pilot and its producer controls.",
+      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner, the Atlas validator and the LangGraph producer controls.",
       "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "5d0ef240838db261f563be511599ba426e0d3dfd7f6fcfd7587491f40675edc1"
+      "sha256": "3dd616c738eb8c6a091b978c3d39e856db71f6044ecaefcfc74958d7da9ec4f9"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1419,6 +1419,36 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "b9d53525d0425725c7e48344c3c838d28f2ec9a13e8889c81b3ccc0f8aaad094"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/SearchPolicyUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Verify search observation admission and the zero-work forced-card route.",
+      "criterion": "Reject the wrong phase, actor or available actions before search and return the sole legal card with zero simulated deals and transitions.",
+      "proof": "SearchPolicyUnitTest XML, before and after JaCoCo and two isolated guard controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "ed2a43f1a008adc8fc08d208f9ebae05a7ba09411b63d726e3d874fb396eb828"
+    },
+    {
+      "path": "atf-tests/tools/langgraph-evidence/pilot.mjs",
+      "owner": "Rentz release evidence",
+      "reason": "Admit the two registered game-core producer directories.",
+      "criterion": "Reopen exact original producer paths and hashes for both layouts. Reject foreign, changed or linked producer evidence.",
+      "proof": "LangGraph pilot tests, manual signed dossier replay and the preserved Actions qualification criterion.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "f9acef45fc9037443dad09246f60e91a1c61ba2d416a2362ed36ec15ff0915c7"
+    },
+    {
+      "path": "atf-tests/tools/langgraph-evidence/pilot.test.mjs",
+      "owner": "Rentz release evidence",
+      "reason": "Cover the sealed manual and Actions layouts with faithful local fixtures.",
+      "criterion": "Match originals and resume both routes. Refuse altered XML, a sealed foreign receipt and an unregistered or linked producer.",
+      "proof": "Seven LangGraph pilot tests with locked Node dependencies.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "74bee8db3a67a4fdd28eaf2e04ee3dc9a1b4388f606001e4753d666d0f1f77a2"
     }
   ]
 }

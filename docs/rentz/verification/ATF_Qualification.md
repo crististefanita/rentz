@@ -434,7 +434,7 @@ flowchart LR
 
 - **Admission.** The launcher binds the APK digest, source commit, signed receipt and Gradle seal before running the graph. Replay requires the same binding and a fresh output.
 - **Evidence.** The graph inspects the two Gradle task decisions, logs and XML. Reused tasks also point to the original producer receipts and XML.
-- **Producer directories.** Keep the originals at the manual dossier’s sealed paths, `regression/android-jvm` and `ui-sanity`. The pilot rejects a reused game-core origin under the Actions runner’s `ui-build` path.
+- **Producer directories.** The seal names the original task directory in the same attempt. An unsupported directory or a linked producer fails input validation.
 
 | Verdict | Action |
 | --- | --- |
@@ -445,7 +445,12 @@ flowchart LR
 
 </details>
 
-Use the manual external dossier containing `rag-signed`, `signed` and the original producer runs. From the repository root, set `$attempt` to that dossier.
+Set `$attempt` to the original qualification directory. The receipt and report paths below are relative to that directory. The example uses the Actions layout.
+
+| Qualification | RAG report | Signed build | Original game-core run | Original app run |
+| --- | --- | --- | --- | --- |
+| Manual dossier | `rag-signed/report/release-rag-report.json` | `signed` | `ui-sanity` | `regression/android-jvm` |
+| Actions | `rag/report/release-rag-report.json` | `signed-build` | `ui-build` | `regression/android-jvm` |
 
 <details>
 <summary><strong>Run the LangGraph evidence review pilot</strong></summary>
@@ -453,8 +458,8 @@ Use the manual external dossier containing `rag-signed`, `signed` and the origin
 ```powershell
 $pilot = 'atf-tests/tools/langgraph-evidence'
 npm ci --prefix $pilot --ignore-scripts
-$rag = Join-Path $attempt 'rag-signed/report/release-rag-report.json'
-$signed = Join-Path $attempt 'signed'
+$rag = Join-Path $attempt 'rag/report/release-rag-report.json'
+$signed = Join-Path $attempt 'signed-build'
 $first = Join-Path $attempt 'gradle-review.json'
 node "$pilot/pilot.mjs" $rag $signed $first
 node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.json') $first
@@ -463,6 +468,8 @@ node "$pilot/pilot.mjs" $rag $signed (Join-Path $attempt 'gradle-review-resumed.
 </details>
 
 The checkpoint records the prior checkpoint SHA-256 on replay. The scripts use Node.js 20 or later and the locked dependency tree.
+
+The pilot fixtures verify both layouts and replay after an original is restored. They also cover altered XML, a receipt from another source and an unregistered or linked producer.
 
 [Pilot implementation](../../../atf-tests/tools/langgraph-evidence/pilot.mjs) · [Chess pilot](https://github.com/crististefanita/chess/blob/main_RO/docs/release/README.md#pilotul-langgraph)
 

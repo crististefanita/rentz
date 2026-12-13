@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -18,14 +18,14 @@ async function write(path, value) {
   await writeFile(path, content);
   return sha(content);
 }
-async function fixture(t) {
+async function fixture(t, { gameCoreRun = 'ui-sanity', receiptSource = source } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'rentz-evidence-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const signed = join(root, 'signed');
   const tasks = [];
   const lines = [];
   for (const [module, task, producer, receiptName] of [
-    ['game-core', ':game-core:test', 'ui-sanity', 'ui-sanity-build-qualification.json'],
+    ['game-core', ':game-core:test', gameCoreRun, 'ui-sanity-build-qualification.json'],
     ['app', ':app:testDebugUnitTest', 'regression/android-jvm', 'result.json']
   ]) {
     const run = join(root, producer);
@@ -42,7 +42,8 @@ async function fixture(t) {
       ]
     });
     const receiptSha256 = await write(join(run, receiptName), {
-      sourceCommit: source, status: 'PASS', gradleTestEvidenceSha256: sealSha256
+      sourceCommit: module === 'game-core' ? receiptSource : source,
+      status: 'PASS', gradleTestEvidenceSha256: sealSha256
     });
     tasks.push({ task, module, decision: 'REUSED', inputsSha256: fingerprint, decisionSha256,
       origin: { run, receiptSha256, sealSha256 }, xml: [row] });
@@ -80,4 +81,51 @@ test('rejects a different checkpoint binding and a replaced original', async t =
   await assert.rejects(review(report, signed, join(root, 'blocked.json'), prior), /different candidate/);
   await write(join(root, 'ui-sanity/ui-sanity-build-qualification.json'), { status: 'PASS' });
   assert.equal((await review(report, signed, join(root, 'invalid.json'))).verdict, 'INVALID_EVIDENCE');
+});
+
+test('reviews the Actions layout and replays its checkpoint when the exact original returns', async t => {
+  const { root, signed, report } = await fixture(t, { gameCoreRun: 'ui-build' });
+  assert.equal((await review(report, signed, join(root, 'first.json'))).verdict, 'RECEIPTS_MATCHED');
+
+  const original = join(root, 'ui-build/tests/game-core/TEST-example.SampleTest.xml');
+  await rm(original);
+  const waiting = join(root, 'waiting.json');
+  assert.equal((await review(report, signed, waiting)).verdict, 'WAITING_EVIDENCE');
+
+  await write(original, xml);
+  const complete = await review(report, signed, join(root, 'complete.json'), waiting);
+  assert.equal(complete.verdict, 'RECEIPTS_MATCHED');
+  assert.match(complete.resumedFrom, /^[a-f0-9]{64}$/);
+  assert.equal(complete.authority, 'advisory');
+});
+
+test('rejects altered Actions XML with an unchanged report population', async t => {
+  const { root, signed, report } = await fixture(t, { gameCoreRun: 'ui-build' });
+  await write(join(root, 'ui-build/tests/game-core/TEST-example.SampleTest.xml'), xml.replace('Sample', 'Tamper'));
+  const result = await review(report, signed, join(root, 'altered.json'));
+  assert.equal(result.verdict, 'INVALID_EVIDENCE');
+  const core = result.tasks.find(task => task.task === ':game-core:test');
+  assert.equal(core.checks.find(check => check.name === 'original/TEST-example.SampleTest.xml').status, 'INVALID');
+});
+
+test('rejects a sealed Actions receipt from a different source commit', async t => {
+  const { root, signed, report } = await fixture(t, { gameCoreRun: 'ui-build', receiptSource: 'd'.repeat(40) });
+  const result = await review(report, signed, join(root, 'foreign.json'));
+  assert.equal(result.verdict, 'INVALID_EVIDENCE');
+  const core = result.tasks.find(task => task.task === ':game-core:test');
+  assert.equal(core.checks.find(check => check.name === 'original-receipt').status, 'INVALID');
+});
+
+test('rejects a sealed game-core producer in an unregistered directory', async t => {
+  const { root, signed, report } = await fixture(t, { gameCoreRun: 'other-build' });
+  await assert.rejects(review(report, signed, join(root, 'blocked.json')), /Unexpected original run/);
+});
+
+test('rejects a linked producer even when its files have the original digests', async t => {
+  const { root, signed, report } = await fixture(t, { gameCoreRun: 'ui-build' });
+  const original = join(root, 'ui-build');
+  const alternate = join(root, 'other-build');
+  await rename(original, alternate);
+  await symlink(alternate, original, 'junction');
+  await assert.rejects(review(report, signed, join(root, 'linked.json')), /linked producer directory/);
 });

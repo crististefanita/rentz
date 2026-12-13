@@ -69,9 +69,18 @@ async function observeTasks({ signed, seal }) {
       checks.push(summary(xml));
     }
     if (task.decision === 'REUSED') {
-      const expected = module === 'app' ? resolve(attempt, 'regression/android-jvm') : resolve(attempt, 'ui-sanity');
+      const producerDirectories = module === 'app' ? ['regression/android-jvm'] : ['ui-sanity', 'ui-build'];
       const original = resolve(task.origin?.run ?? '');
-      if (!inside(attempt, original) || relative(expected, original) !== '') throw new Error('Unexpected original run.');
+      if (!producerDirectories.some(path => relative(resolve(attempt, path), original) === '')) {
+        throw new Error('Unexpected original run.');
+      }
+      const physicalRun = await realpath(original).catch(error => {
+        if (error.code === 'ENOENT') return null;
+        throw error;
+      });
+      if (physicalRun && relative(original, physicalRun) !== '') {
+        throw new Error('Original run uses a linked producer directory.');
+      }
       const receiptName = module === 'app' ? 'result.json' : 'ui-sanity-build-qualification.json';
       const originalFiles = await Promise.all([
         inspect('original-receipt', resolve(original, receiptName), task.origin.receiptSha256, true),

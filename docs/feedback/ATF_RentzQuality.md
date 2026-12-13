@@ -31,6 +31,21 @@ Quick now exercises the public journal admitted by the sampler and the utility o
 
 The same 55 production class files were compared by SHA-256.
 
+<a id="q08-search-admission"></a>
+
+### Q08 evidence for search admission
+
+Search admission validates the phase, actor and available actions before simulation. A single legal card returns immediately with zero simulated deals and zero transitions. [Learning guide](../rentz/game/ATF_Learning.md#q08-input-proofs)
+
+| JaCoCo and JUnit | Before | With unit cases |
+| --- | ---: | ---: |
+| `SearchPolicy.choose` | 4/8 | 8/8 |
+| `SearchPolicy.card` | 21/26 | 24/26 |
+| Engine branches | 1094/1181 | 1101/1181 |
+| Passing engine cases | 293 | 301 |
+
+The same 55 production class files were compared by SHA-256.
+
 ## Analiza statică Android
 
 **P2 · Responsabil: integrarea Android și motorul de realizări.** Prioritatea se stabilește după efectul observabil și sursa semnalării. Un refuz la validarea checkpoint-ului, un rezultat modificabil și un callback ajuns la ecranul greșit cer probe independente. Semnalele din fixture-uri, listele deja imuabile și dependențele injectate se verifică în cod înainte de a deveni sarcini. [Taskul Gradle și dovezile native](../../rentz-lab-app/app/README.md)

@@ -40,8 +40,7 @@ The grades above belong to the pinned audit. Use the rows below for open work an
 
 | Priority | Owner and open change | Evidence required |
 | --- | --- | --- |
-| P1 | **Release · Qualify the first staged APK in the private Actions caller.** [Delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | Retain the native and installed-smoke receipts, the APK signature and both Extent originals. Verify the execution ZIP from a clean clone of the published catalog. |
-| P2 | **Qualification · Admit the Actions UI-build origin in the LangGraph pilot.** [Pilot contract](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) | Review a signed run that reuses game-core from the registered UI-build producer. Reject a foreign or changed original and verify replay with a fresh checkpoint. |
+| P1 | **Release · Qualify the first staged APK in the private Actions caller.** [Delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | Retain the native and installed-smoke receipts, the APK signature and both Extent originals. Verify the execution ZIP from a clean clone of the published catalog. Review the original signed Actions dossier with the advisory pilot. |
 
 The [Quick RAG review](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the bounded engine-test route. [Signed Gradle admission](../rentz/delivery/ATF_Release.md) and [editorial reconciliation](../rentz/verification/ATF_Qualification.md) describe their separate reuse rules.
 
@@ -51,3 +50,4 @@ The [Quick RAG review](../rentz/verification/ATF_Qualification.md#quick-engine-r
 | --- | --- |
 | Focused JVM receipts | The offline verifier checks original XML, log and the exact invocations. Discovery controls exercise an equal-count substitution with renewed hashes and a foreign launch ID. [Receipt guide](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
 | Engine replay and last tricks | Quick selects both unit suites. They cover public-state divergence, sole first place across every feasible deal, and incomplete enumeration or replay. The existing AI continuation component covers the longer flow. [Replay suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/FullMatchRolloutUnitTest.java) · [Last-tricks suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/LastTricksWinProofUnitTest.java) |
+| LangGraph producer layouts | The pilot reads the sealed game-core origin in the manual `ui-sanity` and Actions `ui-build` paths. The controls verify restored evidence, altered XML, a foreign source receipt and a linked producer. [Pilot contract](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) |

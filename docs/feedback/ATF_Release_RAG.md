@@ -52,18 +52,15 @@ Close when a freshly provisioned runner creates the declared reservation directo
 
 Exercise cold, warm and concurrently used caches before changing the default.
 
+## Integrated evidence checks
+
 <a id="langgraph-apk-native-origin"></a>
 
-### Read either sealed game-core location in LangGraph
+### Read both sealed game-core locations in LangGraph
 
-**P2 · Evidence review.** The manual dossier uses `ui-sanity`. The [APK launcher](../../scripts/run-rentz-apk-qualification.ps1) uses `ui-build`. The [advisory pilot](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) currently recognizes the manual path.
+The advisory pilot opens `ui-sanity` in the manual dossier and `ui-build` in Actions. The offline controls cover both layouts, a replaced XML, a sealed foreign receipt and a linked producer. The next private APK qualification supplies the real Actions dossier for the advisory review. [Pilot contract](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) · [First private APK](#first-private-apk-qualification)
 
-Use the original receipts for each layout.
-
-- Positive controls open both known layouts.
-- Negative controls reject substituted XML and receipts from a foreign run.
-
-RAG owns the qualification verdict.
+The original manual 0.36.5 dossier matched all 47 signed JUnit files and reproduced the advisory verdict on replay.
 
 <a id="calificarea-permisiunilor-pe-canalul-github"></a>
 
