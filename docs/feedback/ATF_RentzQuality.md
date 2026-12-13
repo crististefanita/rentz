@@ -63,6 +63,23 @@ Cazurile unitare refac prima levată și un pas forțat la Rentz în două distr
 
 Cele 55 de clase compilate de producție au aceleași amprente SHA-256.
 
+<a id="command-admission-coverage"></a>
+
+### Alegerea contractului și pasul forțat în motor
+
+- Primul alegător configurat deschide mâna. O alegere făcută de alt actor sau repetată păstrează observațiile tuturor locurilor. [Alegerea contractului](../rentz/verification/ATF_ExecutableTests.md#contract-choice)
+- Un pas forțat legal consemnează actorul și dimensiunea tablei, păstrează numărul cărților și punctele și mută tura. Quick probează și refuzurile după fază, contract și actor. [Pasul forțat](../rentz/verification/ATF_ExecutableTests.md#forced-pass)
+
+| JaCoCo și JUnit | Înainte | Cu probele unitare |
+| --- | ---: | ---: |
+| Primul alegător în constructor | 4/6 | 6/6 |
+| `RentzMatch.choose` | 10/12 | 12/12 |
+| `RentzMatch.pass` | 6/8 | 8/8 |
+| Ramuri în motor | 1088/1181 | 1094/1181 |
+| Cazuri trecute în motor | 285 | 293 |
+
+Comparația folosește aceleași 55 de clase compilate de producție, verificate prin SHA-256.
+
 ## Distribuția APK
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |
