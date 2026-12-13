@@ -4,15 +4,32 @@
 
 Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de mentenanță ale adaptoarelor. [Regulile și fidelitatea](ATF_Rentz.md) și [prezentarea tablei și scorului](ATF_Rentz_UI_ToDo.md) au criterii proprii.
 
-## Q08: forța AI se măsoară la obiectivul declarat
+<a id="q08-forța-ai-se-măsoară-la-obiectivul-declarat"></a>
 
-**P2 · Responsabil: motorul AI și integrarea Android.** Promovarea candidatului la strategia implicită cere progres independent pe obiectivul declarat și admiterea codec-ului folosit de produs. [Contractul de evaluare](../rentz/game/ATF_Learning.md) · [Regresia de admitere](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
+## Q08 · AI strength is measured on the declared objective
 
-- Un orizont mai lung trebuie să depășească reperul pe obiectivul declarat, pe lot nou, fără ajustare după expunere. O regresie măsurată păstrează candidatul experimental și implicitul produsului neschimbat.
-- Identificați distribuția samplerului și familia de politici adverse, apoi separați variația lumilor de eroarea continuării. O pierdere devine regresie mică după justificarea independentă a deciziei.
-- Pentru tactica live de joc în lipsa culorii, fixați varianta și comutatorul înaintea lotului. Comparați reperul și candidata pe aceleași distribuiri și rotații, separat pe contracte și număr de locuri. Raportați puncte, credit de victorie, cost și intervalul pereche pe seed. Un câștig pe subsetul tactic nu validează singur profilul global. [Ramura tactică](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/TacticalPolicy.java)
-- Profilul contextual rămâne separat de candidatul cu dovadă publică. Reguli locale plauzibile sau componente verzi nu justifică păstrarea lor într-un candidat care pierde comparația pereche.
-- Integrarea Android trebuie să transporte registrul public complet și să alinieze codec-ul, identitatea politicii și APK-ul înaintea calificării native. Componentele JVM nu închid această frontieră.
+**P2 · Engine AI and Android integration.** Promotion to the product default requires independent improvement on the declared objective and admission of the codec used by the app. [Evaluation contract](../rentz/game/ATF_Learning.md) · [Admission component](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
+
+- Compare a longer horizon with the fixed reference on fresh deals. Lock the candidate before exposing the batch. Keep a measured regression in the experimental profiles.
+- Describe the sampled distribution and the opponent families. Separate variation between hypothetical deals from continuation errors. Reduce a loss to a focused regression once the expected decision has an independent justification. [Direct JVM evidence](#q08-deterministic-checks)
+- Pin the live void-suit tactic and its switch before evaluation. Compare candidate and reference on the same deals and seat rotations, grouped by contract and table size. Record points, win credit, cost and the paired interval by seed. The full profile needs its own evaluation. [Tactical branch](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/TacticalPolicy.java)
+- Evaluate the contextual profile separately from the candidate with public proof. Use the paired comparison to decide whether to retain a local tactic.
+- Carry the complete public ledger across the Android boundary. Align the codec, policy identity and APK before native qualification.
+
+<a id="q08-deterministic-checks"></a>
+
+### Q08 evidence for the journal and the objective
+
+Quick now exercises the public journal admitted by the sampler and the utility of a fixed result under each declared objective. The arena owns calibration across fresh deals and opponent families. [Learning guide](../rentz/game/ATF_Learning.md#q08-input-proofs)
+
+| JaCoCo and JUnit | Before | With unit cases |
+| --- | ---: | ---: |
+| Sampler constructor (`KnowledgeSampler`) | 44/60 | 57/60 |
+| `MatchUtility.value` | 20/28 | 28/28 |
+| Engine branches | 1067/1181 | 1088/1181 |
+| Passing engine cases | 258 | 285 |
+
+The same 55 production class files were compared by SHA-256.
 
 ## Analiza statică Android
 

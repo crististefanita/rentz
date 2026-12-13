@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include the replay, last-trick proof and DecisionEvaluator unit suites in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes the isolated public replay checks and keeps the existing selectors.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler and utility unit suites in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility and objective checks while retaining every previous selector.",
       "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "1f10f76b7edb6bb25bccbccdfe650cdf1932a4d50ff31368e50c40c3fa28e292"
+      "sha256": "19dca04cb4cecdb608edf348bfb3a06fd6959c101e5bb43c9fe0557578a928f6"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -1389,6 +1389,26 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "d0b9515f3fdad2ca3f012326c916c536f8032d6e2ae465dcfff21c6f586eec7a"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Verify the public journal and feasible sampling before evaluating a continuation.",
+      "criterion": "Keep a valid deterministic allocation and refuse invalid public events, card conservation violations and false pass frontiers.",
+      "proof": "KnowledgeSamplerUnitTest XML, before and after JaCoCo and the isolated omitted event sequence control.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "87de20278e4b69aafa160b4149f0cf42708ef83da42beb541da600adcc988554"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Separate the declared objective from variation between sampled worlds.",
+      "criterion": "A fixed result yields the declared margin, points or shared victory credit. Refuse invalid scores, seats and objectives.",
+      "proof": "MatchUtilityUnitTest XML, before and after JaCoCo and the isolated omitted proven-win objective control.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "50e250cd30fdbd6e46b8242433d347d799ad3622a8a47bb57c78b28baa22d361"
     }
   ]
 }

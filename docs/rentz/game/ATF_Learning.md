@@ -63,13 +63,24 @@ flowchart LR
 | Hand size | Constrains the capacity of each seat. | Does not identify ranks by itself. |
 | Public hand history | Reconstructs totals, rotation and subgames remaining to each chooser. | Actual opposing cards and the real deal seed remain private. |
 
-`KnowledgeSampler` matches cards to available seats in randomized order and replays candidate deals that satisfy the constraints against public history. This establishes feasibility. Uniform sampling, calibrated probabilities and opponent intentions require separate evidence.
+`KnowledgeSampler` validates the public journal before matching unknown cards to available seats in randomized order. `DecisionEvaluator` then replays a proposed deal against that journal. Uniformity, probability calibration and opponent models require separate arena evidence.
 
 The victory profile also tries enumeration when at most six cards remain unknown.
 
 - Build distinct assignments that respect hand sizes and suits excluded by public play.
 - Use the full enumeration when all alternatives fit within the deal and transition budgets. Otherwise fall back to sampling.
 - Limit enumeration to the current hand, including a hand that ends the match.
+
+<a id="q08-input-proofs"></a>
+
+### Offline checks for sampling and utility
+
+| Boundary | Direct check |
+| --- | --- |
+| Public journal and feasible deal | An accepted journal preserves the active deck, the cards visible to the observer and the void inferred from play. Invalid event order, cards and pass frontiers fail before sampling. [Sampler unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java) |
+| Utility for a declared objective | One fixed score vector distinguishes hand margin, match points and shared win credit. A signed gap measures the distance to the best rival. [Utility unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java) |
+
+The component suites still check legal decisions and public replay across multiple deals. [Sampling through play](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) · [Match strategy](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java)
 
 ### Prove victory in the final tricks
 
