@@ -3,6 +3,26 @@
   "base": "c71e0af6d056c5c3facbf3f0662619159f467ab9",
   "controls": [
     {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/InheritedMethods.java",
+      "owner": "Rentz source discovery",
+      "reason": "Qualify a reusable typed Java override resolver independently of annotation policy.",
+      "criterion": "The Rentz adapter preserves default methods, generic chains, visibility, nested suites and the source inventory bridge.",
+      "proof": "Original InheritedTestInventoryTest XML and Quick source-selection receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "82fa27147ee32a2fd699e360f0f964980eb045c7a1a8e560406f40892ecea55b"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java",
+      "owner": "Rentz source discovery",
+      "reason": "Qualify a reusable typed Java override resolver independently of annotation policy.",
+      "criterion": "The Rentz adapter preserves default methods, generic chains, visibility, nested suites and the source inventory bridge.",
+      "proof": "Original InheritedTestInventoryTest XML and Quick source-selection receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "1ac27af29ec6610e68c4082231aee46e9a7ddac3b5f61e1d3b49a4bcca22e8db"
+    },
+    {
       "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java",
       "owner": "Rentz engine test governance",
       "reason": "Verify a configured contract portfolio at the engine and public replay boundaries.",
@@ -470,7 +490,7 @@
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "4c9496f232949c347d3e701a0b8ecbfc6c581e36c1e0deaac70a15d1f54d6adf"
+      "sha256": "c26cf47e76945b1632394fe4b3d2d2dcf723ef18fe3fea7fc3c56c4987ed0d35"
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
@@ -570,7 +590,7 @@
       "owner": "Rentz governance and J0 shared library adoption",
       "expires": "2026-12-29",
       "allowDelete": false,
-      "sha256": "33767086fa597e36a897e2c03347897842c8aed98a774fa3998d756ccfb6c8c5"
+      "sha256": "2334127b4a95575e9edb5ef4972afa048281af4abe36c56ab4df2209f93cad9d"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
