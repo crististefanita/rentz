@@ -10,7 +10,6 @@ import android.view.ViewTreeObserver;
 import android.widget.*;
 import ro.cardtable.ui.menu.HomeMenuContent;
 import ro.cardtable.ui.score.ScoreTableView;
-import ro.cardtable.ui.profile.PlayerNameDialog;
 import ro.cardtable.ui.screens.ScreenViews;
 import ro.rentzlab.app.lifecycle.SessionController;
 import ro.rentzlab.app.lifecycle.TurnTrace;
@@ -144,7 +143,7 @@ public final class MainActivity extends Activity {
         if (profileDialog != null && profileDialog.isShowing()) return;
         boolean game = screen.equals("GAME");
         if (game) { generation++; display.removeCallbacksAndMessages(null); controller.deactivate(); }
-        profileDialog = PlayerNameDialog.show(this, copy().profile(), profile.preferredName(), DisplayName.MAX_LENGTH, DisplayName::normalize,
+        profileDialog = RentzNameDialog.show(this, copy().profile(), profile.preferredName(),
                 value -> {
                     var session = controller.session();
                     if (session != null && session.opponentNames().stream().anyMatch(value::equalsIgnoreCase))

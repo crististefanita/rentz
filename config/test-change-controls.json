@@ -3,6 +3,26 @@
   "base": "c71e0af6d056c5c3facbf3f0662619159f467ab9",
   "controls": [
     {
+      "proof": "Original Gradle Quick JUnit XML, Gradle log and receipt. Replay the focused component cases from the test owner register.",
+      "reason": "Qualify migration at the repository and file boundary, including the first write from a newly claimed owner.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android lifecycle",
+      "sha256": "2e64601c6a9280e55602227888f6f0609f29ef8d6191f9b866f39c50b44cc956",
+      "criterion": "Legacy and current scored checkpoints replay with their original rules, profile, opening, commands and totals. Explicit names and profile progress survive atomic save. Unknown identities preserve the original bytes and cannot be overwritten by a first commit."
+    },
+    {
+      "proof": "Original Gradle Quick JUnit XML, Gradle log and receipt. Replay the focused component cases from the test owner register.",
+      "reason": "Qualify the pinned shared Android filter on the Rentz profile adapter.",
+      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/RentzNameInputComponentTest.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz Android profile",
+      "sha256": "136c993264818a5c030122ab3c74ba16373a10fd1d0d724488c6469e9d18dccf",
+      "criterion": "Typing and paste preserve whole supplementary letters and reject the eleventh as a whole. NFC and trimming use the save boundary, and invalid names still fail validation."
+    },
+    {
       "proof": "ReleaseGovernanceTest availability positive control and four negative receipt mutations.",
       "reason": "Build the unavailable-edition fixture from the complete retained catalog.",
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",

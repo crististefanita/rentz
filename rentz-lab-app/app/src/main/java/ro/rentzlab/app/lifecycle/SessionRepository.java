@@ -56,7 +56,7 @@ public final class SessionRepository {
         public AchievementProgress commit(GameSession session) throws Exception {
             synchronized(ownershipLock){
                 requireCurrent();
-                if (!loaded && profile != null) load();
+                if (!loaded) load();
                 var next = progress;
                 var candidate = session.save();
                 var hands = session.achievementHands();
