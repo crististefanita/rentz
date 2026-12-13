@@ -99,6 +99,16 @@ function Save-QualifiedRegression {
             'android-jvm/result.json', 'android-jvm/gradle.log', 'android-jvm/gradle-test-evidence.json')) {
         Save-Original "regression/$path" $producerRun
     }
+    if ($component.mavenBootstrap) {
+        Save-Original 'regression/maven-bootstrap.json' $producerRun
+        $cacheProof = Read-RunJson 'regression/maven-bootstrap.json' $producerRun
+        $retained = Join-Path $evidence 'regression/maven-bootstrap.json'
+        if ($component.mavenBootstrap.path -cne 'maven-bootstrap.json' -or
+            $component.mavenBootstrap.status -cne 'VERIFIED' -or $cacheProof.status -cne 'VERIFIED' -or
+            (Get-FileHash -LiteralPath $retained).Hash -ine $component.mavenBootstrap.sha256) {
+            throw 'The verified Maven bootstrap receipt differs from the original regression.'
+        }
+    }
     foreach ($module in @('atf-tests', 'rentz-lab-app-game-core', 'android-jvm')) {
         $relative = "regression/$module"
         $paths = @(Get-ChildItem -LiteralPath (Join-Path $producerRun $relative) -File -Filter 'TEST-*.xml')

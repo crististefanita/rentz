@@ -51,6 +51,7 @@ The priority score adds impact /40, unmet criteria /30, feasibility /20 and docu
 
 - [Release originals and installation evidence](../rentz/delivery/ATF_Retention.md#published-evidence-pair) · Published editions and their retention.
 - [Native resume, ADB preflight and LangGraph checks](ATF_Release_RAG.md#android-native-resume) · Integrated release controls.
+- [Quick launcher registry](ATF_Release_RAG.md#apk-launcher-preflight) · [Maven library reuse](ATF_Release_RAG.md#offline-library-bootstrap)
 - [Test baseline](../governance/ATF_Test_Changes_Baseline.md) · Source, verification and evidence required for a test change.
 
 <a id="biblioteci-comune"></a>

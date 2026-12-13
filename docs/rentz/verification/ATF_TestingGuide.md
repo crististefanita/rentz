@@ -87,6 +87,30 @@ The verifier compares the file inventory, XML run stamps and exact invocation la
 
 The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
 
+<a id="quick-release-preflight"></a>
+
+### Quick release preflight
+
+| Source selection | Evidence before Maven |
+| --- | --- |
+| PowerShell producers, infrastructure registry, Quick workflow or retained catalog declarations changed | Quick scans the pinned archive and validates the retained report declarations with the same rule as release closeout. |
+| Other changes with a verified base | The preflight receipt records `SKIPPED` and the selected paths. |
+| Base unavailable or unusable | Quick runs the checks conservatively. |
+
+`evidence/release-checks.json` and `evidence/release-checks.log` retain the decision, exact SHA, paths and diagnostics in the original JVM artifact. A refusal stops the Maven selection.
+
+<a id="managed-maven-bootstrap"></a>
+
+### Managed Maven library cache
+
+| JAR and POM at the installed coordinate | Maven action |
+| --- | --- |
+| Both digests match and the installation is recorded locally | Disable the `install-file` execution for that pair. |
+| One file is missing, differs or has an unverified origin | Install the pinned pair. |
+| Another run holds the reservation | Refuse the new cache operation. |
+
+The reservation covers both hash checks and Maven execution. `maven-bootstrap.json` records the per-pair hashes before and after the run. Quick compares the decision with `maven.log`; the original JUnit population remains the receipt's acceptance criterion.
+
 ### Android impact in hosted Quick
 
 - Pull request. Compare the PR base SHA with the tested merge commit.

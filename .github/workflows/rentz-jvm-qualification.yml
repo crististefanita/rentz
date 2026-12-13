@@ -33,9 +33,10 @@ jobs:
         shell: pwsh
         env:
           REQUESTED_SOURCE: ${{ inputs.source || github.sha }}
+          BASE_SOURCE: ${{ inputs.base || github.event.pull_request.base.sha }}
           QUALIFICATION_ROOT: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          .\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $env:QUALIFICATION_ROOT -SourceCommit $env:REQUESTED_SOURCE
+          .\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $env:QUALIFICATION_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
       - name: Retain the native reports and execution receipt
         if: always()
         id: evidence

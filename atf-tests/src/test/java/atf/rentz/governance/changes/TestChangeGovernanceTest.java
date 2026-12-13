@@ -78,6 +78,8 @@ class TestChangeGovernanceTest {
                 || path.equals("config/documentation-validators.json")
                 || path.equals("scripts/run-rentz-components.ps1") || path.equals("scripts/TestCollections.psm1")
                 || path.equals("scripts/run-rentz-jvm-evidence.ps1")
+                || path.equals("scripts/RentzQuickReleaseChecks.psm1") || path.equals("scripts/AtfMavenCache.psm1")
+                || path.equals("atf-tests/tools/test-cache-lease.ps1")
                 || path.equals("atf-ui-browser/Build-RentzPages.ps1")
                 || path.equals("atf-ui-browser/Test-RentzBrowserComponents.ps1")
                 || path.equals("atf-ui-browser/pages/verify-score-actions.mjs")

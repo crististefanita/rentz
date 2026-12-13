@@ -17,34 +17,21 @@
 
 The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the tests-only route.
 
+## Integrated evidence checks
+
 <a id="apk-launcher-preflight"></a>
 
-### Validate the release launcher registry before staging
+### Check the launcher registry before Maven Quick
 
-**P1 · Release infrastructure.** The 0.36.6 preflight exposed two gaps.
-
-- The [infrastructure registry](../../config/infrastructure-workspaces.json) now lists the execution ZIP producer and verifier.
-- The closeout control now expects the current diagnostic when report declarations are missing. It still requires the refusal.
-
-| Follow-up | Close when |
-| --- | --- |
-| Run the actual registry scan in Quick when PowerShell release producers or their registry change. | An unregistered producer and the closeout case for missing declarations are checked before the full suite, emulator or signing starts. |
-| Keep the original refusal and the registry verdict. | The Quick receipt links the diagnostics and identifies the triggering paths. |
+- Quick cites the pinned Git diff. PowerShell, registry and release manifest changes trigger the existing infrastructure scan and the shared catalog declaration check.
+- An unavailable base selects the checks. The receipt and log retain the selected paths and any refusal. [Quick preflight](../rentz/verification/ATF_TestingGuide.md#quick-release-preflight)
 
 <a id="offline-library-bootstrap"></a>
 
-### Qualify reuse of identical Maven cache entries
+### Reuse verified Maven library pairs
 
-**P2 · Offline regression.** The 0.36.6 Maven log shows `install-file` for pinned local libraries during bootstrap. The [root POM](../../pom.xml) installs these binaries as inputs to the Rentz tests.
-
-| Cache case | Required evidence |
-| --- | --- |
-| Empty or changed | Install the pinned JAR and POM under the cache reservation. Verify both digests. |
-| Already verified | Reuse the two matching files. Retain the decision and the same consumer test population. |
-
-Exercise cold, warm and concurrently used caches before changing the default.
-
-## Integrated evidence checks
+- The launcher holds the cache reservation through Maven and the final digest check. Each installed pair is reused when its JAR and POM match the pinned files.
+- Maven repairs the affected pairs. The receipt records the decision per library alongside the original run log. [Maven cache evidence](../rentz/verification/ATF_TestingGuide.md#managed-maven-bootstrap)
 
 <a id="android-native-resume"></a>
 

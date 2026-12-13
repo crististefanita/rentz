@@ -167,6 +167,66 @@ try {
             throw 'Maven selectors differ from the Quick registry at the pinned source.'
         }
     }
+    git -C $root cat-file -e "$($SourceCommit):scripts/RentzQuickReleaseChecks.psm1" 2>$null
+    if (!$LASTEXITCODE) {
+        Import-Module (Join-Path $PSScriptRoot 'RentzQuickReleaseChecks.psm1') -Force
+        $releasePlan = Get-RentzQuickReleasePlan -Repository $root -SourceCommit $SourceCommit -BaseCommit $BaseCommit
+        if (!$maven.files.ContainsKey('release-checks.json') -or !$maven.files.ContainsKey('release-checks.log')) {
+            throw 'Quick release inputs have no retained verdict or log.'
+        }
+        $release = Get-Content -Raw -LiteralPath $maven.files['release-checks.json'].FullName | ConvertFrom-Json
+        $releaseStatus = if ($releasePlan.run) { 'PASS' } else { 'SKIPPED' }
+        if ($release.schemaVersion -ne 1 -or $release.kind -cne 'quick-release-inputs' -or
+                $release.sourceCommit -cne $SourceCommit -or $release.baseCommit -cne $BaseCommit -or
+                $release.status -cne $releaseStatus -or $release.findings.Count -or $release.diagnostic -or
+                $release.decision -cne $releasePlan.decision -or
+                ($release.affectedPaths -join [char]0) -cne ($releasePlan.affectedPaths -join [char]0)) {
+            throw 'The Quick release verdict differs from the recomputed source plan.'
+        }
+        $review.releaseInputs = [ordered]@{
+            status=$release.status; decision=$release.decision; affectedPaths=$release.affectedPaths
+            receiptSha256=(Get-FileHash -LiteralPath $maven.files['release-checks.json'].FullName).Hash.ToLowerInvariant()
+            registrySha256=$release.registrySha256
+        }
+    }
+
+
+    $pinnedPom = (git -C $root show "$($SourceCommit):pom.xml") -join [char]10
+    if ($LASTEXITCODE) { throw 'The pinned Maven project is unavailable.' }
+    $profiles = @([regex]::Matches($pinnedPom, '<name>!rentz\.maven\.reuse\.(bootstrap-[a-z-]+)</name>') |
+        ForEach-Object { $_.Groups[1].Value } | Sort-Object -CaseSensitive)
+    if ($profiles.Count) {
+        if (!$maven.files.ContainsKey('maven-bootstrap.json')) { throw 'Quick has no Maven bootstrap receipt.' }
+        $bootstrap = Get-Content -Raw -LiteralPath $maven.files['maven-bootstrap.json'].FullName | ConvertFrom-Json
+        $expectedInstalls = @()
+        $observedProfiles = @(foreach ($library in $bootstrap.libraries) {
+            $pair = @($library.files)
+            if ($library.decision -cnotin @('install','reuse') -or $pair.Count -ne 2 -or
+                @($pair | Where-Object { $_.path -clike '*.jar' }).Count -ne 1 -or
+                @($pair | Where-Object { $_.path -clike '*.pom' }).Count -ne 1 -or
+                @($pair | Where-Object {
+                    $_.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $_.afterSha256 -cne $_.sha256 -or
+                    ($library.decision -ceq 'reuse' -and (!$_.locallyInstalled -or $_.beforeSha256 -cne $_.sha256))
+                }).Count) {
+                throw 'Quick Maven bootstrap does not attest a verified JAR/POM pair.'
+            }
+            if ($library.decision -ceq 'install') { $expectedInstalls += $library.profile }
+            $library.profile
+        })
+        $log = Get-Content -Raw -LiteralPath $maven.files['maven.log'].FullName
+        $installs = @([regex]::Matches($log, 'install-file \((bootstrap-[a-z-]+)\)') | ForEach-Object { $_.Groups[1].Value })
+        if ($bootstrap.schemaVersion -ne 1 -or $bootstrap.kind -cne 'maven-local-libraries' -or
+                $bootstrap.status -cne 'VERIFIED' -or $bootstrap.mavenExitCode -ne 0 -or $bootstrap.mismatches.Count -or
+                (($observedProfiles | Sort-Object -CaseSensitive) -join ',') -cne ($profiles -join ',') -or
+                (($installs | Sort-Object -CaseSensitive) -join ',') -cne (($expectedInstalls | Sort-Object -CaseSensitive) -join ',')) {
+            throw 'Quick Maven bootstrap receipt and original log disagree.'
+        }
+        $review.mavenBootstrap = [ordered]@{
+            status=$bootstrap.status; installed=$installs.Count; reused=$profiles.Count-$installs.Count
+            receiptSha256=(Get-FileHash -LiteralPath $maven.files['maven-bootstrap.json'].FullName).Hash.ToLowerInvariant()
+        }
+    }
+
     $mavenXml = @(Read-QuickXml $maven '^junit/[^/]+/TEST-[^/]+\.xml$')
     foreach ($record in $mavenXml) {
         $expected = @{ 'atf.evidence.source' = $SourceCommit; 'atf.evidence.runId' = $m.runId; test = ($m.selectors -join ',') }

@@ -10,6 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'RentzExecutionArchive.psm1')
 foreach($path in @($RagReport, $PublicationEvidence, $RunRoot)){
     Assert-AtfArtifactPath -Path $path -ProjectRoot $project
 }
@@ -188,25 +189,18 @@ function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [stri
 
     $index = (git -C $ProjectRoot show "${Commit}:$folder/reports/README.md") -join [char]10
     if ($LASTEXITCODE) { throw "The published report index is missing from $Branch." }
-    $required = [ordered]@{
-        componentExtent = @{gate='component-extent-report'; file='component-suite-extent.html'}
-        nativeExtent = @{gate='native-ui-report'; file='android-extent.html'}
-    }
-    $copies = $manifest.qualification.catalogReports
-    $reportCount = if ($ExecutionArchive -or $copies.executionArchive) { 3 } else { 2 }
-    if (@($copies.PSObject.Properties.Name).Count -ne $reportCount) {
-        throw "The catalog report declarations are incomplete on $Branch."
-    }
+    $copies = Get-RentzCatalogReportPaths -Manifest $manifest -Version $Version -Edition $Branch -RequireArchive:([bool]$ExecutionArchive)
+    $required = [ordered]@{componentExtent='component-extent-report'; nativeExtent='native-ui-report'}
 
     foreach ($key in $required.Keys) {
-        $report = $required[$key]
-        $path = "reports/$($report.file)"
-        $claim = @($Gates | Where-Object id -CEQ $report.gate)
+        $path = $copies[$key]
+        $file = [IO.Path]::GetFileName($path)
+        $claim = @($Gates | Where-Object id -CEQ $required[$key])
         $original = $manifest.qualification.evidence.$key
         $entry = @($manifest.integrity.files | Where-Object path -CEQ $path)
-        if ($copies.$key -cne $path -or !$index.Contains("]($($report.file))") -or $entry.Count -ne 1 -or
+        if (!$index.Contains("]($file)") -or $entry.Count -ne 1 -or
                 $claim.Count -ne 1 -or $claim[0].status -cne 'PASS' -or $claim[0].artifactSourceCommit -cne $Source -or
-                $claim[0].receipt -cne $report.file -or $claim[0].receiptSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+                $claim[0].receipt -cne $file -or $claim[0].receiptSha256 -cnotmatch '^[a-f0-9]{64}$' -or
                 $claim[0].artifactBytes -le 0 -or $claim[0].artifactBytes -gt 128MB -or
                 $original.sha256 -cne $claim[0].receiptSha256 -or $original.bytes -ne $claim[0].artifactBytes -or
                 $entry[0].sha256 -cne $claim[0].receiptSha256 -or $entry[0].bytes -ne $claim[0].artifactBytes) {
@@ -219,15 +213,15 @@ function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [stri
                 (Get-CatalogReportBlobHash $ProjectRoot $object) -cne $claim[0].receiptSha256) {
             throw "The $key HTML differs from the qualified Extent on $Branch."
         }
-        [ordered]@{branch=$Branch; commit=$Commit; version=$Version; gate=$report.gate; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
+        [ordered]@{branch=$Branch; commit=$Commit; version=$Version; gate=$required[$key]; path="$folder/$path"; bytes=[long]$bytes; sha256=$claim[0].receiptSha256}
     }
 
-    if ($reportCount -eq 3) {
-        $file = "RentzLab-$Version-execution.zip"
-        $path = "reports/$file"
+    if ($copies.executionArchive) {
+        $path = $copies.executionArchive
+        $file = [IO.Path]::GetFileName($path)
         $original = $manifest.qualification.evidence.executionArchive
         $entry = @($manifest.integrity.files | Where-Object path -CEQ $path)
-        if ($copies.executionArchive -cne $path -or !$index.Contains("]($file)") -or $entry.Count -ne 1 -or
+        if (!$index.Contains("]($file)") -or $entry.Count -ne 1 -or
                 $original.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $original.bytes -le 0 -or
                 $entry[0].sha256 -cne $original.sha256 -or $entry[0].bytes -ne $original.bytes -or
                 ($ExecutionArchive -and ($ExecutionArchive.sha256 -cne $original.sha256 -or

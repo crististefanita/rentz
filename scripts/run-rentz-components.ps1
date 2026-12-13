@@ -66,6 +66,7 @@ $savedJava=$env:JAVA_HOME
 $savedJavaOptions=$env:JAVA_TOOL_OPTIONS
 $savedDataRoot=$env:RENTZ_DATA_ROOT
 $exit=1
+$bootstrapReceipt=Join-Path $RunRoot 'maven-bootstrap.json'
 $cacheLease=Enter-AtfJ5CacheLease -Repository $repository
 try {
     $env:JAVA_HOME=$JavaHome
@@ -76,8 +77,12 @@ try {
         $env:JAVA_TOOL_OPTIONS=("$savedJavaOptions " + '-Djava.io.tmpdir="' + "$stage/runtime" + '"').Trim()
         $arguments=@('-B','-o',"-Drentz.runtime.inventory=$runtimeInventory","-Drentz.runtime.attestation=$runtimeAttestation","-Drentz.runtime.token=$qualificationToken","-Drentz.governance.sourceRoot=$source","-Dmaven.repo.local=$repository","-Djava.io.tmpdir=$stage/runtime",'-Datf.test.heap.max=256m',"-Drentz.report.output=$RunRoot\rentz-rules-extent.html","-Drentz.release.report.directory=$RunRoot\release-contracts")
         if($plan.selectors.Count){$arguments+=@('-Dsurefire.failIfNoSpecifiedTests=false',('-Dtest='+($plan.selectors-join',')),'test')}else{$arguments+=@('-N','validate')}
+        $bootstrap = Get-AtfJ5MavenBootstrap -ProjectRoot $stage -Lease $cacheLease
+        $arguments = @($bootstrap.arguments) + $arguments
         & $Maven @arguments *> "$RunRoot\maven.log"
         $exit=$LASTEXITCODE
+        $cacheStatus = Complete-AtfJ5MavenBootstrap -Plan $bootstrap -Lease $cacheLease -ExitCode $exit -Receipt $bootstrapReceipt
+        if ($cacheStatus -ceq 'CACHE_MISMATCH') { $exit=1 }
     } finally { Pop-Location }
 } finally {
     $env:JAVA_HOME=$savedJava
@@ -218,6 +223,13 @@ if(-not$componentExtentReportFailure){
 }
 if($componentExtentReportFailure){$healthy=$false}else{$healthy=$healthy-and$componentExtentQualified}
 $resultReceipt=[ordered]@{status=$(if($healthy){'PASS'}else{'FAIL'});collection=$plan;source=$source;sourceCommit=$sourceCommit;sourceManifestSha256=$sourceManifestSha256;checkoutLayout=$checkoutLayout;stage=$stage;repository=$repository;infrastructureControls=$infrastructureControls;runtimeControls=$runtimeControls;discoveryControls=$discoveryControls;qualifiedRuntimeControls=$qualifiedRuntimeControls;runtimeQualificationFailure=$runtimeQualificationFailure;nativeRuntime=$nativeRuntime;nativeRuntimeSha256=$nativeRuntimeSha256;arenaRuntime=$arenaRuntime;arenaRuntimeSha256=$arenaRuntimeSha256;androidJvm=$androidRun;androidFailure=$androidFailure;selectedPopulationFailure=$populationFailure;componentSuiteInputSha256=$componentSuiteInputSha256;componentExtentReport=$componentExtentReport;componentExtentReportSha256=$componentExtentReportSha256;componentExtentReportFailure=$componentExtentReportFailure;componentExtentQualified=$componentExtentQualified;componentExtentReportingLibrary=$reportingLibrary.name;componentExtentReportingLibrarySha256=$reportingLibrary.sha256;results=$results;drift=$drift;populationChanges=$populationChanges;scope='Selected offline components; reference parity and Android E2E are not qualified.'}
+if ($bootstrap.libraries.Count) {
+    $resultReceipt.mavenBootstrap = [ordered]@{
+        path = 'maven-bootstrap.json'
+        sha256 = (Get-FileHash -LiteralPath $bootstrapReceipt).Hash.ToLowerInvariant()
+        status = $cacheStatus
+    }
+}
 $resultReceipt | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath "$RunRoot\result.json" -Encoding utf8NoBOM
 if (-not $healthy) { throw "Component run not qualified; inspect $RunRoot" }
 Write-Output $RunRoot
