@@ -81,13 +81,24 @@ public final class RentzTablePanel extends LinearLayout {
         }
         board.addView(center);
         var boardParams = new LayoutParams(dp(width), 0, 1f); boardParams.gravity = Gravity.CENTER_HORIZONTAL;
-        addView(board, boardParams);
+        addView(viewport.isCompact() ? cardBoard.scrollable(view.turn()) : board, boardParams);
         var handCards = RentzTableContent.hand(view, copy, paused);
         var highlightedCards = RentzTableContent.highlightedCards(view);
         var fan = new HandFan(context, handCards, viewport.handClearanceDp(false), viewport.isCompact(), actions.card(),
                 card -> highlightedCards.contains(card.id()), !paused);
         var hand = new CenteredHandView(context, dp(HandLayoutMetrics.maxViewportWidthDp()), fan::build);
         hand.setTag("player-hand"); hand.setContentDescription(copy.text("Your hand", "Mâna ta") + ": " + handCards.size());
+        if (viewport.isCompact()) {
+            // Begin a pannable fan at a whole card instead of through the leading rank.
+            hand.addOnLayoutChangeListener(new OnLayoutChangeListener() {
+                @Override public void onLayoutChange(View view, int left, int top, int right, int bottom,
+                        int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    if (right <= left) return;
+                    hand.scrollTo(0, 0);
+                    hand.removeOnLayoutChangeListener(this);
+                }
+            });
+        }
         addView(hand, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(HandLayoutMetrics.cardHeightDp()) + dp(HandLayoutMetrics.LIFT_CLEARANCE_DP)));
     }
     private View playedCards(List<TrickRules.Play> visible, List<String> names, boolean holding,

@@ -1,9 +1,11 @@
 package ro.rentzlab.app.ui.table;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ScrollView;
 import ro.cardtable.ui.table.PlayedCardMetrics;
 import ro.cardtable.ui.table.TableGeometry;
 import ro.cardtable.ui.table.TableSizing;
@@ -42,6 +44,25 @@ final class RentzCardBoard extends ViewGroup {
     }
 
     FrameLayout center() { return center; }
+
+    /** Keeps the shared measured board reachable when the viewport is shorter than its minimum. */
+    View scrollable(int actor) {
+        var viewport = new ScrollView(getContext()) {
+            private boolean revealActor = true;
+
+            @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+                super.onLayout(changed, left, top, right, bottom);
+                if (!revealActor || getHeight() == 0) return;
+                revealActor = false;
+                var seat = RentzCardBoard.this.getChildAt(actor);
+                var region = new Rect(seat.getLeft(), seat.getTop(), seat.getRight(), seat.getBottom());
+                requestChildRectangleOnScreen(RentzCardBoard.this, region, true);
+            }
+        };
+        viewport.setFillViewport(true);
+        viewport.addView(this, new ScrollView.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        return viewport;
+    }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         float density = getResources().getDisplayMetrics().density;

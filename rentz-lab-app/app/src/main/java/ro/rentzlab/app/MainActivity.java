@@ -463,7 +463,7 @@ public final class MainActivity extends Activity {
         if (BuildConfig.DEBUG) try { controller.publish(screen, autoPlay); }
         catch (Exception error) { android.util.Log.e("RentzLab", "Debug projection failed", error); }
     }
-    private void back() { if (!controller.isBusy()) route(screen.equals("TRAINING") ? "ACHIEVEMENTS" : "MENU"); }
+    private void back() { if (!controller.isBusy() || autoPlay) route(screen.equals("TRAINING") ? "ACHIEVEMENTS" : "MENU"); }
     private void dismissAchievementPopup() {
         if (achievementPopup != null && achievementPopup.getParent() instanceof android.view.ViewGroup parent) {
             parent.removeView(achievementPopup);
