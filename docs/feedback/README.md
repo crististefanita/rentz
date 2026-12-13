@@ -21,6 +21,7 @@ The owner registers hold each acceptance criterion. The table below groups curre
 | --- | --- | --- |
 | Current delivery scope | Product decision. [Android, Web and future iOS](../rentz/delivery/ATF_Release.md#calificarea-ios) | **5 → 4.** Android and Web are active. Native iOS moved to very low priority. |
 | Shipped Hard policy | The four-seat comparison, sampler check and signed APK identity are verified. [Decision and originals](../rentz/game/ATF_Learning.md#signed-0366-policy) | **4 → 3.** The comparison closed with a decision to withhold promotion. |
+| APK caller and local achievement progress | [Hosted input guard](ATF_Release_RAG.md#first-private-apk-qualification) · [Shared Android and Web restore rules](../rentz/adapters/ATF_AchievementsProfile.md#local-progress-admission) | **3 → 3.** The device run and the profile transfer and accessibility criteria remain open. |
 
 For a closure, record the accepted criterion and its original evidence. Update the priority table when the work remaining in a row changes. Publish the reviewed editions and verify the live checkout against origin/main.
 
@@ -33,7 +34,7 @@ The table has **3 open priorities**. The priority score adds impact /40, unmet c
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
-| 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The [public APK evidence](../../release/README.md) is verified. Complete the private run on `rentz-release`, then bind its signed APK, native originals and execution ZIP to publication. |
+| 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The staged candidate awaits an online `rentz-release` runner. Qualify and publish the signed APK with its native originals and execution ZIP. |
 | 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
 | 3 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
 

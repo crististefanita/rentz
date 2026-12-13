@@ -210,6 +210,7 @@ flowchart LR
 | Provisioned input | Required value |
 | --- | --- |
 | Private caller | Manual dispatch from a private release repository under the same owner. Access belongs to release operators. |
+| Hosted input check | Validates private manual dispatch, full lowercase SHA and numeric `major.minor.patch` before Windows allocation. Windows then checks the staged worktree. [Caller check](../../../.github/workflows/rentz-apk-qualification.yml) |
 | Runner and environment | Windows runner labelled `rentz-release`, with the existing Java, Maven, SDK, caches, Android reservation and DPAPI signing identity. Configure the `rentz-release` environment in the caller repository. |
 | Source | `RENTZ_RELEASE_SOURCE_ROOT` holds the absolute path of the clean, registered candidate worktree. The SHA and staged catalog version must match the request. |
 

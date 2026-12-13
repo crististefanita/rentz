@@ -150,7 +150,16 @@ flowchart LR
 
 </details>
 
-On Android, the decoder validates the marks, profile UUID and time zone. The repository loads marks for a matching identity or starts that profile with empty progress. See [checkpoint admission](../game/ATF_Lifecycle.md#citirea-checkpoint-ului) for malformed input and older journals.
+<a id="local-progress-admission"></a>
+
+| Restoring local progress | Admission rule |
+| --- | --- |
+| Profile | Each adapter reads its existing format and parses the profile UUID and saved time zone. Android applies marks only to the matching local profile. |
+| Marks | The shared validator checks each achievement ID, goal, evidence key and duplicates. |
+| Days | Daily marks need distinct matches and strictly increasing dates in the saved time zone. |
+| Refusal | Invalid progress is refused on read. The original stored value is preserved by the read operation. |
+
+[Android checkpoint tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) · [Browser restore tests](../../../atf-ui-browser/tests/ro/rentzlab/browser/RentzBrowserComponentTest.java) · [Checkpoint admission](../game/ATF_Lifecycle.md#citirea-checkpoint-ului)
 
 ## Browsing objectives
 

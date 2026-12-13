@@ -8,7 +8,9 @@
 
 ### Qualify the first staged APK in the private Actions caller
 
-**P1 · Release operator.** Run the [APK qualification workflow](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification) for the next eligible candidate. The original signed Gradle reuse rules and [execution ZIP audit](../rentz/delivery/ATF_Release.md#execution-proof-catalog) have their own procedures.
+**P1 · Waiting for a runner.** Candidate 0.36.7 is in staging. The private caller is pinned and currently has zero registered runners. [Actions procedure](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
+
+The hosted caller gate verifies the dispatch, commit format and version before assigning Windows work. Update the caller's reviewed workflow reference before the first qualification run. [Caller check](../../.github/workflows/rentz-apk-qualification.yml)
 
 | Close the item when | Original evidence |
 | --- | --- |
@@ -16,9 +18,7 @@
 | Both branches declare the linked execution ZIP for that edition. | Catalog digest, the clean-clone ZIP verdict and the publication closeout receipt. |
 | The advisory pilot reviews the original signed dossier from the private run. | Review receipt linking the installation report, signature proof and original XML. |
 
-The [published Android dossier](../../release/README.md) holds the signed APK and originals from the manual qualification path. This item closes with the execution and publication receipts from the private Actions caller.
-
-The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the tests-only route.
+The [published Android dossier](../../release/README.md) holds the latest signed APK and originals from manual qualification.
 
 ## Integrated evidence checks
 

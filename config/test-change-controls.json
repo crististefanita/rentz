@@ -1264,11 +1264,11 @@
       "path": ".github/workflows/rentz-apk-qualification.yml",
       "owner": "Rentz Android release evidence",
       "reason": "Record the APK qualifying pipeline and bind the workflow to existing source and evidence controls.",
-      "criterion": "A manual private caller uses the reviewed source. Block the signed export after failed qualification and retain original evidence with SHA-256.",
-      "proof": "Release workflow schema, infrastructure policy, governance validation and isolated success and blocked-stage fixture runs.",
+      "criterion": "Before Windows allocation, reject an invalid caller, candidate SHA or version. Keep the worktree and signed-evidence checks at qualification.",
+      "proof": "Hosted-shell caller gate controls for patch, minor and major versions and rejected caller and candidate inputs. Quick release selection receipt.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "11d01003a6bfe70b7dc3fc2ce92fd1b938a08d43c93064597d10d202fffae16d"
+      "sha256": "c00c655cb2beb288ebed299692373cf92b7edddb32c8f7e1eebd180285b3e1d8"
     },
     {
       "path": "scripts/run-rentz-apk-qualification.ps1",
@@ -1544,11 +1544,11 @@
       "path": "scripts/RentzQuickReleaseChecks.psm1",
       "owner": "Rentz release evidence",
       "reason": "Check registered release inputs before Maven according to a pinned source comparison.",
-      "criterion": "Skip unaffected verified diffs, scan uncertain or changed inputs and retain original registry and catalog diagnostics.",
-      "proof": "Quick JVM receipt and workspace controls for a valid snapshot, undeclared producer and missing report declaration.",
+      "criterion": "Skip unaffected verified diffs, scan uncertain or changed inputs including the APK workflow, and retain original registry and catalog diagnostics.",
+      "proof": "Original Quick release selection receipt and registry and catalog log for changes to the APK workflow and release selector.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "0480e1456e8021ee283a1a72be320588b83d2ba19c3ab3f42885b9f6c25f8d61"
+      "sha256": "a4b42c5c5a916fbcc2abafe0a2072750c912d548e2a1089c7eb40e4edcae106b"
     },
     {
       "path": "scripts/AtfMavenCache.psm1",
@@ -1609,6 +1609,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "409634f036596936866559ba601eb925978e87a4d22ee1d01cdbb1d4a71e8b7d"
+    },
+    {
+      "path": "atf-tests/tools/run-arena.ps1",
+      "owner": "Rentz AI evaluation",
+      "reason": "Record execution evidence when the arena refuses promotion.",
+      "criterion": "Preserve the Java exit, original log and execution receipt, and restore the caller preference.",
+      "proof": "Surviving refusal log and independent admission replay for 0.36.6, plus the nonzero launcher control and original receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "562412b235eb63d4ffd545fe8184abafed1ae6c1d5103b06f3928c011d1e7438"
     }
   ]
 }

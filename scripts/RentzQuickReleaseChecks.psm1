@@ -10,7 +10,8 @@ function Get-RentzQuickReleasePlan {
             if ($LASTEXITCODE) { throw 'The Quick release source diff is unavailable.' }
             $paths = @(($delta -join [char]10) -split [char]0 | Where-Object {
                 $_ -imatch '\.ps(?:1|m1)$' -or
-                $_ -cin @('config/infrastructure-workspaces.json', '.github/workflows/rentz-jvm-qualification.yml', 'release/index.json') -or
+                $_ -cin @('config/infrastructure-workspaces.json', '.github/workflows/rentz-jvm-qualification.yml',
+                    '.github/workflows/rentz-apk-qualification.yml', 'release/index.json') -or
                 $_ -cmatch '^release/[^/]+/release-validation\.json$'
             } | Sort-Object -CaseSensitive -Unique)
             return [ordered]@{

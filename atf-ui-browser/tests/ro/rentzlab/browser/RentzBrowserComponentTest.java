@@ -1,5 +1,8 @@
 package ro.rentzlab.browser;
 
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -43,6 +46,7 @@ public final class RentzBrowserComponentTest {
         browserRentzAwardsOnlyOneZeroForEveryTableSize();
         browserFinalStandingsUseAndroidCompetitionTies();
         profileAndAchievementProgressSurviveAdapterRecreation();
+        profileRestoreRejectsInvalidEvidenceWithoutRewritingIt();
         System.out.println("Rentz browser component checks passed: " + checks);
     }
 
@@ -584,6 +588,48 @@ public final class RentzBrowserComponentTest {
         equal("Name survives profile recreation", "Ana", restored.details(table).name());
         equal("Full catalogue survives profile recreation", AchievementCatalog.all().size(),
                 catalogueCount(restored.details(table)));
+    }
+
+    private static void profileRestoreRejectsInvalidEvidenceWithoutRewritingIt() {
+        var progress = new MemoryStore();
+        var profile = RentzBrowser.localProfile(new MemoryStore(), progress, new MemoryStore());
+        String header = "v1\t49bb9078-6935-46ad-b558-cba042d1fa2d\tEurope/Bucharest\n";
+        var dayBadge = AchievementCatalog.all().stream()
+                .filter(badge -> badge.unit() == AchievementCatalog.Unit.DAY && badge.goal() > 1)
+                .findFirst().orElseThrow().id();
+        String firstDay = proof(dayBadge, "4:31", "2026-12-01T22:30:00Z");
+        String sameLocalDay = proof(dayBadge, "4:32", "2026-12-02T18:00:00Z");
+        String nextDay = proof(dayBadge, "4:33", "2026-12-02T22:30:00Z");
+        String valid = header + firstDay + "\n" + nextDay;
+        progress.write(valid);
+        equal("Two local days restore through the profile", AchievementCatalog.all().size(), catalogueCount(profile.details(null)));
+        equal("Reading a valid v1 profile preserves the original", valid, progress.value);
+
+        refuseProof(profile, progress, header + firstDay + "\n" + firstDay, "Invalid or repeated achievement evidence");
+        refuseProof(profile, progress, header + firstDay + "\n" + sameLocalDay, "Repeated or reversed achievement day");
+        refuseProof(profile, progress, header + nextDay + "\n" + firstDay, "Repeated or reversed achievement day");
+        refuseProof(profile, progress, header + proof("three-contracts", "missing-contract", "2026-12-01T22:30:00Z"),
+                "Invalid or repeated achievement evidence");
+        refuseProof(profile, progress, header + proof("removed-badge", "4:31", "2026-12-01T22:30:00Z"), "Unknown achievement identifier");
+        refuseProof(profile, progress, header + proof("first-hand", "4:31:1", "2026-12-01T22:30:00Z")
+                + "\n" + proof("first-hand", "4:32:1", "2026-12-02T22:30:00Z"), "Achievement goal exceeded");
+    }
+
+    private static void refuseProof(BrowserExperience profile, MemoryStore progress, String payload, String reason) {
+        progress.write(payload);
+        try {
+            profile.details(null);
+            throw new AssertionError("Invalid profile progress was accepted");
+        } catch (IllegalArgumentException rejected) {
+            equal("Browser reports the shared restore refusal", reason, rejected.getMessage());
+        }
+        equal("Invalid persisted progress is left available for diagnosis", payload, progress.value);
+    }
+
+    private static String proof(String badge, String key, String time) {
+        var base64 = Base64.getUrlEncoder().withoutPadding();
+        return base64.encodeToString(badge.getBytes(StandardCharsets.UTF_8)) + "\t"
+                + base64.encodeToString(key.getBytes(StandardCharsets.UTF_8)) + "\t" + Instant.parse(time).toEpochMilli();
     }
 
     private static int catalogueCount(BrowserExperience.Details details) {
