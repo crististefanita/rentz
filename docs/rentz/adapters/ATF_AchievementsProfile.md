@@ -84,6 +84,15 @@ flowchart LR
 
 </details>
 
+| Origine înregistrată | Efect asupra eligibilității locale |
+| --- | --- |
+| `MANUAL` | O carte jucată de om contribuie la dovada de joc manual. |
+| `DELEGATED` | Mâna poate avansa progresul asistat. Alegerea sau cartea delegată exclude dovada manuală pentru acea mână. |
+| `AUTOMATIC` | Tura adversarului sau pasul obligatoriu pot coexista cu dovada manuală. Pasul obligatoriu nu acordă credit pentru o carte jucată manual. |
+| `UNKNOWN` | Comenzile vechi fără origine se refac cu origine necunoscută. Ele nu dovedesc joc manual. |
+
+[Proba de proveniență și replay](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementPilotTest.java) · [Proba pentru pasul forțat și proveniența partidei](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/GameplayAchievementComponentTest.java)
+
 Cele 18 reguli de joc sunt generate din YAML, câte șase pe nivel. Catalogul leagă ID-urile stabile, modurile, metricile, pragurile și textele localizate, iar build-ul respinge declarațiile invalide. Catalogul de Antrenament păstrează 500 de obiective Ușor, 200 Mediu și 100 Greu. [Regulile executabile](../../../rentz-lab-app/app/src/main/achievement-rules/rentz-gameplay-achievements.yaml) · [Recorderul comenzilor](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/achievements/AchievementHand.java)
 
 ## Creditarea dovezilor distincte

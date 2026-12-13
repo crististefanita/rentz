@@ -144,10 +144,22 @@ flowchart LR
 <summary><strong>Legendă — Două fișiere cu autoritate diferită</strong></summary>
 
 - **Checkpoint** — `session.json` păstrează seed-ul privat, comenzile acceptate și progresul opțional al realizărilor. Sesiunea și progresul actualizat se înlocuiesc împreună.
-- **Proiecție debug** — `actor-view.json` conține cărțile locului uman, istoricul public și scorurile. Auditul reface mâinile încheiate din jurnalul privat și le confruntă cu istoricul din interfață.
+- **Proiecție debug** — `actor-view.json` publică mâna vizibilă, revizia curentă și [registrul public decontat](#actor-public-ledger). Auditul reface independent checkpoint-ul privat.
 - **Eșec** — scrierea implicită cere `ATOMIC_MOVE` și curăță doar propriul fișier intermediar. Erorile de publicare debug au diagnostic separat de scrierea checkpoint-ului.
 
 </details>
+
+<a id="actor-public-ledger"></a>
+
+### Registrul public al mâinilor încheiate
+
+| Câmp | Semnificație |
+| --- | --- |
+| `view.completedHands` | Mâinile decontate în ordine. Lista pornește goală. Fiecare rând conține `number`, `chooser`, `contract`, `blind`, `points` și `totals`. |
+| `view.chooser` într-o mână deschisă | Combină alegătorul curent cu rândurile pentru a verifica rotația și a reface punctele cumulate prin `PublicProgress.restore`. |
+| Checkpoint privat | `session.json` păstrează seed-ul și comenzile acceptate pentru replay. Reluarea regenerează aceeași proiecție publică. |
+
+[Proba Android de componentă](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) verifică o mână pe nevăzute și una la vedere, reface punctele cumulate din rândurile exportate și confruntă proiecția după reluare.
 
 [Aplicația și persistența](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/RentzApplication.java) · [Testele adaptorului de fișiere](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/FileSessionStorageTest.java)
 

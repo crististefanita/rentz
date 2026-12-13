@@ -2,17 +2,17 @@
 
 ## Pe scurt
 
-Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de mentenanță ale adaptoarelor. [Regulile și fidelitatea](ATF_Rentz.md) și [prezentarea tablei și scorului](ATF_Rentz_UI_ToDo.md) au criterii proprii.
+Aici se urmăresc rezultatele necesare pentru promovarea AI și limitele de mentenanță ale adaptoarelor. [Regulile și modelul](ATF_Rentz.md) și [prezentarea tablei și scorului](ATF_Rentz_UI_ToDo.md) au criterii proprii.
 
 ## Q08: forța AI se măsoară la obiectivul declarat
 
-**P2 · Responsabil: motorul AI și integrarea Android.** Promovarea candidatului la strategia implicită cere progres independent pe obiectivul declarat și admiterea codec-ului folosit de produs. [Contractul de evaluare](../rentz/game/ATF_Learning.md) · [Regresia de admitere](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
+**P2 · Responsabil: motorul AI și integrarea Android.** Promovarea candidatului la strategia implicită cere progres independent pe obiectivul declarat și calificarea nativă a APK-ului semnat cu politica selectată. [Contractul de evaluare](../rentz/game/ATF_Learning.md) · [Regresia de admitere](../../atf-tests/src/test/java/atf/rentz/OfflineArenaComponentTest.java)
 
 - Un orizont mai lung trebuie să depășească reperul pe obiectivul declarat, pe lot nou, fără ajustare după expunere. O regresie măsurată păstrează candidatul experimental și implicitul produsului neschimbat.
 - Identificați distribuția samplerului și familia de politici adverse, apoi separați variația lumilor de eroarea continuării. O pierdere devine regresie mică după justificarea independentă a deciziei. [Dovezile JVM directe](#q08-deterministic-checks)
 - Pentru tactica live de joc în lipsa culorii, fixați varianta și comutatorul înaintea lotului. Comparați reperul și candidata pe aceleași distribuiri și rotații, separat pe contracte și număr de locuri. Raportați puncte, credit de victorie, cost și intervalul pereche pe seed. Un câștig pe subsetul tactic nu validează singur profilul global. [Ramura tactică](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/TacticalPolicy.java)
 - Profilul contextual rămâne separat de candidatul cu dovadă publică. Reguli locale plauzibile sau componente verzi nu justifică păstrarea lor într-un candidat care pierde comparația pereche.
-- Integrarea Android trebuie să transporte registrul public complet și să alinieze codec-ul, identitatea politicii și APK-ul înaintea calificării native. Componentele JVM nu închid această frontieră.
+- Califică strategia candidată pe APK-ul semnat. Leagă identitatea politicii de dovezile native.
 
 <a id="q08-deterministic-checks"></a>
 
@@ -57,12 +57,6 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 | P3 | Jurnalul comun acoperă trecerea din joc la decontare și reluare prin ambele adaptoare. Alegerea contractului și pasul forțat au încă probe separate. | Refolosiți formatul jurnalului pentru un exemplu scurt numai dacă apare o divergență între adaptoare la aceste tranziții. Asigurați o singură așteptare per stare publică. |
 
 [Harta testelor executabile](../rentz/verification/ATF_ExecutableTests.md) verifică metodele și comenzile JVM pentru mutările mesei, punctaj, Automat și tranzițiile sesiunii.
-
-<a id="atlas-execution-index"></a>
-
-### Indexul de execuție pentru Atlas
-
-Atlas are aceeași cale de execuție în ambele ediții. Indexul publicat trimite direct la ghidurile responsabile. Verificarea edițiilor respinge o ancoră de intrare lipsă, un traseu omis sau o destinație eliminată în ambele ediții. [Indexul de execuție](../testing/execution/README.md#pe-scurt)
 
 <a id="public-replay-coverage"></a>
 

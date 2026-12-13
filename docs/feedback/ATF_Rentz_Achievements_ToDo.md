@@ -79,12 +79,11 @@ Probele ușoare transversale folosesc repere de 1–3 acțiuni, sub-jocuri sau c
 |---|---|---|
 | ACH-01 | P1 | Identificator local aleator per profil. Schimbarea numelui păstrează progresul, schimbarea profilului îl separă. La reconectare, o identitate remote explicit asociată poate restaura progresul fără a amesteca două profiluri. |
 | ACH-02 | P1 | Acordarea consumă numai comenzi confirmate și rezultate închise ale motorului. Cheia include profilul, partida, mâna, revizia și versiunea metricii. Restartul, replay-ul sau repetarea importului nu dublează progresul. |
-| ACH-03 | P1 | Comenzile umane, delegarea AI și pasul automat au proveniență distinctă. O mână cu delegare nu califică reperele tactice manuale; progresul general etichetat „cu asistență” rămâne separat. Lipsa provenienței din jurnalele vechi nu dovedește joc manual. |
 | ACH-04 | P1 | Partida completă este strict `MATCH_END`. Pentru Rentz, clasamentul sosirilor folosește `finishOrder`, inclusiv ultimul loc atribuit, iar Asul și cartea minimă se califică din tranziția confirmată. La K♥ și 10♣ se acceptă închiderea timpurie. Egalitățile au loc comun și indicator explicit. |
 | ACH-05 | P1 | Zilele se calculează după un fus de profil explicit, cu evenimente persistente UTC și fus salvat pe eveniment. Schimbarea orei, importul aceleiași distribuiri și două dispozitive care retrimit aceeași dovadă nu pot fabrica zile sau mâini distincte. |
 | ACH-06 | P2 | Catalogul și progresul au versiuni separate. Pragurile schimbate se migrează explicit, insignele acordate sunt monotone, iar datele importate păstrează dovada și nivelul de încredere. |
 
-ACH-02–ACH-04 au baza locală în producție. Rămân verificarea aceleiași identități după import, sincronizarea între dispozitive și migrarea pragurilor. [Contractul de integrare](../rentz/adapters/ATF_UiIntegration.md#realizări-și-profil-local)
+ACH-02 și ACH-04 păstrează criteriile rămase pentru import și calificarea progresului. [Contractul profilului](../rentz/adapters/ATF_AchievementsProfile.md)
 
 ## Meniu și accesibilitate
 

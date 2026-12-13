@@ -9,9 +9,12 @@ import org.junit.Test;
 import ro.rentzlab.app.achievements.AchievementCatalog;
 import ro.rentzlab.core.Contract;
 import ro.rentzlab.core.RentzMatch;
+import ro.rentzlab.core.progress.PublicProgress;
 import ro.rentzlab.ai.RentzPlayer;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.Assert.*;
 
@@ -143,6 +146,69 @@ public class SessionJsonValidationTest {
     @Test public void continuationMustBelongToTheHumanSeatBeforeReplay() throws JSONException {
         var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
         session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.WHIST, true));
+        playToDealEnd(session);
+        session.apply(new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
+        var json = SessionJson.saved(session);
+        assertEquals(session.view(), SessionJson.restore(json.toString()).view());
+
+        var commands = json.getJSONArray("commands");
+        commands.getJSONObject(commands.length() - 1).put("seat", 1);
+        assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(json.toString()));
+    }
+
+    @Test public void actorProjectionCarriesEverySettledHandAcrossCheckpointReplay() throws JSONException {
+        var session = new GameSession(4, 31, RentzPlayer.Difficulty.NORMAL);
+        assertEquals(0, actorView(session).getJSONArray("completedHands").length());
+
+        session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 0, null, Contract.WHIST, true));
+        playToDealEnd(session);
+        session.apply(new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
+        session.apply(new GameSession.Command(GameSession.Action.REVEAL, 1, null, null, false));
+        session.apply(new GameSession.Command(GameSession.Action.CHOOSE, 1, null, Contract.TRICKS, false));
+        assertEquals(1, actorView(session).getJSONArray("completedHands").length());
+        playToDealEnd(session);
+        session.apply(new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
+
+        var actor = SessionJson.actor(session, "GAME", false);
+        assertFalse(actor.has("seed"));
+        assertFalse(actor.has("commands"));
+        var view = actor.getJSONObject("view");
+        assertFalse(view.has("opponentHands"));
+        var rows = view.getJSONArray("completedHands");
+        assertEquals(2, rows.length());
+        assertTrue(rows.getJSONObject(0).getBoolean("blind"));
+        assertFalse(rows.getJSONObject(1).getBoolean("blind"));
+        var decoded = new ArrayList<RentzMatch.HandResult>();
+        for (int index = 0; index < rows.length(); index++) {
+            var row = rows.getJSONObject(index);
+            assertEquals(Set.of("number", "chooser", "contract", "blind", "points", "totals"), row.keySet());
+            decoded.add(new RentzMatch.HandResult(row.getInt("number"), row.getInt("chooser"),
+                    Contract.valueOf(row.getString("contract")), row.getBoolean("blind"),
+                    points(row.getJSONArray("points")), points(row.getJSONArray("totals"))));
+        }
+        assertEquals(List.of(Contract.WHIST, Contract.TRICKS), decoded.stream().map(RentzMatch.HandResult::contract).toList());
+        var ledger = PublicProgress.restore(view.getInt("players"), GameSession.scoringProfile(),
+                view.getInt("chooser"), decoded);
+        assertEquals(session.view().totals(), ledger.totals());
+
+        var checkpoint = SessionJson.saved(session);
+        assertFalse(checkpoint.has("completedHands"));
+        assertFalse(checkpoint.has("view"));
+        var restored = SessionJson.restore(checkpoint.toString());
+        assertTrue(view.similar(actorView(restored)));
+    }
+
+    private static JSONObject actorView(GameSession session) throws JSONException {
+        return SessionJson.actor(session, "GAME", false).getJSONObject("view");
+    }
+
+    private static List<Integer> points(JSONArray array) throws JSONException {
+        var result = new ArrayList<Integer>();
+        for (int index = 0; index < array.length(); index++) result.add(array.getInt(index));
+        return result;
+    }
+
+    private static void playToDealEnd(GameSession session) {
         for (int moves = 0; moves < 32 && session.view().phase() == RentzMatch.Phase.PLAY; moves++) {
             var view = session.view();
             if (view.turn() == view.seat()) {
@@ -152,13 +218,6 @@ public class SessionJsonValidationTest {
             }
         }
         assertEquals(RentzMatch.Phase.DEAL_END, session.view().phase());
-        session.apply(new GameSession.Command(GameSession.Action.NEXT_HAND, 0, null, null, false));
-        var json = SessionJson.saved(session);
-        assertEquals(session.view(), SessionJson.restore(json.toString()).view());
-
-        var commands = json.getJSONArray("commands");
-        commands.getJSONObject(commands.length() - 1).put("seat", 1);
-        assertThrows(IllegalArgumentException.class, () -> SessionJson.restore(json.toString()));
     }
 
     @Test public void invalidProgressIsRejectedBeforeReplayingTheJournal() throws JSONException {

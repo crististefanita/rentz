@@ -412,7 +412,7 @@ Admiterea verifică structura și coerența perechilor declarate. Nu autentific�
 | Etapă | Criteriu înaintea extinderii |
 |---|---|
 | Motor și politici | Componente trecute, observație permisă, limită de cost și jocuri offline validate. |
-| Aplicație locală | Adaptorul Android consumă fabrica implicită și portul `RentzPlayer`; candidatul complet rămâne offline. Codec-ul debug nu transportă încă registrul `completedHands` către un jucător extern; promovarea cere integrare și calificare separate. |
+| Aplicație locală | Android folosește politica implicită prin `RentzPlayer`. [Proiecția debug](ATF_Lifecycle.md#actor-public-ledger) transportă registrul mâinilor decontate. Califică strategia selectată pe APK-ul semnat înaintea promovării. |
 | E2E | Scenarii pornite și parcurse prin interfață, rezervare exclusivă, date și afișaj păstrate, capturi native și scor confruntat cu oracolul. |
 
 O partidă offline sau un rezultat injectat nu se raportează ca joc prin interfață. [Transferul](../delivery/ATF_Transfer.md) păstrează lecțiile reutilizabile; [componentele](../verification/ATF_Components.md) și [feedback-ul](../../feedback/ATF_Rentz.md) dețin verificarea și lacunele active.
