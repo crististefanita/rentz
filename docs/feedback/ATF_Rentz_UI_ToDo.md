@@ -8,11 +8,21 @@ Probele focalizate pentru 3, 5 și 6 locuri urmăresc selectorul, prima atingere
 
 | ID | Criteriu rămas |
 |---|---|
-| U01, U04, U05, R02 | Extindeți matricea de ferestre scunde la mâna completă, o carte, mâna goală și pasul forțat. Rangul 10 și indicii cărților de margine rămân integral lizibili în evantai; eticheta actorului păstrează cuvintele întregi la text mărit. Urmăriți starea mâinii proprii până la continuarea vizibilă. |
 | R03 | Marcați ultima mutare și explicați extensiile legale sau pasul fără a divulga cărți adverse. Testați explicația pentru ambele capete ale secvenței. [Proba JVM pentru pasul forțat](../rentz/verification/ATF_ExecutableTests.md#forced-pass) |
-| U07, S01, S04 | Jocul offline verifică premiile, ordinea locurilor și egalitățile. Pe APK rămân de calificat egalitățile și valorile extreme pe mesele compacte de 3, 5 și 6 locuri. |
 
 Folosiți comparații pe aceeași configurație efectivă și captați doar tranziția relevantă. [Matricea de afișaj](../rentz/adapters/ATF_UiIntegration.md#matricea-de-afișaj) · [Istoricul adaptiv](../rentz/adapters/ATF_UiIntegration.md#istoricul-adaptiv-rentz)
+
+<a id="compact-native-table"></a>
+
+### Masa compactă, tura și scorul pe Android
+
+| Probă | Verificat pe API 28 la 720×1040, densitate 360 și text 1,5× |
+| --- | --- |
+| Mese cu 3, 5 și 6 locuri | La intrare se văd actorul și eticheta turei. Derularea mesei permite accesul la ceilalți jucători. |
+| Evantai complet → o carte → mână goală | Evantaiul pornește cu o carte întreagă la margine și se poate derula. Cadrul actorului rămâne stabil între mâna completă și ultima carte. Jurnalul confirmă ultima carte și pasul forțat. |
+| Scor confirmat | Jurnalele păstrează egalitățile și valorile extreme după reluare. Tabelul afișează punctele confirmate. La nevoie, derularea duce la **Mâna următoare**. |
+
+[Sursa Android calificată](https://github.com/crististefanita/rentz/commit/3d7c0bf5ccd1d7bd5a8c3200ae264cc3f6875d19) · [Matricea de afișaj](../rentz/adapters/ATF_UiIntegration.md#matricea-de-afișaj)
 
 ## P1 · Bifa Automat și ritmul turei
 
@@ -23,7 +33,27 @@ Antetul folosește `GameTitleBar` din AAR-ul fixat. Contractul stabil este în [
 | Adaptor | [RentzGameHeader](../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/chrome/RentzGameHeader.java) păstrează oprirea disponibilă cu AI în așteptare. [Componentele](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameHeaderComponentTest.java) verifică RO/EN, control activ și pornire blocată. |
 | Geometrie offline | Profilele Whist 320×599, 360×740, 393×800 (font 2×) și 600×1140 completează profilele Rentz scund și lat. [Matricea de afișaj](../rentz/adapters/ATF_UiIntegration.md#antetul-mesei-și-autoplay) |
 | Lifecycle offline | [Componentele AutoPlay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) refuză răspunsul livrat după oprire și păstrează tura adversarului. |
-| Acceptanță Android rămasă | Confirmați la font mărit o singură intenție per atingere, resetarea vizuală la mâna nouă, pauză/navigare și reluarea între două mutări. [Contractul lifecycle](../rentz/game/ATF_Lifecycle.md) |
+<a id="android-autoplay-timing"></a>
+
+### Ritmul și anularea verificate pe Android
+
+| Tranziție | Observație pe Android API 28 |
+| --- | --- |
+| Automat → Înapoi sau pauză de sistem → Reluare | Revizia jurnalului se păstrează, iar Automat revine debifat. |
+| Ultima carte → ture adverse → scor | O singură atingere deleagă o mutare a jucătorului. Trasarea asociază fiecărei ture adverse automate observate un cadru eligibil și o singură comandă confirmată. |
+| Scor → mâna următoare | Bifa pornește din nou dezactivată. |
+
+[Cazurile de componentă AutoPlay](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/AutoPlayComponentTest.java) · [Sursa Android calificată](https://github.com/crististefanita/rentz/commit/3d7c0bf5ccd1d7bd5a8c3200ae264cc3f6875d19)
+
+<details>
+<summary>Identitatea dovezilor native</summary>
+
+- SHA-256 APK — <code>e02f469210d8cbd379dcda7d463d64681b8c6cd270eb1cf8a4e3c754c64cce25</code>
+- SHA-256 recipisă — <code>c7a1f47a437ebf370c649e4f40506ce2f68f2a8304449a4c09fe34bfc363e617</code>
+- Recipisa locală <code>candidate-compact</code> identifică ierarhiile XML, capturile PNG, jurnalele și trasarea monotonă a turelor.
+- Intervalul este verificat în trasarea cadrelor după temporizarea existentă de 550 ms.
+
+</details>
 
 ## P1 · Calificarea WEB–APK pe baza bibliotecii Card Table
 
@@ -41,7 +71,7 @@ Restanțele de mai jos sunt verificări vizuale și de interacțiune ale adaptoa
 |---|---|---|
 | P1 | Paritatea pe profile dinamice | Componentele confruntă sloturile și dreptunghiurile AAR–TeaVM și păstrează identitatea elementelor WEB între AI și jucător; pe platformă confirmați după redimensionare și font mărit stabilitatea vizuală a chenarelor între alegere, joc și colectare. O egalitate de coordonate nu închide singură observația de mișcare percepută. Proba nativă identifică profilul, APK-ul și regiunea observată. |
 | P1 | Rasterul APK al secvenței la 3, 5 și 6 jucători | Adaptorul centrează acum atât punctul `·`, cât și rangul de deschidere ne jucat (Q/J/10/9); cărțile depuse păstrează rangul și simbolul în colț. Componentele Android și WEB verifică aceeași regulă la 3–6 locuri și profile compacte. Pe profil compact cu font mărit, confirmați încă indicii suprapuși, ultima carte, punctele libere, rangul de deschidere și pasul forțat în rasterul APK; calificarea Chrome nu închide rasterul APK. Păstrați geometria comună a locurilor. |
-| P1 | Oprirea AutoPlay în ambele adaptoare | Oprirea rămâne accesibilă când AI-ul calculează; livrarea întârziată nu aplică o comandă. În Web, includeți și oprirea între două cadre de playback. |
+| P1 | Oprirea AutoPlay în Web | Confirmați oprirea cât timp AI-ul calculează și între două cadre de redare. [Acceptanța Android](#android-autoplay-timing) acoperă navigarea și pauza sistemului. |
 | P2 | Continuitatea pe suprafața randată | [Contractul de componentă](../../atf-ui-browser/pages/src/test/java/ro/rentzlab/app/ui/table/RentzSeatContinuityTest.java) folosește oracolul Card Table pentru planul Android și endpointul Web. Confirmați vizual păstrarea chenarelor pe aceeași fereastră la schimbarea actorului și până la sosire sau colectare. Păstrați profilul, regiunea și cadrul observat. |
 | P2 | Fereastra Chrome și barele browserului | La text mărit, antetul, oprirea Automat și mâna proprie rămân integral accesibile când bara de adresă își schimbă înălțimea. Comparați viewport-ul vizual și captura nativă; dreptunghiurile DOM valide nu certifică singure lipsa decupării. |
 | P2 | Meniuri și fonturi comune | Contractele livrate de meniu și proporțiile tipografice sunt verificate fără emulator. Calificați rasterul la font mărit, focusul tastaturii și clickul în exterior pe platformă; nu repetați calculele pure prin E2E. |
@@ -71,7 +101,7 @@ Pentru contractele cu levate, păstrați matricea completă în [componente](../
 
 ## P2 · Acceptanța nativă a rezultatului compact
 
-Pagina de punctaj folosește tabelul neutru Jucător/Δ:/Σ:, cu contribuțiile la cerere. Pe mesele APK de 3, 5 și 6 locuri rămân rasterul la font mărit, derularea pe ferestre scunde și detaliile fără pierderea accesului la „Mâna următoare”. [Contractul și testele rapide](../rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser) păstrează separat proiecția comună și observația de platformă.
+Pagina de punctaj folosește tabelul neutru Jucător/Δ:/Σ:, cu contribuțiile la cerere. [Proba nativă compactă](#compact-native-table) acoperă scorul și accesul la „Mâna următoare” pentru 3, 5 și 6 locuri. Calificați separat deschiderea contribuțiilor și revenirea la acțiune după derulare. [Contractul și testele rapide](../rentz/adapters/ATF_UiIntegration.md#adaptarea-secvenței-și-a-scorului-în-browser) păstrează separat proiecția comună și observația de platformă.
 
 ## Acceptanța acțiunilor mărite
 
