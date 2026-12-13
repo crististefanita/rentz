@@ -4,6 +4,8 @@
 
 Alege ghidul care răspunde la întrebarea despre test, rulare sau dovezi. [Indexul de verificare](../../rentz/verification/README.md) cuprinde toate ghidurile Rentz din acest domeniu.
 
+Folosește această pagină în Atlas prin ancora `#pe-scurt`. Verificarea edițiilor controlează ancora și destinațiile de mai jos.
+
 | Ce am nevoie să aflu? | Ghid responsabil | Ce obțin |
 |---|---|---|
 | Ce nivel și runner acoperă schimbarea? | [Matricea modul × nivel de testare](../../rentz/verification/ATF_TestMatrix.md#module-level-matrix) | Runnerul și dovada așteptată pentru fiecare nivel. |

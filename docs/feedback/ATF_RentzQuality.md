@@ -28,6 +28,26 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 [Harta testelor executabile](../rentz/verification/ATF_ExecutableTests.md) verifică metodele și comenzile JVM pentru mutările mesei, punctaj, Automat și tranzițiile sesiunii.
 
+<a id="atlas-execution-index"></a>
+
+### Indexul de execuție pentru Atlas
+
+Atlas are aceeași cale de execuție în ambele ediții. Indexul publicat trimite direct la ghidurile responsabile. Verificarea edițiilor respinge o ancoră de intrare lipsă, un traseu omis sau o destinație eliminată în ambele ediții. [Indexul de execuție](../testing/execution/README.md#pe-scurt)
+
+<a id="public-replay-coverage"></a>
+
+### Rejucarea stării publice în timpul mâinii
+
+Cazurile unitare refac prima levată și un pas forțat la Rentz în două distribuiri fixe. Ele resping diferențele de actor, cărți legale sau puncte decontate înainte de evaluarea continuării. Probele de componentă existente verifică în continuare distribuirile eșantionate și politica de deschidere a secvențelor. [Cazuri unitare](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java) · [Probe de componentă](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionMomentsTest.java)
+
+| JaCoCo și JUnit | Înainte | Cu probele unitare |
+| --- | ---: | ---: |
+| `DecisionEvaluator.restore` | 10/14 | 14/14 |
+| Ramuri în motor | 1063/1181 | 1067/1181 |
+| Cazuri trecute în motor | 253 | 258 |
+
+Cele 55 de clase compilate de producție au aceleași amprente SHA-256.
+
 ## Distribuția APK
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |

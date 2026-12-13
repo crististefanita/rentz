@@ -101,7 +101,7 @@ Actualizează împreună selecția, fixture-ul RAG și [controlul schimbării te
 | Repetă măsurarea | Folosește aceleași fișiere de clasă și aceeași versiune JaCoCo. Notează pentru metodă ramurile acoperite și totalul, apoi cazurile trecute înainte și după schimbarea testului. |
 | Verifică aserțiunea | Rulează cazul nou pe o copie izolată din care ai eliminat condiția. Păstrează eșecul așteptat alături de logurile JUnit și de XML-ul JaCoCo original. |
 
-[Exemple de componente Rentz](../../feedback/ATF_RentzQuality.md#rentz-comparative-review)
+[Exemple de componente Rentz](../../feedback/ATF_RentzQuality.md#rentz-comparative-review) · [Exemplu cu rejucarea mâinii și probele de componentă păstrate](../../feedback/ATF_RentzQuality.md#public-replay-coverage)
 
 ## Alegerea probelor Android
 
