@@ -80,6 +80,6 @@ The [edition check](../rentz/verification/ATF_Documentation.md) verifies the str
 | Owner | Current translation work |
 | --- | --- |
 | Rentz model feedback | The [rules and model register](ATF_Rentz.md) is available in both editions. Its original Romanian anchors remain valid in English. |
-| Rentz feedback | Complete English localization of [quality](ATF_RentzQuality.md), [UI](ATF_Rentz_UI_ToDo.md) and [achievements](ATF_Rentz_Achievements_ToDo.md). The component and native closure criteria stay in their owning feedback. |
+| Rentz feedback | Complete English localization of [UI](ATF_Rentz_UI_ToDo.md) and [achievements](ATF_Rentz_Achievements_ToDo.md). The component and native closure criteria stay in their owning feedback. |
 | Shared library guides | [Library ownership and provenance](../governance/Shared_Governance.md) tracks the shared material and its producer. |
 | Released evidence | Edition records retain the language and bytes of the published evidence. [Retention](../rentz/delivery/ATF_Retention.md#published-evidence-pair) |
