@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Set;
 import ro.rentzlab.core.Card;
 import ro.rentzlab.core.Contract;
+import ro.rentzlab.core.MatchSchedule;
 import ro.rentzlab.core.RentzMatch.HandResult;
 import ro.rentzlab.core.ScoreProfile;
 
@@ -29,16 +30,21 @@ public record PublicProgress(int firstChooser, List<Integer> totals, List<Set<Co
 
     public static PublicProgress restore(int players, ScoreProfile scoring, int currentChooser,
                                          List<HandResult> completed) {
+        return restore(players, scoring, currentChooser, completed, MatchSchedule.standard());
+    }
+
+    public static PublicProgress restore(int players, ScoreProfile scoring, int currentChooser,
+                                         List<HandResult> completed, MatchSchedule schedule) {
         Objects.requireNonNull(completed);
         Card.deck(players);
         Objects.requireNonNull(scoring).assertMatchSafe(players);
-        if (completed.size() >= players * 8) throw new IllegalArgumentException("No unplayed hand in public progress");
+        if (completed.size() >= schedule.handsFor(players)) throw new IllegalArgumentException("No unplayed hand in public progress");
         int first = completed.isEmpty() ? currentChooser : completed.get(0).chooser();
         if (first < 0 || first >= players) throw new IllegalArgumentException("First chooser");
         var remaining = new ArrayList<Set<Contract>>();
         var totals = new ArrayList<Integer>();
         for (int seat = 0; seat < players; seat++) {
-            remaining.add(EnumSet.allOf(Contract.class));
+            remaining.add(EnumSet.copyOf(schedule.contracts()));
             totals.add(0);
         }
         for (int index = 0; index < completed.size(); index++) {

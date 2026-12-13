@@ -3,6 +3,26 @@
   "base": "450eab5553f66fe1921b6dcbb9a02c6cac7b6824",
   "controls": [
     {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Verify a configured contract portfolio at the engine and public replay boundaries.",
+      "criterion": "Every seat chooses exactly the enabled contracts at three through six seats. The match ends at the planned hand count and replay rejects a disabled historical contract.",
+      "proof": "MatchScheduleUnitTest and original focused and Quick XML, Maven log and receipts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "de2b633d44dba0c2961395541759a22c05f75b2398e7e6c87b6add30ec3c51ea"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java",
+      "owner": "Rentz source discovery",
+      "reason": "Qualify the typed Java override resolver through the real Jupiter engine.",
+      "criterion": "A transitive generic override preserves the engine verdict. Default methods, nested suites, package visibility and composed markers retain their previous behavior.",
+      "proof": "InheritedTestInventoryTest, original focused and Quick XML, Maven log and receipts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "bc2ae78e80d3e10e7915e40f5de60e05b20af064416386ca5661902372c17997"
+    },
+    {
       "proof": "Original Gradle Quick JUnit XML, Gradle log and receipt. Replay the focused component cases from the test owner register.",
       "reason": "Qualify migration at the repository and file boundary, including the first write from a newly claimed owner.",
       "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java",
@@ -55,12 +75,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility, command admission and search admission unit suites in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility, objective and command admission checks while retaining every previous selector.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility, command admission and search admission unit suites in Quick. Qualify configurable engine schedules and source inheritance in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility, objective, command admission, contract schedules and the Jupiter inheritance oracle while retaining every previous selector.",
       "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b3d0490ab1b6aa9c64d30a41292df71f9ee658fb10595463d54440989406d31c"
+      "sha256": "65ad55a9fd97e2a05aad752706c7504fa2331cfa04444e722bfcb0b39002c22f"
     },
     {
       "path": "config/infrastructure-workspaces.json",

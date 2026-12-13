@@ -242,7 +242,7 @@ final class RentzTable implements BrowserGame.Match {
         var played = state.trick().stream().map(play -> new Played(play.seat(), face(play.card()),
                 play.card().label(), names.get(play.seat()) + " · " + play.card().label())).toList();
         String contract = state.contract() == null ? text("Alege sub-jocul", "Choose a contract") : contractName(state.contract());
-        String progress = text("Mâna", "Hand") + " " + state.handNumber() + "/" + (state.players() * Contract.values().length);
+        String progress = text("Mâna", "Hand") + " " + state.handNumber() + "/" + state.matchHands();
         String prompt = switch (state.phase()) {
             case CHOOSE -> text("Alege sub-jocul", "Choose a contract");
             case PLAY -> state.turn() == 0 ? text("Rândul tău", "Your turn") : text("Se joacă", "Playing");

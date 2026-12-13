@@ -54,7 +54,7 @@ function Get-RentzSourceInventory {
     $owner=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
     Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1')
     $sourceDirectory=Join-Path $InventorySourceRoot 'atf-tests/src/main/java/atf/rentz/discovery'
-    $sourceNames=@('JavaTestDeclarations.java','TestLayers.java','TestSourceInventory.java','AnnotationGraph.java','TestHierarchy.java','InheritedMethods.java')
+    $sourceNames=@('JavaTestDeclarations.java','TestLayers.java','TestSourceInventory.java','AnnotationGraph.java','TestHierarchy.java','InheritedMethods.java','JavaMethodInheritance.java')
     $sourceRows=@(foreach($name in $sourceNames){
         $file=Join-Path $sourceDirectory $name
         if(-not(Test-Path -LiteralPath $file -PathType Leaf)){throw "TEST-INVENTORY: implementation source absent: $name"}

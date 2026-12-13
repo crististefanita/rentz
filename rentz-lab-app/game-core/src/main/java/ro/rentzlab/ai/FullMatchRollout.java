@@ -12,7 +12,8 @@ public final class FullMatchRollout {
     }
     public static RentzMatch restore(RentzMatch.Observation view,OpeningDeal world,long hypotheticalSeed,ScoreProfile scoring,Contract selected,RolloutBudget budget){
         if(view.completedHands().size()+1!=view.handNumber())throw new IllegalArgumentException("Complete public match progress required");
-        var game=RentzMatch.fromPublicProgress(world,hypotheticalSeed,scoring,view.chooser(),view.completedHands(),view.sequenceOpening());
+        var game=RentzMatch.fromPublicProgress(world,hypotheticalSeed,scoring,view.chooser(),view.completedHands(),
+                view.sequenceOpening(),view.schedule());
         if(!game.observe(view.seat()).totals().equals(view.totals()))throw new IllegalArgumentException("Public score ledger differs from totals");
         budget.spend();game.choose(view.chooser(),selected,view.blind());
         if(view.phase()==RentzMatch.Phase.PLAY){
@@ -29,7 +30,7 @@ public final class FullMatchRollout {
         return complete(game,scoring,settings,budget,-1);
     }
     public static List<Integer> complete(RentzMatch game,ScoreProfile scoring,PolicySettings settings,RolloutBudget budget,int rootSeat){
-        int actions=0;var state=game.observe(0);int bound=state.players()*8*512;
+        int actions=0;var state=game.observe(0);int bound=state.matchHands()*512;
         while(state.phase()!=RentzMatch.Phase.MATCH_END){
             budget.spend();
             if(state.phase()==RentzMatch.Phase.DEAL_END)game.nextHand();

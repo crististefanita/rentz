@@ -95,13 +95,28 @@ public final class RentzMatch {
             List<Card> board,
             Set<Contract> available,
             List<HandResult> completedHands,
-            SequenceOpening sequenceOpening) {
+            SequenceOpening sequenceOpening,
+            MatchSchedule schedule) {
         public Observation {
             completedHands =
                     completedHands == null
                             ? Collections.emptyList()
                             : Card.immutable(completedHands);
             java.util.Objects.requireNonNull(sequenceOpening);
+            java.util.Objects.requireNonNull(schedule);
+        }
+
+        public int matchHands() { return schedule.handsFor(players); }
+
+        public Observation(
+                int seat, int players, int turn, int chooser, int handNumber, Phase phase, Contract contract,
+                boolean blind, boolean revealed, List<Card> hand, List<Card> legal, List<Integer> handSizes,
+                List<Integer> dealPoints, List<Integer> totals, List<Integer> finishOrder,
+                List<TrickRules.Play> trick, List<Card> seen, List<TurnEvent> events, List<Card> board,
+                Set<Contract> available, List<HandResult> completedHands, SequenceOpening sequenceOpening) {
+            this(seat, players, turn, chooser, handNumber, phase, contract, blind, revealed, hand, legal, handSizes,
+                    dealPoints, totals, finishOrder, trick, seen, events, board, available, completedHands,
+                    sequenceOpening, MatchSchedule.standard());
         }
 
         public Observation(
@@ -167,6 +182,7 @@ public final class RentzMatch {
     private final ScoreProfile scoring;
     private final DealEnding dealEnding;
     private final SequenceOpening sequenceOpening;
+    private final MatchSchedule schedule;
     private final Random shuffle;
     private final List<EnumSet<Contract>> remaining = new ArrayList<>();
     private final List<HandResult> history = new ArrayList<>();
@@ -199,7 +215,12 @@ public final class RentzMatch {
 
     public RentzMatch(int players, long seed, ScoreProfile scoring, int firstChooser, DealEnding dealEnding,
             SequenceOpening sequenceOpening) {
-        this(players, seed, scoring, firstChooser, null, dealEnding, sequenceOpening);
+        this(players, seed, scoring, firstChooser, dealEnding, sequenceOpening, MatchSchedule.standard());
+    }
+
+    public RentzMatch(int players, long seed, ScoreProfile scoring, int firstChooser, DealEnding dealEnding,
+            SequenceOpening sequenceOpening, MatchSchedule schedule) {
+        this(players, seed, scoring, firstChooser, null, dealEnding, sequenceOpening, schedule);
     }
 
     public static RentzMatch fromOpeningDeal(
@@ -210,9 +231,15 @@ public final class RentzMatch {
     public static RentzMatch fromOpeningDeal(
             OpeningDeal opening, long continuationSeed, ScoreProfile scoring, int firstChooser,
             SequenceOpening sequenceOpening) {
+        return fromOpeningDeal(opening, continuationSeed, scoring, firstChooser, sequenceOpening, MatchSchedule.standard());
+    }
+
+    public static RentzMatch fromOpeningDeal(
+            OpeningDeal opening, long continuationSeed, ScoreProfile scoring, int firstChooser,
+            SequenceOpening sequenceOpening, MatchSchedule schedule) {
         java.util.Objects.requireNonNull(opening);
         return new RentzMatch(opening.players(), continuationSeed, scoring, firstChooser, opening,
-                DealEnding.SCORING_CARDS, sequenceOpening);
+                DealEnding.SCORING_CARDS, sequenceOpening, schedule);
     }
 
     /**
@@ -236,9 +263,16 @@ public final class RentzMatch {
             int currentChooser,
             List<HandResult> completed,
             SequenceOpening sequenceOpening) {
+        return fromPublicProgress(opening, hypotheticalSeed, scoring, currentChooser, completed, sequenceOpening,
+                MatchSchedule.standard());
+    }
+
+    public static RentzMatch fromPublicProgress(
+            OpeningDeal opening, long hypotheticalSeed, ScoreProfile scoring, int currentChooser,
+            List<HandResult> completed, SequenceOpening sequenceOpening, MatchSchedule schedule) {
         var progress =
                 ro.rentzlab.core.progress.PublicProgress.restore(
-                        opening.players(), scoring, currentChooser, completed);
+                        opening.players(), scoring, currentChooser, completed, schedule);
         var game =
                 new RentzMatch(
                         opening.players(),
@@ -247,7 +281,8 @@ public final class RentzMatch {
                         progress.firstChooser(),
                         opening,
                         DealEnding.SCORING_CARDS,
-                        sequenceOpening);
+                        sequenceOpening,
+                        schedule);
         for (int seat = 0; seat < game.players; seat++) {
             game.totals[seat] = progress.totals().get(seat);
             var schedule = EnumSet.noneOf(Contract.class);
@@ -263,7 +298,7 @@ public final class RentzMatch {
 
     private RentzMatch(
             int players, long seed, ScoreProfile scoring, int firstChooser, OpeningDeal opening, DealEnding dealEnding,
-            SequenceOpening sequenceOpening) {
+            SequenceOpening sequenceOpening, MatchSchedule schedule) {
         Card.deck(players);
         if (firstChooser < 0 || firstChooser >= players)
             throw new IllegalArgumentException("First chooser");
@@ -272,13 +307,14 @@ public final class RentzMatch {
         this.scoring = java.util.Objects.requireNonNull(scoring);
         this.dealEnding = java.util.Objects.requireNonNull(dealEnding);
         this.sequenceOpening = java.util.Objects.requireNonNull(sequenceOpening);
+        this.schedule = java.util.Objects.requireNonNull(schedule);
         scoring.assertMatchSafe(players);
         shuffle = new Random(DealSeed.effective(seed));
         totals = new int[players];
         points = new int[players];
         counts = new int[players][Contract.values().length];
         revealed = new boolean[players];
-        for (int seat = 0; seat < players; seat++) remaining.add(EnumSet.allOf(Contract.class));
+        for (int seat = 0; seat < players; seat++) remaining.add(EnumSet.copyOf(schedule.contracts()));
         deal(opening);
     }
 
@@ -358,7 +394,8 @@ public final class RentzMatch {
                 board.played(),
                 Collections.unmodifiableSet(EnumSet.copyOf(remaining.get(seat))),
                 publicHistory,
-                sequenceOpening);
+                sequenceOpening,
+                schedule);
     }
 
     public List<HandResult> history() {
@@ -489,7 +526,7 @@ public final class RentzMatch {
                         HandScoring.settle(scoring, contract, blind, counts, points, finishOrder)));
         publicHistory = Card.immutable(history);
         handNumber++;
-        phase = handNumber == players * Contract.values().length ? Phase.MATCH_END : Phase.DEAL_END;
+        phase = handNumber == schedule.handsFor(players) ? Phase.MATCH_END : Phase.DEAL_END;
     }
 
     public void nextHand() {

@@ -66,7 +66,7 @@ final class TestHierarchy {
             var methods = InheritedMethods.effective(this, d, strict);
             if (!d.type().concrete()) return List.of();
             boolean hasCases = annotated(d.type().annotations(), d.unit(), "org.junit.platform.suite.api.Suite")
-                    || methods.values().stream().anyMatch(m -> m.runnable(annotations));
+                    || methods.stream().anyMatch(m -> m.runnable(annotations));
             var result = new ArrayList<TestLayers.ReportSuite>();
             var ancestors = new HashSet<String>();
             for (Declaration owner = d; owner != null; owner = superclass(owner, strict)) {
