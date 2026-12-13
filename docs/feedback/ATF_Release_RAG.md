@@ -21,7 +21,10 @@ The bounded [Quick review in RAG](../rentz/verification/ATF_Qualification.md#qui
 
 ### Validate the release launcher registry before staging
 
-**P1 · Release infrastructure.** The first 0.36.6 attempt stopped before regression because the execution ZIP producer and verifier were missing from the [infrastructure registry](../../config/infrastructure-workspaces.json). Both entries are part of the 0.36.6 candidate. The next attempt exposed a stale diagnostic in the closeout control for missing report declarations. The updated control still requires that refusal.
+**P1 · Release infrastructure.** The 0.36.6 preflight exposed two gaps.
+
+- The [infrastructure registry](../../config/infrastructure-workspaces.json) now lists the execution ZIP producer and verifier.
+- The closeout control now expects the current diagnostic when report declarations are missing. It still requires the refusal.
 
 | Follow-up | Close when |
 | --- | --- |
@@ -55,7 +58,12 @@ Exercise cold, warm and concurrently used caches before changing the default.
 
 **P2 · Evidence review.** The manual dossier uses `ui-sanity`. The [APK launcher](../../scripts/run-rentz-apk-qualification.ps1) uses `ui-build`. The [advisory pilot](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) currently recognizes the manual path.
 
-Qualify both layouts with their original receipts. A positive control must open each known layout. Negative controls must reject substituted XML and receipts from a foreign run. Keep RAG as the qualification authority.
+Use the original receipts for each layout.
+
+- Positive controls open both known layouts.
+- Negative controls reject substituted XML and receipts from a foreign run.
+
+RAG owns the qualification verdict.
 
 <a id="calificarea-permisiunilor-pe-canalul-github"></a>
 
