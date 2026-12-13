@@ -21,7 +21,10 @@
 
 ### Verifică registrul lansatoarelor înainte de pregătirea ediției
 
-**P1 · Infrastructură de livrare.** Prima încercare 0.36.6 s-a oprit înaintea regresiei. Producătorul și verificatorul ZIP-ului de execuție lipseau din [registrul de infrastructură](../../config/infrastructure-workspaces.json). Candidatul 0.36.6 include ambele intrări. Următoarea încercare a găsit mesajul vechi în controlul de închidere pentru declarații lipsă. Controlul actualizat cere același refuz.
+**P1 · Infrastructură de livrare.** Verificările preliminare pentru 0.36.6 au găsit două probleme.
+
+- [Registrul de infrastructură](../../config/infrastructure-workspaces.json) include acum producătorul și verificatorul ZIP-ului de execuție.
+- Controlul de închidere verifică mesajul actual pentru declarațiile de rapoarte lipsă și cere în continuare refuzul.
 
 | Îmbunătățire | Criteriu de închidere |
 | --- | --- |
@@ -55,7 +58,12 @@ Verifică un cache gol, unul pregătit și unul utilizat simultan înainte de a 
 
 **P2 · Revizia dovezilor.** Dosarul manual folosește `ui-sanity`. [Lansatorul APK](../../scripts/run-rentz-apk-qualification.ps1) folosește `ui-build`. [Pilotul consultativ](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) recunoaște acum calea dosarului manual.
 
-Califică ambele structuri cu recipisele originale. Cazurile pozitive trebuie să deschidă ambele structuri. Cazurile negative trebuie să refuze XML-ul înlocuit și recipisele din altă rulare. Verdictul de calificare rămâne la RAG.
+Folosește recipisele originale ale fiecărei structuri.
+
+- Controalele pozitive deschid ambele structuri cunoscute.
+- Controalele negative resping XML-ul înlocuit și recipisele din altă rulare.
+
+Verdictul de calificare aparține RAG.
 
 ## Calificarea permisiunilor pe canalul GitHub
 
