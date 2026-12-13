@@ -55,7 +55,7 @@ stateDiagram-v2
     accDescr: The launcher runs Maven from a pinned source. A passing receipt requires the expected selection and matching original XML. A failed attempt retains a diagnostic receipt once the evidence directory exists.
     state "Pinned source" as GIT
     state "Maven selection" as MAVEN
-    state "Check results" as CHECK
+    state "Reconcile invocations" as CHECK
     state "PASS receipt" as PASS
     state "FAIL receipt" as FAIL
     GIT --> MAVEN: runs snapshot
@@ -69,8 +69,19 @@ stateDiagram-v2
 
 - **Pinned commit.** `sourceCommit`, `sourceTree` and `sourceArchiveSha256` identify the Git snapshot used by Maven.
 - **Surefire XML.** The launcher checks the run stamp, commit and selector against the XML. Focused `PASS` requires evidence that every declared selector ran and that all observed cases belong to the selection and passed.
-- **JVM receipt.** `evidence/result.json` records `kind: jvm-selection`, `runId`, the result and file hashes for the log, XML and any HTML reports emitted.
+- **JVM receipt.** `evidence/result.json` binds the launch ID, log and original XML through its SHA-256 inventory. Each focused invocation records its report, class, exact name and outcome, including the native parameter label.
 - **Failure.** An initialized run writes a `FAIL` receipt with the diagnostic and any retained originals. An invalid preflight request can stop before the evidence directory is created.
+
+</details>
+
+<details>
+<summary><strong>Recheck the focused receipt offline</strong></summary>
+
+The verifier compares the file inventory, XML run stamps and exact invocation labels and outcomes.
+
+~~~powershell
+.\scripts\run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $runRoot 'evidence/result.json')
+~~~
 
 </details>
 

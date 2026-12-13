@@ -42,7 +42,12 @@ The grades above belong to the pinned audit. Use the rows below for open work an
 | --- | --- | --- |
 | P1 | **Release · Qualify the first staged APK in the private Actions caller.** [Delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | Retain the native and installed-smoke receipts, the APK signature and both Extent originals. Verify the execution ZIP from a clean clone of the published catalog. |
 | P2 | **Qualification · Admit the Actions UI-build origin in the LangGraph pilot.** [Pilot contract](../rentz/verification/ATF_Qualification.md#langgraph-evidence-review) | Review a signed run that reuses game-core from the registered UI-build producer. Reject a foreign or changed original and verify replay with a fresh checkpoint. |
-| P2 | **Test evidence · Integrate the focused invocation proof.** [Focused receipts](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) | Reconcile the prepared launcher on the current main base. Keep the launch ID, original XML and a control with equal counts but different invocation labels. |
-| P2 | **Engine · Integrate the prepared invalid-state replay tests.** [Replay contract](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/ai/FullMatchRollout.java) | Confirm the positive and divergent-state cases from the local candidate on the current main base. Retain the paired JaCoCo XML for identical production bytecode and keep the AI continuation component. |
 
 The [Quick RAG review](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) owns the bounded engine-test route. [Signed Gradle admission](../rentz/delivery/ATF_Release.md) and [editorial reconciliation](../rentz/verification/ATF_Qualification.md) describe their separate reuse rules.
+
+## Integrated checks
+
+| Area | Evidence |
+| --- | --- |
+| Focused JVM receipts | The offline verifier checks original XML, log and the exact invocations. Discovery controls exercise an equal-count substitution with renewed hashes and a foreign launch ID. [Receipt guide](../rentz/verification/ATF_TestingGuide.md#focused-selection-receipt) |
+| Engine replay and last tricks | Quick selects both unit suites. They cover public-state divergence, sole first place across every feasible deal, and incomplete enumeration or replay. The existing AI continuation component covers the longer flow. [Replay suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/FullMatchRolloutUnitTest.java) · [Last-tricks suite](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/LastTricksWinProofUnitTest.java) |

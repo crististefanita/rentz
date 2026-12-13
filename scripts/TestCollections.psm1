@@ -69,7 +69,10 @@ function New-RentzCollectionPlan([string]$Name,$Selected,$Layout,$Inventory,[str
     [pscustomobject]@{name=$Name;selectors=@($selected.maven);expected=@($expected|Sort-Object);reports=@($reports|Sort-Object);nestedReports=@($nestedReports|Sort-Object);nestedCaseClasses=@($nestedCaseClasses|Sort-Object);androidJvm=$selected.androidJvm;runtimeControls=$selected.runtimeControls;policySha256=$PolicyHash;inventoryImplementation=$inventory.implementationSources}
 }
 function Read-RentzSurefireResult {
-    param([Parameter(Mandatory)][string]$Path,[Parameter(Mandatory)][string]$Module,[Parameter(Mandatory)]$Plan)
+    param(
+        [Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$Module, [Parameter(Mandatory)]$Plan,
+        [hashtable]$ExpectedProperties = @{}, [switch]$IncludeInvocations
+    )
     $settings=[System.Xml.XmlReaderSettings]::new()
     $settings.DtdProcessing=[System.Xml.DtdProcessing]::Prohibit
     $settings.XmlResolver=$null
@@ -90,6 +93,12 @@ function Read-RentzSurefireResult {
     if($xml.SelectSingleNode('//*[self::failure or self::error or self::skipped][not(parent::testcase)]')){
         throw "Misplaced testcase outcome in $name"
     }
+    foreach ($stamp in $ExpectedProperties.GetEnumerator()) {
+        $values = @($suite.SelectNodes('properties/property') | Where-Object { $_.GetAttribute('name') -ceq $stamp.Key })
+        if ($values.Count -ne 1 -or $values[0].GetAttribute('value') -cne $stamp.Value) {
+            throw "Surefire run stamp differs: $($stamp.Key)"
+        }
+    }
     $cases=$xml.SelectNodes('/testsuite/testcase')
     if($xml.SelectNodes('//testcase').Count -ne $cases.Count){throw "Misplaced testcase in $name"}
     $reported=@{}
@@ -106,6 +115,7 @@ function Read-RentzSurefireResult {
     $owners=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $invocations=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $nestedInvocations=[Collections.Generic.List[object]]::new()
+    $nativeInvocations=[Collections.Generic.List[object]]::new()
     foreach($case in $cases){
         $owner=$case.GetAttribute('classname')
         $invocation=$case.GetAttribute('name')
@@ -124,7 +134,15 @@ function Read-RentzSurefireResult {
         }
         $outcomes=$case.SelectNodes('failure | error | skipped')
         if($outcomes.Count -gt 1){throw "Multiple outcomes for one testcase in $name"}
-        if($outcomes.Count){$observed[$outcomeCounters[$outcomes[0].get_Name()]]++}
+        $outcome = 'PASS'
+        if ($outcomes.Count) {
+            $element = $outcomes[0].get_Name()
+            $observed[$outcomeCounters[$element]]++
+            $outcome = $element.ToUpperInvariant()
+        }
+        if ($IncludeInvocations) {
+            $nativeInvocations.Add([pscustomobject]@{ className = $owner; name = $invocation; outcome = $outcome })
+        }
     }
     # Surefire can consolidate nested testcases under one report while leaving counters on other containers.
     if(-not $nested){
@@ -134,7 +152,7 @@ function Read-RentzSurefireResult {
             }
         }
     }
-    [pscustomobject]@{
+    $result = [ordered]@{
         module=$Module; name=$name; tests=$observed.tests; reportedTests=$reported.tests
         failed=[Math]::Max($reported.failures,$observed.failures)
         errors=[Math]::Max($reported.errors,$observed.errors)
@@ -143,6 +161,8 @@ function Read-RentzSurefireResult {
         caseClasses=@($owners|Sort-Object -CaseSensitive)
         caseInvocations=$nestedInvocations.ToArray()
     }
+    if ($IncludeInvocations) { $result.invocations = $nativeInvocations.ToArray() }
+    [pscustomobject]$result
 }
 function Assert-RentzTestPopulation {
     param([Parameter(Mandatory)]$Plan,[AllowEmptyCollection()][array]$Results)

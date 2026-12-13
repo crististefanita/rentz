@@ -77,6 +77,7 @@ class TestChangeGovernanceTest {
                 || path.equals("config/java-source-layout.json") || path.equals("config/documentation-policy.json")
                 || path.equals("config/documentation-validators.json")
                 || path.equals("scripts/run-rentz-components.ps1") || path.equals("scripts/TestCollections.psm1")
+                || path.equals("scripts/run-rentz-jvm-evidence.ps1")
                 || path.equals("atf-ui-browser/Build-RentzPages.ps1")
                 || path.equals("atf-ui-browser/Test-RentzBrowserComponents.ps1")
                 || path.equals("atf-ui-browser/pages/verify-score-actions.mjs")
@@ -177,6 +178,8 @@ class TestChangeGovernanceTest {
         assertTrue(protectedPath("scripts/RentzExecutionArchive.psm1"));
         assertTrue(protectedPath("scripts/Test-RentzExecutionArchive.ps1"));
         assertTrue(protectedPath("scripts/run-rentz-engine-evidence.ps1"));
+        assertTrue(protectedPath("scripts/run-rentz-jvm-evidence.ps1"));
+        assertTrue(protectedPath("atf-tests/tools/test-test-discovery.ps1"));
         assertTrue(protectedPath("atf-tests/tools/run-shared-ui-sanity.ps1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzAndroid.psm1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzSandbox.psm1"));

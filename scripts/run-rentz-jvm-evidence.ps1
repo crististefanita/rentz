@@ -1,7 +1,9 @@
 #requires -Version 7.0
 [CmdletBinding(DefaultParameterSetName = 'Quick')]
 param(
-    [Parameter(Mandatory)][string]$RunRoot,
+    [Parameter(Mandatory, ParameterSetName = 'Verify')][string]$VerifyReceipt,
+    [Parameter(Mandatory, ParameterSetName = 'Quick')]
+    [Parameter(Mandatory, ParameterSetName = 'Focused')][string]$RunRoot,
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
     [Parameter(Mandatory, ParameterSetName = 'Focused')]
     [ValidateSet('rentz-lab-app/game-core', 'atf-tests')][string]$Module,
@@ -14,6 +16,82 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+function Assert-FocusedSelectors([string[]]$Selectors) {
+    if (!$Selectors.Count -or @($Selectors | Where-Object {
+            $_ -cnotmatch '^[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*Test(?:#[A-Za-z_$][A-Za-z0-9_$]*)?$'
+        }).Count -or @($Selectors | Sort-Object -Unique).Count -ne $Selectors.Count) {
+        throw 'Select distinct literal JVM classes or Class#method selectors.'
+    }
+}
+
+function Get-JvmEvidenceInventory([string]$Directory) {
+    Get-ChildItem -LiteralPath $Directory -File -Recurse | Sort-Object FullName -CaseSensitive | ForEach-Object {
+        $path = [IO.Path]::GetRelativePath($Directory, $_.FullName).Replace('\', '/')
+        if ($path -cne 'result.json') {
+            Assert-AtfPhysicalPath -Path $_.FullName
+            [pscustomobject]@{
+                path = $path; bytes = $_.Length
+                sha256 = (Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()
+            }
+        }
+    }
+}
+
+function Get-FocusedJvmInvocations($Result, [string]$Report, [string[]]$Selectors, $Observed) {
+    foreach ($case in $Result.invocations) {
+        $matched = @($Selectors | Where-Object {
+            $parts = $_ -split '#', 2
+            $parts[0] -cin @($case.className, ($case.className -split '\.')[-1]) -and
+                ($parts.Count -eq 1 -or $case.name -cmatch ('^' + [regex]::Escape($parts[1]) + '(?:\([^)]*\))?(?:\[\d+\])?$'))
+        })
+        if (!$matched.Count) { throw "Unexpected focused invocation: $($case.className)#$($case.name)" }
+        foreach ($match in $matched) { [void]$Observed.Add($match) }
+        [pscustomobject]@{ report = $Report; className = $case.className; name = $case.name; outcome = $case.outcome }
+    }
+}
+
+if ($PSCmdlet.ParameterSetName -eq 'Verify') {
+    $file = [IO.Path]::GetFullPath($VerifyReceipt)
+    Assert-AtfPhysicalPath -Path $file
+    if ([IO.Path]::GetFileName($file) -cne 'result.json') { throw 'Select the original evidence/result.json.' }
+    $directory = Split-Path -Parent $file
+    $receipt = Get-Content -Raw -LiteralPath $file | ConvertFrom-Json
+    $parsedRun = [guid]::Empty
+    if ($receipt.kind -cne 'jvm-selection' -or $receipt.schemaVersion -ne 1 -or $receipt.scope -cne 'focused' -or
+            $receipt.status -cne 'PASS' -or $receipt.mavenExitCode -ne 0 -or
+            $receipt.module -cnotin @('rentz-lab-app/game-core', 'atf-tests') -or
+            ![guid]::TryParseExact($receipt.runId, 'D', [ref]$parsedRun) -or $receipt.sourceCommit -cnotmatch '^[a-f0-9]{40}$') {
+        throw 'A passing focused JVM receipt with launch identity is required.'
+    }
+    Assert-FocusedSelectors $receipt.selectors
+    $files = @(Get-JvmEvidenceInventory $directory)
+    if (!$receipt.files.Count -or $files.path -cnotcontains 'maven.log' -or
+            (Compare-Object $files $receipt.files -Property path, bytes, sha256 -CaseSensitive)) {
+        throw 'The original evidence file inventory differs from the receipt.'
+    }
+
+    Import-Module (Join-Path $PSScriptRoot 'TestCollections.psm1') -Force
+    $plan = [pscustomobject]@{ nestedReports = @() }
+    $stamps = @{ 'atf.evidence.runId' = $receipt.runId; 'atf.evidence.source' = $receipt.sourceCommit; test = ($receipt.selectors -join ',') }
+    $observed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $prefix = 'junit/' + $receipt.module.Replace('/', '-') + '/'
+    $invocations = @(foreach ($report in $files.path | Where-Object { $_.StartsWith('junit/', [StringComparison]::Ordinal) }) {
+        $original = Join-Path $directory $report
+        $row = Read-RentzSurefireResult -Path $original -Module $receipt.module -Plan $plan -ExpectedProperties $stamps -IncludeInvocations
+        if ($report -cne ($prefix + "TEST-$($row.name).xml") -or $row.failed -or $row.errors -or $row.skipped) {
+            throw "Focused Surefire report is outside its module or did not pass: $report."
+        }
+        Get-FocusedJvmInvocations $row $report $receipt.selectors $observed
+    })
+    if (!$invocations.Count -or !$receipt.invocations.Count -or $receipt.tests -ne $invocations.Count -or
+            $observed.Count -ne $receipt.selectors.Count -or
+            (Compare-Object $invocations $receipt.invocations -Property report, className, name, outcome -CaseSensitive)) {
+        throw 'The exact focused invocation population differs from the receipt.'
+    }
+    Write-Output $file
+    return
+}
+
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 $relative = [IO.Path]::GetRelativePath($root, $RunRoot)
 if (($relative -notmatch '^\.\.(?:[/\\]|$)' -and -not [IO.Path]::IsPathRooted($relative)) -or
@@ -21,11 +99,7 @@ if (($relative -notmatch '^\.\.(?:[/\\]|$)' -and -not [IO.Path]::IsPathRooted($r
 Assert-AtfPhysicalPath -Path $RunRoot
 
 $focused = $PSCmdlet.ParameterSetName -eq 'Focused'
-if ($focused -and (!$Selector.Count -or @($Selector | Where-Object {
-        $_ -cnotmatch '^[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*Test(?:#[A-Za-z_$][A-Za-z0-9_$]*)?$'
-    }).Count -or @($Selector | Sort-Object -Unique).Count -ne $Selector.Count)) {
-    throw 'Select distinct literal JVM classes or Class#method selectors.'
-}
+if ($focused) { Assert-FocusedSelectors $Selector }
 $revision = if ($SourceCommit) { $SourceCommit } else { 'HEAD' }
 $commit = git -C $root rev-parse --verify "$revision^{commit}"
 if ($LASTEXITCODE -or $commit -cnotmatch '^[a-f0-9]{40}$' -or ($SourceCommit -and $SourceCommit -cne $commit)) {
@@ -47,6 +121,7 @@ $testExit = $null
 $archiveHash = $null
 $status = 'FAIL'
 $rows = @()
+$invocations = [Collections.Generic.List[object]]::new()
 $failure = $null
 
 $env:RENTZ_DATA_ROOT = $data
@@ -103,6 +178,7 @@ try {
         $modules = @($Module)
     }
     $observed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $stamps = @{ 'atf.evidence.runId' = $runId; 'atf.evidence.source' = $commit; test = $selection }
     foreach ($owner in $modules) {
         $reports = Join-Path $stage "$owner/target/surefire-reports"
         foreach ($file in Get-ChildItem -LiteralPath $reports -File -Filter 'TEST-*.xml' -ErrorAction SilentlyContinue) {
@@ -110,24 +186,12 @@ try {
             $null = New-Item -ItemType Directory -Force -Path $destination
             Copy-Item -LiteralPath $file.FullName -Destination $destination
             $original = Join-Path $destination $file.Name
-            $row = Read-RentzSurefireResult -Path $original -Module $owner -Plan $plan
+            $row = Read-RentzSurefireResult -Path $original -Module $owner -Plan $plan -ExpectedProperties $stamps -IncludeInvocations:$focused
             $rows += $row
             if ($file.Name -cne ('TEST-' + $row.name + '.xml')) { throw 'Surefire filename and suite disagree.' }
-            [xml]$xml = Get-Content -Raw -LiteralPath $original
-            foreach ($stamp in @{ 'atf.evidence.runId'=$runId; 'atf.evidence.source'=$commit; 'test'=$selection }.GetEnumerator()) {
-                $values = @($xml.testsuite.properties.property | Where-Object name -CEQ $stamp.Key)
-                if ($values.Count -ne 1 -or $values[0].value -cne $stamp.Value) { throw "Surefire run stamp differs: $($stamp.Key)" }
-            }
             if ($focused) {
-                foreach ($case in $xml.testsuite.testcase) {
-                    $matched = @($Selector | Where-Object {
-                        $parts = $_ -split '#', 2
-                        $parts[0] -cin @($case.classname, ($case.classname -split '\.')[-1]) -and
-                            ($parts.Count -eq 1 -or $case.name -cmatch ('^' + [regex]::Escape($parts[1]) + '(?:\([^)]*\))?(?:\[\d+\])?$'))
-                    })
-                    if (!$matched.Count) { throw "Unexpected focused invocation: $($case.classname)#$($case.name)" }
-                    foreach ($match in $matched) { [void]$observed.Add($match) }
-                }
+                $report = [IO.Path]::GetRelativePath($evidence, $original).Replace('\', '/')
+                foreach ($case in Get-FocusedJvmInvocations $row $report $Selector $observed) { $invocations.Add($case) }
             }
         }
     }
@@ -145,19 +209,15 @@ try {
     $failure = $_.Exception.Message
 } finally {
     $env:RENTZ_DATA_ROOT = $savedData
-    $files = @(Get-ChildItem -LiteralPath $evidence -File -Recurse | Sort-Object FullName | ForEach-Object {
-        [ordered]@{
-            path = [IO.Path]::GetRelativePath($evidence, $_.FullName).Replace('\', '/')
-            bytes = $_.Length
-            sha256 = (Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()
-        }
-    })
-    [ordered]@{
-        schemaVersion=1; kind='jvm-selection'; status=$status; runId=$runId; sourceCommit=$commit; sourceTree=$tree
+    $scope = if ($focused) { 'focused' } else { 'quick' }
+    $receipt = [ordered]@{
+        schemaVersion=1; kind='jvm-selection'; scope=$scope; status=$status; runId=$runId; sourceCommit=$commit; sourceTree=$tree
         sourceArchiveSha256=$archiveHash; launcherSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()
         module=$Module; selectors=@($Selector); mavenExitCode=$testExit; error=$failure
-        tests=[int](($rows | Measure-Object -Property tests -Sum).Sum); files=$files
-    } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8NoBOM
+        tests=[int](($rows | Measure-Object -Property tests -Sum).Sum); files=@(Get-JvmEvidenceInventory $evidence)
+    }
+    if ($focused) { $receipt.invocations = $invocations.ToArray() }
+    $receipt | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8NoBOM
 }
 if ($failure) { throw $failure }
 Write-Output (Join-Path $evidence 'result.json')
