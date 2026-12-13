@@ -1,9 +1,10 @@
-package ro.rentzlab.core;
+package ro.rentzlab.core.schedule;
 
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Set;
+import ro.rentzlab.core.Contract;
 
 /** Every seat receives the same nonempty portfolio for the lifetime of a match. */
 public record MatchSchedule(Set<Contract> contracts) {

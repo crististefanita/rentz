@@ -3,14 +3,14 @@
   "base": "450eab5553f66fe1921b6dcbb9a02c6cac7b6824",
   "controls": [
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java",
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java",
       "owner": "Rentz engine test governance",
       "reason": "Verify a configured contract portfolio at the engine and public replay boundaries.",
       "criterion": "Every seat chooses exactly the enabled contracts at three through six seats. The match ends at the planned hand count and replay rejects a disabled historical contract.",
       "proof": "MatchScheduleUnitTest and original focused and Quick XML, Maven log and receipts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "de2b633d44dba0c2961395541759a22c05f75b2398e7e6c87b6add30ec3c51ea"
+      "sha256": "c24780ceb5d2b30c891a410ad50f492433025d95c6e87fd5010be87005c91ecb"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java",

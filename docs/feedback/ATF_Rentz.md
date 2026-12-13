@@ -21,7 +21,7 @@
 | Public continuation | The engine restores the portfolio and confirmed totals. A ledger that uses an excluded contract is refused. |
 | Current format | Android and Web setup and journals use the standard portfolio of eight contracts. |
 
-[Engine API](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/MatchSchedule.java) · [Portfolio tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java)
+[Engine API](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Portfolio tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
 
 ### Admitting a scoring variant
 

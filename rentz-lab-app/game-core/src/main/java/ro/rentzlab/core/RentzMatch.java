@@ -1,5 +1,6 @@
 package ro.rentzlab.core;
 
+import ro.rentzlab.core.schedule.MatchSchedule;
 import ro.rentzlab.core.sequence.SequenceOpening;
 import java.util.ArrayList;
 import java.util.Collections;

@@ -9,9 +9,9 @@ import java.util.Objects;
 import java.util.Set;
 import ro.rentzlab.core.Card;
 import ro.rentzlab.core.Contract;
-import ro.rentzlab.core.MatchSchedule;
 import ro.rentzlab.core.RentzMatch.HandResult;
 import ro.rentzlab.core.ScoreProfile;
+import ro.rentzlab.core.schedule.MatchSchedule;
 
 /** Validates only the public ledger; no hidden hand, actual seed or AI policy is accepted. */
 public record PublicProgress(int firstChooser, List<Integer> totals, List<Set<Contract>> remaining,

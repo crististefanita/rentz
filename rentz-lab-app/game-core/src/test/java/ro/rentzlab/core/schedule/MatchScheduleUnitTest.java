@@ -1,4 +1,4 @@
-package ro.rentzlab.core;
+package ro.rentzlab.core.schedule;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -7,6 +7,11 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import ro.rentzlab.ai.FullMatchRollout;
+import ro.rentzlab.core.Card;
+import ro.rentzlab.core.Contract;
+import ro.rentzlab.core.OpeningDeal;
+import ro.rentzlab.core.RentzMatch;
+import ro.rentzlab.core.ScoreProfile;
 import ro.rentzlab.core.progress.PublicProgress;
 import ro.rentzlab.core.sequence.SequenceOpening;
 import ro.rentzlab.testing.RentzUnitLayer;
