@@ -19,7 +19,7 @@
 | Continuare publică | Motorul reia portofoliul și totalurile confirmate. Un jurnal cu un joc care lipsește din selecție se refuză. |
 | Formatul curent | Configurările și jurnalele Android și Web pornesc cu portofoliul standard de opt jocuri. |
 
-[API-ul motorului](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/MatchSchedule.java) · [Testele portofoliului](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java)
+[API-ul motorului](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Testele portofoliului](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
 
 ### Admiterea unei variante de punctaj
 
