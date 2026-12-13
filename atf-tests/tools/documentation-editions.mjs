@@ -7,6 +7,17 @@ import { isDeepStrictEqual } from 'node:util';
 // Adapted from the Whist documentation-editions check. Rentz keeps its release
 // snapshots, feedback and imported library guides under their existing owners.
 const reviewFile = 'config/documentation-editions.json';
+const executionIndex = 'docs/testing/execution/README.md';
+const executionRoutes = [
+  'docs/rentz/verification/ATF_TestMatrix.md#module-level-matrix',
+  'docs/rentz/verification/ATF_TestingGuide.md#focused-selection-receipt',
+  'docs/rentz/verification/ATF_ExecutableTests.md',
+  'docs/rentz/adapters/ATF_Android.md',
+  'atf-ui-browser/README.md#compilare-și-verificări-locale',
+  'docs/rentz/verification/ATF_Qualification.md#quick-jvm-impact',
+  'docs/rentz/verification/ATF_Qualification.md#colecții-și-populații',
+  'docs/rentz/verification/ATF_Qualification.md#recovering-qualification'
+];
 const fence = /^ {0,3}(~{3,}|\x60{3,})([\w+-]*)\s*$/;
 const link = /!?\[(?:[^[\]]|\[[^[\]]*\])*\]\(\s*((?:[^()\s]|\([^()]*\))+)(?:\s+"[^"]*")?\s*\)/g;
 const localGitHub = /^https:\/\/github\.com\/crististefanita\/rentz\/(?:blob|tree)\/(?:main|main_RO)\//;
@@ -84,7 +95,7 @@ const sorted = set => [...set].sort();
 
 function contract(path, text) {
   const headings = [], snippets = [], diagrams = [];
-  const destinations = new Set();
+  const destinations = new Set(), anchors = new Set();
   let block;
 
   for (const line of normalized(text).split('\n')) {
@@ -104,12 +115,20 @@ function contract(path, text) {
       block = { marker: marker[1], type: marker[2].toLowerCase(), body: [] };
       continue;
     }
-    const heading = /^(#{1,6})\s+/.exec(line);
-    if (heading) headings.push(heading[1].length);
+    const heading = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (heading) {
+      headings.push(heading[1].length);
+      // The short orientation headings yield plain GitHub slugs.
+      if (/^[\p{L}\p{N}]+(?: +[\p{L}\p{N}]+)*$/u.test(heading[2])) {
+        anchors.add(heading[2].toLowerCase().replaceAll(/ +/g, '-'));
+      }
+    }
+    const explicitAnchor = /^ *<a id="([^"]+)"><\/a> *$/.exec(line);
+    if (explicitAnchor) anchors.add(explicitAnchor[1]);
     for (const [, destination] of line.matchAll(link)) destinations.add(targetOf(path, destination));
   }
   if (block) throw new Error('Unclosed fence in ' + path);
-  return { headings, snippets, diagrams, destinations: sorted(destinations) };
+  return { headings, snippets, diagrams, destinations: sorted(destinations), anchors };
 }
 
 function digest(files) {
@@ -121,11 +140,33 @@ function digest(files) {
   return hash.digest('hex');
 }
 
+function checkExecutionIndex(files, edition, anchor) {
+  const page = files.get(executionIndex);
+  const issue = (code, destination) => ({ code, path: executionIndex, edition, destination });
+  if (!page) return [issue('EXECUTION_INDEX', executionIndex)];
+
+  const { anchors, destinations } = contract(executionIndex, page);
+  const problems = [];
+  if (!anchors.has(anchor)) problems.push(issue('EXECUTION_ANCHOR', '#' + anchor));
+  for (const route of executionRoutes) {
+    if (!destinations.includes(route)) problems.push(issue('EXECUTION_ROUTE', route));
+  }
+  for (const destination of destinations.filter(value => !/^[a-z][a-z0-9+.-]*:/i.test(value))) {
+    const [path, fragment] = destination.split('#', 2);
+    const target = files.get(path);
+    if (!target || (fragment && !contract(path, target).anchors.has(fragment))) {
+      problems.push(issue('EXECUTION_TARGET', destination));
+    }
+  }
+  return problems;
+}
+
 export function inspectEditions(english, romanian) {
   const problems = [];
   const fields = {
     headings: 'OUTLINE', snippets: 'EXAMPLE', diagrams: 'DIAGRAM', destinations: 'LINK'
   };
+  problems.push(...checkExecutionIndex(english, 'EN', 'overview'), ...checkExecutionIndex(romanian, 'RO', 'pe-scurt'));
   if (!/^## At a glance\s*$/m.test(english.get('README.md') ?? '')
     || !/^## Pe scurt\s*$/m.test(romanian.get('README.md') ?? '')) {
     problems.push({ code: 'ORIENTATION', path: 'README.md' });

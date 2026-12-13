@@ -15,6 +15,7 @@
         "HandScoringUnitTest",
         "PublicProgressUnitTest",
         "FullMatchRolloutUnitTest",
+        "DecisionEvaluatorUnitTest",
         "LastTricksWinProofUnitTest",
         "ScoreSettlementTest",
         "RentzRuleComponentTest",

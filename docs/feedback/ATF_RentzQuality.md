@@ -28,6 +28,26 @@ Decizia mesei se poate verifica în JVM prin starea cadrului și acțiunea progr
 
 [Harta testelor executabile](../rentz/verification/ATF_ExecutableTests.md) verifică metodele și comenzile JVM pentru mutările mesei, punctaj, Automat și tranzițiile sesiunii.
 
+<a id="atlas-execution-index"></a>
+
+### Atlas execution index
+
+Atlas has one execution path across editions. The published index links directly to the owning guides. The edition check rejects a missing entry anchor, a missing route and a destination removed from both editions. [Execution index](../testing/execution/README.md#overview)
+
+<a id="public-replay-coverage"></a>
+
+### Public replay during a hand
+
+The unit cases replay the first trick and a forced Rentz pass in two fixed deals. They reject disagreement about the actor, legal cards or the settled points before evaluating a continuation. The existing component checks still exercise sampled worlds and sequence opening. [Unit cases](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java) · [Component checks](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionMomentsTest.java)
+
+| JaCoCo and JUnit | Before | With unit cases |
+| --- | ---: | ---: |
+| `DecisionEvaluator.restore` | 10/14 | 14/14 |
+| Engine branches | 1063/1181 | 1067/1181 |
+| Passing engine cases | 253 | 258 |
+
+The 55 compiled production classes matched by SHA-256.
+
 ## Distribuția APK
 
 | Prioritate | Lacună delimitată | Criteriu de închidere |

@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay and last-trick proof unit suites in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes both independent engine tests and keeps the existing selectors.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Maven and Gradle Quick XML for both unit suites.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include the replay, last-trick proof and DecisionEvaluator unit suites in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes the isolated public replay checks and keeps the existing selectors.",
+      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "2e6dac28eb5753792fbef74a06c3200ecb4f1771b6a225358ff1add2f136f095"
+      "sha256": "1f10f76b7edb6bb25bccbccdfe650cdf1932a4d50ff31368e50c40c3fa28e292"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz governance",
-      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher in the test-change baseline.",
-      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls and the engine evidence runner.",
+      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline.",
+      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner and the Atlas validator.",
       "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "354263e07d7accfb8330b3f7c3cb5570fc878ba331b24871497f9ef64626b2f1"
+      "sha256": "5d0ef240838db261f563be511599ba426e0d3dfd7f6fcfd7587491f40675edc1"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1359,6 +1359,36 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "760c23ba10020382a2bf05fcc9fea950c8aafc1d18c553175aeeb13987917e94"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java",
+      "owner": "Rentz engine test governance",
+      "reason": "Verify single-hand replay at its unit boundary.",
+      "criterion": "A known trick and a forced pass replay in order. A mismatch in turn, legal cards or deal points stops the continuation.",
+      "proof": "DecisionEvaluatorUnitTest original XML, three isolated refusal controls and paired JaCoCo XML.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "094f8fd62e6c0bc5fddae51b9b8cd0d5738d3328e47cf8b91bc218971db6d352"
+    },
+    {
+      "path": "atf-tests/tools/documentation-editions.mjs",
+      "owner": "Rentz documentation governance",
+      "reason": "Protect the stable Atlas execution route in both editions.",
+      "criterion": "Require both orientation anchors and verify direct local paths and fragments even when both editions make the same change.",
+      "proof": "Node edition comparator fixtures and an exact EN/RO check.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "9e023267de40933a13afc14bc4faa384c43e5c4d3a618de3ccd6f6a9256978eb"
+    },
+    {
+      "path": "atf-tests/tools/documentation-editions.test.mjs",
+      "owner": "Rentz documentation governance",
+      "reason": "Exercise both successful Atlas routes and verify missing and broken targets.",
+      "criterion": "Missing anchors, an omitted owner and an anchor inside a code block fail the Atlas check.",
+      "proof": "node --test atf-tests/tools/documentation-editions.test.mjs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "d0b9515f3fdad2ca3f012326c916c536f8032d6e2ae465dcfff21c6f586eec7a"
     }
   ]
 }

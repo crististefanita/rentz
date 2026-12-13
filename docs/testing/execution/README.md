@@ -6,6 +6,8 @@
 
 Choose the guide that owns your test, run or evidence. The [verification index](../../rentz/verification/README.md) covers the full set of Rentz guides.
 
+Use this page in Atlas at `#overview`. The edition check verifies this anchor and the destinations below.
+
 | What do I need to know? | Owning guide | What I get |
 |---|---|---|
 | Which test level and runner cover the change? | [Module × test level](../../rentz/verification/ATF_TestMatrix.md#module-level-matrix) | The runner and evidence expected for each layer. |
