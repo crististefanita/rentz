@@ -6,8 +6,31 @@
 |---|---|---|
 | P1 | Domeniul: catalogul păstrează magnitudini vizibile, dar asocierea cu „Classic”/„Traditional” și câmpurile rămase nu sunt confirmate. | Captură care identifică preset-ul și fiecare valoare, inclusiv recompensa Whist și sosirile etichetate pentru fiecare masă; comparații independente și dublare pe sub-joc. [Proveniența](../rentz/game/ATF_RuleSources.md) delimitează observația numerică. |
 | P1 | Domeniul: instrucțiunile APK declară pachetul, levatele fără atu, captura 10♣ și excluderea ultimei alegeri de la pe-nevăzute; frontierele rămase și execuția originală au calificare distinctă. | Confirmați primul alegător, închiderea pentru dame/carouri, actorii terminați și ultimul loc în secvențe. Nu redeschideți ca necunoscute regulile deja ancorate în resurse; păstrați diferența dintre declarație și verificare în execuție. [Primul alegător în motor](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
-| P2 | Domeniul: Totale plus și dezactivarea sub-jocurilor rămân neimplementate. | Programul derivă numărul mâinilor din selecția validată; fiecare loc consumă exact jocurile active. [Regulile de deschidere și reluare](../rentz/game/ATF_Rules.md#pregătirea-mesei) aparțin contractului de produs. |
 | P2 | AI. Alegerea Normal folosește reperul simplu, iar continuarea Hard presupune adversari tactici și distribuiri fezabile. | [Criteriile strategice](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) urmăresc calibrarea distribuirilor, alegerea sub-jocului, jocul cărții și admiterea codec-ului Android. |
+
+<a id="qualified-match-schedule"></a>
+
+## Programul configurabil al motorului
+
+| Intrare | Contract verificat |
+| --- | --- |
+| Portofoliu valid | Aceleași sub-jocuri se aleg o singură dată de fiecare loc. Un portofoliu gol se refuză. |
+| Meci cu 3–6 locuri | Numărul de mâini este numărul locurilor înmulțit cu numărul de jocuri active. Ultima alegere a fiecărui loc rămâne disponibilă doar la vedere. |
+| Continuare publică | Motorul reia portofoliul și totalurile confirmate. Un jurnal cu un joc care lipsește din selecție se refuză. |
+| Formatul curent | Configurările și jurnalele Android și Web pornesc cu portofoliul standard de opt jocuri. |
+
+[API-ul motorului](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/MatchSchedule.java) · [Testele portofoliului](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/MatchScheduleUnitTest.java)
+
+### Admiterea unei variante de punctaj
+
+| Caz de calificat | Dovada cerută pentru Totale plus |
+| --- | --- |
+| Identitatea și alegerea | Exemplu cu opțiunea activată și dezactivată, cu un identificator distinct în jurnal. |
+| Punctajul unei levate | O mostră de referință cu categoriile etichetate și valorile lor. Includeți un caz în care aceeași carte contribuie la două categorii. |
+| Închiderea și alegerea pe nevăzute | Comparați punctarea la vedere și pe nevăzute, ultima levată și fondul complet, după regula de închidere observată. |
+| Salvarea și reluarea | Confirmați identitatea variantei și totalurile după reluare. Păstrați compatibilitatea cu jurnalele celor opt jocuri standard. |
+
+Totale plus intră în portofoliul disponibil după calificarea punctajului și a regulii de închidere. Pentru expunerea portofoliilor în Android sau Web, adăugați selecția și identitatea ei în formatul jurnalului înaintea calificării pe dispozitiv. [Sursele regulilor](../rentz/game/ATF_RuleSources.md)
 
 ## Integrare și infrastructură
 

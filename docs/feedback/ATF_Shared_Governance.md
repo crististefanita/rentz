@@ -44,13 +44,15 @@ SHA-256 al recipisei externe de acceptanță nativă `d2af37ec6789f4e6d1e59dd156
 
 <a id="remaining-reuse-boundary"></a>
 
-## Limita reutilizabilă rămasă
+## Moștenirea tipizată calificată
 
-| Prioritate /100 | Maturitate /100 | Pas următor concret |
-|---:|---:|---|
-| 61 | 78 | Proiectați un API comun tipizat al moștenirii numai după ce poate păstra identitatea suprascrierilor generice, metodele implicite din interfețe, suitele imbricate, compoziția `@Inherited` și oracolul diferențial Jupiter existent. |
+| Strat | Responsabilitate |
+| --- | --- |
+| API Java | Rezolvă identitatea semnăturii, vizibilitatea și prioritatea claselor față de metodele implicite. |
+| Adaptor Rentz | Leagă parametrii generici și adnotările de inventarul sursei, inclusiv suitele imbricate. |
+| Oracol Jupiter | Compară verdictul real al descoperirii și adnotările pentru metode implicite, moștenire tranzitivă, vizibilitate și compoziție cu <code>@Inherited</code>. |
 
-Adaptorul actual al ierarhiei păstrează comportamentele. O potrivire simplificată a adnotărilor nu este un înlocuitor acceptabil. [Harta responsabilităților](../governance/Shared_Governance.md) înregistrează mecanismele deja comune și limita de compatibilitate rămasă.
+API-ul este folosit în inventarul Rentz. O mutare ulterioară într-o bibliotecă comună va trece prin același oracol de consum. [API Java](../../atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java) · [Cazuri Jupiter](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java)
 
 ## Comenzi pliate în biblioteca de guvernanță
 

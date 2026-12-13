@@ -14,6 +14,7 @@
 | --- | --- |
 | Aceeași sursă calificată leagă regresia, proba nativă, semnarea și verificarea instalării. | Recipisa calificării APK, ambele rapoarte Extent originale și checksum-ul candidatului. |
 | Ambele ramuri declară și leagă ZIP-ul de execuție al ediției. | Amprenta din catalog, verdictul ZIP din clonă curată și recipisa de închidere a publicării. |
+| Pilotul revizuiește dosarul semnat original al rulării private. | Recipisa reviziei și referințele către raportul de instalare, dovada semnăturii și XML-urile originale. |
 
 [Revizia Quick în RAG](../rentz/verification/ATF_Qualification.md#quick-engine-rag-review) descrie traseul pentru schimbările limitate la teste.
 
