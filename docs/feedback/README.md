@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Criteriile de acceptanță sunt în registrele responsabile. Indexul reunește lucrările rămase, în ordinea priorității. [Ghidurile Rentz](../rentz/README.md)
+Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează prioritățile rămase, iar unele rânduri cuprind mai multe criterii. [Ghidurile Rentz](../rentz/README.md)
 
 | Arie | Registru responsabil |
 | --- | --- |
@@ -11,7 +11,21 @@ Criteriile de acceptanță sunt în registrele responsabile. Indexul reunește l
 | Calitate și livrare | [Motor și verificare](ATF_RentzQuality.md) · [RAG și APK](ATF_Release_RAG.md) · [Analiza comparativă](ATF_Comparative_Review.md) |
 | Guvernanță comună | [Adopție și traduceri rămase](ATF_Shared_Governance.md) |
 
-## ToDo-uri active: prioritate /100
+<a id="verified-progress"></a>
+
+## Progres verificat
+
+| Criteriu închis | Dovada originală | Efect asupra tabelului de priorități |
+| --- | --- | --- |
+| Reluarea offline a acceptanței native | Lansatorul refolosește regresia și buildul UI fixate. [Controalele reluării](ATF_Release_RAG.md#android-native-resume) · [Implementarea calificată](https://github.com/crististefanita/rentz/commit/bdaf101138ee891fd4892ec03c4d834e40eebab2) | **16 → 15.** S-a închis rândul pentru implementarea offline. Proba pe dispozitiv rămâne în calificarea primului APK privat. |
+| Verificarea registrului lansatoarelor în Quick | Rularea găzduită a verificat registrul și ambele ediții păstrate. [Criteriul și recipisa registrului](ATF_Release_RAG.md#apk-launcher-preflight) | **15 → 15.** Criteriul s-a închis în registrul de livrare. |
+| Reutilizarea perechilor Maven JAR/POM verificate | Quick găzduit a instalat șase perechi în cache nou. Probele locale au verificat șase reutilizări în cache pregătit și o singură reinstalare după alterare. [Criteriul și recipisele cache-ului](ATF_Release_RAG.md#offline-library-bootstrap) | **15 → 15.** Criteriul s-a închis în registrul de livrare. |
+
+La închidere, consemnați criteriul acceptat și dovada originală. Actualizați tabelul când se schimbă ce mai rămâne de făcut într-un rând.
+
+<a id="todo-uri-active-prioritate-100"></a>
+
+## Priorități deschise și criterii rămase
 
 Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
 
