@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
     [Parameter(Mandatory)][ValidatePattern('^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')][string]$Version,
-    [Parameter(Mandatory)][string]$RunRoot
+    [Parameter(Mandatory)][string]$RunRoot,
+    [string]$ResumeNativeFrom
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,11 +14,25 @@ $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 Assert-AtfArtifactPath -Path $RunRoot -ProjectRoot $project
 if (Test-Path -LiteralPath $RunRoot) { throw 'Use a fresh APK qualification directory.' }
 
+$producerRun = $RunRoot
+$resume = $null
+$originals = @{}
+if ($ResumeNativeFrom) {
+    $producerRun = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($ResumeNativeFrom))
+    Assert-AtfArtifactPath -Path $producerRun -ProjectRoot $project
+    $separator = [IO.Path]::DirectorySeparatorChar
+    if ($RunRoot.Equals($producerRun, [StringComparison]::OrdinalIgnoreCase) -or
+        $RunRoot.StartsWith($producerRun + $separator, [StringComparison]::OrdinalIgnoreCase) -or
+        $producerRun.StartsWith([IO.Path]::TrimEndingDirectorySeparator($RunRoot) + $separator, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Use a fresh qualification directory outside the interrupted attempt.'
+    }
+}
+
 $evidence = Join-Path $RunRoot 'evidence'
 $candidate = Join-Path $RunRoot 'candidate'
 $null = New-Item -ItemType Directory -Path $evidence
-$regression = Join-Path $RunRoot 'regression'
-$ui = Join-Path $RunRoot 'ui-build'
+$regression = Join-Path $producerRun 'regression'
+$ui = Join-Path $producerRun 'ui-build'
 $native = Join-Path $RunRoot 'native'
 $build = Join-Path $RunRoot 'signed-build'
 $rag = Join-Path $RunRoot 'rag'
@@ -47,27 +62,101 @@ function Start-QualificationStage([string]$Name) {
     })
 }
 
-function Read-RunJson([string]$RelativePath) {
-    $file = Join-Path $RunRoot $RelativePath
+function Read-RunJson([string]$RelativePath, [string]$Root = $RunRoot) {
+    $file = Join-Path $Root $RelativePath
     Assert-AtfPhysicalPath -Path $file
     Get-Content -Raw -LiteralPath $file | ConvertFrom-Json
 }
 
-function Save-Original([string]$RelativePath) {
-    $source = Join-Path $RunRoot $RelativePath
+function Save-Original([string]$RelativePath, [string]$Root = $RunRoot, [string]$Target = $RelativePath) {
+    $source = Join-Path $Root $RelativePath
     Assert-AtfPhysicalPath -Path $source
-    $destination = Join-Path $evidence $RelativePath
+    $before = Get-Item -LiteralPath $source
+    $hash = (Get-FileHash -LiteralPath $source).Hash.ToLowerInvariant()
+    if ($Root -ceq $producerRun -and $ResumeNativeFrom -and $RelativePath -cne 'evidence/result.json') {
+        $entry = $originals[$RelativePath]
+        if (!$entry -or $entry.path -cne $RelativePath -or $entry.bytes -ne $before.Length -or $entry.sha256 -cne $hash) {
+            throw "Original qualification evidence differs at $RelativePath."
+        }
+        $originals.Remove($RelativePath)
+    }
+    $destination = Join-Path $evidence $Target
     $null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination)
     Copy-Item -LiteralPath $source -Destination $destination
-    if ((Get-FileHash -LiteralPath $source).Hash -cne (Get-FileHash -LiteralPath $destination).Hash) {
+    if ($hash -ine (Get-FileHash -LiteralPath $destination).Hash) {
         throw "Evidence changed while copying $RelativePath."
     }
 }
 
-function Save-XmlPopulation([string]$RelativePath) {
-    $paths = @(Get-ChildItem -LiteralPath (Join-Path $RunRoot $RelativePath) -File -Filter 'TEST-*.xml')
-    if (!$paths.Count) { throw "Original XML population is empty at $RelativePath." }
-    foreach ($path in $paths) { Save-Original "$RelativePath/$($path.Name)" }
+function Save-QualifiedRegression {
+    $component = Read-RunJson 'regression/result.json' $producerRun
+    if ($component.status -cne 'PASS' -or $component.sourceCommit -cne $SourceCommit -or
+            $component.collection.name -cne 'regression' -or $component.componentExtentQualified -isnot [bool] -or
+            !$component.componentExtentQualified) {
+        throw 'The source-bound full regression did not qualify.'
+    }
+    foreach ($path in @('result.json', 'maven.log', 'source-identity.json', 'component-suite-extent.html',
+            'android-jvm/result.json', 'android-jvm/gradle.log', 'android-jvm/gradle-test-evidence.json')) {
+        Save-Original "regression/$path" $producerRun
+    }
+    foreach ($module in @('atf-tests', 'rentz-lab-app-game-core', 'android-jvm')) {
+        $relative = "regression/$module"
+        $paths = @(Get-ChildItem -LiteralPath (Join-Path $producerRun $relative) -File -Filter 'TEST-*.xml')
+        if (!$paths.Count) { throw "Original XML population is empty at $relative." }
+        foreach ($path in $paths) { Save-Original "$relative/$($path.Name)" $producerRun }
+    }
+    return $component
+}
+
+function Save-QualifiedUiBuild {
+    $receipt = Read-RunJson 'ui-build/ui-sanity-build-qualification.json' $producerRun
+    if ($receipt.status -cne 'PASS' -or $receipt.sourceCommit -cne $SourceCommit -or $receipt.versionName -cne $Version) {
+        throw 'The isolated UI APK does not identify the staged candidate.'
+    }
+    Save-Original 'ui-build/ui-sanity-build-qualification.json' $producerRun
+    Save-Original 'ui-build/build.log' $producerRun
+    if ($ResumeNativeFrom) {
+        $apk = Join-Path $ui 'rentz-lab-ui-sanity.apk'
+        Assert-AtfPhysicalPath -Path $apk
+        if ($receipt.componentRun -ine $regression -or $receipt.apk -ine $apk -or
+            $receipt.applicationId -cne 'ro.rentzlab.app.uisanity' -or $receipt.newAuditedCases -lt 1 -or
+            (Get-FileHash -LiteralPath $apk).Hash -ine $receipt.apkSha256) {
+            throw 'The original UI APK or its regression binding differs from the qualification receipt.'
+        }
+    }
+}
+
+function Read-NativeResume {
+    $relative = 'native-resume/original-qualification.json'
+    Save-Original 'evidence/result.json' $producerRun $relative
+    $path = Join-Path $evidence $relative
+    $prior = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+    $names = $prior.stages.stage -join ','
+    $expected = if ($names -ceq 'identity,android-preflight,regression,ui-build,native') {
+        'PASS,PASS,PASS,PASS,FAIL'
+    } elseif ($names -ceq 'identity,regression,ui-build,native') {
+        'PASS,PASS,PASS,FAIL'
+    } else { '' }
+    if ($prior.schemaVersion -ne 1 -or $prior.kind -cne 'apk-qualification' -or
+        $prior.status -cne 'BLOCKED' -or $prior.stage -cne 'native' -or
+        $prior.sourceCommit -cne $SourceCommit -or $prior.version -cne $Version -or
+        !$expected -or ($prior.stages.status -join ',') -cne $expected) {
+        throw 'Resume requires a terminal native failure after passing regression and UI build on the same candidate.'
+    }
+    if ((Test-Path -LiteralPath (Join-Path $producerRun 'native')) -or
+        @($prior.files | Where-Object { $_.path -clike 'native/*' }).Count) {
+        throw 'The original attempt contains native output. Review Android restoration before a fresh qualification.'
+    }
+    foreach ($entry in $prior.files) {
+        if ($entry.path -cnotmatch '^(regression|ui-build)/') { continue }
+        if ($originals.ContainsKey($entry.path)) { throw "Original qualification lists $($entry.path) more than once." }
+        $originals.Add($entry.path, $entry)
+    }
+    return [ordered]@{
+        originalRun = $producerRun
+        receipt = $relative
+        receiptSha256 = (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant()
+    }
 }
 
 try {
@@ -80,37 +169,28 @@ try {
         throw 'The requested version must be the staged candidate in release/index.json.'
     }
 
+    if ($ResumeNativeFrom) {
+        Start-QualificationStage 'native-resume-inputs'
+        $resume = Read-NativeResume
+        $component = Save-QualifiedRegression
+        Save-QualifiedUiBuild
+        if ($originals.Count) { throw 'Some original regression or UI build evidence is missing.' }
+    }
+
     Start-QualificationStage 'android-preflight'
     Import-Module (Join-Path $PSScriptRoot 'RentzAndroidPreflight.psm1') -Force
     Invoke-RentzAndroidPreflight -RunRoot (Join-Path $RunRoot 'android-preflight') | Out-Null
     foreach ($path in $preflightEvidence) { Save-Original $path }
 
-    Start-QualificationStage 'regression'
-    & (Join-Path $PSScriptRoot 'run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
-    $component = Read-RunJson 'regression/result.json'
-    if ($component.status -cne 'PASS' -or $component.sourceCommit -cne $SourceCommit -or
-            $component.collection.name -cne 'regression' -or $component.componentExtentQualified -isnot [bool] -or
-            !$component.componentExtentQualified) {
-        throw 'The source-bound full regression did not qualify.'
-    }
-    foreach ($name in @('result.json', 'maven.log', 'source-identity.json', 'component-suite-extent.html')) {
-        Save-Original "regression/$name"
-    }
-    Save-Original 'regression/android-jvm/result.json'
-    Save-Original 'regression/android-jvm/gradle.log'
-    Save-Original 'regression/android-jvm/gradle-test-evidence.json'
-    foreach ($module in @('atf-tests', 'rentz-lab-app-game-core', 'android-jvm')) {
-        Save-XmlPopulation "regression/$module"
-    }
+    if (!$ResumeNativeFrom) {
+        Start-QualificationStage 'regression'
+        & (Join-Path $PSScriptRoot 'run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
+        $component = Save-QualifiedRegression
 
-    Start-QualificationStage 'ui-build'
-    & (Join-Path $PSScriptRoot 'build-rentz-android.ps1') -UiSanityOnly -ComponentRun $regression -RunRoot $ui | Out-Null
-    $uiReceipt = Read-RunJson 'ui-build/ui-sanity-build-qualification.json'
-    if ($uiReceipt.status -cne 'PASS' -or $uiReceipt.sourceCommit -cne $SourceCommit -or $uiReceipt.versionName -cne $Version) {
-        throw 'The isolated UI APK does not identify the staged candidate.'
+        Start-QualificationStage 'ui-build'
+        & (Join-Path $PSScriptRoot 'build-rentz-android.ps1') -UiSanityOnly -ComponentRun $regression -RunRoot $ui | Out-Null
+        Save-QualifiedUiBuild
     }
-    Save-Original 'ui-build/ui-sanity-build-qualification.json'
-    Save-Original 'ui-build/build.log'
 
     Start-QualificationStage 'native'
     $uiQualification = Join-Path $ui 'ui-sanity-build-qualification.json'
@@ -158,7 +238,7 @@ try {
     foreach ($name in @('result.json', 'apksigner.log', 'home.png', 'setup.png')) { Save-Original "smoke/$name" }
 
     Start-QualificationStage 'export'
-    $android = Read-RunJson 'regression/android-jvm/result.json'
+    $android = Read-RunJson 'regression/android-jvm/result.json' $producerRun
     $archiveInputs = @{
         Evidence = $evidence; Version = $Version; SourceCommit = $SourceCommit
         MavenTests = ($component.results | Measure-Object -Property tests -Sum).Sum
@@ -208,7 +288,7 @@ try {
         schemaVersion = 1; kind = 'apk-qualification'; sourceCommit = $SourceCommit; version = $Version
         status = $(if ($ready) { 'READY_FOR_MAIN_PROMOTION_REVIEW' } else { 'BLOCKED' })
         stage = $stages[$stages.Count - 1].stage; failure = $failure; apkSha256 = $apkSha256
-        elapsedMs = $clock.ElapsedMilliseconds; stages = $stages; executionArchive = $executionArchive; files = $files
+        elapsedMs = $clock.ElapsedMilliseconds; stages = $stages; executionArchive = $executionArchive; resume = $resume; files = $files
     } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidence 'result.json') -Encoding utf8NoBOM
 }
 Write-Output (Join-Path $evidence 'result.json')

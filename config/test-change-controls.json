@@ -1214,11 +1214,11 @@
       "path": "scripts/run-rentz-apk-qualification.ps1",
       "owner": "Rentz APK qualification",
       "reason": "Retain the original execution ZIP and measure each qualification stage. Stop on a blocked Android route before regression and retain the original preflight evidence.",
-      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations.",
+      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
       "proof": "Qualification success and failure controls, execution inventory and original 0.36.5 JUnit XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "5a0918d4c09b9f5e66b2fe1d3775c464dbe62ee9896383c54c908b16688336b8"
+      "sha256": "b046ff69bacf3bb0b33d01a08a4e0b44ec09023bc50bd078ae2221b52bf3f9aa"
     },
     {
       "path": "scripts/run-rentz-engine-evidence.ps1",
@@ -1464,21 +1464,21 @@
       "path": "atf-tests/src/test/resources/android-reservation.ps1",
       "owner": "Rentz Android release evidence",
       "reason": "Exercise offline route and qualification entry point controls.",
-      "criterion": "Busy, offline, reset and displaced reservations block safely. The real launcher stops before regression and retains the original blocked receipt.",
+      "criterion": "Busy, offline, reset and displaced reservations block safely. The real launcher stops before regression and retains the original blocked receipt. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
       "proof": "AndroidReservationComponentTest original XML and blocked qualification receipt.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "45ac9e12db9f506f326f4f01a86bf0ff74e9556ddde874535f375fd7f17a43d1"
+      "sha256": "350a23152658e1ae4a446a467e24989c7cfeb2975b521d18f5c535ac032d4d02"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java",
       "owner": "Rentz Android release evidence",
       "reason": "Admit the six preflight cases into component governance.",
-      "criterion": "Keep every existing reservation and restoration case and assert the dedicated offline preflight cases independently.",
-      "proof": "Twenty AndroidReservationComponentTest entries in original JUnit XML.",
+      "criterion": "Keep every existing reservation and restoration case and assert the dedicated offline preflight cases independently. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
+      "proof": "Twenty-four AndroidReservationComponentTest entries in original JUnit XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "4690d06a303d5fdbf4e05f5862dce35fed53d1c73f0c40d0ab4388aa2fedccc1"
+      "sha256": "8958196741a9b5183d30ff529ef9c5d0058610418903ca8698e35594b96406ff"
     }
   ]
 }

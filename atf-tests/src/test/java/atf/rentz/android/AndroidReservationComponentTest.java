@@ -38,7 +38,9 @@ class AndroidReservationComponentTest {
             "lost-uninstall-response-is-recoverable","phase-cannot-move-backwards","empty-regular-file-roundtrip",
             "preflight-provisions-and-releases","preflight-preserves-foreign-lease",
             "preflight-blocks-offline-and-releases","preflight-blocks-reset-and-releases",
-            "preflight-refuses-lost-ownership","release-preflight-blocks-before-regression"})
+            "preflight-refuses-lost-ownership","release-preflight-blocks-before-regression",
+            "native-resume-reuses-pinned-receipts","native-resume-rejects-foreign-candidate",
+            "native-resume-rejects-changed-or-incomplete-inputs","native-resume-refuses-existing-device-attempt"})
     void preservationAndOwnershipContract(String name) {
         var matches = new java.util.ArrayList<JsonNode>(); results.forEach(row -> { if (row.path("name").asText().equals(name)) matches.add(row); });
         assertEquals(1, matches.size(), "Exactly one executed scenario: " + name);

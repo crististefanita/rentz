@@ -223,4 +223,152 @@ Case 'release-preflight-blocks-before-regression' {
  Check ($receipt.files.Count -eq 1 -and $receipt.files[0].path -ceq 'android-preflight/result.json' -and
   $copy -ceq $original -and $receipt.files[0].sha256 -ceq $original.ToLowerInvariant()) 'The launcher evidence differs from the original preflight receipt'
 }
+
+function New-NativeResumeFixture([string]$Name) {
+ $source = Join-Path $Output "$Name-source"
+ $scripts = Join-Path $source 'scripts'
+ $tool = Join-Path $source 'atf-tests/tools'
+ $null = New-Item -ItemType Directory -Path $scripts,$tool,(Join-Path $source 'release')
+ Copy-Item -LiteralPath "$Project/scripts/run-rentz-apk-qualification.ps1" -Destination $scripts
+ $commit = 'b' * 40
+ $version = '0.1.1'
+ @{currentVersion='0.1.0';candidate=@{version=$version;versionCode=2}} |
+  ConvertTo-Json | Set-Content -LiteralPath "$source/release/index.json"
+ @(
+  'function Assert-AtfArtifactPath { param($Path, $ProjectRoot) }'
+  'function Assert-AtfPhysicalPath { param($Path) }'
+  "function Get-AtfReleaseSourceCommit { param(" + '$SourceRoot, $ProjectRoot' + ") '$commit' }"
+ ) | Set-Content -LiteralPath "$scripts/InfrastructureWorkspaces.psm1"
+ '# Export occurs only after signing.' | Set-Content -LiteralPath "$scripts/RentzExecutionArchive.psm1"
+ @'
+function Invoke-RentzAndroidPreflight {
+ param($RunRoot)
+ $null = New-Item -ItemType Directory -Path $RunRoot
+ '{"status":"PASS"}' | Set-Content -LiteralPath "$RunRoot/result.json"
+ foreach ($name in 'lease.json','device-state.txt','device-state.stderr.txt') {
+  'fixture' | Set-Content -LiteralPath "$RunRoot/$name"
+ }
+}
+Export-ModuleMember -Function Invoke-RentzAndroidPreflight
+'@ | Set-Content -LiteralPath "$scripts/RentzAndroidPreflight.psm1"
+ @'
+param($Collection,$SourceRoot,$RunRoot)
+if ((Split-Path -Leaf (Split-Path -Parent $RunRoot)) -cne 'interrupted') { throw 'Regression was rerun.' }
+$null = New-Item -ItemType Directory -Path $RunRoot
+@{status='PASS';sourceCommit=('b'*40);collection=@{name='regression'};componentExtentQualified=$true} |
+ ConvertTo-Json | Set-Content -LiteralPath "$RunRoot/result.json"
+foreach ($path in 'maven.log','source-identity.json','component-suite-extent.html') {
+ 'original fixture' | Set-Content -LiteralPath "$RunRoot/$path"
+}
+foreach ($module in 'atf-tests','rentz-lab-app-game-core','android-jvm') {
+ $null = New-Item -ItemType Directory -Path "$RunRoot/$module"
+ '<testsuite tests="1"/>' | Set-Content -LiteralPath "$RunRoot/$module/TEST-Original.xml"
+}
+foreach ($path in 'result.json','gradle.log','gradle-test-evidence.json') {
+ 'original fixture' | Set-Content -LiteralPath "$RunRoot/android-jvm/$path"
+}
+'@ | Set-Content -LiteralPath "$scripts/run-rentz-components.ps1"
+ @'
+param([switch]$UiSanityOnly,$Configuration,$ComponentRun,$UiBuildRun,$NativeUiRun,$RunRoot)
+if ($Configuration -ceq 'Release') {
+ if (!(Test-Path -LiteralPath "$NativeUiRun/result.json")) { throw 'Signing was reached before the native result.' }
+ throw 'Resumed native attempt reached the signing boundary.'
+}
+if ((Split-Path -Leaf (Split-Path -Parent $RunRoot)) -cne 'interrupted') { throw 'UI build was rerun.' }
+$null = New-Item -ItemType Directory -Path $RunRoot
+$apk = Join-Path $RunRoot 'rentz-lab-ui-sanity.apk'
+'original isolated APK' | Set-Content -LiteralPath $apk
+@{
+ status='PASS';sourceCommit=('b'*40);versionName='0.1.1';componentRun=$ComponentRun
+ applicationId='ro.rentzlab.app.uisanity';newAuditedCases=1;apk=$apk
+ apkSha256=(Get-FileHash -LiteralPath $apk).Hash
+} | ConvertTo-Json | Set-Content -LiteralPath "$RunRoot/ui-sanity-build-qualification.json"
+'original UI build log' | Set-Content -LiteralPath "$RunRoot/build.log"
+'@ | Set-Content -LiteralPath "$scripts/build-rentz-android.ps1"
+ @'
+param($BuildQualification,$ComponentRun,[switch]$ConsecutiveSubgames,[switch]$CompactConsecutive,$RunRoot)
+if ((Split-Path -Leaf (Split-Path -Parent $RunRoot)) -ceq 'interrupted') { throw 'Interrupted before device operations.' }
+if ($ComponentRun -notlike '*interrupted*regression' -or
+    $BuildQualification -notlike '*interrupted*ui-build*ui-sanity-build-qualification.json' -or
+    !$ConsecutiveSubgames -or !$CompactConsecutive) { throw 'Resumption changed the qualified inputs or native selector.' }
+$null = New-Item -ItemType Directory -Path $RunRoot
+'{"status":"PASS","simulated":true}' | Set-Content -LiteralPath "$RunRoot/result.json"
+'<html>Native fixture</html>' | Set-Content -LiteralPath "$RunRoot/android-extent.html"
+'@ | Set-Content -LiteralPath "$tool/run-shared-ui-sanity.ps1"
+ $base = Join-Path $Output $Name
+ $prior = Join-Path $base 'interrupted'
+ $run = Join-Path $base 'resumed'
+ $null = New-Item -ItemType Directory -Path $base
+ $launcher = Join-Path $scripts 'run-rentz-apk-qualification.ps1'
+ try { & $launcher -RunRoot $prior -SourceCommit $commit -Version $version }
+ catch { Check ($_.Exception.Message -ceq 'Interrupted before device operations.') $_.Exception.Message }
+ $receipt = Get-Content -Raw -LiteralPath "$prior/evidence/result.json" | ConvertFrom-Json
+ Check ($receipt.status -ceq 'BLOCKED' -and $receipt.stage -ceq 'native') 'Fixture never reached the interrupted stage'
+ return @{launcher=$launcher;prior=$prior;run=$run;commit=$commit;version=$version}
+}
+
+function Invoke-NativeResumeFixture($Fixture) {
+ try {
+  & $Fixture.launcher -RunRoot $Fixture.run -ResumeNativeFrom $Fixture.prior -SourceCommit $Fixture.commit -Version $Fixture.version
+ } catch { return $_.Exception.Message }
+ throw 'The fixture unexpectedly completed qualification'
+}
+
+Case 'native-resume-reuses-pinned-receipts' {
+ $c = New-NativeResumeFixture 'resume-positive'
+ $oldReceipt = Join-Path $c.prior 'evidence/result.json'
+ $prior = Get-Content -Raw -LiteralPath $oldReceipt | ConvertFrom-Json
+ $before = (Get-FileHash -LiteralPath $oldReceipt).Hash
+ $failure = Invoke-NativeResumeFixture $c
+ Check ($failure -ceq 'Resumed native attempt reached the signing boundary.') $failure
+ $receipt = Get-Content -Raw -LiteralPath "$($c.run)/evidence/result.json" | ConvertFrom-Json
+ Check (($receipt.stages.stage -join ',') -ceq 'identity,native-resume-inputs,android-preflight,native,prebuild-and-sign' -and
+  ($receipt.stages.status -join ',') -ceq 'PASS,PASS,PASS,PASS,FAIL') 'The resumed stages differ or reran upstream work'
+ Check ($receipt.resume.originalRun -ceq $c.prior -and $receipt.resume.receiptSha256 -ceq $before.ToLowerInvariant() -and
+  (Get-FileHash -LiteralPath $oldReceipt).Hash -ceq $before -and !(Test-Path -LiteralPath "$($c.prior)/native")) 'The interrupted attempt was changed'
+ foreach ($entry in $prior.files | Where-Object path -Match '^(regression|ui-build)/') {
+  $copy = @($receipt.files | Where-Object path -CEQ $entry.path)
+  Check ($copy.Count -eq 1 -and $copy[0].sha256 -ceq $entry.sha256) "Missing or changed original $($entry.path)"
+ }
+ Check (Test-Path -LiteralPath "$($c.run)/evidence/native/android-extent.html") 'The fresh native attempt left no Extent'
+}
+
+Case 'native-resume-rejects-foreign-candidate' {
+ $c = New-NativeResumeFixture 'resume-foreign'
+ $p = Join-Path $c.prior 'evidence/result.json'
+ $receipt = Get-Content -Raw -LiteralPath $p | ConvertFrom-Json
+ $receipt.sourceCommit = 'c' * 40
+ $receipt | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $p
+ $failure = Invoke-NativeResumeFixture $c
+ Check ($failure -like '*same candidate*' -and !(Test-Path -LiteralPath "$($c.run)/android-preflight")) $failure
+}
+
+Case 'native-resume-rejects-changed-or-incomplete-inputs' {
+ foreach ($inputName in 'xml','apk','missing-xml') {
+  $c = New-NativeResumeFixture "resume-$inputName"
+  switch ($inputName) {
+   'xml' { 'altered' | Set-Content -LiteralPath "$($c.prior)/regression/atf-tests/TEST-Original.xml" }
+   'apk' { 'altered' | Set-Content -LiteralPath "$($c.prior)/ui-build/rentz-lab-ui-sanity.apk" }
+   'missing-xml' {
+    Move-Item -LiteralPath "$($c.prior)/regression/atf-tests/TEST-Original.xml" -Destination "$($c.prior)/retained-removed.xml"
+   }
+  }
+  $failure = Invoke-NativeResumeFixture $c
+  $expected = switch ($inputName) {
+   'xml' { '*evidence differs*' }
+   'apk' { '*APK or its regression binding differs*' }
+   'missing-xml' { '*population is empty*' }
+  }
+  Check ($failure -like $expected -and !(Test-Path -LiteralPath "$($c.run)/android-preflight")) "$inputName - $failure"
+ }
+}
+
+Case 'native-resume-refuses-existing-device-attempt' {
+ $c = New-NativeResumeFixture 'resume-already-started'
+ $null = New-Item -ItemType Directory -Path "$($c.prior)/native"
+ 'original partial native evidence' | Set-Content -LiteralPath "$($c.prior)/native/partial.txt"
+ $failure = Invoke-NativeResumeFixture $c
+ Check ($failure -like '*Review Android restoration*' -and !(Test-Path -LiteralPath "$($c.run)/android-preflight") -and
+  (Get-Content -Raw -LiteralPath "$($c.prior)/native/partial.txt").Trim() -ceq 'original partial native evidence') $failure
+}
 $results|ConvertTo-Json -Depth 5|Set-Content "$Output/results.json" -Encoding utf8NoBOM

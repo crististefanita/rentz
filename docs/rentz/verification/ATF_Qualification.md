@@ -372,6 +372,8 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 
 ### Reluarea după o întrerupere
 
+Pentru o calificare APK oprită înaintea operațiilor pe dispozitiv, urmați [reluarea acceptanței native](../delivery/ATF_Release.md#resume-native-acceptance).
+
 Pornește de la `result.json` în directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) evaluează recipisele de regresie încheiate. La o execuție parțială, păstrează originalele înainte de reluare.
 
 ```mermaid

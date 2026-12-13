@@ -227,6 +227,38 @@ Consultă `evidence/result.json` pentru verdict, ultima etapă și inventarul SH
 | `BLOCKED` | Urmărește `stage` și `failure` până la diagnosticul original. Pentru `INFRA-UNREGISTERED-SCRIPT`, verifică producătorii indicați în [registrul de infrastructură](../../../config/infrastructure-workspaces.json) înaintea unei rulări noi. |
 | `READY_FOR_MAIN_PROMOTION_REVIEW` | Revizuiește candidatul semnat și [ZIP-ul de execuție](#execution-proof-catalog). |
 
+<a id="resume-native-acceptance"></a>
+
+### Reia acceptanța nativă înaintea operațiilor pe dispozitiv
+
+Folosiți `-ResumeNativeFrom` cu directorul calificării întrerupte și un `-RunRoot` nou pentru același candidat înregistrat. Recipisa originală trebuie să indice `BLOCKED` la etapa `native`, cu regresia și buildul UI trecute. Directorul original `native` trebuie să lipsească.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7}}}%%
+flowchart LR
+    accTitle: Reluarea unei calificări Android oprite
+    accDescr: Lansatorul verifică recipisa terminală și sursa, confruntă regresia și buildul UI, apoi verifică ruta Android înaintea unei probe native noi.
+    PRIOR["Încercarea inițială"] -->|citește| PIN{"Intrări conforme?"}
+    PIN -->|admite| EVIDENCE["Originale și APK UI"]
+    EVIDENCE -->|verifică ruta| ADB["Preflight ADB"]
+    ADB -->|rezervă| NATIVE["Probă nativă nouă"]
+    PIN -->|blochează| REVIEW["Inspectează originalul"]
+```
+
+- **Sursă.** Același SHA și aceeași versiune pregătită. Recipisa originală și fișierele admise ale regresiei și buildului UI sunt copiate în dosarul nou.
+- **Dispozitiv.** După admitere, preflight eliberează rezervarea scurtă. Acceptanța nativă obține propria rezervare. Dacă există ieșire nativă, verificați restaurarea înaintea unei calificări noi.
+- **Continuare.** Lansatorul ajunge la RAG și semnare după trecerea noii acceptanțe native. Revizia de promovare rămâne obligatorie.
+
+<details>
+<summary><strong>Comandă — Reia calificarea într-un director nou</strong></summary>
+
+```powershell
+./scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
+    -ResumeNativeFrom $interruptedRun -RunRoot $freshRun
+```
+
+</details>
+
 ### Urmărește dovezile înainte de promovare
 
 | Ce ai | Ce dovedește | Ce verifici după |

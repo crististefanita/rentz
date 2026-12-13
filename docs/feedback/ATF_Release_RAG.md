@@ -31,12 +31,6 @@
 | Rulează scanarea efectivă a registrului în Quick când se schimbă producătorii PowerShell de livrare sau registrul lor. | Quick verifică producătorul neînregistrat și cazul declarațiilor lipsă înainte de suita completă, emulator și semnare. |
 | Păstrează refuzul original și verdictul registrului. | Recipisa Quick indică diagnosticul și fișierele care au declanșat verificarea. |
 
-<a id="android-native-resume"></a>
-
-### Reia o probă nativă întreruptă
-
-Reluarea unei probe oprite înaintea operațiilor pe dispozitiv cere aceeași sursă, recipisele originale trecute pentru regresie și buildul UI și amprentele lor. Runnerul nativ obține rezervarea pentru această încercare. [Calificarea APK](../rentz/delivery/ATF_Release.md#github-actions-apk-qualification)
-
 <a id="offline-library-bootstrap"></a>
 
 ### Califică reutilizarea intrărilor Maven identice
@@ -51,6 +45,12 @@ Reluarea unei probe oprite înaintea operațiilor pe dispozitiv cere aceeași su
 Verifică un cache gol, unul pregătit și unul utilizat simultan înainte de a schimba comportamentul implicit.
 
 ## Verificări de dovezi integrate
+
+<a id="android-native-resume"></a>
+
+### Refolosește intrările originale la reluarea acceptanței native
+
+Lansatorul admite același SHA și aceeași versiune, cu regresia și buildul UI originale sigilate. Probele offline acoperă o încercare nativă nouă, sursa străină, intrările modificate sau lipsă și un director nativ existent. Prima calificare din Actions privat furnizează dovada pe dispozitiv. [Procedura de reluare](../rentz/delivery/ATF_Release.md#resume-native-acceptance)
 
 <a id="android-lease-preflight"></a>
 
