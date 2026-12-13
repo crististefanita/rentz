@@ -35,12 +35,12 @@
     {
       "path": "config/test-collections.json",
       "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML.",
+      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay and last-trick proof unit suites in Quick.",
+      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes both independent engine tests and keeps the existing selectors.",
+      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Maven and Gradle Quick XML for both unit suites.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "90c92d62c597845835713fb3f2e1c9cb1f889c4ff7d7d959369f602e1c55caec"
+      "sha256": "2e6dac28eb5753792fbef74a06c3200ecb4f1771b6a225358ff1add2f136f095"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz governance",
-      "reason": "Protect the execution archive producer and verifier.",
-      "criterion": "The exact scripts are reviewed by the same test and qualification change controls.",
-      "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline.",
+      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher in the test-change baseline.",
+      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls and the engine evidence runner.",
+      "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a7f661fcaf47b5dff8393d05a476ef8da0d1883c97f884bc1bb27f6f0d21ad43"
+      "sha256": "354263e07d7accfb8330b3f7c3cb5570fc878ba331b24871497f9ef64626b2f1"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1309,6 +1309,56 @@
       "proof": "GitHubRetirementAdapterTest and RetirementEvidenceTest XML and component Extent.",
       "criterion": "Accept the English and Romanian game sections while requiring the exact active download and refusing additional APK routes.",
       "sha256": "bf766a765cc33c9335727c4cbcf47a2ba65303a561cd8dd3c99b1116993aa01a"
+    },
+    {
+      "path": "scripts/run-rentz-jvm-evidence.ps1",
+      "owner": "Rentz test governance",
+      "reason": "Bind the focused receipt to its exact original Surefire invocations.",
+      "criterion": "The same-count substituted label and a foreign run stamp fail. Preserve the existing Quick receipt fields.",
+      "proof": "Original focused XML, Maven log, receipt and discovery controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "7548ba7f18b9657c417698a1c20ac79e409ebb1f36359906021b4ab527877800"
+    },
+    {
+      "path": "scripts/TestCollections.psm1",
+      "owner": "Rentz test governance",
+      "reason": "Reuse the existing hardened Surefire reader to validate launch stamps and outcomes.",
+      "criterion": "Read native invocation labels for focused runs and keep the regression counters and nested population stable.",
+      "proof": "Passing Quick XML and focused receipt negative controls.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "e0ae7870224e990ea891014afc449ebec0efaa4ccf69d56fc42d606f8b08a1b4"
+    },
+    {
+      "path": "atf-tests/tools/test-test-discovery.ps1",
+      "owner": "Rentz test governance",
+      "reason": "Exercise substituted and foreign focused evidence.",
+      "criterion": "Accept the original and refuse altered inventory, an equal-count substitution with renewed hashes and a foreign launch ID.",
+      "proof": "Focused receipt case in controls.json.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "8c14bedb30db8e67402da305757df7e5746cad74dc1e0b2abd3cc5f668af12fe"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/FullMatchRolloutUnitTest.java",
+      "owner": "Rentz test governance",
+      "reason": "Cover replay choice, a play and a forced pass, plus inconsistent public fields.",
+      "criterion": "Distinguish a valid observation from divergent hand number, totals, turn, legal cards and deal points.",
+      "proof": "FullMatchRolloutUnitTest XML and paired engine JaCoCo reports.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "4c4ec078f338ba9d2eae7daf86683b1fef50349f114f36659bc6939b9ec6995e"
+    },
+    {
+      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/LastTricksWinProofUnitTest.java",
+      "owner": "Rentz test governance",
+      "reason": "Cover the last two tricks proof at the unit boundary.",
+      "criterion": "Require sole first place across every feasible deal, and keep the reference when the budget or enumeration is incomplete.",
+      "proof": "LastTricksWinProofUnitTest XML and paired engine JaCoCo reports.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "760c23ba10020382a2bf05fcc9fea950c8aafc1d18c553175aeeb13987917e94"
     }
   ]
 }

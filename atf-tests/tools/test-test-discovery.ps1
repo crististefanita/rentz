@@ -218,6 +218,66 @@ Case 'Direct bridge uses the declared JDK default and refuses a changed compiled
     $restored=Get-RentzSourceInventory -ProjectRoot $r -Layout $layout
     Require ($restored.entries.Count-eq1) 'Restored original parser no longer qualifies'
 }
+Case 'Focused receipt binds exact parameter labels independently of XML counts and hashes' {
+    $directory = Join-Path $fixture 'focused-receipt'
+    $report = 'junit/rentz-lab-app-game-core/TEST-p.ReceiptTest.xml'
+    $xmlPath = Join-Path $directory $report
+    $receiptPath = Join-Path $directory 'result.json'
+    $null = New-Item -ItemType Directory -Path (Split-Path -Parent $xmlPath)
+    $log = Join-Path $directory 'maven.log'
+    'BUILD SUCCESS' | Set-Content -LiteralPath $log -Encoding utf8NoBOM
+    $run = 'dc087048-6286-4d19-8f06-c8a1e2afdd03'
+    $source = 'b' * 40
+    $selector = 'p.ReceiptTest#cases'
+    $original = @"
+<testsuite name="p.ReceiptTest" tests="2" failures="0" errors="0" skipped="0">
+  <properties>
+    <property name="atf.evidence.runId" value="$run"/>
+    <property name="atf.evidence.source" value="$source"/>
+    <property name="test" value="$selector"/>
+  </properties>
+  <testcase classname="p.ReceiptTest" name="cases(int)[1]"/>
+  <testcase classname="p.ReceiptTest" name="cases(int)[2]"/>
+</testsuite>
+"@
+    $receipt = [ordered]@{
+        schemaVersion = 1; kind = 'jvm-selection'; scope = 'focused'; status = 'PASS'
+        sourceCommit = $source; runId = $run; module = 'rentz-lab-app/game-core'
+        selectors = @($selector); mavenExitCode = 0; tests = 2
+        invocations = @(1, 2 | ForEach-Object {
+            [ordered]@{ report = $report; className = 'p.ReceiptTest'; name = "cases(int)[$_]"; outcome = 'PASS' }
+        })
+    }
+    function Write-FixtureReceipt {
+        $receipt.files = @($report, 'maven.log' | ForEach-Object {
+            $artifact = Get-Item -LiteralPath (Join-Path $directory $_)
+            [ordered]@{ path = $_; bytes = $artifact.Length; sha256 = (Get-FileHash -LiteralPath $artifact.FullName).Hash.ToLowerInvariant() }
+        })
+        $receipt | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $receiptPath -Encoding utf8NoBOM
+    }
+    function Assert-FixtureRefusal([string]$Diagnostic) {
+        try {
+            & $launcher -VerifyReceipt $receiptPath | Out-Null
+        } catch {
+            Require ($_.Exception.Message -like "$Diagnostic*") "Incorrect refusal: $($_.Exception.Message)"
+            return
+        }
+        throw "Changed focused evidence was accepted: $Diagnostic"
+    }
+    $launcher = Join-Path $project 'scripts/run-rentz-jvm-evidence.ps1'
+    $original | Set-Content -LiteralPath $xmlPath -Encoding utf8NoBOM
+    Write-FixtureReceipt
+    Require ((& $launcher -VerifyReceipt $receiptPath) -ceq $receiptPath) 'Good focused receipt did not verify'
+
+    $original.Replace('cases(int)[2]', 'cases(int)[3]') | Set-Content -LiteralPath $xmlPath -Encoding utf8NoBOM
+    Assert-FixtureRefusal 'The original evidence file inventory differs'
+    Write-FixtureReceipt
+    Assert-FixtureRefusal 'The exact focused invocation population differs'
+
+    $original.Replace($run, [guid]::NewGuid().ToString()) | Set-Content -LiteralPath $xmlPath -Encoding utf8NoBOM
+    Write-FixtureReceipt
+    Assert-FixtureRefusal 'Surefire run stamp differs: atf.evidence.runId'
+}
 $failed=@($results|Where-Object status -EQ FAIL)
 [ordered]@{status=$(if($failed.Count){'FAIL'}else{'PASS'});tests=$results.Count;failed=$failed.Count;fixture=$fixture;scope='Source fixtures only; no Maven tests, device or UI';results=$results}|ConvertTo-Json -Depth 6|Set-Content "$RunRoot/controls.json" -Encoding utf8NoBOM
 $results|Format-Table name,status -AutoSize

@@ -55,7 +55,7 @@ stateDiagram-v2
     accDescr: Lansatorul rulează Maven din sursa fixată. O recipisă PASS cere selecția așteptată și XML-ul original corespunzător. O încercare eșuată își păstrează recipisa de diagnostic dacă directorul de dovezi a fost creat.
     state "Sursă fixată" as GIT
     state "Selecție Maven" as MAVEN
-    state "Verifică rezultate" as CHECK
+    state "Reconciliază invocările" as CHECK
     state "Recipisă PASS" as PASS
     state "Recipisă FAIL" as FAIL
     GIT --> MAVEN: rulează snapshot-ul
@@ -69,8 +69,19 @@ stateDiagram-v2
 
 - **Commit fixat.** Câmpurile `sourceCommit`, `sourceTree` și `sourceArchiveSha256` identifică sursa din Git folosită de Maven.
 - **XML Surefire.** Lansatorul confruntă ID-ul rulării, commitul și selectorul cu valorile din XML. Pentru `PASS` țintit, fiecare selector declarat trebuie să fi rulat, iar toate cazurile observate trebuie să aparțină selecției și să fi trecut.
-- **Recipisă JVM.** În `evidence/result.json` găsești `kind: jvm-selection`, `runId`, verdictul și amprentele jurnalului, ale XML-urilor și ale eventualelor rapoarte HTML emise.
+- **Recipisă JVM.** `evidence/result.json` leagă ID-ul rulării, logul și XML-urile originale prin inventarul SHA-256. Pentru fiecare invocare țintită, păstrează raportul, clasa, numele exact, inclusiv eticheta parametrului, și verdictul.
 - **Eșec.** O rulare inițializată scrie o recipisă `FAIL` cu diagnosticul și originalele păstrate. O cerere inițială invalidă se poate opri înainte de crearea directorului de dovezi.
+
+</details>
+
+<details>
+<summary><strong>Reverifică offline recipisa selecției</strong></summary>
+
+Verificatorul confruntă inventarul fișierelor, marcajele rulării din XML, numele exacte ale invocărilor și verdictele lor.
+
+~~~powershell
+.\scripts\run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $runRoot 'evidence/result.json')
+~~~
 
 </details>
 
