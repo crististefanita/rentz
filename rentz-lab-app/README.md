@@ -22,6 +22,6 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven și cache-ul preg
 
 Lansatorul alocă un workspace înregistrat și rezultate externe, apoi verifică identitatea sursei și populația executată. SDK-ul Android nu este necesar acestei selecții; [infrastructura](../docs/rentz/delivery/ATF_Infrastructure.md) definește directoarele, cache-urile și contractul izolării.
 
-Rezultatul califică modelul și profilul declarat; [sursele regulilor](../docs/rentz/game/ATF_RuleSources.md) dețin limita față de aplicația originală.
+Rezultatul califică modelul și profilul selectat. [Guvernanța regulilor](../docs/rentz/game/ATF_RuleSources.md) leagă regulile Rentz Lab de verificările lor.
 
 [Protocolul Android](../docs/rentz/adapters/ATF_Android.md) explică build-ul izolat, identitatea APK-ului și acceptanța prin controale native. [Evaluarea offline](../docs/rentz/game/ATF_Learning.md) măsoară jucătorii separat de instalare.

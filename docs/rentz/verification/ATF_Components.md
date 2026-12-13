@@ -19,7 +19,7 @@ O regulă se verifică prin API-ul minim care îi observă efectul. Partida virt
 | Frontiere controlate | As fără continuare, carte nepermisă ori străină, alegere consumată, refuzul ultimei alegeri pe nevăzute, profil nul și distribuire fixă izolată. | [RentzBoundaryTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) |
 | Informație | Mână proprie, dimensiuni adverse și evenimente publice cu actorul păstrat. | [Contractele ATF](../../../atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java) și componentele evenimentelor. |
 | Profil YAML | Paritate tipizată, duplicate, câmpuri necunoscute, tip greșit și statut necalificat. | `RentzRuleComponentTest` și [RuleProfiles](../../../atf-tests/src/main/java/atf/rentz/RuleProfiles.java) |
-| Proveniență și trasabilitate | Observații parțiale care nu devin preset, necunoscut diferit de zero, document unic, API și declarație de test existente. | [RuleCatalog](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) și componentele ATF. |
+| Trasabilitatea regulilor | Verifică responsabilul Rentz Lab, manifestul unic, API-ul și declarațiile de test eligibile. | [Catalogul regulilor](../../../atf-tests/src/main/java/atf/rentz/RuleCatalog.java) și componentele ATF. |
 | Politici | Ținte negative, câștigător economic, lanț propriu, as, lumi compatibile și aceeași decizie pentru aceeași observație permisă. | [RentzAiTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java) |
 | Strategie de partidă | Obiective distincte, egalități, registru public, portofoliu rămas și aceeași decizie în lumi reale ascunse diferite. | [RentzMatchStrategyTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzMatchStrategyTest.java) |
 | Rafinarea Hard | Penalitate locală, captură publică demonstrată, necunoscut păstrat, model advers separat și buget oprit simetric. | [RentzHardRefinementTest](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) |
@@ -119,7 +119,7 @@ La calificare, RAG verifică SHA-256 al manifestului și al receipt-ului de exec
 
 | Rezultat | Ce califică | Frontieră |
 |---|---|---|
-| Componentă verde | Contractul modelat în domeniul ei. | Nu confirmă preset-ul original, grafica, funcțiile comerciale sau nivelul expert. |
+| Componentă verde | Contractul modelat în domeniul ei. | Interfața și forța de joc cer dovezi proprii. |
 | Distribuiri generate | Regresia proprietăților motorului. | Nu sunt loturi rezervate de antrenare; învățarea cere identități și partiții proprii. |
 | Auditul manifestului | Clasă deținătoare și declarație de test eligibilă, cu mutanți negativi. | Nu dovedește execuția testului, independența oracolului sau adevărul sursei. |
 

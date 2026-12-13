@@ -6,7 +6,7 @@ Motorul aplică comenzile legale și deține starea rezultată. Politicile decid
 
 ## Limite
 
-Motorul Java nu depinde de Android, de publicarea HTML sau de algoritmul aplicației originale. Testarea ATF folosește JDK 21; modelul este compilat pentru Java 17 și are și o intrare Gradle exclusiv JVM.
+Motorul Java rulează independent de adaptorul Android și de raportarea HTML. ATF folosește JDK 21 la testare. Motorul țintește Java 17 și are o intrare Gradle exclusiv JVM.
 
 ```mermaid
 %%{init: {"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":22,"padding":6}}}%%
@@ -46,7 +46,7 @@ flowchart LR
 | `DecisionEvaluator`, `RolloutBudget` | Evaluare în pachetul `ai.search`, cu lot comun atomic și plafon de tranziții. Măsurarea lucrului nu este o limită de timp CPU. |
 | `TargetTactics` | Dovada țintei și costul local în `ai.tactics`; politica proprie și modelul adversarilor au roluri separate. |
 | `RuleProfiles` | Citire strictă a profilului YAML în infrastructura JVM. |
-| `RuleCatalog` | Proveniență parțială și legături ale manifestului către API-ul și declarațiile de test curente. |
+| `RuleCatalog` | Verifică apartenența regulilor Rentz Lab și legăturile cu implementarea și testele eligibile. |
 | `OfflineArena`, `EvaluationRegistry` | Jocuri complete CPU, comparare pereche, expunerea datelor și retenția externă. |
 | `GameSession`, `SessionJson` | Comenzi ale adaptorului Android, jurnal privat reproductibil și observație publică serializată separat. |
 | `SavedJson` | Cititor strict comun JVM/Android; document unic și numere exacte înaintea validării formei și rejucării comenzilor. |
@@ -109,8 +109,7 @@ Un registru admis certifică o alocare aritmetică compatibilă cu scorul și pr
 | Intrare | Consumator | Contract |
 |---|---|---|
 | [Punctaj](../../../config/rentz-score-profiles.yaml) | `RuleProfiles` → `ScoreProfile` | Configurație executabilă, tipizată, cu identitate de laborator și probă de paritate cu fabrica Java. |
-| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` și auditul legăturilor | Statut, proveniență și referințe către implementare și componente; nu interpretează strategie. |
-| [Observații](../../../config/rentz-reference-observations.yaml) | `RuleCatalog.evidence` | Informație numerică parțială despre sursă, cu necunoscute păstrate; nu produce profil executabil. |
+| [Manifest](../../../config/rentz-rules.yaml) | `RuleCatalog.claims` și auditul legăturilor | Responsabilul, starea implementării și legăturile cu sursele și cazurile JUnit. |
 | [Strategie Hard](../../../config/rentz-hard-policy.yaml) și [profil contextual](../../../config/rentz-contextual-policy.yaml) | `PolicyInputs` → `PolicySettings` | Obiectiv, tactică, număr de lumi și plafon de tranziții tipizate; dovada publică este separată de euristicile experimentale. |
 
 Toate intrările refuză chei duplicate, câmpuri necunoscute și documente YAML suplimentare. Schimbarea unei reguli cere reconcilierea codului, componentelor și statutului; auditul legăturilor nu demonstrează semantic adevărul regulii sau execuția testului indicat.

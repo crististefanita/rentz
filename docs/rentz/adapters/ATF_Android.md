@@ -8,7 +8,7 @@ Pornește de la un APK identificat și un dispozitiv rezervat. Alege cel mai scu
 
 ## Domeniu
 
-Adaptorul nativ folosește motorul și jucătorii offline, cu profilul de laborator declarat. Aplicația locală și aplicația originală au pachete, date și calificări distincte; un succes local nu confirmă preset-urile sau interfața referinței.
+Adaptorul nativ folosește motorul Rentz Lab, jucătorii offline și profilul de punctaj declarat. Runnerul califică APK-ul semnat Rentz Lab pe dispozitivul și traseele selectate.
 
 ## Admitere
 

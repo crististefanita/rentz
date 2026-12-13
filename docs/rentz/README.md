@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Rentz combină sub-jocuri cu levate și construirea secvențelor pe culori. Modelul definește explicit profilul de punctaj și interpretările de regulă; fidelitatea față de referință se verifică separat.
+Rentz Lab combină sub-jocuri cu levate și construirea secvențelor pe culori. Motorul definește regulile și profilul de punctaj folosite de Android și Web.
 
 ## Ghiduri
 

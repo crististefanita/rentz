@@ -11,7 +11,7 @@ import java.util.Set;
 import ro.rentzlab.core.deal.DealSeed;
 
 /**
- * Independent lab model. Rule-profile parity with the reference requires explicit qualification.
+ * Rentz Lab match model with versioned rules and score profiles.
  */
 public final class RentzMatch {
     public enum Phase {

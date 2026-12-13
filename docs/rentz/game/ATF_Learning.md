@@ -6,7 +6,7 @@ Folosește o componentă pentru o decizie pe intrări controlate și evaluarea p
 
 ## Domeniu și limite
 
-Jucătorii urmăresc punctele profilului configurat, cu mâna proprie și informația publică. Modelul de reguli rămâne separat de strategie; paritatea cu preset-urile aplicației originale este [criteriu deschis](ATF_RuleSources.md).
+Jucătorii urmăresc punctele profilului Rentz Lab, cu mâna proprie și informația publică. Regulile și strategia au modele separate.
 
 | Politică | Alegerea sub-jocului | Alegerea cărții |
 |---|---|---|
@@ -413,7 +413,6 @@ Admiterea verifică structura și coerența perechilor declarate. Nu autentific�
 |---|---|
 | Motor și politici | Componente trecute, observație permisă, limită de cost și jocuri offline validate. |
 | Aplicație locală | Adaptorul Android consumă fabrica implicită și portul `RentzPlayer`; candidatul complet rămâne offline. Codec-ul debug nu transportă încă registrul `completedHands` către un jucător extern; promovarea cere integrare și calificare separate. |
-| Aplicație originală | Pachet și profil identificate, ecran utilizabil, reguli neconfirmate păstrate distinct. |
 | E2E | Scenarii pornite și parcurse prin interfață, rezervare exclusivă, date și afișaj păstrate, capturi native și scor confruntat cu oracolul. |
 
 O partidă offline sau un rezultat injectat nu se raportează ca joc prin interfață. [Transferul](../delivery/ATF_Transfer.md) păstrează lecțiile reutilizabile; [componentele](../verification/ATF_Components.md) și [feedback-ul](../../feedback/ATF_Rentz.md) dețin verificarea și lacunele active.

@@ -6,7 +6,7 @@ Folosește profilul Rentz pentru a deduce mutările legale, rezultatul mâinii �
 
 ## Domeniu și statut
 
-Modelul de bază are opt sub-jocuri și mese de trei până la șase jucători. [Proveniența](ATF_RuleSources.md) distinge declarația autorului de interpretarea laboratorului; profilul provizoriu nu reprezintă un preset original calificat.
+Rentz Lab definește opt sub-jocuri standard pentru mese de trei până la șase jucători. [Manifestul și legăturile cu testele](ATF_RuleSources.md) arată cum se verifică fiecare regulă a produsului.
 
 | Termen | Unitate în model |
 |---|---|
@@ -52,7 +52,7 @@ flowchart LR
 
 - **Disponibilă** — faza trebuie să fie `CHOOSE`, comanda să vină de la alegător și contractul să mai fie disponibil acelui loc. Refuzul păstrează lista de contracte și evenimentele.
 - **Pe nevăzute** — dezvăluirea sau ultimul contract rămas refuză dublarea. În interfața Android, dezvăluirea deschide alegerea obișnuită.
-- **Pornește** — modelul începe mâna cu alegătorul. O eventuală excepție a aplicației originale privind cartea de deschidere cere confirmare proprie.
+- **Pornește** — alegătorul deschide mâna.
 
 </details>
 
@@ -143,26 +143,18 @@ Profilul de laborator acordă 300 de puncte câștigătorului. La mesele de 4–
 
 Alegerea pe nevăzute dublează premiile. Sesiunile cu profil istoric își păstrează punctajul la reluare.
 
-Efectele asului, cărții minime și pasul fără continuare sunt declarate de autor. Eliminarea actorilor terminați și prioritățile frontierelor rămân interpretări explicite ale modelului; declarația nu califică automat execuția originală.
-
 ## Punctaj și siguranță numerică
 
-[Profilul tipizat](../../../config/rentz-score-profiles.yaml) declară penalizările, recompensele și câte o grilă de sosire pentru fiecare mărime a mesei. Profilul este `LABORATORY_ONLY`. Valorile preset-urilor originale „Classic” și „Traditional” rămân neconfirmate.
+[Profilul de punctaj Rentz Lab](../../../config/rentz-score-profiles.yaml) stabilește valorile de mai jos și premiile de sosire din tabelul anterior.
 
-[Observațiile parțiale](../../../config/rentz-reference-observations.yaml) păstrează separat magnitudinile vizibile în capturile oficiale pentru patru jucători:
-
-| Contribuție | Valoare afișată | Limită |
-|---|---:|---|
-| Levată negativă | −50 | Preset-ul nu este identificat în captură. |
-| Damă | −40 | Unitate pe damă capturată. |
-| Caro | −30 | Unitate pe carte de caro. |
-| K♥ | −200 | Penalizarea cărții țintă. |
-| 10♣ | +200 | Recompensa cărții țintă. |
-| Prima sosire Rentz | +400 | Eticheta identifică explicit primul loc. |
-
-Foaia publicată arată și mulțimea premiilor `0, 100, 200, 400`, fără eticheta fiecărui loc de sosire. Aceste valori nu identifică automat „Classic”, „Traditional”, punctajul Whist pe levată sau premiile meselor de alte dimensiuni.
-
-Catalogul parțial refuză numele de preset, folosirea ca profil runtime și înlocuirea necunoscutului cu zero. Scorurile sale nu înlocuiesc implicit profilul de laborator; [proveniența](ATF_RuleSources.md) deține această frontieră.
+| Eveniment de punctaj | Puncte |
+| --- | ---: |
+| Levată negativă | −10 |
+| Damă capturată | −25 |
+| Caro capturat | −20 |
+| Rege de cupă capturat | −100 |
+| Levată câștigată la Whist | +10 |
+| Zece de treflă capturat | +100 |
 
 ```text
 Totale = −penalizare_levată
@@ -182,8 +174,6 @@ Dublarea se aplică fiecărui jucător o singură dată, inclusiv premiilor de s
 | Totalurile partidei | La închiderea mâinii. |
 | Sosiri și puncte în secvențe | Sosirile apar pe parcurs; punctele se acordă când ultimul loc este determinat. |
 
-Aceste frontiere sunt contracte ale laboratorului, distincte de prezentarea aplicației originale.
-
 ## Informație și obiectivul deciziei
 
 | Context | Informație permisă și obiectiv |
@@ -194,12 +184,12 @@ Aceste frontiere sunt contracte ale laboratorului, distincte de prezentarea apli
 | Secvențe | Terminarea înaintea adversarilor, în limitele continuărilor legale și ale efectelor de rang. Culoarea cerută de o levată nu există aici. |
 | Inferență | Cărți proprii, mutări publice, pas la frontiera respectivă, dimensiuni, puncte și sosiri. Nu mâini adverse ori ordinea viitoare a pachetului. |
 
-Manifestul YAML descrie regulile și certitudinea lor; profilul de scor conține puncte, **nu ponderi de strategie învățate**. [Jucătorii Normal/Hard](ATF_Learning.md) au mecanisme și bugete distincte, cu un reper păstrat pentru comparație. Calificarea se separă pe sub-joc, poziție și număr de jucători; câștigul agregat nu dovedește înțelegerea tuturor regulilor.
+Manifestul YAML consemnează responsabilul regulilor și legăturile cu testele. Profilul de punctaj stabilește punctele. [Jucătorii Normal/Hard](ATF_Learning.md) au mecanisme și bugete distincte, cu un reper păstrat pentru comparație. Calificarea se separă pe sub-joc, poziție și număr de jucători; câștigul agregat nu dovedește înțelegerea tuturor regulilor.
 
 ## Conservare și limite
 
 Invarianta este `cărți rămase în mâini + cărți jucate = pachet activ`. O mână închisă anticipat păstrează cărți nejucate; acestea nu primesc automat puncte și nu intră artificial în levata câștigătoare.
 
-Profilul de bază nu implementează Totale plus, sub-jocuri dezactivate, refuzul distribuirii sau o alegere finală obligatoriu pe nevăzute. [Feedback-ul](../../feedback/ATF_Rentz.md) păstrează aceste diferențe, fără import implicit din altă variantă.
+Android și Web folosesc portofoliul standard. Motorul permite portofolii reduse. Totale plus, redistribuirea la cerere și alegerea finală obligatoriu pe nevăzute sunt în afara regulilor curente. [Admiterea variantelor](../../feedback/ATF_Rentz.md#qualified-match-schedule)
 
 [Componente](../verification/ATF_Components.md) · [Surse](ATF_RuleSources.md) · [Motor](../../../rentz-lab-app/game-core/README.md) · [Transferul mecanismului](../delivery/ATF_Transfer.md#aplicare-la-holdem)

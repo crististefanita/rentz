@@ -38,7 +38,7 @@ Aliasurile regulilor din YAML se rezolvă prin registrul tipizat al claselor pub
 | `DecisionEvaluator`, `RolloutBudget` | Numai lumi complet evaluate pentru toate alternativele; oprire simetrică și fallback public explicit. |
 | `TargetTactics` | Captură demonstrabilă a țintei și penalitatea propriei cărți; continuarea adversă păstrează modelul legacy declarat. |
 
-`laboratory()` este profil provizoriu, separat de preset-urile originale neconfirmate. [Regulile](../../docs/rentz/game/ATF_Rules.md) dețin semantica și limitele, iar [manifestul](../../config/rentz-rules.yaml) indică statutul fiecărei afirmații.
+`laboratory()` este profilul de punctaj Rentz Lab. [Ghidul regulilor](../../docs/rentz/game/ATF_Rules.md) definește comportamentul și limitele. [Manifestul](../../config/rentz-rules.yaml) leagă regulile de verificări.
 
 ## Verificare
 
@@ -67,6 +67,6 @@ Selecția `learning` confruntă politicile și protocolul arenei. Maven `quick` 
 | [Jucători](src/test/java/ro/rentzlab/core/RentzAiTest.java) | Reguli tactice, lumi fezabile și aceeași decizie pentru aceeași observație. |
 | [Rafinarea Hard](src/test/java/ro/rentzlab/core/RentzHardRefinementTest.java) | Ținte demonstrate public, incertitudine păstrată, cost local și buget fără prefix parțial de alternative. |
 
-Partida virtuală este integrare de domeniu, fără interfața originală. Componentele mici păstrează așteptări independente și refuzuri fără mutație; [strategia testării](../../docs/rentz/verification/ATF_Components.md) explică interpretarea rezultatului.
+Partida virtuală exercită integrarea de domeniu. Componentele mici verifică rezultate și refuzuri fără mutație. [Strategia testării](../../docs/rentz/verification/ATF_Components.md) explică interpretarea rezultatului.
 
 [Învățarea offline](../../docs/rentz/game/ATF_Learning.md) deține evoluția politicii. Nivelul Hard rămâne o politică cu buget finit și continuare tactică; testele nu îl declară optim sau infailibil.

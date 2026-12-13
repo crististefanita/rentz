@@ -6,7 +6,7 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 
 | Arie | Registru responsabil |
 | --- | --- |
-| Reguli și model | [Jocul original, reguli și integrare](ATF_Rentz.md) |
+| Reguli și model | [Regulile și modelul Rentz Lab](ATF_Rentz.md) |
 | Interfață și profil | [Acceptanța interfeței](ATF_Rentz_UI_ToDo.md) · [Realizări](ATF_Rentz_Achievements_ToDo.md) |
 | Calitate și livrare | [Motor și verificare](ATF_RentzQuality.md) · [RAG și APK](ATF_Release_RAG.md) · [Cerințe de calitate](ATF_Comparative_Review.md) |
 | Guvernanță comună | [Adopție și traduceri rămase](ATF_Shared_Governance.md) |
@@ -15,7 +15,7 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 
 ## Progres verificat
 
-| Criteriu închis | Dovada originală | Efect asupra tabelului de priorități |
+| Criteriu sau decizie | Dovadă sau temei | Efect asupra tabelului de priorități |
 | --- | --- | --- |
 | Reluarea offline a acceptanței native | Lansatorul refolosește regresia și buildul UI fixate. [Controalele reluării](ATF_Release_RAG.md#android-native-resume) · [Implementarea calificată](https://github.com/crististefanita/rentz/commit/bdaf101138ee891fd4892ec03c4d834e40eebab2) | **16 → 15.** S-a închis rândul pentru implementarea offline. Proba pe dispozitiv rămâne în calificarea primului APK privat. |
 | Verificarea registrului lansatoarelor în Quick | Rularea găzduită a verificat registrul și ambele ediții păstrate. [Criteriul și recipisa registrului](ATF_Release_RAG.md#apk-launcher-preflight) | **15 → 15.** Criteriul s-a închis în registrul de livrare. |
@@ -28,6 +28,8 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 | Ritmul și anularea AutoPlay pe Android | Jurnalul original și trasarea cadrelor confirmă delegarea, navigarea, pauza de sistem și resetarea la mâna nouă. [Acceptanța](ATF_Rentz_UI_ToDo.md#android-autoplay-timing) | **10 → 9.** Criteriul APK se închide. Oprirea redării Web rămâne în feedbackul UI. |
 | Contractul variantelor și programul configurabil | Motorul a verificat portofoliile reduse și reluarea publică la 3–6 locuri. [Contractul și cazurile](ATF_Rentz.md#qualified-match-schedule) | **9 → 8.** Contractul motorului este calificat. Alegerea în interfață și punctajul Totale plus au cerințe de admitere proprii. |
 | Moștenirea tipizată a testelor | Oracolul Jupiter a calificat rezolvarea generică folosită de inventarul Rentz. [API și cazuri](ATF_Shared_Governance.md#remaining-reuse-boundary) | **8 → 7.** API-ul reutilizabil este calificat în Rentz. |
+| Regulile și punctajul Rentz Lab | Decizie de produs. [Contractul regulilor](../rentz/game/ATF_RuleSources.md) | **7 → 6.** Produsul folosește regulile și profilurile proprii. Criteriul de comparație a fost retras. |
+| Domeniul acceptanței native | Decizie de produs. [Acceptanța Android](../rentz/adapters/ATF_Android.md) | **6 → 5.** Acceptanța pe dispozitiv acoperă APK-ul Rentz Lab. Criteriul extern de pornire a fost retras. |
 
 La închidere, consemnați criteriul acceptat și dovada originală. Actualizați tabelul când se schimbă ce mai rămâne de făcut într-un rând. Publicați edițiile verificate și confirmați sincronizarea copiei live cu origin/main.
 
@@ -35,24 +37,22 @@ La închidere, consemnați criteriul acceptat și dovada originală. Actualizaț
 
 ## Priorități deschise și criterii rămase
 
-Tabelul are **7 priorități deschise**. Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
+Tabelul are **5 priorități deschise**. Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
-| 1 | **P1 · Regulile și valorile versiunii originale** · [registrul regulilor](ATF_Rentz.md) | 84 (36+26+14+8) | Confirmați independent preset-ul, valorile neetichetate și frontierele execuției originale; declarațiile din instrucțiuni nu țin loc de rulare verificată. |
-| 2 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Păstrează dovezile native și de semnare pentru SHA-ul candidatului și verifică ZIP-ul de execuție din catalogul publicat. Califică [reluarea nativă](../rentz/delivery/ATF_Release.md#resume-native-acceptance) pe runner înaintea operațiilor pe dispozitiv. |
-| 3 | **P1 · Pornirea aplicației de referință** · [registrul regulilor](ATF_Rentz.md) | 74 (31+28+9+6) | Investigația ecranului WebView negru încă cere cauză și probă reproductibilă de pornire funcțională. |
-| 4 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Baza locală există; rămân importul/sincronizarea profilului, proveniența, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă a catalogului. |
-| 5 | **P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
-| 6 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Continuarea completă offline există; promovarea cere comparație independentă pe loturi noi, sampler documentat și transportul registrului public în integrare. |
-| 7 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
+| 1 |**P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Păstrează dovezile native și de semnare pentru SHA-ul candidatului și verifică ZIP-ul de execuție din catalogul publicat. Califică [reluarea nativă](../rentz/delivery/ATF_Release.md#resume-native-acceptance) pe runner înaintea operațiilor pe dispozitiv. |
+| 2 |**P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Baza locală există; rămân importul/sincronizarea profilului, proveniența, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă a catalogului. |
+| 3 |**P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
+| 4 |**P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Continuarea completă offline există; promovarea cere comparație independentă pe loturi noi, sampler documentat și transportul registrului public în integrare. |
+| 5 |**P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Rulați calificarea RAG pe canalul privat cu cele trei conturi și păstrați receipt-ul live și Extent. |
 
 <details>
 <summary><strong>Legenda scorurilor și închiderea</strong></summary>
 
 - **90–100** · Atenție imediată. **75–89** · Risc sau impact ridicat. **50–74** · Remediere planificabilă.
 - Lucrabilitatea ține cont de dimensiunea schimbării, dovezile disponibile și capacitatea responsabilului de a executa lucrarea.
-- Închideți lucrarea când criteriul responsabilului și recipisa originală concordă.
+- Închide criteriul de testare cu recipisa originală. Înregistrează retragerea din scop ca decizie de produs.
 
 </details>
 

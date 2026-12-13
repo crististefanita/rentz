@@ -1,11 +1,9 @@
 # Lacunele active ale modelului Rentz
 
-## Reguli și fidelitate
+## Reguli și jucători
 
 | Prioritate | Responsabil și diferență | Criteriu de închidere |
 |---|---|---|
-| P1 | Domeniul: catalogul păstrează magnitudini vizibile, dar asocierea cu „Classic”/„Traditional” și câmpurile rămase nu sunt confirmate. | Captură care identifică preset-ul și fiecare valoare, inclusiv recompensa Whist și sosirile etichetate pentru fiecare masă; comparații independente și dublare pe sub-joc. [Proveniența](../rentz/game/ATF_RuleSources.md) delimitează observația numerică. |
-| P1 | Domeniul: instrucțiunile APK declară pachetul, levatele fără atu, captura 10♣ și excluderea ultimei alegeri de la pe-nevăzute; frontierele rămase și execuția originală au calificare distinctă. | Confirmați primul alegător, închiderea pentru dame/carouri, actorii terminați și ultimul loc în secvențe. Nu redeschideți ca necunoscute regulile deja ancorate în resurse; păstrați diferența dintre declarație și verificare în execuție. [Primul alegător în motor](../rentz/verification/ATF_ExecutableTests.md#contract-choice) |
 | P2 | AI. Alegerea Normal folosește reperul simplu, iar continuarea Hard presupune adversari tactici și distribuiri fezabile. | [Criteriile strategice](ATF_RentzQuality.md#q08-forța-ai-se-măsoară-la-obiectivul-declarat) urmăresc calibrarea distribuirilor, alegerea sub-jocului, jocul cărții și admiterea codec-ului Android. |
 
 <a id="qualified-match-schedule"></a>
@@ -26,17 +24,11 @@
 | Caz de calificat | Dovada cerută pentru Totale plus |
 | --- | --- |
 | Identitatea și alegerea | Exemplu cu opțiunea activată și dezactivată, cu un identificator distinct în jurnal. |
-| Punctajul unei levate | O mostră de referință cu categoriile etichetate și valorile lor. Includeți un caz în care aceeași carte contribuie la două categorii. |
-| Închiderea și alegerea pe nevăzute | Comparați punctarea la vedere și pe nevăzute, ultima levată și fondul complet, după regula de închidere observată. |
+| Punctajul unei levate | Un caz Rentz Lab cu categoriile etichetate și valorile lor. Includeți un caz în care aceeași carte contribuie la două categorii. |
+| Închiderea și alegerea pe nevăzute | Comparați punctarea la vedere și pe nevăzute, ultima levată și fondul complet, după regula de închidere stabilită. |
 | Salvarea și reluarea | Confirmați identitatea variantei și totalurile după reluare. Păstrați compatibilitatea cu jurnalele celor opt jocuri standard. |
 
 Totale plus intră în portofoliul disponibil după calificarea punctajului și a regulii de închidere. Pentru expunerea portofoliilor în Android sau Web, adăugați selecția și identitatea ei în formatul jurnalului înaintea calificării pe dispozitiv. [Sursele regulilor](../rentz/game/ATF_RuleSources.md)
-
-## Integrare și infrastructură
-
-| Prioritate | Responsabil și diferență | Criteriu de închidere |
-|---|---|---|
-| P1 | Referința: pornirea poate produce WebView negru pe configurația Android inspectată. | Identificați runtime-ul și cauza prin probe delimitate; un ecran utilizabil și instrucțiuni lizibile preced calificarea regulilor. Instalarea sau PID-ul procesului nu constituie succes funcțional. |
 
 ## Platforma iOS
 

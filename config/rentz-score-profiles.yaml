@@ -1,7 +1,6 @@
-schemaVersion: 1
+schemaVersion: 2
 profile: laboratory
 status: LABORATORY_ONLY
-referencePresetParity: UNCONFIRMED
 penaltyMagnitudes:
   trick: 10
   queen: 25

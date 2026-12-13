@@ -11,10 +11,15 @@ public final class RuleProfiles {
     private RuleProfiles() { }
     public static ScoreProfile read(Path file) throws IOException {
         JsonNode root=YamlDocuments.read(file);
-        fields(root,Set.of("schemaVersion","profile","status","referencePresetParity","penaltyMagnitudes","rewards"));
-        if(integer(root,"schemaVersion")!=1||!root.path("profile").asText().equals("laboratory")
-                ||!root.path("status").asText().equals("LABORATORY_ONLY")
-                ||!root.path("referencePresetParity").asText().equals("UNCONFIRMED"))throw new IllegalArgumentException("Unqualified score-profile identity");
+        int version = integer(root, "schemaVersion");
+        var fields = new HashSet<>(Set.of("schemaVersion", "profile", "status", "penaltyMagnitudes", "rewards"));
+        if (version == 1) fields.add("referencePresetParity");
+        fields(root, fields);
+        if ((version != 1 && version != 2) || !root.path("profile").asText().equals("laboratory")
+                || !root.path("status").asText().equals("LABORATORY_ONLY")
+                || (version == 1 && !root.path("referencePresetParity").asText().equals("UNCONFIRMED"))) {
+            throw new IllegalArgumentException("Unqualified score-profile identity");
+        }
         var penalties=root.required("penaltyMagnitudes");var rewards=root.required("rewards");
         fields(penalties, Set.of("trick", "queen", "diamond", "kingHearts"));
         fields(rewards, rewards.has("finishingPlacesByPlayers")

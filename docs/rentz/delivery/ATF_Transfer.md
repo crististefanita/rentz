@@ -14,7 +14,7 @@ Ghidul explică ce a preluat Rentz și ce poate reutiliza un joc nou. Echipa joc
 | Izolare | Copie temporară, cache și rezultate externe. | Identități și spațiu de date Rentz proprii. |
 | Prezentare | Coordonare, accesibilitate și separarea modelului de controale. | Un consumator validează separat modelul ecranului și dispozitivele sale. |
 
-Proiectul nu copiază motorul Whist, algoritmul aplicației originale sau activele ei. Cartela de punctaj, atuul, licitația și seriile sunt concepte ale altui domeniu și nu intră implicit în modelul Rentz.
+Adoptarea unei cartele de punctaj, a atuurilor, licitației sau seriilor cere o regulă Rentz Lab explicită și un caz de test propriu.
 
 <a id="data-transfer-boundaries"></a>
 
@@ -38,7 +38,7 @@ flowchart LR
 
 - **Checkpoint privat** — restaurarea cere schema acceptată, identitate validă și replay legal. Seed-ul, comenzile acceptate și progresul profilului aparțin acestei frontiere.
 - **Proiecție debug** — starea publică și vederea locului uman sincronizează testul. Acționează controalele prin interfață și citește separat jurnalul privat pentru oracolul de replay.
-- **Captură originală** — păstrează sursa, identitatea încercării, calea originală și SHA-256 împreună cu recipisa. Observația din aplicația de referință rămâne dovadă pentru rularea și formatul ei.
+- **Captură originală** — păstrează sursa, identitatea încercării, calea originală și SHA-256 împreună cu recipisa.
 
 </details>
 
@@ -114,7 +114,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — Ce însoțește afirmația</strong></summary>
 
-- **Bază** — păstrează diferența dintre declarația autorului, observație și ipoteză. Profilul YAML, manifestul regulilor și catalogul observațiilor parțiale au fiecare propriul consumator.
+- **Bază** — manifestul leagă regula jocului de implementare și de teste. Profilul de punctaj furnizează valorile numerice.
 - **Probe** — rezolvarea unei referințe din manifest, execuția testului și confirmarea sensului regulii sunt verificări distincte. Test Kit păstrează comparația evaluată, iar jocul nou furnizează oracolul.
 - **Adaptor** — verifică păstrarea stării după o comandă refuzată, folosește o cale nouă pentru fiecare captură și confruntă originalele. Califică separat JVM și API-urile dispozitivului.
 

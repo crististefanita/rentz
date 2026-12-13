@@ -30,7 +30,7 @@ class RuleBindingGovernanceTest {
 
     private void verify() throws Exception {
         RuleCatalog.verifyBindings(project, List.of(new RuleCatalog.Claim(
-                "BINDING-CONTROL", "LAB_CONTRACT", "AUDIT", "RentzMatch.choose", "BindingExampleTest.verify")));
+                "BINDING-CONTROL", "LAB_RULE_IMPLEMENTED", "RentzMatch.choose", "BindingExampleTest.verify")));
     }
 
     static Stream<String> nonTests() {

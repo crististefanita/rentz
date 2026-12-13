@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Configurable laboratory profile; no claim that these defaults match the reference presets. */
+/** Configurable score profile for Rentz Lab. */
 public record ScoreProfile(int trickPenalty, int queenPenalty, int diamondPenalty, int kingPenalty,
                            int trickReward, int tenReward, List<Integer> finishRewards, Map<Integer, List<Integer>> finishingPlacesByPlayers) {
     private static final List<Contract> TOTALS_CATEGORIES = Card.immutable(

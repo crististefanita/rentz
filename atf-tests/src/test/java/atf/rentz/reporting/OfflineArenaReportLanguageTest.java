@@ -25,7 +25,7 @@ class OfflineArenaReportLanguageTest {
         assertTrue(text.contains("Paired distributions and rotated seats"));
         assertTrue(text.contains("Declared criteria and observed metrics"));
         assertTrue(text.contains("Complete matches audited for transitions and score"));
-        assertTrue(text.contains("Original application parity is unconfirmed"));
+        assertTrue(text.contains("Rentz Lab offline evaluation with the laboratory score profile"));
         assertFalse(text.contains("Criterii declarate"));
         assertEquals(assessment,summary.families().getFirst().assessment());
         assertFalse(assessment.promotes(),"One cluster must not become a promoted candidate when report copy changes");

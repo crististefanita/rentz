@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Modulul oferă o interfață nativă minimală pentru motorul Rentz: masă cu trei până la șase locuri, adversari Normal/Hard, cărți proprii, alegerea sub-jocului și istoricul punctelor. Interfața consumă nucleul vizual comun, cu profil de laborator și reguli Rentz proprii; calificarea fidelității față de aplicația originală rămâne distinctă.
+Aplicația prezintă motorul Rentz Lab la mese de trei până la șase locuri. Jucătorii aleg adversari Normal sau Hard, văd cărțile proprii, aleg sub-jocul și consultă scorul. Interfața folosește nucleul vizual comun și profilul de punctaj Rentz Lab.
 
 [Nucleul UI](../../docs/rentz/adapters/ATF_UiIntegration.md) este consumat în configurația live: meniu, editor de nume, temă, chenare, geometrie, mână și depuneri. [Atlasul prezentării](src/main/java/ro/rentzlab/app/ui/README.md) delimitează adaptoarele Rentz, iar [feedback-ul](../../docs/feedback/ATF_Rentz_UI_ToDo.md) păstrează diferențele încă necalificate.
 

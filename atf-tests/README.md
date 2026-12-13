@@ -30,7 +30,7 @@ flowchart LR
 | Sursă | Contract |
 |---|---|
 | [RuleProfiles](src/main/java/atf/rentz/RuleProfiles.java) | Citire YAML strictă și identitate explicită de laborator. |
-| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Valori parțiale și legături la implementare și declarații JUnit eligibile; [analiza sintactică](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) rămâne distinctă de execuție. |
+| [RuleCatalog](src/main/java/atf/rentz/RuleCatalog.java) | Verifică apartenența regulilor Rentz Lab și declarațiile implementării și ale testelor JUnit eligibile. [Auditul legăturilor](../docs/rentz/verification/ATF_Qualification.md#legăturile-manifestelor-către-teste) verifică sursa înainte de rulare. |
 | [YamlDocuments](src/main/java/atf/rentz/YamlDocuments.java) | Un singur document, fără chei duplicate sau ignorarea unui document suplimentar. |
 | [PolicyInputs](src/main/java/atf/rentz/PolicyInputs.java) | Buget, ponderi finite și legături ale regulilor tactice la cod și componente. |
 | [FamilyAnalysis](src/main/java/atf/rentz/arena/FamilyAnalysis.java) | Agregarea pură a rotațiilor, metricei și costurilor; independentă de simulare și I/O. |
@@ -114,7 +114,7 @@ Rezultatul roșu se păstrează înaintea curățării, iar aceleași criterii s
 | [Adaptorul compilat de test](src/test/java/atf/rentz/android/RentzNativeFlow.java) | Separă decizia independentă, auditul și publicarea; [componentele CLI](src/test/java/atf/rentz/android/RentzNativeFlowTest.java) verifică procesele fără ADB. |
 | Descriptorul `native-runtime.json` | Identifică sursa, clasa compilată și classpath-ul explicit al rulării calificate; lansatorul verifică hash-urile înaintea utilizării. |
 | [Guvernanța sursei](src/test/java/atf/rentz/governance/SourceLayoutTest.java) | Verifică [inventarul declarat](../config/java-source-layout.json): source-set-uri mixte, acoperirea fișierelor active, coeziune și limite de import. |
-| [Protocolul Android](../docs/rentz/adapters/ATF_Android.md) | Delimitează distribuirea completă, istoricul și reluarea față de o partidă completă sau echivalența cu aplicația originală. |
+| [Protocolul Android](../docs/rentz/adapters/ATF_Android.md) | Leagă scenariile native de dovezile pentru distribuire completă, istoric, repornire sau partidă completă. |
 
 **Traseul Android de release.** 3 mâini complete, cu Rentz prima.
 

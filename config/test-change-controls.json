@@ -1569,6 +1569,46 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "1f38677c4fc9b28a1056694de0da5ca08465eca681f3fc5cdc73d4dcb2960093"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java",
+      "owner": "Rentz Lab verification",
+      "reason": "Qualify the Rentz Lab rule manifest and preserve supported scoring inputs.",
+      "criterion": "The manifest rejects foreign owners, duplicate claims and unknown fields. Current and legacy score inputs preserve the same values.",
+      "proof": "RentzRuleComponentTest original Maven XML and Quick evidence receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b674d45b117fcba26b022c387b14c31467b2364451d6f831ac2b292442cef7d0"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java",
+      "owner": "Rentz Lab verification",
+      "reason": "Qualify rule bindings using the owned manifest vocabulary.",
+      "criterion": "A comment or ineligible declaration cannot satisfy the manifest binding.",
+      "proof": "RuleBindingGovernanceTest original Maven XML and Quick evidence receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "ce11098e840d70b1fd01a9d3d921f83f77d2c1ea042c3ce3c98c81789df245eb"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/reporting/OfflineArenaReportLanguageTest.java",
+      "owner": "Rentz Lab verification",
+      "reason": "Keep the arena report within the Rentz Lab evaluation scope.",
+      "criterion": "The report preserves the local scope and English explanatory text.",
+      "proof": "OfflineArenaReportLanguageTest original Maven XML and Quick evidence receipt.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "acf9b2b7a2a23169e84175d849ebc72d79b397526d86ef78890a5fbf3c7ddf02"
+    },
+    {
+      "path": "atf-tests/tools/run-android-sanity.ps1",
+      "owner": "Rentz Lab verification",
+      "reason": "Describe the native acceptance and package scope exercised by the existing runner.",
+      "criterion": "The result identifies the Rentz Lab APK and local journeys in the receipt. Commands and their order remain identical.",
+      "proof": "PowerShell parser and original diff for the receipt description.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "409634f036596936866559ba601eb925978e87a4d22ee1d01cdbb1d4a71e8b7d"
     }
   ]
 }
