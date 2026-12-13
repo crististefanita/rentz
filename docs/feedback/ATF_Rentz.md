@@ -30,14 +30,6 @@
 
 Totale plus intră în portofoliul disponibil după calificarea punctajului și a regulii de închidere. Pentru expunerea portofoliilor în Android sau Web, adăugați selecția și identitatea ei în formatul jurnalului înaintea calificării pe dispozitiv. [Sursele regulilor](../rentz/game/ATF_RuleSources.md)
 
-## Platforma iOS
-
-**P1 · Responsabil: produsul Rentz.** Prima decizie este includerea iOS în produs. După aprobare, criteriile de mai jos se aplică unei livrări distincte. [Calificarea curentă](../rentz/delivery/ATF_Release.md#calificarea-ios)
-
-- **Componente.** Rulați aceiași vectori pentru reguli, scor, Normal/Hard, configurare și reluare pe motorul iOS ales. Testați separat persistența și lifecycle-ul adaptorului.
-- **Acceptanță nativă.** Fixați versiunile Xcode și iOS folosite, verificați matricea declarată și probați pe un iPhone fizic instalarea, o partidă, salvarea și reluarea.
-- **Distribuție.** Identificați artefactul, semnarea și receiptele canalului iOS. Într-o probă negativă, prezentați APK și dovezi Android pentru o livrare care declară și iOS. Poarta viitoare trebuie să identifice dovada iOS absentă și să blocheze acea calificare.
-
 ## Contracte înrudite
 
 - [Guvernanță reutilizabilă și adopția Kit](README.md#contract-generic-pentru-guvernanță)

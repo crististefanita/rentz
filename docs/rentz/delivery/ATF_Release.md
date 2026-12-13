@@ -20,9 +20,24 @@ Revizuiește candidatul în această ordine.
 
 Folosește [reluarea calificării](../verification/ATF_Qualification.md#recovering-qualification) când rularea se încheie fără o recipisă utilizabilă.
 
-## Calificarea iOS
+<a id="calificarea-ios"></a>
 
-Catalogul și porțile RAG curente califică exclusiv APK-ul Android. O eventuală livrare iOS cere o țintă nativă, propriul artefact semnat și porți explicite de calificare și distribuție. [Criteriile de extindere](../../feedback/ATF_Rentz.md#platforma-ios)
+## Domeniul livrării
+
+| Platformă | Livrare și verificare |
+| --- | --- |
+| Android | [Catalogul APK-urilor semnate](../../../release/README.md), cu dosarul RAG și verificarea APK-ului instalat. |
+| Web | [Workflow-ul GitHub Pages](../../../.github/workflows/rentz-pages.yml), cu buildul și calificarea în browser. |
+| iOS nativ | Prioritate foarte mică. O livrare nativă începe după o decizie separată de produs. |
+
+<details>
+<summary><strong>Admiterea unei viitoare ediții native iOS</strong></summary>
+
+- **Componente.** Rulează aceiași vectori pentru reguli, punctaj, Normal și Hard, configurare și reluare pe ținta iOS aleasă. Verifică separat persistența și ciclul de viață.
+- **Dispozitiv.** Fixează versiunile Xcode și iOS și califică matricea declarată. Pe un iPhone fizic, verifică instalarea, o partidă, salvarea și reluarea.
+- **Distribuție.** Identifică artefactul semnat iOS și recipisele canalului. Verifică dacă un candidat iOS cu dovezi exclusiv Android semnalează lipsa dovezilor iOS.
+
+</details>
 
 ## Versiunea candidatului și staging
 

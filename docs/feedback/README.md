@@ -30,6 +30,7 @@ Criteriile de acceptanță sunt în registrele responsabile. Tabelul grupează p
 | Moștenirea tipizată a testelor | Oracolul Jupiter a calificat rezolvarea generică folosită de inventarul Rentz. [API și cazuri](ATF_Shared_Governance.md#remaining-reuse-boundary) | **8 → 7.** API-ul reutilizabil este calificat în Rentz. |
 | Regulile și punctajul Rentz Lab | Decizie de produs. [Contractul regulilor](../rentz/game/ATF_RuleSources.md) | **7 → 6.** Produsul folosește regulile și profilurile proprii. Criteriul de comparație a fost retras. |
 | Domeniul acceptanței native | Decizie de produs. [Acceptanța Android](../rentz/adapters/ATF_Android.md) | **6 → 5.** Acceptanța pe dispozitiv acoperă APK-ul Rentz Lab. Criteriul extern de pornire a fost retras. |
+| Domeniul livrării curente | Decizie de produs. [Android, Web și opțiunea iOS](../rentz/delivery/ATF_Release.md#calificarea-ios) | **5 → 4.** Android și Web sunt active. iOS nativ trece la prioritate foarte mică. |
 
 La închidere, consemnați criteriul acceptat și dovada originală. Actualizați tabelul când se schimbă ce mai rămâne de făcut într-un rând. Publicați edițiile verificate și confirmați sincronizarea copiei live cu origin/main.
 
@@ -37,15 +38,14 @@ La închidere, consemnați criteriul acceptat și dovada originală. Actualizaț
 
 ## Priorități deschise și criterii rămase
 
-Tabelul are **5 priorități deschise**. Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
+Tabelul are **4 priorități deschise**. Scorul de prioritate adună impactul /40, lacuna /30, lucrabilitatea /20 și datoria documentară /10. Scorurile ordonează lucrările în interiorul fiecărei clase P1, P2 și P3.
 
 | Ordine | Prioritate și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
 | 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | [Dovezile APK-ului public](../../release/README.md) sunt verificate. Califică o ediție pe runnerul privat `rentz-release` și leagă APK-ul semnat, rapoartele native și ZIP-ul acelei rulări de publicare. |
 | 2 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Califică importul și sincronizarea profilului, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă. |
-| 3 | **P1 · Suport iOS și calificare** · [criteriile iOS](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decideți dacă platforma intră în scop. După aprobare, adăugați țintă nativă, build, teste și dovezi independente. |
-| 4 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compară pe distribuiri noi, documentează samplerul și verifică politica selectată în APK-ul semnat. |
-| 5 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
+| 3 | **P2 · Promovarea AI și calibrarea lumilor** · [calitatea Rentz](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compară pe distribuiri noi, documentează samplerul și verifică politica selectată în APK-ul semnat. |
+| 4 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
 
 <details>
 <summary><strong>Legenda scorurilor și închiderea</strong></summary>
@@ -55,6 +55,10 @@ Tabelul are **5 priorități deschise**. Scorul de prioritate adună impactul /4
 - Închide criteriul de testare cu recipisa originală. Înregistrează retragerea din scop ca decizie de produs.
 
 </details>
+
+### Prioritate foarte mică
+
+- **iOS nativ.** Reevaluează opțiunea când o decizie separată de produs o introduce în planul de livrare. [Criterii de admitere](../rentz/delivery/ATF_Release.md#calificarea-ios)
 
 ## Închidere și transfer
 
