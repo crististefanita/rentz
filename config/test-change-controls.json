@@ -1007,8 +1007,8 @@
       "owner": "Rentz release catalog",
       "reason": "Qualify the two-release retention rule through the GitHub adapter.",
       "proof": "GitHubRetirementAdapterTest XML and component Extent.",
-      "criterion": "Only the third stable edition is archived and deleted. The previous edition and all tags are preserved.",
-      "sha256": "a3fadcd98081c82d13a69cbe52918e4131d7dc618f4a7f994c9b3b4abba794d1"
+      "criterion": "Only the third stable edition is archived and deleted. The previous edition and all tags are preserved. An English README qualifies through the shared catalog verifier.",
+      "sha256": "8a9bec0f479c751f6f2e6a7a593e18a7ffd0f0a3deebabd80348c15e9cae6be8"
     },
     {
       "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
@@ -1299,6 +1299,16 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "df3ac39a8dca0d27139653beff77ef56a7ff6ff08569ac34351065be83c89e27"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/publication/GitHubRetirement.java",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "owner": "Rentz release catalog",
+      "reason": "Share the bilingual catalog guard in the retirement adapter.",
+      "proof": "GitHubRetirementAdapterTest and RetirementEvidenceTest XML and component Extent.",
+      "criterion": "Accept the English and Romanian game sections while requiring the exact active download and refusing additional APK routes.",
+      "sha256": "bf766a765cc33c9335727c4cbcf47a2ba65303a561cd8dd3c99b1116993aa01a"
     }
   ]
 }
