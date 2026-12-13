@@ -777,7 +777,7 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "owner": "Rentz Android",
-      "sha256": "996747fa915155947e8263f1cbc0e89bff14e4e01b07cf303c5ad5e2fa27281c",
+      "sha256": "82577069a772791818d4478884e267bdb697361b0161fa23927f1c40659bc1a1",
       "criterion": "Reject malformed saved state and export every settled public ledger row without seed, private commands or other hands. Recover the same ledger after replay."
     },
     {
