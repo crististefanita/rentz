@@ -44,11 +44,11 @@ The table has **5 open priorities**. The priority score adds impact /40, unmet c
 
 | Order | Priority and criterion | Priority /100 | Remaining work |
 |---:|---|---:|---|
-| 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Retain the signed and native evidence for the staged SHA and verify its execution ZIP from the published catalog. Exercise the [native resume procedure](../rentz/delivery/ATF_Release.md#resume-native-acceptance) on the runner before device operations. |
+| 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The [public APK evidence](../../release/README.md) is verified. Complete the private run on `rentz-release`, then bind its signed APK, native originals and execution ZIP to publication. |
 | 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
 | 3 | **P1 · iOS support and qualification** · [iOS criteria](ATF_Rentz.md#platforma-ios) | 66 (20+25+14+7) | Decide whether iOS is in scope. Approval would require a native target, build, tests and independent evidence. |
 | 4 | **P2 · AI promotion and hypothetical-deal calibration** · [Rentz quality](ATF_RentzQuality.md) | 82 (33+26+15+8) | Compare on fresh deals, document the sampler and verify the selected policy in the signed APK. |
-| 5 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify the private channel with the three required accounts and retain the live receipt and Extent report. |
+| 5 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
 
 <details>
 <summary><strong>Score legend and closure</strong></summary>
