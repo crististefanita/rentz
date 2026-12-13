@@ -192,7 +192,9 @@ Doubling applies once per player, including finish awards. Before a match, the e
 | Sequences | Finish before opponents using legal continuations and rank effects. There is no led suit. |
 | Inference | Own cards, public moves, passes at their actual boundary, hand sizes, points and finish order. Opponents' hands and future deck order remain hidden. |
 
-The YAML manifest records rule ownership and test bindings. The score profile supplies points. [Normal and Hard players](ATF_Learning.md) have separate strategy weights, mechanisms and budgets, with a retained reference for comparison. Qualify separately by subgame, position and player count because aggregate gains alone cannot establish mastery of every rule.
+The YAML manifest records rule ownership and test bindings. The score profile supplies points.
+
+[Normal and Hard players](ATF_Learning.md) have separate strategy weights, mechanisms and budgets, with a retained reference for comparison. Qualify separately by subgame, position and player count because aggregate gains alone cannot establish mastery of every rule.
 
 <a id="conservare-și-limite"></a>
 ## Conservation and limits
