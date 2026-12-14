@@ -1,1624 +1,266 @@
 {
   "schemaVersion": 1,
-  "base": "c71e0af6d056c5c3facbf3f0662619159f467ab9",
+  "base": "d796d4edd95da33380b8830abc36e99d5a42d8fa",
   "controls": [
     {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/InheritedMethods.java",
-      "owner": "Rentz source discovery",
-      "reason": "Qualify a reusable typed Java override resolver independently of annotation policy.",
-      "criterion": "The Rentz adapter preserves default methods, generic chains, visibility, nested suites and the source inventory bridge.",
-      "proof": "Original InheritedTestInventoryTest XML and Quick source-selection receipt.",
+      "path": "artifacts/index.json",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Admit the catalog at its new root without changing its edition inventory.",
+      "proof": "ReleaseGovernanceTest and the artifact migration inventory verify the same versions and manifest digests.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "82fa27147ee32a2fd699e360f0f964980eb045c7a1a8e560406f40892ecea55b"
+      "sha256": "53f3172da27b63400df41fc5cd7abfc8b2863978cdc5c8e58b4c6663eb29e0a0"
     },
     {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java",
-      "owner": "Rentz source discovery",
-      "reason": "Qualify a reusable typed Java override resolver independently of annotation policy.",
-      "criterion": "The Rentz adapter preserves default methods, generic chains, visibility, nested suites and the source inventory bridge.",
-      "proof": "Original InheritedTestInventoryTest XML and Quick source-selection receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "1ac27af29ec6610e68c4082231aee46e9a7ddac3b5f61e1d3b49a4bcca22e8db"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Verify a configured contract portfolio at the engine and public replay boundaries.",
-      "criterion": "Every seat chooses exactly the enabled contracts at three through six seats. The match ends at the planned hand count and replay rejects a disabled historical contract.",
-      "proof": "MatchScheduleUnitTest and original focused and Quick XML, Maven log and receipts.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "c24780ceb5d2b30c891a410ad50f492433025d95c6e87fd5010be87005c91ecb"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java",
-      "owner": "Rentz source discovery",
-      "reason": "Qualify the typed Java override resolver through the real Jupiter engine.",
-      "criterion": "A transitive generic override preserves the engine verdict. Default methods, nested suites, package visibility and composed markers retain their previous behavior.",
-      "proof": "InheritedTestInventoryTest, original focused and Quick XML, Maven log and receipts.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "bc2ae78e80d3e10e7915e40f5de60e05b20af064416386ca5661902372c17997"
-    },
-    {
-      "proof": "Original Gradle Quick JUnit XML, Gradle log and receipt. Replay the focused component cases from the test owner register.",
-      "reason": "Qualify migration at the repository and file boundary, including the first write from a newly claimed owner.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android lifecycle",
-      "sha256": "2e64601c6a9280e55602227888f6f0609f29ef8d6191f9b866f39c50b44cc956",
-      "criterion": "Legacy and current scored checkpoints replay with their original rules, profile, opening, commands and totals. Explicit names and profile progress survive atomic save. Unknown identities preserve the original bytes and cannot be overwritten by a first commit."
-    },
-    {
-      "proof": "Original Gradle Quick JUnit XML, Gradle log and receipt. Replay the focused component cases from the test owner register.",
-      "reason": "Qualify the pinned shared Android filter on the Rentz profile adapter.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/RentzNameInputComponentTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android profile",
-      "sha256": "136c993264818a5c030122ab3c74ba16373a10fd1d0d724488c6469e9d18dccf",
-      "criterion": "Typing and paste preserve whole supplementary letters and reject the eleventh as a whole. NFC and trimming use the save boundary, and invalid names still fail validation."
-    },
-    {
-      "proof": "ReleaseGovernanceTest availability positive control and four negative receipt mutations.",
-      "reason": "Build the unavailable-edition fixture from the complete retained catalog.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "a0fbaaa5fa4e9b731d5f0e64fed7c3b95264f09ec79a39689a765ce854ba570f",
-      "criterion": "Both retained editions survive setup and the original receipt mutations still fail at the availability gate."
-    },
-    {
-      "proof": "PortableUiBuildTest and component-suite-extent.html",
-      "reason": "Bind both adapters to the same admitted producer and verify all shared core source bytes against the pinned sources archive.",
-      "path": "atf-tests/src/test/java/atf/rentz/libraries/PortableUiBuildTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Card Table Android-WEB parity",
-      "sha256": "e3e25aaa8d3f202ab58d1ef2c4155ffd15b88d30bc55b301d40999502b6de766",
-      "criterion": "Reject producer, receipt, source inventory and per-file SHA-256 mismatches; execute from the offline quick collection without emulator. Require the exact Android and Browser inventory of the current pinned packages."
-    },
-    {
-      "proof": "Android JVM XML and the native comparison at 720x1280 with font scale 1.5.",
-      "reason": "Keep the shared primary action visible on the compact score page before secondary links.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzSharedPresentationTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Card Table Android-WEB parity",
-      "sha256": "f1bc21b63ce180c9f86e5f9dc259467b6c32c85bb840d1906ebef3578a766ac9",
-      "criterion": "Setup and score use the same primary button overload, and continuation precedes scoring details."
-    },
-    {
-      "path": "config/test-collections.json",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set. Run the shared command-disclosure rule in Quick CI. Include the card contract in Quick. Include replay, last-trick proof, DecisionEvaluator, sampler, utility, command admission and search admission unit suites in Quick. Qualify configurable engine schedules and source inheritance in Quick.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source. Quick includes the scoped documentation style check. Execute CardUnitTest in the focused Maven collection. The Maven selector includes isolated public replay, journal admissibility, objective, command admission, contract schedules and the Jupiter inheritance oracle while retaining every previous selector.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes. DocumentationStyleGovernanceTest. CardUnitTest and paired JaCoCo XML. Original Quick XML and paired engine JaCoCo reports for the new unit cases.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "65ad55a9fd97e2a05aad752706c7504fa2331cfa04444e722bfcb0b39002c22f"
-    },
-    {
-      "path": "config/infrastructure-workspaces.json",
-      "owner": "Rentz Android release evidence",
-      "reason": "Register the Quick evidence review alongside the launched evidence producers. Register the Android readiness probe as a release evidence producer.",
-      "criterion": "Editorial engine evidence stays in the registered data root and native APK qualification keeps its full scope. Register the execution archive producer and its standalone verifier. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "Infrastructure policy check and fresh, editorial and fallback Gradle receipts.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "1d0425f3cd88c2b24894b6372279a2893a6bdf04232c1c86f78a7f051a3a3cf3"
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Give the signed qualification candidate a distinct version and Android versionCode.",
-      "path": "rentz-lab-app/app/build.gradle",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "a917ae0183c316007580f51a0b5959e709aa70f0d7a598b29d00a3c3c0928215",
-      "criterion": "Candidate 0.36.6 versionCode 46 matches Gradle and the release catalog. Published editions retain their current metadata and evidence."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Record the verified publication and both retained editions.",
-      "path": "release/index.json",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "53f3172da27b63400df41fc5cd7abfc8b2863978cdc5c8e58b4c6663eb29e0a0",
-      "criterion": "Current 0.36.6 identifies the signed APK and three original catalog reports. Retained 0.36.5 keeps its independently verified evidence."
-    },
-    {
-      "proof": "Native hierarchy and screenshots for both primary actions on the same display profile.",
-      "reason": "Keep the consecutive-game runner bound to the actual shared Rentz menu and qualify the compact Next hand affordance from rendered native bounds.",
-      "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Android UI qualification",
-      "sha256": "750fe72e42448780eb79282f5f809100ea1141f8f04f923d1e5b86341daf0ea3",
-      "criterion": "The native setup and score continuation have matching heights, widths and horizontal alignment. On the table the continuation keeps its separate compact layout, and selectors retain bounded gestures."
-    },
-    {
-      "proof": "test-ui-selectors.ps1 assertions.json and Android UI qualification Extent",
-      "reason": "Guard the native tap deadline and ensure the runner targets actual menu labels instead of retired aliases.",
-      "path": "atf-tests/tools/test-ui-selectors.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Android UI qualification",
-      "sha256": "9188e0a55434b37e9b82e111391c051ccef36a94a48768c88f1a1b9d8faab5fb",
-      "criterion": "The selector component requires a bounded Tap deadline, resolves Score sheet and Score history, rejects Results and the obsolete Game history alias, traverses five changing score-page views within budget, and emits 112 distinct comparisons."
-    },
-    {
-      "proof": "RentzUiOracle.psm1 and the offline selector component Extent.",
-      "reason": "Keep score-page action discovery bounded while allowing deeper scroll traversal to reach the actual native control.",
-      "path": "rentz-reference/tools/RentzUiOracle.psm1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Android UI selector contract",
-      "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490",
-      "criterion": "Find-RentzVisibleControl continues in the current direction until the control, an unchanged scroll edge, the deadline, or the declared finite gesture budget is reached; it does not reverse after a fixed three gestures."
-    },
-    {
-      "proof": "test-qualified-runtime.ps1 controls.json",
-      "reason": "Exercise the original Extent catalog contract with offline Git fixtures.",
-      "path": "atf-tests/tools/test-qualified-runtime.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Android UI qualification",
-      "sha256": "c45d2a0c3057d7c4a4c05ed84da5f8cea71b9ee60b0f7dc76007a4a8cf0d12e9",
-      "criterion": "Both exact blobs pass. Missing declarations, missing links, foreign source claims and same-length replacements are rejected. The missing catalog declarations control expects the current Extent and ZIP verifier diagnostic."
-    },
-    {
-      "proof": "DocumentationContractTest and DocumentationControlsTest",
-      "reason": "Preserve executable build declarations and startup prerequisites across English and Romanian guide editions.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz executable documentation",
-      "sha256": "b30acacf6bb07113119c3fe5a361389be3c7cf166a8fc9bf4a56e6caac6db455",
-      "criterion": "A root overview, stack and game section must share one locale. Both module overview spellings retain the same structural checks, verified launcher, SDK requirement and asset links. Reject an active archive, attempted reclassification, overlapping roots and escaped paths."
-    },
-    {
-      "proof": "Build-RentzPages.ps1 -ComponentsOnly and its four journal selectors.",
-      "reason": "Run focused journal checks without compiling the browser bundle.",
-      "path": "atf-ui-browser/Build-RentzPages.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Web JVM qualification",
-      "sha256": "3ca9db55712d3c81f2861dacf13e6f7e07fc4bc94d5de9321f0fada4432409f0",
-      "criterion": "Each focused selector runs its own contract and returns after the JVM proof. Multiple selectors are refused. The broad job still executes the other Pages component checks."
-    },
-    {
-      "proof": "Rentz score action component Extent and inline browser screenshots.",
-      "reason": "Keep the Rentz WEB score action face compact while preserving the shared accessible touch target.",
-      "path": "atf-ui-browser/pages/web/rentz.css",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "WEB–APK Rentz score presentation",
-      "sha256": "c7a34c73c3a7271292ab13b0eb50fd471fe7b279dca624edb08f88be9b6625f2",
-      "criterion": "The Next hand face is 28px at normal text scale within a minimum 48px target and expands with readable text at larger scales without affecting other actions."
-    },
-    {
-      "proof": "Rentz score action component Extent and inline browser screenshots.",
-      "reason": "Verify the localized Next hand action's WEB face and touch target across compact viewports and text scales.",
-      "path": "atf-ui-browser/pages/verify-score-actions.mjs",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "WEB–APK Rentz score presentation",
-      "sha256": "8be30d866392b6c77f48632fc1a25559d134a25488583322f095ec67d2d49b25",
-      "criterion": "All 18 language, viewport and text-scale profiles keep one reachable Next hand action, a 48px or larger target, a compact face inset by 9px and the unchanged callback sequence."
-    },
-    {
-      "proof": "Rentz browser-rendering component Extent and browser menu/photo verification.",
-      "reason": "Guard the shared Whist history-first route order and localized Rentz labels in the browser adapter.",
-      "path": "atf-ui-browser/pages/verify-rentz-ui.mjs",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "WEB–APK Rentz card presentation",
-      "sha256": "aa66d0a2edb826517a2dfb28cd98a0e7ecad7607d148dc154bd7c28811a3183d",
-      "criterion": "The rendered empty slot is centered without affecting played faces; achievements retain readable width, visible title/pagination/close controls, scroll only the long list, and reset that list on page navigation."
-    },
-    {
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "path": "atf-tests/src/test/java/atf/rentz/libraries/LibraryAdoption.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz governance and J0 shared library adoption",
-      "sha256": "5493613c6dfcd091f181e46b865c4f2c5eb69fa18752cbaf75c281b268cb6e3c",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes."
-    },
-    {
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "path": "atf-tests/src/test/java/atf/rentz/libraries/LibraryAdoptionTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz governance and J0 shared library adoption",
-      "sha256": "3d1c23bd96cf9978cb4a74abb470008189ecf8b201e80ad36c486361a6d2aac6",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes."
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
-      "owner": "Rentz governance",
-      "reason": "Protect the execution archive producer and verifier. Protect the focused launcher and both documentation edition checks in the test-change baseline. Protect the LangGraph pilot and its producer controls. Protect the Android release preflight producer.",
-      "criterion": "The exact scripts are reviewed by the same test and qualification change controls. Governance protects the launcher, the discovery controls, the engine evidence runner, the Atlas validator and the LangGraph producer controls. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "TestChangeGovernanceTest against the actual candidate and branch-specific baseline. TestChangeGovernanceTest XML.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "5c1154e84065feee929beb67d7337147fddea8a612a5de8218e59cc6f6b74ab3"
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "scripts/run-rentz-components.ps1",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "844345ef2c3807bc4068155cc6359d99e0779d30587b3c9420d893f525415a29",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted. Preserve verified Maven cache admission and evidence for the qualified source."
-    },
-    {
-      "proof": "LibraryAdoptionTest and the J0 source-input digest verification",
-      "reason": "Bind g19 to the published J0 commit, the source-input seal and the qualified pair.",
-      "path": "config/library-provenance.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared governance adoption",
-      "sha256": "37e71bdbe6d9b762b7cd98a9bfd1204434707ee99f709a8f40230fc4c09d6866",
-      "criterion": "Reject a missing or malformed producer commit, a changed source-input digest or a failed qualification."
-    },
-    {
-      "proof": "Git old-path SHA equals config copy SHA; LibraryAdoptionTest asserts absence at root.",
-      "reason": "Remove the root-level duplicate location after relocating the exact manifest bytes to config/.",
-      "path": "library-provenance.json",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Library adoption governance",
-      "sha256": "07e2ff85268c1d412a85600f691e418cef02678054ba7c77d9d7a5df78aa0865",
-      "criterion": "Deletion is accepted only with the config copy present and byte-identical; no consumer continues to read the old root path."
-    },
-    {
-      "proof": "DocumentationControlsTest with positive and negative diagram fixtures. DocumentationControlsTest.governanceCommandsUseTypedFencesInsideNamedDisclosuresClosedByDefault.",
-      "reason": "Recognize the canonical localized module-map headings and verify the state diagram orientation policy. Exercise the Rentz command-disclosure adapter with the real J0 library.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "f1505cf3a1605cb3289dbb46d32b4eb683f33b1d07b2bb15d5b6c5c271e559b0",
-      "criterion": "Both headings still precede delivery and the first game. A horizontal directive passes; missing, commented and vertical directives produce a diagnostic. A named disclosure passes; visible commands, open attributes, generic summaries and missing closing tags fail. Run the same command-disclosure rule on the release and qualification guides."
-    },
-    {
-      "proof": "Rentz browser flow component Extent and WEB achievements browser navigation checks",
-      "reason": "Exercise expanded achievements, long-page scrolling and pagination while keeping the dialog controls visible.",
-      "path": "atf-ui-browser/tests/rentz-web-flow.mjs",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz WEB flow qualification",
-      "sha256": "0ac6d404e8d9bf50f0cecd5b8b2de8b9ae244d7e0187fc7434810b13d72aad9e",
-      "criterion": "The flow opens Realizări, records catalog/detail, page bounds and long-list scrolling through the Extent callback, navigates forward and back to the list top, then closes."
-    },
-    {
-      "proof": "Android JVM XML for table geometry and compact table continuation.",
-      "reason": "Preserve shared card-slot and seat alignment while qualifying the compact Rentz continuation affordance across display profiles.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/RentzCardSpaceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "WEB–APK Rentz card presentation",
-      "sha256": "2cd6ca51a45555df009ab6dc9793a0463c9e37d917e1bf6d54b8bebbd762bc12",
-      "criterion": "The table action keeps a capped width and a 28dp visible face within a 48dp target. Seat anchors, card indices and the action width below 220dp remain covered."
-    },
-    {
-      "proof": "LibraryAdoptionTest checks the selected Governance Kit JAR and POM.",
-      "reason": "Select the qualified J0 Governance Kit that measures visible table labels.",
-      "path": "pom.xml",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared governance adoption",
-      "sha256": "5c6e54fba4910d57b048c1f65aa83a17ecb895de983ea0a3acdce878439234c6",
-      "criterion": "Accept the bound governance archive and reject changes to the selected pair or producer identity. Preserve verified Maven cache admission and evidence for the qualified source."
-    },
-    {
-      "proof": "Verified j27 library adoption and regression Extent.",
-      "reason": "Retire the superseded Reporting j25 pair after the j27 pair is pinned and loaded by the consumer tests.",
-      "path": "lib/atf-reporting-1.0.0-j25.jar",
-      "expires": "2027-01-31",
-      "allowDelete": true,
-      "owner": "ATF Reporting library adoption",
-      "sha256": "e27f0293ec6b8d3ac824d00dc1ffcb4c19685c5d12f80e8e00d0333c2c145026",
-      "criterion": "The old Reporting pair is absent; j27 JAR/POM hashes and physical class origin are verified by LibraryAdoptionTest."
-    },
-    {
-      "proof": "Verified j27 library adoption and regression Extent.",
-      "reason": "Retire the superseded Reporting j25 pair after the j27 pair is pinned and loaded by the consumer tests.",
-      "path": "lib/atf-reporting-1.0.0-j25.pom",
-      "expires": "2027-01-31",
-      "allowDelete": true,
-      "owner": "ATF Reporting library adoption",
-      "sha256": "0f193e28c30598a94d319bcb6eb32272030de65eca6b110b338f2b273dcf20d3",
-      "criterion": "The old Reporting pair is absent; j27 JAR/POM hashes and physical class origin are verified by LibraryAdoptionTest."
-    },
-    {
-      "proof": "Verified j27 library adoption and regression Extent.",
-      "reason": "Pin the current verified Reporting j27 binary and matching Maven descriptor for this consumer.",
-      "path": "lib/atf-reporting-1.0.0-j27.jar",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "ATF Reporting library adoption",
-      "sha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e",
-      "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
-    },
-    {
-      "proof": "Verified j27 library adoption and regression Extent.",
-      "reason": "Pin the current verified Reporting j27 binary and matching Maven descriptor for this consumer.",
-      "path": "lib/atf-reporting-1.0.0-j27.pom",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "ATF Reporting library adoption",
-      "sha256": "783601b3337829ea8fce72a1d85c81d23cd73c2df0b5db9839f0aba4b4dc501b",
-      "criterion": "Both pinned files match the provenance inventory and the reporting class is loaded from the expected JAR."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Resolve the live native acceptance guide from the adapters group.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlow.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "779c1e6950cf231acdc673447faf77120e56e0967c82f2024e8db03b61d757f2",
-      "criterion": "Keep the existing native checkpoints and evidence boundary."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Use the relocated Android guide and unchanged native evidence assertions.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "34c859d200ed191df9572393833abeada415d677ed0d4f7f50aaebdf61aa142c",
-      "criterion": "An unknown or unproven native step still fails the independent fixture."
-    },
-    {
-      "proof": "ReleaseCatalogCandidateVersionTest and ReleaseGovernanceTest.",
-      "reason": "Validate the current and previous published evidence catalogs independently.",
       "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "sha256": "caf7a72ac6a85246942a77d1ed4bebe30609a280ca898992482011f3bfc50973",
-      "criterion": "Reject a reversed or oversized catalog and any retained report or integrity mismatch."
+      "sha256": "b5768c2438c41493e636d28af5491391b3a61aa558ec95e4dbfa1e52fb3f6204"
     },
     {
-      "proof": "Android component Extent for local Rentz rankings.",
-      "reason": "Protect local ranking idempotence, stable seat/name/AI identity, persistence, ordering, supported table sizes and the shared top-40 bound.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/profile/RentzRankingsTest.java",
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleaseReadinessRag.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz profile component governance",
-      "sha256": "987b1dea200ac219e2753ff0e9b5bfaa4904a19977afa1970bb74eb987b04fdf",
-      "criterion": "A completed match is stored once, recreated adapters retain rows, scores sort descending with identity intact, malformed/incomplete matches and unsupported seats are refused, and the configured top-40 limit holds."
-    },
-    {
-      "proof": "Android component Extent for the native Rentz game menu.",
-      "reason": "Protect Whist history-first menu parity, localized labels, fixed route order and conditional Auto-play stop behavior.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/chrome/RentzGameMenuComponentTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz menu component governance",
-      "sha256": "cc1fbf1103bfe1e639eb83d8f5eecdd67619eea5a29c3a118bb8d81abf362b91",
-      "criterion": "RO/EN descriptors preserve history, score, conditional stop-auto, profile, rankings and home order; only active Auto-play shows stop-auto, every item calls its matching route and building the menu has no side effects. The menu order remains localized. A delayed selection from a retired table frame cannot navigate."
-    },
-    {
-      "proof": "Android component Extent for score sheet, history and ranking projections.",
-      "reason": "Protect Rentz-specific score symbols and shared score widgets across 3–6 seats and both adapters.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz score component governance",
-      "sha256": "d38f9f1fd4340d187922744c0fca3837f63d43b2eb80d7154e0b2371e3860a6e",
-      "criterion": "Live, settled, history, detail and ranking projections retain seat identity, Δ/Σ semantics, localized content and Rentz-only finishing awards across 3–6 seats; incomplete shapes and over-limit ranking rows are refused. The confirmed detail retains its original contributions after input mutation and rejects writes through the accessor."
-    },
-    {
-      "proof": "Catalog blob controls for the previous contract, the required ZIP and a changed ZIP.",
-      "reason": "Close publication against the original execution archive.",
-      "path": "scripts/verify-release-readme.ps1",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "8bbce26e94f572e484156df020214c16762db3605a91f8c55cd95fcc96c35581",
-      "criterion": "Check the catalog link, size and digest against the receipt and each declared Git blob, alongside both original Extent reports. Preserve pinned Quick release checks and original evidence when the launchers or catalog change."
-    },
-    {
-      "path": "config/documentation-policy.json",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git and declare the local governance index and test register in the active inventory.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; The local additions are checked by DocumentationContractTest and TestChangeGovernanceTest.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "427aa60f5d6d1cac3a191ea239cff4458a6ea8ed9d01ea06d5aeca0d30dcdb13"
-    },
-    {
-      "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire inactive Whist verification paths and retain Git provenance for the historical material.",
-      "path": "config/java-source-layout.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz workspace governance",
-      "sha256": "a74375eaee6597c03fe823eb2414bc80dfaaeee5c1b27d5fd3e839463e4de35a",
-      "criterion": "Remove the historical source exclusion and keep the active Java inventory unchanged. The pinned Governance Kit qualifies every declared build. Compare the inventory with the prior bridge, reject empty scopes, and verify Maven roots, library bytes and declared test roles. The table presentation decisions have no dependency on Android or its table renderer."
-    },
-    {
-      "proof": "Live workspace governance, DocumentationContractTest, SourceLayoutTest and TestChangeGovernanceTest.",
-      "reason": "Retire inactive Whist verification paths and retain Git provenance for the historical material.",
-      "path": "scripts/InfrastructureWorkspaces.psm1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz workspace governance",
-      "sha256": "9219d9f7eaf6c81239ae60afc0d34689e88e6ccb569ce4f974f7b58c46b7f1f1",
-      "criterion": "Do not exempt output trees of the retired source-only Test Kit from script inventory."
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/AnnotationGraph.java",
-      "reason": "The inventory shares the admitted syntax and source snapshot across the hierarchy, annotation graph and Rentz-specific decisions.",
-      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "e82f3064fcd579ebf52e9ac398cc2d9c6bbed293d5c1b11b484c008540d6fe38"
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/JavaTestDeclarations.java",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "c4eed104c42e0b59c287a551a9e75633a7795d87bcbe5dbb088063c651c18c23"
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestHierarchy.java",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "c26cf47e76945b1632394fe4b3d2d2dcf723ef18fe3fea7fc3c56c4987ed0d35"
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestLayers.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "644ca8f978e0c69eab8aa2bafbcd5c4fdb6ddd2d80615a8722596b647f6cfabe"
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/discovery/TestSourceInventory.java",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "0124b8adf1f5a8eb0dfb21aadeaa7a57508bf29d6e33368938c7ce2319aa1139"
-    },
-    {
-      "proof": "TestSourceInventoryTest, InheritedTestInventoryTest, TestLayerGovernanceTest and byte-for-byte inventory comparison.",
-      "reason": "Reuse parsed source and annotation definitions only within the owning inventory, while preserving hierarchy and syntax rejection.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/source/TestSourceInventoryTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz source inventory",
-      "sha256": "b4f082d538cffd265ca4bfe78463f818c04e31d89c9e10ea22051b6cc741104f",
-      "criterion": "Keep inventory-local annotation definitions, original line/column diagnostics, repair, composed Jupiter methods and source attribution."
-    },
-    {
-      "proof": "RentzSeatContinuityTest in the staged Pages component build and real-diff TestChangeGovernanceTest.",
-      "reason": "Verify the native layout policy and the Web layout endpoint with one pinned Whist oracle.",
-      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/app/ui/table/RentzSeatContinuityTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android and Web adapters",
-      "sha256": "0da4e825889620fca4205c4291910bb82992dc4b24772defcbe8268038e4a53a",
-      "criterion": "Exercise 3–6 seats at compact, standard and large-text sizes, covering Rentz arrival and trick collection. Reject every one-unit seat displacement and a missing seat in both adapters."
-    },
-    {
-      "path": "atf-tests/pom.xml",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "3040b9c32b4eb36548c4530274331db1d03fb6e412d1982a658010fcc066177b"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. The Rentz binding facade must invoke the published JavaSourceParser; the previous local compiler route produces a diagnostic with the physical source and a repair hint.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "57c95c87a662c38617d18fe9f20c997237c80ebce5a52737c08d73429bc2e1e9"
-    },
-    {
-      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
-      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/quality/AndroidStaticAnalysisTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android static analysis",
-      "sha256": "63e49658f3a65a5815dcfaf3fdc980d5b4d4898f79e5f37bb1b7195f382b9c8a",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness. The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
-    },
-    {
-      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
-      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
-      "path": "rentz-lab-app/app/static-analysis.gradle",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android static analysis",
-      "sha256": "f512d224cbed5bcb2220edb1b26ff1e0e93c87bb2c9ac4b244a478f51da3bcb6",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules. Shared native decoding preserves the local six-rule policy, strict package census and freshness."
-    },
-    {
-      "proof": "AndroidStaticAnalysisTest, native PMD and SpotBugs receipts and TestChangeGovernanceTest.",
-      "reason": "Qualify both Gradle Java source sets and their native static-analysis reports.",
-      "path": "rentz-lab-app/app/android-analysis-pmd.xml",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android static analysis",
-      "sha256": "62819625313b014abe6dc7a60a5b018946704d653afd88fdbc484cefba380c35",
-      "criterion": "Gradle analyzes authored Android debug and JVM tests and compares the native class population to the two javac outputs. Exact change review covers the profile and rules."
-    },
-    {
-      "path": "scripts/TestSourceInventory.psm1",
-      "reason": "Integrate the upstream governed source inventory and binary acceptance with the G6 publication.",
-      "criterion": "Preserve real compiler source paths, typed inheritance, complete reactor ownership and both original archive controls on the independently qualified G6 bytes. Inventory scanning allows 120 seconds per parser process and terminates the process tree on timeout.",
-      "proof": "SourceLayoutTest, TestSourceInventoryTest, LibraryAdoptionTest and the native source inventory bridge.",
-      "owner": "Rentz governance and J0 shared library adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "2334127b4a95575e9edb5ef4972afa048281af4abe36c56ab4df2209f93cad9d"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutRules.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "9b0c6b9b9376edbe52952815bc47451bf29402e0a2f00e375a3dc4cfb6f6f2ae"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationDiagramGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "75258b870b24bb18e51253aea5a037f28d65329ae3901917fcd5b9ad2830c240"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
-      "reason": "Apply the Rentz left-to-right state diagram policy using the pinned Governance Kit Markdown and Mermaid projections. Reuse the pinned Governance Kit to check closed command disclosures in governance guides.",
-      "criterion": "The existing shared checks retain their diagnostics. State diagrams require an opening direction LR directive. Runnable shell examples require a meaningful summary and a balanced, closed disclosure. Run the same command-disclosure rule on the release and qualification guides.",
-      "proof": "DocumentationDiagramGovernanceTest and DocumentationControlsTest. DocumentationStyleGovernanceTest and DocumentationControlsTest command fixtures.",
-      "owner": "Rentz executable documentation",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "405af4f56eb585468b6389091d158c781aa43312924aad038de7fbe364f3d4bd"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationProseGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "f3710cf5f4b4799171a87fc75e1eae9d21c3d3ba9043d562f0763fb68dd7fa3c"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationReadmeStructureGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "c534f09320fd4049b0ce333902d2aaee1f80ac612d5d174942487e3425089967"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationStyleGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "a655bfe75f5e806529811d23bdfc78b212ef4310f263a9c42edd69cd323f5ed7"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DynamicPathDocumentationArchitectureTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "917e2bb8b6806a5899d559136146104f72133b1cb9207e7a5dce18d766d9065c"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLinkGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "e0a2699a3fb44757833b9a5cec8f112446f2a92b07e3253f7398f86ace4dd1b5"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/DocumentationLocalLinks.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": true
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/links/MarkdownAnchorIndex.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": true
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/source/TestLayerGovernanceTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "cefa4010962c92a641df5e40b7c7efd41872869cebcdd62a0f304d2f8fc50cfd"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/reporting/ReportNarrativeGovernanceTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "90ca626664c158f72b5594912ad7a4e4b3773281efe2b0f182115afe6459837c"
-    },
-    {
-      "path": "config/documentation-validators.json",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "c7a1ec487ac8de0430f84941264c89c8fed153f7e5a9603beca373fe6acd36c0"
-    },
-    {
-      "path": "config/library-adoption.json",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "12a99d03316d758a8dfcdeda741b0450a8e4df45c632fbd3d6dcef679ecd3ceb"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutPolicyTest.java",
-      "reason": "Replace duplicated quality mechanisms with the pinned common library while retaining local policy and original native behavior.",
-      "criterion": "The exact changed source preserves original corruption, source ownership, annotation, inherited Jupiter, documentation and repair oracles; the selected physical library is actually loaded. Retire documentation into Git while keeping active inventory and release evidence governance.",
-      "proof": "Focused original JUnit governance/discovery/Reporting cohort, native XML and external adoption receipt; producer qualification remains separate.",
-      "owner": "Rentz shared governance adoption",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "sha256": "4922826c4f6c8641f0d046a42900d7859b0fef06f3a423d0e95481160affb89b"
-    },
-    {
-      "proof": "Android JUnit XML and JaCoCo report for SessionController.",
-      "reason": "Cover achievement notice ownership, published busy state and worker failure while its owner is active.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android lifecycle",
-      "sha256": "eff887c6eae95c6e0527577e500fd8644738e9ad4cc59c1becc5f55664185eb7",
-      "criterion": "A delegated decision on GAME and a forced pass publish the appropriate busy state. Notice payloads remain immutable. On worker failure the original exception is delivered once, saved state is preserved and the controller clears busy state."
-    },
-    {
-      "proof": "Android Gradle JVM red/green Extent and exact Git test-change governance. Focused JUnit and JaCoCo before and after the regression. Removing the guard in an isolated copy breaks the new test.",
-      "reason": "Introduce a direct regression for the Android static-review finding. Exercise the conditional publication guard for a revoked session owner.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionRepositoryTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "7bc044b8fd4010fcf42e4fc508ea60aa6e3c4c1f98bf01d2bf796efb93b75974",
-      "criterion": "A caller retaining the public monitor cannot block claim, persistence or publication. A claim still revokes the previous handle. A revoked handle receives false from conditional publication and leaves the current actor projection byte-identical."
-    },
-    {
-      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
-      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
-      "path": "rentz-lab-app/app/jvm-coverage.gradle",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "9cf063184c0f4195874f1b9a731ed9bd77ced468dcce8b70f44ee4b16ea5a0bb",
-      "criterion": "The separate coverage task uses the actual Android debug classes and the unfiltered JVM test execution. Native XML identifies the measured population."
-    },
-    {
-      "proof": "Original SessionJsonValidationTest Android JVM XML, Gradle log and receipt.",
-      "reason": "Verify private checkpoint validation and the public observation consumed by Rentz Lab integrations.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "82577069a772791818d4478884e267bdb697361b0161fa23927f1c40659bc1a1",
-      "criterion": "Reject malformed saved state and export every settled public ledger row without seed, private commands or other hands. Recover the same ledger after replay."
-    },
-    {
-      "proof": "Gradle JVM red/green Extent, JaCoCo native XML and exact Git test-change governance.",
-      "reason": "Qualify filter callback ownership and checkpoint validation on the JVM.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/screens/RentzAchievementFiltersTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "ece3d444eb1e2eed603fa81f670360afeffc9d38684b2ad3f91899c78244e3e6",
-      "criterion": "The current frame can apply or reset filters. Delayed callbacks from the old frame leave the query and rendered rows unchanged."
-    },
-    {
-      "proof": "Gradle JVM red and green Extent, JaCoCo and native static reports, plus exact Git test-change governance.",
-      "reason": "Qualify table frame decisions and achievement facts at the JVM boundary.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/achievements/AchievementTacticsTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "f4632b3c9720b7f9ac1163f11a5307481af4272d73efad915a1aada6f0dd1319",
-      "criterion": "The same completed public tricks yield the exact combined card and turn facts, including the absence of credit for the wrong owner."
-    },
-    {
-      "proof": "Gradle JVM red and green Extent, JaCoCo and native static reports, plus exact Git test-change governance.",
-      "reason": "Qualify table frame decisions and achievement facts at the JVM boundary.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/table/presentation/RentzTablePresentationTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android",
-      "sha256": "dbe931551b73c03d585e4d9b96a38f87bde3487c9912697d387ff42ab6771858",
-      "criterion": "Use real actor changes and forced passes plus direct frame cases for manual input, auto play, collection, settlement and the reviewed table."
-    },
-    {
-      "proof": "RentzPublicJournalComponentTest and RentzScoreHistoryJournalComponentTest in the Web component runner.",
-      "reason": "Reuse public journal helpers while retaining explicit opponent names.",
-      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzPublicJournalComponentTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Web adapter",
-      "sha256": "29168a0ceb0d0b0b0b658575146bc79d17b9aa13c7bd962ca43fe13bbce6e3f0",
-      "criterion": "Legacy journals without names use the existing fallback. Named journals keep seat identities and valid score or progress. Rejected actions do not replace the checkpoint."
-    },
-    {
-      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
-      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzPublicJournalTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android and Web adapters",
-      "sha256": "8b8f3a334265c98e179e53c26802689fbb38d67c245d5dd84ad71fe09c20e097",
-      "criterion": "Replay the fixture via SessionController and compare score and history. Observe one durable credit and its row, no duplicated credit after restore, and no manual credit for the same delegated move."
-    },
-    {
-      "proof": "Web baseline/candidate Extent, Android JVM Extent, JaCoCo and exact Git test-change governance.",
-      "reason": "Qualify adapter journal compatibility and the observable result of one achievement without a renderer or a full match.",
-      "path": "rentz-lab-app/app/src/test/resources/rentz/ten-clubs-journal.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android and Web adapters",
-      "sha256": "58a37b84a85290f0c781ac83cad2b537893f7aa0db1103ea27c8cf2bc5f46e10",
-      "criterion": "Keep only the confirmed public prefix and fixed score oracle for one transition. Web and Android consume the exact same fixture without opponent hands or a whole match."
-    },
-    {
-      "proof": "DocumentationExecutableTestsTest; Maven Surefire and component Extent.",
-      "reason": "Bind the bilingual executable map and four focused Web journal selectors.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTests.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "c7f563a393015c4614943b289714dd01de85f630a8b1a06a1f21be6c07a9900f",
-      "criterion": "Require distinct passing and refusing methods, the exact JVM or Gradle invocations, and the matching focused Web command."
-    },
-    {
-      "proof": "DocumentationExecutableTestsTest; Maven Surefire and component Extent.",
-      "reason": "Cover the current executable map format and its refusal paths.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationExecutableTestsTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "6dbbdb3b05b38b073dfcfd2f0910c61a7cfb04467f6952fdc647d417264641e7",
-      "criterion": "The live inventory resolves, and wrong methods, runners or Web selectors are rejected."
-    },
-    {
-      "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
-      "reason": "Document trick closure and its nearest negative at the game-core component layer.",
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "449c5819d3a133f26c85df982980dd4c691562a80ca9cac9f57d40407f4684ce",
-      "criterion": "Pair the completed four-card trick with the same opening after only three legal plays. The incomplete trick keeps its cards and awards no points."
-    },
-    {
-      "proof": "Focused core Surefire XML and executable map Extent reconciled to the Git source manifest.",
-      "reason": "Document the legal action and one-trick boundary of the next hand without a full match.",
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "48a84aa96054433364c99a80fd777c684d38f7b5802a2aba264b46823dd2725a",
-      "criterion": "Check a legal follow-suit play next to the illegal inputs. Advance after one settled Ten of Clubs trick and reject an early advance without changing public state or history."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Govern navigation size and group indexes.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/structure/DocumentationOrganizationGovernanceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "e654d7a5307fa06432b4d221e1ed7689631969618ff9b24707b1d3c0a5bd2fdc",
-      "criterion": "Reject a ninth navigation entry and a missing index. A real move to the indexed subgroup repairs both."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Validate the relocated Android, qualification and release owners.",
-      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationTargetGovernanceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "fcbe8ee6c50514ed3692e4129e5bd30cf7e601ba533eb2c7298390d50db3c0bf",
-      "criterion": "Every declared owner stays inside the governed inventory and passes the same rules as the live scan."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Repoint the infrastructure fixture to the relocated policy owner.",
-      "path": "atf-tests/tools/test-workspace-governance.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "dcf0a77db6593b1e41393f156a07e97f9a6d4c885b3b1cd8f3b4ce491b72ecde",
-      "criterion": "The workspace governance fixture resolves its owner and retains the original role rejections. Preserve pinned Quick release checks and original evidence when the launchers or catalog change."
-    },
-    {
-      "proof": "Surefire results and the Rentz documentation organization Extent.",
-      "reason": "Cite the new paths for release and lifecycle guidance.",
-      "path": "config/release-rag-corpus.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz documentation governance",
-      "sha256": "87a9ea8a8ed429615c3f5313653d34270abf45afa01669dab87038c4d2f2542f",
-      "criterion": "The corpus retains the original owners and gates and produces genuine live citations."
-    },
-    {
-      "proof": "Injected runtime controls and candidate native ADB evidence.",
-      "reason": "Allow explicit selection of the VirtualBox NAT path to the host bridge when the host-only path resets.",
-      "path": "rentz-reference/tools/RentzAndroid.psm1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android transport",
-      "sha256": "565f40c20d644d376c4dcc0df0b2b94c19fce5101581c8662d98bea333885db3",
-      "criterion": "Keep the default bridge and shared device lease. The NAT route selects the same leased serial, and unsupported endpoints fail before a process starts."
-    },
-    {
-      "proof": "Runtime controls JSON; clean plan, missing Android test and unclassified cases.",
-      "reason": "Populate the fixture for each declared build group.",
-      "path": "atf-tests/tools/test-runtime-controls.ps1",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz runtime test inventory",
-      "sha256": "482143e675f03d36bcaeded245c7f8f3946c663373d51657ccaaf42a79aa2f1f",
-      "criterion": "The valid plan has an ordinary source in each group and the platform test still runs. Negative probes retain their exact missing-source and wrong-layer diagnoses. The fixture checks the default and NAT bridge routes with the same leased serial and rejects an unapproved server before startup."
-    },
-    {
-      "proof": "Build-RentzPages.ps1 -ComponentsOnly; four shared-journal comparisons.",
-      "reason": "Verify Web score, history and next-hand restoration against shared journals.",
-      "path": "atf-ui-browser/pages/src/test/java/ro/rentzlab/browser/RentzScoreHistoryJournalComponentTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Web adapter",
-      "sha256": "4cf8ebf8683fb67fa6727e3ff567b2ea4eaded3ba7be59408e5dcd6e0d4d314a",
-      "criterion": "Restored rows and totals equal the fixed oracle. Premature commands return 400, stale commands return 409, and each refusal leaves no replacement checkpoint."
-    },
-    {
-      "proof": "RentzScoreHistoryJournalTest; Gradle JVM XML and component Extent.",
-      "reason": "Verify score and history after a checkpoint round trip in Android JVM.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/RentzScoreHistoryJournalTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android adapter",
-      "sha256": "2cb3ce0e497693c70a3e7fc028b85ae7fecdfa6a573fa2d0a254f0d337586525",
-      "criterion": "Check closing moves and next-hand rotation at all supported seat counts. Refuse early action, duplicate advance and a previously used contract without a write."
-    },
-    {
-      "proof": "RentzScoreHistoryJournalTest and RentzScoreHistoryJournalComponentTest.",
-      "reason": "Give both score adapters a fixed two-hand history.",
-      "path": "rentz-lab-app/app/src/test/resources/rentz/score-history-journal.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared journals",
-      "sha256": "b48305a17484c594d5b55b8f29d0f570a189bdcb6e815f7518eda7b99867b5ba",
-      "criterion": "Hand points and running totals differ by design and retain seat order. An early advance leaves the unsettled hand out of history."
-    },
-    {
-      "proof": "Android and Web journal tests for Rentz finishing.",
-      "reason": "Declare the expected terminal Rentz order at three to six seats.",
-      "path": "rentz-lab-app/app/src/test/resources/rentz/rentz-finish-journal.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared journals",
-      "sha256": "f4cedc45837a9b7db7015f467aaec3a868f1130fc751dbc4f2f9a70a37ac6f07",
-      "criterion": "The last mover closes the hand, exactly one player receives zero, and advance is refused while the hand is still open."
-    },
-    {
-      "proof": "Android and Web journal tests for trick-contract settlement.",
-      "reason": "Give seven trick contracts independent expected settlements at four table sizes.",
-      "path": "rentz-lab-app/app/src/test/resources/rentz/trick-contracts-journal.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared journals",
-      "sha256": "078876042d1e6a135033b68fdc68f8781243f3b45192a74b4e9f9af3d2db19dc",
-      "criterion": "A legal last card confirms the expected score and history in each journal. Early advance and stale replays preserve the prior checkpoint."
-    },
-    {
-      "proof": "Android and Web journal tests for the next hand after resume.",
-      "reason": "Give both adapters a settled journal immediately before selector rotation.",
-      "path": "rentz-lab-app/app/src/test/resources/rentz/next-hand-journal.json",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz shared journals",
-      "sha256": "833124fa0ab6e5bbf30578e10164843931a1682c1b7229e09cbde5d9d279549e",
-      "criterion": "Restore the next and wrapped chooser, remaining contracts and prior totals. Reject duplicate advance and an already-used contract."
-    },
-    {
-      "proof": "Gradle XML for ro.rentzlab.app.lifecycle.diagnostics.TurnTraceTest; SourceLayoutTest.",
-      "reason": "Move the isolated trace probe into the diagnostics package.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/TurnTraceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": true,
-      "owner": "Rentz Android JVM",
-      "sha256": "d567ec1c00545281e9596306def1c8a641fb42a8236442333307c590a7565e92",
-      "criterion": "The replacement exposes the same two JUnit methods and component annotation. The original source path can be retired only for this reviewed move."
-    },
-    {
-      "proof": "Gradle XML for ro.rentzlab.app.lifecycle.diagnostics.TurnTraceTest; SourceLayoutTest.",
-      "reason": "Keep diagnostics separate from session and storage fixtures.",
-      "path": "rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/diagnostics/TurnTraceTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz Android JVM",
-      "sha256": "d567ec1c00545281e9596306def1c8a641fb42a8236442333307c590a7565e92",
-      "criterion": "The same no-op and installed-sink/reset assertions remain in the component layer. The lifecycle package returns to eight declared files."
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/distribution/ReleaseCatalogCandidateVersionTest.java",
-      "expires": "2026-12-29",
-      "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Cover the retained pair and preserve candidate version policy.",
-      "proof": "ReleaseCatalogCandidateVersionTest XML and component Extent.",
-      "criterion": "Accept distinct newest-first editions and reject empty, reversed, duplicate, skipped or oversized retention.",
-      "sha256": "4ff46609e9ed579f74608fa0098b856548db349b86bc22f546f7a47d2d23b46e"
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "89fbfcb2c3939b43c563fe4691100cca340bbd50f62b058c28f32d3609388a3b",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "path": "atf-tests/src/main/java/atf/rentz/distribution/retirement/ReleaseRetirement.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Protect the immediately preceding stable GitHub Release from retirement.",
-      "proof": "ReleaseRetirementTest XML and component Extent.",
-      "criterion": "Both stable releases survive; archive and confirm removal only for older entries under the channel lease.",
-      "sha256": "bdad933b13741b6b24f054e5066737d55b043402c031c6b9a84f1e7a0439e2fb"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/ReleaseRetirementTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Exercise two-edition retention through the mock release channel.",
-      "proof": "ReleaseRetirementTest XML and component Extent.",
-      "criterion": "Latest and previous survive; exact-fit inventory produces no writes and uncertain deletes are reconciled.",
-      "sha256": "bb9ce0c852d0f4c913389180dc8892b9f777bdee126c7dc25aef4f934802dd76"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/GitHubRetirementAdapterTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Qualify the two-release retention rule through the GitHub adapter.",
-      "proof": "GitHubRetirementAdapterTest XML and component Extent.",
-      "criterion": "Only the third stable edition is archived and deleted. The previous edition and all tags are preserved. An English README qualifies through the shared catalog verifier.",
-      "sha256": "8a9bec0f479c751f6f2e6a7a593e18a7ffd0f0a3deebabd80348c15e9cae6be8"
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "scripts/build-rentz-android.ps1",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "7086f1208b7c071bb695f8818390286e385a62516afd5052d8a45b83e0e2b112",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "scripts/test-rentz-android-jvm.ps1",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "61fce181f3797d3995fdc25cee3ebd6726f3d6274d7fe8d6578c99fab62aab98",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "atf-tests/src/main/java/atf/rentz/distribution/evidence/AndroidGradleEvidence.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "eb2ebd44e77c8fc33bd5b70fb23d7a312a0d981a105d8975dc43f96295fe35d4",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "atf-tests/src/test/java/atf/rentz/distribution/evidence/AndroidGradleEvidenceTest.java",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "55d6ef8178a6f6cd531336159d60895bbd37c891c22bcb93520465f2095e72c9",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "rentz-lab-app/gradle/test-evidence.init.gradle",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "e25a00bf17cb50427b9b12f9d43c50e82b2ebd5a20ff2c2b2f2b3459eae6cca6",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "proof": "AndroidGradleEvidenceTest, original Gradle XML, signed build.log, Gradle evidence seal and release-build RAG gate.",
-      "reason": "Bind signed Android packaging to the original Gradle task inputs and outputs.",
-      "path": "scripts/RentzGradleEvidence.psm1",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "owner": "Rentz Android release evidence",
-      "sha256": "8db5dc106cad908c15f42fdc066a66e153200f18ec938b65e3c9ae350cc72334",
-      "criterion": "Reuse only an admitted same-candidate EXECUTED result. Recheck the original XML population, task decision, log and receipt digests. Execute the task when the original cannot be admitted."
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreProfileUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "e5f83353c47c8eaec2641a051ede468bc16326602b98799919831c3827f12de5"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealSeedUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "08a1242e63d4387e2e7054eaf5ab8d87e511cd0c0d71cf047a8ce23367f75090"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/testing/RentzUnitLayer.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify isolated scoring and seed contracts in both engine runners.",
-      "criterion": "The exact unit marker and the quick selection preserve existing classifications. Compare the same production class files and retain the failing controls for score and seed validation.",
-      "proof": "ScoreProfileUnitTest, DealSeedUnitTest, TestLayerGovernanceTest, original Maven and Gradle XML, and the JaCoCo branch comparison.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "b1d2cbc2a8ff00111d0a5afb66c68b5cb67b4be8b71b5d335d3e00d7b8c2d9bd"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/HandScoringUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
-      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
-      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "2bcd961745f5be5df51cb0b1ee7b83d1b3749829b059a80c683727897daa7719"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/progress/PublicProgressUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify settlement breakdown and public-ledger restoration in the engine runners.",
-      "criterion": "Keep both unit suites in quick. Verify their individual refusal paths and compare branch coverage on identical production classes.",
-      "proof": "HandScoringUnitTest, PublicProgressUnitTest, Maven and Gradle JUnit XML, before and after JaCoCo, and two isolated negative controls.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "35ec43014e76c0f11e152c7ec51f1752be3c97ab6fd42cb190174b57c22522af"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/score/ScoreSettlementTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Run the platform-neutral score projection in quick alongside settlement and public-ledger checks.",
-      "criterion": "Keep existing score projections, cover malformed finish order and missing historical fields, and retain adapter tests.",
-      "proof": "ScoreSettlementTest in the quick XML, Gradle JUnit XML and JaCoCo before and after with identical production classes.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "1e93e9f38fbdd3150d9baf3ca46495606f691979f2d69583d820b31334d97344"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/deal/DealEndingUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "c1e9194d17d55d39c24c7d14d0c4fc332495aa259c85e516735bb27d2f6a083f"
-    },
-    {
-      "path": ".github/workflows/rentz-jvm-qualification.yml",
-      "owner": "Rentz engine test governance",
-      "reason": "Review both Quick artifacts against the pinned source diff.",
-      "criterion": "Use the artifacts from the same execution and verify source, verdict, hashes and native reports. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "Hosted Quick review receipt and original engine, application and skipped receipts.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "eea5ba4ad5670ff4606a257478048414dfbbf93117b5d6f80d14e65f2f236cd6"
-    },
-    {
-      "path": "scripts/RentzAndroidQuickPlan.psm1",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "2b8d9362c15d6abab8c1356a416405bae8e1f6b9ca098491e52fdd09c60ee800"
-    },
-    {
-      "path": "scripts/run-rentz-android-quick.ps1",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "d949ec40876a9e3a608e3920c728260fa4dac19ea52db48107ba8ab5bbc40b68"
-    },
-    {
-      "path": "atf-tests/tools/test-rentz-android-quick-plan.ps1",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify saved rules identity in Quick and route Gradle tasks by source set.",
-      "criterion": "Exercise all persisted version branches and preserve the app suite for production, app and unverified inputs. Reconcile both Gradle report populations against their source.",
-      "proof": "DealEndingUnitTest, JaCoCo before and after, 14 impact cases, and original receipts for engine-only, mixed, documentation-only and missing-base routes.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "d2a24efc0f17b1823f51c20ee4739de18f5bfe847020f48d2e69933fadb48ecf"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify independent policy limits as unit cases and preserve the AI game component.",
-      "criterion": "Keep the legal action, immutability and estimate assertions. Exercise each rejected setting and accepted endpoint in the unit suite.",
-      "proof": "Original Maven and Gradle JUnit XML, the JaCoCo branch comparison and the engine-only GitHub Quick receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "10ff17613f3027b4f39861dc72162779441329055fab6db8a66d127dcb83551d"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzAiTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify independent policy limits as unit cases and preserve the AI game component.",
-      "criterion": "Keep the legal action, immutability and estimate assertions. Exercise each rejected setting and accepted endpoint in the unit suite.",
-      "proof": "Original Maven and Gradle JUnit XML, the JaCoCo branch comparison and the engine-only GitHub Quick receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "64dca1a2df8724de18feab4c5a9dc509f5b09b56da878ce8ed2b63820d2f8a84"
-    },
-    {
-      "path": ".github/workflows/rentz-apk-qualification.yml",
-      "owner": "Rentz Android release evidence",
-      "reason": "Record the APK qualifying pipeline and bind the workflow to existing source and evidence controls.",
-      "criterion": "Before Windows allocation, reject an invalid caller, candidate SHA or version. Keep the worktree and signed-evidence checks at qualification.",
-      "proof": "Hosted-shell caller gate controls for patch, minor and major versions and rejected caller and candidate inputs. Quick release selection receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "c00c655cb2beb288ebed299692373cf92b7edddb32c8f7e1eebd180285b3e1d8"
-    },
-    {
-      "path": "scripts/run-rentz-apk-qualification.ps1",
-      "owner": "Rentz APK qualification",
-      "reason": "Retain the original execution ZIP and measure each qualification stage. Stop on a blocked Android route before regression and retain the original preflight evidence.",
-      "criterion": "A passing export identifies the verified XML and logs. A failed stage leaves its status and prior durations. A native retry uses the original sealed inputs and a fresh destination before touching Android. Preserve verified Maven cache admission and evidence for the qualified source.",
-      "proof": "Qualification success and failure controls, execution inventory and original 0.36.5 JUnit XML.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "573b974e1c2c203848bef6d19f0bf9e864658bf4c1daf5967cba3fc25b34979b"
-    },
-    {
-      "path": "scripts/run-rentz-engine-evidence.ps1",
-      "owner": "Rentz Android release evidence",
-      "reason": "Prove the reuse boundary for the isolated game-core JVM task across editorial revisions.",
-      "criterion": "Verify a pinned original and the effective Gradle inputs. A changed input or original requires a new execution.",
-      "proof": "Offline Gradle baseline, pinned editorial reuse, changed engine resource and tampered original XML controls.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "37b8bc19e2b21ed24d3a7a90afb88e10e6fd50002601e2bc5d48f1ea41435f20"
-    },
-    {
-      "path": "scripts/write-rentz-quick-summary.ps1",
-      "owner": "Rentz Quick qualification",
-      "reason": "Explain the Android decision in Quick from its original receipt.",
-      "criterion": "Show a human explanation for every supported route and link only the uploaded GitHub artifact.",
-      "proof": "Original hosted Android archives and the renderer probes for supported, failed and invalid receipts.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "f8ade10c5bb119a99c74eeefef5b9efe58257919ae58af6166e58bf17fde0aab"
-    },
-    {
-      "path": ".github/workflows/rentz-documentation-editions.yml",
-      "owner": "Rentz Quick qualification",
-      "reason": "Retain the original verification result for audit.",
-      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence.",
-      "proof": "Positive and negative receipt checks, original XML and both edition fingerprints.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "b409418d77b4876e6bd2b4b0a28023e6f88eba87cab722ddf0acd92a27127760"
-    },
-    {
-      "path": "scripts/review-rentz-quick-evidence.ps1",
-      "owner": "Rentz Quick qualification",
-      "reason": "Retain the original verification result for audit. Verify and retain the original Quick receipts for the RAG engine review.",
-      "criterion": "Pin the source identity and preserve diagnostics for invalid or missing evidence. Match the pinned impact policy and selectors, require XML for the changed suite in both runners and retain the originals at checked hashes. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "Positive and negative receipt checks, original XML and both edition fingerprints. Replay of Quick run 49010132852 plus controls for a changed selector or original XML.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "a39220ec36cd714d0dc6ce71fa6e43c09414a9f1357cddcf7054c506ac6cf915"
-    },
-    {
-      "path": "scripts/RentzExecutionArchive.psm1",
-      "owner": "Rentz APK qualification",
-      "reason": "Package and check original test and build evidence.",
-      "criterion": "Match the manifest source, per-entry SHA-256, exact archive population and JUnit totals. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "Original 0.36.5 archive round trip and changed-member refusal.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "0fa636032a2dd51c25ea7cba94daac1db18780a11115b647c0e32a27162b1ae8"
-    },
-    {
-      "path": "scripts/Test-RentzExecutionArchive.ps1",
-      "owner": "Rentz APK qualification",
-      "reason": "Make the catalog archive independently verifiable.",
-      "criterion": "A clean clone can reconcile the declared ZIP and the internal inventory without the data root.",
-      "proof": "Catalog fixture with 106 original XML files and hash mismatch control.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "2469931adecdda0fe619d14f91977b9c0601cbf6ff071124fc63850d133b7a4a"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/card/CardUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Exercise the card labels and input limits in the engine.",
-      "criterion": "Recognize numeric and all face labels and reject ranks and player counts outside the declared ranges.",
-      "proof": "CardUnitTest, original Maven XML and JaCoCo branch coverage on identical Card bytecode.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "0d2c01fbdda661632da207ed0d6b410275952e8ad0ef56d080813933ec0d2286"
-    },
-    {
-      "path": "scripts/run-release-rag.ps1",
-      "owner": "Rentz qualification",
-      "reason": "Connect the original Quick JVM evidence to an advisory RAG route for one engine test suite.",
-      "criterion": "A verified base and both original artifacts produce a bounded advisory bundle. APK qualification and publication still require their existing parameters and receipts.",
-      "proof": "Replay of Quick run 49010132852 plus controls for an unavailable base and an app-impact plan.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "df3ac39a8dca0d27139653beff77ef56a7ff6ff08569ac34351065be83c89e27"
+      "sha256": "07ffe71017bb961ad31e34008c9d9c089f79b15d1a1f3ae3db287e8bc357c850"
     },
     {
       "path": "atf-tests/src/main/java/atf/rentz/distribution/publication/GitHubRetirement.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "owner": "Rentz release catalog",
-      "reason": "Share the bilingual catalog guard in the retirement adapter.",
-      "proof": "GitHubRetirementAdapterTest and RetirementEvidenceTest XML and component Extent.",
-      "criterion": "Accept the English and Romanian game sections while requiring the exact active download and refusing additional APK routes.",
-      "sha256": "bf766a765cc33c9335727c4cbcf47a2ba65303a561cd8dd3c99b1116993aa01a"
+      "sha256": "e0086b4523667e1ead177391e706c3a0466ffd2943c6facd93a0aa0a48632e87"
     },
     {
-      "path": "scripts/run-rentz-jvm-evidence.ps1",
-      "owner": "Rentz test governance",
-      "reason": "Bind the focused receipt to its exact original Surefire invocations.",
-      "criterion": "The same-count substituted label and a foreign run stamp fail. Preserve the existing Quick receipt fields. Preserve pinned Quick release checks and original evidence when the launchers or catalog change.",
-      "proof": "Original focused XML, Maven log, receipt and discovery controls.",
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "1e6984249cd6a046117ad836b97e2895a5f755041d30450d182e60f2c43504bb"
+      "sha256": "8e224881336f81b30a19601c9a0b59a4d78d2e938b5a3c7cd1dc2f6e09cd301c"
     },
     {
-      "path": "scripts/TestCollections.psm1",
-      "owner": "Rentz test governance",
-      "reason": "Reuse the existing hardened Surefire reader to validate launch stamps and outcomes.",
-      "criterion": "Read native invocation labels for focused runs and keep the regression counters and nested population stable.",
-      "proof": "Passing Quick XML and focused receipt negative controls.",
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/ReleaseCatalogStorageTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep the approved catalog and its binary storage boundary in the new layout.",
+      "proof": "Original ReleaseCatalogStorageTest XML.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "e0ae7870224e990ea891014afc449ebec0efaa4ccf69d56fc42d606f8b08a1b4"
+      "sha256": "9b185177db94e7863d0d27647966c060f8766a7c551c8ba011bdd2607178529e"
     },
     {
-      "path": "atf-tests/tools/test-test-discovery.ps1",
-      "owner": "Rentz test governance",
-      "reason": "Exercise substituted and foreign focused evidence.",
-      "criterion": "Accept the original and refuse altered inventory, an equal-count substitution with renewed hashes and a foreign launch ID.",
-      "proof": "Focused receipt case in controls.json.",
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/GitHubRetirementAdapterTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "8c14bedb30db8e67402da305757df7e5746cad74dc1e0b2abd3cc5f668af12fe"
+      "sha256": "678e5f68ab25b8ac281c79c8100be8552f62bb7e468ecd97f0bf66c3fd87f97c"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/FullMatchRolloutUnitTest.java",
-      "owner": "Rentz test governance",
-      "reason": "Cover replay choice, a play and a forced pass, plus inconsistent public fields.",
-      "criterion": "Distinguish a valid observation from divergent hand number, totals, turn, legal cards and deal points.",
-      "proof": "FullMatchRolloutUnitTest XML and paired engine JaCoCo reports.",
+      "path": "atf-tests/src/test/java/atf/rentz/distribution/publication/RetirementEvidenceTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "4c4ec078f338ba9d2eae7daf86683b1fef50349f114f36659bc6939b9ec6995e"
+      "sha256": "b40e6c22756581a621e20b0605bb7c8ef111df1124d47b1fc8c98c5d63b24fc5"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/LastTricksWinProofUnitTest.java",
-      "owner": "Rentz test governance",
-      "reason": "Cover the last two tricks proof at the unit boundary.",
-      "criterion": "Require sole first place across every feasible deal, and keep the reference when the budget or enumeration is incomplete.",
-      "proof": "LastTricksWinProofUnitTest XML and paired engine JaCoCo reports.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/SourceLayoutTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "760c23ba10020382a2bf05fcc9fea950c8aafc1d18c553175aeeb13987917e94"
+      "sha256": "b927083cd679845183cc3d9ecf325ab19a5ee862a67e0dfec5a4180ccae38326"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Verify single-hand replay at its unit boundary.",
-      "criterion": "A known trick and a forced pass replay in order. A mismatch in turn, legal cards or deal points stops the continuation.",
-      "proof": "DecisionEvaluatorUnitTest original XML, three isolated refusal controls and paired JaCoCo XML.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day.",
+      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "094f8fd62e6c0bc5fddae51b9b8cd0d5738d3328e47cf8b91bc218971db6d352"
+      "sha256": "b092302d35795983c0b41e7963af384f4f5b4e6c5ab82f6745211942e4789d0f"
     },
     {
-      "path": "atf-tests/tools/documentation-editions.mjs",
-      "owner": "Rentz documentation governance",
-      "reason": "Protect the stable Atlas execution route in both editions.",
-      "criterion": "Require both orientation anchors and verify direct local paths and fragments even when both editions make the same change.",
-      "proof": "Node edition comparator fixtures and an exact EN/RO check.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep both language editions in sync and preserve the versioned report boundary.",
+      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "9e023267de40933a13afc14bc4faa384c43e5c4d3a618de3ccd6f6a9256978eb"
+      "sha256": "a3058780e052c1ddcf6e1974a9fb7ca512192e501243ecbe0c4fad201a6574b7"
     },
     {
-      "path": "atf-tests/tools/documentation-editions.test.mjs",
-      "owner": "Rentz documentation governance",
-      "reason": "Exercise both successful Atlas routes and verify missing and broken targets.",
-      "criterion": "Missing anchors, an omitted owner and an anchor inside a code block fail the Atlas check.",
-      "proof": "node --test atf-tests/tools/documentation-editions.test.mjs.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep both language editions in sync and preserve the versioned report boundary.",
+      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "d0b9515f3fdad2ca3f012326c916c536f8032d6e2ae465dcfff21c6f586eec7a"
+      "sha256": "e25652e33e4449f07688fbc27c1d61374336b943f644e588f261ceca43b6d9a4"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/KnowledgeSamplerUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Verify the public journal and feasible sampling before evaluating a continuation.",
-      "criterion": "Keep a valid deterministic allocation and refuse invalid public events, card conservation violations and false pass frontiers.",
-      "proof": "KnowledgeSamplerUnitTest XML, before and after JaCoCo and the isolated omitted event sequence control.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationTargetGovernanceTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep both language editions in sync and preserve the versioned report boundary.",
+      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "87de20278e4b69aafa160b4149f0cf42708ef83da42beb541da600adcc988554"
+      "sha256": "80ac0ea9f18a111bd7fc087ca5405b935489ec6caf03fbed05a7b2fc4a2eb52e"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/MatchUtilityUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Separate the declared objective from variation between sampled worlds.",
-      "criterion": "A fixed result yields the declared margin, points or shared victory credit. Refuse invalid scores, seats and objectives.",
-      "proof": "MatchUtilityUnitTest XML, before and after JaCoCo and the isolated omitted proven-win objective control.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep published report bytes and signed-APK boundaries at the new path.",
+      "proof": "Original ReleaseGitPolicyTest XML and artifact migration inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "50e250cd30fdbd6e46b8242433d347d799ad3622a8a47bb57c78b28baa22d361"
+      "sha256": "2e43db004ffd6fd27a815b71e2bf02c5b45fb5fabdca84d00f1bb928193bf486"
     },
     {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Qualify contract choice and forced pass at their normal engine entry points.",
-      "criterion": "Reject invalid opening seats, wrong actors and wrong phases without changing observed state. For a legal pass, retain cards and scores, record the board size and advance once.",
-      "proof": "RentzCommandUnitTest XML, before and after JaCoCo, and isolated chooser and turn authority controls.",
+      "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b9d53525d0425725c7e48344c3c838d28f2ec9a13e8889c81b3ccc0f8aaad094"
-    },
-    {
-      "path": "rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/SearchPolicyUnitTest.java",
-      "owner": "Rentz engine test governance",
-      "reason": "Verify search observation admission and the zero-work forced-card route.",
-      "criterion": "Reject the wrong phase, actor or available actions before search and return the sole legal card with zero simulated deals and transitions.",
-      "proof": "SearchPolicyUnitTest XML, before and after JaCoCo and two isolated guard controls.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "ed2a43f1a008adc8fc08d208f9ebae05a7ba09411b63d726e3d874fb396eb828"
-    },
-    {
-      "path": "atf-tests/tools/langgraph-evidence/pilot.mjs",
-      "owner": "Rentz release evidence",
-      "reason": "Admit the two registered game-core producer directories.",
-      "criterion": "Reopen exact original producer paths and hashes for both layouts. Reject foreign, changed or linked producer evidence.",
-      "proof": "LangGraph pilot tests, manual signed dossier replay and the preserved Actions qualification criterion.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "f9acef45fc9037443dad09246f60e91a1c61ba2d416a2362ed36ec15ff0915c7"
-    },
-    {
-      "path": "atf-tests/tools/langgraph-evidence/pilot.test.mjs",
-      "owner": "Rentz release evidence",
-      "reason": "Cover the sealed manual and Actions layouts with faithful local fixtures.",
-      "criterion": "Match originals and resume both routes. Refuse altered XML, a sealed foreign receipt and an unregistered or linked producer.",
-      "proof": "Seven LangGraph pilot tests with locked Node dependencies.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "74bee8db3a67a4fdd28eaf2e04ee3dc9a1b4388f606001e4753d666d0f1f77a2"
-    },
-    {
-      "path": "scripts/RentzAndroidPreflight.psm1",
-      "owner": "Rentz Android release evidence",
-      "reason": "Check the leased Android route before expensive regression.",
-      "criterion": "Prepare the lease directory, issue only get-state under current ownership, release the acquired lease and retain the original route result.",
-      "proof": "AndroidReservationComponentTest route, ownership, reset and blocked-launcher XML.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "bc74e09a3bb6ad25e882681c0d2c420631577501a6a0fbc7b11b4f458afb9134"
+      "sha256": "e2c0b76720cc87c9cbf786c8c82e8a13ea8e0075cc893b0d6e791f674116547c"
     },
     {
       "path": "atf-tests/src/test/resources/android-reservation.ps1",
-      "owner": "Rentz Android release evidence",
-      "reason": "Exercise offline route and qualification entry point controls.",
-      "criterion": "Busy, offline, reset and displaced reservations block safely. The real launcher stops before regression and retains the original blocked receipt. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
-      "proof": "AndroidReservationComponentTest original XML and blocked qualification receipt.",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "350a23152658e1ae4a446a467e24989c7cfeb2975b521d18f5c535ac032d4d02"
+      "sha256": "bd1ef2e44d43f332818b0b5140ddcb6bd1261f87f70cd3742c20b1f8d349e936"
     },
     {
-      "path": "atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java",
-      "owner": "Rentz Android release evidence",
-      "reason": "Admit the six preflight cases into component governance.",
-      "criterion": "Keep every existing reservation and restoration case and assert the dedicated offline preflight cases independently. A native retry uses the original sealed inputs and a fresh destination before touching Android.",
-      "proof": "Twenty-four AndroidReservationComponentTest entries in original JUnit XML.",
+      "path": "atf-tests/tools/documentation-editions.mjs",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Keep both language editions in sync and preserve the versioned report boundary.",
+      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "8958196741a9b5183d30ff529ef9c5d0058610418903ca8698e35594b96406ff"
+      "sha256": "a93d582fbdf710ff8b37594ffa2ee54f3ea4160978f64ecb618f21f1862a8de3"
+    },
+    {
+      "path": "atf-tests/tools/test-qualified-runtime.ps1",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "56fed89594c14a1483ea264d6e239c2553669261282183af98638a1eb7082085"
+    },
+    {
+      "path": "atf-tests/tools/test-workspace-governance.ps1",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "bb77f905e1adf9aad2249269c3894d4a89960bca7375bf133ebf6037343bcc49"
+    },
+    {
+      "path": "config/infrastructure-workspaces.json",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b205f67edcde5cd70241cd1d1d55cd0673474adfd96f32d624cc3eba47da91c2"
+    },
+    {
+      "path": "config/release-rag-corpus.json",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b518a5740393d279ba7d5910dbd621d73dd08af0e939a1394d0fa29691d0400f"
+    },
+    {
+      "path": "release/index.json",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Retire the old catalog path as part of the reviewed move.",
+      "proof": "TestChangeGovernanceTest checks explicit deletion permission. The new catalog has the same indexed bytes.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "53f3172da27b63400df41fc5cd7abfc8b2863978cdc5c8e58b4c6663eb29e0a0"
     },
     {
       "path": "scripts/RentzQuickReleaseChecks.psm1",
-      "owner": "Rentz release evidence",
-      "reason": "Check registered release inputs before Maven according to a pinned source comparison.",
-      "criterion": "Skip unaffected verified diffs, scan uncertain or changed inputs including the APK workflow, and retain original registry and catalog diagnostics.",
-      "proof": "Original Quick release selection receipt and registry and catalog log for changes to the APK workflow and release selector.",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a4b42c5c5a916fbcc2abafe0a2072750c912d548e2a1089c7eb40e4edcae106b"
+      "sha256": "5b531f7dc573d330230a1b1b4a8fa5612f77a7d888e9f9f9fa6c4c0d612a5fbc"
     },
     {
-      "path": "scripts/AtfMavenCache.psm1",
-      "owner": "Rentz release evidence",
-      "reason": "Reuse a local Maven pair under the same reservation that protects the launcher.",
-      "criterion": "Verify both pinned hashes and local provenance, install only missing or changed pairs, and retain final hashes.",
-      "proof": "Cold, warm, altered and concurrent lease controls, original Maven log and bootstrap receipt.",
+      "path": "scripts/run-rentz-apk-qualification.ps1",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "90b685ac33e2cc3bfa78baacaa5d72d7a2444e6fb891de007e07ebe3a5ad8e81"
+      "sha256": "ed1e50da71c2249b05d56af9aee89f9296402624dc3c1b05feecf37bc7243569"
     },
     {
-      "path": "atf-tests/tools/test-cache-lease.ps1",
-      "owner": "Rentz release evidence",
-      "reason": "Extend offline cache controls to Maven admission by pair.",
-      "criterion": "Refuse a second owner, qualify cold and warm plans, and isolate a changed JAR, POM or unverified origin.",
-      "proof": "Offline cache controls receipt and real Maven cold, warm and repair runs.",
+      "path": "scripts/run-rentz-components.ps1",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "1f38677c4fc9b28a1056694de0da5ca08465eca681f3fc5cdc73d4dcb2960093"
+      "sha256": "461b36335ad75e069edebe4dbbd461c88a116a6f36c9bab888ef11040b913dea"
     },
     {
-      "path": "atf-tests/src/test/java/atf/rentz/RentzRuleComponentTest.java",
-      "owner": "Rentz Lab verification",
-      "reason": "Qualify the Rentz Lab rule manifest and preserve supported scoring inputs.",
-      "criterion": "The manifest rejects foreign owners, duplicate claims and unknown fields. Current and legacy score inputs preserve the same values.",
-      "proof": "RentzRuleComponentTest original Maven XML and Quick evidence receipt.",
+      "path": "scripts/verify-release-readme.ps1",
+      "owner": "Rentz release and test governance",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
+      "criterion": "Verify current EN/RO reports at the new root and resolve the predecessor from the qualified Git source.",
+      "proof": "ReleaseGovernanceTest checks the catalog link. Publication code resolves the predecessor manifest at its pinned source.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b674d45b117fcba26b022c387b14c31467b2364451d6f831ac2b292442cef7d0"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/governance/RuleBindingGovernanceTest.java",
-      "owner": "Rentz Lab verification",
-      "reason": "Qualify rule bindings using the owned manifest vocabulary.",
-      "criterion": "A comment or ineligible declaration cannot satisfy the manifest binding.",
-      "proof": "RuleBindingGovernanceTest original Maven XML and Quick evidence receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "ce11098e840d70b1fd01a9d3d921f83f77d2c1ea042c3ce3c98c81789df245eb"
-    },
-    {
-      "path": "atf-tests/src/test/java/atf/rentz/reporting/OfflineArenaReportLanguageTest.java",
-      "owner": "Rentz Lab verification",
-      "reason": "Keep the arena report within the Rentz Lab evaluation scope.",
-      "criterion": "The report preserves the local scope and English explanatory text.",
-      "proof": "OfflineArenaReportLanguageTest original Maven XML and Quick evidence receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "acf9b2b7a2a23169e84175d849ebc72d79b397526d86ef78890a5fbf3c7ddf02"
-    },
-    {
-      "path": "atf-tests/tools/run-android-sanity.ps1",
-      "owner": "Rentz Lab verification",
-      "reason": "Describe the native acceptance and package scope exercised by the existing runner.",
-      "criterion": "The result identifies the Rentz Lab APK and local journeys in the receipt. Commands and their order remain identical.",
-      "proof": "PowerShell parser and original diff for the receipt description.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "409634f036596936866559ba601eb925978e87a4d22ee1d01cdbb1d4a71e8b7d"
-    },
-    {
-      "path": "atf-tests/tools/run-arena.ps1",
-      "owner": "Rentz AI evaluation",
-      "reason": "Record execution evidence when the arena refuses promotion.",
-      "criterion": "Preserve the Java exit, original log and execution receipt, and restore the caller preference.",
-      "proof": "Surviving refusal log and independent admission replay for 0.36.6, plus the nonzero launcher control and original receipt.",
-      "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "562412b235eb63d4ffd545fe8184abafed1ae6c1d5103b06f3928c011d1e7438"
+      "sha256": "c73f2e7e543284b6d87f8a293b13d6c1aa092091b08bdc6d25bab59aede31b4b"
     }
   ]
 }

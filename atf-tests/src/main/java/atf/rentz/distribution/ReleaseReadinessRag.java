@@ -89,7 +89,7 @@ public final class ReleaseReadinessRag {
                                       Path nativeUiRun, Path uiBuildRun) throws IOException {
         Path root = projectRoot.toRealPath();
         if (question == null || question.isBlank()) throw new IOException("RAG-QUESTION");
-        JsonNode releaseIndex = readMetadata(root, "release/index.json", 65_536);
+        JsonNode releaseIndex = readMetadata(root, "artifacts/index.json", 65_536);
         String publishedVersion = releaseIndex.path("currentVersion").asText();
         String version = releaseIndex.path("candidate").path("version").asText(publishedVersion);
         if (!ReleasePaths.isReleaseVersion(publishedVersion) || !ReleasePaths.isReleaseVersion(version))
@@ -98,7 +98,7 @@ public final class ReleaseReadinessRag {
         GitIdentity git = gitIdentity(root);
         String repository = releaseIndex.path("repository").asText();
         if (!repository.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) throw new IOException("RAG-REPOSITORY-IDENTITY");
-        JsonNode manifest = readMetadata(root, "release/" + publishedVersion + "/release-validation.json", 262_144);
+        JsonNode manifest = readMetadata(root, "artifacts/" + publishedVersion + "/release-validation.json", 262_144);
 
         ObjectNode report = JSON.createObjectNode();
         report.put("schemaVersion", 1);

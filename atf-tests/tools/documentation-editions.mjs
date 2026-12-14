@@ -25,7 +25,7 @@ const governanceSource = /^(https:\/\/github\.com\/crististefanita\/atf_j0\/blob
 const utf8 = new TextDecoder('utf-8', { fatal: true });
 
 const isGuide = path => path.endsWith('.md')
-  && !/^(?:release\/\d[^/]*\/|docs\/feedback\/|lib\/README\.)/.test(path);
+  && !/^(?:artifacts\/\d[^/]*\/|docs\/feedback\/|lib\/README\.)/.test(path);
 
 function git(root, args, input) {
   const result = spawnSync('git', ['-C', root, ...args], {

@@ -85,7 +85,7 @@ class RetirementEvidenceTest {
     }
     @ParameterizedTest @ValueSource(strings={"duplicate", "stale", "extra-release", "extra-copy"})
     void remoteReadmeCannotSmuggleAnOldOrAdditionalDownload(String defect) throws Exception {
-        String good = "## Jocul\n\n- [APK](" + URL + ")\n- [Online](https://crististefanita.github.io/rentz/)\n\n## Documentație\n[Livrare](release/README.md)\n";
+        String good = "## Jocul\n\n- [APK](" + URL + ")\n- [Online](https://crististefanita.github.io/rentz/)\n\n## Documentație\n[Livrare](artifacts/README.md)\n";
         assertEquals(URL, GitHubRetirement.readmeLink(good, URL), "Valid neighboring README");
         String bad = switch (defect) {
             case "duplicate" -> good + "\n## Jocul\n";

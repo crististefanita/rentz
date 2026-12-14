@@ -43,12 +43,12 @@ flowchart LR
 
 Rulează din rădăcina proiectului. Comanda afișează baza activă din registru și revizuirea pentru o cale exactă.
 
-Validatorul verifică termenul fiecărei declarații din registrul activ. Consultă [criteriul de reînnoire a bazei](../feedback/ATF_Test_Governance.md#renew-test-change-baseline) înainte de următorul termen.
+Validatorul verifică termenul fiecărei declarații active. Înainte de primul termen, revizuiește noul strămoș și păstrează controalele pentru diferențele protejate rămase.
 
 ```powershell
 $register = Get-Content -LiteralPath 'config/test-change-controls.json' -Raw | ConvertFrom-Json
 $register.base
-$path = 'rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java'
+$path = 'artifacts/index.json'
 $matches = @($register.controls | Where-Object path -CEQ $path)
 if ($matches.Count -ne 1) { throw 'Expected one control for the exact path.' }
 $matches[0] | ConvertTo-Json

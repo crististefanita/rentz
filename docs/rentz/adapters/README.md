@@ -43,7 +43,7 @@ flowchart LR
 | Afirmație | Cu ce original o confrunți |
 | --- | --- |
 | Comportament Android pe JVM | Citește `rentz-android-jvm-evidence` din rularea Quick exactă. Decizia explică dacă a rulat Gradle. Deschide XML-urile, logul și recipisa suitei executate. [Dovezile Quick JVM](../verification/ATF_Qualification.md#quick-jvm-impact) |
-| Comportament Android pe dispozitiv | Confruntă SHA-256 al APK-ului, nivelul API, scenariul și profilul de afișaj cu recipisa nativă și raportul Extent Android original. [Catalogul edițiilor](../../../release/README.md) · [Acceptanța Android](ATF_Android.md#observed-android-evidence) |
+| Comportament Android pe dispozitiv | Confruntă SHA-256 al APK-ului, nivelul API, scenariul și profilul de afișaj cu recipisa nativă și raportul Extent Android original. [Catalogul edițiilor](../../../artifacts/README.md) · [Acceptanța Android](ATF_Android.md#observed-android-evidence) |
 
 <a id="web-evidence-records"></a>
 

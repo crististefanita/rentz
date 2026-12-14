@@ -32,7 +32,7 @@ class ReleaseGovernanceTest {
     @Test
     void currentEditionKeepsItsLinksIntoLiveDocumentation() throws IOException {
         Path root = ReleaseCatalog.root();
-        Path catalog = root.resolve("release/index.json");
+        Path catalog = root.resolve("artifacts/index.json");
         String current = ReleaseCatalog.read(catalog).required("currentVersion").asText();
         assertTrue(current.matches("[0-9]+\\.[0-9]+\\.[0-9]+"), "Expected the current edition version");
         Path edition = catalog.getParent().resolve(current);
@@ -46,7 +46,7 @@ class ReleaseGovernanceTest {
     @Test void currentReleaseMatchesGradleAndHasOneUnambiguousProductEntry() throws Exception {
         var edition=ReleaseCatalog.verify(ReleaseCatalog.root(),false);
         assertNotNull(edition,"Catalog verification returns an explicit edition");
-        var index=ReleaseCatalog.read(ReleaseCatalog.root().resolve("release/index.json"));
+        var index=ReleaseCatalog.read(ReleaseCatalog.root().resolve("artifacts/index.json"));
         var identity=edition.manifest().required("release");
         assertEquals(index.path("currentVersion").asText(),identity.path("versionName").asText(),"Catalog and published identity agree");
         if(index.has("candidate")){
@@ -89,13 +89,13 @@ class ReleaseGovernanceTest {
     @Test void restrictedEditionRequiresItsDocumentationBeforeTheOnlyApkLink() throws Exception {
         String twoLinks=guide("PUBLISHED").replace("example/game","example/private-editions");
         String restricted=twoLinks.replace("https://github.com/example/private-editions/releases/tag/v1.2.0",
-                "release/1.2.0/README.md");
+                "artifacts/1.2.0/README.md");
         assertDoesNotThrow(()->ReleaseCatalog.verifyRestrictedGuide(restricted,"example/private-editions","1.2.0"));
         assertEquals("RELEASE-MAIN-LINKS",assertThrows(IOException.class,
                 ()->ReleaseCatalog.verifyRestrictedGuide(twoLinks,"example/private-editions","1.2.0")).getMessage());
         for (String invalid : List.of(
-                restricted.replace("- [Release](release/1.2.0/README.md)\n", ""),
-                restricted.replace("release/1.2.0/README.md", "release/1.1.0/README.md"),
+                restricted.replace("- [Release](artifacts/1.2.0/README.md)\n", ""),
+                restricted.replace("artifacts/1.2.0/README.md", "artifacts/1.1.0/README.md"),
                 restricted.replaceAll("(?m)^(- \\[Release\\].*\\n)(- \\[APK\\].*\\n)", "$2$1"))) {
             assertEquals("RELEASE-MAIN-LINKS", assertThrows(IOException.class,
                     () -> ReleaseCatalog.verifyRestrictedGuide(invalid, "example/private-editions", "1.2.0")).getMessage());
@@ -116,19 +116,19 @@ class ReleaseGovernanceTest {
 
     @Test void currentMainReadmeMatchesTheVerifiedPublicDownloadAndLiveBrowserRoute() throws Exception {
         Path root=ReleaseCatalog.root();
-        var index=ReleaseCatalog.read(root.resolve("release/index.json"));
+        var index=ReleaseCatalog.read(root.resolve("artifacts/index.json"));
         var edition=ReleaseCatalog.verify(root,true);
         assertEquals("PUBLISHED",edition.state());
         assertEquals("public",edition.manifest().required("publication").required("channel").asText());
         assertEquals(200,edition.manifest().required("publicDownload").required("httpStatus").asInt());
         String readme=Files.readString(root.resolve("README.md"),StandardCharsets.UTF_8);
-        assertDoesNotThrow(()->ReleaseCatalog.verifyActiveGuide(readme,"release/README.md",edition.target().publicUrl(),
+        assertDoesNotThrow(()->ReleaseCatalog.verifyActiveGuide(readme,"artifacts/README.md",edition.target().publicUrl(),
                 index.required("browserUrl").asText()));
     }
 
     @Test void unavailableMainReadmeRejectsOldApkRoutesDuplicateLinksAndWrongBrowserTargets() throws Exception {
         Path root=ReleaseCatalog.root();
-        String docs="release/README.md",browser=ReleaseCatalog.read(root.resolve("release/index.json"))
+        String docs="artifacts/README.md",browser=ReleaseCatalog.read(root.resolve("artifacts/index.json"))
                 .required("browserUrl").asText();
         String readme="# Rentz Lab\n\n## Jocul\n\n- [Ediția Android și disponibilitatea APK]("+docs+")\n"
                 +"- APK indisponibil momentan — nu există un release descărcabil în depozitul Rentz.\n"
@@ -140,17 +140,17 @@ class ReleaseGovernanceTest {
                         "- [Descarcă APK]("+oldAsset+")"),
                 readme.replace("- [Joacă Rentz online]("+browser+")", "- [Joacă Rentz online](https://example.invalid/rentz/)"),
                 readme.replace("- [Joacă Rentz online]("+browser+")", "- [Joacă Rentz online]("+browser+")\n- [Joacă din nou]("+browser+")"),
-                readme.replace("- [Ediția Android și disponibilitatea APK]("+docs+")", "- [Ediția Android](release/0.26.0/README.md)"))) {
+                readme.replace("- [Ediția Android și disponibilitatea APK]("+docs+")", "- [Ediția Android](artifacts/0.26.0/README.md)"))) {
             assertThrows(IOException.class,()->ReleaseCatalog.verifyUnavailableGuide(invalid,docs,browser));
         }
     }
 
     @Test void unavailableReceiptRetainsItsExactHttpAndEmptySourceChecksIndependentlyOfTheCurrentEdition() throws Exception {
         Path root=ReleaseCatalog.root(),fixture=temporary.resolve("unavailable");
-        var index=ReleaseCatalog.read(root.resolve("release/index.json"));
+        var index=ReleaseCatalog.read(root.resolve("artifacts/index.json"));
         String version=index.required("currentVersion").asText(),repository=index.required("repository").asText();
         for (var retained : index.required("versions")) {
-            Path original = root.resolve("release").resolve(retained.asText());
+            Path original = root.resolve("artifacts").resolve(retained.asText());
             try (var files = Files.walk(original)) {
                 for (Path file : files.filter(Files::isRegularFile).toList()) {
                     Path target = fixture.resolve(root.relativize(file));
@@ -159,9 +159,9 @@ class ReleaseGovernanceTest {
                 }
             }
         }
-        Path copy = fixture.resolve("release").resolve(version);
-        Files.copy(root.resolve("release/index.json"),fixture.resolve("release/index.json"));
-        Files.copy(root.resolve("release/README.md"),fixture.resolve("release/README.md"));
+        Path copy = fixture.resolve("artifacts").resolve(version);
+        Files.copy(root.resolve("artifacts/index.json"),fixture.resolve("artifacts/index.json"));
+        Files.copy(root.resolve("artifacts/README.md"),fixture.resolve("artifacts/README.md"));
         Path gradle=fixture.resolve("rentz-lab-app/app/build.gradle");Files.createDirectories(gradle.getParent());Files.copy(root.resolve("rentz-lab-app/app/build.gradle"),gradle);
         var manifest=(com.fasterxml.jackson.databind.node.ObjectNode)ReleaseCatalog.read(copy.resolve("release-validation.json"));
         var identity=manifest.required("release");
@@ -179,10 +179,10 @@ class ReleaseGovernanceTest {
         var availability=proof.putObject("availability").put("status","UNAVAILABLE").put("checkedUtc",java.time.Instant.now().toString())
                 .put("authenticatedDistributionRepositoryApiHttp",404).put("authenticatedDistributionReleaseApiHttp",404)
                 .put("authenticatedSourceReleaseListApiHttp",200).put("authenticatedSourceReleaseCount",0);
-        Path receipt=fixture.resolve("release/restricted-"+version+".json");
+        Path receipt=fixture.resolve("artifacts/restricted-"+version+".json");
         String browser=index.required("browserUrl").asText();
-        Files.writeString(fixture.resolve("README.md"),"# Rentz Lab\n\n## Jocul\n\n- [Ediția Android și disponibilitatea APK](release/README.md)\n"
-                +"- APK indisponibil momentan — nu există un release descărcabil în depozitul Rentz.\n- [Joacă Rentz online]("+browser+")\n\n## Documentație\n\n[Catalog](release/README.md)\n");
+        Files.writeString(fixture.resolve("README.md"),"# Rentz Lab\n\n## Jocul\n\n- [Ediția Android și disponibilitatea APK](artifacts/README.md)\n"
+                +"- APK indisponibil momentan — nu există un release descărcabil în depozitul Rentz.\n- [Joacă Rentz online]("+browser+")\n\n## Documentație\n\n[Catalog](artifacts/README.md)\n");
         JSON().writeValue(receipt.toFile(),proof);
         assertDoesNotThrow(()->ReleaseCatalog.verify(fixture,true));
         for(String field:List.of("authenticatedDistributionRepositoryApiHttp","authenticatedDistributionReleaseApiHttp","authenticatedSourceReleaseListApiHttp","authenticatedSourceReleaseCount")) {
@@ -194,7 +194,7 @@ class ReleaseGovernanceTest {
 
     @Test void aPublishedReadmeRequiresOnlyTheExactApkThenTheBrowserLink() {
         String browser="https://crististefanita.github.io/rentz/";
-        String docs="release/README.md";
+        String docs="artifacts/README.md";
         String apk="https://github.com/crististefanita/rentz/releases/download/v0.28.0/RentzLab-0.28.0.apk";
         String active="# Rentz Lab\n\n## Jocul\n\n- [Descarcă APK]("+apk+")\n"
                 +"- [Joacă Rentz online]("+browser+")\n\n## Documentație\n\n[Catalog]("+docs+")\n";
@@ -211,7 +211,7 @@ class ReleaseGovernanceTest {
 
     @Test void browserLinkMustUseTheCanonicalHttpsPageWithoutDecorations() {
         String browser="https://crististefanita.github.io/rentz/";
-        String docs="release/README.md";
+        String docs="artifacts/README.md";
         String apk="https://github.com/crististefanita/rentz/releases/download/v0.28.0/RentzLab-0.28.0.apk";
         String active="# Rentz Lab\n\n## Jocul\n\n- [Descarcă APK]("+apk+")\n"
                 +"- [Joacă Rentz online]("+browser+")\n\n## Documentație\n\n[Catalog]("+docs+")\n";
@@ -238,7 +238,7 @@ class ReleaseGovernanceTest {
 
     @Test void theMainGuideRejectsASecondReleaseHiddenBehindALocalDocumentationLink() {
         String guide = guide("PUBLISHED").replace("https://github.com/example/game/releases/tag/v1.2.0",
-                "release/1.2.0/README.md")
+                "artifacts/1.2.0/README.md")
                 + "\n## APK de test\n\n"
                 + "- [Rentz Lab 1.3.0](docs/rentz/delivery/ATF_Release.md#apk-de-test)\n";
         var failure = assertThrows(IOException.class, () -> ReleaseCatalog.verifyRestrictedGuide(guide, "example/game", "1.2.0"));
@@ -253,7 +253,7 @@ class ReleaseGovernanceTest {
         String repository = "example/private-editions";
         String url = "https://github.com/" + repository + "/releases/download/preview-v1.3.0/RentzLab-1.3.0-ui-sanity.apk";
         String preview = "# Rentz Lab\n\n## Jocul\n\n- [APK de test](" + url + ")\n\n"
-                + "## Documentație\n\n[Catalog](release/README.md)\n";
+                + "## Documentație\n\n[Catalog](artifacts/README.md)\n";
         assertDoesNotThrow(() -> ReleaseCatalog.verifyPreviewGuide(preview, repository, "1.2.0", "1.3.0", receipt));
         for (String changed : List.of(
                 preview.replace("preview-v1.3.0", "preview-v1.2.0"),
@@ -288,7 +288,7 @@ class ReleaseGovernanceTest {
     void staleOrRedundantDownloadRoutesAreRejected(String defect) throws Exception {
         String original=guide("PUBLISHED"),candidate=switch(defect) {
             case "duplicate" -> original.replace("\n## Documentație", "\n- [Again](https://github.com/example/game/releases/tag/v1.2.0)\n## Documentație");
-            case "folder" -> original.replace("https://github.com/example/game/releases/tag/v1.2.0","release/1.2.0/README.md");
+            case "folder" -> original.replace("https://github.com/example/game/releases/tag/v1.2.0","artifacts/1.2.0/README.md");
             case "old" -> original.replace("/v1.2.0/","/v1.1.0/");
             case "latest" -> original.replace("tag/v1.2.0","latest");
             case "raw" -> original.replace("github.com/example/game/releases/download/v1.2.0","raw.githubusercontent.com/example/game/master");
@@ -309,13 +309,13 @@ class ReleaseGovernanceTest {
         assertEquals(803960L,ReleaseCatalog.number(json.readTree("{\"bytes\":803960}"),"bytes"),"Integral neighboring identity is unchanged");
     }
     @Test void aDraftPassesPreparationInspectionButCannotPassTheDeliveryGate() throws Exception {
-        Path root=temporary.resolve("source snapshot with spaces"),folder=root.resolve("release/1.2.0");
+        Path root=temporary.resolve("source snapshot with spaces"),folder=root.resolve("artifacts/1.2.0");
         Files.createDirectories(folder.resolve("reports"));Files.createDirectories(root.resolve("rentz-lab-app/app"));
         Files.writeString(root.resolve("pom.xml"),"<project/>");Files.writeString(root.resolve("README.md"),guide("DRAFT"));
         Files.writeString(root.resolve("rentz-lab-app/app/build.gradle"),"versionName '1.2.0'; versionCode 3; minSdk 26; targetSdk 36");
-        Files.writeString(root.resolve("release/index.json"),
+        Files.writeString(root.resolve("artifacts/index.json"),
                 "{\"schemaVersion\":1,\"repository\":\"example/game\",\"currentVersion\":\"1.2.0\",\"versions\":[\"1.2.0\"]}");
-        Files.writeString(root.resolve("release/README.md"),"[Release](1.2.0/README.md)");
+        Files.writeString(root.resolve("artifacts/README.md"),"[Release](1.2.0/README.md)");
         for(String file:java.util.List.of("README.md","reports/README.md","release-notes.md"))Files.writeString(folder.resolve(file),"# Explicit draft");
         Files.writeString(folder.resolve("release-validation.json"),"""
                 {"release":{"versionName":"1.2.0","versionCode":3,"applicationId":"ro.rentzlab.app","minSdk":26,"targetSdk":36,
@@ -348,8 +348,8 @@ class ReleaseGovernanceTest {
     }
     @Test void retainedDeliveryBodiesAreCompleteInsteadOfPreviewOnly() throws Exception {
         Path root=ReleaseCatalog.root();
-        String version=ReleaseCatalog.read(root.resolve("release/index.json")).required("currentVersion").asText();
-        Path reports=root.resolve("release/"+version+"/reports");
+        String version=ReleaseCatalog.read(root.resolve("artifacts/index.json")).required("currentVersion").asText();
+        Path reports=root.resolve("artifacts/"+version+"/reports");
         for(String name:java.util.List.of("distribution/apk-validation.html","distribution/mobile-download.html","diagnostics/preparation-attempts.html")) {
             Path file=reports.resolve(name);
             if(Files.isRegularFile(file)) assertTrue(hasFullBodies(Files.readString(file)),"Retained evidence must contain full bodies: "+name);
@@ -398,7 +398,7 @@ class ReleaseGovernanceTest {
 
     @Test void ragQualifiesTheLocalPublishedCatalogWithoutPromotingRemoteGates() throws Exception {
         Path root=ReleaseCatalog.root();
-        var index=ReleaseCatalog.read(root.resolve("release/index.json"));
+        var index=ReleaseCatalog.read(root.resolve("artifacts/index.json"));
         String current=index.required("currentVersion").asText();
         var report=ReleaseReadinessRag.evaluate(root,"gate:local-catalog APK");
         var catalog=gate(report,"local-catalog");
@@ -1185,7 +1185,7 @@ class ReleaseGovernanceTest {
     private Path ragProject() throws Exception {
         Path root=Files.createDirectories(temporary.resolve("rag-source-"+java.util.UUID.randomUUID()));
         Files.createDirectories(root.resolve("config"));Files.createDirectories(root.resolve("docs"));
-        Files.createDirectories(root.resolve("scripts"));Files.createDirectories(root.resolve("release/1.2.0"));
+        Files.createDirectories(root.resolve("scripts"));Files.createDirectories(root.resolve("artifacts/1.2.0"));
         Files.createDirectories(root.resolve("atf-tests/tools"));Files.createDirectories(root.resolve("lib"));
         Path nativeTools = Files.createDirectories(root.resolve("rentz-reference/tools"));
         Files.writeString(nativeTools.resolve("RentzAndroid.psm1"), "# native transport fixture");
@@ -1200,10 +1200,10 @@ class ReleaseGovernanceTest {
         Files.writeString(root.resolve("atf-tests/tools/run-shared-ui-sanity.ps1"),"# native UI sanity runner\n");
         Files.writeString(root.resolve("lib/atf-reporting-1.0.0-j24.jar"),"synthetic atf-reporting library\n");
         Files.writeString(root.resolve("rentz-lab-app/app/build.gradle"),"android { applicationId 'ro.rentzlab.app' }\n");
-        Files.writeString(root.resolve("release/index.json"),"""
+        Files.writeString(root.resolve("artifacts/index.json"),"""
                 {"schemaVersion":1,"repository":"example/rentz","currentVersion":"1.2.0","versions":["1.2.0"],"candidate":{"version":"1.3.0","versionCode":4}}
                 """);
-        Files.writeString(root.resolve("release/1.2.0/release-validation.json"),"""
+        Files.writeString(root.resolve("artifacts/1.2.0/release-validation.json"),"""
                 {"release":{"sourceCommit":"0000000000000000000000000000000000000000"},"publication":{"state":"DRAFT"}}
                 """);
         Files.writeString(root.resolve("config/release-rag-corpus.json"),"""
@@ -1211,8 +1211,8 @@ class ReleaseGovernanceTest {
                  {"path":"docs/ATF_Release.md","class":"normative","owner":"release","gate":"policy"},
                  {"path":"scripts/build.ps1","class":"gate","owner":"builder","gate":"release-build"},
                  {"path":"README.md","class":"product-entry","owner":"docs","gate":"product-navigation"},
-                 {"path":"release/index.json","class":"release-index","owner":"release","gate":"local-catalog"},
-                 {"path":"release/{currentVersion}/release-validation.json","class":"manifest","owner":"release","gate":"local-catalog"}]}
+                 {"path":"artifacts/index.json","class":"release-index","owner":"release","gate":"local-catalog"},
+                 {"path":"artifacts/{currentVersion}/release-validation.json","class":"manifest","owner":"release","gate":"local-catalog"}]}
                 """);
         git(root, "init", "--quiet", "-b", "main");
         git(root, "config", "core.autocrlf", "false");
@@ -1264,8 +1264,8 @@ class ReleaseGovernanceTest {
         Path run=Files.createDirectories(temporary.resolve(name));
         Path stage=Files.createDirectories(run.resolve("stage"));Path android=Files.createDirectories(run.resolve("android-jvm"));
         var rows=new com.fasterxml.jackson.databind.node.ArrayNode(new com.fasterxml.jackson.databind.node.JsonNodeFactory(false));
-        for(String relative:List.of("README.md","config/release-rag-corpus.json","docs/ATF_Release.md","release/index.json",
-                "release/1.2.0/release-validation.json","scripts/build.ps1","scripts/build-rentz-android.ps1",
+        for(String relative:List.of("README.md","config/release-rag-corpus.json","docs/ATF_Release.md","artifacts/index.json",
+                "artifacts/1.2.0/release-validation.json","scripts/build.ps1","scripts/build-rentz-android.ps1",
                 "atf-tests/tools/run-shared-ui-sanity.ps1","pom.xml","lib/atf-reporting-1.0.0-j24.jar","rentz-lab-app/app/build.gradle"))
             rows.addObject().put("path",relative).put("sha256",sha(root.resolve(relative)));
         byte[] manifest=JSON().writerWithDefaultPrettyPrinter().writeValueAsBytes(rows);Files.write(run.resolve("source-identity.json"),manifest);
@@ -1346,10 +1346,10 @@ class ReleaseGovernanceTest {
         return !bodies.isEmpty() && bodies.stream().allMatch(body->!body.isBlank() && !body.contains("[truncated; showing first"));
     }
     private static String guide(String state) {
-        String local="release/1.2.0/";
+        String local="artifacts/1.2.0/";
         String entry=state.equals("PUBLISHED")?"https://github.com/example/game/releases/tag/v1.2.0":local+"README.md";
         String apk=state.equals("PUBLISHED")?"https://github.com/example/game/releases/download/v1.2.0/RentzLab-1.2.0.apk":local+"RentzLab-1.2.0.apk";
         return "# Rentz\n\n## Jocul\n\n- [Release]("+entry+")\n"+(state.equals("DRAFT")?"":"- [APK]("+apk+")\n")
-                +"\n## Documentație\n\n[Catalog](release/README.md)\n";
+                +"\n## Documentație\n\n[Catalog](artifacts/README.md)\n";
     }
 }

@@ -2,16 +2,7 @@
 
 ## Pe scurt
 
-Urmărește valabilitatea registrului, dovada originală a unei schimbări revizuite și o măsurare repetabilă a acoperirii. Pornește de la [registru și comenzile de rulare](../governance/ATF_Test_Changes_Baseline.md#test-change-execution).
-
-<a id="renew-test-change-baseline"></a>
-
-## Reînnoiește baza schimbărilor de teste
-
-| Închide când | Dovadă |
-| --- | --- |
-| Revizuiești baza fiecărei ramuri înainte de primul termen. Păstrezi un control valabil pentru fiecare diferență protejată și retragi intrările deja cuprinse într-un strămoș revizuit. | Diff-ul Git exact și grupele de valabilitate rămase pentru fiecare ediție. |
-| Confirmi refuzul unui control expirat, al unei diferențe fără revizie sau al unor octeți schimbați. | XML, log și recipisă originale pentru ambele ediții reînnoite, plus un refuz într-un caz izolat. |
+Urmărește dovada originală a unei schimbări revizuite și o măsurare repetabilă a acoperirii. Pornește de la [registru și comenzile de rulare](../governance/ATF_Test_Changes_Baseline.md#test-change-execution).
 
 <a id="seal-test-change-proof"></a>
 
