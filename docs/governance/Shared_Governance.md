@@ -50,6 +50,10 @@ Rezolvarea tipizată acoperă metodele implicite, suprascrierile generice, vizib
 
 ## Verificări native și indicații la eșec
 
+<a id="command-disclosure-controls"></a>
+
+Pentru exemplele de comenzi, adaptorul Rentz combină `ReadabilityRules.inspect` pentru blocurile shell și rezumate cu `MarkdownChecks.disclosures` pentru structura secțiunilor pliate. [Adaptor](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java) · [Controale](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
+
 | Poartă | Exemplu refuzat | Reparație |
 |---|---|---|
 | `LibraryAdoptionTest` | Un JAR cu hash recalculat încorporează alt POM | Restabiliți perechea JAR/POM calificată exactă |

@@ -31,7 +31,16 @@ Tabelul urmărește trei priorități de proiect. Registrele responsabile păstr
 | Reguli și model | [Admiterea variantelor și a portofoliilor](ATF_Rentz.md) |
 | Interfață și profil | [Probe de platformă](ATF_Rentz_UI_ToDo.md) · [Realizări și profil](ATF_Rentz_Achievements_ToDo.md) |
 | Livrare | [Calificarea APK și permisiunile rezervării](ATF_Release_RAG.md) |
-| Guvernanță comună | [Contractul pentru exemplele de comenzi](ATF_Shared_Governance.md) |
+| Guvernanță comună | [Regula comună pentru exemplele de comenzi](#command-disclosure-feedback) |
+
+<a id="command-disclosure-feedback"></a>
+
+### Guvernanță comună
+
+| Responsabil | Acceptanță rămasă |
+| --- | --- |
+| Producătorul Governance Kit | Livrează o singură regulă care primește limbajele shell și profilul rezumatului din configurația consumatorului. |
+| Consumatorul Rentz | Păstrează inventarul local de ghiduri. Verifică dacă regula refuză închiderea lipsă și `open="false"` și acceptă exemplele JSON și Mermaid vizibile. [Controalele curente](../governance/Shared_Governance.md#command-disclosure-controls) |
 
 ### Prioritate foarte mică
 
