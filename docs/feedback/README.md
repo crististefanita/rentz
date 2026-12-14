@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Tabelul urmărește trei priorități de proiect. Registrele responsabile păstrează și criteriile punctuale de model, interfață și biblioteci comune.
+Tabelul urmărește șase priorități de proiect. Registrele responsabile păstrează și criteriile punctuale de model, interfață și biblioteci comune.
 
 <a id="todo-uri-active-prioritate-100"></a>
 <a id="active-work-ranked-by-priority"></a>
@@ -11,9 +11,12 @@ Tabelul urmărește trei priorități de proiect. Registrele responsabile păstr
 
 | Ordine | Prioritate și criteriu | Scor /100 | Restanță concretă |
 | ---: | --- | ---: | --- |
-| 1 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Candidatul din staging așteaptă un runner `rentz-release` online. Califică și publică APK-ul semnat cu originalele native și ZIP-ul de execuție. |
-| 2 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Califică importul și sincronizarea profilului, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă. |
-| 3 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
+| 1 | **P1 · Reînnoirea bazei schimbărilor de teste** · [criteriu de guvernanță](ATF_Test_Governance.md#renew-test-change-baseline) | 87 (39+27+16+5) | Revizuiește cele 78 de controale din fiecare ediție cu ultima zi de valabilitate pe 29 decembrie 2026. |
+| 2 | **P1 · Primul APK calificat din apelantul privat Actions** · [feedback de livrare](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | Candidatul din staging așteaptă un runner `rentz-release` online. Califică și publică APK-ul semnat cu originalele native și ZIP-ul de execuție. |
+| 3 | **P1 · Dovada originală a unei schimbări de test protejate** · [criteriu de guvernanță](ATF_Test_Governance.md#seal-test-change-proof) | 78 (33+24+15+6) | Leagă o schimbare revizuită a motorului de metodele efectiv executate și de rezultatele originale. |
+| 4 | **P1 · Identitate, progres și accesibilitatea realizărilor** · [backlog realizări](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Califică importul și sincronizarea profilului, migrarea pragurilor și fusurilor, textul mărit și navigarea asistivă. |
+| 5 | **P2 · Acoperire repetabilă pentru checkpoint** · [criteriu de măsurare](ATF_Test_Governance.md#checkpoint-coverage-evidence) | 68 (27+20+16+5) | Rulează din nou cazurile Android JVM selectate și păstrează dovezile originale de acoperire și testare. |
+| 6 | **P3 · Permisiunile rezervării pe GitHub** · [criteriul de distribuție](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Califică un depozit privat de test gol cu două conturi de scriere și unul de citire. Păstrează recipisa live și raportul Extent după eliberarea rezervării. |
 
 <details>
 <summary><strong>Legenda scorului</strong></summary>
@@ -31,6 +34,7 @@ Tabelul urmărește trei priorități de proiect. Registrele responsabile păstr
 | Reguli și model | [Admiterea variantelor și a portofoliilor](ATF_Rentz.md) |
 | Interfață și profil | [Probe de platformă](ATF_Rentz_UI_ToDo.md) · [Realizări și profil](ATF_Rentz_Achievements_ToDo.md) |
 | Livrare | [Calificarea APK și permisiunile rezervării](ATF_Release_RAG.md) |
+| Guvernanța testelor | [Reînnoirea registrului, dovada originală și acoperirea](ATF_Test_Governance.md) |
 | Guvernanță comună | [Regula comună pentru exemplele de comenzi](#command-disclosure-feedback) |
 
 <a id="command-disclosure-feedback"></a>

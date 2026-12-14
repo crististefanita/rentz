@@ -43,6 +43,8 @@ flowchart LR
 
 Rulează din rădăcina proiectului. Comanda afișează baza activă din registru și revizuirea pentru o cale exactă.
 
+Validatorul verifică termenul fiecărei declarații din registrul activ. Consultă [criteriul de reînnoire a bazei](../feedback/ATF_Test_Governance.md#renew-test-change-baseline) înainte de următorul termen.
+
 ```powershell
 $register = Get-Content -LiteralPath 'config/test-change-controls.json' -Raw | ConvertFrom-Json
 $register.base
@@ -57,6 +59,12 @@ $matches[0] | ConvertTo-Json
 <a id="test-change-execution"></a>
 
 ## Rulează verificările
+
+| Când | Cum rulezi | Ce dovedește rezultatul |
+| --- | --- | --- |
+| Se schimbă un fișier protejat | Rulează rețeta registrului de mai jos pentru candidatul real sau folosește colecția offline `infrastructure` ori `regression`. | Baza înregistrată, valabilitatea reviziei și octeții curenți ai fișierelor trec validatorul. |
+| Se schimbă comportamentul verificat | Rulează metodele explicite, inclusiv cazurile acceptate și respinse, cu runnerul potrivit de mai jos. | Comportamentul cerut a fost verificat. Câmpul JSON `proof` indică dovada reviziei. Validatorul registrului verifică dacă acest câmp este completat. |
+| Candidatul intră în calificare | Folosește [colecția offline declarată](../rentz/verification/ATF_Qualification.md#colecții-și-populații). | Calificarea citește rezultatele mai largi pentru sursa înghețată. Quick CI execută selecția proprie. |
 
 | Schimbare | Test și selector | Dovada așteptată |
 | --- | --- | --- |
