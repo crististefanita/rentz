@@ -261,6 +261,66 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "c73f2e7e543284b6d87f8a293b13d6c1aa092091b08bdc6d25bab59aede31b4b"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.jar",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j27.pom",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "783601b3337829ea8fce72a1d85c81d23cd73c2df0b5db9839f0aba4b4dc501b"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j34.jar",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4"
+    },
+    {
+      "path": "lib/atf-reporting-1.0.0-j34.pom",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+    },
+    {
+      "path": "pom.xml",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "fad82fb562d0a10bb4fc798057adb356920ecc261554f218b132c8c68eca7898"
+    },
+    {
+      "path": "config/library-provenance.json",
+      "owner": "Rentz release and test governance",
+      "reason": "Adopt the exact J0 Reporting publication.",
+      "criterion": "The Maven selection, physical pair and producer record agree.",
+      "proof": "LibraryAdoptionTest and AtfReportingLibraryTest",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "5b7c07f21d37ada9c01da78728f82cafee8fbf911624796ecd2c18c349d318f8"
     }
   ]
 }
