@@ -107,7 +107,7 @@ Rezultatul roșu se păstrează înaintea curățării, iar aceleași criterii s
 
 ## Acceptanța Android locală
 
-[Build-ul izolat](../scripts/build-rentz-android.ps1) cere o rulare de componente trecută, confruntă sursa motorului, execută testele Gradle și păstrează identitatea APK-ului. [Sanity-ul UI comun](tools/run-shared-ui-sanity.ps1) cere calificarea APK-ului izolat; [lansatorul prototipului](tools/run-android-sanity.ps1) refuză noul contract UI înaintea comenzilor de dispozitiv.
+[Build-ul izolat](../release-tools/scripts/build-rentz-android.ps1) cere o rulare de componente trecută, confruntă sursa motorului, execută testele Gradle și păstrează identitatea APK-ului. [Sanity-ul UI comun](tools/run-shared-ui-sanity.ps1) cere calificarea APK-ului izolat; [lansatorul prototipului](tools/run-android-sanity.ps1) refuză noul contract UI înaintea comenzilor de dispozitiv.
 
 | Mecanism | Contract |
 |---|---|

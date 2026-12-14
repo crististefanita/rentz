@@ -39,7 +39,7 @@ flowchart LR
 
 Poarta de actualizare a produsului are propriul contract, cu predecesor calificat, același certificat și sesiune goală. [Fluxul de livrare](../delivery/ATF_Release.md)
 
-[Build-ul izolat](../../../scripts/build-rentz-android.ps1) se execută în afara surselor, cu SDK-ul și dependențele pregătite. Intrarea Gradle completă include `:game-core:test`, `:app:testDebugUnitTest` și `:app:assembleDebug`; intrarea `algorithm-build` rămâne disponibilă fără SDK.
+[Build-ul izolat](../../../release-tools/scripts/build-rentz-android.ps1) se execută în afara surselor, cu SDK-ul și dependențele pregătite. Intrarea Gradle completă include `:game-core:test`, `:app:testDebugUnitTest` și `:app:assembleDebug`; intrarea `algorithm-build` rămâne disponibilă fără SDK.
 
 ## Acțiune și verificare
 

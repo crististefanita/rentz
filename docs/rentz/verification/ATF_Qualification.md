@@ -182,12 +182,12 @@ flowchart LR
 Folosește SHA-ul testat și baza din recipisa Gradle. Setează `$maven` și `$gradle` la artefactele originale extrase, iar `$reviewRun` la un director nou din rădăcina de date înregistrată.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
 ```
 
 </details>
 
-[Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Confruntarea dovezilor](../../../scripts/review-rentz-quick-evidence.ps1)
+[Lansatorul RAG](../../../release-tools/scripts/run-release-rag.ps1) · [Confruntarea dovezilor](../../../scripts/review-rentz-quick-evidence.ps1)
 
 ## Reproducerea sursei atestate
 
@@ -217,7 +217,7 @@ Păstrați checkout-ul curat și rularea `regression` care au produs dovada orig
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection infrastructure -SourceRoot $candidate -RunRoot $documentationRun
-.\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
+.\release-tools\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
 ```
 
 </details>
@@ -374,7 +374,7 @@ XML-urile și receipt-urile descriu toate probele executate. HTML-ul narativ ră
 
 Pentru o calificare APK oprită înaintea operațiilor pe dispozitiv, urmați [reluarea acceptanței native](../delivery/ATF_Release.md#resume-native-acceptance).
 
-Pornește de la `result.json` în directorul rulării de componente. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) evaluează recipisele de regresie încheiate. La o execuție parțială, păstrează originalele înainte de reluare.
+Pornește de la `result.json` în directorul rulării de componente. [Lansatorul RAG](../../../release-tools/scripts/run-release-rag.ps1) evaluează recipisele de regresie încheiate. La o execuție parțială, păstrează originalele înainte de reluare.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%

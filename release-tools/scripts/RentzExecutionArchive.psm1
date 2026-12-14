@@ -1,4 +1,4 @@
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1')
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1')
 
 function Read-RentzExecutionArchive {
     param([string]$Path, [string]$SourceCommit, [int]$MavenTests, [int]$AndroidJvmTests)

@@ -33,16 +33,18 @@ flowchart LR
 
 | Operație | Punct de intrare |
 | --- | --- |
-| Migrarea sau inițializarea identității pe gazda de semnare | [Inițializare semnare Rentz](../scripts/Initialize-RentzSigning.ps1) |
-| Admiterea sursei și build-ul semnat | [RAG](../scripts/run-release-rag.ps1) · [Builder Android](../scripts/build-rentz-android.ps1) |
-| Calificarea pachetului și verificarea publicării | [Ghidul de livrare](../docs/rentz/delivery/ATF_Release.md) |
+| Migrarea sau inițializarea identității pe gazda de semnare | [Inițializare semnare Rentz](scripts/Initialize-RentzSigning.ps1) |
+| Admiterea sursei și build-ul semnat | [RAG](scripts/run-release-rag.ps1) · [Builder Android](scripts/build-rentz-android.ps1) |
+| Calificarea completă sau proba APK-ului semnat | [Calificare APK](scripts/run-rentz-apk-qualification.ps1) · [Probă după instalare](scripts/run-rentz-signed-smoke.ps1) |
+| Verificarea publicării și a dovezilor păstrate | [Publicare](scripts/verify-release-readme.ps1) · [Dosar](scripts/Test-RentzReleaseDossier.ps1) · [Arhivă de execuție](scripts/Test-RentzExecutionArchive.ps1) |
+| Pașii operatorului | [Ghidul de livrare](../docs/rentz/delivery/ATF_Release.md) |
 
 ## Custodia semnării
 
 `release-tools/.atf-signing/` este privat și ignorat integral. Pe gazda care deține deja cheia, rulează migrarea o dată din checkout-ul canonic.
 
 ~~~powershell
-.\scripts\Initialize-RentzSigning.ps1 -MigrateExisting
+.\release-tools\scripts\Initialize-RentzSigning.ps1 -MigrateExisting
 ~~~
 
 Migrarea mută directorul existent cu cheia, credențiala DPAPI și fișa certificatului. Refuză să suprascrie o destinație existentă și verifică păstrarea drepturilor de acces. O rerulare verifică identitatea mutată.

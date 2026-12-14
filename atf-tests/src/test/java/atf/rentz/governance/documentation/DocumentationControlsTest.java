@@ -113,7 +113,7 @@ class DocumentationControlsTest {
     }
 
     @Test void releaseAndQualificationGuidesUseTheSameCommandRule() throws Exception {
-        String command = "~~~powershell\n.\\scripts\\run-release-rag.ps1\n~~~\n";
+        String command = "~~~powershell\n.\\release-tools\\scripts\\run-release-rag.ps1\n~~~\n";
         String folded = "<details>\n<summary>Run release qualification</summary>\n\n"
                 + command + "\n</details>\n";
         for (String relative : List.of("docs/rentz/delivery/ATF_Release.md",

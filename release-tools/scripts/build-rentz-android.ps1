@@ -20,8 +20,8 @@ if($UiSanityOnly-and($UiSanity-or$Configuration-eq'Release')){
     throw 'UiSanityOnly builds only the isolated test package with debug signing.'
 }
 $buildUi=$UiSanity-or$UiSanityOnly
-$root=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 Assert-AtfInfrastructure -ProjectRoot $root
 $RunRoot=[IO.Path]::GetFullPath($RunRoot)
 Assert-AtfArtifactPath -Path $RunRoot -ProjectRoot $root
@@ -60,14 +60,14 @@ if($Configuration-eq'Release'){
     $prebuild=Join-Path $RunRoot 'rag-prebuild'
     $inputs=@{Question='gate:native-ui Rentz jocuri consecutive complete';ComponentRun=$ComponentRun;
         UiBuildRun=$UiBuildRun;NativeUiRun=$NativeUiRun;RunRoot=$prebuild}
-    & (Join-Path $source 'scripts/run-release-rag.ps1') @inputs | Out-Null
+    & (Join-Path $source 'release-tools/scripts/run-release-rag.ps1') @inputs | Out-Null
     $gate=Get-Content -LiteralPath (Join-Path $prebuild 'report/release-rag-report.json') -Raw | ConvertFrom-Json
     if($gate.releaseWorkflow.readyForProductBuild-isnot[bool]-or-not$gate.releaseWorkflow.readyForProductBuild-or
         $gate.releaseWorkflow.sourceCommit-cne$sourceCommit){
         throw "Release blocked by RAG prebuild: $prebuild"
     }
 }
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 $stage=New-AtfWorkspace -Kind android -ProjectRoot $root
 $stage|Set-Content -LiteralPath (Join-Path $RunRoot 'stage.txt') -Encoding utf8NoBOM
 $manifest=@(foreach($file in Get-ChildItem -LiteralPath $lab -Recurse -File|Where-Object{[IO.Path]::GetRelativePath($lab,$_.FullName)-notmatch'(^|[\\/])(build|target|\.gradle|\.git)([\\/]|$)'-and$_.Name-ne'local.properties'}){
@@ -84,8 +84,8 @@ $manifest=@(foreach($file in Get-ChildItem -LiteralPath $lab -Recurse -File|Wher
 if($manifest.Count-ne$qualified.Count){throw 'Android build input population differs from qualified source.'}
 ConvertTo-Json -InputObject $manifest -Depth 4|Set-Content -LiteralPath (Join-Path $RunRoot 'source-identity.json') -Encoding utf8NoBOM
 ('sdk.dir='+$Sdk.Replace('\','/'))|Set-Content -LiteralPath (Join-Path $stage 'local.properties') -Encoding ascii
-Import-Module (Join-Path $PSScriptRoot 'AtfMavenCache.psm1') -Force
-Import-Module (Join-Path $PSScriptRoot 'RentzGradleEvidence.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot '../../scripts/AtfMavenCache.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot '../../scripts/RentzGradleEvidence.psm1') -Force
 $fingerprint=Get-RentzGradleSourceFingerprint $manifest
 $originals=@{}
 if ($Configuration -ceq 'Release' -and !$buildUi) {

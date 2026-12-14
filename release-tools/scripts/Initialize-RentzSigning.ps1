@@ -1,8 +1,8 @@
 #requires -Version 7.0
 param([string]$JavaHome='C:\tools\Java21\jdk-21.0.12.1+1',[switch]$MigrateExisting)
 $ErrorActionPreference='Stop'
-$project=Split-Path -Parent $PSScriptRoot
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$project=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 $directory=Get-AtfSigningDirectory -ProjectRoot $project
 $legacy=Join-Path (Split-Path -Parent (Split-Path -Parent $directory)) '.atf-signing'
 if($MigrateExisting){

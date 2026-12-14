@@ -29,7 +29,7 @@ function Invoke-RentzQuickReleaseChecks {
         [string]$BaseCommit, $Plan)
 
     Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1')
-    Import-Module (Join-Path $PSScriptRoot 'RentzExecutionArchive.psm1')
+    Import-Module (Join-Path $PSScriptRoot '../release-tools/scripts/RentzExecutionArchive.psm1')
     $registry = Join-Path $ProjectRoot 'config/infrastructure-workspaces.json'
     $receipt = [ordered]@{
         schemaVersion=1; kind='quick-release-inputs'; sourceCommit=$SourceCommit; baseCommit=$BaseCommit

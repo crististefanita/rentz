@@ -11,8 +11,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 
 function Assert-Original([string]$File, [long]$Bytes, [string]$Sha256) {
     Assert-AtfPhysicalPath -Path $File

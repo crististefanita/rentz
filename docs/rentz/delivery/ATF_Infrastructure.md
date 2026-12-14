@@ -167,7 +167,7 @@ Copiile istorice indicate de receipt-uri nu se rebotează și nu se șterg în m
 
 - Regresia și buildul Android compilează în `infrastructure/workspaces`. Un `target` dintr-un astfel de spațiu poate conține clase pe care se bazează classpath-ul atestat al raportului sau al probei Android. Înainte de retragere, verificați receiptele, runtime-ul, worktree-urile Git și semnarea. [Retenția cache-urilor și a fixture-urilor](#retenția-cache-urilor-și-a-fixture-urilor)
 
-- Lansatorul RAG alocă JVM-ului `java-scratch` în directorul rulării. La ieșire încearcă să elimine acest director și scrie `scratch-cleanup.json`, inclusiv dacă evaluatorul eșuează. Rezultatul curățării are propriul statut. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Controalele runtime](../../../atf-tests/tools/test-qualified-runtime.ps1)
+- Lansatorul RAG alocă JVM-ului `java-scratch` în directorul rulării. La ieșire încearcă să elimine acest director și scrie `scratch-cleanup.json`, inclusiv dacă evaluatorul eșuează. Rezultatul curățării are propriul statut. [Lansatorul RAG](../../../release-tools/scripts/run-release-rag.ps1) · [Controalele runtime](../../../atf-tests/tools/test-qualified-runtime.ps1)
 
 ### Verificare după curățare
 

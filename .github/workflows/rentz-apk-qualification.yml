@@ -70,7 +70,11 @@ jobs:
           $run = Join-Path (Get-AtfDataRoot -ProjectRoot $root) "validation/actions-apk-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           "evidence=$(Join-Path $run 'evidence')" >> $env:GITHUB_OUTPUT
           "candidate=$(Join-Path $run 'candidate')" >> $env:GITHUB_OUTPUT
-          & (Join-Path $root 'scripts/run-rentz-apk-qualification.ps1') -SourceCommit $env:SOURCE_SHA -Version $env:VERSION -RunRoot $run
+          $launcher = Join-Path $root 'release-tools/scripts/run-rentz-apk-qualification.ps1'
+          if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) {
+            $launcher = Join-Path $root 'scripts/run-rentz-apk-qualification.ps1'
+          }
+          & $launcher -SourceCommit $env:SOURCE_SHA -Version $env:VERSION -RunRoot $run
           exit 0
 
       - name: Retain original qualification evidence

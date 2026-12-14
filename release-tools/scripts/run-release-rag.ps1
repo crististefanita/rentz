@@ -45,8 +45,8 @@ param(
 $ErrorActionPreference='Stop'
 if ($PSCmdlet.ParameterSetName -ceq 'QuickEngine') {
     if ($Question -cne 'gate:quick-engine-review') { throw 'Quick evidence requires gate:quick-engine-review.' }
-    $project = Split-Path -Parent $PSScriptRoot
-    Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+    $project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+    Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
     $QuickMavenEvidence = (Resolve-Path -LiteralPath $QuickMavenEvidence).ProviderPath
     $QuickAndroidEvidence = (Resolve-Path -LiteralPath $QuickAndroidEvidence).ProviderPath
     $RunRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RunRoot)
@@ -60,7 +60,7 @@ if ($PSCmdlet.ParameterSetName -ceq 'QuickEngine') {
         SourceCommit = $SourceCommit; BaseCommit = $BaseCommit; ReviewFile = $reviewPath
         EngineRag = $true
     }
-    & (Join-Path $PSScriptRoot 'review-rentz-quick-evidence.ps1') @inputs
+    & (Join-Path $PSScriptRoot '../../scripts/review-rentz-quick-evidence.ps1') @inputs
     Write-Output $reviewPath
     return
 }
@@ -98,9 +98,9 @@ if($PromotionTestRepository-and($DocumentationRun-or$BuildRun-or$NativeUiRun-or$
 }
 if($RestrictedPublication-and-not$PublicationEvidence){throw 'RestrictedPublication requires PublicationEvidence.'}
 if($DocumentationRun-and($BuildRun-or$NativeUiRun-or$UiBuildRun-or$PublicationEvidence)){throw 'Documentation reconciliation only verifies offline evidence.'}
-$project=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
-Import-Module (Join-Path $PSScriptRoot 'RuntimeQualification.psm1') -Force
+$project=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot '../../scripts/RuntimeQualification.psm1') -Force
 Assert-AtfInfrastructure -ProjectRoot $project
 $ragDataRoot=Get-AtfDataRoot -ProjectRoot $project
 foreach($path in @($ComponentRun,$DocumentationRun,$BuildRun,$NativeUiRun,$UiBuildRun,$PublicationEvidence,$PublicationJournal,$PublicationChecksum,$OriginalQualification,$ReadmeVerification,$OriginalComponentExtent,$OriginalNativeExtent)|Where-Object{-not[string]::IsNullOrWhiteSpace($_)}){Assert-AtfArtifactPath -Path $path -ProjectRoot $project}

@@ -58,7 +58,7 @@ class ReleaseGovernanceTest {
         else assertNotNull(edition.target(),"A qualified edition has a complete expected identity");
     }
     @Test void releaseRagRunnerInitializesItsFreshExternalOutputDirectoryExactlyOnce() throws Exception {
-        List<String> lines=Files.readAllLines(ReleaseCatalog.root().resolve("scripts/run-release-rag.ps1"));
+        List<String> lines=Files.readAllLines(ReleaseCatalog.root().resolve("release-tools/scripts/run-release-rag.ps1"));
         long initializers=lines.stream().map(String::strip)
                 .filter(line->line.contains("New-Item -ItemType Directory -Path $RunRoot"))
                 .count();
@@ -230,7 +230,7 @@ class ReleaseGovernanceTest {
     }
 
     @Test void releaseReadmeGateChecksTheSameTwoLinksAsTheLocalCatalog() throws Exception {
-        String verifier=Files.readString(ReleaseCatalog.root().resolve("scripts/verify-release-readme.ps1"));
+        String verifier=Files.readString(ReleaseCatalog.root().resolve("release-tools/scripts/verify-release-readme.ps1"));
         assertTrue(verifier.contains("function Confirm-ReadmeGameLinks([string]$Readme, [string]$DocumentationUrl, [string]$ApkUrl, [string]$BrowserUrl)"));
         assertTrue(verifier.contains("$expected = @($ApkUrl, $BrowserUrl)"));
         assertTrue(verifier.contains("Confirm-ReadmeGameLinks $readme $readmeReleaseUrl $direct $catalog.browserUrl"));
@@ -457,7 +457,7 @@ class ReleaseGovernanceTest {
         var questions=java.util.Map.of(
                 "DRAFT PREPARED PUBLISHED release states", "docs/rentz/delivery/ATF_Release.md",
                 "source commit worktree regression receipt manifest", "scripts/run-rentz-components.ps1",
-                "APK Release signing certificate debuggable versionCode", "scripts/build-rentz-android.ps1",
+                "APK Release signing certificate debuggable versionCode", "release-tools/scripts/build-rentz-android.ps1",
                 "authenticated API download bytes SHA-256 checksum", "atf-tests/src/main/java/atf/rentz/distribution/ReleaseDownloadAcceptance.java",
                 "public anonymous download published tag asset", "atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java",
                 "consecutive UI subgames Rentz sequence two standard games human UI AI chooser", "atf-tests/tools/run-shared-ui-sanity.ps1");
@@ -632,14 +632,14 @@ class ReleaseGovernanceTest {
                 .put("productApk",product.toString()).put("productApkSha256",sha(product)).put("productApkBytes",releaseApk.length)
                 .put("uiSanity",true).put("applicationId","ro.rentzlab.app.uisanity").put("apk",isolated.toString())
                 .put("apkSha256",sha(isolated)).put("newAuditedCases",2)
-                .put("builderSha256",sha(root.resolve("scripts/build-rentz-android.ps1")));
+                .put("builderSha256",sha(fixtureAndroidBuilder(root)));
         buildReceipt.putArray("productCertificate").add("Signer #1 certificate SHA-256 digest: "+"a".repeat(64));
         buildReceipt.putArray("tests").addObject().put("tests",1).put("failures",0).put("errors",0).put("skipped",0);
         Files.write(build.resolve("build-qualification.json"),JSON().writerWithDefaultPrettyPrinter().writeValueAsBytes(buildReceipt));
         var uiBuild=JSON().createObjectNode().put("status","PASS").put("sourceCommit",git(root,"rev-parse","HEAD").strip())
                 .put("uiSanity",true).put("applicationId","ro.rentzlab.app.uisanity").put("apk",isolated.toString())
                 .put("apkSha256",sha(isolated)).put("apkBytes",uiApk.length).put("newAuditedCases",2)
-                .put("builderSha256",sha(root.resolve("scripts/build-rentz-android.ps1"))).put("versionName","1.3.0")
+                .put("builderSha256",sha(fixtureAndroidBuilder(root))).put("versionName","1.3.0")
                 .put("sourceManifestSha256",sha(androidSource)).put("componentRun",component.toString());
         Files.write(build.resolve("ui-sanity-build-qualification.json"),JSON().writerWithDefaultPrettyPrinter().writeValueAsBytes(uiBuild));
 
@@ -896,7 +896,7 @@ class ReleaseGovernanceTest {
         uiReceipt.put("extentReportSha256",sha(extent));
         Files.write(ui.resolve("result.json"),JSON().writerWithDefaultPrettyPrinter().writeValueAsBytes(uiReceipt));
 
-        Files.writeString(root.resolve("scripts/build-rentz-android.ps1"),"# modified builder after receipt\n",StandardCharsets.UTF_8,
+        Files.writeString(fixtureAndroidBuilder(root),"# modified builder after receipt\n",StandardCharsets.UTF_8,
                 java.nio.file.StandardOpenOption.APPEND);
         var changedTool=ReleaseReadinessRag.evaluate(root,"gate:release-build APK",component,build,ui);
         assertEquals("BLOCKED",gate(changedTool,"release-build").path("status").asText(),
@@ -905,7 +905,7 @@ class ReleaseGovernanceTest {
     }
 
     @Test void releaseBuilderNormalizesReceiptSha256HexBeforeComparing() throws Exception {
-        String builder=Files.readString(ReleaseCatalog.root().resolve("scripts/build-rentz-android.ps1"),StandardCharsets.UTF_8);
+        String builder=Files.readString(ReleaseCatalog.root().resolve("release-tools/scripts/build-rentz-android.ps1"),StandardCharsets.UTF_8);
         assertTrue(builder.contains("$componentManifestDigest=(Get-FileHash")
                         && builder.contains("$receiptManifestDigest=([string]$component.sourceManifestSha256).ToLowerInvariant()")
                         && builder.contains("$componentManifestDigest-cne$receiptManifestDigest"),
@@ -1183,6 +1183,11 @@ class ReleaseGovernanceTest {
         return run;
     }
 
+    private static Path fixtureAndroidBuilder(Path root) {
+        return root.resolve(Files.isDirectory(root.resolve("rentz-reference/tools"))
+                ? "scripts/build-rentz-android.ps1" : "release-tools/scripts/build-rentz-android.ps1");
+    }
+
     private Path ragProject() throws Exception {
         return ragProject("scripts");
     }
@@ -1201,7 +1206,9 @@ class ReleaseGovernanceTest {
         Files.writeString(root.resolve("README.md"),"# Rentz\n\n## Jocul\n\nAPK-ul local se pregătește numai după verificări.\n");
         Files.writeString(root.resolve("docs/ATF_Release.md"),"# Release\n\nRegresia și Android JVM preced APK-ul Release semnat și checksum-ul.\n\nReceiptul pentru download anonim este distinct de API autentificat.\n");
         Files.writeString(root.resolve("scripts/build.ps1"),"# deterministic release builder\n");
-        Files.writeString(root.resolve("scripts/build-rentz-android.ps1"),"# deterministic Android release builder\n");
+        Path builder=fixtureAndroidBuilder(root);
+        Files.createDirectories(builder.getParent());
+        Files.writeString(builder,"# deterministic Android release builder\n");
         Files.writeString(root.resolve("atf-tests/tools/run-shared-ui-sanity.ps1"),"# native UI sanity runner\n");
         Files.writeString(root.resolve("lib/atf-reporting-1.0.0-j24.jar"),"synthetic atf-reporting library\n");
         Files.writeString(root.resolve("rentz-lab-app/app/build.gradle"),"android { applicationId 'ro.rentzlab.app' }\n");
@@ -1270,7 +1277,7 @@ class ReleaseGovernanceTest {
         Path stage=Files.createDirectories(run.resolve("stage"));Path android=Files.createDirectories(run.resolve("android-jvm"));
         var rows=new com.fasterxml.jackson.databind.node.ArrayNode(new com.fasterxml.jackson.databind.node.JsonNodeFactory(false));
         for(String relative:List.of("README.md","config/release-rag-corpus.json","docs/ATF_Release.md","artifacts/index.json",
-                "artifacts/1.2.0/release-validation.json","scripts/build.ps1","scripts/build-rentz-android.ps1",
+                "artifacts/1.2.0/release-validation.json","scripts/build.ps1",root.relativize(fixtureAndroidBuilder(root)).toString().replace('\\', '/'),
                 "atf-tests/tools/run-shared-ui-sanity.ps1","pom.xml","lib/atf-reporting-1.0.0-j24.jar","rentz-lab-app/app/build.gradle"))
             rows.addObject().put("path",relative).put("sha256",sha(root.resolve(relative)));
         byte[] manifest=JSON().writerWithDefaultPrettyPrinter().writeValueAsBytes(rows);Files.write(run.resolve("source-identity.json"),manifest);

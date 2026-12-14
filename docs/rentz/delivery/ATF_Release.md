@@ -89,7 +89,7 @@ flowchart LR
 
 </details>
 
-[Evaluatorul de calificare](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Builderul Android](../../../scripts/build-rentz-android.ps1)
+[Evaluatorul de calificare](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Builderul Android](../../../release-tools/scripts/build-rentz-android.ps1)
 
 Buildul semnat compară intrările efective ale fiecărui task cu execuția originală. XML-urile aplicației provin din regresia Android JVM, iar cele pentru game-core din UI sanity. Când intrările diferă sau dovada originală lipsește, taskul rulează din nou. [Admiterea Gradle și pilotul LangGraph](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
@@ -105,9 +105,9 @@ Din rădăcina proiectului, în PowerShell 7, cu JDK 21, Maven, SDK Android și 
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
-.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
+.\release-tools\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
 .\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification (Join-Path $isolatedBuild 'ui-sanity-build-qualification.json') -ComponentRun $passedRegression -ConsecutiveSubgames -CompactConsecutive -RunRoot $nativeRun
-.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
 </details>
@@ -118,8 +118,8 @@ După verdictul `readyForProductBuild=true`, construiți produsul cu identitatea
 <summary><strong>Construiește și califică APK-ul semnat</strong></summary>
 
 ```powershell
-.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
-.\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
+.\release-tools\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
 
 </details>
@@ -231,7 +231,7 @@ Pentru o rulare locală, folosește PowerShell din același worktree înregistra
 <summary><strong>Rulează local calificarea APK-ului</strong></summary>
 
 ```powershell
-.\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
+.\release-tools\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
 ```
 
 </details>
@@ -274,7 +274,7 @@ flowchart LR
 <summary><strong>Comandă — Reia calificarea într-un director nou</strong></summary>
 
 ```powershell
-./scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
+./release-tools/scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
     -ResumeNativeFrom $interruptedRun -RunRoot $freshRun
 ```
 
@@ -365,7 +365,7 @@ flowchart LR
 <summary><strong>Califică retragerea edițiilor înlocuite</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'retire public editions' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
   -OriginalQualification $originalRag -ReadmeVerification $verifiedReadme `
   -PublicationEvidence $originalDownloads `
@@ -419,7 +419,7 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 | Export | `evidence/RentzLab-<versiune>-execution.zip` păstrează XML-urile Maven și Android JVM reușite, cele patru loguri de test și build și recipisele originale de componentă și Gradle. |
 | Înregistrare | Copiază ZIP-ul verificat în directorul ediției, la calea din `executionArchive.path`. Declară calea în `qualification.catalogReports.executionArchive`, pune linkul în indexul de rapoarte și consemnează mărimea și SHA-256 în `integrity.files` și `qualification.evidence.executionArchive`. Intrarea din `evidence` folosește calea către original, relativă la rădăcina dovezilor din dosar. |
 | Verificare | Rulează verificatorul cu manifestul ediției. Deschide ZIP-ul direct, verifică membrii după inventar și compară totalurile XML-urilor reușite cu cele ale ediției. |
-| Închidere | Transmite `evidence/result.json` original cu `-ApkQualification` către [verificatorul README](../../../scripts/verify-release-readme.ps1). Acesta confruntă ZIP-ul cu recipisa și cu ambele copii publicate ale catalogului. O ediție arhivată păstrează ZIP-ul lângă rapoartele Extent. |
+| Închidere | Transmite `evidence/result.json` original cu `-ApkQualification` către [verificatorul README](../../../release-tools/scripts/verify-release-readme.ps1). Acesta confruntă ZIP-ul cu recipisa și cu ambele copii publicate ale catalogului. O ediție arhivată păstrează ZIP-ul lângă rapoartele Extent. |
 
 <details>
 <summary><strong>Verifică ZIP-ul de execuție dintr-o clonă curată</strong></summary>
@@ -427,7 +427,7 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 Setează `$manifest` la calea manifestului unei ediții care declară un ZIP de execuție.
 
 ```powershell
-pwsh -File scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
+pwsh -File release-tools/scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
 ```
 
 </details>
@@ -472,8 +472,8 @@ Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încr
 <summary><strong>Construiește și verifică dosarul portabil</strong></summary>
 
 ~~~powershell
-.\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
-.\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
+.\release-tools\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
+.\release-tools\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
 </details>
@@ -484,13 +484,13 @@ Setează `$manifest` la manifestul publicat, `$trustedHash` la amprenta de încr
 | `INCOMPLETE` · cod 2 | APK-ul și originalele prezente corespund. Lista `missing` arată cheile din manifest ale originalelor care lipsesc. |
 | Eroare cu oprire | O verificare de integritate a eșuat sau o intrare obligatorie este invalidă. |
 
-Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea curentă citind fișierele de pe disc. Pentru un original recuperat, colectează într-un dosar nou și transmite cheia din manifest și calea fișierului prin `-Recovered`. [Utilitarul de audit](../../../scripts/Test-RentzReleaseDossier.ps1)
+Colectarea scrie `result.json`. `-Verify` recalculează și afișează starea curentă citind fișierele de pe disc. Pentru un original recuperat, colectează într-un dosar nou și transmite cheia din manifest și calea fișierului prin `-Recovered`. [Utilitarul de audit](../../../release-tools/scripts/Test-RentzReleaseDossier.ps1)
 
 <a id="installed-signed-apk-smoke"></a>
 
 ### Smoke pe APK-ul semnat instalat
 
-Rulează [proba APK-ului semnat](../../../scripts/run-rentz-signed-smoke.ps1) cu `-BuildQualification` din buildul de producție și cu un `-RunRoot` nou. Folosește emulatorul de test API 28 pornit, sub rezervarea comună. Pachetul Rentz de producție și înregistrarea lui reținută trebuie să lipsească înaintea instalării.
+Rulează [proba APK-ului semnat](../../../release-tools/scripts/run-rentz-signed-smoke.ps1) cu `-BuildQualification` din buildul de producție și cu un `-RunRoot` nou. Folosește emulatorul de test API 28 pornit, sub rezervarea comună. Pachetul Rentz de producție și înregistrarea lui reținută trebuie să lipsească înaintea instalării.
 
 ~~~mermaid
 flowchart LR
@@ -586,7 +586,7 @@ flowchart LR
 
 </details>
 
-`-ResumePublicPublication` publică în repository-ul public al sursei. Verificarea cu `-Restricted` rămâne pentru dovada unui canal privat declarat. [Lansatorul RAG](../../../scripts/run-release-rag.ps1) · [Verificarea README](../../../scripts/verify-release-readme.ps1)
+`-ResumePublicPublication` publică în repository-ul public al sursei. Verificarea cu `-Restricted` rămâne pentru dovada unui canal privat declarat. [Lansatorul RAG](../../../release-tools/scripts/run-release-rag.ps1) · [Verificarea README](../../../release-tools/scripts/verify-release-readme.ps1)
 
 Pentru verificarea directă a eligibilității, transmite `-ComponentExtent` și `-NativeExtent` cu fișierele originale. Proba de acces are propria execuție, separată de regresia offline.
 
@@ -600,7 +600,7 @@ Din checkout-ul calificat, utilizați acreditările Git pentru tag și [API-ul G
 <summary><strong>Reia publicarea cu jurnalul original</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
@@ -707,7 +707,7 @@ Folosiți un repository privat de test fără ediții și trei conturi GitHub di
 <summary><strong>Califică permisiunile în repository-ul de test</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'channel permissions' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
 
