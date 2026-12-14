@@ -141,16 +141,16 @@ public final class ReleaseQualification {
             ReleaseCatalog.Edition edition = ReleaseCatalog.verify(root, false);
             if (!edition.state().equals("PUBLISHED") || edition.target() == null)
                 throw new IOException("RELEASE-CURRENT-NOT-PUBLISHED");
-            JsonNode index = readMetadata(root, "release/index.json", 65_536);
+            JsonNode index = readMetadata(root, "artifacts/index.json", 65_536);
             String version = index.path("currentVersion").asText();
-            Path manifestPath = root.resolve("release").resolve(version).resolve("release-validation.json");
-            byte[] indexBytes = Files.readAllBytes(root.resolve("release/index.json"));
+            Path manifestPath = root.resolve("artifacts").resolve(version).resolve("release-validation.json");
+            byte[] indexBytes = Files.readAllBytes(root.resolve("artifacts/index.json"));
             byte[] manifestBytes = Files.readAllBytes(manifestPath);
             catalog.put("status", "PASS");
             String pending = index.path("candidate").path("version").asText();
             catalog.put("actual", "Current " + version + " is PUBLISHED and locally verified."
                     + (pending.isEmpty() ? "" : " Candidate " + pending + " passes the version and versionCode policy."));
-            catalog.put("receipt", "release/index.json + release/" + version + "/release-validation.json");
+            catalog.put("receipt", "artifacts/index.json + artifacts/" + version + "/release-validation.json");
             catalog.put("indexSha256", sha256(indexBytes));
             catalog.put("manifestSha256", sha256(manifestBytes));
             catalog.put("artifactSha256", edition.target().sha256());
@@ -380,7 +380,7 @@ public final class ReleaseQualification {
                 throw new IOException("RAG-BUILD-QUALIFICATION");
             if (!receipt.path("productApplicationId").asText().equals("ro.rentzlab.app")) throw new IOException("RAG-BUILD-PACKAGE");
             String version = receipt.path("productVersionName").asText();
-            JsonNode releaseIndex = readMetadata(root, "release/index.json", 65_536);
+            JsonNode releaseIndex = readMetadata(root, "artifacts/index.json", 65_536);
             String candidateVersion = releaseIndex.path("candidate").path("version").asText(releaseIndex.path("currentVersion").asText());
             if (!ReleasePaths.isReleaseVersion(version) || !version.equals(candidateVersion))
                 throw new IOException("RAG-BUILD-VERSION");

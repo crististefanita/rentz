@@ -241,7 +241,7 @@ flowchart LR
 
 ## Selected delivery dossier
 
-Use the [release catalog](../../../release/README.md) to find the manifest and original reports published in Git. Download the APK and checksum to `distribution/incoming/<version>`. Keep the complete receipts, XML, logs and other attested files at their recorded run paths or in the portable dossier. [APK process](ATF_Release.md)
+Use the [release catalog](../../../artifacts/README.md) to find the manifest and original reports published in Git. Download the APK and checksum to `distribution/incoming/<version>`. Keep the complete receipts, XML, logs and other attested files at their recorded run paths or in the portable dossier. [APK process](ATF_Release.md)
 
 ## Bootstrap and runtime qualification
 

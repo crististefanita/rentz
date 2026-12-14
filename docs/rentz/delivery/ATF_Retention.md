@@ -45,7 +45,7 @@ flowchart LR
 
 ## Published evidence pair
 
-The [release catalog](../../../release/README.md) keeps the current and previous qualified editions. Use `qualification.catalogReports` to identify the files published in Git.
+The [release catalog](../../../artifacts/README.md) keeps the current and previous qualified editions. Use `qualification.catalogReports` to identify the files published in Git.
 
 Verify both portable dossiers before closing a publication. Each release tag pins its qualified source.
 
@@ -75,7 +75,7 @@ flowchart LR
 <details>
 <summary><strong>Legend — What moves with the published pair</strong></summary>
 
-- **Catalog** — `release/index.json` orders the published versions from newest to oldest. The candidate uses a separate field until publication.
+- **Catalog** — `artifacts/index.json` orders the published versions from newest to oldest. The candidate uses a separate field until publication.
 - **Evidence** — Keep each edition's original Extents with its manifest, signed APK, checksum, XML and logs. Verify a dossier using the digest from the published catalog.
 - **Rotation** — An older edition can leave the active catalog under the retention policy. Its source tag and original audit evidence stay available.
 

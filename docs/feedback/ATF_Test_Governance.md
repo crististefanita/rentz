@@ -2,16 +2,7 @@
 
 ## At a glance
 
-Track the validity of the test-change register, the original proof of a reviewed change and one repeatable coverage measurement. Start with the [register and run commands](../governance/ATF_Test_Changes_Baseline.md#test-change-execution).
-
-<a id="renew-test-change-baseline"></a>
-
-## Renew the test-change baseline
-
-| Close when | Evidence |
-| --- | --- |
-| Review both branch-specific bases before the first expiry. Keep one current control per protected difference and retire rows already represented in a reviewed ancestor. | An exact Git diff and the remaining expiry groups for each edition. |
-| Confirm that an expired, unreviewed or byte-changed control is refused. | Original JUnit XML, log and receipt from the two renewed editions, plus a refusal from an isolated fixture. |
+Track the original proof of a reviewed change and one repeatable coverage measurement. Start with the [register and run commands](../governance/ATF_Test_Changes_Baseline.md#test-change-execution).
 
 <a id="seal-test-change-proof"></a>
 

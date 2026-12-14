@@ -182,7 +182,7 @@ Case 'preflight-refuses-lost-ownership' {
 Case 'release-preflight-blocks-before-regression' {
  $source = Join-Path $Output 'release-preflight-source'
  $scripts = Join-Path $source 'scripts'
- $release = Join-Path $source 'release'
+ $release = Join-Path $source 'artifacts'
  $null = New-Item -ItemType Directory -Path $scripts,$release
  Copy-Item -LiteralPath "$Project/scripts/run-rentz-apk-qualification.ps1" -Destination $scripts
  $expectedCommit = 'a' * 40
@@ -228,12 +228,12 @@ function New-NativeResumeFixture([string]$Name) {
  $source = Join-Path $Output "$Name-source"
  $scripts = Join-Path $source 'scripts'
  $tool = Join-Path $source 'atf-tests/tools'
- $null = New-Item -ItemType Directory -Path $scripts,$tool,(Join-Path $source 'release')
+ $null = New-Item -ItemType Directory -Path $scripts,$tool,(Join-Path $source 'artifacts')
  Copy-Item -LiteralPath "$Project/scripts/run-rentz-apk-qualification.ps1" -Destination $scripts
  $commit = 'b' * 40
  $version = '0.1.1'
  @{currentVersion='0.1.0';candidate=@{version=$version;versionCode=2}} |
-  ConvertTo-Json | Set-Content -LiteralPath "$source/release/index.json"
+  ConvertTo-Json | Set-Content -LiteralPath "$source/artifacts/index.json"
  @(
   'function Assert-AtfArtifactPath { param($Path, $ProjectRoot) }'
   'function Assert-AtfPhysicalPath { param($Path) }'

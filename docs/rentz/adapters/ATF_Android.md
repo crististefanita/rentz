@@ -170,4 +170,4 @@ The journal identifies the rules version separately from the numeric profile and
 
 ## Finding originals
 
-Use the [release catalog](../../../release/README.md) to find the accepted APK, manifests and original reports. Match the observed APK hash, scenario and display profile to the question. Use [historical archive recovery](README.md#native-original-recovery) for earlier releases.
+Use the [release catalog](../../../artifacts/README.md) to find the accepted APK, manifests and original reports. Match the observed APK hash, scenario and display profile to the question. Use [historical archive recovery](README.md#native-original-recovery) for earlier releases.

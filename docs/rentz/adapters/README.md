@@ -43,7 +43,7 @@ flowchart LR
 | Claim | Match it to the original |
 | --- | --- |
 | Android behavior on the JVM | Read `rentz-android-jvm-evidence` from the exact Quick run. The decision explains whether Gradle ran. Open the XML, log and receipt for the executed suite. [Quick JVM evidence](../verification/ATF_Qualification.md#quick-jvm-impact) |
-| Android behavior on the device | Match the APK SHA-256, API, scenario and display profile to the native receipt and original Android Extent. [Release catalog](../../../release/README.md) · [Android acceptance](ATF_Android.md#observed-android-evidence) |
+| Android behavior on the device | Match the APK SHA-256, API, scenario and display profile to the native receipt and original Android Extent. [Release catalog](../../../artifacts/README.md) · [Android acceptance](ATF_Android.md#observed-android-evidence) |
 
 <a id="web-evidence-records"></a>
 

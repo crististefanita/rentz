@@ -26,7 +26,7 @@ Use [qualification recovery](../verification/ATF_Qualification.md#recovering-qua
 
 | Platform | Delivery and verification |
 | --- | --- |
-| Android | [Signed APK catalog](../../../release/README.md), with the RAG dossier and installed APK checks. |
+| Android | [Signed APK catalog](../../../artifacts/README.md), with the RAG dossier and installed APK checks. |
 | Web | [GitHub Pages workflow](../../../.github/workflows/rentz-pages.yml), with its browser build and qualification. |
 | Native iOS | Very low priority. Start a native delivery only after a separate product decision. |
 
@@ -47,13 +47,13 @@ Use [qualification recovery](../verification/ATF_Qualification.md#recovering-qua
 | New delivery line | 0.37.0 | Keep major, advance minor and reset patch to zero. Unused minor numbers are allowed. |
 | Compatibility break | 1.0.0 | Increment major by one and reset minor and patch to zero. |
 
-- `release/index.json` separates `currentVersion` from `candidate.version` and `candidate.versionCode`. Preparing a candidate preserves the product link.
+- `artifacts/index.json` separates `currentVersion` from `candidate.version` and `candidate.versionCode`. Preparing a candidate preserves the product link.
 - Choose the next version using the table below. Increment `versionCode` and match Gradle.
 - Prepare candidates and results in the allocated Rentz workspace outside the checkout. Original run evidence and APKs reside under the data root configured through `RENTZ_DATA_ROOT`.
 - Runners use registered external `components-<id>` workspaces with descriptors for owner, type, ID and `sourceRoot`. RAG accepts Android JVM staging only when every value matches the policy and pinned candidate.
 - Promotion to `main` preserves the commit, manifest, reports, APK and checksum. Changed bytes require new qualification.
 - After publication and access verification, promote the version to `currentVersion`, update the README and remove `candidate` when it equals the published edition.
-- Review the exact bytes of `rentz-lab-app/app/build.gradle` and `release/index.json` in the [test-change register](../../../config/test-change-controls.json). Refresh the affected entries when staging the candidate and when promoting the published catalog. The [review procedure](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explains how to preserve the baseline and record the proof.
+- Review the exact bytes of `rentz-lab-app/app/build.gradle` and `artifacts/index.json` in the [test-change register](../../../config/test-change-controls.json). Refresh the affected entries when staging the candidate and when promoting the published catalog. The [review procedure](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explains how to preserve the baseline and record the proof.
 
 The product build starts only after offline checks and the separate test APK qualify the same source. The prebuild verdict and promotion review use different evidence.
 
@@ -397,7 +397,7 @@ Start with the edition manifest. It identifies the original component and native
 
 | File | Role |
 |---|---|
-| `release/index.json` | Current version, repository and a newest-first list of up to two published editions. |
+| `artifacts/index.json` | Current version, repository and a newest-first list of up to two published editions. |
 | `release-validation.json` | Binary identity, state, qualification and hash inventory. |
 | README and release notes | Download and confirmed capabilities, with a link to reports for test detail. |
 | reports/README | Scope, provenance, overlaps and boundaries of each selection. |
@@ -583,7 +583,7 @@ flowchart LR
 
 - **Downloads** — authenticated and anonymous paths read the APK and checksum separately. Verify the `latest` tag, asset inventory, length, SHA-256 and APK archive CRCs.
 - **Transport** — the API token stays with GitHub and is kept away from the CDN. An Android check can use the temporary asset redirect while keeping it out of its report.
-- **Catalog.** Publish both qualified Extent originals in `release/<version>/reports/` on each branch. Link them from the report index and bind their paths in `qualification.catalogReports` and their sizes and hashes in `integrity.files`.
+- **Catalog.** Publish both qualified Extent originals in `artifacts/<version>/reports/` on each branch. Link them from the report index and bind their paths in `qualification.catalogReports` and their sizes and hashes in `integrity.files`.
 - **Closeout.** After push, use the same RAG report. The verifier checks the remote files for both retained editions, including each declared [execution ZIP](#execution-proof-catalog), and records each check in `catalogReports`.
 - **Retirement** — eligibility also requires both original Extent reports. The separate operation rereads channel authority, `latest` and download evidence before changing older releases.
 
@@ -593,7 +593,7 @@ flowchart LR
 
 For direct eligibility verification, supply the original files with `-ComponentExtent` and `-NativeExtent`. Access checks run separately from offline regression.
 
-[Component qualification](../verification/ATF_Qualification.md) · [Android protocol](../adapters/ATF_Android.md) · [Delivery catalog](../../../release/README.md)
+[Component qualification](../verification/ATF_Qualification.md) · [Android protocol](../adapters/ATF_Android.md) · [Delivery catalog](../../../artifacts/README.md)
 
 <a id="reluarea-publicării-github"></a>
 
@@ -749,7 +749,7 @@ Distribute a candidate after local RAG qualification and signature verification.
 
 - Before upload, confirm via API that the GitHub artifact repository is private. A separate private repository with the same owner can preserve existing source access. Tags in both repositories must identify the same qualified commit.
 - With an authorized account, verify permissions and download the APK and SHA-256 file from GitHub Releases. Compare size, digest and filename with the qualified binary. Keep evidence externally, excluding credentials and temporary URLs.
-- `release/restricted-<version>.json` binds the private release and asset to the active edition manifest. The catalog rejects a second download route in the README.
+- `artifacts/restricted-<version>.json` binds the private release and asset to the active edition manifest. The catalog rejects a second download route in the README.
 - After push, call `verify-release-readme.ps1 -Restricted` with the qualified local RAG report and authenticated download evidence. `run-release-rag.ps1 -PublicationEvidence <evidence> -RestrictedPublication` also passes the qualified run reports.
 - `retirement.extentEvidence` retains path, length, SHA-256 and source commit of each verified Extent report. Missing, altered or foreign-source reports block retirement. Download verification records a separate verdict.
 
