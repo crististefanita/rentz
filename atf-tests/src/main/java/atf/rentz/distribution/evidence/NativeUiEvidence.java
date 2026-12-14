@@ -80,7 +80,8 @@ public final class NativeUiEvidence {
                 throw new IOException("RAG-UI-LEARNING-ISOLATION");
             if (!sha256(Files.readAllBytes(runner)).equalsIgnoreCase(ui.path("runnerSha256").asText()))
                 throw new IOException("RAG-UI-TOOL-IDENTITY");
-            verifyModuleIdentity(root, ui.path("uiToolHashes"));
+            Path tools = nativeToolDirectory(root);
+            verifyModuleIdentity(tools, ui.path("uiToolHashes"));
             AtfReportingLibrary reporting = AtfReportingLibrary.resolve(root);
             if (!ui.path("reportingLibrary").asText().equals(reporting.artifactName())
                     || !ui.path("reportingLibrarySha256").asText().equalsIgnoreCase(reporting.sha256()))
@@ -100,7 +101,7 @@ public final class NativeUiEvidence {
                     || !ui.path("displayAndPackagesPreserved").asBoolean(false) || !ui.path("leaseReleased").asBoolean(false)
                     || !ui.path("cleanupFailures").isArray() || !ui.path("cleanupFailures").isEmpty())
                 throw new IOException("RAG-UI-CLOSEOUT");
-            if (Files.exists(root.resolve("rentz-reference/tools/RentzSandbox.psm1"), LinkOption.NOFOLLOW_LINKS))
+            if (Files.exists(tools.resolve("RentzSandbox.psm1"), LinkOption.NOFOLLOW_LINKS))
                 AndroidSandboxEvidence.verify(root, ui);
             JsonNode contracts = ui.path("subgames");
             if (!contracts.isArray() || contracts.size() != REQUIRED_COMPLETE_GAMES || !contracts.get(0).asText().equals("RENTZ"))
@@ -221,12 +222,21 @@ public final class NativeUiEvidence {
         throw new IOException("RAG-UI-CHECKPOINT-MISSING: " + title);
     }
 
-    private static void verifyModuleIdentity(Path root, JsonNode hashes) throws IOException {
-        Path oracle = root.resolve("rentz-reference/tools/RentzUiOracle.psm1");
+    private static Path nativeToolDirectory(Path root) {
+        Path scripts = root.resolve("scripts");
+        // Resolve every hash in one layout, including for a pinned historical checkout.
+        if (Files.exists(scripts.resolve("RentzAndroid.psm1"), LinkOption.NOFOLLOW_LINKS)
+                || Files.exists(scripts.resolve("RentzUiOracle.psm1"), LinkOption.NOFOLLOW_LINKS)
+                || Files.exists(scripts.resolve("RentzSandbox.psm1"), LinkOption.NOFOLLOW_LINKS)) return scripts;
+        return root.resolve("rentz-reference/tools");
+    }
+
+    private static void verifyModuleIdentity(Path tools, JsonNode hashes) throws IOException {
+        Path oracle = tools.resolve("RentzUiOracle.psm1");
         // Historical runner sources used no separate oracle or module identity receipt.
         if (Files.notExists(oracle, LinkOption.NOFOLLOW_LINKS) && hashes.isMissingNode()) return;
-        Path transport = root.resolve("rentz-reference/tools/RentzAndroid.psm1");
-        Path sandbox = root.resolve("rentz-reference/tools/RentzSandbox.psm1");
+        Path transport = tools.resolve("RentzAndroid.psm1");
+        Path sandbox = tools.resolve("RentzSandbox.psm1");
         boolean preservation = Files.exists(sandbox, LinkOption.NOFOLLOW_LINKS);
         if (!hashes.isObject() || hashes.size() != (preservation ? 3 : 2)
                 || !matchesModule(transport, hashes.path("transport"))

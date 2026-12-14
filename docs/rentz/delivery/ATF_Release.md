@@ -321,7 +321,7 @@ stateDiagram-v2
 | Restaurare | Refuză un APK instalat necunoscut; reinstalează doar copia originală verificată și compară fișierele după cale, lungime și SHA-256. UID-ul și timpii arhivei nu definesc egalitatea conținutului. |
 | Închidere | Recitește afișajul și pachetele protejate. Eliberează numai rezervarea proprie și numai după restaurare; la eroare păstrează rezervarea și copia pentru recuperare. |
 
-Poarta nativă cere amprentele transportului, oracolului și conservării, precum și dovada restaurării din aceeași rezervare. Mock-urile verifică proprietarul străin, răspunsul pierdut după dezinstalare, arhivele nesigure și fișierele alterate. Acceptanța pe dispozitiv califică separat efectul real al instalării și al restaurării. [Orchestrare](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Conservare](../../../rentz-reference/tools/RentzSandbox.psm1) · [Probe offline](../../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
+Poarta nativă cere amprentele transportului, oracolului și conservării, precum și dovada restaurării din aceeași rezervare. Mock-urile verifică proprietarul străin, răspunsul pierdut după dezinstalare, arhivele nesigure și fișierele alterate. Acceptanța pe dispozitiv califică separat efectul real al instalării și al restaurării. [Orchestrare](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Conservare](../../../scripts/RentzSandbox.psm1) · [Probe offline](../../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
 
 ## Retragerea edițiilor publice
 

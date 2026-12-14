@@ -80,7 +80,7 @@ flowchart LR
 | [Verificare](atf-tests/README.md) | Modul Maven. Scenarii Rentz, evaluare offline, guvernanță și adaptoare de acceptanță. |
 | [Biblioteci ATF](lib/README.md) | Perechi JAR/POM pentru Core, Reporting, Console, Mock, Test Kit și Governance, cu verificări de proveniență. |
 | [Bibliotecă UI](rentz-lab-app/ui-library/README.md) | Repository Maven local folosit de Gradle pentru dependențele de produs. |
-| [Instrumente de acceptanță Android](rentz-reference/README.md) | Transport, verificări UI și dovezi originale. |
+| [Instrumente de acceptanță Android](docs/rentz/adapters/ATF_Android.md#native-tools) | Transport, verificări UI și dovezi originale. |
 
 `config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `artifacts` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/delivery/ATF_Infrastructure.md)
 

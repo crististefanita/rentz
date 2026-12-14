@@ -55,7 +55,7 @@ class ReleaseGitPolicyTest {
         inputs.put("README.md", "# Rentz\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         inputs.put("docs/feedback/release.md", "# Relecture\n\nVérification.\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         inputs.put("docs/rentz/contract.md", "# Contract\r\n\r\nReceipt.\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        inputs.put("rentz-reference/tools/runner.ps1", "Write-Output 'fixture'\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        inputs.put("scripts/runner.ps1", "Write-Output 'fixture'\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         inputs.put("artifacts/0.1.0/report.json", new byte[]{'{', '}', 13, 10});
         var expected = new LinkedHashMap<String, String>();
         for (var input : inputs.entrySet()) {

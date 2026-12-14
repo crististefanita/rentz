@@ -1,7 +1,7 @@
 #requires -Version 7.0
 
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1')
-Import-Module (Join-Path $PSScriptRoot '../rentz-reference/tools/RentzAndroid.psm1')
+Import-Module (Join-Path $PSScriptRoot 'RentzAndroid.psm1')
 
 function Invoke-RentzAndroidPreflight {
     param(

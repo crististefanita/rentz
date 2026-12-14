@@ -114,6 +114,9 @@ class TestChangeGovernanceTest {
                 || path.equals("scripts/RentzGradleEvidence.psm1")
                 || path.equals("rentz-lab-app/gradle/test-evidence.init.gradle")
                 || path.equals("atf-tests/tools/run-shared-ui-sanity.ps1")
+                || path.equals("scripts/RentzAndroid.psm1")
+                || path.equals("scripts/RentzSandbox.psm1")
+                || path.equals("scripts/RentzUiOracle.psm1")
                 || path.equals("rentz-reference/tools/RentzAndroid.psm1")
                 || path.equals("rentz-reference/tools/RentzSandbox.psm1")
                 || path.equals("rentz-reference/tools/RentzUiOracle.psm1")
@@ -207,6 +210,9 @@ class TestChangeGovernanceTest {
         assertTrue(protectedPath("scripts/run-rentz-jvm-evidence.ps1"));
         assertTrue(protectedPath("atf-tests/tools/test-test-discovery.ps1"));
         assertTrue(protectedPath("atf-tests/tools/run-shared-ui-sanity.ps1"));
+        assertTrue(protectedPath("scripts/RentzAndroid.psm1"));
+        assertTrue(protectedPath("scripts/RentzSandbox.psm1"));
+        assertTrue(protectedPath("scripts/RentzUiOracle.psm1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzAndroid.psm1"));
         assertTrue(protectedPath("rentz-reference/tools/RentzSandbox.psm1"));
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/distribution/retirement/ReleaseRetirement.java"));

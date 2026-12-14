@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference='Stop'
 $project=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 Import-Module (Join-Path $project 'scripts/InfrastructureWorkspaces.psm1') -Force
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzAndroid.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzAndroid.psm1') -Force
 Assert-AtfInfrastructure -ProjectRoot $project
 Assert-AtfArtifactPath -ProjectRoot $project -Path $RunRoot
 if(Test-Path -LiteralPath $RunRoot){throw 'A fresh capture directory is required.'}

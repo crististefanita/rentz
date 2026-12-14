@@ -10,9 +10,9 @@ $gameplayProgressPattern='^Unlocked [1-9][0-9]*/'+$gameplayTotal+'$'
 Import-Module (Join-Path $project 'scripts/InfrastructureWorkspaces.psm1') -Force
 Assert-AtfInfrastructure -ProjectRoot $project
 $uiTools=[ordered]@{
-    transport=(Join-Path $project 'rentz-reference/tools/RentzAndroid.psm1')
-    oracle=(Join-Path $project 'rentz-reference/tools/RentzUiOracle.psm1')
-    sandbox=(Join-Path $project 'rentz-reference/tools/RentzSandbox.psm1')
+    transport=(Join-Path $project 'scripts/RentzAndroid.psm1')
+    oracle=(Join-Path $project 'scripts/RentzUiOracle.psm1')
+    sandbox=(Join-Path $project 'scripts/RentzSandbox.psm1')
 }
 $uiToolHashes=[ordered]@{}
 foreach($tool in $uiTools.GetEnumerator()){

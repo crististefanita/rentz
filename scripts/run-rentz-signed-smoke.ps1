@@ -7,8 +7,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $PSScriptRoot
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzAndroid.psm1') -Force
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzUiOracle.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzAndroid.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzUiOracle.psm1') -Force
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 Assert-AtfArtifactPath -Path $BuildQualification -ProjectRoot $project
 Assert-AtfArtifactPath -Path $RunRoot -ProjectRoot $project

@@ -1,7 +1,7 @@
 param([string]$Project,[string]$Output)
 $ErrorActionPreference='Stop'
-Import-Module "$Project/rentz-reference/tools/RentzAndroid.psm1" -Force
-if(Test-Path "$Project/rentz-reference/tools/RentzSandbox.psm1"){Import-Module "$Project/rentz-reference/tools/RentzSandbox.psm1" -Force}
+Import-Module "$Project/scripts/RentzAndroid.psm1" -Force
+if(Test-Path "$Project/scripts/RentzSandbox.psm1"){Import-Module "$Project/scripts/RentzSandbox.psm1" -Force}
 Import-Module "$Project/scripts/RentzAndroidPreflight.psm1" -Force
 Add-Type -AssemblyName System.Formats.Tar
 $null=New-Item -ItemType Directory -Force $Output

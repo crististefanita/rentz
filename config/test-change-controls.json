@@ -95,12 +95,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day.",
-      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b092302d35795983c0b41e7963af384f4f5b4e6c5ab82f6745211942e4789d0f"
+      "sha256": "353f3ede43b462b425d5c747f4cb7d3352d33529b27646e5c6385961cc541905"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
@@ -135,32 +135,32 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGitPolicyTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Keep published report bytes and signed-APK boundaries at the new path.",
-      "proof": "Original ReleaseGitPolicyTest XML and artifact migration inventory.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep published report bytes and signed-APK boundaries at the new path. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "Original ReleaseGitPolicyTest XML and artifact migration inventory. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "2e43db004ffd6fd27a815b71e2bf02c5b45fb5fabdca84d00f1bb928193bf486"
+      "sha256": "2197115fafe7f486c6c2b75c5cf238d6deba96b963af86886a3e817ea53bc31d"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
-      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "e2c0b76720cc87c9cbf786c8c82e8a13ea8e0075cc893b0d6e791f674116547c"
+      "sha256": "4b3ace1376f27918fa2379a60b4d0ac354976aaf491aec2b28aebde884d5f003"
     },
     {
       "path": "atf-tests/src/test/resources/android-reservation.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "bd1ef2e44d43f332818b0b5140ddcb6bd1261f87f70cd3742c20b1f8d349e936"
+      "sha256": "2e05d71c4d0631850d403eceede31a97d2671cf4da0400447ea57b01a9411287"
     },
     {
       "path": "atf-tests/tools/documentation-editions.mjs",
@@ -175,12 +175,12 @@
     {
       "path": "atf-tests/tools/test-qualified-runtime.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "56fed89594c14a1483ea264d6e239c2553669261282183af98638a1eb7082085"
+      "sha256": "406b9bfbc23e3cd2863f7cdc728346a4594a4c225e4ae2ad58a15eff1b2c042f"
     },
     {
       "path": "atf-tests/tools/test-workspace-governance.ps1",
@@ -195,12 +195,12 @@
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b205f67edcde5cd70241cd1d1d55cd0673474adfd96f32d624cc3eba47da91c2"
+      "sha256": "1c16d3f7ebfaabca673f36b60c86ccb1a876a92e69673d1e7fff40d7bfb00eba"
     },
     {
       "path": "config/release-rag-corpus.json",
@@ -245,12 +245,12 @@
     {
       "path": "scripts/run-rentz-components.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "461b36335ad75e069edebe4dbbd461c88a116a6f36c9bab888ef11040b913dea"
+      "sha256": "65b9bc7e701758ee1584cbad81905e6aad3b9755905d9313a52e16a06698cf90"
     },
     {
       "path": "scripts/verify-release-readme.ps1",
@@ -321,6 +321,126 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "5b7c07f21d37ada9c01da78728f82cafee8fbf911624796ecd2c18c349d318f8"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "f9ceb56e1f8aa05686bff48901f9ebddd0e6586cc695cbe68228e2112fdaa1f7"
+    },
+    {
+      "path": "atf-tests/tools/run-android-sanity.ps1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "585f156a39f56355471bc931f3f8a61737d61dc529fe76214160d0f0c2e8804d"
+    },
+    {
+      "path": "atf-tests/tools/run-shared-ui-sanity.ps1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "9dd0176bb105c2319327c5aa70c898bff6b6b0db08b613294750d0d341c52ffd"
+    },
+    {
+      "path": "atf-tests/tools/test-runtime-controls.ps1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "d00caa4bdbe2259886bd187b5311c8bb4f0b22575faaef69258f63298b951c4e"
+    },
+    {
+      "path": "atf-tests/tools/test-ui-selectors.ps1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "956c534e6c1d27161180d71871681c8bee61cf2920905456a79915df7ce152df"
+    },
+    {
+      "path": "rentz-reference/tools/RentzAndroid.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "565f40c20d644d376c4dcc0df0b2b94c19fce5101581c8662d98bea333885db3"
+    },
+    {
+      "path": "rentz-reference/tools/RentzSandbox.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "45ea07d0db6b3d2854d92048d01ef090b0bd388a670fe95396c73d1d02f60208"
+    },
+    {
+      "path": "rentz-reference/tools/RentzUiOracle.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490"
+    },
+    {
+      "path": "scripts/RentzAndroid.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "565f40c20d644d376c4dcc0df0b2b94c19fce5101581c8662d98bea333885db3"
+    },
+    {
+      "path": "scripts/RentzAndroidPreflight.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Resolve the shared Android modules at their governed script paths.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "7a66e1139c6564f76c8e12f81468b161c5b40b6b19ea596d5793801ed627b7c7"
+    },
+    {
+      "path": "scripts/RentzSandbox.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "45ea07d0db6b3d2854d92048d01ef090b0bd388a670fe95396c73d1d02f60208"
+    },
+    {
+      "path": "scripts/RentzUiOracle.psm1",
+      "owner": "Rentz native test and release governance",
+      "reason": "Move the shared Android module to scripts/ while preserving its exact bytes.",
+      "criterion": "Preserve module identity during native acceptance, signed smoke and review of pinned historical evidence.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490"
     }
   ]
 }
