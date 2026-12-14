@@ -93,7 +93,7 @@ The launcher uses a per-run Maven cache by default. To run offline, pass `-Offli
 
 | Source selection | Evidence before Maven |
 | --- | --- |
-| PowerShell producers, infrastructure registry, Quick workflow or retained catalog declarations changed | Quick scans the pinned archive and validates the retained report declarations with the same rule as release closeout. |
+| PowerShell, infrastructure registry, Quick or APK qualification workflow, or retained catalog declarations changed | Quick scans the pinned archive and validates the retained report declarations with the same rule as release closeout. |
 | Other changes with a verified base | The preflight receipt records `SKIPPED` and the selected paths. |
 | Base unavailable or unusable | Quick runs the checks conservatively. |
 

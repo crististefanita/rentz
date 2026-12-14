@@ -60,7 +60,15 @@ flowchart LR
 
 </details>
 
-A match has `8 × player count` hands, and each settlement adds one record with the delta and totals. `DEAL_END` retains the confirmed hand until the Next hand action rotates the chooser. `MATCH_END` closes the schedule.
+<a id="match-schedule-contract"></a>
+
+| Boundary | Schedule rule |
+| --- | --- |
+| Android and Web | The adapters use the eight standard contracts, so a match has eight hands per seat. |
+| Engine | A nonempty portfolio gives each seat one choice per enabled contract. At 3–6 seats the hand count is the seat count times the enabled contracts. The last choice of each seat is visible. |
+| Journal and continuation | Each settlement adds its points and totals. `DEAL_END` retains the result until the next-hand command, and `MATCH_END` closes the schedule. Public continuation rejects a completed hand outside the enabled portfolio. |
+
+[Portfolio API](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Portfolio tests](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
 
 [Match engine](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Boundary tests](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java)
 

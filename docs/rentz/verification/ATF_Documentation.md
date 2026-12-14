@@ -56,6 +56,29 @@ Governance rejects paths outside the checkout, even when a target exists on the 
 
 Style and relocation checks cover active guides. Published snapshots under `release/<version>/` retain the payload hash recorded in the catalog.
 
+<a id="feedback-closeout"></a>
+
+### From finding to owner
+
+~~~mermaid
+flowchart LR
+    accTitle: Reviewing a Rentz feedback item
+    accDescr: Inspect the source and owning test. A demonstrated criterion moves to the owning guide and the receipt stays with its run. A remaining gap stays in the register.
+    SOURCE["Live source and test"] -->|check| EVIDENCE{"Criterion met?"}
+    EVIDENCE -->|pending| BACKLOG["Open owner criterion"]
+    EVIDENCE -->|proved| CONTRACT["Owning guide"]
+    CONTRACT -->|links| ORIGINAL["Original evidence"]
+~~~
+
+<details>
+<summary><strong>Legend — Closeout and evidence</strong></summary>
+
+- **Open criterion** — identify the owner, impact and remaining observation. Preserve the active criterion when only one part is verified.
+- **Owner** — place the stable rule and its tests in the responsible guide. Remove the completed item from feedback, keeping a route for any published anchor still in use.
+- **Run** — keep the native XML, logs and receipts with their run. Keep versioned release originals with the catalog.
+
+</details>
+
 ## Verify the claims
 
 | Claim | Source of truth | Local control |

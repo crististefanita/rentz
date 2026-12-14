@@ -180,11 +180,11 @@ flowchart LR
     accDescr: A strict document must have a supported identity and replay legally. Achievement marks are validated before the checkpoint is returned.
     DOC["Private JSON"] -->|parses| VALID{"Shape and identity valid?"}
     VALID -->|no| STOP["Reject and preserve file"]
-    VALID -->|yes| REPLAY{"Commands replay legally?"}
-    REPLAY -->|no| STOP
-    REPLAY -->|yes| MARKS{"Progress absent or valid?"}
+    VALID -->|yes| MARKS{"Progress absent or valid?"}
     MARKS -->|no| STOP
-    MARKS -->|yes| LOAD["Load checkpoint"]
+    MARKS -->|yes| REPLAY{"Commands replay legally?"}
+    REPLAY -->|no| STOP
+    REPLAY -->|yes| LOAD["Load checkpoint"]
 ```
 
 <details>
@@ -197,6 +197,18 @@ flowchart LR
 </details>
 
 [Saved document contract](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat) · [JSON component tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java)
+
+<a id="session-compatibility"></a>
+
+| Saved input | Compatibility |
+| --- | --- |
+| Rules omitted, V1 or V2 | Keep legacy hand endings and `LABORATORY_V1` awards. The next successful write records V2 explicitly. |
+| V3 | Keep completion on capture of the scoring cards and `LABORATORY_V1`. |
+| V4 | Keep the unique-last-place rule and `LABORATORY_V2` awards. |
+| Optional fields | Default to `ACTIVE_MIDDLE` without an opener and derive the roster from the seed if absent. Save explicit options, command origin and the matching profile's marks. |
+| Unsupported identity | Refuse the read and first write. The original file stays intact. |
+
+[File-backed migration cases](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java)
 
 <a id="verificare-și-reutilizare"></a>
 ## Verification and reuse

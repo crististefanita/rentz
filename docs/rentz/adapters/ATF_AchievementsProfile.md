@@ -36,6 +36,8 @@ Cross-device sync, profile switching and importing progress are tracked separate
 
 [Android profile settings](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/profile/ProfileSettings.java) · [Browser profile adapter](../../../atf-ui-browser/src/main/java/ro/rentzlab/browser/RentzBrowserProfile.java)
 
+<a id="local-name-policy"></a>
+
 ## Editing the display name
 
 ```mermaid
@@ -58,7 +60,7 @@ flowchart LR
 
 </details>
 
-Changing the name preserves the profile UUID, calendar and previously recorded achievement marks. The Android store reports a failed synchronous preference write to the owner. In Pages, a storage failure can leave the new value active only in memory. [Profile tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/ProfileSettingsTest.java) · [Lifecycle](../game/ATF_Lifecycle.md) · [Browser persistence](../../../atf-ui-browser/README.md#browser-resumption)
+Changing the name preserves the profile UUID, calendar and previously recorded achievement marks. The Android store reports a failed synchronous preference write to the owner. In Pages, a storage failure can leave the new value active only in memory. [Profile tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/ProfileSettingsTest.java) · [Input component cases](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/RentzNameInputComponentTest.java) · [Lifecycle](../game/ATF_Lifecycle.md) · [Browser persistence](../../../atf-ui-browser/README.md#browser-resumption)
 
 ## Eligibility from accepted play
 

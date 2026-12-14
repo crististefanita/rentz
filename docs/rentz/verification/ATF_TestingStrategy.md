@@ -105,7 +105,12 @@ Update the selection, RAG fixture and [test-change control](ATF_Qualification.md
 | Repeat the same measurement | Use the same production class files and JaCoCo version. Report the covered and total branches for the named method and the passing case counts before and after the test change. |
 | Check the assertion | Run the new case on an isolated copy with the condition removed. Record the expected failure alongside the original JUnit logs and JaCoCo XML. |
 
-[Rentz component examples](../../feedback/ATF_RentzQuality.md#evidence-map) · [Example with the hand replay and retained component checks](../../feedback/ATF_RentzQuality.md#public-replay-coverage)
+<a id="rentz-component-evidence"></a>
+
+| Change | Direct evidence |
+| --- | --- |
+| Public replay | Replay the first trick and a forced Rentz pass. Refuse a different actor, legal-card set or settled points. [Evaluation unit cases](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java) · [Sampling components](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionMomentsTest.java) |
+| Restore a table | Compare the scores and transition to the next hand against the [shared journal](#next-hand-after-resume). Exercise malformed commands and stale owners in [checkpoint tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) and [controller tests](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java). |
 
 <a id="alegerea-probelor-android"></a>
 ## Choosing Android evidence

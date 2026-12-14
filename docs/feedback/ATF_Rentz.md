@@ -1,20 +1,9 @@
-<a id="lacunele-active-ale-modelului-rentz"></a>
-# Open Rentz model gaps
+# Open Rentz model checks
 
+<a id="lacunele-active-ale-modelului-rentz"></a>
 <a id="qualified-match-schedule"></a>
 
-## Configurable engine schedule
-
-| Input | Verified contract |
-| --- | --- |
-| Valid portfolio | Every seat chooses each enabled contract once. An empty portfolio is refused. |
-| Match at 3–6 seats | The match length is the number of seats multiplied by the number of enabled contracts. Every seat makes its last choice after seeing the cards. |
-| Public continuation | The engine restores the portfolio and confirmed totals. A ledger that uses an excluded contract is refused. |
-| Current format | Android and Web setup and journals use the standard portfolio of eight contracts. |
-
-[Engine API](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Portfolio tests](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
-
-### Admitting a scoring variant
+## Admitting a scoring variant
 
 | Case | Required evidence for Totals Plus |
 | --- | --- |
@@ -25,25 +14,7 @@
 
 Totals Plus becomes available after scoring and completion have been qualified. Exposing portfolios in Android or Web requires setup and journal support before device acceptance. [Rule sources](../rentz/game/ATF_RuleSources.md)
 
-<a id="contracte-înrudite"></a>
-## Related contracts
-
-- [Reusable governance and Kit adoption](README.md#contract-generic-pentru-guvernanță)
-- [Evidence retention](../rentz/delivery/ATF_Infrastructure.md#retenția-cache-urilor-și-a-fixture-urilor)
-- [Presentation and scoring](ATF_Rentz_UI_ToDo.md)
-
 <a id="session-compatibility"></a>
+<a id="contracte-înrudite"></a>
 
-## Verified session compatibility
-
-The Android file uses checkpoint schema 1. Rentz replays the journal under its recorded rules and score profile. The file is rewritten atomically on the next successful checkpoint.
-
-| Input | Compatibility rule |
-| --- | --- |
-| Missing rules, V1 or V2 | Keep legacy hand endings and the **LABORATORY_V1** awards. The next write records V2 explicitly. |
-| V3 | Keep completion on capture of the scoring cards and **LABORATORY_V1**. |
-| V4 | Keep the unique-last-place rule and **LABORATORY_V2** awards. |
-| Optional fields | An omitted sequence opener uses **ACTIVE_MIDDLE** and an omitted roster is derived from the seed. Explicit **JACK**, roster, command origin and the matching profile's achievement marks survive save and resume. Missing achievement progress starts empty. |
-| Unsupported identity | An unsupported schema, rules, score profile, policy or sequence opener refuses both the load and the first write. The original file stays byte-for-byte intact. |
-
-The five-seat checkpoint cases assert hand points and cumulative totals across continuation. For a change to the format, scoring or profile options, record the affected identities and migration rules and extend the fixture matrix. [Original file-backed cases](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java) · [Quick evidence procedure](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)
+[Engine schedule](../rentz/game/ATF_Rules.md#match-schedule-contract) · [Android session compatibility](../rentz/game/ATF_Lifecycle.md#session-compatibility)

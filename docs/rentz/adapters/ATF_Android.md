@@ -156,20 +156,18 @@ Runs that play a game or load a fixture require a qualified `ComponentRun`. The 
 
 The journal identifies the rules version separately from the numeric profile and player policy. A known legacy format can resume only if every command remains valid. An incompatible choice stops restoration and preserves the original file.
 
+<a id="platform-observations"></a>
+
+## What to observe on the device
+
+| Route | Keep with the result |
+| --- | --- |
+| Compact table and result | Table size, display and font scale, the full fan and last card, and the same actor frame through the transition. Verify confirmed score and access to Next hand. |
+| Automatic turns | Frame timing and accepted commands for delegated play and opposing turns. Use the same journal revision to check Back or system pause, then verify the setting on the next hand. |
+| Menu and history | Name focus and keyboard, movement under the pinned header, and the same history row and position after a detail view. Keep the profile and gesture used. |
+
 <a id="observed-android-evidence"></a>
 
-## Retained Android results
+## Finding originals
 
-The retained host results support specific parts of the Android contract. Every row below refers to an existing run, with its own population.
-
-| Evidence already retained | Recorded outcome | What it covers |
-|---|---|---|
-| Android release `0.36.0`, source `0d681b8` | 185 Android JVM tests passed. Native acceptance covered Rentz, Tricks and Whist, with 101 audited transitions and 36 PNGs. | Four seats, API 28, 720 × 1280, 360 dpi, font 1.5. The runner used the VirtualBox NAT bridge and verified restoration and lease release. [Edition manifest](https://github.com/crististefanita/rentz/blob/bdbc483dd7e7b7d4ee34ad6c1b7b10b6cbc08dfa/release/0.36.0/release-validation.json) |
-| Android release `0.35.0`, source `f75a6c3` | 185 Android JVM tests passed. Native acceptance passed for Rentz, Tricks and Whist with 101 audited transitions and 37 PNGs. | Four seats, API 28, 720 × 1280, 360 dpi, font 1.5. The manifest records preserved state, restored display and release of the reservation. [Published manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) |
-| Filtered Android JVM, 8 Dec 2026 | 60 tests in 9 suites, zero failures, errors or skips | Lifecycle, storage, achievements and scoring through an isolated Gradle build. The standard launcher refused the live checkout inventory, so the recorded pass belongs to the filtered isolated run. |
-| Android JVM and oracle, 9 Dec 2026 | 13 presentation and input-permit tests, 4 native-flow contract tests, 112 simulated selector comparisons | Frame, timing, selector and audit contracts on the host. Simulated frames represent inputs to the oracle. |
-| Session and profile, 9 Dec 2026 | 50 lifecycle and persistence tests, 30 profile, achievements and ranking tests | Ownership, checkpoint restore, credit and profile behavior. The two test populations can overlap with earlier filtered tests. |
-
-The newer host results qualify their own source and selections. Device coverage follows the APK and display profile in the corresponding native receipt. [Testing levels](../verification/ATF_TestingStrategy.md#alegerea-probelor-android) · [Web evidence](../../../atf-ui-browser/README.md#observed-web-evidence)
-
-The published manifest records the 0.35.0 native result. The [archive search](README.md#native-original-recovery) records the receipt and Extent availability separately, with the exact digests expected for each original.
+Use the [release catalog](../../../release/README.md) to find the accepted APK, manifests and original reports. Match the observed APK hash, scenario and display profile to the question. Use [historical archive recovery](README.md#native-original-recovery) for earlier releases.

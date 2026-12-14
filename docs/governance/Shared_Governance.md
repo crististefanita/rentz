@@ -44,7 +44,9 @@ flowchart LR
 | Library delivery | Physical pair hashes, coordinates and exact embedded POM | Accepted publications, marker namespace, flat inventory and provenance schema |
 | Reports | The selected Reporting JAR and native JUnit evidence | Business comparisons, collection identity and original evidence authority |
 
-The inheritance graph remains a documented compatibility boundary. It models interface defaults, generic overrides, nested binary suite names and inherited annotations. Replacing it with a simpler annotation matcher would lose existing acceptance behavior.
+<a id="typed-jupiter-inheritance"></a>
+
+The typed resolver covers default methods, generic overrides, visibility and inherited annotations across nested suites. Rentz binds its annotations in the discovery adapter and compares the resulting population with Jupiter. [Resolver](../../atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java) · [Jupiter oracle](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java)
 
 ## Native checks and failure hints
 
