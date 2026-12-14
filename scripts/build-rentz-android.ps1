@@ -103,7 +103,7 @@ try{
     $env:JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$($runtime.FullName)"
     if($Configuration-eq'Release'){
         $signing=Get-AtfSigningDirectory -ProjectRoot $root
-        $identity=Get-Content -Raw -LiteralPath (Join-Path $signing 'identity.json')|ConvertFrom-Json
+        $identity=Get-AtfSigningIdentity -Directory $signing
         $secure=(Get-Content -Raw -LiteralPath $identity.credential).Trim()|ConvertTo-SecureString
         $env:RENTZ_STORE_PASSWORD=[Net.NetworkCredential]::new('rentz',$secure).Password
         $env:RENTZ_STORE_FILE=$identity.store

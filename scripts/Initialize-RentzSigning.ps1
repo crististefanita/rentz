@@ -1,16 +1,42 @@
 #requires -Version 7.0
-param([string]$JavaHome='C:\tools\Java21\jdk-21.0.12.1+1')
+param([string]$JavaHome='C:\tools\Java21\jdk-21.0.12.1+1',[switch]$MigrateExisting)
 $ErrorActionPreference='Stop'
 $project=Split-Path -Parent $PSScriptRoot
 Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
-Assert-AtfInfrastructure -ProjectRoot $project
 $directory=Get-AtfSigningDirectory -ProjectRoot $project
+$legacy=Join-Path (Split-Path -Parent (Split-Path -Parent $directory)) '.atf-signing'
+if($MigrateExisting){
+    if(!(Test-Path -LiteralPath $legacy)){
+        Get-AtfSigningIdentity -Directory $directory|ConvertTo-Json
+        return
+    }
+    Assert-AtfPhysicalPath -Path $legacy
+    if(Test-Path -LiteralPath $directory){
+        throw 'Both signing locations exist. Preserve both before resolving custody.'
+    }
+    $null=Get-AtfSigningIdentity -Directory $legacy
+    $entries=Get-ChildItem -LiteralPath $legacy -Force
+    if(@($entries|Where-Object {$_.PSIsContainer-or($_.Attributes-band[IO.FileAttributes]::ReparsePoint)}).Count){
+        throw 'The original signing directory contains a nested directory or linked file.'
+    }
+    $access=(Get-Acl -LiteralPath $legacy).Sddl
+    Move-Item -LiteralPath $legacy -Destination $directory -ErrorAction Stop
+    if((Get-Acl -LiteralPath $directory).Sddl-cne$access){
+        throw 'Signing permissions changed during migration. Inspect the moved directory before releasing.'
+    }
+    Get-AtfSigningIdentity -Directory $directory|ConvertTo-Json
+    return
+}
+if(Test-Path -LiteralPath $legacy){
+    throw 'Move the existing signing identity with -MigrateExisting before provisioning.'
+}
+Assert-AtfInfrastructure -ProjectRoot $project
 $store=Join-Path $directory 'rentz-release.p12'
 $credential=Join-Path $directory 'password.dpapi'
 $identity=Join-Path $directory 'identity.json'
 $present=@($store,$credential,$identity|Where-Object{Test-Path -LiteralPath $_})
 if($present.Count-and$present.Count-ne3){throw 'Incomplete signing identity; preserve the files and recover explicitly.'}
-if($present.Count-eq3){Get-Content -Raw -LiteralPath $identity;exit 0}
+if($present.Count-eq3){Get-AtfSigningIdentity -Directory $directory|ConvertTo-Json;return}
 New-Item -ItemType Directory -Path $directory|Out-Null
 $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
 $acl=[Security.AccessControl.DirectorySecurity]::new()

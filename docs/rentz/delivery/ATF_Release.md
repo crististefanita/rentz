@@ -386,7 +386,7 @@ flowchart LR
 
 ## Signing and key custody
 
-- The Rentz key lives in `.atf-signing` under the primary checkout. All worktrees use this private, Git-excluded location.
+- The Rentz key lives in `release-tools/.atf-signing` under the primary checkout. All worktrees use this private, Git-excluded location. [Release tools and migration](../../../release-tools/README.md)
 - Windows DPAPI protects the random password for the current user. The Java process receives it through the environment. It stays out of command arguments, logs and Gradle values.
 - Initialization rejects a partial identity. Key rotation is explicit. Losing the key affects updates. Keep a backup and secure credential recovery procedure for account or machine changes.
 - The [Android app signing contract](https://developer.android.com/studio/publish/app-signing) governs update compatibility. Qualification on each supported Android version requires runtime evidence.

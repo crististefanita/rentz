@@ -23,7 +23,7 @@
     ".git",
     ".idea",
     ".mvn",
-    ".atf-signing",
+    "release-tools",
     "atf-tests",
     "config",
     "docs",

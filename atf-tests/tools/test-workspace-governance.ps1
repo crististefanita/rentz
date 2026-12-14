@@ -155,7 +155,7 @@ Case 'Default data root stays anchored to the shared checkout in a nested worktr
     $checkedOut=Join-Path $nested $relative
     New-Item -ItemType Directory -Force -Path (Join-Path $canonical 'config'),(Split-Path -Parent $tracked),(Split-Path -Parent $nested)|Out-Null
     '{}'|Set-Content -LiteralPath (Join-Path $canonical 'config/infrastructure-workspaces.json') -Encoding utf8NoBOM
-    '/.atf-signing/'|Set-Content -LiteralPath (Join-Path $canonical '.gitignore') -Encoding utf8NoBOM
+    @('/.atf-signing/','/release-tools/.atf-signing/')|Set-Content -LiteralPath (Join-Path $canonical '.gitignore') -Encoding utf8NoBOM
     $content='Git checkout must preserve this file'
     [IO.File]::WriteAllText($tracked,$content)
     & git -C $canonical init --quiet
@@ -182,10 +182,51 @@ Case 'Default data root stays anchored to the shared checkout in a nested worktr
         $actual=Get-AtfDataRoot -ProjectRoot $nested
         Require ($actual-ceq[IO.Path]::GetFullPath($expected)) 'Default data root followed the nested worktree path instead of the shared checkout'
         $signing=Get-AtfSigningDirectory -ProjectRoot $nested
-        Require ($signing-ceq(Join-Path $canonical '.atf-signing')) 'The signing directory must stay in the canonical checkout'
+        Require ($signing-ceq(Join-Path $canonical 'release-tools/.atf-signing')) 'The signing directory must stay in the canonical checkout'
+        $null=New-Item -ItemType Directory -Force -Path $signing
+        $expectedStore=Join-Path $signing 'rentz-release.p12'
+        $expectedCredential=Join-Path $signing 'password.dpapi'
+        'Fixture only'|Set-Content -LiteralPath $expectedStore,$expectedCredential
+        [ordered]@{schemaVersion=1;alias='rentzlab-release';store=(Join-Path $canonical '.atf-signing/rentz-release.p12');
+            credential=(Join-Path $canonical '.atf-signing/password.dpapi');certificateSha256=('a'*64)}|
+            ConvertTo-Json|Set-Content -LiteralPath (Join-Path $signing 'identity.json')
+        $identity=Get-AtfSigningIdentity -Directory $signing
+        Require ($identity.store-ceq$expectedStore-and$identity.credential-ceq$expectedCredential-and$identity.certificateSha256-ceq('a'*64)) 'A moved identity must resolve current paths while preserving the certificate'
         $env:RENTZ_DATA_ROOT=Join-Path $base 'another-artifact-root'
         Require ((Get-AtfSigningDirectory -ProjectRoot $nested)-ceq$signing) 'An artifact root override redirected signing'
     }finally{[Environment]::SetEnvironmentVariable('RENTZ_DATA_ROOT',$saved)}
+}
+Case 'Existing signing identity moves within the canonical checkout without changing its bytes' {
+    $c=Setup 'signing-migration'
+    $scripts=Join-Path $c.project 'scripts'
+    $legacy=Join-Path $c.project '.atf-signing'
+    $destination=Join-Path $c.project 'release-tools/.atf-signing'
+    $null=New-Item -ItemType Directory -Force -Path $scripts,$legacy,(Split-Path -Parent $destination)
+    foreach($name in 'Initialize-RentzSigning.ps1','InfrastructureWorkspaces.psm1'){
+        Copy-Item -LiteralPath (Join-Path $project "scripts/$name") -Destination $scripts
+    }
+    @('/.atf-signing/','/release-tools/.atf-signing/')|Set-Content -LiteralPath (Join-Path $c.project '.gitignore')
+    git -C $c.project init --quiet
+    Require ($LASTEXITCODE-eq0) 'Could not initialize the signing checkout fixture'
+    $files=@('rentz-release.p12','password.dpapi','identity.json')
+    'Fixture only'|Set-Content -LiteralPath (Join-Path $legacy $files[0]),(Join-Path $legacy $files[1])
+    [ordered]@{schemaVersion=1;alias='rentzlab-release';store=(Join-Path $legacy $files[0]);
+        credential=(Join-Path $legacy $files[1]);certificateSha256=('a'*64)}|
+        ConvertTo-Json|Set-Content -LiteralPath (Join-Path $legacy $files[2])
+    $before=@($files|ForEach-Object{(Get-FileHash -LiteralPath (Join-Path $legacy $_)).Hash})
+    $access=(Get-Acl -LiteralPath $legacy).Sddl
+    $initialize=Join-Path $scripts 'Initialize-RentzSigning.ps1'
+    $null=New-Item -ItemType Directory -Path $destination
+    $refused=$false
+    try{& $initialize -MigrateExisting|Out-Null}catch{$refused=$_.Exception.Message-match'Both signing locations exist'}
+    Require ($refused-and(Test-Path -LiteralPath $legacy)) 'Migration accepted conflicting signing locations'
+    Remove-Item -LiteralPath $destination
+    $first=& $initialize -MigrateExisting|ConvertFrom-Json
+    $second=& $initialize -MigrateExisting|ConvertFrom-Json
+    $after=@($files|ForEach-Object{(Get-FileHash -LiteralPath (Join-Path $destination $_)).Hash})
+    Require (!(Test-Path -LiteralPath $legacy)-and!(Compare-Object -ReferenceObject $before -DifferenceObject $after -SyncWindow 0)) 'Moving the signing directory changed its contents or left the old location'
+    Require ((Get-Acl -LiteralPath $destination).Sddl-ceq$access) 'The signing directory access rules changed'
+    Require ($first.store-ceq(Join-Path $destination $files[0])-and$second.store-ceq$first.store-and$first.certificateSha256-ceq$second.certificateSha256) 'Migrated custody is not stable across invocations'
 }
 Case 'Default data root refuses an unverified non-Git source path' {
     $untracked=Join-Path $fixture 'unverified-source/atf_j5';New-Item -ItemType Directory -Force -Path $untracked|Out-Null

@@ -34,7 +34,7 @@ flowchart LR
 
 | Data | Role | Removal condition |
 |---|---|---|
-| `infrastructure/signing` | Recovery copy of the canonical key in `.atf-signing` | Verify another recoverable copy first. |
+| `infrastructure/signing` | Recovery copy of the canonical key in `release-tools/.atf-signing` | Verify another recoverable copy first. |
 | `learning` | Exposure register and curated learning corpus | Verify the import and retain seed exposures. |
 | `validation` | Original release evidence, relevant red/green proofs and migration inventory | Apply the explicit audit policy. |
 | `distribution` | Signed APKs and portable dossiers for the current and previous published editions | Move an older dossier only under the audit policy after verifying both retained dossiers. |

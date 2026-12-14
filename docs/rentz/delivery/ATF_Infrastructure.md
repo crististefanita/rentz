@@ -17,7 +17,7 @@ Launch the infrastructure tools from PowerShell 7.
 | External data store | `rentz_back/.imp` next to the checkout group. Git identifies the primary checkout so all worktrees resolve the same root. `RENTZ_DATA_ROOT` selects that root or a descendant. |
 | `distribution` | Published artifacts and download receipts. This directory holds delivered files. |
 | `infrastructure/workspaces` | Build copies and fixtures with an `.atf-workspace.json` descriptor that must match the directory identity. |
-| `.atf-signing` in the primary checkout | Persistent Rentz signing key and DPAPI credential. The directory uses private ACLs, is ignored by Git and is retained during build cleanup. |
+| `release-tools/.atf-signing` in the primary checkout | Persistent Rentz signing key and DPAPI credential. The directory uses private ACLs, is ignored by Git and is retained during build cleanup. |
 | `infrastructure/cache` | Reusable dependencies, separate from source and test results. |
 | `infrastructure/governance` | Immutable governance results, including the negative proof before cleanup. |
 | `validation` | External preflight evidence, documentation checks and audit fixtures retained for review. |
@@ -158,7 +158,7 @@ Source contains maintained inputs, including code, configuration, documentation 
 
 | Signing input | Contract |
 |---|---|
-| `rentz-release.p12` | Persistent key in `.atf-signing`. Keep it during build cleanup. |
+| `rentz-release.p12` | Persistent key in `release-tools/.atf-signing`. Keep it during build cleanup. |
 | `password.dpapi` | Credential that opens the existing key. |
 | `identity.json` | Alias, locations and certificate digest used to check the APK signature. |
 | Recovery copy | Same essential bytes. Archive historical identities separately from the active key. |

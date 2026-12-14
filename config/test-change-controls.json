@@ -95,12 +95,12 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "353f3ede43b462b425d5c747f4cb7d3352d33529b27646e5c6385961cc541905"
+      "sha256": "4ed3f79e7dbab76615a2a7737eded508bccb8454e949312329b93819175c8518"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
@@ -185,22 +185,22 @@
     {
       "path": "atf-tests/tools/test-workspace-governance.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Prevent Quick output overrides from recreating retired directories at the project root.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Prevent Quick output overrides from recreating retired directories at the project root. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "381c05ef24c13089c2c0b6a19e7873cad729ed7ffe5e95a94babd86352c87717"
+      "sha256": "a4856310775fc52883b9b26eecd7f9c5f1c1aed8a0b97e459fc2894a9ea5a4ca"
     },
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "1c16d3f7ebfaabca673f36b60c86ccb1a876a92e69673d1e7fff40d7bfb00eba"
+      "sha256": "7935779363c149e8161ff884bc9c281ecd1b95ed376b9b8a27023f3d7e34ec1b"
     },
     {
       "path": "config/release-rag-corpus.json",
@@ -245,12 +245,12 @@
     {
       "path": "scripts/run-rentz-components.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "65b9bc7e701758ee1584cbad81905e6aad3b9755905d9313a52e16a06698cf90"
+      "sha256": "68654c19c05c4d734bffa0bddf080e0666a299e56f2cb92bb8c2dfae03bb8c32"
     },
     {
       "path": "scripts/verify-release-readme.ps1",
@@ -445,12 +445,12 @@
     {
       "path": "scripts/InfrastructureWorkspaces.psm1",
       "owner": "Rentz release governance",
-      "reason": "Prevent Quick output overrides from recreating retired directories at the project root.",
-      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
-      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "reason": "Prevent Quick output overrides from recreating retired directories at the project root. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "d9e81b798fcc2ea7a552cde8fdfd05743f9245688b78f8a66258bdbc72247d4a"
+      "sha256": "0755cd3da66d58e7482f4d529f336e315ab41da21beab54938a5643b020870bf"
     },
     {
       "path": "scripts/review-rentz-quick-evidence.ps1",
@@ -481,6 +481,26 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "e88ffdf54bb42d237be1862ec1dcd239bbdb7d469c6f94f27bb178f4c8602752"
+    },
+    {
+      "path": "scripts/Initialize-RentzSigning.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "1198e1da4ed9800304015bdb018683bf29cd84d6b3adc0268725dc92d41a580f"
+    },
+    {
+      "path": "scripts/build-rentz-android.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory.",
+      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
+      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "f222edb10614afd3f4439b8e9bb0f97225574611989caa0a03cb15114c51b42f"
     }
   ]
 }

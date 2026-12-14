@@ -95,7 +95,7 @@ class TestChangeGovernanceTest {
                 || path.equals("scripts/run-runtime-retention.ps1") || path.equals("atf-tests/tools/test-runtime-retention.ps1")
                 || path.equals("library-provenance.json") || path.equals("config/library-provenance.json") || path.startsWith("lib/atf-reporting-")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/AtfReportingLibrary.java")
-                || path.equals("scripts/build-rentz-android.ps1")
+                || path.equals("scripts/build-rentz-android.ps1") || path.equals("scripts/Initialize-RentzSigning.ps1")
                 || path.equals("scripts/test-rentz-android-jvm.ps1")
                 || path.equals(".github/workflows/rentz-jvm-qualification.yml")
                 || path.equals(".github/workflows/rentz-apk-qualification.yml") || path.equals("scripts/run-rentz-apk-qualification.ps1")
