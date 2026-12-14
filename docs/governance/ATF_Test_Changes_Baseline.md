@@ -43,6 +43,8 @@ flowchart LR
 
 Run this from the project root. The command displays the register’s active baseline and the review for one exact path.
 
+The validator checks expiry on every declaration in the active register. Review the [baseline renewal criterion](../feedback/ATF_Test_Governance.md#renew-test-change-baseline) before the next deadline.
+
 ```powershell
 $register = Get-Content -LiteralPath 'config/test-change-controls.json' -Raw | ConvertFrom-Json
 $register.base
@@ -57,6 +59,12 @@ $matches[0] | ConvertTo-Json
 <a id="test-change-execution"></a>
 
 ## Run the checks
+
+| When | How to run | What the result establishes |
+| --- | --- | --- |
+| A protected file changes | Run the register recipe below against the actual candidate, or use the offline `infrastructure` or `regression` collection. | The registered base, review validity and current file bytes satisfy the validator. |
+| A test's behavior changes | Run its literal methods, including the accepted and rejected cases, with the appropriate runner below. | The required behavior was exercised. The JSON `proof` field identifies evidence for the review. The register validator checks that the field is populated. |
+| The candidate is ready for qualification | Use the [declared offline collection](../rentz/verification/ATF_Qualification.md#colecții-și-populații). | Qualification reads the broader results for the frozen source. Quick CI runs its own selection. |
 
 | Change | Test and selector | Expected proof |
 | --- | --- | --- |

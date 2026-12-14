@@ -5,7 +5,7 @@
 
 ## At a glance
 
-The table tracks three project priorities. The owner registers also keep focused model, interface and shared-library criteria.
+The table tracks six project priorities. The owner registers also keep focused model, interface and shared-library criteria.
 
 <a id="todo-uri-active-prioritate-100"></a>
 <a id="active-work-ranked-by-priority"></a>
@@ -14,9 +14,12 @@ The table tracks three project priorities. The owner registers also keep focused
 
 | Order | Priority and criterion | Score /100 | Remaining work |
 | ---: | --- | ---: | --- |
-| 1 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The staged candidate awaits an online `rentz-release` runner. Qualify and publish the signed APK with its native originals and execution ZIP. |
-| 2 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
-| 3 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
+| 1 | **P1 · Renew the test-change baseline** · [governance criterion](ATF_Test_Governance.md#renew-test-change-baseline) | 87 (39+27+16+5) | Review the 78 controls per edition whose last valid day is 29 December 2026. |
+| 2 | **P1 · First APK qualified in the private Actions caller** · [delivery feedback](ATF_Release_RAG.md#first-private-apk-qualification) | 82 (36+25+14+7) | The staged candidate awaits an online `rentz-release` runner. Qualify and publish the signed APK with its native originals and execution ZIP. |
+| 3 | **P1 · Original proof for a protected test change** · [governance criterion](ATF_Test_Governance.md#seal-test-change-proof) | 78 (33+24+15+6) | Bind one reviewed engine change to the methods actually executed and their original results. |
+| 4 | **P1 · Achievement identity, progress and accessibility** · [achievement backlog](ATF_Rentz_Achievements_ToDo.md) | 74 (30+21+15+8) | Qualify profile import and sync, threshold and time-zone migration, enlarged text and assistive navigation. |
+| 5 | **P2 · Repeatable checkpoint coverage** · [measurement criterion](ATF_Test_Governance.md#checkpoint-coverage-evidence) | 68 (27+20+16+5) | Rerun the selected Android JVM cases and retain the original coverage and test evidence. |
+| 6 | **P3 · GitHub reservation permissions** · [distribution criterion](ATF_Release_RAG.md#calificarea-permisiunilor-pe-canalul-github) | 56 (25+19+6+6) | Qualify an empty private test repository with two writers and one reader. Retain the live receipt and Extent report after the reservation is released. |
 
 <details>
 <summary><strong>Score legend</strong></summary>
@@ -34,6 +37,7 @@ The table tracks three project priorities. The owner registers also keep focused
 | Rules and model | [Variant and portfolio admission](ATF_Rentz.md) |
 | Interface and profile | [Platform checks](ATF_Rentz_UI_ToDo.md) · [Achievements and profile](ATF_Rentz_Achievements_ToDo.md) |
 | Delivery | [APK qualification and reservation permissions](ATF_Release_RAG.md) |
+| Test governance | [Register renewal, original proof and coverage](ATF_Test_Governance.md) |
 | Shared governance | [Reusable command-disclosure rule](#command-disclosure-feedback) |
 
 <a id="command-disclosure-feedback"></a>
