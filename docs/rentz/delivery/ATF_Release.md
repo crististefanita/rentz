@@ -324,7 +324,7 @@ stateDiagram-v2
 | Restore | Reject an unknown installed APK. Reinstall only the verified original copy and compare files by path, length and SHA-256. UID and archive times are independent of content equality. |
 | Close | Reread the display and protected packages. Release only the owned lease after restoration. On error retain the lease and backup for recovery. |
 
-The native gate requires fingerprints for transport, oracle and preservation, plus restore evidence from the same lease. Mocks cover a foreign owner, a lost response after uninstall, unsafe archives and altered files. Device acceptance independently qualifies actual installation and restoration. [Orchestration](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Preservation](../../../rentz-reference/tools/RentzSandbox.psm1) · [Offline checks](../../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
+The native gate requires fingerprints for transport, oracle and preservation, plus restore evidence from the same lease. Mocks cover a foreign owner, a lost response after uninstall, unsafe archives and altered files. Device acceptance independently qualifies actual installation and restoration. [Orchestration](../../../atf-tests/tools/run-shared-ui-sanity.ps1) · [Preservation](../../../scripts/RentzSandbox.psm1) · [Offline checks](../../../atf-tests/src/test/java/atf/rentz/android/AndroidReservationComponentTest.java)
 
 ## Retire public editions
 

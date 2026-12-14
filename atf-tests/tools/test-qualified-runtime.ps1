@@ -2,8 +2,8 @@ param([Parameter(Mandatory)][string]$RunRoot,[string]$NativePublicationScript=''
 $ErrorActionPreference='Stop'
 $project=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 Import-Module (Join-Path $project 'scripts/InfrastructureWorkspaces.psm1') -Force
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzAndroid.psm1') -Force
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzUiOracle.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzAndroid.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzUiOracle.psm1') -Force
 if(Test-Path -LiteralPath $RunRoot){throw 'Fresh runtime-control output required'}
 New-Item -ItemType Directory $RunRoot|Out-Null
 $fixture=New-AtfWorkspace -Kind fixture -ProjectRoot $project

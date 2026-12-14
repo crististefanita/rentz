@@ -613,8 +613,9 @@ class ReleaseGovernanceTest {
         assertFalse(orchestrator.contains("attachComponentReceipt("), "Orchestration must not validate a gate");
     }
 
-    @Test void releaseBuildAndNativeUiGatesRequireBoundToolsArtifactsAndExtentEvidence() throws Exception {
-        Path root=ragProject();
+    @ParameterizedTest @ValueSource(strings = {"scripts", "rentz-reference/tools"})
+    void releaseBuildAndNativeUiGatesRequireBoundToolsArtifactsAndExtentEvidence(String nativeLayout) throws Exception {
+        Path root=ragProject(nativeLayout);
         Path component=passingComponentRun(root,"release-ui-components");
         Path build=Files.createDirectories(temporary.resolve("release-ui-build"));
         byte[] releaseApk="synthetic signed release artifact".getBytes(StandardCharsets.UTF_8);
@@ -658,7 +659,7 @@ class ReleaseGovernanceTest {
                 .put("sharedDevelopmentLedgerSha256After",sha(learningLedger))
                 .put("runnerSha256",sha(root.resolve("atf-tests/tools/run-shared-ui-sanity.ps1")))
                 .put("reportingLibrary","atf-reporting-1.0.0-j24").put("reportingLibrarySha256",sha(root.resolve("lib/atf-reporting-1.0.0-j24.jar")));
-        Path tools = root.resolve("rentz-reference/tools");
+        Path tools = root.resolve(nativeLayout);
         uiReceipt.putObject("uiToolHashes")
                 .put("transport", sha(tools.resolve("RentzAndroid.psm1")))
                 .put("oracle", sha(tools.resolve("RentzUiOracle.psm1")));
@@ -1183,11 +1184,15 @@ class ReleaseGovernanceTest {
     }
 
     private Path ragProject() throws Exception {
+        return ragProject("scripts");
+    }
+
+    private Path ragProject(String nativeLayout) throws Exception {
         Path root=Files.createDirectories(temporary.resolve("rag-source-"+java.util.UUID.randomUUID()));
         Files.createDirectories(root.resolve("config"));Files.createDirectories(root.resolve("docs"));
         Files.createDirectories(root.resolve("scripts"));Files.createDirectories(root.resolve("artifacts/1.2.0"));
         Files.createDirectories(root.resolve("atf-tests/tools"));Files.createDirectories(root.resolve("lib"));
-        Path nativeTools = Files.createDirectories(root.resolve("rentz-reference/tools"));
+        Path nativeTools = Files.createDirectories(root.resolve(nativeLayout));
         Files.writeString(nativeTools.resolve("RentzAndroid.psm1"), "# native transport fixture");
         Files.writeString(nativeTools.resolve("RentzUiOracle.psm1"), "# native oracle fixture");
         Files.createDirectories(root.resolve("rentz-lab-app/app"));

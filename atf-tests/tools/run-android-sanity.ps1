@@ -21,7 +21,7 @@ if($qualification.uiLibrary-or$qualification.uiContract-eq'card-table-ui-v1'){
 $apk=Join-Path $BuildRun $(if($qualification.apkFile){$qualification.apkFile}else{'rentz-lab-0.1.0-debug.apk'})
 $apkHash=(Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash
 if($qualification.status-ne'PASS'-or$qualification.apkSha256-ne$apkHash){throw 'APK identity and Android unit qualification required.'}
-Import-Module (Join-Path $project 'rentz-reference/tools/RentzAndroid.psm1') -Force
+Import-Module (Join-Path $project 'scripts/RentzAndroid.psm1') -Force
 Import-Module (Join-Path $project 'scripts/AtfMavenCache.psm1') -Force
 $component=Get-Content -Raw -LiteralPath (Join-Path $ComponentRun 'result.json')|ConvertFrom-Json
 if($component.status-ne'PASS'){throw 'Qualified offline component source required.'}
