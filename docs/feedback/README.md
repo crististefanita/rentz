@@ -34,7 +34,16 @@ The table tracks three project priorities. The owner registers also keep focused
 | Rules and model | [Variant and portfolio admission](ATF_Rentz.md) |
 | Interface and profile | [Platform checks](ATF_Rentz_UI_ToDo.md) · [Achievements and profile](ATF_Rentz_Achievements_ToDo.md) |
 | Delivery | [APK qualification and reservation permissions](ATF_Release_RAG.md) |
-| Shared governance | [Command-disclosure contract](ATF_Shared_Governance.md) |
+| Shared governance | [Reusable command-disclosure rule](#command-disclosure-feedback) |
+
+<a id="command-disclosure-feedback"></a>
+
+### Shared governance
+
+| Owner | Remaining acceptance |
+| --- | --- |
+| Governance Kit producer | Provide one rule that accepts the consumer's set of shell languages and disclosure summary profile. |
+| Rentz consumer | Keep the local guide inventory. Verify that the rule refuses missing closing tags and `open="false"` and accepts visible JSON and Mermaid. [Current checks](../governance/Shared_Governance.md#command-disclosure-controls) |
 
 ### Very low priority
 

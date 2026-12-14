@@ -50,6 +50,10 @@ The typed resolver covers default methods, generic overrides, visibility and inh
 
 ## Native checks and failure hints
 
+<a id="command-disclosure-controls"></a>
+
+For command examples, the Rentz adapter combines `ReadabilityRules.inspect` for shell fences and summaries with `MarkdownChecks.disclosures` for valid disclosure markup. [Adapter](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java) · [Controls](../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
+
 | Gate | A rejected example | Repair |
 |---|---|---|
 | `LibraryAdoptionTest` | A rehashed JAR embeds a different POM | Restore the exact qualified JAR/POM pair |
