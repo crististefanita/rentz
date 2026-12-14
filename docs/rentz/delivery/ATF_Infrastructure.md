@@ -17,7 +17,7 @@ Lansatoarele și controalele infrastructurii folosesc PowerShell 7.
 | Depozitul extern | `rentz_back/.imp` lângă grupul checkout-urilor. Git identifică checkout-ul principal, astfel încât toate worktree-urile folosesc aceeași rădăcină permanentă. `RENTZ_DATA_ROOT` poate selecta numai această rădăcină sau un descendent al ei. |
 | `distribution` | Artefacte publicate și dovezi de verificare a descărcării; conținutul se păstrează ca livrare externă și nu este workspace de build. |
 | `infrastructure/workspaces` | Copii de compilare și fixture-uri cu descriptor `.atf-workspace.json`; identitatea directorului trebuie să coincidă cu descriptorul. |
-| `.atf-signing` în checkout-ul principal | Cheia persistentă Rentz și credențiala DPAPI. Directorul are ACL privat, este ignorat de Git și rămâne la locul lui când curățăm datele generate. |
+| `release-tools/.atf-signing` în checkout-ul principal | Cheia persistentă Rentz și credențiala DPAPI. Directorul are ACL privat, este ignorat de Git și rămâne la locul lui când curățăm datele generate. |
 | `infrastructure/cache` | Dependențe reutilizabile; nu este sursă și nu devine rezultat de testare. |
 | `infrastructure/governance` | Rezultate imuabile ale guvernanței, inclusiv proba negativă înaintea curățării. |
 | `validation` | Probe de preflight, verificări de documentație și fixture-uri de validare păstrate pentru audit; sunt în afara sursei și nu sunt șterse automat. |
@@ -152,7 +152,7 @@ Sursa păstrează numai intrările întreținute: cod, configurație, documenta�
 
 | Intrare de semnare | Contract |
 |---|---|
-| `rentz-release.p12` | Cheia persistentă din `.atf-signing`; nu se regenerează la curățarea build-urilor. |
+| `rentz-release.p12` | Cheia persistentă din `release-tools/.atf-signing`; nu se regenerează la curățarea build-urilor. |
 | `password.dpapi` | Credențiala necesară folosirii cheii existente. |
 | `identity.json` | Alias, locații și amprenta certificatului; build-ul compară semnătura APK-ului cu identitatea declarată. |
 | Copie de recuperare | Aceiași octeți esențiali; o identitate istorică se arhivează separat de cheia activă. |

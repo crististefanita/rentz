@@ -41,6 +41,7 @@ function Get-AtfPowerShellFiles {
         foreach($item in Get-ChildItem -LiteralPath $pending.Pop() -Force){
             if($item.Attributes-band[IO.FileAttributes]::ReparsePoint){$item;continue}
             $relative=[IO.Path]::GetRelativePath($ProjectRoot,$item.FullName).Replace('\','/')
+            if($relative-match'^(?:release-tools/)?\.atf-signing$'){continue}
             if($item.PSIsContainer){
                 if($relative-match'^(\.git|\.idea)(/|$)|^(atf-tests|rentz-lab-app/game-core)/target(/|$)|^rentz-lab-app/((app|game-core)/)?build(/|$)|^rentz-lab-app/(algorithm-build/)?\.gradle(/|$)'){continue}
                 $pending.Push($item.FullName)
@@ -172,11 +173,35 @@ function Get-AtfSigningDirectory {
     param([Parameter(Mandatory)][string]$ProjectRoot)
     $checkout=Split-Path -Parent (Get-AtfGitCommonDirectory -RepositoryRoot $ProjectRoot)
     if((Split-Path -Leaf $checkout)-cne'atf_j5'){throw 'Rentz signing requires the canonical atf_j5 checkout.'}
-    $directory=Join-Path $checkout '.atf-signing'
+    $relative='release-tools/.atf-signing'
+    $directory=Join-Path $checkout $relative
     Assert-AtfPhysicalPath -Path $directory
-    $null=git -C $checkout check-ignore -- .atf-signing/rentz-release.p12
-    if($LASTEXITCODE){throw 'The canonical signing directory must be ignored by Git.'}
+    $private=@("$relative/rentz-release.p12","$relative/password.dpapi","$relative/identity.json")
+    $ignored=@(git -C $checkout check-ignore -- @private)
+    if($LASTEXITCODE-or(Compare-Object $private $ignored -CaseSensitive)){
+        throw 'Every private signing input must be ignored by Git and absent from its index.'
+    }
     return $directory
+}
+
+function Get-AtfSigningIdentity {
+    param([Parameter(Mandatory)][string]$Directory)
+    $store=Join-Path $Directory 'rentz-release.p12'
+    $credential=Join-Path $Directory 'password.dpapi'
+    $record=Join-Path $Directory 'identity.json'
+    foreach($path in $store,$credential,$record){
+        Assert-AtfPhysicalPath -Path $path
+        if(!(Test-Path -LiteralPath $path -PathType Leaf)-or!(Get-Item -LiteralPath $path).Length){
+            throw 'Incomplete signing identity. Restore the existing key or migrate it with Initialize-RentzSigning.ps1 -MigrateExisting.'
+        }
+    }
+    $identity=Get-Content -Raw -LiteralPath $record|ConvertFrom-Json
+    if($identity.schemaVersion-ne1-or$identity.alias-cne'rentzlab-release'-or$identity.certificateSha256-notmatch'^[a-f0-9]{64}$'){
+        throw 'The local Rentz signing metadata does not identify a valid release certificate.'
+    }
+    # Resolve custody from the checkout, including for metadata written before the move.
+    $identity|Add-Member -NotePropertyMembers @{store=$store;credential=$credential} -Force
+    return $identity
 }
 
 function New-AtfWorkspace {
@@ -342,4 +367,4 @@ function Get-AtfReportingLibrary {
     return [pscustomobject]@{version=$version;name=$name;jar=$jar;sha256=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash.ToLowerInvariant();pom=$artifactPom;pomSha256=(Get-FileHash -LiteralPath $artifactPom -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
 
-Export-ModuleMember -Function Get-AtfWorkspacePolicy,Get-AtfDataRoot,Assert-AtfPhysicalPath,Assert-AtfWritablePath,Assert-AtfArtifactPath,Get-AtfInfrastructurePath,Get-AtfSigningDirectory,New-AtfWorkspace,Get-AtfWorkspaceFindings,Assert-AtfInfrastructure,Get-AtfReleaseSourceCommit,Get-AtfCheckoutLayoutRoot,Get-AtfReportingLibrary
+Export-ModuleMember -Function Get-AtfWorkspacePolicy,Get-AtfDataRoot,Assert-AtfPhysicalPath,Assert-AtfWritablePath,Assert-AtfArtifactPath,Get-AtfInfrastructurePath,Get-AtfSigningDirectory,Get-AtfSigningIdentity,New-AtfWorkspace,Get-AtfWorkspaceFindings,Assert-AtfInfrastructure,Get-AtfReleaseSourceCommit,Get-AtfCheckoutLayoutRoot,Get-AtfReportingLibrary

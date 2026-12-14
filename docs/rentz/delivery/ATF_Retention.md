@@ -34,7 +34,7 @@ flowchart LR
 
 | Date | Rol | Condiție de eliminare |
 |---|---|---|
-| `infrastructure/signing` | Copie de recuperare a cheii canonice din `.atf-signing` | După verificarea unei alte copii recuperabile. |
+| `infrastructure/signing` | Copie de recuperare a cheii canonice din `release-tools/.atf-signing` | După verificarea unei alte copii recuperabile. |
 | `learning` | Registru de expunere și corpus selectat pentru învățare | După import verificat; semințele expuse nu se uită. |
 | `validation` | Dovezi originale ale livrării, probe relevante roșu/verde și inventarul migrării | După politica explicită de audit, nu ca intermediare. |
 | `distribution` | APK-uri semnate și dosare portabile pentru edițiile curentă și precedentă | Mutarea unui dosar mai vechi urmează politica de audit, după verificarea perechii păstrate. |
