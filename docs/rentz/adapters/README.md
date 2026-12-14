@@ -18,7 +18,7 @@ Start with the behavior you want to explain. The guide states the contract, the 
 
 <a id="rag-evidence"></a>
 
-## Retained results for the next RAG
+## Evidence for Android and Web
 
 ```mermaid
 flowchart LR
@@ -40,42 +40,21 @@ flowchart LR
 
 </details>
 
-| Evidence | What it supports |
+| Claim | Match it to the original |
 | --- | --- |
-| Android JVM, 8–9 Dec 2026 | The isolated Gradle run recorded 60 cases in 9 suites. Separate host selections recorded 50 lifecycle and persistence cases and 30 achievements, profile and ranking cases. The populations may overlap. [Host selections](ATF_Android.md#observed-android-evidence) |
-| Android 0.36.0, source `0d681b8` | The native run completed Rentz, Tricks and Whist at four seats on API 28. RAG accepted the 101 audited transitions and the original Extent. [Edition manifest](https://github.com/crististefanita/rentz/blob/bdbc483dd7e7b7d4ee34ad6c1b7b10b6cbc08dfa/release/0.36.0/release-validation.json) |
-| Android 0.35.0, source `f75a6c3` | The published manifest records native acceptance for Rentz, Tricks and Whist at four seats on API 28 and 101 audited transitions. [Published manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) · [Originals and SHA-256](#native-original-recovery) |
+| Android behavior on the JVM | Read `rentz-android-jvm-evidence` from the exact Quick run. The decision explains whether Gradle ran. Open the XML, log and receipt for the executed suite. [Quick JVM evidence](../verification/ATF_Qualification.md#quick-jvm-impact) |
+| Android behavior on the device | Match the APK SHA-256, API, scenario and display profile to the native receipt and original Android Extent. [Release catalog](../../../release/README.md) · [Android acceptance](ATF_Android.md#observed-android-evidence) |
 
 <a id="web-evidence-records"></a>
 
-### Recorded Web evidence
+### Web evidence
 
-| Evidence | Recorded scope and verification route |
-| --- | --- |
-| Local Web, 9 Dec 2026, revision `3a1202bcc26cd2dbcbc1` | This run recorded 10,173 JVM comparisons, 51 viewport cases and 875 compiled-engine comparisons in separate suites. Use the build log to distinguish playback, measured collection, 56 complete trick hands, 96 Chromium menu/history cases and 19 score-action profiles. [Build protocol](../../../atf-ui-browser/README.md#compilare-și-verificări-locale) |
-| Public Pages, 9 Dec 2026, revision `d39c652476e5f0d2e199` | Deployment from `cfa0f1f` and an availability observation of HTTP 200 with 25 manifest entries. [GitHub Pages workflow](https://github.com/crististefanita/rentz/actions/runs/48189677266) |
-| Public resume, 9 Dec 2026 | One four-seat Tricks game reopened at hand 2/32 after reload, with the same own hand, played cards and running totals. [Browser acceptance protocol](../../../atf-ui-browser/README.md#acceptanța-web-prin-browser-mcp) |
+Use the local component or packaged build log for adapter behavior. For the public site, match the deployment commit to the served `asset-revision.json`. To verify public resumption, compare the pre-reload and resumed state in the same profile. [Choosing Web evidence](../../../atf-ui-browser/README.md#observed-web-evidence) · [Pages workflow](../../../.github/workflows/rentz-pages.yml)
 
-### Locate the originals
-
-Paths in the table are relative to the external `validation` directory. The handoff `rentz-readme-rag-20261209/rag-intake.json` records sizes and SHA-256 digests, the live source reference and the limits of each claim. [Evidence-store contract](../delivery/ATF_Infrastructure.md#host-evidence-handoff)
-
-| Evidence | Archive location |
-| --- | --- |
-| Android host | `rentz-content-depth-20261208/android-jvm-direct-result.json`, `rentz-lifecycle-transfer-20261209/lifecycle-junit.log`, `rentz-achievements-profile-20261209/achievement-profile-junit.log` |
-| Android release | [Recovered originals and manifest digests](#native-original-recovery). The edition manifest records the original paths as `qualification.evidenceRoot` plus each item's `path`. |
-| Local Web | `rentz-ui-browser-20261209/browser-components.log` and `rentz-ui-browser-20261209/pages-build.log` |
-| Public Pages | `rentz-achievements-profile-20261209/public-asset-revision.json` and `rentz-achievements-profile-20261209/public-pages-resume.json` |
+For archived runs, resolve the entry's `path` against `qualification.evidenceRoot`, or against `originals/` in a portable dossier. [Evidence-store contract](../delivery/ATF_Infrastructure.md#host-evidence-handoff)
 
 <a id="native-original-recovery"></a>
 
-### Recovering the Android 0.35.0 originals
+### Historical Android recovery
 
-| Manifest item | Expected bytes | Expected SHA-256 | Search outcome |
-| --- | ---: | --- | --- |
-| `nativeReceipt` | 126,308 | `27161fbb1cfcb3cb52dddf90e9c8e1d91267613196b9ae890798c29c34a40973` | SHA-256 verified · `rentz-native-archive-20261209/verified-originals/result.json` |
-| `nativeExtent` | 13,497,744 | `83fffc3e5840e31e56f30f9c22a2e538107a91ffb09bbe526549be04bda2b57c` | SHA-256 verified · `rentz-native-archive-20261209/verified-originals/android-extent.html` |
-
-- The local backup retained the files at the paths recorded in the manifest. Each recovered file matched the expected size and SHA-256 before and after copying it to the external evidence store. The `PASS` receipt also names the same Extent digest in `extentReportSha256`.
-- Use the [edition manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) for the recorded acceptance outcome. The external `validation/rentz-native-archive-20261209/native-original-recovery.json` records the search scope, candidate digests and availability of both originals for the next RAG.
-- For retrieval, start with the [guide index in the root README](../../../README.md#android-web-evidence), indexed as `product-navigation` in the [release corpus](../../../config/release-rag-corpus.json). Follow its links and use the originals to check a claim. The [release launcher](../../../scripts/run-release-rag.ps1) evaluates qualification separately and requires receipts bound to the candidate source. [Qualification sequence](../delivery/ATF_Release.md#ordinea-calificării-android-curente)
+For 0.35.0, use `nativeReceipt` and `nativeExtent` from the [edition manifest](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json). The [archived recovery record](https://github.com/crististefanita/rentz/blob/bdf207faa36151113af5dba694fb26040d3323da/docs/rentz/adapters/README.md#native-original-recovery) identifies the external inventory and the digests observed at recovery.

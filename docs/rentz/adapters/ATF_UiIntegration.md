@@ -342,7 +342,7 @@ The guide covers profile persistence, manual and delegated evidence, duplicate c
 - Sort numerically in descending order. Equal totals share a place and preserve seat order. Skip the corresponding number of subsequent places.
 - Standings are projected from the totals. Confirmed history and seat order stay stable across resume.
 
-[Standings components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) cover ties, negative scores and four table sizes. [Terminal acceptance](../../feedback/ATF_Rentz_UI_ToDo.md#p1--geometrie-secvențe-și-scor) complements the three-hand release path.
+[Standings components](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/score/RentzScoreContentTest.java) cover ties, negative scores and four table sizes. The [UI backlog](../../feedback/ATF_Rentz_UI_ToDo.md#p1--geometrie-secvențe-și-scor) tracks full-session and layout checks beyond the three-hand release path.
 
 <a id="istoricul-adaptiv-rentz"></a>
 

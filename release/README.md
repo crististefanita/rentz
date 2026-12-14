@@ -2,7 +2,7 @@
 
 ## At a glance
 
-The catalog identifies the latest qualified edition and download status. Original reports and audit copies are retained in the external evidence store.
+The catalog keeps two qualified editions. Each edition includes its manifest and both original Extent reports in Git. GitHub Releases serves the signed APK and checksum.
 
 ## Latest qualified edition
 
@@ -13,7 +13,7 @@ The catalog identifies the latest qualified edition and download status. Origina
 | APK and checksum | Installable binary and published SHA-256. | [GitHub Release v0.36.6](https://github.com/crististefanita/rentz/releases/tag/v0.36.6) |
 | Edition notes | Delivered change and limits of the qualified profile. | [Release notes](0.36.6/release-notes.md) |
 | Manifest | Source commit, signature, inventory, sizes and digests. | [Release manifest](0.36.6/release-validation.json) |
-| Original Extent and receipts | Component regression, native acceptance, build and verified download. | [Evidence index](0.36.6/reports/README.md) |
+| Both original Extents and execution ZIP | Open the component and device reports. Verify the XML, logs and receipts in the ZIP. | [Evidence index](0.36.6/reports/README.md) · [Execution ZIP](0.36.6/reports/RentzLab-0.36.6-execution.zip) |
 
 - The manifest records the original location in `qualification.evidenceRoot`. A portable dossier preserves each `qualification.evidence` path under `originals/`. The `componentExtent` and `nativeExtent` entries identify the HTML reports. [Live checkout and offline verification](../docs/rentz/delivery/ATF_Release.md#live-checkout-closeout)
 - Compare the size and SHA-256 with the manifest before using a report for audit. The catalog retains the current and previous qualified editions. Historical tags and evidence have separate retention.
@@ -22,6 +22,6 @@ The catalog identifies the latest qualified edition and download status. Origina
 
 ## Previous qualified edition
 
-[Rentz Lab 0.36.5](0.36.5/README.md) retains its original proof and manifests. [APK and checksum](https://github.com/crististefanita/rentz/releases/tag/v0.36.5) · [Evidence index](0.36.5/reports/README.md)
+[Rentz Lab 0.36.5](0.36.5/README.md) keeps both original Extents in Git. The manifest lists its execution ZIP under `qualification.evidence.executionArchive` for retrieval from the original evidence store or portable dossier. [APK and checksum](https://github.com/crististefanita/rentz/releases/tag/v0.36.5) · [Evidence index](0.36.5/reports/README.md)
 
 [Delivery process](../docs/rentz/delivery/ATF_Release.md) · [Component qualification](../docs/rentz/verification/ATF_Qualification.md)

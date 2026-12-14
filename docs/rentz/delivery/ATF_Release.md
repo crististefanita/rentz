@@ -214,7 +214,7 @@ flowchart LR
 | Runner and environment | Windows runner labelled `rentz-release`, with the existing Java, Maven, SDK, caches, Android reservation and DPAPI signing identity. Configure the `rentz-release` environment in the caller repository. |
 | Source | `RENTZ_RELEASE_SOURCE_ROOT` holds the absolute path of the clean, registered candidate worktree. The SHA and staged catalog version must match the request. |
 
-After the source check, `android-preflight` prepares `C:\work\whist_back` and reads `get-state` for the leased serial. The launcher retains the route receipt and any ADB output in `evidence/android-preflight`. Native acceptance acquires its own lease when it starts.
+After the source check, [`android-preflight`](../../../scripts/RentzAndroidPreflight.psm1) acquires the shared device lease and reads `get-state` for the leased serial. The launcher retains the route receipt and any ADB output in `evidence/android-preflight`. Native acceptance acquires its own lease when it starts.
 
 In the private caller, replace the three placeholders with the reviewed workflow SHA, candidate SHA and staged version. The signing host belongs to the private caller. [Runner isolation](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Reusable workflow runner access](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 

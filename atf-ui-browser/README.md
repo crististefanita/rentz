@@ -328,7 +328,7 @@ flowchart LR
 
 </details>
 
-[Recorded Web results and original artifact locations](../docs/rentz/adapters/README.md#web-evidence-records)
+[Evidence index for Android and Web](../docs/rentz/adapters/README.md#rag-evidence)
 
 ## Sources
 

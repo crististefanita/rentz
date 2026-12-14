@@ -498,6 +498,8 @@ The [Governance Kit](../../../lib/README.Governance.md) admits Maven roots and t
 
 ### Review a test change
 
+Start with the [register, exact selectors and focused evidence commands](../../governance/ATF_Test_Changes_Baseline.md#test-change-execution).
+
 1. Pin an existing base commit that is an ancestor of HEAD. Use the commit identity for the review.
 2. Read committed, staged and unstaged differences and new files, including ignored tests.
 3. For each protected path, retain the reason, independent criterion, owner, evidence, expiry and hash of the reviewed bytes. After publication, replace the staging control for `release/index.json` with the published catalog rationale, criterion, download receipt and tag/evidence retention. Recompute the exact hash. Deletion requires explicit permission in the control.

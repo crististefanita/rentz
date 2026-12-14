@@ -54,6 +54,63 @@ $matches[0] | ConvertTo-Json
 
 </details>
 
+<a id="test-change-execution"></a>
+
+## Run the checks
+
+| Change | Test and selector | Expected proof |
+| --- | --- | --- |
+| Register, baseline or protected paths | Maven · `atf-tests` · [`TestChangeGovernanceTest`](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) | `protectedTestDifferencesNeedExactReviewedControlsAgainstActualGit` checks the candidate. `realRepositoryTracksStagedUnstagedUntrackedAndDeletedTests` checks the validator against a fixture repository, including unreviewed changes. |
+| Engine · settings limits | Maven · `rentz-lab-app/game-core` · [`PolicySettingsUnitTest`](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) | `acceptsInclusiveBudgetAndWeightLimits` accepts both boundaries. `rejectsBudgetsOutsideTheAllowedRange` expects an exception for each out-of-range budget. |
+| Android host behavior | Gradle · `:app:testDebugUnitTest` · [Android JVM launcher](../../scripts/test-rentz-android-jvm.ps1) | Keep the Gradle XML, log and receipt. Use the device acceptance route for gestures, rendering or process restart. |
+| Web adapter behavior | [Browser component launcher](../../atf-ui-browser/README.md#compilare-și-verificări-locale) · `Test-RentzBrowserComponents.ps1 -WorkRoot` | Capture the component runner output in a log in the external work directory. Use the packaged Web checks for compiled assets or the public browser check for deployed behavior. |
+
+Run the recipes from the root of the clean candidate checkout with PowerShell 7, JDK 21 and Maven on PATH. Set `$workRoot` to an absolute directory outside the checkout. The launcher creates a fresh run for each recipe.
+
+<details>
+<summary><strong>Run the register validator against the candidate</strong></summary>
+
+The launcher runs tests from the pinned source snapshot. Pass the original Git checkout to the register validator so it can resolve the recorded ancestor.
+
+```powershell
+$source = (Get-Location).Path
+$commit = (git rev-parse --verify HEAD).Trim()
+$run = Join-Path $workRoot ("test-change-governance-" + [guid]::NewGuid().ToString("N"))
+$savedOptions = $env:JAVA_TOOL_OPTIONS
+try {
+    $sourceOption = '-Drentz.governance.sourceRoot="{0}"' -f $source
+    $env:JAVA_TOOL_OPTIONS = "$savedOptions $sourceOption".Trim()
+    ./scripts/run-rentz-jvm-evidence.ps1 -RunRoot $run -SourceCommit $commit `
+        -Module atf-tests -Selector 'TestChangeGovernanceTest'
+} finally {
+    $env:JAVA_TOOL_OPTIONS = $savedOptions
+}
+./scripts/run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $run "evidence/result.json")
+```
+
+</details>
+
+<details>
+<summary><strong>Run the accepted and rejected settings cases</strong></summary>
+
+The two literal selectors capture both sides of the budget contract.
+
+```powershell
+$commit = (git rev-parse --verify HEAD).Trim()
+$run = Join-Path $workRoot ("policy-settings-" + [guid]::NewGuid().ToString("N"))
+$cases = @('PolicySettingsUnitTest#acceptsInclusiveBudgetAndWeightLimits',
+           'PolicySettingsUnitTest#rejectsBudgetsOutsideTheAllowedRange')
+./scripts/run-rentz-jvm-evidence.ps1 -RunRoot $run -SourceCommit $commit `
+    -Module 'rentz-lab-app/game-core' -Selector $cases
+./scripts/run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $run "evidence/result.json")
+```
+
+</details>
+
+Both JVM runs keep their original XML under `evidence/junit/`, the Maven log in `evidence/maven.log` and the receipt in `evidence/result.json`. Receipt verification checks the source, selectors, result counts and file digests.
+
+Record the selected cases and the original evidence location in the review. Use the [qualification collection](../rentz/verification/ATF_Qualification.md#colecții-și-populații) for the broader decision.
+
 ## JSON schema
 
 | Field | Meaning |
@@ -61,9 +118,9 @@ $matches[0] | ConvertTo-Json
 | `base` | Full SHA of the reviewed ancestor, shared by the register. |
 | `path`, `owner` | Exact repository-relative path and its owner. |
 | `reason`, `criterion`, `proof` | Why it changed, the behavior checked and where to find the original evidence. |
-| `sha256`, `expires` | Digest of the reviewed file bytes and last review date. |
+| `sha256`, `expires` | Digest of the reviewed file bytes and last valid review day. |
 | `allowDelete` | Explicit deletion permission for that path. |
 
 For shift-left changes, compare the expectations before and after the move. Keep device behavior such as gestures, rendering and process restore covered by the [Android acceptance guide](../rentz/adapters/ATF_Android.md).
 
-[Governance index](README.md) · [Chess register model](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+[Governance index](README.md)

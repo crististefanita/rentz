@@ -91,8 +91,6 @@ flowchart LR
 
 [Qualification and evidence recovery](../verification/ATF_Qualification.md#recovering-qualification) · [LangGraph evidence review pilot](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
-**Archived example.** For the 8 December 2026 run on commit `e36f6c3`, start from `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` in the external evidence store. Follow its references to the original results, including the attempts used for recovery.
-
 | Review question | Start with | Confirm against |
 | --- | --- | --- |
 | What ran, and on which source? | `source-identity.json` and `rag-intake.json` | `host-result.json` and the command log for that attempt. |
@@ -243,7 +241,7 @@ flowchart LR
 
 ## Selected delivery dossier
 
-The `release` directory retains the catalog, edition documents and digest manifests. Download the APK and checksum to `distribution/incoming/<version>`. Reports, XML, captures and attested inputs stay in the external run locations. [APK process](ATF_Release.md)
+Use the [release catalog](../../../release/README.md) to find the manifest and original reports published in Git. Download the APK and checksum to `distribution/incoming/<version>`. Keep the complete receipts, XML, logs and other attested files at their recorded run paths or in the portable dossier. [APK process](ATF_Release.md)
 
 ## Bootstrap and runtime qualification
 

@@ -8,7 +8,7 @@ Start with an identified APK and device lease. Choose the shortest journey that 
 
 ## Scope
 
-The native adapter uses the Rentz Lab engine, offline players and declared score profile. The native runner qualifies the signed Rentz Lab APK for its selected device and journeys.
+The native adapter uses the Rentz Lab engine, offline players and declared score profile. The native runner qualifies the test APK recorded in its receipt for the selected device and journeys. The signed distribution APK has a separate [installation smoke check](../delivery/ATF_Release.md#installed-signed-apk-smoke).
 
 ## Admission
 

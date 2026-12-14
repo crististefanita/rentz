@@ -45,7 +45,9 @@ flowchart LR
 
 ## Published evidence pair
 
-The catalog follows the same current and previous edition structure as Whist. Verify both portable dossiers before closing a publication. The release tag pins the qualified source of each edition.
+The [release catalog](../../../release/README.md) keeps the current and previous qualified editions. Use `qualification.catalogReports` to identify the files published in Git.
+
+Verify both portable dossiers before closing a publication. Each release tag pins its qualified source.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
