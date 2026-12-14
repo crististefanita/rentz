@@ -13,3 +13,6 @@
 *.p12
 *.jks
 *.keystore
+
+# Test report output
+/artifacts/runs/

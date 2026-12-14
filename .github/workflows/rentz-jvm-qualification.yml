@@ -37,6 +37,24 @@ jobs:
           QUALIFICATION_ROOT: C:\rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           .\scripts\run-rentz-jvm-evidence.ps1 -RunRoot $env:QUALIFICATION_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
+      - uses: actions/setup-node@v4
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        with:
+          node-version: '24'
+      - name: Retain the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        uses: crististefanita/atf_j0/.github/actions/report-artifacts@ffa420a92ad5d044d44020dee563414e7e66bc1c
+        with:
+          mode: retain
+          run-id: rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
+          run-root: C:/rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}-reports
+          path: artifacts/runs/rentz-jvm-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
       - name: Retain the native reports and execution receipt
         if: always()
         id: evidence
@@ -75,6 +93,24 @@ jobs:
           if ($env:REQUESTED_SOURCE -cne $env:GITHUB_SHA) { throw 'Dispatch from the requested commit.' }
           .\atf-tests\tools\test-rentz-android-quick-plan.ps1
           .\scripts\run-rentz-android-quick.ps1 -RunRoot $env:ANDROID_RUN_ROOT -SourceCommit $env:REQUESTED_SOURCE -BaseCommit ([string]$env:BASE_SOURCE)
+      - uses: actions/setup-node@v4
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        with:
+          node-version: '24'
+      - name: Retain the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        uses: crististefanita/atf_j0/.github/actions/report-artifacts@ffa420a92ad5d044d44020dee563414e7e66bc1c
+        with:
+          mode: retain
+          run-id: rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
+          run-root: C:/rentz-android-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload the report catalog
+        if: ${{ hashFiles('config/atf-report-artifacts.json') != '' && (inputs.source == '' || inputs.source == github.sha) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: rentz-android-${{ github.run_id }}-${{ github.run_attempt }}-reports
+          path: artifacts/runs/rentz-android-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
       - name: Retain the Android decision or component evidence
         if: always()
         id: evidence
