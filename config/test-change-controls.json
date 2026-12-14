@@ -185,12 +185,12 @@
     {
       "path": "atf-tests/tools/test-workspace-governance.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Prevent Quick output overrides from recreating retired directories at the project root.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "bb77f905e1adf9aad2249269c3894d4a89960bca7375bf133ebf6037343bcc49"
+      "sha256": "381c05ef24c13089c2c0b6a19e7873cad729ed7ffe5e95a94babd86352c87717"
     },
     {
       "path": "config/infrastructure-workspaces.json",
@@ -441,6 +441,46 @@
       "expires": "2027-01-31",
       "allowDelete": false,
       "sha256": "4d5f3aab37e14c3ff29d3de3c5651db4b530ea4bbef71f58eec8be2c63e0a490"
+    },
+    {
+      "path": "scripts/InfrastructureWorkspaces.psm1",
+      "owner": "Rentz release governance",
+      "reason": "Prevent Quick output overrides from recreating retired directories at the project root.",
+      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
+      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "d9e81b798fcc2ea7a552cde8fdfd05743f9245688b78f8a66258bdbc72247d4a"
+    },
+    {
+      "path": "scripts/review-rentz-quick-evidence.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Prevent Quick output overrides from recreating retired directories at the project root.",
+      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
+      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "3e86507f772c6e95c1d19f8cded06369562e59ab282382f9c41c18d147e0482d"
+    },
+    {
+      "path": "scripts/run-rentz-android-quick.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Prevent Quick output overrides from recreating retired directories at the project root.",
+      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
+      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "0983258a76467dc4b024554e1bf1ab125e9e20eeaa61544e6dadeeb7c463132c"
+    },
+    {
+      "path": "scripts/run-rentz-jvm-evidence.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Prevent Quick output overrides from recreating retired directories at the project root.",
+      "criterion": "Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths.",
+      "proof": "Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "e88ffdf54bb42d237be1862ec1dcd239bbdb7d469c6f94f27bb178f4c8602752"
     }
   ]
 }

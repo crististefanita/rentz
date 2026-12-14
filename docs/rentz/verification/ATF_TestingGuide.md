@@ -85,7 +85,7 @@ Verificatorul confruntă inventarul fișierelor, marcajele rulării din XML, num
 
 </details>
 
-Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
+Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru offline, transmite `-Offline` și folosește `-MavenRepository` pentru a indica un cache deja populat. Cache-ul și recipisa de review Quick trebuie să fie în afara directoarelor retrase de la rădăcină, `release/` și `rentz-reference/`. [Lansatorul de dovezi JVM](../../../scripts/run-rentz-jvm-evidence.ps1)
 
 <a id="quick-release-preflight"></a>
 
