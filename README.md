@@ -82,7 +82,7 @@ flowchart LR
 | [UI library](rentz-lab-app/ui-library/README.md) | Local Maven repository used by Gradle for product dependencies. |
 | [Android acceptance tooling](rentz-reference/README.md) | Device transport, UI checks and original evidence. |
 
-`config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `release` keeps the current edition catalog. [Configuration and traceability](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md)
+`config` declares rule profiles, test collections, and governance policies. `scripts` orchestrates isolated runs, while `artifacts` keeps the current edition catalog. [Configuration and traceability](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md)
 
 <a id="delivery-verification"></a>
 
@@ -137,8 +137,8 @@ flowchart LR
 
 - [Rentz documentation map](docs/README.md)
 - [Offline evaluation of AI players](docs/rentz/game/ATF_Learning.md)
-- [Rentz Lab 0.36.6 edition documentation](release/0.36.6/README.md)
-- [Edition catalog](release/README.md)
+- [Rentz Lab 0.36.6 edition documentation](artifacts/0.36.6/README.md)
+- [Edition catalog](artifacts/README.md)
 - [Active feedback](docs/feedback/README.md)
 
 ## First game
