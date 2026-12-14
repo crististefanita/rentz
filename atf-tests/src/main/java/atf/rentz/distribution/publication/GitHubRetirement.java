@@ -58,7 +58,7 @@ final class GitHubRetirement implements ReleaseRetirement.Remote {
     }
     static String readmeLink(String readme, String expected) throws IOException {
         try {
-            ReleaseCatalog.verifyActiveGuide(readme, "release/README.md", expected, "https://crististefanita.github.io/rentz/");
+            ReleaseCatalog.verifyActiveGuide(readme, "artifacts/README.md", expected, "https://crististefanita.github.io/rentz/");
         } catch (IOException invalid) {
             throw new IOException("RETIREMENT-README", invalid);
         }

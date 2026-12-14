@@ -282,8 +282,8 @@ class DocumentationControlsTest {
         Path project = Files.createDirectory(root.resolve("release-snapshot-scope"));
         Files.createDirectories(project.resolve("config"));
         Files.writeString(project.resolve("config/java-source-layout.json"), "{\"excludedTrees\":[]}\n");
-        Path snapshot = project.resolve("release/0.21.0/reports/README.md");
-        Path releaseGuide = project.resolve("release/README.md");
+        Path snapshot = project.resolve("artifacts/0.21.0/reports/README.md");
+        Path releaseGuide = project.resolve("artifacts/README.md");
         Path ownerGuide = project.resolve("docs/rentz/delivery/ATF_Release.md");
         Files.createDirectories(snapshot.getParent());
         Files.createDirectories(ownerGuide.getParent());

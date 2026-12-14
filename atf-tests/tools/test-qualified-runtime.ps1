@@ -617,7 +617,7 @@ Case 'Pushed README requires one clean game section for each distribution channe
     foreach ($repo in @('example/game', 'example/private-editions')) {
         $page = "https://github.com/$repo/releases/tag/v1.2.0"
         $asset = "https://github.com/$repo/releases/download/v1.2.0/RentzLab-1.2.0.apk"
-        $listedPage = 'release/README.md'
+        $listedPage = 'artifacts/README.md'
         $releaseLine = "- [Rentz Lab]($listedPage)`n"
         $browser = 'https://example.github.io/game/'
         foreach ($language in @(
@@ -636,7 +636,7 @@ Case 'Pushed README requires one clean game section for each distribution channe
                 $clean.Replace($asset, ($asset + '?redirect=1'))
                 $clean.Replace('.apk)', '_sanity.apk)')
                 $clean.Replace($releaseLine, '')
-                $clean.Replace($listedPage, 'release/old/README.md')
+                $clean.Replace($listedPage, 'artifacts/old/README.md')
                 $clean.Replace($releaseLine, '').Replace("($asset)`n", "($asset)`n$releaseLine")
                 $clean.Replace($browserLine, '')
                 $clean.Replace($browser, 'https://example.github.io/foreign/')
@@ -669,7 +669,7 @@ Case 'Public closeout requires both original Extent blobs and their catalog link
     $apk = 'b' * 64
     $version = '0.36.3'
     $repo = Join-Path $fixture 'published-catalog-reports'
-    $folder = Join-Path $repo "release/$version"
+    $folder = Join-Path $repo "artifacts/$version"
     $null = New-Item -ItemType Directory -Path "$folder/reports" -Force
     git -C $repo init -q
     Require ($LASTEXITCODE -eq 0) 'Could not create the catalog fixture repository'

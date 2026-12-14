@@ -119,7 +119,7 @@ class TestChangeGovernanceTest {
                 || path.equals("rentz-reference/tools/RentzUiOracle.psm1")
                 || path.equals("atf-tests/tools/test-ui-selectors.ps1")
                 || path.equals("atf-tests/tools/test-workspace-governance.ps1")
-                || path.equals("rentz-lab-app/app/build.gradle") || path.equals("release/index.json")
+                || path.equals("rentz-lab-app/app/build.gradle") || path.equals("artifacts/index.json") || path.equals("release/index.json")
                 || path.equals("rentz-lab-app/app/static-analysis.gradle") || path.equals("rentz-lab-app/app/android-analysis-pmd.xml")
                 || path.equals("rentz-lab-app/app/jvm-coverage.gradle")
                 || path.equals("atf-tests/src/main/java/atf/rentz/distribution/ReleaseCatalog.java")
@@ -140,6 +140,25 @@ class TestChangeGovernanceTest {
                 || path.equals("atf-tests/src/main/java/atf/rentz/OfflineArena.java")
                 || path.startsWith("atf-tests/src/main/java/atf/rentz/arena/")
                 || path.startsWith("atf-tests/src/main/java/atf/rentz/runtime/");
+    }
+
+    @Test void reviewRemainsValidThroughTheRecordedDay(@TempDir Path root) throws Exception {
+        String base = "a".repeat(40);
+        String path = "artifacts/index.json";
+        LocalDate expiry = LocalDate.of(2026, 12, 29);
+        Path index = root.resolve(path);
+        Files.createDirectories(index.getParent());
+        Files.writeString(index, "{\"currentVersion\":\"1.2.0\"}");
+        var policy = new ObjectMapper().createObjectNode().put("schemaVersion", 1).put("base", base);
+        policy.putArray("controls").addObject()
+                .put("path", path).put("owner", "release").put("reason", "review catalog move")
+                .put("criterion", "keep catalog bytes").put("proof", "original fixture")
+                .put("expires", expiry.toString()).put("sha256", sha(index));
+        var snapshot = new GitTestChanges.Snapshot(base, List.of(new GitTestChanges.Change("A", path)));
+
+        assertEquals(List.of(), validate(root, snapshot, policy, expiry));
+        assertEquals(List.of("incomplete or expired review: " + path),
+                validate(root, snapshot, policy, expiry.plusDays(1)));
     }
 
     @Test void releaseRagPolicyRunnerAndRetrieverAreProtectedByExactChangeControls() {
@@ -201,7 +220,7 @@ class TestChangeGovernanceTest {
         assertTrue(protectedPath("lib/atf-reporting-1.0.0-j24.jar"));
         assertTrue(protectedPath("atf-tests/src/main/java/atf/rentz/reporting/ComponentSuiteExtentReport.java"));
         assertTrue(protectedPath("rentz-lab-app/app/build.gradle"));
-        assertTrue(protectedPath("release/index.json"));
+        assertTrue(protectedPath("artifacts/index.json"));
     }
 
     private static String sha(Path file) throws Exception {

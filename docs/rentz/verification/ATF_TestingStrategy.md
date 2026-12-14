@@ -6,7 +6,7 @@
 
 Choose the smallest test boundary that exposes the changed behavior. Extend the proof when the requirement depends on a real runtime, renderer or installed artifact. Every result should name the case, the observation and the run that produced it.
 
-[Module × level matrix](ATF_TestMatrix.md) · [Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../release/README.md)
+[Module × level matrix](ATF_TestMatrix.md) · [Testing guide](ATF_TestingGuide.md) · [Executable test map](ATF_ExecutableTests.md) · [Collections and governance](ATF_Qualification.md) · [Android acceptance](../adapters/ATF_Android.md) · [Published edition and evidence](../../../artifacts/README.md)
 
 <a id="alegerea-nivelului"></a>
 ## Choosing a test level
@@ -377,7 +377,7 @@ Archive each published release by its own source tag and run. The current and pr
 | Offline regression | [ATF collections](ATF_Qualification.md#colecții-și-populații) select Maven and Android JVM checks. <br> **Evidence.** The [suite Extent report and execution receipt](ATF_Components.md#execuție) link the source manifest, XML inventory and verdict. |
 | Visible device behavior | [Android acceptance](../adapters/ATF_Android.md#livrabile-și-limite) identifies the APK and profile under test. <br> **Evidence.** Read the native Extent report, original captures and receipt for actions, outcomes and restoration. |
 | Manual device or browser check | Record the artifact digest or deployed revision, platform and profile, steps, expected and observed behavior, and original capture or log. Attach it to the scenario reviewed. Its verdict covers that observation. |
-| Published edition | The [release catalog](../../../release/README.md) links to the edition manifest. <br> **Evidence.** Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |
+| Published edition | The [release catalog](../../../artifacts/README.md) links to the edition manifest. <br> **Evidence.** Read the GitHub APK and checksum, then the original reports and receipts identified by the manifest. |
 
 A focused run proves the scenarios it selected. Manual evidence supports operator review. The APK release decision uses the source-bound receipts and original reports in the [release process](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 

@@ -17,7 +17,7 @@ import static atf.rentz.governance.source.GovernanceProject.locateProjectRoot;
 @DocumentationTarget("docs/rentz/verification/ATF_Qualification.md")
 @DocumentationTarget("docs/rentz/adapters/ATF_Android.md")
 @DocumentationTarget("docs/rentz/delivery/ATF_Release.md")
-@DocumentationTarget("release/README.md")
+@DocumentationTarget("artifacts/README.md")
 class DocumentationTargetGovernanceTest {
     @Test
     void declaredOwnerPagesPassTheSameChecksAsTheProjectInventory() throws Exception {

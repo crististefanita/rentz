@@ -43,12 +43,12 @@ flowchart LR
 
 Run this from the project root. The command displays the register’s active baseline and the review for one exact path.
 
-The validator checks expiry on every declaration in the active register. Review the [baseline renewal criterion](../feedback/ATF_Test_Governance.md#renew-test-change-baseline) before the next deadline.
+The validator checks the expiry of every active declaration. Before the earliest expiry, review the new ancestor and keep controls for the protected differences it leaves open.
 
 ```powershell
 $register = Get-Content -LiteralPath 'config/test-change-controls.json' -Raw | ConvertFrom-Json
 $register.base
-$path = 'rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java'
+$path = 'artifacts/index.json'
 $matches = @($register.controls | Where-Object path -CEQ $path)
 if ($matches.Count -ne 1) { throw 'Expected one control for the exact path.' }
 $matches[0] | ConvertTo-Json

@@ -502,7 +502,7 @@ Start with the [register, exact selectors and focused evidence commands](../../g
 
 1. Pin an existing base commit that is an ancestor of HEAD. Use the commit identity for the review.
 2. Read committed, staged and unstaged differences and new files, including ignored tests.
-3. For each protected path, retain the reason, independent criterion, owner, evidence, expiry and hash of the reviewed bytes. After publication, replace the staging control for `release/index.json` with the published catalog rationale, criterion, download receipt and tag/evidence retention. Recompute the exact hash. Deletion requires explicit permission in the control.
+3. For each protected path, retain the reason, independent criterion, owner, evidence, expiry and hash of the reviewed bytes. After publication, replace the staging control for `artifacts/index.json` with the published catalog rationale, criterion, download receipt and tag/evidence retention. Recompute the exact hash. Deletion requires explicit permission in the control.
 4. Reproduce the target defect before repair. Record compilation and infrastructure errors separately.
 5. Qualify the frozen source. A concurrent change or a change after review invalidates the result and requires reconciliation.
 

@@ -4,6 +4,12 @@
 
 The catalog keeps two qualified editions. Each edition includes its manifest and both original Extent reports in Git. GitHub Releases serves the signed APK and checksum.
 
+## Automated test runs
+
+The [JVM qualification workflow](../.github/workflows/rentz-jvm-qualification.yml) retains test results under `artifacts/runs/` in its workspace. Use the uploaded archives to read the XML, logs and receipts for a run.
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).
+
 ## Latest qualified edition
 
 [Rentz Lab 0.36.6](0.36.6/README.md) is the published edition. Its version, APK and evidence are tied to the source attested by the tag.

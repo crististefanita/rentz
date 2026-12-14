@@ -174,9 +174,9 @@ try {
     if ((Get-AtfReleaseSourceCommit -SourceRoot $project -ProjectRoot $project) -cne $SourceCommit) {
         throw 'The registered release worktree differs from the requested source.'
     }
-    $catalog = Get-Content -LiteralPath (Join-Path $project 'release/index.json') -Raw | ConvertFrom-Json
+    $catalog = Get-Content -LiteralPath (Join-Path $project 'artifacts/index.json') -Raw | ConvertFrom-Json
     if ($catalog.candidate.version -cne $Version -or $catalog.candidate.versionCode -le 0 -or $catalog.currentVersion -ceq $Version) {
-        throw 'The requested version must be the staged candidate in release/index.json.'
+        throw 'The requested version must be the staged candidate in artifacts/index.json.'
     }
 
     if ($ResumeNativeFrom) {

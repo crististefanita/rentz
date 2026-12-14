@@ -18,7 +18,7 @@ The hosted caller gate verifies the dispatch, commit format and version before a
 | Both branches declare the linked execution ZIP for that edition. | Catalog digest, the clean-clone ZIP verdict and the publication closeout receipt. |
 | The advisory pilot reviews the original signed dossier from the private run. | Review receipt linking the installation report, signature proof and original XML. |
 
-The [published Android dossier](../../release/README.md) holds the latest signed APK and originals from manual qualification.
+The [published Android dossier](../../artifacts/README.md) holds the latest signed APK and originals from manual qualification.
 
 <a id="calificarea-permisiunilor-pe-canalul-github"></a>
 

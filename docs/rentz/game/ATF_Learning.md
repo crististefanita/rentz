@@ -330,7 +330,7 @@ The reported bound is one-sided at 97.5% for each family. Promotion requires a s
 
 The signed APK binds the test to the shipped `MATCH_WIN_PROVEN` and `PUBLIC_VOID_AWARE` settings, with eight worlds and 65,536 transitions. The archived Android API 28 smoke receipt identifies the same APK by SHA-256. A changed engine or policy requires its own admission.
 
-[Original arena and sampler evidence](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [Published APK](../../../release/README.md)
+[Original arena and sampler evidence](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [Published APK](../../../artifacts/README.md)
 
 <details>
 <summary><strong>Contents and reuse</strong></summary>
