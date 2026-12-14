@@ -1,0 +1,34 @@
+{
+  "project": "atf_j5",
+  "edition": "main_RO",
+  "sourceBase": "864ac4d0feab8160c03d970fb89eb2b14f783dc4",
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "jar": "lib/atf-reporting-1.0.0-j34.jar",
+    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+    "pom": "lib/atf-reporting-1.0.0-j34.pom",
+    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+  },
+  "checks": {
+    "scope": "native Maven tests and packaged-JAR probe",
+    "selector": "AtfReportingLibraryTest",
+    "nativeTests": [
+      {
+        "class": "atf.rentz.distribution.AtfReportingLibraryTest",
+        "cases": [
+          "rootMavenVersionSelectsAndHashesItsMatchingJar(String)[1]",
+          "rootMavenVersionSelectsAndHashesItsMatchingJar(String)[2]",
+          "missingOrAmbiguousVersionAndExternalEntitiesFailClosed"
+        ],
+        "sha256": "ff6fb0e59e403a78c51bb15cd10340b7fc1b3e8c09f8adac7e993ac4506df949"
+      }
+    ],
+    "packagedJarProbe": {
+      "codeSourceVerified": true,
+      "plainComparisonPreserved": true,
+      "basicCredentialMasked": true
+    },
+    "runId": "c947cb53-8ec2-4b99-8063-90e2678acf18",
+    "mavenLogSha256": "a663426c93c6ed0c411eb183c726c54e4240cc6a3b77723c3f9dff74721438eb"
+  }
+}
