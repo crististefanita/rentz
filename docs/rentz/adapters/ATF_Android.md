@@ -39,7 +39,7 @@ flowchart LR
 
 The product update gate has a separate contract with a qualified predecessor, the same certificate and empty session data. [Delivery flow](../delivery/ATF_Release.md)
 
-The [isolated build](../../../scripts/build-rentz-android.ps1) runs outside the source tree with the SDK and dependencies prepared. The full Gradle entry includes `:game-core:test`, `:app:testDebugUnitTest` and `:app:assembleDebug`. The `algorithm-build` entry runs without an SDK.
+The [isolated build](../../../release-tools/scripts/build-rentz-android.ps1) runs outside the source tree with the SDK and dependencies prepared. The full Gradle entry includes `:game-core:test`, `:app:testDebugUnitTest` and `:app:assembleDebug`. The `algorithm-build` entry runs without an SDK.
 
 ## Action and verification
 

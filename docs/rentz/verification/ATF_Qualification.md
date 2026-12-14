@@ -186,12 +186,12 @@ flowchart LR
 Use the tested SHA and base from the Gradle receipt. Set `$maven` and `$gradle` to the extracted original artifacts and `$reviewRun` to a fresh directory in the registered data root.
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:quick-engine-review' -SourceCommit $sha -BaseCommit $base -QuickMavenEvidence $maven -QuickAndroidEvidence $gradle -RunRoot $reviewRun
 ```
 
 </details>
 
-[RAG launcher](../../../scripts/run-release-rag.ps1) · [Evidence reconciliation](../../../scripts/review-rentz-quick-evidence.ps1)
+[RAG launcher](../../../release-tools/scripts/run-release-rag.ps1) · [Evidence reconciliation](../../../scripts/review-rentz-quick-evidence.ps1)
 
 <a id="reproducerea-sursei-atestate"></a>
 
@@ -225,7 +225,7 @@ Keep the clean checkout and `regression` run that produced the original evidence
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection infrastructure -SourceRoot $candidate -RunRoot $documentationRun
-.\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
+.\release-tools\scripts\run-release-rag.ps1 -Question "editorial reconciliation" -ComponentRun $originalRegression -DocumentationRun $documentationRun -RunRoot $reviewRun
 ```
 
 </details>
@@ -384,7 +384,7 @@ XML and receipts describe all executed cases. The narrative HTML presents an exp
 
 For an APK stopped before device operations, follow [native acceptance resume](../delivery/ATF_Release.md#resume-native-acceptance).
 
-Start with `result.json` in the component run directory. The [RAG launcher](../../../scripts/run-release-rag.ps1) evaluates completed regression receipts. For a partial execution, preserve the originals before retrying.
+Start with `result.json` in the component run directory. The [RAG launcher](../../../release-tools/scripts/run-release-rag.ps1) evaluates completed regression receipts. For a partial execution, preserve the originals before retrying.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%

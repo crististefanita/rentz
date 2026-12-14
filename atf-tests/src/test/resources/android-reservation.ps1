@@ -182,9 +182,10 @@ Case 'preflight-refuses-lost-ownership' {
 Case 'release-preflight-blocks-before-regression' {
  $source = Join-Path $Output 'release-preflight-source'
  $scripts = Join-Path $source 'scripts'
+ $releaseScripts = Join-Path $source 'release-tools/scripts'
  $release = Join-Path $source 'artifacts'
- $null = New-Item -ItemType Directory -Path $scripts,$release
- Copy-Item -LiteralPath "$Project/scripts/run-rentz-apk-qualification.ps1" -Destination $scripts
+ $null = New-Item -ItemType Directory -Path $scripts,$release,$releaseScripts
+ Copy-Item -LiteralPath "$Project/release-tools/scripts/run-rentz-apk-qualification.ps1" -Destination $releaseScripts
  $expectedCommit = 'a' * 40
  $version = '0.1.1'
  @{currentVersion='0.1.0';candidate=@{version=$version;versionCode=2}} |
@@ -195,7 +196,7 @@ Case 'release-preflight-blocks-before-regression' {
   "function Get-AtfReleaseSourceCommit { param(" + '$SourceRoot, $ProjectRoot' + ") '$expectedCommit' }"
  )
  $workspacePort | Set-Content -LiteralPath "$scripts/InfrastructureWorkspaces.psm1"
- '# Export occurs only after regression.' | Set-Content -LiteralPath "$scripts/RentzExecutionArchive.psm1"
+ '# Export occurs only after regression.' | Set-Content -LiteralPath "$releaseScripts/RentzExecutionArchive.psm1"
  $preflightPort = @(
   'function Invoke-RentzAndroidPreflight {'
   ' param([string]$RunRoot)'
@@ -210,7 +211,7 @@ Case 'release-preflight-blocks-before-regression' {
  $run = Join-Path $Output 'release-preflight-run'
  $failure = ''
  try {
-  & "$scripts/run-rentz-apk-qualification.ps1" -SourceCommit $expectedCommit -Version $version -RunRoot $run
+  & "$releaseScripts/run-rentz-apk-qualification.ps1" -SourceCommit $expectedCommit -Version $version -RunRoot $run
  } catch { $failure = $_.Exception.Message }
  Check ($failure -ceq 'offline route fixture') 'The release entry point did not retain the preflight failure'
  $receipt = Get-Content -Raw -LiteralPath "$run/evidence/result.json" | ConvertFrom-Json
@@ -227,9 +228,10 @@ Case 'release-preflight-blocks-before-regression' {
 function New-NativeResumeFixture([string]$Name) {
  $source = Join-Path $Output "$Name-source"
  $scripts = Join-Path $source 'scripts'
+ $releaseScripts = Join-Path $source 'release-tools/scripts'
  $tool = Join-Path $source 'atf-tests/tools'
- $null = New-Item -ItemType Directory -Path $scripts,$tool,(Join-Path $source 'artifacts')
- Copy-Item -LiteralPath "$Project/scripts/run-rentz-apk-qualification.ps1" -Destination $scripts
+ $null = New-Item -ItemType Directory -Path $scripts,$releaseScripts,$tool,(Join-Path $source 'artifacts')
+ Copy-Item -LiteralPath "$Project/release-tools/scripts/run-rentz-apk-qualification.ps1" -Destination $releaseScripts
  $commit = 'b' * 40
  $version = '0.1.1'
  @{currentVersion='0.1.0';candidate=@{version=$version;versionCode=2}} |
@@ -239,7 +241,7 @@ function New-NativeResumeFixture([string]$Name) {
   'function Assert-AtfPhysicalPath { param($Path) }'
   "function Get-AtfReleaseSourceCommit { param(" + '$SourceRoot, $ProjectRoot' + ") '$commit' }"
  ) | Set-Content -LiteralPath "$scripts/InfrastructureWorkspaces.psm1"
- '# Export occurs only after signing.' | Set-Content -LiteralPath "$scripts/RentzExecutionArchive.psm1"
+ '# Export occurs only after signing.' | Set-Content -LiteralPath "$releaseScripts/RentzExecutionArchive.psm1"
  @'
 function Invoke-RentzAndroidPreflight {
  param($RunRoot)
@@ -284,7 +286,7 @@ $apk = Join-Path $RunRoot 'rentz-lab-ui-sanity.apk'
  apkSha256=(Get-FileHash -LiteralPath $apk).Hash
 } | ConvertTo-Json | Set-Content -LiteralPath "$RunRoot/ui-sanity-build-qualification.json"
 'original UI build log' | Set-Content -LiteralPath "$RunRoot/build.log"
-'@ | Set-Content -LiteralPath "$scripts/build-rentz-android.ps1"
+'@ | Set-Content -LiteralPath "$releaseScripts/build-rentz-android.ps1"
  @'
 param($BuildQualification,$ComponentRun,[switch]$ConsecutiveSubgames,[switch]$CompactConsecutive,$RunRoot)
 if ((Split-Path -Leaf (Split-Path -Parent $RunRoot)) -ceq 'interrupted') { throw 'Interrupted before device operations.' }
@@ -299,7 +301,7 @@ $null = New-Item -ItemType Directory -Path $RunRoot
  $prior = Join-Path $base 'interrupted'
  $run = Join-Path $base 'resumed'
  $null = New-Item -ItemType Directory -Path $base
- $launcher = Join-Path $scripts 'run-rentz-apk-qualification.ps1'
+ $launcher = Join-Path $releaseScripts 'run-rentz-apk-qualification.ps1'
  try { & $launcher -RunRoot $prior -SourceCommit $commit -Version $version }
  catch { Check ($_.Exception.Message -ceq 'Interrupted before device operations.') $_.Exception.Message }
  $receipt = Get-Content -Raw -LiteralPath "$prior/evidence/result.json" | ConvertFrom-Json

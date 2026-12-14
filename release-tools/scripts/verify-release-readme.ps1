@@ -8,8 +8,8 @@ param(
     [string]$ApkQualification = ''
 )
 $ErrorActionPreference = 'Stop'
-$project = Split-Path -Parent $PSScriptRoot
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'RentzExecutionArchive.psm1')
 foreach($path in @($RagReport, $PublicationEvidence, $RunRoot)){
     Assert-AtfArtifactPath -Path $path -ProjectRoot $project

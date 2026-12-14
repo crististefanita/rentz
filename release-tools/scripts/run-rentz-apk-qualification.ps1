@@ -7,8 +7,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$project = Split-Path -Parent $PSScriptRoot
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'RentzExecutionArchive.psm1') -Force
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 Assert-AtfArtifactPath -Path $RunRoot -ProjectRoot $project
@@ -188,13 +188,13 @@ try {
     }
 
     Start-QualificationStage 'android-preflight'
-    Import-Module (Join-Path $PSScriptRoot 'RentzAndroidPreflight.psm1') -Force
+    Import-Module (Join-Path $PSScriptRoot '../../scripts/RentzAndroidPreflight.psm1') -Force
     Invoke-RentzAndroidPreflight -RunRoot (Join-Path $RunRoot 'android-preflight') | Out-Null
     foreach ($path in $preflightEvidence) { Save-Original $path }
 
     if (!$ResumeNativeFrom) {
         Start-QualificationStage 'regression'
-        & (Join-Path $PSScriptRoot 'run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
+        & (Join-Path $PSScriptRoot '../../scripts/run-rentz-components.ps1') -Collection regression -SourceRoot $project -RunRoot $regression | Out-Null
         $component = Save-QualifiedRegression
 
         Start-QualificationStage 'ui-build'

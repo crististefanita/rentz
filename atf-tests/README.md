@@ -109,7 +109,7 @@ Retain the failing result before cleanup and rerun the same criteria after repai
 
 ## Local Android acceptance
 
-The [isolated build](../scripts/build-rentz-android.ps1) requires a passing component run, verifies the engine source, runs the Gradle tests and records the APK identity. The [shared UI sanity check](tools/run-shared-ui-sanity.ps1) requires this isolated APK qualification. The [prototype launcher](tools/run-android-sanity.ps1) rejects the new UI contract before issuing device commands.
+The [isolated build](../release-tools/scripts/build-rentz-android.ps1) requires a passing component run, verifies the engine source, runs the Gradle tests and records the APK identity. The [shared UI sanity check](tools/run-shared-ui-sanity.ps1) requires this isolated APK qualification. The [prototype launcher](tools/run-android-sanity.ps1) rejects the new UI contract before issuing device commands.
 
 | Mechanism | Contract |
 |---|---|

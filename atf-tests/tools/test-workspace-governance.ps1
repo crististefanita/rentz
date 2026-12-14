@@ -202,9 +202,10 @@ Case 'Existing signing identity moves within the canonical checkout without chan
     $legacy=Join-Path $c.project '.atf-signing'
     $destination=Join-Path $c.project 'release-tools/.atf-signing'
     $null=New-Item -ItemType Directory -Force -Path $scripts,$legacy,(Split-Path -Parent $destination)
-    foreach($name in 'Initialize-RentzSigning.ps1','InfrastructureWorkspaces.psm1'){
-        Copy-Item -LiteralPath (Join-Path $project "scripts/$name") -Destination $scripts
-    }
+    $releaseScripts=Join-Path $c.project 'release-tools/scripts'
+    $null=New-Item -ItemType Directory -Path $releaseScripts
+    Copy-Item -LiteralPath (Join-Path $project 'release-tools/scripts/Initialize-RentzSigning.ps1') -Destination $releaseScripts
+    Copy-Item -LiteralPath (Join-Path $project 'scripts/InfrastructureWorkspaces.psm1') -Destination $scripts
     @('/.atf-signing/','/release-tools/.atf-signing/')|Set-Content -LiteralPath (Join-Path $c.project '.gitignore')
     git -C $c.project init --quiet
     Require ($LASTEXITCODE-eq0) 'Could not initialize the signing checkout fixture'
@@ -215,7 +216,7 @@ Case 'Existing signing identity moves within the canonical checkout without chan
         ConvertTo-Json|Set-Content -LiteralPath (Join-Path $legacy $files[2])
     $before=@($files|ForEach-Object{(Get-FileHash -LiteralPath (Join-Path $legacy $_)).Hash})
     $access=(Get-Acl -LiteralPath $legacy).Sddl
-    $initialize=Join-Path $scripts 'Initialize-RentzSigning.ps1'
+    $initialize=Join-Path $releaseScripts 'Initialize-RentzSigning.ps1'
     $null=New-Item -ItemType Directory -Path $destination
     $refused=$false
     try{& $initialize -MigrateExisting|Out-Null}catch{$refused=$_.Exception.Message-match'Both signing locations exist'}

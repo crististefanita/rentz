@@ -1,6 +1,6 @@
 param([string]$Project,[string]$Output)
 $ErrorActionPreference='Stop'
-$ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $Project 'scripts/verify-release-readme.ps1'),[ref]$null,[ref]$null)
+$ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $Project 'release-tools/scripts/verify-release-readme.ps1'),[ref]$null,[ref]$null)
 $function=$ast.FindAll({param($node) $node-is[Management.Automation.Language.FunctionDefinitionAst]-and$node.Name-ceq'Confirm-RetirementChannel'},$true)
 if($function.Count-ne1){throw 'Exactly one source-owned eligibility policy required.'}
 . ([scriptblock]::Create($function[0].Extent.Text))

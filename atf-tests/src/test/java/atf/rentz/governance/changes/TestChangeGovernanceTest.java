@@ -89,6 +89,8 @@ class TestChangeGovernanceTest {
                 || path.equals("atf-ui-browser/tests/rentz-web-flow.mjs")
                 || path.equals("scripts/TestSourceInventory.psm1") || path.equals("scripts/RuntimeQualification.psm1")
                 || path.equals("config/infrastructure-workspaces.json")
+                || path.startsWith("release-tools/scripts/")
+                || path.equals("atf-tests/src/main/java/atf/rentz/distribution/ReleasePaths.java")
                 || path.equals("config/release-rag-corpus.json") || path.equals("scripts/run-release-rag.ps1")
                 || path.equals("scripts/verify-release-readme.ps1")
                 || path.equals("scripts/InfrastructureWorkspaces.psm1") || path.equals("scripts/BuildRetention.psm1")
@@ -204,6 +206,8 @@ class TestChangeGovernanceTest {
     @Test void releaseArtifactsReportingAndWorkspaceBoundariesAreProtected() {
         assertTrue(protectedPath("scripts/InfrastructureWorkspaces.psm1"));
         assertTrue(protectedPath("scripts/build-rentz-android.ps1"));
+        assertTrue(protectedPath("release-tools/scripts/build-rentz-android.ps1"));
+        assertTrue(protectedPath("release-tools/scripts/RentzExecutionArchive.psm1"));
         assertTrue(protectedPath("scripts/RentzExecutionArchive.psm1"));
         assertTrue(protectedPath("scripts/Test-RentzExecutionArchive.ps1"));
         assertTrue(protectedPath("scripts/run-rentz-engine-evidence.ps1"));

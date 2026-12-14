@@ -91,7 +91,7 @@ function FailedRagContext([string]$Name){
 }
 function Launch-FailedRag($c){
     $failed=$false
-    try{& (Join-Path $project 'scripts/run-release-rag.ps1') -Question 'APK build release' -ComponentRun $c.component -RunRoot $c.run -Java $c.spy *> "$($c.root)/launcher.log"}
+    try{& (Join-Path $project 'release-tools/scripts/run-release-rag.ps1') -Question 'APK build release' -ComponentRun $c.component -RunRoot $c.run -Java $c.spy *> "$($c.root)/launcher.log"}
     catch{$failed=$true;$_.Exception.Message|Add-Content "$($c.root)/launcher.log"}
     [pscustomobject]@{failed=$failed;invoked=(Test-Path -LiteralPath "$($c.root)/invoked.txt")}
 }
@@ -518,7 +518,7 @@ Case 'Direct Release build rejects missing native evidence before staging' {
     $component=Join-Path $fixture 'component-not-read-before-preflight'
     $rejected=$false
     try {
-        & (Join-Path $project 'scripts/build-rentz-android.ps1') -Configuration Release -ComponentRun $component -RunRoot $output | Out-Null
+        & (Join-Path $project 'release-tools/scripts/build-rentz-android.ps1') -Configuration Release -ComponentRun $component -RunRoot $output | Out-Null
     } catch {
         $rejected=$_.Exception.Message -ceq 'Release requires UiBuildRun and NativeUiRun for the RAG prebuild gate.'
     }
@@ -526,7 +526,7 @@ Case 'Direct Release build rejects missing native evidence before staging' {
 }
 Case 'Restricted publication requires authorized bytes and explicit access' {
     $tokens=$null;$errors=$null
-    $scriptPath=Join-Path $project 'scripts/verify-release-readme.ps1'
+    $scriptPath=Join-Path $project 'release-tools/scripts/verify-release-readme.ps1'
     $ast=[Management.Automation.Language.Parser]::ParseFile($scriptPath,[ref]$tokens,[ref]$errors)
     Require (-not$errors) 'README verifier does not parse'
     $definition=$ast.Find({param($node) $node-is[Management.Automation.Language.FunctionDefinitionAst]-and$node.Name-ceq'Confirm-RestrictedApk'},$true)
@@ -560,7 +560,7 @@ Case 'Restricted publication requires authorized bytes and explicit access' {
 $githubRestrictedCase = 'GitHub edition requires a private repository, exact tag and verified checksum'
 Case $githubRestrictedCase {
     $tokens=$null;$errors=$null
-    $scriptPath=Join-Path $project 'scripts/verify-release-readme.ps1'
+    $scriptPath=Join-Path $project 'release-tools/scripts/verify-release-readme.ps1'
     $ast=[Management.Automation.Language.Parser]::ParseFile($scriptPath,[ref]$tokens,[ref]$errors)
     Require (-not$errors) 'README verifier does not parse'
     $definition=$ast.Find({param($node) $node-is[Management.Automation.Language.FunctionDefinitionAst]-and$node.Name-ceq'Confirm-RestrictedApk'},$true)
@@ -603,7 +603,7 @@ Case $githubRestrictedCase {
     }
 }
 Case 'Pushed README requires one clean game section for each distribution channel' {
-    $scriptPath = Join-Path $project 'scripts/verify-release-readme.ps1'
+    $scriptPath = Join-Path $project 'release-tools/scripts/verify-release-readme.ps1'
     $tokens = $null
     $errors = $null
     $ast = [Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)
@@ -652,7 +652,7 @@ Case 'Pushed README requires one clean game section for each distribution channe
     }
 }
 Case 'Public closeout requires both original Extent blobs and their catalog links' {
-    $scriptPath = Join-Path $project 'scripts/verify-release-readme.ps1'
+    $scriptPath = Join-Path $project 'release-tools/scripts/verify-release-readme.ps1'
     $tokens = $null
     $errors = $null
     $ast = [Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)
@@ -735,7 +735,7 @@ Case 'Public closeout requires both original Extent blobs and their catalog link
     Require-CatalogRejection (Save-CatalogFixture 'Replace same-length Android HTML') 'The nativeExtent HTML differs from the qualified Extent on main_RO.'
 }
 Case 'Retirement reopens both qualified Extent files and rejects missing or foreign evidence' {
-    $scriptPath = Join-Path $project 'scripts/verify-release-readme.ps1'
+    $scriptPath = Join-Path $project 'release-tools/scripts/verify-release-readme.ps1'
     $tokens = $null
     $errors = $null
     $ast = [Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)

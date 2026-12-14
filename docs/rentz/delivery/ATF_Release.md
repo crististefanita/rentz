@@ -89,7 +89,7 @@ flowchart LR
 
 </details>
 
-[Qualification evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Android builder](../../../scripts/build-rentz-android.ps1)
+[Qualification evaluator](../../../atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java) · [Android builder](../../../release-tools/scripts/build-rentz-android.ps1)
 
 Signed packaging compares the effective task inputs with the original executions. App XML comes from Android JVM regression, and game-core XML comes from UI sanity. A task runs again when its inputs differ or its original evidence is unavailable. [Gradle admission and LangGraph pilot](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
@@ -107,9 +107,9 @@ Run from the project root in PowerShell 7 with JDK 21, Maven, the Android SDK an
 
 ```powershell
 .\scripts\run-rentz-components.ps1 -Collection regression -SourceRoot $registeredWorktree
-.\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
+.\release-tools\scripts\build-rentz-android.ps1 -UiSanityOnly -ComponentRun $passedRegression -RunRoot $isolatedBuild
 .\atf-tests\tools\run-shared-ui-sanity.ps1 -BuildQualification (Join-Path $isolatedBuild 'ui-sanity-build-qualification.json') -ComponentRun $passedRegression -ConsecutiveSubgames -CompactConsecutive -RunRoot $nativeRun
-.\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:native-ui Rentz' -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $prebuildRag
 ```
 
 </details>
@@ -120,8 +120,8 @@ After `readyForProductBuild=true`, use the provisioned signing identity to build
 <summary><strong>Build and qualify the signed APK</strong></summary>
 
 ```powershell
-.\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
-.\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
+.\release-tools\scripts\build-rentz-android.ps1 -Configuration Release -ComponentRun $passedRegression -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $productBuild
+.\release-tools\scripts\run-release-rag.ps1 -Question 'gate:release-build Rentz APK' -ComponentRun $passedRegression -BuildRun $productBuild -UiBuildRun $isolatedBuild -NativeUiRun $nativeRun -RunRoot $finalRag
 ```
 
 </details>
@@ -234,7 +234,7 @@ For a local run, use PowerShell in the same registered candidate worktree. Set `
 <summary><strong>Run APK qualification locally</strong></summary>
 
 ```powershell
-.\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
+.\release-tools\scripts\run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version -RunRoot $run
 ```
 
 </details>
@@ -277,7 +277,7 @@ flowchart LR
 <summary><strong>Command — Resume qualification with a fresh run directory</strong></summary>
 
 ```powershell
-./scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
+./release-tools/scripts/run-rentz-apk-qualification.ps1 -SourceCommit $sha -Version $version `
     -ResumeNativeFrom $interruptedRun -RunRoot $freshRun
 ```
 
@@ -368,7 +368,7 @@ flowchart LR
 <summary><strong>Qualify retirement of superseded editions</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'retire public editions' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'retire public editions' `
   -ComponentRun $currentComponents -RunRoot $attempt -RetireSupersededReleases `
   -OriginalQualification $originalRag -ReadmeVerification $verifiedReadme `
   -PublicationEvidence $originalDownloads `
@@ -422,7 +422,7 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 | Export | `evidence/RentzLab-<version>-execution.zip` retains the passing Maven and Android JVM XML, the four build and test logs, and the original component and Gradle receipts. |
 | Record | Copy the verified ZIP into the edition directory at the path in `executionArchive.path`. Use that path in `qualification.catalogReports.executionArchive`, link it from the report index, and record its size and SHA-256 in `integrity.files` and `qualification.evidence.executionArchive`. The `evidence` entry uses the path to the original under the dossier evidence root. |
 | Verify | Run the catalog verifier with the edition manifest. It opens the ZIP in place, reconciles each member with its inventory, and compares the passing XML totals with the edition. |
-| Close | Pass the original `evidence/result.json` as `-ApkQualification` to the [README verifier](../../../scripts/verify-release-readme.ps1). It checks the ZIP against the receipt and both pushed catalog copies. A retained edition with an execution ZIP keeps it alongside its Extent reports. |
+| Close | Pass the original `evidence/result.json` as `-ApkQualification` to the [README verifier](../../../release-tools/scripts/verify-release-readme.ps1). It checks the ZIP against the receipt and both pushed catalog copies. A retained edition with an execution ZIP keeps it alongside its Extent reports. |
 
 <details>
 <summary><strong>Verify the execution ZIP from a clean clone</strong></summary>
@@ -430,7 +430,7 @@ The [source reproduction policy](../verification/ATF_Qualification.md#reproducer
 Set `$manifest` to the catalog manifest of an edition that declares an execution ZIP.
 
 ```powershell
-pwsh -File scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
+pwsh -File release-tools/scripts/Test-RentzExecutionArchive.ps1 -ReleaseManifest $manifest
 ```
 
 </details>
@@ -475,8 +475,8 @@ Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest 
 <summary><strong>Build and verify the portable dossier</strong></summary>
 
 ~~~powershell
-.\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
-.\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
+.\release-tools\scripts\Test-RentzReleaseDossier.ps1 -Dossier $dossier -ManifestSha256 $trustedHash -ReleaseManifest $manifest -EvidenceRoot $originals -Apk $apk
+.\release-tools\scripts\Test-RentzReleaseDossier.ps1 -Verify -Dossier $dossier -ManifestSha256 $trustedHash
 ~~~
 
 </details>
@@ -487,13 +487,13 @@ Set `$manifest` to the published manifest, `$trustedHash` to its trusted digest 
 | `INCOMPLETE` · exit 2 | APK and present originals match. The `missing` array lists absent originals by manifest key. |
 | Terminating error | An integrity check failed or a required input is invalid. |
 
-Collection writes `result.json`. `-Verify` recomputes and prints the current status from disk. To include a recovered original, collect into a new dossier and pass its manifest key and file path in `-Recovered`. [Dossier tool](../../../scripts/Test-RentzReleaseDossier.ps1)
+Collection writes `result.json`. `-Verify` recomputes and prints the current status from disk. To include a recovered original, collect into a new dossier and pass its manifest key and file path in `-Recovered`. [Dossier tool](../../../release-tools/scripts/Test-RentzReleaseDossier.ps1)
 
 <a id="installed-signed-apk-smoke"></a>
 
 ### Installed signed APK smoke
 
-Run [the signed APK smoke](../../../scripts/run-rentz-signed-smoke.ps1) with `-BuildQualification` from the production build and a fresh `-RunRoot`. Use the live API 28 test emulator under the shared reservation. The Rentz production package and its retained package record must be absent before installation.
+Run [the signed APK smoke](../../../release-tools/scripts/run-rentz-signed-smoke.ps1) with `-BuildQualification` from the production build and a fresh `-RunRoot`. Use the live API 28 test emulator under the shared reservation. The Rentz production package and its retained package record must be absent before installation.
 
 ~~~mermaid
 flowchart LR
@@ -589,7 +589,7 @@ flowchart LR
 
 </details>
 
-`-ResumePublicPublication` publishes in the public source repository. Use `-Restricted` verification for evidence from an explicitly declared private channel. [RAG launcher](../../../scripts/run-release-rag.ps1) · [README verification](../../../scripts/verify-release-readme.ps1)
+`-ResumePublicPublication` publishes in the public source repository. Use `-Restricted` verification for evidence from an explicitly declared private channel. [RAG launcher](../../../release-tools/scripts/run-release-rag.ps1) · [README verification](../../../release-tools/scripts/verify-release-readme.ps1)
 
 For direct eligibility verification, supply the original files with `-ComponentExtent` and `-NativeExtent`. Access checks run separately from offline regression.
 
@@ -605,7 +605,7 @@ From the qualified checkout, use Git credentials for the tag and the [GitHub Rel
 <summary><strong>Resume publication using the original journal</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'GitHub publication' `
   -ComponentRun $components -BuildRun $build -NativeUiRun $native -UiBuildRun $uiBuild `
   -ResumePublicPublication -PublicationJournal $journal -PublicationChecksum $checksum -RunRoot $attempt
 ```
@@ -714,7 +714,7 @@ Use an empty private test repository with no releases and three distinct GitHub 
 <summary><strong>Qualify permissions in the test repository</strong></summary>
 
 ```powershell
-.\scripts\run-release-rag.ps1 -Question 'channel permissions' `
+.\release-tools\scripts\run-release-rag.ps1 -Question 'channel permissions' `
   -ComponentRun $components -RunRoot $attempt -PromotionTestRepository $testRepository
 ```
 

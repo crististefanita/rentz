@@ -3,6 +3,7 @@ package atf.rentz.distribution.evidence;
 import atf.rentz.distribution.AtfReportingLibrary;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
+import atf.rentz.distribution.ReleasePaths;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -45,7 +46,7 @@ public final class NativeUiEvidence {
                     || componentRun == null || !Path.of(build.path("componentRun").asText()).toRealPath().equals(componentRun.toRealPath()))
                 throw new IOException("RAG-UI-BUILD-IDENTITY");
             AndroidSourceEvidence.verify(buildRun, componentRun, build);
-            Path builder = root.resolve("scripts/build-rentz-android.ps1").normalize();
+            Path builder = ReleasePaths.androidBuilder(root);
             assertNoSymlinkPath(builder);
             if (!builder.startsWith(root) || !Files.isRegularFile(builder, LinkOption.NOFOLLOW_LINKS)
                     || !sha256(Files.readAllBytes(builder)).equalsIgnoreCase(build.path("builderSha256").asText()))

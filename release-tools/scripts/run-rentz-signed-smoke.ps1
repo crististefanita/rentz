@@ -5,8 +5,8 @@ param(
     [string]$BuildTools = 'C:/tools/whist-android-sdk/build-tools/36.0.0'
 )
 $ErrorActionPreference = 'Stop'
-$project = Split-Path -Parent $PSScriptRoot
-Import-Module (Join-Path $PSScriptRoot 'InfrastructureWorkspaces.psm1') -Force
+$project = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+Import-Module (Join-Path $PSScriptRoot '../../scripts/InfrastructureWorkspaces.psm1') -Force
 Import-Module (Join-Path $project 'scripts/RentzAndroid.psm1') -Force
 Import-Module (Join-Path $project 'scripts/RentzUiOracle.psm1') -Force
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)

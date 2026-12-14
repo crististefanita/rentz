@@ -172,7 +172,7 @@ Source contains maintained inputs, including code, configuration, documentation 
 Keep the original paths recorded by historical receipts. Other owners' data and processes remain outside the cleanup boundary.
 
 - Regression and Android builds compile in `infrastructure/workspaces`. A `target` may hold classes from an attested report or Android runtime. Check receipts, runtimes, Git worktrees and signing before retirement. [Cache and fixture retention](#retenția-cache-urilor-și-a-fixture-urilor)
-- The RAG launcher uses `java-scratch` under the run directory. It attempts cleanup on exit and writes `scratch-cleanup.json`, with its own status even if evaluation fails. [RAG launcher](../../../scripts/run-release-rag.ps1) · [Runtime controls](../../../atf-tests/tools/test-qualified-runtime.ps1)
+- The RAG launcher uses `java-scratch` under the run directory. It attempts cleanup on exit and writes `scratch-cleanup.json`, with its own status even if evaluation fails. [RAG launcher](../../../release-tools/scripts/run-release-rag.ps1) · [Runtime controls](../../../atf-tests/tools/test-qualified-runtime.ps1)
 
 <a id="verificare-după-curățare"></a>
 

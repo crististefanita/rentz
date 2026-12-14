@@ -358,7 +358,7 @@ public final class ReleaseQualification {
             byte[] bytes = readExternalFile(file, 4L * 1024 * 1024);
             receiptHash = sha256(bytes); receipt = JSON.readTree(bytes);
             if (!receipt.isObject() || !receipt.path("sourceCommit").asText().equals(git.commit())) throw new IOException("RAG-BUILD-COMMIT");
-            Path builder = root.resolve("scripts/build-rentz-android.ps1").normalize();
+            Path builder = ReleasePaths.androidBuilder(root);
             assertNoSymlinkPath(builder);
             if (!builder.startsWith(root) || !Files.isRegularFile(builder, LinkOption.NOFOLLOW_LINKS)
                     || !sha256(Files.readAllBytes(builder)).equalsIgnoreCase(receipt.path("builderSha256").asText()))

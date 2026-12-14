@@ -57,5 +57,12 @@ public final class ReleasePaths {
         return JSON.readTree(bytes);
     }
 
+    public static Path androidBuilder(Path root) {
+        Path current = root.resolve("release-tools/scripts/build-rentz-android.ps1").normalize();
+        // Historical receipts are checked against the builder present in their pinned source.
+        return Files.notExists(current, LinkOption.NOFOLLOW_LINKS)
+                ? root.resolve("scripts/build-rentz-android.ps1").normalize() : current;
+    }
+
     private ReleasePaths() { }
 }

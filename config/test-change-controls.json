@@ -45,12 +45,12 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/distribution/qualification/ReleaseQualification.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
-      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "8e224881336f81b30a19601c9a0b59a4d78d2e938b5a3c7cd1dc2f6e09cd301c"
+      "sha256": "9140669d146116d6c29afb41998a11eb6293cd2d15f41e8c033f60f5e2b50164"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/distribution/ReleaseCatalogStorageTest.java",
@@ -95,22 +95,22 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Keep exact Git change controls for both catalog paths and verify the last valid review day. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Original TestChangeGovernanceTest XML and log cover valid, expired, missing and byte-changed reviews. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "4ed3f79e7dbab76615a2a7737eded508bccb8454e949312329b93819175c8518"
+      "sha256": "4f717dffc0ac2b03226159987b1820385e7902f5a96997bb5fb9320ed2d937a8"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Keep both language editions in sync and preserve the versioned report boundary.",
-      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Keep both language editions in sync and preserve the versioned report boundary. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "DocumentationTargetGovernanceTest and the EN/RO comparator verify active guides and edition links. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a3058780e052c1ddcf6e1974a9fb7ca512192e501243ecbe0c4fad201a6574b7"
+      "sha256": "771916c1d510c39dc3e92d6d612ea33cdfcec425a1dc94b3e7aea1cb67c84872"
     },
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationGovernanceSupport.java",
@@ -145,22 +145,22 @@
     {
       "path": "atf-tests/src/test/java/atf/rentz/governance/release/ReleaseGovernanceTest.java",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "4b3ace1376f27918fa2379a60b4d0ac354976aaf491aec2b28aebde884d5f003"
+      "sha256": "407e65603ff5fc50d085a530202bef150f019ac9473f3b5c0249f60a548c82c9"
     },
     {
       "path": "atf-tests/src/test/resources/android-reservation.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "2e05d71c4d0631850d403eceede31a97d2671cf4da0400447ea57b01a9411287"
+      "sha256": "6dd8a7e2d64b1fca2fac040e0ac8210e3f71efbc6ad33c0ddcbb4436dd235f27"
     },
     {
       "path": "atf-tests/tools/documentation-editions.mjs",
@@ -175,42 +175,42 @@
     {
       "path": "atf-tests/tools/test-qualified-runtime.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "406b9bfbc23e3cd2863f7cdc728346a4594a4c225e4ae2ad58a15eff1b2c042f"
+      "sha256": "31eeef5af5097723bf877f0876cd6258373247c5246f5a089ddfca793950f15d"
     },
     {
       "path": "atf-tests/tools/test-workspace-governance.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Prevent Quick output overrides from recreating retired directories at the project root. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Prevent Quick output overrides from recreating retired directories at the project root. Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep external runs and historical RAG evidence readable while rejecting writes to the retired source paths. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Workspace governance fixtures verify that Quick rejects both retired destinations before creating an output. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "a4856310775fc52883b9b26eecd7f9c5f1c1aed8a0b97e459fc2894a9ea5a4ca"
+      "sha256": "db02bd943b0bdbb5e5e19d692b3a6b85c585e3a11768e94b3edfc92c262906e3"
     },
     {
       "path": "config/infrastructure-workspaces.json",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "7935779363c149e8161ff884bc9c281ecd1b95ed376b9b8a27023f3d7e34ec1b"
+      "sha256": "c86fae9a62fdb816a87e47431be007c1ccda7273bd2f5493ade41aa3cd2581f9"
     },
     {
       "path": "config/release-rag-corpus.json",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity.",
-      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog under artifacts/ and keep the qualified edition, links and evidence identity. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Original ReleaseGovernanceTest and TestChangeGovernanceTest XML and the migration integrity inventory. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "b518a5740393d279ba7d5910dbd621d73dd08af0e939a1394d0fa29691d0400f"
+      "sha256": "e91fec0d41954133dae52737f598e174fb04c85964ecc7da31869f3f148cc2c0"
     },
     {
       "path": "release/index.json",
@@ -225,42 +225,42 @@
     {
       "path": "scripts/RentzQuickReleaseChecks.psm1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt.",
-      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Admit the new catalog in isolated infrastructure and report both edition paths in the Quick receipt. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Quick release-checks receipt and the workspace-governance fixtures identify the retained declarations. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "5b531f7dc573d330230a1b1b4a8fa5612f77a7d888e9f9f9fa6c4c0d612a5fbc"
+      "sha256": "2f709b7fd1e1ab7a3d4b84bfd00eefaf2e08ac3bb4436ca4e159447713ae0e25"
     },
     {
       "path": "scripts/run-rentz-apk-qualification.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "ed1e50da71c2249b05d56af9aee89f9296402624dc3c1b05feecf37bc7243569"
+      "allowDelete": true,
+      "sha256": "573b974e1c2c203848bef6d19f0bf9e864658bf4c1daf5967cba3fc25b34979b"
     },
     {
       "path": "scripts/run-rentz-components.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Resolve the shared Android modules at their governed script paths. Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Resolve the catalog inside the attested source and keep the original reports tied to that source. Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "ReleaseGovernanceTest and the reviewed orchestration fixtures verify the source and artifact references. The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "68654c19c05c4d734bffa0bddf080e0666a299e56f2cb92bb8c2dfae03bb8c32"
+      "sha256": "fa84888c4a70859c261f7146377ae9d3c65bd93571dff2670a03eb3575f092ad"
     },
     {
       "path": "scripts/verify-release-readme.ps1",
       "owner": "Rentz release and test governance",
-      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source.",
-      "criterion": "Verify current EN/RO reports at the new root and resolve the predecessor from the qualified Git source.",
-      "proof": "ReleaseGovernanceTest checks the catalog link. Publication code resolves the predecessor manifest at its pinned source.",
+      "reason": "Move the accepted release evidence from release/ to artifacts/ against a reviewed source. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Verify current EN/RO reports at the new root and resolve the predecessor from the qualified Git source. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "ReleaseGovernanceTest checks the catalog link. Publication code resolves the predecessor manifest at its pinned source. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "c73f2e7e543284b6d87f8a293b13d6c1aa092091b08bdc6d25bab59aede31b4b"
+      "allowDelete": true,
+      "sha256": "8bbce26e94f572e484156df020214c16762db3605a91f8c55cd95fcc96c35581"
     },
     {
       "path": "lib/atf-reporting-1.0.0-j27.jar",
@@ -325,12 +325,12 @@
     {
       "path": "atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java",
       "owner": "Rentz native test and release governance",
-      "reason": "Resolve the shared Android modules at their governed script paths.",
-      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules.",
-      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts.",
+      "reason": "Resolve the shared Android modules at their governed script paths. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Keep the approved Android reservation, UI selection, sandbox preservation or execution evidence working with the relocated modules. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "The module migration inventory, AndroidReservationComponentTest, and the native RAG gate fixtures for both module layouts. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "f9ceb56e1f8aa05686bff48901f9ebddd0e6586cc695cbe68228e2112fdaa1f7"
+      "sha256": "4b9f3532b343db069db556e32ba7fb9edf37d413a3d2bc45687b30bca3724d81"
     },
     {
       "path": "atf-tests/tools/run-android-sanity.ps1",
@@ -485,22 +485,182 @@
     {
       "path": "scripts/Initialize-RentzSigning.ps1",
       "owner": "Rentz release governance",
-      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
-      "allowDelete": false,
-      "sha256": "1198e1da4ed9800304015bdb018683bf29cd84d6b3adc0268725dc92d41a580f"
+      "allowDelete": true,
+      "sha256": "6a42ee8a4cc17cc9ed3f8b2c1b67dffe28619925580c515efe78a55072fc8c83"
     },
     {
       "path": "scripts/build-rentz-android.ps1",
       "owner": "Rentz release governance",
-      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory.",
-      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging.",
-      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs.",
+      "reason": "Resolve the existing Rentz signing identity from the canonical release-tools directory. Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Preserve signing bytes, certificate fingerprint and ACLs. Keep private entries outside Git and source staging. Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Workspace governance exercises canonical worktrees, private Git exclusions and idempotent migration with synthetic signing inputs. Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "7086f1208b7c071bb695f8818390286e385a62516afd5052d8a45b83e0e2b112"
+    },
+    {
+      "path": ".github/workflows/rentz-apk-qualification.yml",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
       "expires": "2027-01-31",
       "allowDelete": false,
-      "sha256": "f222edb10614afd3f4439b8e9bb0f97225574611989caa0a03cb15114c51b42f"
+      "sha256": "30d0f27933191c3caa8a7924afcbd6291ab2d26b8a43b1bd957c1245d03059fc"
+    },
+    {
+      "path": "atf-tests/src/main/java/atf/rentz/distribution/ReleasePaths.java",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "4ab8f6f47b0d82c5f866ff0b456c701f55c0f58229d7e8ad99aea7de3f7f7cea"
+    },
+    {
+      "path": "atf-tests/src/test/java/atf/rentz/governance/DocumentationContractTest.java",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "9cdf35b537fea98fc8ba8de691fb0a36bc6441005468350dff5f592e3e050aac"
+    },
+    {
+      "path": "atf-tests/src/test/resources/retirement-eligibility.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "8e1982dfdc1c06cfb20b9b3feee9781983d953c785570c4f1759b5aa0de079a0"
+    },
+    {
+      "path": "release-tools/scripts/Initialize-RentzSigning.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "827c54a7e242788e348fb3ac9099de49173d2d807bebcef4cc3af64655e4a6e0"
+    },
+    {
+      "path": "release-tools/scripts/RentzExecutionArchive.psm1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "f7bfa9f610d64d2948c01fb2ad9c852a7c3357a74c24a55f67fb579b245014db"
+    },
+    {
+      "path": "release-tools/scripts/Test-RentzExecutionArchive.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "efb7bbfa47aea588879dcc47e46174d0551e97bf9c84d33fd497e503e24c3565"
+    },
+    {
+      "path": "release-tools/scripts/Test-RentzReleaseDossier.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "825a9f8259114deb0a8f12f19acc19cd81e49c4dcc982875d58bcf04df280ca8"
+    },
+    {
+      "path": "release-tools/scripts/build-rentz-android.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "c089ea405474b6bc8d6d4cb1f568c04fcc646a68164a65e79b077fd7c378252c"
+    },
+    {
+      "path": "release-tools/scripts/run-release-rag.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b3594d0cc562094090ced88297243735dff03231258f8b7dcceaef89cf7e85df"
+    },
+    {
+      "path": "release-tools/scripts/run-rentz-apk-qualification.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "b09dc82dd835516b3259d3e6207b34d1eaf7808900d05acc87fac04458a67f67"
+    },
+    {
+      "path": "release-tools/scripts/run-rentz-signed-smoke.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "6f8ad64789c56d845b998def8ec6f0ba19ef0452f9096e785ddf08ff9af51bbd"
+    },
+    {
+      "path": "release-tools/scripts/verify-release-readme.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": false,
+      "sha256": "cc0b167c0690b79bbab6cc4fef38177dc7463ea234b1bdc3850b40aab0bb5e74"
+    },
+    {
+      "path": "scripts/RentzExecutionArchive.psm1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "0fa636032a2dd51c25ea7cba94daac1db18780a11115b647c0e32a27162b1ae8"
+    },
+    {
+      "path": "scripts/Test-RentzExecutionArchive.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "2469931adecdda0fe619d14f91977b9c0601cbf6ff071124fc63850d133b7a4a"
+    },
+    {
+      "path": "scripts/run-release-rag.ps1",
+      "owner": "Rentz release governance",
+      "reason": "Place release-specific entry points under release-tools/scripts and keep the published evidence contract.",
+      "criterion": "Use the pinned source layout, bind the original builder bytes and keep signing inputs outside the staged source.",
+      "proof": "Release RAG fixtures cover both builder layouts. Offline launcher fixtures exercise qualification, resumption and signing from their new paths.",
+      "expires": "2027-01-31",
+      "allowDelete": true,
+      "sha256": "df3ac39a8dca0d27139653beff77ef56a7ff6ff08569ac34351065be83c89e27"
     }
   ]
 }

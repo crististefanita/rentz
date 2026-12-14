@@ -33,16 +33,18 @@ flowchart LR
 
 | Operation | Entry point |
 | --- | --- |
-| Migrate or initialize signing on the signing host | [Initialize Rentz signing](../scripts/Initialize-RentzSigning.ps1) |
-| Admit the source and build the signed APK | [RAG](../scripts/run-release-rag.ps1) · [Android builder](../scripts/build-rentz-android.ps1) |
-| Qualify the package and verify publication | [Release guide](../docs/rentz/delivery/ATF_Release.md) |
+| Migrate or initialize signing on the signing host | [Initialize Rentz signing](scripts/Initialize-RentzSigning.ps1) |
+| Admit the source and build the signed APK | [RAG](scripts/run-release-rag.ps1) · [Android builder](scripts/build-rentz-android.ps1) |
+| Run the full qualification or signed APK smoke | [APK qualification](scripts/run-rentz-apk-qualification.ps1) · [Installed smoke](scripts/run-rentz-signed-smoke.ps1) |
+| Verify publication and retained evidence | [Publication](scripts/verify-release-readme.ps1) · [Dossier](scripts/Test-RentzReleaseDossier.ps1) · [Execution archive](scripts/Test-RentzExecutionArchive.ps1) |
+| Follow the operator workflow | [Release guide](../docs/rentz/delivery/ATF_Release.md) |
 
 ## Signing custody
 
 `release-tools/.atf-signing/` is private and ignored in its entirety. On the existing signing host, run the migration once from the canonical checkout.
 
 ~~~powershell
-.\scripts\Initialize-RentzSigning.ps1 -MigrateExisting
+.\release-tools\scripts\Initialize-RentzSigning.ps1 -MigrateExisting
 ~~~
 
 The migration moves the existing directory with its keystore, DPAPI credential and certificate record. It refuses to overwrite an existing destination and checks that access rules stayed the same. Re-running it verifies the relocated identity.

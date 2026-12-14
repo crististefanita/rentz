@@ -59,7 +59,7 @@ class DocumentationContractTest {
 
         for(String path:List.of("pom.xml","rentz-lab-app/game-core/build.gradle","rentz-lab-app/app/build.gradle","rentz-lab-app/build.gradle",
                 "rentz-lab-app/gradle/wrapper/gradle-wrapper.properties","atf-ui-browser/pages/teavm-dependencies.xml",
-                "lib/README.Reporting.md","scripts/run-rentz-components.ps1","scripts/run-release-rag.ps1")){
+                "lib/README.Reporting.md","scripts/run-rentz-components.ps1","release-tools/scripts/run-release-rag.ps1")){
             assertTrue(Files.isRegularFile(root().resolve(path)),"Canonical stack source exists: "+path);
             assertTrue(readme.contains("("+path+")"),"Main guide links the canonical source: "+path);
         }
