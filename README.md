@@ -82,7 +82,7 @@ flowchart LR
 | [Bibliotecă UI](rentz-lab-app/ui-library/README.md) | Repository Maven local folosit de Gradle pentru dependențele de produs. |
 | [Instrumente de acceptanță Android](rentz-reference/README.md) | Transport, verificări UI și dovezi originale. |
 
-`config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `release` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/delivery/ATF_Infrastructure.md)
+`config` declară profilurile de reguli, colecțiile de teste și politicile de guvernanță. `scripts` orchestrează rularea izolată, iar `artifacts` păstrează catalogul ediției. [Configurație și trasabilitate](docs/rentz/game/ATF_Architecture.md#configurație-și-trasabilitate) · [Infrastructură](docs/rentz/delivery/ATF_Infrastructure.md)
 
 <a id="delivery-verification"></a>
 
@@ -137,8 +137,8 @@ flowchart LR
 
 - [Harta documentației Rentz](docs/README.md)
 - [Evaluarea offline a jucătorilor AI](docs/rentz/game/ATF_Learning.md)
-- [Documentația ediției Rentz Lab 0.36.6](release/0.36.6/README.md)
-- [Catalogul edițiilor](release/README.md)
+- [Documentația ediției Rentz Lab 0.36.6](artifacts/0.36.6/README.md)
+- [Catalogul edițiilor](artifacts/README.md)
 - [Feedback activ](docs/feedback/README.md)
 
 ## Prima partidă
