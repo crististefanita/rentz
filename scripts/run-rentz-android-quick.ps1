@@ -18,6 +18,10 @@ $relative = [IO.Path]::GetRelativePath($root, $RunRoot)
 if (($relative -notmatch '^\.\.(?:[/\\]|$)' -and -not [IO.Path]::IsPathRooted($relative)) -or
         (Test-Path -LiteralPath $RunRoot)) { throw 'Use a fresh external run directory.' }
 Assert-AtfPhysicalPath -Path $RunRoot
+if ($MavenRepository) {
+    $MavenRepository = [IO.Path]::GetFullPath($MavenRepository)
+    Assert-AtfWritablePath -Path $MavenRepository -ProjectRoot $root
+}
 
 $commit = git -C $root rev-parse --verify "$SourceCommit^{commit}"
 if ($LASTEXITCODE -or $commit -cne $SourceCommit) { throw 'Android source commit could not be pinned.' }
@@ -98,7 +102,7 @@ try {
         }
         if ($plan.runEngine) { $tasks += ':game-core:test' }
         if ($MavenRepository) {
-            $arguments += "-Prentz.mavenRepository=$([IO.Path]::GetFullPath($MavenRepository).Replace('\', '/'))"
+            $arguments += "-Prentz.mavenRepository=$($MavenRepository.Replace('\', '/'))"
         }
         if ($Offline) { $arguments += '--offline' }
         $log = Join-Path $evidence 'gradle.log'

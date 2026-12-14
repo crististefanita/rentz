@@ -136,6 +136,18 @@ function Assert-AtfPhysicalPath {
     }
 }
 
+function Assert-AtfWritablePath {
+    param([Parameter(Mandatory)][string]$Path,[Parameter(Mandatory)][string]$ProjectRoot)
+    $full=[IO.Path]::GetFullPath($Path)
+    $relative=[IO.Path]::GetRelativePath([IO.Path]::GetFullPath($ProjectRoot),$full)
+    $top=($relative -split '[/\\]',2)[0]
+    if($IsWindows){$top=$top.TrimEnd(' ','.')}
+    if(![IO.Path]::IsPathRooted($relative) -and $top -iin @('rentz-reference','release')){
+        throw "INFRA-RETIRED-OUTPUT: $full"
+    }
+    Assert-AtfPhysicalPath -Path $full
+}
+
 function Assert-AtfArtifactPath {
     param([Parameter(Mandatory)][string]$Path,[string]$ProjectRoot=(Split-Path -Parent $PSScriptRoot))
     $policy=Get-AtfWorkspacePolicy -ProjectRoot $ProjectRoot
@@ -330,4 +342,4 @@ function Get-AtfReportingLibrary {
     return [pscustomobject]@{version=$version;name=$name;jar=$jar;sha256=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash.ToLowerInvariant();pom=$artifactPom;pomSha256=(Get-FileHash -LiteralPath $artifactPom -Algorithm SHA256).Hash.ToLowerInvariant()}
 }
 
-Export-ModuleMember -Function Get-AtfWorkspacePolicy,Get-AtfDataRoot,Assert-AtfPhysicalPath,Assert-AtfArtifactPath,Get-AtfInfrastructurePath,Get-AtfSigningDirectory,New-AtfWorkspace,Get-AtfWorkspaceFindings,Assert-AtfInfrastructure,Get-AtfReleaseSourceCommit,Get-AtfCheckoutLayoutRoot,Get-AtfReportingLibrary
+Export-ModuleMember -Function Get-AtfWorkspacePolicy,Get-AtfDataRoot,Assert-AtfPhysicalPath,Assert-AtfWritablePath,Assert-AtfArtifactPath,Get-AtfInfrastructurePath,Get-AtfSigningDirectory,New-AtfWorkspace,Get-AtfWorkspaceFindings,Assert-AtfInfrastructure,Get-AtfReleaseSourceCommit,Get-AtfCheckoutLayoutRoot,Get-AtfReportingLibrary

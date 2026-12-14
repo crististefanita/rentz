@@ -22,7 +22,7 @@ foreach ($directory in $MavenEvidence, $AndroidEvidence) {
         throw 'Write the review outside the original evidence directories.'
     }
 }
-Assert-AtfPhysicalPath -Path $ReviewFile
+Assert-AtfWritablePath -Path $ReviewFile -ProjectRoot $root
 if (Test-Path -LiteralPath $ReviewFile) { throw 'Use a fresh Quick review file.' }
 $null = New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ReviewFile)
 

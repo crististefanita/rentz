@@ -85,7 +85,7 @@ The verifier compares the file inventory, XML run stamps and exact invocation la
 
 </details>
 
-The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
+The launcher uses a per-run Maven cache by default. To run offline, pass `-Offline` and `-MavenRepository` pointing to a populated cache. The cache and Quick review output must stay outside the retired root directories `release/` and `rentz-reference/`. [JVM evidence launcher](../../../scripts/run-rentz-jvm-evidence.ps1)
 
 <a id="quick-release-preflight"></a>
 

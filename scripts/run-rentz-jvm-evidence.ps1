@@ -100,6 +100,8 @@ $relative = [IO.Path]::GetRelativePath($root, $RunRoot)
 if (($relative -notmatch '^\.\.(?:[/\\]|$)' -and -not [IO.Path]::IsPathRooted($relative)) -or
         (Test-Path -LiteralPath $RunRoot)) { throw 'Use a fresh external run directory.' }
 Assert-AtfPhysicalPath -Path $RunRoot
+$repository = if ($MavenRepository) { [IO.Path]::GetFullPath($MavenRepository) } else { Join-Path $RunRoot 'maven' }
+Assert-AtfWritablePath -Path $repository -ProjectRoot $root
 
 $focused = $PSCmdlet.ParameterSetName -eq 'Focused'
 if ($focused) { Assert-FocusedSelectors $Selector }
@@ -165,7 +167,6 @@ try {
     }
 
     $selection = $Selector -join ','
-    $repository = if ($MavenRepository) { [IO.Path]::GetFullPath($MavenRepository) } else { Join-Path $RunRoot 'maven' }
     $arguments = @('-B', '-ntp', '-pl', $Module, '-am', '-Dstyle.color=never',
         "-Dtest=$selection", '-Dsurefire.failIfNoSpecifiedTests=false',
         "-Dmaven.repo.local=$repository", "-Datf.evidence.runId=$runId", "-Datf.evidence.source=$commit",

@@ -31,6 +31,35 @@ Case 'Legacy in-source data is rejected and removing it restores the same invent
     Remove-Item -LiteralPath $legacy
     Require ((Findings $c).Count-eq0) 'The original inventory did not recover after removing legacy data'
 }
+Case 'Quick rejects writes to retired source directories before allocating output' {
+    $c=Setup 'retired-quick-output'
+    $scripts=Join-Path $c.project 'scripts'
+    $null=New-Item -ItemType Directory -Path $scripts
+    foreach($name in 'InfrastructureWorkspaces.psm1','AtfMavenCache.psm1','RentzAndroidQuickPlan.psm1',
+        'run-rentz-jvm-evidence.ps1','run-rentz-android-quick.ps1','review-rentz-quick-evidence.ps1'){
+        Copy-Item -LiteralPath (Join-Path $project "scripts/$name") -Destination $scripts
+    }
+    $sourceCommit='a'*40
+    $run=Join-Path $c.data 'quick-run'
+    Assert-AtfWritablePath -Path (Join-Path $c.data 'release/maven') -ProjectRoot $c.project
+    Assert-AtfWritablePath -Path (Join-Path $c.project 'release-notes/review.json') -ProjectRoot $c.project
+    foreach($folder in 'release','rentz-reference'){
+        $retired=Join-Path $c.project $folder
+        $cache=Join-Path $retired 'maven'
+        $review=Join-Path $retired 'review.json'
+        $calls=@(
+            { & (Join-Path $scripts 'run-rentz-jvm-evidence.ps1') -SourceCommit $sourceCommit -RunRoot $run -MavenRepository $cache },
+            { & (Join-Path $scripts 'run-rentz-android-quick.ps1') -SourceCommit $sourceCommit -RunRoot $run -MavenRepository $cache },
+            { & (Join-Path $scripts 'review-rentz-quick-evidence.ps1') -SourceCommit $sourceCommit `
+                -MavenEvidence (Join-Path $c.data 'maven') -AndroidEvidence (Join-Path $c.data 'android') -ReviewFile $review }
+        )
+        foreach($call in $calls){
+            $rejected=$false
+            try{ & $call }catch{ $rejected=$_.Exception.Message.StartsWith('INFRA-RETIRED-OUTPUT:',[StringComparison]::Ordinal) }
+            Require ($rejected -and !(Test-Path -LiteralPath $retired) -and !(Test-Path -LiteralPath $run)) "Quick wrote or accepted a retired output: $retired"
+        }
+    }
+}
 Case 'Unknown project beside ATF projects fails' {$c=Setup 'project';New-Item -ItemType Directory -Path (Join-Path (Split-Path $c.project) 'random-project')|Out-Null;Require (((Findings $c).code)-contains'INFRA-UNREGISTERED-DIRECTORY') 'Unknown checkout accepted'}
 Case 'Unknown artifact collection fails' {$c=Setup 'artifact';New-Item -ItemType Directory -Path "$($c.data)/misc-random"|Out-Null;Require (((Findings $c).code)-contains'INFRA-UNREGISTERED-DIRECTORY') 'Unknown output collection accepted'}
 Case 'Future legacy compile name is rejected while unrelated OS folders are ignored' {$c=Setup 'legacy';New-Item -ItemType Directory -Path "$($c.system)/other-application","$($c.system)/whist-screen-compile-FutureSuffix"|Out-Null;$f=Findings $c;Require ($f.Count-eq1-and$f[0].code-eq'INFRA-FORBIDDEN-TEMP-WORKSPACE') 'Legacy scope is too broad or only matches the original name'}
