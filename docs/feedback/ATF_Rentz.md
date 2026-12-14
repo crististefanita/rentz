@@ -1,19 +1,9 @@
-# Lacunele active ale modelului Rentz
+# Verificări deschise ale modelului Rentz
 
+<a id="lacunele-active-ale-modelului-rentz"></a>
 <a id="qualified-match-schedule"></a>
 
-## Programul configurabil al motorului
-
-| Intrare | Contract verificat |
-| --- | --- |
-| Portofoliu valid | Aceleași sub-jocuri se aleg o singură dată de fiecare loc. Un portofoliu gol se refuză. |
-| Meci cu 3–6 locuri | Numărul de mâini este numărul locurilor înmulțit cu numărul de jocuri active. Ultima alegere a fiecărui loc rămâne disponibilă doar la vedere. |
-| Continuare publică | Motorul reia portofoliul și totalurile confirmate. Un jurnal cu un joc care lipsește din selecție se refuză. |
-| Formatul curent | Configurările și jurnalele Android și Web pornesc cu portofoliul standard de opt jocuri. |
-
-[API-ul motorului](../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Testele portofoliului](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
-
-### Admiterea unei variante de punctaj
+## Admiterea unei variante de punctaj
 
 | Caz de calificat | Dovada cerută pentru Totale plus |
 | --- | --- |
@@ -24,24 +14,7 @@
 
 Totale plus intră în portofoliul disponibil după calificarea punctajului și a regulii de închidere. Pentru expunerea portofoliilor în Android sau Web, adăugați selecția și identitatea ei în formatul jurnalului înaintea calificării pe dispozitiv. [Sursele regulilor](../rentz/game/ATF_RuleSources.md)
 
-## Contracte înrudite
-
-- [Guvernanță reutilizabilă și adopția Kit](README.md#contract-generic-pentru-guvernanță)
-- [Retenția probelor](../rentz/delivery/ATF_Infrastructure.md#retenția-cache-urilor-și-a-fixture-urilor)
-- [Prezentare și scor](ATF_Rentz_UI_ToDo.md)
-
 <a id="session-compatibility"></a>
+<a id="contracte-înrudite"></a>
 
-## Compatibilitatea verificată a sesiunilor
-
-Fișierul Android folosește schema de checkpoint 1. Rentz reia jurnalul cu regulile și profilul de scor consemnate. Fișierul este rescris atomic la următoarea salvare reușită.
-
-| Intrare | Regulă de compatibilitate |
-| --- | --- |
-| Reguli absente, V1 sau V2 | Se păstrează închiderea istorică a mâinilor și punctajele **LABORATORY_V1**. Următoarea scriere consemnează explicit V2. |
-| V3 | Se păstrează închiderea la capturarea cărților de punctaj și profilul **LABORATORY_V1**. |
-| V4 | Se păstrează regula ultimului loc unic și punctajele **LABORATORY_V2**. |
-| Câmpuri opționale | Deschiderea implicită este **ACTIVE_MIDDLE**, iar adversarii omiși se reconstruiesc din seed. **JACK**, lista explicită a adversarilor, originea comenzilor și realizările profilului asociat se păstrează la salvare și reluare. În lipsa datelor, progresul pornește gol. |
-| Identitate incompatibilă | O schemă, o versiune de reguli, un profil de scor, o politică sau o deschidere necunoscută duce la refuzul citirii și al primei scrieri. Fișierul original rămâne identic octet cu octet. |
-
-Cazurile la cinci locuri verifică punctajul mâinii și totalurile după continuare. La o schimbare de format, de scor sau de opțiuni ale profilului, consemnați identitățile afectate și regulile de migrare, apoi extindeți matricea de fixture-uri. [Cazurile originale cu stocare pe disc](../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java) · [Procedura pentru dovezile Quick](../rentz/verification/ATF_Qualification.md#quick-jvm-impact)
+[Programul motorului](../rentz/game/ATF_Rules.md#match-schedule-contract) · [Compatibilitatea sesiunilor Android](../rentz/game/ATF_Lifecycle.md#session-compatibility)

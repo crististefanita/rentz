@@ -173,11 +173,11 @@ flowchart LR
     accDescr: Documentul strict trebuie să aibă identitate acceptată și comenzi legale. Marcajele realizărilor se validează înainte de returnarea checkpoint-ului.
     DOC["JSON privat"] -->|parsează| VALID{"Formă și identitate valide?"}
     VALID -->|nu| STOP["Refuză și păstrează fișierul"]
-    VALID -->|da| REPLAY{"Comenzi legale la replay?"}
-    REPLAY -->|nu| STOP
-    REPLAY -->|da| MARKS{"Progres absent sau valid?"}
+    VALID -->|da| MARKS{"Progres absent sau valid?"}
     MARKS -->|nu| STOP
-    MARKS -->|da| LOAD["Încarcă checkpoint-ul"]
+    MARKS -->|da| REPLAY{"Comenzi legale la replay?"}
+    REPLAY -->|nu| STOP
+    REPLAY -->|da| LOAD["Încarcă checkpoint-ul"]
 ```
 
 <details>
@@ -190,6 +190,18 @@ flowchart LR
 </details>
 
 [Contractul documentului salvat](../../../rentz-lab-app/app/README.md#contractul-documentului-salvat) · [Componentele JSON](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java)
+
+<a id="session-compatibility"></a>
+
+| Intrare salvată | Compatibilitate |
+| --- | --- |
+| Reguli omise, V1 sau V2 | Păstrează finalurile vechi și premiile `LABORATORY_V1`. Următoarea scriere reușită consemnează V2 explicit. |
+| V3 | Păstrează finalul la capturarea cărții care decide și `LABORATORY_V1`. |
+| V4 | Păstrează ultimul loc unic și premiile `LABORATORY_V2`. |
+| Câmpuri opționale | Folosește `ACTIVE_MIDDLE` fără deschidere explicită și derivă adversarii lipsă din seed. Salvează opțiunile explicite, originea și marcajele profilului potrivit. |
+| Identitate incompatibilă | Refuză citirea și prima scriere. Fișierul original rămâne intact. |
+
+[Cazuri de migrare pe fișiere](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/migration/SessionMigrationComponentTest.java)
 
 ## Verificare și reutilizare
 

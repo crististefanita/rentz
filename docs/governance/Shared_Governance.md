@@ -44,7 +44,9 @@ flowchart LR
 | Livrarea bibliotecilor | Hash-uri ale perechilor, coordonate și POM încorporat exact | Distribuții acceptate, namespace marker, inventar plat și schema provenienței |
 | Rapoarte | JAR-ul Reporting selectat și dovezile JUnit native | Comparații de business, identitatea colecției și autoritatea dovezii originale |
 
-Graful moștenirii rămâne o limită documentată de compatibilitate. Modelează metode implicite din interfețe, suprascrieri generice, nume binare ale suitelor imbricate și adnotări moștenite. Înlocuirea lui cu o potrivire simplă a adnotărilor ar pierde comportamente existente de acceptanță.
+<a id="typed-jupiter-inheritance"></a>
+
+Rezolvarea tipizată acoperă metodele implicite, suprascrierile generice, vizibilitatea și adnotările moștenite în suite imbricate. Adaptorul Rentz leagă adnotările proprii și compară selecția cu Jupiter. [Rezolvarea metodelor](../../atf-tests/src/main/java/atf/rentz/discovery/JavaMethodInheritance.java) · [Oracolul Jupiter](../../atf-tests/src/test/java/atf/rentz/governance/source/InheritedTestInventoryTest.java)
 
 ## Verificări native și indicații la eșec
 

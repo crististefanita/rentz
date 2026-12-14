@@ -36,6 +36,8 @@ Sincronizarea între dispozitive, comutarea profilului și importul progresului 
 
 [Setările profilului Android](../../../rentz-lab-app/app/src/main/java/ro/rentzlab/app/ui/profile/ProfileSettings.java) · [Adaptorul profilului WEB](../../../atf-ui-browser/src/main/java/ro/rentzlab/browser/RentzBrowserProfile.java)
 
+<a id="local-name-policy"></a>
+
 ## Editarea numelui afișat
 
 ```mermaid
@@ -58,7 +60,7 @@ flowchart LR
 
 </details>
 
-Schimbarea numelui păstrează UUID-ul profilului, calendarul și marcajele deja înregistrate. Depozitul Android raportează proprietarului o scriere sincronă eșuată. În Pages, după o eroare de stocare, valoarea nouă poate rămâne activă doar în memorie. [Testele profilului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/ProfileSettingsTest.java) · [Ciclul de viață](../game/ATF_Lifecycle.md) · [Persistență WEB](../../../atf-ui-browser/README.md#browser-resumption)
+Schimbarea numelui păstrează UUID-ul profilului, calendarul și marcajele deja înregistrate. Depozitul Android raportează proprietarului o scriere sincronă eșuată. În Pages, după o eroare de stocare, valoarea nouă poate rămâne activă doar în memorie. [Testele profilului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/ProfileSettingsTest.java) · [Cazuri de componentă pentru editor](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/ui/profile/RentzNameInputComponentTest.java) · [Ciclul de viață](../game/ATF_Lifecycle.md) · [Persistență WEB](../../../atf-ui-browser/README.md#browser-resumption)
 
 ## Eligibilitatea din jocul confirmat
 

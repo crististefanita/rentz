@@ -93,7 +93,7 @@ Implicit, lansatorul folosește un cache Maven propriu rulării. Pentru lucru of
 
 | Selecția sursei | Dovada înainte de Maven |
 | --- | --- |
-| S-au schimbat producătorii PowerShell, registrul de infrastructură, workflow-ul Quick sau declarațiile edițiilor păstrate | Quick scanează arhiva sursei fixate și validează declarațiile rapoartelor cu aceeași regulă ca închiderea release-ului. |
+| S-au schimbat fișiere PowerShell, registrul de infrastructură, workflow-ul Quick sau de calificare APK ori declarațiile edițiilor păstrate | Quick scanează arhiva sursei fixate și validează declarațiile rapoartelor cu aceeași regulă ca închiderea release-ului. |
 | Alte schimbări cu o bază verificată | Recipisa consemnează `SKIPPED` și căile selectate. |
 | Bază indisponibilă sau inutilizabilă | Quick rulează preventiv verificările. |
 

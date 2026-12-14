@@ -56,7 +56,15 @@ flowchart LR
 
 </details>
 
-Partida are `8 × numărul de jucători` mâini, iar fiecare închidere adaugă o singură înregistrare cu delta și totalurile. `DEAL_END` păstrează mâna confirmată până la comanda „Mâna următoare”, care rotește alegătorul. `MATCH_END` închide programul.
+<a id="match-schedule-contract"></a>
+
+| Limită | Regula programului |
+| --- | --- |
+| Android și Web | Adaptoarele folosesc cele opt contracte standard, deci partida are opt mâini pe loc. |
+| Motor | Un portofoliu nevid oferă fiecărui loc câte o alegere din fiecare contract activ. La 3–6 locuri, numărul de mâini este produsul dintre locuri și contractele active. Ultima alegere a fiecărui loc se face la vedere. |
+| Jurnal și continuare | Fiecare decontare adaugă punctele și totalurile. `DEAL_END` păstrează rezultatul până la mâna următoare, iar `MATCH_END` închide programul. Continuarea publică refuză o mână încheiată în afara portofoliului activ. |
+
+[API-ul portofoliului](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/schedule/MatchSchedule.java) · [Testele portofoliului](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/schedule/MatchScheduleUnitTest.java)
 
 [Motorul partidei](../../../rentz-lab-app/game-core/src/main/java/ro/rentzlab/core/RentzMatch.java) · [Testele frontierelor](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java)
 

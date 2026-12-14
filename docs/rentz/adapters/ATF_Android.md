@@ -154,20 +154,18 @@ Traseele care joacă o partidă sau încarcă un fixture cer un `ComponentRun` c
 
 Jurnalul numește versiunea regulilor separat de profilul numeric și politica jucătorului. Formatul vechi cunoscut poate fi reluat numai dacă toate comenzile rămân valide; o alegere incompatibilă oprește restaurarea și păstrează fișierul original.
 
+<a id="platform-observations"></a>
+
+## Ce observi pe dispozitiv
+
+| Traseu | Ce păstrezi cu rezultatul |
+| --- | --- |
+| Masă și rezultat compact | Numărul de locuri, afișajul și fontul, evantaiul complet și ultima carte, plus același chenar de actor la tranziție. Verifică scorul confirmat și accesul la „Mâna următoare”. |
+| Ture automate | Timpul cadrelor și comenzile acceptate pentru jocul delegat și turele adverse. Verifică Înapoi sau pauza de sistem la aceeași revizie a jurnalului, apoi bifa la mâna nouă. |
+| Meniu și istoric | Focusul și tastatura numelui, mișcarea sub antetul fix și revenirea la același rând și aceeași poziție după detaliu. Păstrează profilul și gestul folosit. |
+
 <a id="observed-android-evidence"></a>
 
-## Rezultate Android păstrate
+## Unde găsești originalele
 
-Rezultatele deja păstrate pe host susțin părți distincte ale contractului Android. Fiecare rând trimite la o rulare existentă, cu populația ei.
-
-| Dovadă deja păstrată | Rezultat consemnat | Ce acoperă |
-|---|---|---|
-| Release Android `0.36.0`, sursa `0d681b8` | Au trecut 185 de teste Android JVM. Proba nativă a acoperit Rentz, Levate și Whist, cu 101 tranziții auditate și 36 de capturi PNG. | Patru locuri, API 28, 720 × 1280, 360 dpi, font 1,5. Runnerul a folosit bridge-ul prin NAT VirtualBox și a verificat restaurarea și eliberarea rezervării. [Manifestul ediției](https://github.com/crististefanita/rentz/blob/bdbc483dd7e7b7d4ee34ad6c1b7b10b6cbc08dfa/release/0.36.0/release-validation.json) |
-| Release Android `0.35.0`, sursa `f75a6c3` | 185 de teste Android JVM trecute. Acceptanța nativă a trecut pentru Rentz, Levate și Whist, cu 101 tranziții auditate și 37 PNG-uri. | Patru locuri, API 28, 720 × 1280, 360 dpi, font 1,5. Manifestul consemnează păstrarea stării, restaurarea afișajului și eliberarea rezervării. [Manifestul publicat](https://github.com/crististefanita/rentz/blob/6269ce60be4e66d7652979ce6bba40a3fc4fe86a/release/0.35.0/release-validation.json) |
-| Android JVM filtrat, 8 dec. 2026 | 60 de teste în 9 suite, zero eșecuri, erori sau cazuri omise | Lifecycle, salvare, realizări și punctaj dintr-un build Gradle izolat. Lansatorul standard a refuzat inventarul checkout-ului live, astfel că verdictul aparține rulării filtrate și izolate. |
-| Android JVM și oracol, 9 dec. 2026 | 13 teste de prezentare și permis de intrare, 4 teste ale contractului nativ, 112 comparații simulate pentru selectori | Cadru, temporizare, selectori și audit pe host. Cadrele simulate sunt intrări pentru oracol. |
-| Sesiune și profil, 9 dec. 2026 | 50 de teste de lifecycle și persistență, 30 de teste de profil, realizări și clasament | Proprietate, restaurare, creditare și profil. Populațiile se pot suprapune cu selecția filtrată anterioară. |
-
-Rezultatele mai recente de pe host califică sursa și selecțiile lor. Acoperirea pe dispozitiv urmează APK-ul și profilul de afișaj din recipisa nativă corespunzătoare. [Nivelurile de testare](../verification/ATF_TestingStrategy.md#alegerea-probelor-android) · [Dovezi WEB](../../../atf-ui-browser/README.md#observed-web-evidence)
-
-Manifestul publicat consemnează rezultatul nativ pentru 0.35.0. [Căutarea în arhive](README.md#native-original-recovery) consemnează separat disponibilitatea recipisei și a raportului Extent, cu amprentele exacte așteptate pentru fiecare original.
+Folosește [catalogul edițiilor](../../../release/README.md) pentru APK-ul acceptat, manifest și rapoartele originale. Confruntă hash-ul APK-ului observat, scenariul și profilul de afișaj cu întrebarea. Consultă [recuperarea din arhive](README.md#native-original-recovery) pentru edițiile istorice.

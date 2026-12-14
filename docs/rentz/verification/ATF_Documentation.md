@@ -56,6 +56,29 @@ Guvernanța refuză căile care ies din checkout, inclusiv când ținta există 
 
 Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile din `release/<versiune>/` rămân imuabile după publicare și sunt validate prin hash-ul payloadului din catalogul release-ului; nu se rescriu pentru a satisface reguli editoriale introduse ulterior.
 
+<a id="feedback-closeout"></a>
+
+### De la observație la ghidul responsabil
+
+~~~mermaid
+flowchart LR
+    accTitle: Revizuirea unui punct din feedbackul Rentz
+    accDescr: Confruntă sursa și testul responsabil. Criteriul demonstrat lasă regula în ghid și recipisa la rulare. Lucrul rămas stă în registru.
+    SOURCE["Cod live și test"] -->|verifică| EVIDENCE{"Criteriu îndeplinit?"}
+    EVIDENCE -->|rămas| BACKLOG["Criteriu deschis"]
+    EVIDENCE -->|probat| CONTRACT["Ghid responsabil"]
+    CONTRACT -->|leagă| ORIGINAL["Dovada originală"]
+~~~
+
+<details>
+<summary><strong>Legendă — Închidere și dovezi</strong></summary>
+
+- **Criteriu deschis** — precizează responsabilul, impactul și observația rămasă. Păstrează criteriul activ când doar o parte este verificată.
+- **Ghid responsabil** — pune regula stabilă și testele la proprietarul lor. Elimină punctul închis din feedback și păstrează traseul pentru ancorele publicate încă folosite.
+- **Rulare** — păstrează XML-urile native, logurile și recipisele lângă execuție. Originalele de livrare versionate rămân în catalog.
+
+</details>
+
 ## Verificarea afirmațiilor
 
 | Afirmație | Sursă de adevăr | Control local |

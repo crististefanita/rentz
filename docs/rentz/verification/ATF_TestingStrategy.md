@@ -101,7 +101,12 @@ Actualizează împreună selecția, fixture-ul RAG și [controlul schimbării te
 | Repetă măsurarea | Folosește aceleași fișiere de clasă și aceeași versiune JaCoCo. Notează pentru metodă ramurile acoperite și totalul, apoi cazurile trecute înainte și după schimbarea testului. |
 | Verifică aserțiunea | Rulează cazul nou pe o copie izolată din care ai eliminat condiția. Păstrează eșecul așteptat alături de logurile JUnit și de XML-ul JaCoCo original. |
 
-[Exemple de componente Rentz](../../feedback/ATF_RentzQuality.md#evidence-map) · [Exemplu cu rejucarea mâinii și probele de componentă păstrate](../../feedback/ATF_RentzQuality.md#public-replay-coverage)
+<a id="rentz-component-evidence"></a>
+
+| Schimbare | Dovadă directă |
+| --- | --- |
+| Rejucarea publică | Reia prima levată și un pas forțat la Rentz. Refuză alt actor, alt set de cărți legale sau alte puncte decontate. [Probe unitare de evaluare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionEvaluatorUnitTest.java) · [Componente de eșantionare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/search/DecisionMomentsTest.java) |
+| Reluarea mesei | Confruntă scorul și trecerea la mâna următoare prin [jurnalul comun](#next-hand-after-resume). Exercită comenzile invalide și proprietarii revocați în [testele checkpoint-ului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/SessionJsonValidationTest.java) și [testele controlerului](../../../rentz-lab-app/app/src/test/java/ro/rentzlab/app/lifecycle/SessionControllerTest.java). |
 
 ## Alegerea probelor Android
 
