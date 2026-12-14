@@ -20,7 +20,7 @@ The ATF verifies the game engine and its platform adapters in separate layers: o
 | Android Gradle Plugin 9.5.0 · Android SDK 36 | Builds the native app and JVM tests for Android adapters. <br> [Android build](rentz-lab-app/build.gradle) · [App module](rentz-lab-app/app/build.gradle) |
 | TeaVM 0.15.0 | Compiles the Java adapter for the static browser edition. <br> [TeaVM dependencies](atf-ui-browser/pages/teavm-dependencies.xml) · [Browser adapter](atf-ui-browser/README.md) |
 | JUnit Jupiter 5.11.0 · JUnit 4.13.2 | Jupiter covers the engine and Maven ATF; Android app JVM tests use JUnit 4. <br> [Maven versions](pom.xml) · [Engine](rentz-lab-app/game-core/build.gradle) · [App](rentz-lab-app/app/build.gradle) |
-| ATF Reporting 1.0.0-j27 · ExtentReports 5.1.2 | Publishes auditable HTML reports for selected collections; individual unit tests are not automatically presented as Extent reports. <br> [Reporting contract](lib/README.Reporting.md) · [Library POM](lib/atf-reporting-1.0.0-j27.pom) |
+| ATF Reporting · ExtentReports 5.1.2 | Publishes auditable HTML reports for selected collections; individual unit tests are not automatically presented as Extent reports. <br> [Reporting contract](lib/README.Reporting.md) |
 | PowerShell 7 | Coordinates isolated collections, infrastructure qualification, and the release RAG. <br> [Component runner](scripts/run-rentz-components.ps1) · [Release RAG runner](scripts/run-release-rag.ps1) · [Infrastructure](docs/rentz/delivery/ATF_Infrastructure.md) |
 
 These values summarize the current build declarations. The linked POMs, Gradle files, and manifests remain the sources of truth.
