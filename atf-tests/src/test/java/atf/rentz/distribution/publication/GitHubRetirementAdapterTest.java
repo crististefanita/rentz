@@ -48,7 +48,7 @@ class GitHubRetirementAdapterTest {
                 case "/releases/27" -> release(27);
                 case "/releases/27/assets" -> List.of();
                 case "/contents/README.md" -> {
-                    byte[] readme = ("# Rentz\n\n## The game\n\n- [APK]("+PLAN.apkUrl()+")\n- [Online](https://crististefanita.github.io/rentz/)\n\n## Documentation\n\n[Release catalog](release/README.md)\n").getBytes(StandardCharsets.UTF_8);
+                    byte[] readme = ("# Rentz\n\n## The game\n\n- [APK]("+PLAN.apkUrl()+")\n- [Online](https://crististefanita.github.io/rentz/)\n\n## Documentation\n\n[Release catalog](artifacts/README.md)\n").getBytes(StandardCharsets.UTF_8);
                     yield Map.of("encoding","base64","size",readme.length,"content",Base64.getEncoder().encodeToString(readme));
                 }
                 default -> throw new IOException("Unexpected endpoint: " + path);

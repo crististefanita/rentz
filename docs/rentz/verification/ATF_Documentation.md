@@ -12,7 +12,7 @@ Un README orientează cititorul către contractul care deține comportamentul. P
 | Ghid normativ | Mecanism, invariante, excepții și testul care le verifică | [Ghidurile Rentz](../README.md) |
 | Feedback | Lacună deschisă, efect, responsabil și criteriu observabil de închidere | [Registrul activ](../../feedback/README.md) |
 | Dovezi ale unei rulări | Commit, selecție, rezultat, raport și amprente | [Depozitul extern](../delivery/ATF_Infrastructure.md) |
-| Snapshot versionat de release | Dovezile unei ediții publicate, legate de payload prin hash | `release/<versiune>/` |
+| Snapshot versionat de release | Dovezile unei ediții publicate, legate de payload prin hash | `artifacts/<versiune>/` |
 
 Folosește un titlu principal, secțiuni în ordine și blocuri de cod tipizate. Păstrează detaliile secundare în tabele scurte sau în `<details>`.
 
@@ -54,7 +54,7 @@ Folosiți [indexul Rentz](../README.md) și `README.md` din grup pentru a găsi 
 
 Guvernanța refuză căile care ies din checkout, inclusiv când ținta există pe mașina autorului. Ghidurile retrase se consultă la revizia Git a sursei. Documentele edițiilor publicate se verifică prin manifestul ediției. Probele mutante verifică și un document valid în aceeași rulare. [Politica documentelor](../../../config/documentation-policy.json) · [Controalele](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/DocumentationControlsTest.java)
 
-Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile din `release/<versiune>/` rămân imuabile după publicare și sunt validate prin hash-ul payloadului din catalogul release-ului; nu se rescriu pentru a satisface reguli editoriale introduse ulterior.
+Validatorii de stil și relocabilitate acoperă ghidurile active. Snapshot-urile din `artifacts/<versiune>/` rămân imuabile după publicare și sunt validate prin hash-ul payloadului din catalogul release-ului; nu se rescriu pentru a satisface reguli editoriale introduse ulterior.
 
 <a id="feedback-closeout"></a>
 
@@ -86,7 +86,7 @@ flowchart LR
 | Module și dependențe | [Reactorul Maven](../../../pom.xml) și [modulele Gradle](../../../rentz-lab-app/settings.gradle) | Inventarul sursei și verificările de adopție binară. |
 | Comandă și selecție offline | [Colecțiile declarate](../../../config/test-collections.json) și [lansatorul](../../../scripts/run-rentz-components.ps1) | Contractul documentar verifică lansatoarele declarate. |
 | Numărul mâinilor și ordinea nativă | [Runnerul Android](../../../atf-tests/tools/run-shared-ui-sanity.ps1) și [verificatorul nativ](../../../atf-tests/src/main/java/atf/rentz/distribution/evidence/NativeUiEvidence.java) | [Verificarea factuală](../../../atf-tests/src/test/java/atf/rentz/governance/documentation/factual/DocumentationNativeFlowTest.java) confruntă afirmația din README și ghiduri cu numărul și primul contract din sursă. |
-| Linkul APK și ediția activă | [Catalogul ediției](../../../release/index.json) și [verificatorul README](../../../scripts/verify-release-readme.ps1) | Catalogul verifică forma locală, iar poarta post-publicare confruntă README-ul remote și descărcarea. |
+| Linkul APK și ediția activă | [Catalogul ediției](../../../artifacts/index.json) și [verificatorul README](../../../scripts/verify-release-readme.ps1) | Catalogul verifică forma locală, iar poarta post-publicare confruntă README-ul remote și descărcarea. |
 
 Folosește o singură afirmație vizibilă cu eticheta **Traseul Android de release** în README-ul principal, README-ul testelor și ghidurile Android, release și strategie. Celelalte explicații trimit la contractul de release. Probele resping o afirmație absentă, duplicată, greșită sau ascunsă într-un exemplu de cod.
 

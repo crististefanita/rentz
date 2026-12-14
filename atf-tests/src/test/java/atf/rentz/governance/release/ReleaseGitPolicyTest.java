@@ -22,9 +22,9 @@ class ReleaseGitPolicyTest {
 
     @Test void releaseAndApkBuildInputsDisableGitTextConversion() throws Exception {
         Path root=atf.rentz.distribution.ReleaseCatalog.root();
-        String version=atf.rentz.distribution.ReleaseCatalog.read(root.resolve("release/index.json")).required("currentVersion").asText();
-        var paths=new ArrayList<>(List.of("release/"+version+"/README.md","release/"+version+"/RentzLab-"+version+".apk",
-                "release/"+version+"/reports/component.html","rentz-lab-app/app/build.gradle"));
+        String version=atf.rentz.distribution.ReleaseCatalog.read(root.resolve("artifacts/index.json")).required("currentVersion").asText();
+        var paths=new ArrayList<>(List.of("artifacts/"+version+"/README.md","artifacts/"+version+"/RentzLab-"+version+".apk",
+                "artifacts/"+version+"/reports/component.html","rentz-lab-app/app/build.gradle"));
         try (var files=Files.list(root.resolve("lib"))) {
             files.filter(p -> p.toString().endsWith(".jar") || p.toString().endsWith(".pom"))
                     .forEach(p -> paths.add("lib/"+p.getFileName()));
@@ -35,14 +35,14 @@ class ReleaseGitPolicyTest {
     @Test void missingAutomaticForcedAndNestedTextRulesAreRejected() throws Exception {
         Path fixture = Files.createDirectory(temporary.resolve("repository with spaces"));
         AuditedAssertions.assertFalse(Files.exists(fixture.resolve(".git")), "TMP source copies do not require repository metadata");
-        String evidence = "release/1.2.0/reports/report.html";
-        for (String policy : List.of("", "release/** text=auto\n", "release/** text eol=crlf\n",
-                "release/** -text\nrelease/1.2.0/reports/*.html text\n")) {
+        String evidence = "artifacts/1.2.0/reports/report.html";
+        for (String policy : List.of("", "artifacts/** text=auto\n", "artifacts/** text eol=crlf\n",
+                "artifacts/** -text\nartifacts/1.2.0/reports/*.html text\n")) {
             Files.writeString(fixture.resolve(".gitattributes"), policy);
             AuditedAssertions.assertFalse(textConversions(fixture, List.of(evidence)).isEmpty(),
                     "Missing or overriding attributes must not qualify immutable evidence");
         }
-        Files.writeString(fixture.resolve(".gitattributes"), "release/** -text\n");
+        Files.writeString(fixture.resolve(".gitattributes"), "artifacts/** -text\n");
         AuditedAssertions.assertEquals(List.of(), textConversions(fixture, List.of(evidence)),
                 "The healthy neighboring policy preserves evidence bytes");
     }
@@ -56,7 +56,7 @@ class ReleaseGitPolicyTest {
         inputs.put("docs/feedback/release.md", "# Relecture\n\nVérification.\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         inputs.put("docs/rentz/contract.md", "# Contract\r\n\r\nReceipt.\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         inputs.put("rentz-reference/tools/runner.ps1", "Write-Output 'fixture'\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        inputs.put("release/0.1.0/report.json", new byte[]{'{', '}', 13, 10});
+        inputs.put("artifacts/0.1.0/report.json", new byte[]{'{', '}', 13, 10});
         var expected = new LinkedHashMap<String, String>();
         for (var input : inputs.entrySet()) {
             Path path = fixture.resolve(input.getKey());

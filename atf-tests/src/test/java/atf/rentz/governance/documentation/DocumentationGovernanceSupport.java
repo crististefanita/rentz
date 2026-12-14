@@ -167,6 +167,6 @@ public final class DocumentationGovernanceSupport {
     }
 
     static boolean isImmutableReleaseSnapshot(String relative) {
-        return relative.replace('\\', '/').matches("release/[0-9]+\\.[0-9]+\\.[0-9]+/.+");
+        return relative.replace('\\', '/').matches("artifacts/[0-9]+\\.[0-9]+\\.[0-9]+/.+");
     }
 }

@@ -8,8 +8,11 @@
 /rentz-lab-app/game-core/build/
 /rentz-lab-app/algorithm-build/.gradle/
 /rentz-lab-app/local.properties
-/release/**/*.apk
-/release/**/*.apk.sha256
+/artifacts/**/*.apk
+/artifacts/**/*.apk.sha256
 *.p12
 *.jks
 *.keystore
+
+# Test report output
+/artifacts/runs/

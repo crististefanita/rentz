@@ -232,7 +232,7 @@ flowchart LR
 
 ## Dosarul selectat al livrării
 
-Folosește [catalogul edițiilor](../../../release/README.md) pentru manifestul și rapoartele originale publicate în Git. Descarcă APK-ul și checksum-ul în `distribution/incoming/<versiune>`. Păstrează recipisele complete, XML-urile, logurile și celelalte fișiere atestate la căile rulării sau în dosarul portabil. [Procesul APK](ATF_Release.md)
+Folosește [catalogul edițiilor](../../../artifacts/README.md) pentru manifestul și rapoartele originale publicate în Git. Descarcă APK-ul și checksum-ul în `distribution/incoming/<versiune>`. Păstrează recipisele complete, XML-urile, logurile și celelalte fișiere atestate la căile rulării sau în dosarul portabil. [Procesul APK](ATF_Release.md)
 
 ## Bootstrap și calificare executabilă
 

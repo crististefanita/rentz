@@ -200,7 +200,7 @@ class SourceLayoutTest {
     void reactorAndBinaryOwnershipMatchTheDeclaredPerimeter() throws Exception {
         Path root = locateProjectRoot();
         var layout = policy(root);
-        var maven = SourceInventory.maven(root, Set.of(".git", ".idea", ".gradle", "target", "build", "release", "lib", "ui-library"));
+        var maven = SourceInventory.maven(root, Set.of(".git", ".idea", ".gradle", "target", "build", "artifacts", "lib", "ui-library"));
         var modules = SourceInventory.reactorModules(root, maven.poms());
         assertEquals(strings(layout.required("mavenModules")), modules);
         assertEquals(modules.size() + 1, maven.poms().size(), "All discovered POMs must have reactor ownership");

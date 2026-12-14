@@ -45,7 +45,7 @@ flowchart LR
 
 ## Perechea de ediții publicate
 
-[Catalogul edițiilor](../../../release/README.md) păstrează edițiile calificate curentă și precedentă. Câmpul `qualification.catalogReports` identifică fișierele publicate în Git.
+[Catalogul edițiilor](../../../artifacts/README.md) păstrează edițiile calificate curentă și precedentă. Câmpul `qualification.catalogReports` identifică fișierele publicate în Git.
 
 Verifică ambele dosare portabile înainte de închiderea publicării. Fiecare tag fixează sursa calificată.
 
@@ -75,7 +75,7 @@ flowchart LR
 <details>
 <summary><strong>Legendă — Ce păstrează perechea publicată</strong></summary>
 
-- **Catalog** — `release/index.json` ordonează versiunile publicate de la nouă la veche. Candidatul ocupă un câmp separat până la publicare.
+- **Catalog** — `artifacts/index.json` ordonează versiunile publicate de la nouă la veche. Candidatul ocupă un câmp separat până la publicare.
 - **Dovezi** — Păstrați rapoartele Extent originale lângă manifest, APK, checksum, XML și loguri. Verificați dosarul cu amprenta manifestului publicat.
 - **Rotație** — O ediție mai veche poate ieși din catalogul activ conform politicii de retenție. Tagul de sursă și dovezile originale de audit rămân disponibile.
 

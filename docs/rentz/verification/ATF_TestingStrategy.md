@@ -4,7 +4,7 @@
 
 Alege cea mai restrânsă graniță de test care face vizibil comportamentul modificat. Extinde proba când cerința depinde de mediul real de execuție, de randare sau de artefactul instalat. Fiecare rezultat trebuie să identifice cazul, observația și rularea din care provine.
 
-[Matricea modul × nivel](ATF_TestMatrix.md) · [Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../release/README.md)
+[Matricea modul × nivel](ATF_TestMatrix.md) · [Ghidul de testare](ATF_TestingGuide.md) · [Harta testelor executabile](ATF_ExecutableTests.md) · [Colecții și guvernanță](ATF_Qualification.md) · [Acceptanță Android](../adapters/ATF_Android.md) · [Ediția publicată și dovezile ei](../../../artifacts/README.md)
 
 ## Alegerea nivelului
 
@@ -368,7 +368,7 @@ Arhivați fiecare ediție publicată cu tagul de sursă și execuția ei. Dosare
 | Regresie offline | [Colecțiile ATF](ATF_Qualification.md#colecții-și-populații) aleg Maven și Android JVM. <br> **Dovezi.** [Extent-ul suitei și receipt-ul de execuție](ATF_Components.md#execuție) leagă manifestul sursei de inventarul XML și de verdict. |
 | Efect vizibil pe dispozitiv | [Acceptanța Android](../adapters/ATF_Android.md#livrabile-și-limite) fixează APK-ul și profilul verificat. <br> **Dovezi.** Raportul Extent nativ, capturile originale și receipt-ul cu acțiunile, rezultatele și restaurarea. |
 | Probă manuală pe dispozitiv sau în browser | Notează amprenta artefactului sau revizia publicată, platforma și profilul, pașii, rezultatul așteptat și cel observat, plus captura sau logul original. Atașează dovada la scenariul verificat. Verdictul acoperă observația respectivă. |
-| Ediție deja publicată | [Catalogul de release](../../../release/README.md) duce la manifestul ediției. <br> **Dovezi.** APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
+| Ediție deja publicată | [Catalogul de release](../../../artifacts/README.md) duce la manifestul ediției. <br> **Dovezi.** APK-ul și checksum-ul din GitHub, plus rapoartele și receipt-urile originale identificate de manifest. |
 
 O rulare focalizată dovedește scenariile selectate. Probele manuale sprijină revizuirea operatorului. Decizia de release folosește recipisele legate de sursă și rapoartele originale din [procesul de livrare](../delivery/ATF_Release.md#ordinea-calificării-android-curente).
 

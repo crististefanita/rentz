@@ -177,7 +177,7 @@ function Get-CatalogReportBlobHash([string]$ProjectRoot, [string]$Object) {
 
 function Confirm-CatalogReports($Gates, [string]$Source, [string]$Version, [string]$ApkSha256,
         [string]$ProjectRoot, [string]$Branch, [string]$Commit, $ExecutionArchive = $null) {
-    $folder = "release/$Version"
+    $folder = "artifacts/$Version"
     $json = (git -C $ProjectRoot show "${Commit}:$folder/release-validation.json") -join [char]10
     if ($LASTEXITCODE) { throw "The published manifest is missing from $Branch." }
     $manifest = $json | ConvertFrom-Json
@@ -326,10 +326,10 @@ git -C $project merge-base --is-ancestor $source $head
 if($LASTEXITCODE){throw 'The pushed README must descend from the qualified source.'}
 $readme = (git -C $project show ($head+':README.md')) -join "`n"
 if($LASTEXITCODE){throw 'The pushed README is missing.'}
-$catalog = (git -C $project show ($head+':release/index.json')) -join "`n"
+$catalog = (git -C $project show ($head+':artifacts/index.json')) -join "`n"
 if($LASTEXITCODE){throw 'The pushed release catalog is missing.'}
 $catalog = $catalog | ConvertFrom-Json
-$readmeReleaseUrl = 'release/README.md'
+$readmeReleaseUrl = 'artifacts/README.md'
 if($catalog.browserUrl -cne 'https://crististefanita.github.io/rentz/'){
     throw 'The pushed release catalog does not identify the governed browser game.'
 }
@@ -337,7 +337,7 @@ git -C $project cat-file -e "${head}:$readmeReleaseUrl"
 if ($LASTEXITCODE) { throw 'The pushed release documentation is missing.' }
 Confirm-ReadmeGameLinks $readme $readmeReleaseUrl $direct $catalog.browserUrl
 if($Restricted){
-    $tracked = (git -C $project show ($head+":release/restricted-$version.json")) -join "`n"
+    $tracked = (git -C $project show ($head+":artifacts/restricted-$version.json")) -join "`n"
     if($LASTEXITCODE){throw 'The pushed restricted distribution record is missing.'}
     $tracked = $tracked | ConvertFrom-Json
     if(($catalog.currentVersion -cne $version -and $catalog.candidate.version -cne $version) -or
@@ -371,7 +371,10 @@ $catalogReports = @(if (!$Restricted) {
             $previousSource -cnotmatch '^[a-f0-9]{40}$') {
         throw 'Public closeout requires the qualified predecessor.'
     }
-    $manifestObject = $source + ":release/$previous/release-validation.json"
+    $sourceIndex = git -C $project ls-tree --name-only $source -- artifacts/index.json
+    if ($LASTEXITCODE) { throw 'Could not locate the qualified source catalog.' }
+    $sourceCatalog = if ($sourceIndex -ceq 'artifacts/index.json') { 'artifacts' } else { 'release' }
+    $manifestObject = $source + ":$sourceCatalog/$previous/release-validation.json"
     if ((Get-CatalogReportBlobHash $project $manifestObject) -cne $baseline.manifestSha256) {
         throw 'The predecessor manifest differs from the original local catalog gate.'
     }
@@ -388,7 +391,7 @@ $catalogReports = @(if (!$Restricted) {
             artifactBytes=$original.bytes; receiptSha256=$original.sha256
         }
     })
-    $roCatalogJson = (git -C $project show ($roHead+':release/index.json')) -join [char]10
+    $roCatalogJson = (git -C $project show ($roHead+':artifacts/index.json')) -join [char]10
     if ($LASTEXITCODE) { throw 'The Romanian release index is unavailable.' }
     $roCatalog = $roCatalogJson | ConvertFrom-Json
     foreach ($edition in @(

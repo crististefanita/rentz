@@ -168,4 +168,4 @@ Jurnalul numește versiunea regulilor separat de profilul numeric și politica j
 
 ## Unde găsești originalele
 
-Folosește [catalogul edițiilor](../../../release/README.md) pentru APK-ul acceptat, manifest și rapoartele originale. Confruntă hash-ul APK-ului observat, scenariul și profilul de afișaj cu întrebarea. Consultă [recuperarea din arhive](README.md#native-original-recovery) pentru edițiile istorice.
+Folosește [catalogul edițiilor](../../../artifacts/README.md) pentru APK-ul acceptat, manifest și rapoartele originale. Confruntă hash-ul APK-ului observat, scenariul și profilul de afișaj cu întrebarea. Consultă [recuperarea din arhive](README.md#native-original-recovery) pentru edițiile istorice.

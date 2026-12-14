@@ -326,7 +326,7 @@ Limita este unilaterală, la 97,5% pentru fiecare familie. Promovarea cere o lim
 
 APK-ul semnat leagă proba de setările livrate `MATCH_WIN_PROVEN` și `PUBLIC_VOID_AWARE`, cu opt lumi și 65.536 de tranziții. Recipisa smoke arhivată pentru Android API 28 identifică același APK prin SHA-256. O schimbare de motor sau de politică cere admitere proprie.
 
-[Dovezile originale ale arenei și samplerului](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [APK-ul publicat](../../../release/README.md)
+[Dovezile originale ale arenei și samplerului](evidence/rentz-0366-ai-evidence.zip) · [SHA-256](evidence/rentz-0366-ai-evidence.zip.sha256) · [APK-ul publicat](../../../artifacts/README.md)
 
 <details>
 <summary><strong>Conținut și reutilizare</strong></summary>

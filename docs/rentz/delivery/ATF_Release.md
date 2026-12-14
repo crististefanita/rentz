@@ -26,7 +26,7 @@ Folosește [reluarea calificării](../verification/ATF_Qualification.md#recoveri
 
 | Platformă | Livrare și verificare |
 | --- | --- |
-| Android | [Catalogul APK-urilor semnate](../../../release/README.md), cu dosarul RAG și verificarea APK-ului instalat. |
+| Android | [Catalogul APK-urilor semnate](../../../artifacts/README.md), cu dosarul RAG și verificarea APK-ului instalat. |
 | Web | [Workflow-ul GitHub Pages](../../../.github/workflows/rentz-pages.yml), cu buildul și calificarea în browser. |
 | iOS nativ | Prioritate foarte mică. O livrare nativă începe după o decizie separată de produs. |
 
@@ -47,13 +47,13 @@ Folosește [reluarea calificării](../verification/ATF_Qualification.md#recoveri
 | Linie nouă de livrare | 0.37.0 | Păstrează majorul, avansează minorul și pune patch-ul la zero. Minorii nepublicați pot fi omiși. |
 | Ruptură de compatibilitate | 1.0.0 | Crește majorul cu unu și pune minorul și patch-ul la zero. |
 
-- `release/index.json` separă `currentVersion` de `candidate.version` și `candidate.versionCode`; pregătirea candidatului nu schimbă linkul produsului.
+- `artifacts/index.json` separă `currentVersion` de `candidate.version` și `candidate.versionCode`; pregătirea candidatului nu schimbă linkul produsului.
 - Alege următoarea versiune din tabel. `versionCode` crește și corespunde valorilor Gradle.
 - Candidatele și rezultatele se pregătesc în workspace-ul Rentz alocat, în afara checkout-ului. Dovezile originale ale rulărilor și APK-urile rămân sub rădăcina de date configurată prin `RENTZ_DATA_ROOT`, niciodată în TEMP arbitrar.
 - Runner-ele folosesc workspace-uri externe înregistrate `components-<id>`, cu descriptor pentru proprietar, tip, ID și `sourceRoot`; RAG acceptă stagingul Android JVM numai când toate valorile corespund politicii și candidatului fixat.
 - Promovarea în `main` păstrează același commit, manifest, rapoarte, APK și checksum. Orice schimbare de octeți cere o nouă calificare.
 - După publicare și verificarea accesului, promovați versiunea la `currentVersion`, actualizați README-ul și eliminați `candidate` când acesta coincide cu ediția publicată.
-- Revizuiți octeții exacți din `rentz-lab-app/app/build.gradle` și `release/index.json` în [registrul schimbărilor de test](../../../config/test-change-controls.json). Actualizați intrările afectate la pregătirea candidatului și la promovarea catalogului publicat. [Procedura de revizie](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explică păstrarea bazei de comparație și înregistrarea dovezii.
+- Revizuiți octeții exacți din `rentz-lab-app/app/build.gradle` și `artifacts/index.json` în [registrul schimbărilor de test](../../../config/test-change-controls.json). Actualizați intrările afectate la pregătirea candidatului și la promovarea catalogului publicat. [Procedura de revizie](../verification/ATF_Qualification.md#revizuirea-unei-schimbări-de-test) explică păstrarea bazei de comparație și înregistrarea dovezii.
 
 Buildul de produs pornește numai după calificarea aceleiași surse prin probe offline și prin APK-ul separat de test. Verdictul de dinaintea buildului și revizuirea promovării folosesc dovezi diferite.
 
@@ -394,7 +394,7 @@ Pornește de la manifestul ediției. El identifică rapoartele Extent originale 
 
 | Fișier | Rol |
 |---|---|
-| `release/index.json` | Versiunea curentă, repository-ul și lista a cel mult două ediții publicate, de la nouă la veche. |
+| `artifacts/index.json` | Versiunea curentă, repository-ul și lista a cel mult două ediții publicate, de la nouă la veche. |
 | release-validation.json | Identitatea binarului, starea, calificarea și inventarul hash-urilor. |
 | README și release-notes | Descărcare și capabilități confirmate; testele se explică prin legătura către reports. |
 | reports/README | Scopul fiecărei selecții, proveniența, suprapunerile și limitele ei. |
@@ -580,7 +580,7 @@ flowchart LR
 
 - **Descărcări** — calea autentificată și cea anonimă citesc separat APK-ul și checksum-ul. Se verifică tagul `latest`, inventarul, dimensiunea, SHA-256 și CRC-urile arhivei APK.
 - **Transport** — tokenul API rămâne la GitHub și nu este transmis CDN-ului. Proba Android poate consuma redirectul temporar al asset-ului, fără să îl includă în raport.
-- **Catalog.** Publică cele două Extent originale calificate în `release/<versiune>/reports/` pe fiecare ramură. Adaugă linkurile în indexul de rapoarte, căile în `qualification.catalogReports`, iar dimensiunile și amprentele în `integrity.files`.
+- **Catalog.** Publică cele două Extent originale calificate în `artifacts/<versiune>/reports/` pe fiecare ramură. Adaugă linkurile în indexul de rapoarte, căile în `qualification.catalogReports`, iar dimensiunile și amprentele în `integrity.files`.
 - **Închidere.** După push, folosește același raport RAG. Verificatorul confruntă fișierele din ambele ediții păstrate, inclusiv fiecare [ZIP de execuție](#execution-proof-catalog) declarat, și consemnează verificările în `catalogReports`.
 - **Retragere** — eligibilitatea cere și cele două Extent originale. Operația separată recitește autoritatea canalului, `latest` și descărcările înainte de a modifica edițiile vechi.
 
@@ -590,7 +590,7 @@ flowchart LR
 
 Pentru verificarea directă a eligibilității, transmite `-ComponentExtent` și `-NativeExtent` cu fișierele originale. Proba de acces are propria execuție, separată de regresia offline.
 
-[Calificarea componentelor](../verification/ATF_Qualification.md) · [Protocolul Android](../adapters/ATF_Android.md) · [Catalogul livrării](../../../release/README.md)
+[Calificarea componentelor](../verification/ATF_Qualification.md) · [Protocolul Android](../adapters/ATF_Android.md) · [Catalogul livrării](../../../artifacts/README.md)
 
 ### Reluarea publicării GitHub
 
@@ -740,7 +740,7 @@ Distribuiți candidatul numai după calificarea RAG locală și verificarea semn
 
 - Confirmați prin API că repository-ul GitHub al artefactelor este privat înainte de upload. Un repository privat separat, al aceluiași proprietar, permite păstrarea accesului existent la surse. Tagul din ambele repository-uri identifică același commit calificat.
 - Verificați permisiunile și descărcați APK-ul și fișierul SHA-256 din GitHub Releases cu un cont autorizat. Confruntați dimensiunea, digestul și numele fișierului cu binarul calificat. Păstrați dovada în dosarul extern, fără acreditări sau URL-uri temporare.
-- Registrul `release/restricted-<versiune>.json` leagă release-ul și asset-ul privat de manifestul ediției active. Catalogul refuză o a doua rută de descărcare în README.
+- Registrul `artifacts/restricted-<versiune>.json` leagă release-ul și asset-ul privat de manifestul ediției active. Catalogul refuză o a doua rută de descărcare în README.
 - După push, folosiți `verify-release-readme.ps1 -Restricted` cu raportul RAG local calificat și proba de descărcare autentificată. `run-release-rag.ps1 -PublicationEvidence <dovezi> -RestrictedPublication` transmite și rapoartele din rulările calificate.
 - `retirement.extentEvidence` păstrează calea, lungimea, SHA-256 și commitul fiecărui Extent verificat. Un fișier lipsă, modificat sau atribuit altei surse blochează retragerea. Verificarea descărcării are verdict propriu.
 

@@ -206,10 +206,10 @@ Import-Module (Join-Path $project 'scripts/RentzQuickReleaseChecks.psm1') -Force
 
 function Setup-QuickCatalog([string]$Name) {
     $c = Setup $Name
-    $path = Join-Path $c.project 'release/0.1.0'
+    $path = Join-Path $c.project 'artifacts/0.1.0'
     $null = New-Item -ItemType Directory -Force -Path $path
     '{"currentVersion":"0.1.0","versions":["0.1.0"]}' |
-        Set-Content -LiteralPath (Join-Path $c.project 'release/index.json')
+        Set-Content -LiteralPath (Join-Path $c.project 'artifacts/index.json')
     $manifest = [ordered]@{
         qualification = [ordered]@{
             catalogReports = [ordered]@{
@@ -248,7 +248,7 @@ Case 'Quick retains release impact and scans the actual registry' {
     $record = Invoke-QuickCatalogFixture $c
     Require ($record.status -ceq 'PASS' -and $record.affectedPaths[0] -ceq 'scripts/fixture.ps1' -and
         $record.sourceCommit -ceq ('b'*40) -and $record.baseCommit -ceq ('a'*40) -and
-        $record.checkedEditions[0] -ceq 'release/0.1.0/release-validation.json') 'The registry and catalog receipt differs from the request'
+        $record.checkedEditions[0] -ceq 'artifacts/0.1.0/release-validation.json') 'The registry and catalog receipt differs from the request'
 }
 Case 'Quick retains a skip or the original unregistered producer diagnostic' {
     $c = Setup-QuickCatalog 'quick-registry-blocked'
@@ -269,7 +269,7 @@ Case 'Quick and closeout require the original catalog report declarations' {
     $record = Invoke-QuickCatalogFixture $c
     $log = Get-Content -Raw -LiteralPath (Join-Path $c.evidence 'release-checks.log')
     Require ($record.status -ceq 'FAIL' -and $record.diagnostic -match 'catalog report declarations are incomplete' -and
-        $log -match 'release/0.1.0/release-validation.json') 'The catalog admitted a missing ZIP declaration'
+        $log -match 'artifacts/0.1.0/release-validation.json') 'The catalog admitted a missing ZIP declaration'
 }
 $failed=@($results|Where-Object{$_.status-ne'PASS'})
 [ordered]@{status=$(if($failed.Count){'FAIL'}else{'PASS'});tests=$results.Count;failed=$failed.Count;fixture=$fixture;results=$results}|ConvertTo-Json -Depth 6|Set-Content -LiteralPath (Join-Path $RunRoot 'controls.json') -Encoding utf8NoBOM

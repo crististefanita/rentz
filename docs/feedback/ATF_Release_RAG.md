@@ -18,7 +18,7 @@ Controlul găzduit verifică declanșarea, formatul commitului și versiunea în
 | Ambele ramuri declară și leagă ZIP-ul de execuție al ediției. | Amprenta din catalog, verdictul ZIP din clonă curată și recipisa de închidere a publicării. |
 | Pilotul revizuiește dosarul semnat original al rulării private. | Recipisa reviziei și referințele către raportul de instalare, dovada semnăturii și XML-urile originale. |
 
-[Dosarul Android publicat](../../release/README.md) păstrează ultimul APK semnat și originalele calificării manuale.
+[Dosarul Android publicat](../../artifacts/README.md) păstrează ultimul APK semnat și originalele calificării manuale.
 
 ## Calificarea permisiunilor pe canalul GitHub
 

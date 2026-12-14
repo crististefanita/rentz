@@ -4,6 +4,12 @@
 
 Catalogul păstrează două ediții calificate. Fiecare ediție are în Git manifestul și ambele rapoarte Extent originale. GitHub Releases publică APK-ul semnat și checksum-ul.
 
+## Rulări automate de teste
+
+[Workflow-ul de calificare JVM](../.github/workflows/rentz-jvm-qualification.yml) păstrează rezultatele testelor în `artifacts/runs/` în spațiul său de lucru. Arhivele încărcate conțin XML-urile, logurile și recipisele rulării.
+
+[Verificarea comună a rapoartelor](../.github/workflows/report-artifacts.yml) verifică destinațiile din [profilul proiectului](../config/atf-report-artifacts.json).
+
 ## Ultima ediție calificată
 
 [Rentz Lab 0.36.6](0.36.6/README.md) este ediția publicată. Versiunea, APK-ul și dovezile de mai jos aparțin sursei atestate de tagul ediției.

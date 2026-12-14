@@ -11,8 +11,8 @@ function Get-RentzQuickReleasePlan {
             $paths = @(($delta -join [char]10) -split [char]0 | Where-Object {
                 $_ -imatch '\.ps(?:1|m1)$' -or
                 $_ -cin @('config/infrastructure-workspaces.json', '.github/workflows/rentz-jvm-qualification.yml',
-                    '.github/workflows/rentz-apk-qualification.yml', 'release/index.json') -or
-                $_ -cmatch '^release/[^/]+/release-validation\.json$'
+                    '.github/workflows/rentz-apk-qualification.yml', 'artifacts/index.json') -or
+                $_ -cmatch '^artifacts/[^/]+/release-validation\.json$'
             } | Sort-Object -CaseSensitive -Unique)
             return [ordered]@{
                 decision = $(if ($paths.Count) { 'release-inputs-changed' } else { 'no-release-inputs-changed' })
@@ -52,15 +52,15 @@ function Invoke-RentzQuickReleaseChecks {
             throw $receipt.findings[0].code
         }
 
-        $catalog = Get-Content -Raw -LiteralPath (Join-Path $ProjectRoot 'release/index.json') | ConvertFrom-Json
+        $catalog = Get-Content -Raw -LiteralPath (Join-Path $ProjectRoot 'artifacts/index.json') | ConvertFrom-Json
         if (!$catalog.versions -or $catalog.currentVersion -cnotin $catalog.versions) { throw 'The retained release catalog is incomplete.' }
         foreach ($version in $catalog.versions) {
             if ($version -cnotmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') { throw 'Invalid version in the retained release catalog.' }
-            $relative = "release/$version/release-validation.json"
+            $relative = "artifacts/$version/release-validation.json"
             $manifestPath = Join-Path $ProjectRoot $relative
             Assert-AtfPhysicalPath -Path $manifestPath
             $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
-            $archive = Join-Path $ProjectRoot "release/$version/reports/RentzLab-$version-execution.zip"
+            $archive = Join-Path $ProjectRoot "artifacts/$version/reports/RentzLab-$version-execution.zip"
             $null = Get-RentzCatalogReportPaths -Manifest $manifest -Version $version -Edition $relative -RequireArchive:(Test-Path -LiteralPath $archive)
             $receipt.checkedEditions += $relative
         }
