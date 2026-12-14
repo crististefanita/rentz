@@ -324,7 +324,7 @@ flowchart LR
 
 </details>
 
-[Rezultatele Web consemnate și căile către originale](../docs/rentz/adapters/README.md#web-evidence-records)
+[Indexul dovezilor pentru Android și Web](../docs/rentz/adapters/README.md#rag-evidence)
 
 ## Surse
 

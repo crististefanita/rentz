@@ -89,8 +89,6 @@ flowchart LR
 
 [Calificare și recuperarea dovezilor](../verification/ATF_Qualification.md#recovering-qualification) · [Pilotul LangGraph pentru revizuirea dovezilor](../verification/ATF_Qualification.md#langgraph-evidence-review)
 
-**Exemplu arhivat.** Pentru rularea din 8 decembrie 2026 pe commitul `e36f6c3`, pornește de la `validation/rentz-offline-20261208-e36f6c3/rag-intake.json` din depozitul extern de dovezi. Urmărește referințele către rezultatele originale, inclusiv încercările folosite la reluare.
-
 | Întrebarea de verificare | De unde începem | Cu ce confirmăm |
 | --- | --- | --- |
 | Ce a rulat și pe ce sursă? | `source-identity.json` și `rag-intake.json` | `host-result.json` și logul comenzii pentru acea încercare. |
@@ -234,7 +232,7 @@ flowchart LR
 
 ## Dosarul selectat al livrării
 
-Directorul `release` păstrează catalogul, documentele ediției active și manifestele cu digesturi. APK-ul și checksum-ul verificat se descarcă în `distribution/incoming/<versiune>`. Rapoartele, XML-urile, capturile și intrările atestate rămân în locațiile externe ale rulării. [Procesul APK](ATF_Release.md)
+Folosește [catalogul edițiilor](../../../release/README.md) pentru manifestul și rapoartele originale publicate în Git. Descarcă APK-ul și checksum-ul în `distribution/incoming/<versiune>`. Păstrează recipisele complete, XML-urile, logurile și celelalte fișiere atestate la căile rulării sau în dosarul portabil. [Procesul APK](ATF_Release.md)
 
 ## Bootstrap și calificare executabilă
 

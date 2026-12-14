@@ -54,6 +54,63 @@ $matches[0] | ConvertTo-Json
 
 </details>
 
+<a id="test-change-execution"></a>
+
+## Rulează verificările
+
+| Schimbare | Test și selector | Dovada așteptată |
+| --- | --- | --- |
+| Registru, bază sau căi protejate | Maven · `atf-tests` · [`TestChangeGovernanceTest`](../../atf-tests/src/test/java/atf/rentz/governance/changes/TestChangeGovernanceTest.java) | `protectedTestDifferencesNeedExactReviewedControlsAgainstActualGit` verifică ediția candidată. `realRepositoryTracksStagedUnstagedUntrackedAndDeletedTests` verifică validatorul într-un depozit de test, inclusiv pentru schimbări fără revizie. |
+| Motor · limitele configurării | Maven · `rentz-lab-app/game-core` · [`PolicySettingsUnitTest`](../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/ai/PolicySettingsUnitTest.java) | `acceptsInclusiveBudgetAndWeightLimits` acceptă ambele limite. `rejectsBudgetsOutsideTheAllowedRange` așteaptă o excepție pentru fiecare buget din afara intervalului. |
+| Comportament Android pe gazdă | Gradle · `:app:testDebugUnitTest` · [Lansatorul Android JVM](../../scripts/test-rentz-android-jvm.ps1) | Păstrează XML-urile Gradle, logul și recipisa. Folosește acceptanța pe dispozitiv pentru gesturi, randare sau reluarea procesului. |
+| Comportamentul adaptorului Web | [Lansatorul de componente Web](../../atf-ui-browser/README.md#compilare-și-verificări-locale) · `Test-RentzBrowserComponents.ps1 -WorkRoot` | Salvează ieșirea lansatorului într-un log din directorul extern. Folosește probele pachetului pentru resursele compilate sau proba în browser pentru ediția publicată. |
+
+Rulează rețetele din rădăcina checkout-ului candidat curat, cu PowerShell 7, JDK 21 și Maven în PATH. Setează `$workRoot` la un director absolut în afara checkout-ului. Lansatorul creează o rulare nouă pentru fiecare rețetă.
+
+<details>
+<summary><strong>Rulează validatorul registrului pentru candidat</strong></summary>
+
+Lansatorul execută testele din copia fixată a sursei. Transmite validatorului checkout-ul Git original ca să poată rezolva strămoșul înregistrat.
+
+```powershell
+$source = (Get-Location).Path
+$commit = (git rev-parse --verify HEAD).Trim()
+$run = Join-Path $workRoot ("test-change-governance-" + [guid]::NewGuid().ToString("N"))
+$savedOptions = $env:JAVA_TOOL_OPTIONS
+try {
+    $sourceOption = '-Drentz.governance.sourceRoot="{0}"' -f $source
+    $env:JAVA_TOOL_OPTIONS = "$savedOptions $sourceOption".Trim()
+    ./scripts/run-rentz-jvm-evidence.ps1 -RunRoot $run -SourceCommit $commit `
+        -Module atf-tests -Selector 'TestChangeGovernanceTest'
+} finally {
+    $env:JAVA_TOOL_OPTIONS = $savedOptions
+}
+./scripts/run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $run "evidence/result.json")
+```
+
+</details>
+
+<details>
+<summary><strong>Rulează cazurile cu setări acceptate și respinse</strong></summary>
+
+Cei doi selectori expliciți acoperă ambele laturi ale contractului pentru buget.
+
+```powershell
+$commit = (git rev-parse --verify HEAD).Trim()
+$run = Join-Path $workRoot ("policy-settings-" + [guid]::NewGuid().ToString("N"))
+$cases = @('PolicySettingsUnitTest#acceptsInclusiveBudgetAndWeightLimits',
+           'PolicySettingsUnitTest#rejectsBudgetsOutsideTheAllowedRange')
+./scripts/run-rentz-jvm-evidence.ps1 -RunRoot $run -SourceCommit $commit `
+    -Module 'rentz-lab-app/game-core' -Selector $cases
+./scripts/run-rentz-jvm-evidence.ps1 -VerifyReceipt (Join-Path $run "evidence/result.json")
+```
+
+</details>
+
+Ambele rulări JVM păstrează XML-urile originale în `evidence/junit/`, logul Maven în `evidence/maven.log` și recipisa în `evidence/result.json`. Verificarea recipisei confruntă sursa, selectorii, numărul de rezultate și amprentele fișierelor.
+
+Consemnează în revizie cazurile alese și locul dovezilor originale. Folosește [colecția de calificare](../rentz/verification/ATF_Qualification.md#colecții-și-populații) pentru verdictul cu acoperire mai largă.
+
 ## Schema JSON
 
 | Câmp | Rol |
@@ -61,9 +118,9 @@ $matches[0] | ConvertTo-Json
 | `base` | SHA-ul complet al strămoșului revizuit, comun registrului. |
 | `path`, `owner` | Calea exactă din proiect și responsabilul ei. |
 | `reason`, `criterion`, `proof` | Motivul, comportamentul verificat și referința către dovada originală. |
-| `sha256`, `expires` | Amprenta octeților revizuiți și termenul reviziei. |
+| `sha256`, `expires` | Amprenta octeților revizuiți și ultima zi de valabilitate a reviziei. |
 | `allowDelete` | Permisiunea explicită de ștergere pentru calea respectivă. |
 
 Când muți un test spre stânga, compară așteptările înainte și după mutare. Gesturile, randarea și reluarea procesului rămân acoperite în [acceptanța Android](../rentz/adapters/ATF_Android.md).
 
-[Indexul de guvernanță](README.md) · [Modelul registrului Chess](https://github.com/crististefanita/chess/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+[Indexul de guvernanță](README.md)

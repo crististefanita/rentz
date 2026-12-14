@@ -47,8 +47,6 @@ flowchart LR
 - **Pozitiv.** [`RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · Jucătorul care alege deschide jocul pentru fiecare contract, la mese de 3–6 locuri.
 - **Negativ.** [`RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzRulesTest.java) · După ce cărțile au fost arătate, alegerea pe nevăzute este refuzată și observația rămâne identică.
 
-- **Admiterea comenzii.** [Probele unitare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java) verifică locul inițial invalid, alegerea făcută de alt jucător și a doua alegere după începerea jocului. Refuzul păstrează observațiile tuturor locurilor.
-
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#chooserLeadsEachBaseContractAtEveryTableSize,ro.rentzlab.core.RentzRulesTest#blindChoiceRejectsPreviouslyRevealedCardsWithoutChangingState' test
 ~~~
@@ -59,16 +57,8 @@ mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#ch
 - **Pozitiv.** [`RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzBoundaryTest.java) · După as, dacă lista de cărți jucabile este goală, pasul schimbă jucătorul și păstrează masa și punctajul.
 - **Negativ.** [`RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/RentzSequenceTest.java) · Dacă există o carte jucabilă, pasul este refuzat și observația rămâne identică.
 
-- **Admiterea comenzii.** [Probele unitare](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java) verifică actorul, faza și contractul. Pasul forțat consemnează dimensiunea tablei și mută tura fără să mute cărți.
-
 ~~~powershell
 mvn -o -pl rentz-lab-app/game-core '-Dtest=ro.rentzlab.core.RentzBoundaryTest#aceCanKeepTheTurnWithoutCreatingAPlayableContinuation,ro.rentzlab.core.RentzSequenceTest#mandatoryPlayRefusesPassAndPreservesTheBoard' test
-~~~
-
-Folosește un singur selector unitar pentru ambele comenzi.
-
-~~~powershell
-mvn -o -pl rentz-lab-app/game-core '-Dtest=RentzCommandUnitTest' test
 ~~~
 
 <a id="closing-trick"></a>
@@ -191,6 +181,19 @@ Pentru comanda Web, setează `$browserWork` la o cale absolută de ieșire în a
 .\rentz-lab-app\gradlew.bat -p rentz-lab-app --offline :app:testDebugUnitTest --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandAfterResumeRotatesChooserAndKeepsTotals' --tests 'ro.rentzlab.app.lifecycle.RentzScoreHistoryJournalTest.nextHandRejectsDoubleAdvanceAndPreviouslyUsedContract'
 .\atf-ui-browser\Build-RentzPages.ps1 -WorkRoot $browserWork -NextHandOnly
 ~~~
+
+## Teste unitare pentru admiterea comenzilor
+
+[`RentzCommandUnitTest`](../../../rentz-lab-app/game-core/src/test/java/ro/rentzlab/core/command/RentzCommandUnitTest.java) acoperă locul inițial, dreptul de a alege și o alegere repetată după începerea jocului. Pentru pasul forțat verifică actorul, faza și contractul, inclusiv dimensiunea consemnată a tablei și păstrarea cărților.
+
+<details>
+<summary><strong>Rulează suita pentru admiterea comenzilor</strong></summary>
+
+```powershell
+mvn -o -pl rentz-lab-app/game-core '-Dtest=RentzCommandUnitTest' test
+```
+
+</details>
 
 ## Citirea rezultatului
 

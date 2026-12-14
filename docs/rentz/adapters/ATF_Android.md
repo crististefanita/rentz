@@ -8,7 +8,7 @@ Pornește de la un APK identificat și un dispozitiv rezervat. Alege cel mai scu
 
 ## Domeniu
 
-Adaptorul nativ folosește motorul Rentz Lab, jucătorii offline și profilul de punctaj declarat. Runnerul califică APK-ul semnat Rentz Lab pe dispozitivul și traseele selectate.
+Adaptorul nativ folosește motorul Rentz Lab, jucătorii offline și profilul de punctaj declarat. Runnerul califică APK-ul de test identificat în recipisă pentru dispozitivul și traseele selectate. APK-ul semnat pentru distribuție are o [probă separată de instalare](../delivery/ATF_Release.md#installed-signed-apk-smoke).
 
 ## Admitere
 

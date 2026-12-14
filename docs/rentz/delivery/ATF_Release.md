@@ -211,7 +211,7 @@ flowchart LR
 | Runner și mediu | Runner Windows cu eticheta `rentz-release`, cu Java, Maven, SDK, cache-uri, rezervarea Android și identitatea DPAPI existente. Configurează mediul `rentz-release` în repository-ul apelant. |
 | Sursă | `RENTZ_RELEASE_SOURCE_ROOT` conține calea absolută către worktree-ul curat și înregistrat al candidatului. SHA-ul și versiunea din catalogul de staging trebuie să corespundă cererii. |
 
-După verificarea sursei, `android-preflight` pregătește `C:\work\whist_back` și citește `get-state` pentru seria rezervată. Lansatorul păstrează recipisa rutei și ieșirea ADB disponibilă în `evidence/android-preflight`. Acceptanța nativă își obține propria rezervare la pornire.
+După verificarea sursei, [`android-preflight`](../../../scripts/RentzAndroidPreflight.psm1) obține rezervarea comună a dispozitivului și citește `get-state` pentru seria rezervată. Lansatorul păstrează recipisa rutei și ieșirea ADB disponibilă în `evidence/android-preflight`. Acceptanța nativă își obține propria rezervare la pornire.
 
 În workflow-ul privat, înlocuiește cei trei substituenți cu SHA-ul workflow-ului revizuit, SHA-ul candidatului și versiunea din staging. Runnerul de semnare aparține apelantului privat. [Izolarea runnerului](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) · [Accesul workflow-ului la runner](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#self-hosted-runners)
 

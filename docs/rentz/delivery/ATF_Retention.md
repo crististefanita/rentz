@@ -45,7 +45,9 @@ flowchart LR
 
 ## Perechea de ediții publicate
 
-Catalogul urmează structura Whist cu ediția curentă și cea precedentă. Verificați ambele dosare portabile înainte de închiderea publicării. Tagul fiecărei ediții fixează sursa calificată.
+[Catalogul edițiilor](../../../release/README.md) păstrează edițiile calificate curentă și precedentă. Câmpul `qualification.catalogReports` identifică fișierele publicate în Git.
+
+Verifică ambele dosare portabile înainte de închiderea publicării. Fiecare tag fixează sursa calificată.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"themeCSS":".edgeLabel, .edgeLabel p { font-size: 12px !important; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":16,"rankSpacing":18,"padding":7,"diagramPadding":8}}}%%
