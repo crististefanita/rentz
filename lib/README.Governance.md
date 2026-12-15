@@ -4,7 +4,7 @@
 
 JAR-ul `atf-governance-kit` selectat deține mecanismele comune de calitate. Rentz furnizează politica explicită și își execută propria acceptanță JUnit. Consumă perechea fizică declarată de POM-ul rădăcină și manifestul provenienței.
 
-Perechea selectată are coordonata `atf.api:atf-governance-kit:1.0.0-g19`. [Versiunea din reactor](../pom.xml)
+Perechea selectată are coordonata `atf.api:atf-governance-kit:1.0.0-g20`. [Versiunea din reactor](../pom.xml)
 
 | Nevoie | Punct comun de intrare |
 |---|---|
@@ -26,7 +26,7 @@ Biblioteca deține parsarea și algoritmii reutilizabili. Rentz deține numele n
 
 `LibraryAdoptionTest` verifică distribuția plată, coordonata declarată, SHA-256, POM-ul încorporat exact, namespace-ul markerului și arhiva încărcată efectiv. O arhivă modificată nu poate fi autorizată editând numai hash-ul exterior. Sursele nu sunt incluse în JAR-ul publicat.
 
-[Manifestul provenienței](../config/library-provenance.json) conține intrările producătorului și calificarea nativă. Aceste fapte atestă producătorul; testele locale stabilesc separat acceptanța Rentz.
+[Manifestul provenienței](../config/library-provenance.json) conține intrările producătorului și calificarea nativă. Aceste fapte atestă producătorul; testele locale stabilesc separat acceptanța Rentz. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/governance-legend-markup/README.md).
 
 <details>
 <summary><strong>Rulați poarta locală de adopție</strong></summary>
