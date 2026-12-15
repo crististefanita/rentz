@@ -4,7 +4,7 @@
 
 The selected `atf-governance-kit` JAR owns common quality mechanisms. Rentz supplies explicit policy and executes its own JUnit acceptance. It consumes the physical pair declared by the root POM and provenance manifest.
 
-The selected pair has the coordinate `atf.api:atf-governance-kit:1.0.0-g19`. [Reactor version](../pom.xml)
+The selected pair has the coordinate `atf.api:atf-governance-kit:1.0.0-g20`. [Reactor version](../pom.xml)
 
 | Need | Shared entry point |
 |---|---|
@@ -26,7 +26,7 @@ The [reuse map](../docs/governance/Shared_Governance.md) records the remaining i
 
 `LibraryAdoptionTest` checks the flat distribution, declared coordinate, SHA-256, exact embedded POM, marker namespace and actual loaded archive. A changed archive cannot be authorized by editing only its outer hash. Source files are not included in the published JAR.
 
-The [provenance manifest](../config/library-provenance.json) carries producer inputs and native qualification. Those facts attest the producer; the local tests establish Rentz acceptance separately.
+The [provenance manifest](../config/library-provenance.json) carries producer inputs and native qualification. Those facts attest the producer; the local tests establish Rentz acceptance separately. [Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/governance-legend-markup/README.md).
 
 <details>
 <summary><strong>Run the local adoption gate</strong></summary>
