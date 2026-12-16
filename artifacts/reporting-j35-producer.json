@@ -1,0 +1,18 @@
+{
+  "coordinate": "atf.api:atf-reporting:1.0.0-j35",
+  "package": {
+    "jar": "lib/atf-reporting-1.0.0-j35.jar",
+    "jarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "pom": "lib/atf-reporting-1.0.0-j35.pom",
+    "pomSha256": "7b93ec0f1cbf3b4422a798a520437dc21863d50f94d723258a0ce68f74488849"
+  },
+  "producer": {
+    "repository": "crististefanita/atf_j0",
+    "source": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+    "moduleTree": "25c2930eec88e3e62047b0a8caf4b9a9dcbe05f5",
+    "dossier": "https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md",
+    "qualificationSha256": "2253863f98c852d0736bf6107018ba3ce876da3e7a93019d9d75499287e5ecc2",
+    "nativeSha256": "2e1ad4bfbcce033d9c9a8eed3480497f9d5480321f72908a334ad799ef123795"
+  },
+  "rentzSelection": "LibraryAdoptionTest,AtfReportingLibraryTest,ComponentSuiteExtentReportTest,TestChangeGovernanceTest"
+}
